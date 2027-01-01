@@ -6,7 +6,8 @@
 // package org.allbinary.gdevelop.extensions
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -20,53 +21,58 @@ pub const GDPlatformExtension = struct {
     pub const java_name = "org.allbinary.gdevelop.extensions.GDPlatformExtension";
     base: GDBehaviorMetadata = undefined,
     NAMESPACE_SEP: ?*String = null,
-    var instance: ?*GDPlatformExtension = null;
+    pub var instance: ?*GDPlatformExtension = null;
 
     // Static fields with runtime initializers: call staticInit once at startup
     pub fn staticInit() void {
-        instance = GDPlatformExtension.create();
+        JavaRc.store(&instance, (Inheritance.jx(GDPlatformExtension.create()) orelse return));
     }
 
     var jclinit_state: u8 = 0;
-    pub fn jclinit() void {
-        if (@atomicLoad(u8, &jclinit_state, .acquire) == 2) return;
+    pub fn jclinit() bool {
+        const jclinit_now = @atomicLoad(u8, &jclinit_state, .acquire);
+        if (jclinit_now == 2) return false;
+        if (jclinit_now == 3) return Inheritance.classInitFailed("org.allbinary.gdevelop.extensions.GDPlatformExtension");
         Inheritance.classInitEnter();
         if (jclinit_state != 0) {
             Inheritance.classInitExit();
-            return;
+            return jclinit_state == 3 and Inheritance.classInitFailed("org.allbinary.gdevelop.extensions.GDPlatformExtension");
         }
         jclinit_state = 1;
         defer {
-            @atomicStore(u8, &jclinit_state, 2, .release);
+            @atomicStore(u8, &jclinit_state, if (Inheritance.thrown()) 3 else 2, .release);
             Inheritance.classInitExit();
         }
-        Inheritance.clinit(GDBehaviorMetadata);
+        if (Inheritance.initialize(GDBehaviorMetadata)) return true;
         staticInit();
+        if (Inheritance.thrown()) return Inheritance.initializerFailed();
+        return false;
     }
 
     fn initFields(this: *Self) void {
-        this.NAMESPACE_SEP = String.literal("::");
+        JavaRc.store(&this.NAMESPACE_SEP, String.literal("::"));
     }
     
 
     pub fn getInstance() ?*GDPlatformExtension {
-        Self.jclinit();
-        return Inheritance.upcast(?*GDPlatformExtension, Inheritance.upcast(?*GDPlatformExtension, GDPlatformExtension.instance));
+        if (Self.jclinit()) return Inheritance.none(?*GDPlatformExtension);
+        return Inheritance.upcast(?*GDPlatformExtension, Inheritance.upcast(?*GDPlatformExtension, JavaRc.rd(GDPlatformExtension.instance)));
     }
     
 
     pub fn create() *Self {
-        Self.jclinit();
+        if (Self.jclinit()) return Inheritance.none(*Self);
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit();
         return this;
     }
 
     pub fn jinit(this: *Self) void {
         _ = &this;
-        Inheritance.construct(&this.base, "create10", .{ Inheritance.fieldPointer(StringUtil.getInstance().?, "EMPTY_STRING").*, Inheritance.fieldPointer(StringUtil.getInstance().?, "EMPTY_STRING").*, Inheritance.fieldPointer(StringUtil.getInstance().?, "EMPTY_STRING").*, Inheritance.fieldPointer(StringUtil.getInstance().?, "EMPTY_STRING").*, Inheritance.fieldPointer(StringUtil.getInstance().?, "EMPTY_STRING").*, Inheritance.fieldPointer(StringUtil.getInstance().?, "EMPTY_STRING").*, Inheritance.fieldPointer(StringUtil.getInstance().?, "EMPTY_STRING").*, Inheritance.fieldPointer(StringUtil.getInstance().?, "EMPTY_STRING").*, (jclinit_N66080: { Inheritance.clinit(GDProjectBehavior); break :jclinit_N66080 Inheritance.Declaring(GDProjectBehavior, "NULL_GDBEHAVIOR").NULL_GDBEHAVIOR; }), (jclinit_N66096: { Inheritance.clinit(GDProjectBehaviorsSharedData); break :jclinit_N66096 Inheritance.Declaring(GDProjectBehaviorsSharedData, "NULL_GDBEHAVIORSHAREDDATA").NULL_GDBEHAVIORSHAREDDATA; }) });
+        Inheritance.construct(&this.base, "create10", .{ JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(StringUtil.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }), "EMPTY_STRING").*), JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(StringUtil.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }), "EMPTY_STRING").*), JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(StringUtil.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }), "EMPTY_STRING").*), JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(StringUtil.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }), "EMPTY_STRING").*), JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(StringUtil.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }), "EMPTY_STRING").*), JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(StringUtil.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }), "EMPTY_STRING").*), JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(StringUtil.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }), "EMPTY_STRING").*), JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(StringUtil.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }), "EMPTY_STRING").*), JavaRc.rd((jclinit_N66178: { if (Inheritance.initialize(GDProjectBehavior)) return; break :jclinit_N66178 Inheritance.Declaring(GDProjectBehavior, "NULL_GDBEHAVIOR").NULL_GDBEHAVIOR; })), JavaRc.rd((jclinit_N66197: { if (Inheritance.initialize(GDProjectBehaviorsSharedData)) return; break :jclinit_N66197 Inheritance.Declaring(GDProjectBehaviorsSharedData, "NULL_GDBEHAVIORSHAREDDATA").NULL_GDBEHAVIORSHAREDDATA; })) }); if (Inheritance.thrown()) return;
         this.initFields();
         Inheritance.bindOverrides(this);
     }

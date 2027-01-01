@@ -35,6 +35,8 @@
         
             #include "java/lang/Exception.h"
         
+            #include "java/lang/Math.h"
+        
 class Animation;
 #include <org/allbinary/animation/AnimationInterfaceFactoryInterface.h>
 #include <org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h>
@@ -71,19 +73,41 @@ class GDPrimitiveDrawingAnimationFactory
             : public virtual Object
             , public virtual AnimationInterfaceFactoryInterface, public virtual ProceduralAnimationInterfaceFactoryInterface {
 
-
-            
-    public: GDPrimitiveDrawingAnimationFactory();
+    public: using JavaTwoStep = void;
+    public: explicit GDPrimitiveDrawingAnimationFactory(JavaBlank javaBlank);
         
-                //@Throws(Exception.constructor)
-            
-    public: Animation* getInstance(int32_t instanceId);
+    private: /*final*/bool clearBetweenFrames = {};
+
+    private: /*final*/bool absolute = {};
+
+    private: /*final*/bool filled = {};
+
+    private: /*final*/int32_t outlineSize = {};
+
+    private: /*final*/int32_t outlineColor = {};
+
+    private: /*final*/int32_t fillColor = {};
+
+public: GDPrimitiveDrawingAnimationFactory();
+public: void javaConstruct();
+
+public: GDPrimitiveDrawingAnimationFactory(bool absolute, bool filled, int32_t outlineSize, int32_t outlineColor, int32_t fillColor);
+public: void javaConstruct(bool absolute, bool filled, int32_t outlineSize, int32_t outlineColor, int32_t fillColor);
+
+public: GDPrimitiveDrawingAnimationFactory(bool absolute, bool filled, int32_t outlineSize, int32_t outlineColor, int32_t fillColor, bool clearBetweenFrames);
+public: void javaConstruct(bool absolute, bool filled, int32_t outlineSize, int32_t outlineColor, int32_t fillColor, bool clearBetweenFrames);
+
+    private: GDPrimitiveDrawing* drawing();
 
                 //@Throws(Exception.constructor)
             
-    public: Animation* getInstanceAnimation(Animation* animationInterface);
+    public: virtual Animation* getInstance(int32_t instanceId);
 
-    public: void setInitialScale(ScaleProperties* scaleProperties);
+                //@Throws(Exception.constructor)
+            
+    public: virtual Animation* getInstanceAnimation(Animation* animationInterface);
+
+    public: virtual void setInitialScale(ScaleProperties* scaleProperties);
 
 };
 

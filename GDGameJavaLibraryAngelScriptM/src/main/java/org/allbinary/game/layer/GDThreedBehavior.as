@@ -40,7 +40,7 @@ class GDThreedBehavior : GDTwodBehavior
     {
         GDTwodBehavior::updateRotation(gameLayer, timeDelta);
         GDObject@ gdObject = gameLayer.gdObject;
-        float newPortion = (gdObject.rotationZP * timeDelta / 1000.0f);
+        float newPortion = (gdObject.rotationZP * float(timeDelta) / 1000.0f);
         this.rotationRemainderZ_GDThreedBehavior = this.rotationRemainderZ_GDThreedBehavior + newPortion;
         int16 angleAdjustment = int16(jdoubleToInt(this.rotationRemainderZ_GDThreedBehavior));
         if (int(angleAdjustment) != 0) {

@@ -49,7 +49,7 @@ class GDLayer : JObjectBase
         }
         this.isVisible = isVisible;
         bool isLightingLayer = false;
-        if (jsonObject.has(gdProjectStrings.VISIBILITY)) {
+        if (jsonObject.has(gdProjectStrings.IS_LIGHTING_LAYER)) {
             isLightingLayer = jsonObject.getBoolean(gdProjectStrings.IS_LIGHTING_LAYER);
         } else {
             isLightingLayer = false;
@@ -64,7 +64,7 @@ class GDLayer : JObjectBase
         this.followBaseLayerCamera = followBaseLayerCamera;
         BasicColor@ ambientLightBasicColor;
         if (jsonObject.has(gdProjectStrings.AMBIENT_LIGHT_COLOR_R)) {
-            @ambientLightBasicColor = BasicColorFactory::getInstance().createInstanceARGB(BasicColorUtil::getInstance().ALPHA, jsonObject.getInt(gdProjectStrings.AMBIENT_LIGHT_COLOR_R), jsonObject.getInt(gdProjectStrings.AMBIENT_LIGHT_COLOR_G), jsonObject.getInt(gdProjectStrings.AMBIENT_LIGHT_COLOR_B), this.name);
+            auto jo1 = jsonObject.getInt(gdProjectStrings.AMBIENT_LIGHT_COLOR_R); auto jo2 = jsonObject.getInt(gdProjectStrings.AMBIENT_LIGHT_COLOR_G); auto jo3 = jsonObject.getInt(gdProjectStrings.AMBIENT_LIGHT_COLOR_B); @ambientLightBasicColor = BasicColorFactory::getInstance().createInstanceARGB(BasicColorUtil::getInstance().ALPHA, jo1, jo2, jo3, this.name);
         } else {
             @ambientLightBasicColor = BasicColorFactory::getInstance().BLACK;
         }

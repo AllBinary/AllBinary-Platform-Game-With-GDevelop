@@ -35,7 +35,7 @@ class DraggableBehavior extends GDBehavior {
     
 
     @override
-    bool process(dynamic gameLayerList, int index, covariant Graphics graphics) {
+    bool process([dynamic gameLayerList = jnone, dynamic index = jnone, dynamic graphics = jnone]) {
         return false;
     }
 }

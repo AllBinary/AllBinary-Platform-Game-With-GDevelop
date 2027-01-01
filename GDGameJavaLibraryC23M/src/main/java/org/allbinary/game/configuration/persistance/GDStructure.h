@@ -34,10 +34,13 @@ typedef struct GDStructure GDStructure;
 struct GDStructure {
     int32_t Size;
 };
+extern const JavaRefs GDStructure_refs;
 
 
 GDStructure* GDStructure_new(void);
 void GDStructure_init(GDStructure* this);
+#define GDStructure_new0 GDStructure_new
+#define GDStructure_init0 GDStructure_init
 
 GDStructure* GDStructure_getInstance(void);
 

@@ -22,6 +22,9 @@ class GDNode(param_name : Int) {
 
     var currentRunnable : Runnable = NullRunnable.getInstance()
 
+    // The next Else observes this result before evaluating its own conditions.
+    var matchedForElse : Boolean = scala.compiletime.uninitialized
+
     private var name : Int = scala.compiletime.uninitialized
 
     //Constructor

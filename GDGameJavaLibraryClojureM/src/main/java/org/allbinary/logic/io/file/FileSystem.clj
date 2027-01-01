@@ -85,8 +85,13 @@
   (let [this nil l_path p_path](JR/method
         (if (JR/invoke l_path :jm_endsWith_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :COLON))
             (do
-            (JR/jreturn (str (JR/s l_path) (JR/s (JR/fget (JR/scall 'FilePathData :jm_getInstance_0) :SEPARATORCHAR))))))
+            (JR/jreturn (str (JR/s l_path) (JR/cs (JR/fget (JR/scall 'FilePathData :jm_getInstance_0) :SEPARATORCHAR))))))
         l_path)))
+
+    
+(defn jm_DesktopPath_0 []
+  (let [this nil]
+        (JR/invoke (JR/scall 'GDScreenshot :jm_getInstance_0) :jm_desktopPath_0)))
 
     
 (defn jm_UserHomePath_0 []

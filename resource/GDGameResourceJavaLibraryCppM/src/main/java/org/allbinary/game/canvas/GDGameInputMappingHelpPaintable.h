@@ -73,19 +73,23 @@ class Object;
         
 class GDGameInputMappingHelpPaintable: public InputMappingHelpPaintable, public virtual AnimationInterface {
 
-    private: static HelpPaintable* SINGLETON;
+    private: static JavaVar<HelpPaintable*> SINGLETON;
 
     public: static HelpPaintable* getInstance();
 
+    public: using JavaTwoStep = void;
+    public: explicit GDGameInputMappingHelpPaintable(JavaBlank javaBlank);
+        
 private: GDGameInputMappingHelpPaintable();
+public: void javaConstruct();
 
-    public: void paintXY(Graphics* graphics, int32_t x, int32_t y);
+    public: virtual void paintXY(Graphics* graphics, int32_t x, int32_t y);
 
-    public: void paintThreedXYZ(Graphics* graphics, int32_t x, int32_t y, int32_t z);
+    public: virtual void paintThreedXYZ(Graphics* graphics, int32_t x, int32_t y, int32_t z);
 
                 //@Throws(Exception.constructor)
             
-    public: void nextFrame();
+    public: virtual void nextFrame();
 
 
 };

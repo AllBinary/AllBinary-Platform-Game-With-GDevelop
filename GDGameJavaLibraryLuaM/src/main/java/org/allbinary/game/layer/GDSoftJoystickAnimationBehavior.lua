@@ -33,6 +33,7 @@ local Animation = java_lazy("org.allbinary.animation.Animation")
 local AnimationInterfaceFactoryInterface = java_lazy("org.allbinary.animation.AnimationInterfaceFactoryInterface")
 local IndexedAnimation = java_lazy("org.allbinary.animation.IndexedAnimation")
 local SimultaneousCompoundIndexedAnimation = java_lazy("org.allbinary.animation.compound.SimultaneousCompoundIndexedAnimation")
+local GDConfig = java_lazy("org.allbinary.game.layout.GDConfig")
 local GDObject = java_lazy("org.allbinary.game.layout.GDObject")
 local GPoint = java_lazy("org.allbinary.graphics.GPoint")
 local PointFactory = java_lazy("org.allbinary.graphics.PointFactory")
@@ -175,14 +176,34 @@ local function java_super(class, name, count)
     return found
 end
 
+local java_fmod = math.fmod
+local function java_div_zero()
+    error(require("java.lang.ArithmeticException").new("/ by zero"), 0)
+end
+
 local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
+    if b == 0 then java_div_zero() end
+    local q = a // b
+    if q < 0 and q * b ~= a then q = q + 1 end
+    if q == 0x80000000 then return -0x80000000 end
+    return q | 0
+end
+
+local function java_ldiv(a, b)
+    if b == 0 then java_div_zero() end
+    local q = a // b
+    if q < 0 and q * b ~= a then q = q + 1 end
+    return q | 0
+end
+
+local function java_irem(a, b)
+    if b == 0 then java_div_zero() end
+    return java_fmod(a, b)
 end
 
 local function java_div(a, b)
     if math.type(a) == "integer" and math.type(b) == "integer" then
+        if b == 0 then java_div_zero() end
         local q = a // b
         if q < 0 and q * b ~= a then q = q + 1 end
         return q
@@ -190,15 +211,40 @@ local function java_div(a, b)
     return a / b
 end
 
+local function java_rem(a, b)
+    if b == 0 and math.type(a) == "integer" and math.type(b) == "integer" then java_div_zero() end
+    return java_fmod(a, b)
+end
+
+local function java_lsar(a, n)
+    n = n & 63
+    if n == 63 then if a < 0 then return -1 end return 0 end
+    return a // (1 << n)
+end
+
 local function java_int(value)
+    if math.type(value) == "integer" then return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000 end
     -- a char (1 character string) whose type the converter did not know: (byte) name.charAt(i)
     if type(value) == "string" then
         local ok, code = pcall(utf8.codepoint, value)
         if ok and code ~= nil then return code end
         return string.byte(value) or 0
     end
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
+    if value ~= value then return 0 end
+    if value >= 2147483647 then return 2147483647 end
+    if value <= -2147483648 then return -2147483648 end
+    if value < 0 then return (-((-value) // 1)) | 0 end
+    return (value // 1) | 0
+end
+
+local function java_long(value)
+    if math.type(value) == "integer" then return value end
+    if type(value) == "string" then return java_int(value) end
+    if value ~= value then return 0 end
+    if value >= 9.2233720368547758e18 then return math.maxinteger end
+    if value <= -9.2233720368547758e18 then return math.mininteger end
+    if value < 0 then return (-((-value) // 1)) | 0 end
+    return (value // 1) | 0
 end
 
 -- class table GDSoftJoystickAnimationBehavior is declared before the requires
@@ -228,6 +274,10 @@ function GDSoftJoystickAnimationBehavior:init(gdObject, animationInterfaceFactor
         local indexedAnimationArray = java_super(GDAnimationBehaviorBase, "init", 2)(self, gdObject, animationInterfaceFactoryInterfaceArray)
         local simultaneousCompoundIndexedAnimation = indexedAnimationArray[1]
         local animation = simultaneousCompoundIndexedAnimation:getAnimationInterfaceArray()[2]
+        if GDConfig.getInstance():isFingerControls() then
+            animation:setDx(((gdObject.width) // (1 << ((2) & 31))))
+            animation:setDy(((gdObject.height) // (1 << ((2) & 31))))
+        end
         self.initialX_pGDSoftJoystickAnimationBehavior = animation:getDx()
         self.initialY_pGDSoftJoystickAnimationBehavior = animation:getDy()
         return indexedAnimationArray
@@ -245,8 +295,8 @@ function GDSoftJoystickAnimationBehavior:set(gameLayer, gdObject)
             animation:setDx(self.initialX_pGDSoftJoystickAnimationBehavior)
             animation:setDy(self.initialY_pGDSoftJoystickAnimationBehavior)
         else
-            animation:setDx(point:getX() - gameLayer:getXP() - (((gameLayer:getWidth()) // (1 << (2)))))
-            animation:setDy(point:getY() - gameLayer:getYP() - (((gameLayer:getHeight()) // (1 << (2)))))
+            animation:setDx((((point:getX() - gameLayer:getXP() - (((gameLayer:getWidth()) // (1 << ((2) & 31))))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
+            animation:setDy((((point:getY() - gameLayer:getYP() - (((gameLayer:getHeight()) // (1 << ((2) & 31))))) + 0x80000000 & 0xFFFFFFFF) - 0x80000000))
         end
 end
 java_overload(GDSoftJoystickAnimationBehavior, "set", 2, function(java_a1, java_a2) return true and (java_a1 == nil or java_is(java_a1, "GDGameLayer")) and (java_a2 == nil or java_is(java_a2, "GDObject")) end, "ClassOrInterfaceType:GDGameLayer,ClassOrInterfaceType:GDObject")

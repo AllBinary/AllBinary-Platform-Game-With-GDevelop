@@ -27,11 +27,6 @@
         
         #include "org/allbinary/game/combat/destroy/GDDestroyableSimpleBehavior.h"
         
-#include <org/allbinary/game/ag/layer/weapon/mine/MineLayer.h>
-#include <org/allbinary/game/combat/destroy/GDDestroyableSimpleBehavior.h>
-#include <org/allbinary/game/combat/destroy/DestroyableSimpleBehavior.h>
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <cstdint>
             #include <memory>
@@ -70,10 +65,20 @@
 #endif
 
 
-GDDestroyableSimpleBehavior::GDDestroyableSimpleBehavior(CollidableCompositeLayer* ownerLayer) : DestroyableSimpleBehavior(ownerLayer), logUtil(LogUtil::getInstance()){
+GDDestroyableSimpleBehavior::GDDestroyableSimpleBehavior(JavaBlank javaBlank) : DestroyableSimpleBehavior(javaBlank) {
+            (void) javaBlank;
+        }
 
-                        //super/this constructor call is in the constructor initializer list.
-                        
+        
+GDDestroyableSimpleBehavior::GDDestroyableSimpleBehavior(CollidableCompositeLayer* ownerLayer) : GDDestroyableSimpleBehavior(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct(ownerLayer));
+        }
+        
+auto GDDestroyableSimpleBehavior::javaConstruct(CollidableCompositeLayer* ownerLayer) -> void
+            {
+        (JavaTemps(), JavaSuper<DestroyableSimpleBehavior>{this, ownerLayer});
+        (JavaTemps(), this->javaFields());
+
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -81,7 +86,13 @@ GDDestroyableSimpleBehavior::GDDestroyableSimpleBehavior(CollidableCompositeLaye
 
 
     auto GDDestroyableSimpleBehavior::setDestroyed(bool destroyed) -> void{
-DestroyableSimpleBehavior::setDestroyed(destroyed);
+(JavaTemps(), DestroyableSimpleBehavior::setDestroyed(destroyed));
+    
+}
+
+
+    auto GDDestroyableSimpleBehavior::javaFields() -> void{
+(JavaTemps(), this->logUtil= javaFresh(LogUtil::getInstance()));
     
 }
 

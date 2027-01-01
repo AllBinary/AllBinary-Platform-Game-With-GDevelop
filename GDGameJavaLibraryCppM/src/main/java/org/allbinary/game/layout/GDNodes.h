@@ -74,12 +74,18 @@ class GDNodes
 
             
     public: GDNodes();
+    public: void javaConstruct();
         
-    public: BasicArrayList* runnableList;
+    public: using JavaTwoStep = void;
+    public: explicit GDNodes(JavaBlank javaBlank);
+        
+    public: /*final*/JavaFin<BasicArrayList*> runnableList = {};
 
-    public: void process();
+    public: virtual void process();
 
-    public: void clear();
+    public: virtual void clear();
+
+    private: void javaFields();
 
 };
 

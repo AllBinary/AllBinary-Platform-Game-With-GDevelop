@@ -22,9 +22,10 @@ package allbinary
 // jclass MusicManagerFactory extends Object
 MusicManagerFactory__sinit: i64 = 0;
 MusicManagerFactory__clinit :: proc() -> i64 {
-    if MusicManagerFactory__sinit != 0 { return 0; }
+    if MusicManagerFactory__sinit != 0 { return jr_classInitAgain(MusicManagerFactory__sinit, "org.allbinary.media.audio.music.MusicManagerFactory"); }
     MusicManagerFactory__sinit = 1;
     Object__clinit();
+    if jexc != 0 { MusicManagerFactory__sinit = 2; }
     return 0;
 }
 MusicManagerFactory__initFields :: proc(this: i64) -> i64 {
@@ -36,16 +37,17 @@ MusicManagerFactory__init_0 :: proc(this: i64) -> i64 {
     return MusicManagerFactory__initFields(this);
 }
 MusicManagerFactory__new_0 :: proc() -> i64 {
-    MusicManagerFactory__clinit();
+    if MusicManagerFactory__sinit != 1 { MusicManagerFactory__clinit(); if jexc != 0 { return 0; } }
     this := jnew(jcid_MusicManagerFactory, jsize_MusicManagerFactory);
     MusicManagerFactory__init_0(this);
     if jexc != 0 { return 0; }
     return this;
 }
 MusicManagerFactory__s_createMusicManager_1 :: proc(p_list: i64) -> i64 {
-    MusicManagerFactory__clinit();
+    if MusicManagerFactory__sinit != 1 { MusicManagerFactory__clinit(); if jexc != 0 { return 0; } }
     l_list: i64 = p_list;
-        { return MusicManager__new_2(jr_classRef(jcid_MusicService), l_list); }
+    jfm := jr_enter();
+        { return jr_ret(MusicManager__new_2(jr_classRef(jcid_MusicService), l_list), jfm); }
     return 0;
 }
 

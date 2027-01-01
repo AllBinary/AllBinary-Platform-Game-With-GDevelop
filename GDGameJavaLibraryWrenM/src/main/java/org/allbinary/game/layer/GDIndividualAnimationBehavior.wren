@@ -50,29 +50,67 @@ class GDIndividualAnimationBehavior is GDAnimationBehaviorBase {
     }
     
 
+    static hasAnimationEnded(current) {
+        if ((!current.isLastFrame() || !((current.getAnimationBehavior() is IndexedAnimationBehavior)))) {
+            return false
+        }
+        var behavior = current.getAnimationBehavior()
+        return ((behavior.loopTotal >= 0) && (behavior.elapsedTime >= behavior.frameDelayTime))
+    }
+    
+
     animate(gdObject, initIndexedAnimationInterfaceArray, timeDelta) {
         var jerror0 = Fiber.new {
+            if (((timeDelta <= 0) || (gdObject.timeScale == 0))) {
+                return JR.methodReturn(null)
+            }
             var indexedAnimation = initIndexedAnimationInterfaceArray[gdObject.animation]
-            var indexedAnimationBehavior = indexedAnimation.getAnimationBehavior()
-            if (((indexedAnimationBehavior.loopTotal < 0) || !indexedAnimation.isLastFrame())) {
-                indexedAnimationBehavior.elapsedTime = (indexedAnimationBehavior.elapsedTime + timeDelta)
-                if ((indexedAnimationBehavior.elapsedTime > ((indexedAnimationBehavior.frameDelayTime / (gdObject.timeScale).abs)))) {
-                    indexedAnimationBehavior.elapsedTime = 0
-                    if ((gdObject.timeScale > 0)) {
-                        indexedAnimation.nextFrame()
-                    } else {
-                        indexedAnimation.previousFrame()
-                    }
+            var expected = gdObject.animationFrameCount()
+            if (((expected > 0) && (expected != indexedAnimation.getSize()))) {
+                return JR.methodReturn(null)
+            }
+            var timing = indexedAnimation.getAnimationBehavior()
+            var forward = (gdObject.timeScale > 0)
+            var looping = (timing.loopTotal < 0)
+            var delay = timing.frameDelayTime
+            var scaledDelta = JR.round((timeDelta * (gdObject.timeScale).abs))
+            var elapsed = JR.i64((timing.elapsedTime).min(JR.i64(Long.MAX_VALUE - scaledDelta)) + scaledDelta)
+            var steps = ((delay > 0) ? JR.ldiv(elapsed, delay) : 1)
+            timing.elapsedTime = ((delay > 0) ? JR.lrem(elapsed, delay) : 0)
+            var size = indexedAnimation.getSize()
+            if ((looping && (size > 0))) {
+                steps = JR.lrem(steps, size)
+            } else {
+                steps = (steps).min((1).max(size))
+            }
+            while ((steps > 0)) {
+                if (((!looping && forward) && indexedAnimation.isLastFrame())) {
+                    timing.elapsedTime = delay
+                    break
                 }
+                if (forward) {
+                    indexedAnimation.nextFrame()
+                } else {
+                    indexedAnimation.previousFrame()
+                }
+                steps = JR.i64(steps - 1)
             }
         }.try()
-        if (jerror0 != null) {
-            var e = JR.caught(jerror0)
+        if (jerror0 != null && !JR.isMethodReturn(jerror0)) {
+            var jcaught0 = JR.caught(jerror0)
+            if (JR.isA(jcaught0, "Exception")) {
+                var e = jcaught0
             var commonStrings = CommonStrings.getInstance()
             this.logUtil.put(commonStrings.EXCEPTION, this, "animate", e)
+            } else {
+                Fiber.abort(jcaught0)
+            }
         }
+        if (JR.isMethodReturn(jerror0)) return jerror0.value
     }
 }
 
+import "../../../../org/allbinary/animation/IndexedAnimationBehavior" for IndexedAnimationBehavior
 import "../../../../org/allbinary/string/CommonStrings" for CommonStrings
+import "../../../../java/lang/Long" for Long
 

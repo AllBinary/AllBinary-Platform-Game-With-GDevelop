@@ -1,4 +1,4 @@
-{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules #-}
+{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules, BangPatterns #-}
 {-# LANGUAGE TypeOperators, FlexibleInstances, FlexibleContexts, DataKinds, TypeApplications, MultiParamTypeClasses, UndecidableInstances #-}
 {-# OPTIONS_GHC -fno-cse -fno-full-laziness #-}
 -- 
@@ -40,6 +40,7 @@ import qualified Animation -- org.allbinary.animation.Animation
 import qualified AnimationInterfaceFactoryInterface -- org.allbinary.animation.AnimationInterfaceFactoryInterface
 import qualified IndexedAnimation -- org.allbinary.animation.IndexedAnimation
 import qualified SimultaneousCompoundIndexedAnimation -- org.allbinary.animation.compound.SimultaneousCompoundIndexedAnimation
+import qualified GDConfig -- org.allbinary.game.layout.GDConfig
 import qualified GDObject -- org.allbinary.game.layout.GDObject
 import qualified GPoint -- org.allbinary.graphics.GPoint
 import qualified PointFactory -- org.allbinary.graphics.PointFactory
@@ -122,7 +123,11 @@ init_impl :: GDSoftJoystickAnimationBehavior -> GDObject.GDObject -> JavaArray (
 init_impl this gdObject animationInterfaceFactoryInterfaceArray = do
         indexedAnimationArray <- (GDAnimationBehaviorBase.init_super this.base gdObject animationInterfaceFactoryInterfaceArray)
         simultaneousCompoundIndexedAnimation <- jpure ((javaCast (jindex indexedAnimationArray (0)) :: SimultaneousCompoundIndexedAnimation.SimultaneousCompoundIndexedAnimation))
-        animation <- jpure ((jindex ((jio (SimultaneousCompoundIndexedAnimation.getAnimationInterfaceArray simultaneousCompoundIndexedAnimation))) (1)))
+        hoisted_N66114 <- (SimultaneousCompoundIndexedAnimation.getAnimationInterfaceArray simultaneousCompoundIndexedAnimation)
+        animation <- jpure ((jindex hoisted_N66114 (1)))
+        (GDConfig.isFingerControls ((jio (GDConfig.getInstance)))) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
+            Control.Monad.void (Animation.setDx animation (jishr (jget (gdObject).width) 2))
+            Control.Monad.void (Animation.setDy animation (jishr (jget (gdObject).height) 2))
         assignedValue <- (Animation.getDx animation)
         jset (this).initialX (assignedValue)
         assignedValue <- (Animation.getDy animation)
@@ -139,16 +144,24 @@ set_super object_ a1 a2 = (set_impl (javaCast object_ :: GDSoftJoystickAnimation
 
 set_impl :: GDSoftJoystickAnimationBehavior -> GDGameLayer.GDGameLayer -> GDObject.GDObject -> IO (())
 set_impl this gameLayer gdObject = do
-        simultaneousCompoundIndexedAnimation <- jpure ((javaCast (jindex ((jio (GDGameLayer.getIndexedAnimationInterfaceArray gameLayer))) (0)) :: SimultaneousCompoundIndexedAnimation.SimultaneousCompoundIndexedAnimation))
-        animation <- jpure ((jindex ((jio (SimultaneousCompoundIndexedAnimation.getAnimationInterfaceArray simultaneousCompoundIndexedAnimation))) (1)))
+        hoisted_N66496 <- (GDGameLayer.getIndexedAnimationInterfaceArray gameLayer)
+        simultaneousCompoundIndexedAnimation <- jpure ((javaCast (jindex hoisted_N66496 (0)) :: SimultaneousCompoundIndexedAnimation.SimultaneousCompoundIndexedAnimation))
+        hoisted_N66563 <- (SimultaneousCompoundIndexedAnimation.getAnimationInterfaceArray simultaneousCompoundIndexedAnimation)
+        animation <- jpure ((jindex hoisted_N66563 (1)))
         softJoystickInterface <- jpure ((javaCast gdObject :: SoftJoystickInterface.SoftJoystickInterface))
         point <- (SoftJoystickInterface.getPoint softJoystickInterface)
         if (point == (jget ((jio (PointFactory.getInstance))).zERO_ZERO)) then do
             Control.Monad.void (Animation.setDx animation (jget (this).initialX))
             Control.Monad.void (Animation.setDy animation (jget (this).initialY))
         else do
-            Control.Monad.void (Animation.setDx animation (((jio (GPoint.getX point)) - (jio (GDGameLayer.getXP gameLayer))) - (((jio (GDGameLayer.getWidth gameLayer)) `Data.Bits.shiftR` 2))))
-            Control.Monad.void (Animation.setDy animation (((jio (GPoint.getY point)) - (jio (GDGameLayer.getYP gameLayer))) - (((jio (GDGameLayer.getHeight gameLayer)) `Data.Bits.shiftR` 2))))
+            hoisted_N66777 <- (GPoint.getX point)
+            hoisted_N66793 <- (GDGameLayer.getXP gameLayer)
+            hoisted_N66817 <- (GDGameLayer.getWidth gameLayer)
+            Control.Monad.void (Animation.setDx animation ((hoisted_N66777 - hoisted_N66793) - ((hoisted_N66817 `Data.Bits.shiftR` 2))))
+            hoisted_N66871 <- (GPoint.getY point)
+            hoisted_N66887 <- (GDGameLayer.getYP gameLayer)
+            hoisted_N66911 <- (GDGameLayer.getHeight gameLayer)
+            Control.Monad.void (Animation.setDy animation ((hoisted_N66871 - hoisted_N66887) - ((hoisted_N66911 `Data.Bits.shiftR` 2))))
         pure ()
 
 

@@ -56,28 +56,28 @@
     
 (defn jm_get_1 [this p_type]
   (let [ l_type p_type](JR/method
-        (if (JR/eq (JR/invoke l_type :jm_compareTo_1 (JR/fget this :COMMENT)) 0)
+        (if (== (JR/invoke l_type :jm_compareTo_1 (JR/fget this :COMMENT)) 0)
             (do
             (JR/jreturn (JR/fget this :COMMENT)))
-            (if (JR/eq (JR/invoke l_type :jm_compareTo_1 (JR/fget this :FOR_EACH)) 0)
+            (if (== (JR/invoke l_type :jm_compareTo_1 (JR/fget this :FOR_EACH)) 0)
             (do
             (JR/jreturn (JR/fget this :FOR_EACH)))
-            (if (JR/eq (JR/invoke l_type :jm_compareTo_1 (JR/fget this :FOR_EACH_CHILD)) 0)
+            (if (or (JR/sequals (JR/fget this :FOR_EACH_CHILD) l_type) (JR/sequals "BuiltinCommonInstructions::ForEachChildVariable" l_type))
             (do
             (JR/jreturn (JR/fget this :FOR_EACH_CHILD)))
-            (if (JR/eq (JR/invoke l_type :jm_compareTo_1 (JR/fget this :GROUP)) 0)
+            (if (== (JR/invoke l_type :jm_compareTo_1 (JR/fget this :GROUP)) 0)
             (do
             (JR/jreturn (JR/fget this :GROUP)))
-            (if (JR/eq (JR/invoke l_type :jm_compareTo_1 (JR/fget this :LINK)) 0)
+            (if (== (JR/invoke l_type :jm_compareTo_1 (JR/fget this :LINK)) 0)
             (do
             (JR/jreturn (JR/fget this :LINK)))
-            (if (JR/eq (JR/invoke l_type :jm_compareTo_1 (JR/fget this :REPEAT)) 0)
+            (if (== (JR/invoke l_type :jm_compareTo_1 (JR/fget this :REPEAT)) 0)
             (do
             (JR/jreturn (JR/fget this :REPEAT)))
-            (if (JR/eq (JR/invoke l_type :jm_compareTo_1 (JR/fget this :STANDARD)) 0)
+            (if (== (JR/invoke l_type :jm_compareTo_1 (JR/fget this :STANDARD)) 0)
             (do
             (JR/jreturn (JR/fget this :STANDARD)))
-            (if (JR/eq (JR/invoke l_type :jm_compareTo_1 (JR/fget this :WHILE)) 0)
+            (if (== (JR/invoke l_type :jm_compareTo_1 (JR/fget this :WHILE)) 0)
             (do
             (JR/jreturn (JR/fget this :WHILE)))))))))))
         (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :NULL_STRING))))

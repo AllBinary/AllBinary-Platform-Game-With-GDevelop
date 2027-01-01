@@ -74,20 +74,26 @@ class GDNodeUtil
             : public virtual Object
              {
 
-    private: static GDNodeUtil* instance_owner();
-    private: static GDNodeUtil* instance;
+    private: static JavaVar<GDNodeUtil*>& instance_owner();
+    private: static /*final*/JavaFin<GDNodeUtil*> instance;
 
     public: static GDNodeUtil* getInstance();
 
 
             
     public: GDNodeUtil();
+    public: void javaConstruct();
         
-    public: GDNode* NULL_GDNODE;
+    public: using JavaTwoStep = void;
+    public: explicit GDNodeUtil(JavaBlank javaBlank);
+        
+    public: /*final*/JavaFin<GDNode*> NULL_GDNODE = {};
 
-    public: BasicArrayList* gdNodesList;
+    public: /*final*/JavaFin<BasicArrayList*> gdNodesList = {};
 
-    public: GDNodes* getOrCreateInstance(int32_t index);
+    public: virtual GDNodes* getOrCreateInstance(int32_t index);
+
+    private: void javaFields();
 
 };
 

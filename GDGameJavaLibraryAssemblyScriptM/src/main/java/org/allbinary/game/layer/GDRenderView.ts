@@ -1,6 +1,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.layer
 // import javax.microedition.lcdui.Graphics
+// import org.allbinary.game.canvas.GDProjectEditor
 
 // Render a camera snapshot into the bounds of an existing sprite at its own draw order. 
 @global export class GDRenderView extends JObject {
@@ -37,6 +38,7 @@
     width: i32 = 0;
     height: i32 = 0;
     excluded: string | null = null;
+    projectPart: string | null = null;
 
     jfields_GDRenderView(): void {
     this.layers = AllBinaryGameLayerManager.getNullInstance();
@@ -45,12 +47,21 @@
     this.width = 0;
     this.height = 0;
     this.excluded = "";
+    this.projectPart = "";
     }
 
     jinit_GDRenderView_0(): GDRenderView {
         super.jinit_JObject_0();
         this.jfields_GDRenderView();
         return this;
+    }
+    
+
+    showProject(part: string | null, width: i32, height: i32): void {
+        if (JThrowable.pending !== null) return;
+        this.width = width;
+        this.height = height;
+        this.projectPart = part;
     }
     
 
@@ -67,6 +78,12 @@
 
     paint(graphics: Graphics | null, x: i32, y: i32, width: i32, height: i32): bool {
         if (JThrowable.pending !== null) return false;
+        if (JString.length0(this.projectPart) > 0) { if (JThrowable.pending !== null) return false;
+            let color: i32 = graphics!.getColor(); if (JThrowable.pending !== null) return false;
+            jnp<GDProjectEditor | null>(GDProjectEditor.getInstance()).paintPart(graphics, this.projectPart, x, y, this.width, this.height); if (JThrowable.pending !== null) return false;
+            graphics!.setColor(color); if (JThrowable.pending !== null) return false;
+            return true;
+        } if (JThrowable.pending !== null) return false;
         if (this.width <= 0 || this.height <= 0 || width <= 0 || height <= 0) {
             return false;
         }
@@ -80,10 +97,10 @@
         let projection: GDCameraProjection | null = GDCameraProjection.getInstance(); if (JThrowable.pending !== null) return false;
         let saved: i32 = projection!.clipViewport(graphics, x, y, width, height); if (JThrowable.pending !== null) return false;
         let mapped: bool = false;
-        { let jrv_N80710: bool = false;do {
+        { let jrv_N99277: bool = false;do {
             { const jt = projection!.viewport(graphics, x, y, (<f32>(width)) / (<f32>(this.width)), (<f32>(height)) / (<f32>(this.height))); if (JThrowable.pending !== null) break; mapped = jt; }; if (JThrowable.pending !== null) break;
             if (!mapped) {
-                { jrv_N80710 = false; if (JThrowable.pending === null) JThrowable.pending = JThrowable.RETURN_SIGNAL; break; }
+                { jrv_N99277 = false; if (JThrowable.pending === null) JThrowable.pending = JThrowable.RETURN_SIGNAL; break; }
             } if (JThrowable.pending !== null) break;
             for (let i: i32 = this.layers!.getSize() - 1; (i >= 0) && JThrowable.pending === null; i--) {
                 if (!((this.layers!.getLayerAt(i) instanceof GDGameLayer))) { if (JThrowable.pending !== null) break;
@@ -96,12 +113,12 @@
                 item!.paintView(graphics, this.left, this.top, true); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
         } while (false);
-        { const jfin_N80713 = JThrowable.take();
+        { const jfin_N99280 = JThrowable.take();
             if (mapped) {
                 projection!.transform(graphics, 1.0); if (JThrowable.pending !== null) return false;
             } if (JThrowable.pending !== null) return false;
-            projection!.restoreViewport(graphics, saved, clipX, clipY, clipW, clipH); if (JThrowable.pending !== null) return false; if (JThrowable.pending === null) JThrowable.pending = jfin_N80713;
-        } if (JThrowable.pending === JThrowable.RETURN_SIGNAL) { JThrowable.pending = null; return jrv_N80710; } if (JThrowable.pending !== null) return false; }
+            projection!.restoreViewport(graphics, saved, clipX, clipY, clipW, clipH); if (JThrowable.pending !== null) return false; if (JThrowable.pending === null) JThrowable.pending = jfin_N99280;
+        } if (JThrowable.pending === JThrowable.RETURN_SIGNAL) { JThrowable.pending = null; return jrv_N99277; } if (JThrowable.pending !== null) return false; }
         return true;
     }
 }

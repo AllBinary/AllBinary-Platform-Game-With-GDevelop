@@ -64,9 +64,18 @@
 #endif
 
 
-GDGameSoundsFactory::GDGameSoundsFactory() {
+GDGameSoundsFactory::GDGameSoundsFactory() : GDGameSoundsFactory(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
-        decltype(GDGameSoundsFactory::STATIC) GDGameSoundsFactory::STATIC = new GDGameSounds();
+        
+auto GDGameSoundsFactory::javaConstruct() -> void {
+        }
+        
+GDGameSoundsFactory::GDGameSoundsFactory(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
+
+        decltype(GDGameSoundsFactory::STATIC) GDGameSoundsFactory::STATIC = (JavaTemps(), JavaNew<GDGameSounds>().get());
 
     auto GDGameSoundsFactory::getInstance() -> SoundsFactoryInterface*{
 

@@ -121,10 +121,10 @@ class GDGameGameCanvas extends AllBinaryGameCanvas {
     @override
     void updateTouch() {
         GameInfo gameInfo = this.gameLayerManager.getGameInfo();
-        if (gameInfo.getGameType() != GameTypeFactory.getInstance().BOT) {
+        if (!identical(gameInfo.getGameType(), GameTypeFactory.getInstance().BOT)) {
             BaseTouchInput nextTouchInputFactory = GDGameTouchButtonsBuilder.getInstance1(this.getSensorGameUpdateProcessor());
             if (Features.getInstance().isFeature(TouchFeatureFactory.getInstance().AUTO_HIDE_SHOW_SCREEN_BUTTONS)) {
-                if (gameInfo.getCurrentLevel() - this.getStartLevel() >= 1) {
+                if (jint(gameInfo.getCurrentLevel() - (this.getStartLevel() as int)) >= 1) {
                     nextTouchInputFactory = GDGameNeededTouchButtonsBuilder.getInstance1(this.getSensorGameUpdateProcessor());
                 }
             }
@@ -225,7 +225,7 @@ class GDGameGameCanvas extends AllBinaryGameCanvas {
         }
         this.gameLayerManager.append(PlayerGameInputGameLayer(0));
         progressCanvas.addNormalPortion(this.portion, "Ending Custom Build");
-        if (this.gameLayerManager.getGameInfo().getGameType() != GameTypeFactory.getInstance().BOT) {
+        if (!identical(this.gameLayerManager.getGameInfo().getGameType(), GameTypeFactory.getInstance().BOT)) {
         }
         super.buildGame(this.portion);
         this.getStartIntermissionInterface().setEnabled(true);
@@ -238,9 +238,9 @@ class GDGameGameCanvas extends AllBinaryGameCanvas {
     void setGameState(covariant GameState gameState) {
         super.setGameState(gameState);
         IntermissionFactory intermissionFactory = IntermissionFactory.getInstance();
-        if (this.getGameState() == this.gameStateFactory.PLAYING_GAME_STATE) {
+        if (identical(this.getGameState(), this.gameStateFactory.PLAYING_GAME_STATE)) {
             this.setMainStateProcessor(this.getProcessGameProcessor());
-        } else if (this.getGameState() == intermissionFactory.WAIT_LEVEL_INTERMISSION_GAME_STATE || this.getGameState() == intermissionFactory.SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE || this.getGameState() == intermissionFactory.SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE) {
+        } else if (identical(this.getGameState(), intermissionFactory.WAIT_LEVEL_INTERMISSION_GAME_STATE) || identical(this.getGameState(), intermissionFactory.SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE) || identical(this.getGameState(), intermissionFactory.SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE)) {
         } else {
             this.setMainStateProcessor(this.getProcessGameProcessor());
         }
@@ -270,8 +270,8 @@ class GDGameGameCanvas extends AllBinaryGameCanvas {
         this.touchPaintable.paint(graphics);
         this.screenCapture.saveFrame();
         final int halfHeight = GameTickDisplayInfoSingleton.getInstance().getLastHalfHeight();
-        graphics.drawString(this.gyroOrientationSensor.toString(), 0, halfHeight + 30 + 60, 0);
-        graphics.drawString(this.accelerometerOrientationSensor.toString(), 0, halfHeight + 30 + 75, 0);
+        graphics.drawString(jToString(this.gyroOrientationSensor), 0, jint(halfHeight + 30 + 60), 0);
+        graphics.drawString(jToString(this.accelerometerOrientationSensor), 0, jint(halfHeight + 30 + 75), 0);
         this.getTouchPaintableP().paint(graphics);
     }
     

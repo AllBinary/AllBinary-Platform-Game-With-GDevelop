@@ -43,10 +43,13 @@ typedef struct GDGameStaticInitializerFactory GDGameStaticInitializerFactory;
 struct GDGameStaticInitializerFactory {
     BasicBuildGameInitializerFactory base;
 };
+extern const JavaRefs GDGameStaticInitializerFactory_refs;
 
 
 GDGameStaticInitializerFactory* GDGameStaticInitializerFactory_new(void);
 void GDGameStaticInitializerFactory_init(GDGameStaticInitializerFactory* this);
+#define GDGameStaticInitializerFactory_new0 GDGameStaticInitializerFactory_new
+#define GDGameStaticInitializerFactory_init0 GDGameStaticInitializerFactory_init
 
 GameInitializationInterface* GDGameStaticInitializerFactory_getInstance(GDGameStaticInitializerFactory* this);
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.

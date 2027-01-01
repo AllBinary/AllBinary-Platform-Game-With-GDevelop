@@ -66,21 +66,27 @@ class GDLayer
             : public virtual Object
              {
 
-    public: std::string name = {};
+    public: using JavaTwoStep = void;
+    public: explicit GDLayer(JavaBlank javaBlank);
+        
+    public: /*final*/std::string name = {};
 
-    public: bool isVisible= false;
+    public: /*final*/bool isVisible = {};
 
-    public: bool isLightingLayer= false;
+    public: /*final*/bool isLightingLayer = {};
 
-    public: bool followBaseLayerCamera= false;
+    public: /*final*/bool followBaseLayerCamera = {};
 
-    public: BasicColor* ambientLightBasicColor = {};
+    public: /*final*/JavaFin<BasicColor*> ambientLightBasicColor = {};
 
-    public: BasicArrayList* cameraList;
+    public: /*final*/JavaFin<BasicArrayList*> cameraList = {};
 
-    public: BasicArrayList* effectsList;
+    public: /*final*/JavaFin<BasicArrayList*> effectsList = {};
 
 public: GDLayer(JSONObject* jsonObject);
+public: void javaConstruct(JSONObject* jsonObject);
+
+    private: void javaFields();
 
 };
 

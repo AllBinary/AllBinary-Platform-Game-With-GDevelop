@@ -343,7 +343,7 @@
                     (setf _end _space)))))
             (GDSettingsDialog.jm_center_4 _graphics (JR.substring _text _start _end) _center (JR.i32 (+ _y (JR.i32 (* _row (jm_getHeight_0 _font))))))
             (setf _start _end)
-            (block jbreak (loop while (and (< _start (length _text)) (eq (JR.charAt _text _start) (char-code #\ ))) do
+            (block jbreak (loop while (and (< _start (length _text)) (= (JR.charAt _text _start) (char-code #\ ))) do
                     (block jcontinue
                 (setf _start (JR.i32 (+ _start 1)))))))
                 (setf _row (JR.i32 (+ _row 1)))))))))

@@ -65,8 +65,17 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-MusicManagerFactory::MusicManagerFactory() {
+MusicManagerFactory::MusicManagerFactory() : MusicManagerFactory(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
+        
+auto MusicManagerFactory::javaConstruct() -> void {
+        }
+        
+MusicManagerFactory::MusicManagerFactory(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
+
         
     auto MusicManagerFactory::createMusicManager(BasicArrayList* list) -> MusicManager*{
 
@@ -75,8 +84,8 @@ MusicManagerFactory::MusicManagerFactory() {
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new MusicManager(
-                            Class::forType(typeid(MusicService)), list);
+                        return JavaTemps().keep(JavaNew<MusicManager>(
+                            JavaTemps().keep(Class::forType(typeid(MusicService))), list).get());
 }
 
 

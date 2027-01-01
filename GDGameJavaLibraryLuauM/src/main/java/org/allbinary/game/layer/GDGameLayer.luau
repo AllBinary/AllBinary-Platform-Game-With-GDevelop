@@ -24,23 +24,45 @@ local java_lazy, java_real = JR.java_lazy, JR.java_real
 
 local String = JR.java_lazy("java.lang.String")
 local Integer = JR.java_lazy("java.lang.Integer")
+local Long = JR.java_lazy("java.lang.Long")
+local Double = JR.java_lazy("java.lang.Double")
+local Math = JR.java_lazy("java.lang.Math")
+local System = JR.java_lazy("java.lang.System")
 local Exception = JR.java_lazy("java.lang.Exception")
 local RuntimeException = JR.java_lazy("java.lang.RuntimeException")
 local GL = java_lazy("javax.microedition.khronos.opengles.GL")
 local Graphics = java_lazy("javax.microedition.lcdui.Graphics")
+local AndroidUtil = java_lazy("org.allbinary.AndroidUtil")
+local GDPathMotion = java_lazy("org.allbinary.game.canvas.GDPathMotion")
+local GDTitleMenu = java_lazy("org.allbinary.game.canvas.GDTitleMenu")
+local GDUpgradePicker = java_lazy("org.allbinary.game.canvas.GDUpgradePicker")
+local GDGamepadTester = java_lazy("org.allbinary.game.canvas.GDGamepadTester")
+local GDWeaponHud = java_lazy("org.allbinary.game.canvas.GDWeaponHud")
+local GDCharacterSelector = java_lazy("org.allbinary.game.canvas.GDCharacterSelector")
+local GDQuestUI = java_lazy("org.allbinary.game.canvas.GDQuestUI")
+local GDGameOverDialog = java_lazy("org.allbinary.game.canvas.GDGameOverDialog")
+local GDDialogueBox = java_lazy("org.allbinary.game.canvas.GDDialogueBox")
+local GDFlashTransition = java_lazy("org.allbinary.game.canvas.GDFlashTransition")
+local GDRecolorizer = java_lazy("org.allbinary.game.canvas.GDRecolorizer")
+local GDSettingsDialog = java_lazy("org.allbinary.game.canvas.GDSettingsDialog")
+local GDShopDialog = java_lazy("org.allbinary.game.canvas.GDShopDialog")
 local NullGraphics = java_lazy("javax.microedition.lcdui.NullGraphics")
 local Animation = java_lazy("org.allbinary.animation.Animation")
 local AnimationInterfaceFactoryInterface = java_lazy("org.allbinary.animation.AnimationInterfaceFactoryInterface")
 local BasicAnimationInterfaceFactoryInterface = java_lazy("org.allbinary.animation.BasicAnimationInterfaceFactoryInterface")
 local IndexedAnimation = java_lazy("org.allbinary.animation.IndexedAnimation")
+local IndexedAnimationBehavior = java_lazy("org.allbinary.animation.IndexedAnimationBehavior")
 local NullIndexedAnimationFactory = java_lazy("org.allbinary.animation.NullIndexedAnimationFactory")
+local NullRotationAnimationFactory = java_lazy("org.allbinary.animation.NullRotationAnimationFactory")
 local RotationAnimation = java_lazy("org.allbinary.animation.RotationAnimation")
+local CustomTextBoxIndexedAnimationFactory = java_lazy("org.allbinary.animation.text.CustomTextBoxIndexedAnimationFactory")
 local TextChangeListener = require("org.allbinary.animation.text.TextChangeListener")
 local Processor = require("org.allbinary.canvas.Processor")
 local CombatBaseBehavior = java_lazy("org.allbinary.game.combat.CombatBaseBehavior")
 local DamageableBaseBehavior = java_lazy("org.allbinary.game.combat.damage.DamageableBaseBehavior")
 local GDDestroyableSimpleBehavior = java_lazy("org.allbinary.game.combat.destroy.GDDestroyableSimpleBehavior")
 local GDObject = java_lazy("org.allbinary.game.layout.GDObject")
+local GDVideoTimeline = java_lazy("org.allbinary.game.layout.GDVideoTimeline")
 local Group = java_lazy("org.allbinary.game.identification.Group")
 local MultiPlayerGameLayer = require("org.allbinary.game.multiplayer.layer.MultiPlayerGameLayer")
 local RemoteInfo = java_lazy("org.allbinary.game.multiplayer.layer.RemoteInfo")
@@ -61,9 +83,31 @@ local ViewPosition = java_lazy("org.allbinary.view.ViewPosition")
 local ViewPositionBase = java_lazy("org.allbinary.view.ViewPositionBase")
 local TextInterface = java_lazy("org.allbinary.animation.text.TextInterface")
 local BasicColorFactory = java_lazy("org.allbinary.graphics.color.BasicColorFactory")
+local GDAbilityBar = java_lazy("org.allbinary.game.layer.GDAbilityBar")
 local GDAnimationBehaviorBase = java_lazy("org.allbinary.game.layer.GDAnimationBehaviorBase")
+local GDBitmapText = java_lazy("org.allbinary.game.layer.GDBitmapText")
+local GDButtonEffect = java_lazy("org.allbinary.game.layer.GDButtonEffect")
+local GDCameraProjection = java_lazy("org.allbinary.game.layer.GDCameraProjection")
+local GDChatBubble = java_lazy("org.allbinary.game.layer.GDChatBubble")
+local GDIndividualAnimationBehavior = java_lazy("org.allbinary.game.layer.GDIndividualAnimationBehavior")
+local GDLevelSelector = java_lazy("org.allbinary.game.layer.GDLevelSelector")
+local GDLightMap = java_lazy("org.allbinary.game.layer.GDLightMap")
+local GDMarchingField = java_lazy("org.allbinary.game.layer.GDMarchingField")
+local GDMinimap = java_lazy("org.allbinary.game.layer.GDMinimap")
+local GDMutableGrid = java_lazy("org.allbinary.game.layer.GDMutableGrid")
+local GDParticleEmitter = java_lazy("org.allbinary.game.layer.GDParticleEmitter")
+local GDPrimitiveDrawing = java_lazy("org.allbinary.game.layer.GDPrimitiveDrawing")
+local GDRectanglePath = java_lazy("org.allbinary.game.layer.GDRectanglePath")
+local GDRenderView = java_lazy("org.allbinary.game.layer.GDRenderView")
+local GDRichText = java_lazy("org.allbinary.game.layer.GDRichText")
+local GDScrollView = java_lazy("org.allbinary.game.layer.GDScrollView")
+local GDSkeletalSprite = java_lazy("org.allbinary.game.layer.GDSkeletalSprite")
+local GDStrokeSurface = java_lazy("org.allbinary.game.layer.GDStrokeSurface")
 local GDThreedBehavior = java_lazy("org.allbinary.game.layer.GDThreedBehavior")
+local GDTiledScene = java_lazy("org.allbinary.game.layer.GDTiledScene")
 local GDTwodBehavior = java_lazy("org.allbinary.game.layer.GDTwodBehavior")
+local GDViewControl = java_lazy("org.allbinary.game.layer.GDViewControl")
+local GDWorldImage = java_lazy("org.allbinary.game.layer.GDWorldImage")
 local ResetAnimationBehavior = java_lazy("org.allbinary.game.layer.ResetAnimationBehavior")
 local ResetRotationAnimationBehavior = java_lazy("org.allbinary.game.layer.ResetRotationAnimationBehavior")
 local ScalableBaseProcessor = java_lazy("org.allbinary.game.layer.ScalableBaseProcessor")
@@ -81,6 +125,48 @@ local function java_exception(className, message, cause)
     function exception:getCause() return self.cause end
     function exception:printStackTrace() print(debug.traceback(tostring(self))) end
     return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
+end
+
+local function java_new_array(default, size, ...)
+    local array = {n = size}
+    if select("#", ...) > 0 then
+        for index = 1, size do array[index] = java_new_array(default, ...) end
+    else
+        for index = 1, size do array[index] = default end
+    end
+    return array
+end
+
+-- JNI element code (I, J, S, B, F, D) of a primitive array for the overload type dispatch
+local function java_typed_array(code, array)
+    array.jt = code
+    return array
+end
+
+local function java_instanceof_interface(interface, wanted, depth)
+    interface = java_real(interface)
+    if interface == wanted then return true end
+    if type(interface) ~= "table" or depth > 32 then return false end
+    local interfaces = rawget(interface, "java_interfaces")
+    if interfaces ~= nil then
+        for _, each in pairs(interfaces()) do if java_instanceof_interface(each, wanted, depth + 1) then return true end end
+    end
+    return false
+end
+
+local function java_instanceof(object, class)
+    class = java_real(class)
+    local metatable = getmetatable(object)
+    while metatable do
+        if metatable == class then return true end
+        local interfaces = rawget(metatable, "java_interfaces")
+        if interfaces ~= nil then
+            for _, each in pairs(interfaces()) do if java_instanceof_interface(each, class, 0) then return true end end
+        end
+        local parent = getmetatable(metatable)
+        metatable = parent and java_real(parent.__index)
+    end
+    return false
 end
 
 -- Sub interfaces: the interface tables a class implements (java_interfaces) and the interfaces they extend
@@ -243,6 +329,8 @@ local function java_int(value)
     return math.tointeger(math.floor(value))
 end
 
+local luau_idiv, luau_ldiv, luau_irem, luau_imul = JR.idiv, JR.ldiv, JR.irem, JR.imul
+
 -- class table GDGameLayer is declared before the requires
 GDGameLayer.__index = GDGameLayer
 GDGameLayer.className = "GDGameLayer"
@@ -323,8 +411,7 @@ MoveAndUpdateProcessor = {}
     end
     java_overload(MoveAndUpdateProcessor, "processt", 1, function(java_a1) return true and type(java_a1) == "number" end, "LONG:")
 
---    private float lastScaleY = 1;
-    GDTextChangeListener = {}
+GDTextChangeListener = {}
     GDTextChangeListener.__index = GDTextChangeListener
     GDTextChangeListener.className = "GDTextChangeListener"
     GDTextChangeListener.javaClassName = "org.allbinary.game.layer.GDGameLayer$GDTextChangeListener"
@@ -356,7 +443,9 @@ MoveAndUpdateProcessor = {}
     
 
     function GDTextChangeListener:onMeasure()
-            self.gameLayer_pGDTextChangeListener:onMeasure()
+            if not (self.gameLayer_pGDTextChangeListener.centeredTextBox_pGDGameLayer) then
+                self.gameLayer_pGDTextChangeListener:onMeasure()
+            end
     end
     java_overload(GDTextChangeListener, "onMeasure", 0, nil, "")
 
@@ -366,7 +455,7 @@ function GDGameLayer:_init_fields()
     self.frameUtil = FrameUtil.getInstance()
     self.scaleFactorFactory_pGDGameLayer = ScaleFactorFactory.getInstance()
     self.SCALE_FACTOR = self.scaleFactorFactory_pGDGameLayer.DEFAULT_SCALE_FACTOR
-    self.SCALE_FACTOR2 = self.SCALE_FACTOR * 2
+    self.SCALE_FACTOR2 = (((self.SCALE_FACTOR * 2) + 2147483648) % 4294967296 - 2147483648)
     self.quarterWidth = (JR.arshift(self:getHalfWidth(), 1)) - 1
     self.quarterHeight = (JR.arshift(self:getHalfHeight(), 1)) - 1
     if self.combatBaseBehaviorP == nil then self.combatBaseBehaviorP = nil end
@@ -382,14 +471,467 @@ function GDGameLayer:_init_fields()
     if self.behaviorList == nil then self.behaviorList = nil end
     if self.rectangleArrayOfArrays == nil then self.rectangleArrayOfArrays = nil end
     self.linkedGDGameLayerList = BasicArrayListD.new()
+    self.tileSurfaces = GDGameLayer.NO_TILE_SURFACES
+    self.spriteMask_pGDGameLayer = self
+    if self.maskSource_pGDGameLayer == nil then self.maskSource_pGDGameLayer = false end
+    if self.assignment_pGDGameLayer == nil then self.assignment_pGDGameLayer = 0 end
+    if self.maskAssignment_pGDGameLayer == nil then self.maskAssignment_pGDGameLayer = 0 end
+    self.bitmapText = GDBitmapText.EMPTY
+    self.rectanglePath = GDRectanglePath.EMPTY
+    self.strokeSurface = GDStrokeSurface.EMPTY
+    self.abilities = GDAbilityBar.EMPTY
+    if self.score_f_pGDGameLayer == nil then self.score_f_pGDGameLayer = 0.0 end
+    self.viewControl = GDViewControl.EMPTY
+    self.field = GDMarchingField.EMPTY
+    self.fieldMask = GDMarchingField.EMPTY
+    if self.barMaximum_pGDGameLayer == nil then self.barMaximum_pGDGameLayer = 0 end
+    if self.barValue_f_pGDGameLayer == nil then self.barValue_f_pGDGameLayer = 0.0 end
+    self.scrollView = GDScrollView.EMPTY
+    self.buttonEffect = GDButtonEffect.EMPTY
+    self.styledText_pGDGameLayer = GDRichText.NONE
+    self.pathOverlay = GDPathMotion.EMPTY
+    self.emitters = GDGameLayer.NO_EMITTERS
+    if self.tiledImage == nil then self.tiledImage = false end
+    if self.mirrored_pGDGameLayer == nil then self.mirrored_pGDGameLayer = false end
+    if self.unitWidth_pGDGameLayer == nil then self.unitWidth_pGDGameLayer = 0 end
+    if self.fullWidth_pGDGameLayer == nil then self.fullWidth_pGDGameLayer = 0 end
+    self.panelMargins_pGDGameLayer = java_typed_array("I", java_new_array(0, 0))
+    if self.panelTiled_pGDGameLayer == nil then self.panelTiled_pGDGameLayer = false end
+    if self.textureOffsetX == nil then self.textureOffsetX = 0.0 end
+    if self.textureOffsetY == nil then self.textureOffsetY = 0.0 end
+    self.worldImage = GDGameLayer.NO_WORLD_IMAGE
+    self.recolorizer = GDRecolorizer.EMPTY
+    self.skeleton = GDSkeletalSprite.EMPTY
+    self.tiledScene = GDTiledScene.EMPTY
+    self.grid = GDMutableGrid.EMPTY
+    if self.pathFrame_f_pGDGameLayer == nil then self.pathFrame_f_pGDGameLayer = false end
+    if self.pathOriginX_pGDGameLayer == nil then self.pathOriginX_pGDGameLayer = 0.0 end
+    if self.pathOriginY_pGDGameLayer == nil then self.pathOriginY_pGDGameLayer = 0.0 end
+    if self.hasPathBox_f_pGDGameLayer == nil then self.hasPathBox_f_pGDGameLayer = false end
+    if self.pathLeft_pGDGameLayer == nil then self.pathLeft_pGDGameLayer = 0.0 end
+    if self.pathTop_pGDGameLayer == nil then self.pathTop_pGDGameLayer = 0.0 end
+    if self.pathRight_pGDGameLayer == nil then self.pathRight_pGDGameLayer = 0.0 end
+    if self.pathBottom_pGDGameLayer == nil then self.pathBottom_pGDGameLayer = 0.0 end
+    if self.sliderAngle_pGDGameLayer == nil then self.sliderAngle_pGDGameLayer = 0 end
+    if self.viewOriginX == nil then self.viewOriginX = 0 end
+    self.renderView = GDRenderView.EMPTY
+    self.lightMap = GDLightMap.NONE
+    self.selector = GDLevelSelector.NONE
+    self.minimap = GDMinimap.NONE
+    self.chatBubble = GDChatBubble.NONE
+    if self.viewOriginY == nil then self.viewOriginY = 0 end
+    self.viewZoom = 1.0
+    if self.spriteRasterWidth_pGDGameLayer == nil then self.spriteRasterWidth_pGDGameLayer = 0 end
+    if self.spriteRasterHeight_pGDGameLayer == nil then self.spriteRasterHeight_pGDGameLayer = 0 end
+    if self.projectWidth_pGDGameLayer == nil then self.projectWidth_pGDGameLayer = false end
+    self.titleMenu = GDTitleMenu.EMPTY
+    self.upgradePicker = GDUpgradePicker.EMPTY
+    self.gamepadTester = GDGamepadTester.NONE
+    self.weaponHud = GDWeaponHud.EMPTY
+    self.characterSelector = GDCharacterSelector.EMPTY
+    self.questPanel = GDQuestUI.Panel.EMPTY
+    self.gameOverDialog = GDGameOverDialog.EMPTY
+    self.dialogueBox = GDDialogueBox.EMPTY
+    self.transition = GDFlashTransition.NONE
+    self.dialog = GDSettingsDialog.EMPTY
+    self.shop = GDShopDialog.EMPTY
+    self.floatingLabel = ""
+    self.sceneLayerVisible = true
     if self.gdObject == nil then self.gdObject = nil end
     if self.primitiveDrawing == nil then self.primitiveDrawing = nil end
     self.scalableProcessor = ScalableBaseProcessor.getInstance()
     self.moveProcessor = MoveProcessor.newEnclosed(self, self)
     self.processor = self.moveProcessor
     self.velocityBehavior = DragVelocityBehavior.instance_f
+    if self.centeredTextBox_pGDGameLayer == nil then self.centeredTextBox_pGDGameLayer = false end
     self.textChangeListener_pGDGameLayer = GDTextChangeListener.newEnclosed(self, self)
+    if self.placementX_pGDGameLayer == nil then self.placementX_pGDGameLayer = 0 end
+    if self.placementY_pGDGameLayer == nil then self.placementY_pGDGameLayer = 0 end
+    if self.hasPlacement_pGDGameLayer == nil then self.hasPlacement_pGDGameLayer = false end
+    self.timedAnimation_pGDGameLayer = -(1)
+    if self.animationPaused == nil then self.animationPaused = false end
+    if self.pausedFrame_pGDGameLayer == nil then self.pausedFrame_pGDGameLayer = 0 end
+    if self.singleFrameElapsed_pGDGameLayer == nil then self.singleFrameElapsed_pGDGameLayer = 0 end
+    if self.singleFrameDuration_pGDGameLayer == nil then self.singleFrameDuration_pGDGameLayer = 0 end
+    if self.textEntryActive == nil then self.textEntryActive = false end
+    self.textEntryValue = ""
 end
+
+
+function GDGameLayer:clipToSprite(source, anchorX, anchorY)
+        if rawequal(source, self) then
+            return
+        end
+        self.spriteMask_pGDGameLayer = source
+        self.maskAssignment_pGDGameLayer = source.assignment_pGDGameLayer
+        source.maskSource_pGDGameLayer = true
+        source.gdObject.maskAnchorX = anchorX
+        source.gdObject.maskAnchorY = anchorY
+end
+java_overload(GDGameLayer, "clipToSprite", 3, function(java_a1, java_a2, java_a3) return true and (java_a1 == nil or java_is(java_a1, "GDGameLayer")) and type(java_a2) == "number" and type(java_a3) == "number" end, "ClassOrInterfaceType:GDGameLayer,DOUBLE:,DOUBLE:")
+
+
+function GDGameLayer:initPathDrawing_j4(absolute, fill, outline, thickness)
+        self:initPathDrawing(absolute, fill, outline, thickness, true)
+end
+
+
+function GDGameLayer:initPathDrawing_j5(absolute, fill, outline, thickness, clearBetweenFrames)
+        local drawing = GDPrimitiveDrawing.new()
+        drawing.clearBetweenFrames = clearBetweenFrames
+        drawing.absolute = absolute
+        drawing:color(true, fill)
+        drawing:color(false, outline)
+        drawing.outlineSize = thickness
+        self.primitiveDrawing = drawing
+end
+function GDGameLayer:initPathDrawing(...)
+    local count = select("#", ...)
+    if count == 4 then return self:initPathDrawing_j4(...) end
+    if count == 5 then return self:initPathDrawing_j5(...) end
+    local parent = getmetatable(GDGameLayer).__index
+    if parent.initPathDrawing then return parent.initPathDrawing(self, ...) end
+    error("No method initPathDrawing takes " .. count .. " arguments")
+end
+GDGameLayer.initPathDrawing__jdispatcher = GDGameLayer.initPathDrawing
+
+
+function GDGameLayer:initRectanglePath(width, height, horizontal, vertical, clockwise, corner, easing)
+        self.rectanglePath = GDRectanglePath.new(self, width, height, horizontal, vertical, clockwise, corner, easing)
+end
+java_overload(GDGameLayer, "initRectanglePath", 7, function(java_a1, java_a2, java_a3, java_a4, java_a5, java_a6, java_a7) return true and type(java_a1) == "number" and type(java_a2) == "number" and type(java_a3) == "number" and type(java_a4) == "number" and type(java_a5) == "boolean" and (java_a6 == nil or type(java_a6) == "string") and (java_a7 == nil or type(java_a7) == "string") end, "DOUBLE:,DOUBLE:,DOUBLE:,DOUBLE:,BOOLEAN:,ClassOrInterfaceType:String,ClassOrInterfaceType:String")
+
+
+-- throws Exception
+function GDGameLayer.rectangleCoordinate(owners, property)
+        if owners:size() == 0 then
+            return 0
+        end
+        local owner = owners:get(0)
+        return JR.toint(math.floor(owner.rectanglePath:value(property) + 0.5))
+end
+
+
+-- throws Exception
+function GDGameLayer:initAbilityBar(atlas, names, width, height, x, y, size, spacing, vertical, keys)
+        self.abilities = GDAbilityBar.new(atlas, names, width, height, x, y, size, spacing, vertical, keys)
+        self.gdObject:updateSize(width, height)
+        self:setWidth(width)
+        self:setHeight(height)
+end
+java_overload(GDGameLayer, "initAbilityBar", 10, function(java_a1, java_a2, java_a3, java_a4, java_a5, java_a6, java_a7, java_a8, java_a9, java_a10) return true and (java_a1 == nil or type(java_a1) == "string") and (java_a2 == nil or type(java_a2) == "string") and type(java_a3) == "number" and type(java_a4) == "number" and type(java_a5) == "number" and type(java_a6) == "number" and type(java_a7) == "number" and type(java_a8) == "number" and type(java_a9) == "boolean" and type(java_a10) == "boolean" end, "ClassOrInterfaceType:String,ClassOrInterfaceType:String,INT:,INT:,INT:,INT:,INT:,INT:,BOOLEAN:,BOOLEAN:")
+
+
+function GDGameLayer:control()
+        if rawequal(self.viewControl, GDViewControl.EMPTY) then
+            self.viewControl = GDViewControl.new()
+        end
+        return self.viewControl
+end
+java_overload(GDGameLayer, "control", 0, nil, "")
+
+
+function GDGameLayer:initField(width, height, cellWidth, cellHeight)
+        self.field = GDMarchingField.new(width, height, cellWidth, cellHeight)
+end
+java_overload(GDGameLayer, "initField", 4, function(java_a1, java_a2, java_a3, java_a4) return true and type(java_a1) == "number" and type(java_a2) == "number" and type(java_a3) == "number" and type(java_a4) == "number" end, "INT:,INT:,INT:,INT:")
+
+
+-- throws Exception
+function GDGameLayer:initResourceBar(maximum, value)
+        self.barMaximum_pGDGameLayer = maximum
+        self:setBarValue(value)
+end
+java_overload(GDGameLayer, "initResourceBar", 2, function(java_a1, java_a2) return true and type(java_a1) == "number" and type(java_a2) == "number" end, "INT:,DOUBLE:")
+
+
+function GDGameLayer:barValue()
+        return self.barValue_f_pGDGameLayer
+end
+java_overload(GDGameLayer, "barValue", 0, nil, "")
+
+
+-- throws Exception
+function GDGameLayer:setBarValue(value)
+        self.barValue_f_pGDGameLayer = math.max(0, math.min(value, self.barMaximum_pGDGameLayer))
+        local frame = JR.toint(math.floor(self.barValue_f_pGDGameLayer + 0.5))
+        if self.gdObject:setAnimationByIndex(frame) then
+            self:resetAnimation()
+        end
+end
+java_overload(GDGameLayer, "setBarValue", 1, function(java_a1) return true and type(java_a1) == "number" end, "DOUBLE:")
+
+
+function GDGameLayer:score()
+        return self.score_f_pGDGameLayer
+end
+java_overload(GDGameLayer, "score", 0, nil, "")
+
+
+function GDGameLayer:setScore(value)
+        self.score_f_pGDGameLayer = value
+        self.bitmapText:setText("@" .. JR.to_string(((function() if value == (JR.d2l(value) + 0.0) then return tostring(JR.d2l(value)) else return tostring(value) end end)())))
+end
+java_overload(GDGameLayer, "setScore", 1, function(java_a1) return true and type(java_a1) == "number" end, "DOUBLE:")
+
+
+-- throws Exception
+function GDGameLayer:initScore(asset, metrics, width, height, rgb, value)
+        self:initBitmapText(asset, metrics, 1.0, 0, 0xffffff, "")
+        self.bitmapText:colorGlyphs("0123456789-.", rgb)
+        self.gdObject:updateSize(width, height)
+        self:setWidth(width)
+        self:setHeight(height)
+        self:setScore(value)
+end
+java_overload(GDGameLayer, "initScore", 6, function(java_a1, java_a2, java_a3, java_a4, java_a5, java_a6) return true and (java_a1 == nil or type(java_a1) == "string") and (java_a2 == nil or type(java_a2) == "string") and type(java_a3) == "number" and type(java_a4) == "number" and type(java_a5) == "number" and type(java_a6) == "number" end, "ClassOrInterfaceType:String,ClassOrInterfaceType:String,INT:,INT:,INT:,DOUBLE:")
+
+
+-- throws Exception
+function GDGameLayer:initScrollView(asset, width, height, track, thumb)
+        self.scrollView = GDScrollView.new(asset, width, height, track, thumb)
+        self.gdObject:updateSize(width, height)
+        self:setWidth(width)
+        self:setHeight(height)
+end
+java_overload(GDGameLayer, "initScrollView", 5, function(java_a1, java_a2, java_a3, java_a4, java_a5) return true and (java_a1 == nil or type(java_a1) == "string") and type(java_a2) == "number" and type(java_a3) == "number" and type(java_a4) == "number" and type(java_a5) == "number" end, "ClassOrInterfaceType:String,INT:,INT:,INT:,INT:")
+
+
+function GDGameLayer:textStyle()
+        if rawequal(self.styledText_pGDGameLayer, GDRichText.NONE) then
+            self.styledText_pGDGameLayer = GDRichText.new()
+        end
+        return self.styledText_pGDGameLayer
+end
+java_overload(GDGameLayer, "textStyle", 0, nil, "")
+
+
+function GDGameLayer:setTextGeometry(width, height)
+        self.gdObject:updateSize(width, height)
+        self:setWidth(width)
+        self:setHeight(height)
+end
+java_overload(GDGameLayer, "setTextGeometry", 2, function(java_a1, java_a2) return true and type(java_a1) == "number" and type(java_a2) == "number" end, "INT:,INT:")
+
+
+-- throws Exception
+function GDGameLayer:initBitmapText(image, metrics, scale, wrap, tint, initial)
+        if rawequal(self.bitmapText, GDBitmapText.EMPTY) then
+            self.bitmapText = GDBitmapText.new(image, metrics, scale, wrap, tint, initial)
+        end
+end
+java_overload(GDGameLayer, "initBitmapText", 6, function(java_a1, java_a2, java_a3, java_a4, java_a5, java_a6) return true and (java_a1 == nil or type(java_a1) == "string") and (java_a2 == nil or type(java_a2) == "string") and type(java_a3) == "number" and type(java_a4) == "number" and type(java_a5) == "number" and (java_a6 == nil or type(java_a6) == "string") end, "ClassOrInterfaceType:String,ClassOrInterfaceType:String,DOUBLE:,INT:,INT:,ClassOrInterfaceType:String")
+
+
+-- throws Exception
+function GDGameLayer:reflect(source, x, y, opacity)
+        self.mirrored_pGDGameLayer = true
+        local original = source.gdObject
+        self.gdObject.zOrder = (((original.zOrder - 1) + 2147483648) % 4294967296 - 2147483648)
+        self:setPosition(x, y, self.gdObject.zOrder)
+        self.gdObject.opacity = math.max(0, math.min(255, opacity))
+        self.gdObject.scaleX = original.scaleX
+        if original.animation < (self.initIndexedAnimationInterfaceArrayP.n or #self.initIndexedAnimationInterfaceArrayP) then
+            self.gdObject.animation = original.animation
+            self.initIndexedAnimationInterfaceArrayP[original.animation + 1]:setFrame(source.initIndexedAnimationInterfaceArrayP[original.animation + 1]:getFrame())
+        end
+        self.gdObject:setAngle((JR.band(-(original:Angle()) + 0x8000, 0xFFFF) - 0x8000), self)
+        self:updateGDObject(0)
+end
+java_overload(GDGameLayer, "reflect", 4, function(java_a1, java_a2, java_a3, java_a4) return true and (java_a1 == nil or java_is(java_a1, "GDGameLayer")) and type(java_a2) == "number" and type(java_a3) == "number" and type(java_a4) == "number" end, "ClassOrInterfaceType:GDGameLayer,INT:,INT:,INT:")
+
+
+function GDGameLayer:configureUnits(unitWidth, width, height)
+        if self.unitWidth_pGDGameLayer == 0 then
+            self.unitWidth_pGDGameLayer = unitWidth
+            self.fullWidth_pGDGameLayer = width
+            self.gdObject:updateSize(width, height)
+        end
+end
+java_overload(GDGameLayer, "configureUnits", 3, function(java_a1, java_a2, java_a3) return true and type(java_a1) == "number" and type(java_a2) == "number" and type(java_a3) == "number" end, "INT:,INT:,INT:")
+
+
+function GDGameLayer:setUnits(value)
+        if self.unitWidth_pGDGameLayer > 0 then
+            self.gdObject:updateSize(JR.toint(math.max(0, math.min(self.fullWidth_pGDGameLayer, value * (self.unitWidth_pGDGameLayer + 0.0)))), self.gdObject.height)
+        end
+end
+java_overload(GDGameLayer, "setUnits", 1, function(java_a1) return true and type(java_a1) == "number" end, "DOUBLE:")
+
+
+function GDGameLayer:configurePanel(left, top, right, bottom, tiled)
+        if (self.panelMargins_pGDGameLayer.n or #self.panelMargins_pGDGameLayer) == 0 then
+            self.panelMargins_pGDGameLayer = {jt = "I", left, top, right, bottom}
+            self.panelTiled_pGDGameLayer = tiled
+        end
+end
+java_overload(GDGameLayer, "configurePanel", 5, function(java_a1, java_a2, java_a3, java_a4, java_a5) return true and type(java_a1) == "number" and type(java_a2) == "number" and type(java_a3) == "number" and type(java_a4) == "number" and type(java_a5) == "boolean" end, "INT:,INT:,INT:,INT:,BOOLEAN:")
+
+
+-- throws Exception
+function GDGameLayer:initGrid(image, atlas, columns, rows, size, cells, solid)
+        self.worldImage = {GDWorldImage.new(image)}
+        self.grid = GDMutableGrid.new(self, atlas, columns, rows, size, cells, solid)
+end
+java_overload(GDGameLayer, "initGrid", 7, function(java_a1, java_a2, java_a3, java_a4, java_a5, java_a6, java_a7) return true and (java_a1 == nil or type(java_a1) == "string") and (java_a2 == nil or type(java_a2) == "string") and type(java_a3) == "number" and type(java_a4) == "number" and type(java_a5) == "number" and (java_a6 == nil or type(java_a6) == "string") and (java_a7 == nil or type(java_a7) == "string") end, "ClassOrInterfaceType:String,ClassOrInterfaceType:String,INT:,INT:,INT:,ClassOrInterfaceType:String,ClassOrInterfaceType:String")
+
+
+-- throws Exception
+function GDGameLayer:initTiledScene(image, map, mode, index, fps, speed)
+        self.worldImage = {GDWorldImage.new(image)}
+        self.tiledScene = GDTiledScene.new(map, mode, index, fps, speed)
+end
+java_overload(GDGameLayer, "initTiledScene", 6, function(java_a1, java_a2, java_a3, java_a4, java_a5, java_a6) return true and (java_a1 == nil or type(java_a1) == "string") and (java_a2 == nil or type(java_a2) == "string") and (java_a3 == nil or type(java_a3) == "string") and type(java_a4) == "number" and type(java_a5) == "number" and type(java_a6) == "number" end, "ClassOrInterfaceType:String,ClassOrInterfaceType:String,ClassOrInterfaceType:String,INT:,DOUBLE:,DOUBLE:")
+
+
+function GDGameLayer:pathBox(x1, y1, x2, y2)
+        local sx = math.abs(self.gdObject.scaleX)
+        local sy = math.abs(self.gdObject.scaleY)
+        self.pathLeft_pGDGameLayer = (math.min(x1, x2) - self.pathOriginX_pGDGameLayer) * sx
+        self.pathTop_pGDGameLayer = (math.min(y1, y2) - self.pathOriginY_pGDGameLayer) * sy
+        self.pathRight_pGDGameLayer = (math.max(x1, x2) - self.pathOriginX_pGDGameLayer) * sx
+        self.pathBottom_pGDGameLayer = (math.max(y1, y2) - self.pathOriginY_pGDGameLayer) * sy
+        self.hasPathBox_f_pGDGameLayer = true
+end
+java_overload(GDGameLayer, "pathBox", 4, function(java_a1, java_a2, java_a3, java_a4) return true and type(java_a1) == "number" and type(java_a2) == "number" and type(java_a3) == "number" and type(java_a4) == "number" end, "INT:,INT:,INT:,INT:")
+
+
+function GDGameLayer:hasPathBox()
+        return self.hasPathBox_f_pGDGameLayer and self.gdObject:Angle() == 0
+end
+java_overload(GDGameLayer, "hasPathBox", 0, nil, "")
+
+
+function GDGameLayer:pathContact(other)
+        return (self:getXP() + 0.0) + self.pathRight_pGDGameLayer >= JR.add(other:getXP(), other.pathLeft_pGDGameLayer) and JR.add(other:getXP(), other.pathRight_pGDGameLayer) >= (self:getXP() + 0.0) + self.pathLeft_pGDGameLayer and (self:getYP() + 0.0) + self.pathBottom_pGDGameLayer >= JR.add(other:getYP(), other.pathTop_pGDGameLayer) and JR.add(other:getYP(), other.pathBottom_pGDGameLayer) >= (self:getYP() + 0.0) + self.pathTop_pGDGameLayer
+end
+java_overload(GDGameLayer, "pathContact", 1, function(java_a1) return true and (java_a1 == nil or java_is(java_a1, "GDGameLayer")) end, "ClassOrInterfaceType:GDGameLayer")
+
+
+function GDGameLayer:hasPathOrigin()
+        return self.pathFrame_f_pGDGameLayer and (self.pathOriginX_pGDGameLayer ~= 0.0 or self.pathOriginY_pGDGameLayer ~= 0.0)
+end
+java_overload(GDGameLayer, "hasPathOrigin", 0, nil, "")
+
+
+function GDGameLayer:spriteOriginX()
+        return JR.toint(math.floor(self.pathOriginX_pGDGameLayer * math.abs(self.gdObject.scaleX) + 0.5))
+end
+java_overload(GDGameLayer, "spriteOriginX", 0, nil, "")
+
+
+function GDGameLayer:spriteOriginY()
+        return JR.toint(math.floor(self.pathOriginY_pGDGameLayer * math.abs(self.gdObject.scaleY) + 0.5))
+end
+java_overload(GDGameLayer, "spriteOriginY", 0, nil, "")
+
+
+function GDGameLayer:pathContains(x, y)
+        local sx = math.abs(self.gdObject.scaleX)
+        local sy = math.abs(self.gdObject.scaleY)
+        local dx = ((((x - self:getXP()) + 2147483648) % 4294967296 - 2147483648) + 0.0) + self.pathOriginX_pGDGameLayer * sx
+        local dy = ((((y - self:getYP()) + 2147483648) % 4294967296 - 2147483648) + 0.0) + self.pathOriginY_pGDGameLayer * sy
+        return dx >= 0.0 and dx < (self.gdObject.width + 0.0) * sx and dy >= 0.0 and dy < (self.gdObject.height + 0.0) * sy
+end
+java_overload(GDGameLayer, "pathContains", 2, function(java_a1, java_a2) return true and type(java_a1) == "number" and type(java_a2) == "number" end, "INT:,INT:")
+
+
+function GDGameLayer:pathFrame(frame, originX, originY)
+        self.hasPathBox_f_pGDGameLayer = false
+        self.worldImage = frame
+        self.pathFrame_f_pGDGameLayer = true
+        self.pathOriginX_pGDGameLayer = originX
+        self.pathOriginY_pGDGameLayer = originY
+end
+java_overload(GDGameLayer, "pathFrame", 3, function(java_a1, java_a2, java_a3) return true and (java_a1 == nil or (type(java_a1) == "table" and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == "table"))) and type(java_a2) == "number" and type(java_a3) == "number" end, "ArrayType:[ClassOrInterfaceType:GDWorldImage,DOUBLE:,DOUBLE:")
+
+
+function GDGameLayer:setSliderAngle(angle)
+        self.sliderAngle_pGDGameLayer = (function() if GDCameraProjection.getInstance():supportsSliderRotation() then return angle else return 0 end end)()
+end
+java_overload(GDGameLayer, "setSliderAngle", 1, function(java_a1) return true and type(java_a1) == "number" end, "INT:")
+
+
+function GDGameLayer:sliderCoordinate(x, y, horizontal)
+        if self.sliderAngle_pGDGameLayer == 0 then
+            return (function() if horizontal then return x else return y end end)()
+        end
+        local centerX = (((((self:getXP() + self:getX2()) + 2147483648) % 4294967296 - 2147483648)) + 0.0) * 0.5
+        local centerY = (((((self:getYP() + self:getY2()) + 2147483648) % 4294967296 - 2147483648)) + 0.0) * 0.5
+        local angle = math.rad(self.sliderAngle_pGDGameLayer)
+        local dx = (x + 0.0) - centerX
+        local dy = (y + 0.0) - centerY
+        return JR.toint(math.floor((function() if horizontal then return centerX + dx * math.cos(angle) + dy * math.sin(angle) else return centerY - dx * math.sin(angle) + dy * math.cos(angle) end end)() + 0.5))
+end
+java_overload(GDGameLayer, "sliderCoordinate", 3, function(java_a1, java_a2, java_a3) return true and type(java_a1) == "number" and type(java_a2) == "number" and type(java_a3) == "boolean" end, "INT:,INT:,BOOLEAN:")
+
+
+-- throws Exception
+function GDGameLayer:initSelector(resource, total, unlocked, showStars, positions)
+        if rawequal(self.selector, GDLevelSelector.NONE) then
+            self.selector = GDLevelSelector.new(resource, total, unlocked, showStars, positions)
+        end
+end
+java_overload(GDGameLayer, "initSelector", 5, function(java_a1, java_a2, java_a3, java_a4, java_a5) return true and (java_a1 == nil or type(java_a1) == "string") and type(java_a2) == "number" and type(java_a3) == "number" and type(java_a4) == "boolean" and (java_a5 == nil or (type(java_a5) == "table" and getmetatable(java_a5) == nil and (java_a5.jt == nil or java_a5.jt == "I") and (java_a5[1] == nil or math.type(java_a5[1]) == "integer"))) end, "ClassOrInterfaceType:String,INT:,INT:,BOOLEAN:,ArrayType:[INT:")
+
+
+function GDGameLayer:beginMap(follow, round, rotate, padding, range, speed, left, top, areaWidth, areaHeight, shiftX, shiftY, elapsed)
+        if rawequal(self.minimap, GDMinimap.NONE) then
+            self.minimap = GDMinimap.new()
+        end
+        self.minimap:begin(self, follow, round, rotate, padding, range, speed, left, top, areaWidth, areaHeight, shiftX, shiftY, elapsed)
+end
+java_overload(GDGameLayer, "beginMap", 13, function(java_a1, java_a2, java_a3, java_a4, java_a5, java_a6, java_a7, java_a8, java_a9, java_a10, java_a11, java_a12, java_a13) return true and type(java_a1) == "boolean" and type(java_a2) == "boolean" and type(java_a3) == "boolean" and type(java_a4) == "number" and type(java_a5) == "number" and type(java_a6) == "number" and type(java_a7) == "number" and type(java_a8) == "number" and type(java_a9) == "number" and type(java_a10) == "number" and type(java_a11) == "number" and type(java_a12) == "number" and type(java_a13) == "number" end, "BOOLEAN:,BOOLEAN:,BOOLEAN:,DOUBLE:,DOUBLE:,DOUBLE:,DOUBLE:,DOUBLE:,DOUBLE:,DOUBLE:,INT:,INT:,LONG:")
+
+
+function GDGameLayer:configureCharacterSelector(labels, bounds, animations)
+        self.gdObject:updateSize(bounds[1], bounds[2])
+        self:updateSize()
+        self.characterSelector = GDCharacterSelector.new(labels, bounds, animations)
+end
+java_overload(GDGameLayer, "configureCharacterSelector", 3, function(java_a1, java_a2, java_a3) return true and (java_a1 == nil or (type(java_a1) == "table" and getmetatable(java_a1) == nil and java_a1.jt == nil and (java_a1[1] == nil or type(java_a1[1]) == "string"))) and (java_a2 == nil or (type(java_a2) == "table" and getmetatable(java_a2) == nil and (java_a2.jt == nil or java_a2.jt == "I") and (java_a2[1] == nil or math.type(java_a2[1]) == "integer"))) and (java_a3 == nil or (type(java_a3) == "table" and getmetatable(java_a3) == nil and java_a3.jt == nil and (java_a3[1] == nil or type(java_a3[1]) == "table"))) end, "ArrayType:[ClassOrInterfaceType:String,ArrayType:[INT:,ArrayType:[ArrayType:")
+
+
+function GDGameLayer:configureWeaponHud(width, height, hotkeys)
+        self.gdObject.width = width
+        self.gdObject.height = height
+        self.weaponHud = GDWeaponHud.new(width, height, hotkeys)
+end
+java_overload(GDGameLayer, "configureWeaponHud", 3, function(java_a1, java_a2, java_a3) return true and type(java_a1) == "number" and type(java_a2) == "number" and type(java_a3) == "boolean" end, "INT:,INT:,BOOLEAN:")
+
+
+function GDGameLayer:configureUpgradePicker(title, subtitle, rerollText, rerolls, spacing, pause, darken, escape)
+        self.upgradePicker = GDUpgradePicker.new(title, subtitle, rerollText, rerolls, spacing, pause, darken, escape)
+end
+java_overload(GDGameLayer, "configureUpgradePicker", 8, function(java_a1, java_a2, java_a3, java_a4, java_a5, java_a6, java_a7, java_a8) return true and (java_a1 == nil or type(java_a1) == "string") and (java_a2 == nil or type(java_a2) == "string") and (java_a3 == nil or type(java_a3) == "string") and type(java_a4) == "number" and type(java_a5) == "number" and type(java_a6) == "boolean" and type(java_a7) == "boolean" and type(java_a8) == "boolean" end, "ClassOrInterfaceType:String,ClassOrInterfaceType:String,ClassOrInterfaceType:String,INT:,INT:,BOOLEAN:,BOOLEAN:,BOOLEAN:")
+
+
+function GDGameLayer:configureCenteredText(width, height)
+        self.centeredTextBox_pGDGameLayer = true
+        self.gdObject.width = width
+        self.gdObject.height = height
+        self:updateSize()
+end
+java_overload(GDGameLayer, "configureCenteredText", 2, function(java_a1, java_a2) return true and type(java_a1) == "number" and type(java_a2) == "number" end, "INT:,INT:")
+
+
+function GDGameLayer:hitTop()
+        return (((self:getYP() - ((function() if self.centeredTextBox_pGDGameLayer then return luau_idiv(self.gdObject.height, 2) else return 0 end end)())) + 2147483648) % 4294967296 - 2147483648)
+end
+java_overload(GDGameLayer, "hitTop", 0, nil, "")
+
+
+function GDGameLayer:hitBottom()
+        return (((self:getY2() - ((function() if self.centeredTextBox_pGDGameLayer then return luau_idiv(self.gdObject.height, 2) else return 0 end end)())) + 2147483648) % 4294967296 - 2147483648)
+end
+java_overload(GDGameLayer, "hitBottom", 0, nil, "")
+
+
+-- throws Exception
+function GDGameLayer:configureTextBackdrop(resource)
+        GDCameraProjection.getInstance():textBackdrop(self, resource)
+end
+java_overload(GDGameLayer, "configureTextBackdrop", 1, function(java_a1) return true and (java_a1 == nil or type(java_a1) == "string") end, "ClassOrInterfaceType:String")
 
 
 function GDGameLayer._jinit(self, primitiveDrawing, gameLayerList, gameLayerDestroyedList, behaviorList, velocityInterface, remoteInfo, groupInterface, gdName, animationInterfaceFactoryInterfaceArray, proceduralAnimationInterfaceFactoryInterfaceArray, layerInfo, rectangleArrayOfArrays, viewPosition, gdObject, animationBehavior, rotationAdjustment)
@@ -401,23 +943,44 @@ function GDGameLayer._jinit(self, primitiveDrawing, gameLayerList, gameLayerDest
         self.gameLayerDestroyedList = gameLayerDestroyedList
         self.behaviorList = behaviorList
         self.gdObject = gdObject
+        self.animationPaused = false
+        self.projectWidth_pGDGameLayer = false
         self.velocityInterface = velocityInterface
         self:initPositionXYZ(self.gdObject.xP, self.gdObject.yP, self.gdObject.zOrder)
         self:initPosition()
-        local size = (animationInterfaceFactoryInterfaceArray.n or #animationInterfaceFactoryInterfaceArray)
+        self.worldImage = gdObject.sharedFrame
+        local factories = (function() if (self.worldImage.n or #self.worldImage) == 0 then return animationInterfaceFactoryInterfaceArray else return GDGameLayer.SHARED_FRAME_FACTORY end end)()
+        local size = (factories.n or #factories)
+        local spriteProjection = GDCameraProjection.getInstance()
+        local rasterLimit = (function() if AndroidUtil.isAndroid() then return GDGameLayer.MAX_ANDROID_SPRITE_EDGE else return require("java.lang.Integer").MAX_VALUE end end)()
+        local targetWidth = self.gdObject:Width(NullGraphics.NULL_GRAPHICS)
+        local targetHeight = self.gdObject:Height(NullGraphics.NULL_GRAPHICS)
+        local longestSide = math.max(targetWidth, targetHeight)
+        if longestSide > rasterLimit and targetWidth > 0 and targetHeight > 0 then
+            self.spriteRasterWidth_pGDGameLayer = math.max(1, ((((luau_ldiv(targetWidth * rasterLimit, longestSide))) + 2147483648) % 4294967296 - 2147483648))
+            self.spriteRasterHeight_pGDGameLayer = math.max(1, ((((luau_ldiv(targetHeight * rasterLimit, longestSide))) + 2147483648) % 4294967296 - 2147483648))
+        else
+            self.spriteRasterWidth_pGDGameLayer = 0
+            self.spriteRasterHeight_pGDGameLayer = 0
+        end
         for index = 0, size - 1 do
             local animationName = self.gdObject:getAnimationFromIndex(index)
             local scaleProperties = ScaleProperties.new()
             scaleProperties.scaleX = self.gdObject.initScaleX * self.gdObject.customScale
             scaleProperties.scaleY = self.gdObject.initScaleY * self.gdObject.customScale
-            scaleProperties.scaleWidth = self.gdObject:Width(NullGraphics.NULL_GRAPHICS)
-            scaleProperties.scaleHeight = self.gdObject:Height(NullGraphics.NULL_GRAPHICS)
-            if animationName ~= StringUtil.getInstance().EMPTY_STRING and ((string.find(animationName, GDGameLayer.HACK_ANIMATION_NAME, 1, true) or 0) - 1) >= 0 then
+            scaleProperties.scaleWidth = (function() if self.spriteRasterWidth_pGDGameLayer > 0 then return self.spriteRasterWidth_pGDGameLayer else return targetWidth end end)()
+            scaleProperties.scaleHeight = (function() if self.spriteRasterHeight_pGDGameLayer > 0 then return self.spriteRasterHeight_pGDGameLayer else return targetHeight end end)()
+            if self.spriteRasterWidth_pGDGameLayer == 0 and not rawequal(animationName, StringUtil.getInstance().EMPTY_STRING) and ((string.find(animationName, GDGameLayer.HACK_ANIMATION_NAME, 1, true) or 0) - 1) >= 0 then
                 scaleProperties.shouldScale = true
             end
-            animationInterfaceFactoryInterfaceArray[index + 1]:setInitialScale(scaleProperties)
+            if not (java_instanceof(factories[index + 1], CustomTextBoxIndexedAnimationFactory)) then
+                factories[index + 1]:setInitialScale(scaleProperties)
+            end
         end
-        self.initIndexedAnimationInterfaceArrayP = animationBehavior:init(self.gdObject, animationInterfaceFactoryInterfaceArray)
+        self.initIndexedAnimationInterfaceArrayP = animationBehavior:init(self.gdObject, factories)
+        for java_i_N84864, animation in JR.each(self.initIndexedAnimationInterfaceArrayP) do
+            spriteProjection:prepareSprite(animation)
+        end
         self:setIndexedAnimationInterfaceArray(self.initIndexedAnimationInterfaceArrayP)
         if self.initIndexedAnimationInterfaceArrayP[1]:getSize() >= 90 and rotationAdjustment then
             self.resetAnimationBehavior_pGDGameLayer = ResetRotationAnimationBehavior.getInstance()
@@ -457,15 +1020,30 @@ java_overload(GDGameLayer, "hasCollisionMask", 0, nil, "")
 
 -- throws Exception
 function GDGameLayer:setGDObject(gdObject)
+        self.assignment_pGDGameLayer = (((self.assignment_pGDGameLayer + (1)) + 2147483648) % 4294967296 - 2147483648)
+        self.gamepadTester = GDGamepadTester.NONE
+        self.strokeSurface = GDStrokeSurface.EMPTY
+        if not rawequal(self.skeleton, GDSkeletalSprite.EMPTY) then
+            self.skeleton = GDSkeletalSprite.EMPTY
+            self.worldImage = GDGameLayer.NO_WORLD_IMAGE
+        end
+        self.spriteMask_pGDGameLayer = self
+        self.maskSource_pGDGameLayer = false
         local size = (self.initIndexedAnimationInterfaceArrayP.n or #self.initIndexedAnimationInterfaceArrayP)
         for index = 0, size - 1 do
-            self.initIndexedAnimationInterfaceArrayP[index + 1]:setFrame(self.frameUtil:getFrameForAngle((JR.band(java_int(0) + 0x8000, 0xFFFF) - 0x8000), 1))
+            self:resetFrameTime(self.initIndexedAnimationInterfaceArrayP[index + 1])
+            self.initIndexedAnimationInterfaceArrayP[index + 1]:setFrame(self.frameUtil:getFrameForAngle((JR.band(0 + 0x8000, 0xFFFF) - 0x8000), 1))
         end
         gdObject.angleP = self.gdObject.angleP
         self.dimensionalBehavior_pGDGameLayer:getAnimationBehavior():setAnimationArray(self.initIndexedAnimationInterfaceArrayP)
         self:setIndexedAnimationInterfaceArray(self.initIndexedAnimationInterfaceArrayP)
         self.dimensionalBehavior_pGDGameLayer:reset(self, gdObject)
         self.gdObject = gdObject
+        self.animationPaused = false
+        self.projectWidth_pGDGameLayer = false
+        self.recolorizer = GDRecolorizer.EMPTY
+        self.mirrored_pGDGameLayer = false
+        self.emitters = GDGameLayer.NO_EMITTERS
         self:initPositionXYZ(self.gdObject.xP, self.gdObject.yP, self.gdObject.zOrder)
         self:initPosition()
         self:setDestroyed(false)
@@ -563,21 +1141,21 @@ function GDGameLayer:move()
         self.realX = self.realX + velocityX
         self.realY = self.realY + velocityY
         local scaleFactorValue = self.scaleFactorFactory_pGDGameLayer.DEFAULT_SCALE_VALUE
-        local x = (java_idiv(self.realX, scaleFactorValue))
-        local y = (java_idiv(self.realY, scaleFactorValue))
+        local x = ((((luau_ldiv(self.realX, scaleFactorValue))) + 2147483648) % 4294967296 - 2147483648)
+        local y = ((((luau_ldiv(self.realY, scaleFactorValue))) + 2147483648) % 4294967296 - 2147483648)
         java_super(MultiPlayerGameLayer, "setPosition", 3)(self, x, y, self.z)
 end
 java_overload(GDGameLayer, "move", 0, nil, "")
 
 
 function GDGameLayer:isMovingX()
-        return java_int((java_idiv(self.velocityInterface:getVelocityXBasicDecimalP():getScaled(), self.SCALE_FACTOR)))
+        return JR.toint((luau_ldiv(self.velocityInterface:getVelocityXBasicDecimalP():getScaled(), self.SCALE_FACTOR)))
 end
 java_overload(GDGameLayer, "isMovingX", 0, nil, "")
 
 
 function GDGameLayer:isMovingY()
-        return java_int((java_idiv(self.velocityInterface:getVelocityYBasicDecimalP():getScaled(), self.SCALE_FACTOR)))
+        return JR.toint((luau_ldiv(self.velocityInterface:getVelocityYBasicDecimalP():getScaled(), self.SCALE_FACTOR)))
 end
 java_overload(GDGameLayer, "isMovingY", 0, nil, "")
 
@@ -585,29 +1163,54 @@ java_overload(GDGameLayer, "isMovingY", 0, nil, "")
 function GDGameLayer:setPosition(x, y, z)
         java_super(MultiPlayerGameLayer, "setPosition", 3)(self, x, y, z)
         local scaleFactorValue = ScaleFactorFactory.getInstance().DEFAULT_SCALE_VALUE
-        self.realX = x * scaleFactorValue
-        self.realY = y * scaleFactorValue
+        self.realX = luau_imul(x, scaleFactorValue)
+        self.realY = luau_imul(y, scaleFactorValue)
 end
 java_overload(GDGameLayer, "setPosition", 3, function(java_a1, java_a2, java_a3) return true and type(java_a1) == "number" and type(java_a2) == "number" and type(java_a3) == "number" end, "INT:,INT:,INT:")
 
 
-function GDGameLayer:AddForceUsingPolarCoordinates(angle, length, clearing)
-        local adjustedAngle = (JR.band(java_int(angle) + 0x8000, 0xFFFF) - 0x8000)
+function GDGameLayer:AddForceUsingPolarCoordinates_j3_1(angle, length, clearing)
+        self:AddForceUsingPolarCoordinates(angle, length, clearing)
+end
+
+
+function GDGameLayer:AddForceUsingPolarCoordinates_j3_2(angle, length, clearing)
+        local adjustedAngle = (JR.band(JR.d2i(angle) + 0x8000, 0xFFFF) - 0x8000)
         while adjustedAngle > 359 do
-            adjustedAngle = (JR.band(java_int(adjustedAngle - 360) + 0x8000, 0xFFFF) - 0x8000)
+            adjustedAngle = (JR.band(adjustedAngle - (360) + 0x8000, 0xFFFF) - 0x8000)
         end
         while adjustedAngle < 0 do
-            adjustedAngle = (JR.band(java_int(adjustedAngle + 360) + 0x8000, 0xFFFF) - 0x8000)
+            adjustedAngle = (JR.band(adjustedAngle + (360) + 0x8000, 0xFFFF) - 0x8000)
         end
         self.gdObject.forceAngle = adjustedAngle
-        self.velocityInterface:setVelocityi(java_int(length) * self.SCALE_FACTOR2, adjustedAngle, 0)
+        self.velocityInterface:setVelocityi(JR.d2l(length) * self.SCALE_FACTOR2, adjustedAngle, 0)
         if clearing == 1.0 then
-            if self.processor == self.moveProcessor then
+            if rawequal(self.processor, self.moveProcessor) then
                 self.processor = MoveAndUpdateProcessor.newEnclosed(self, self)
             end
         end
 end
-java_overload(GDGameLayer, "AddForceUsingPolarCoordinates", 3, function(java_a1, java_a2, java_a3) return true and type(java_a1) == "number" and type(java_a2) == "number" and type(java_a3) == "number" end, "FLOAT:,FLOAT:,FLOAT:")
+function GDGameLayer:AddForceUsingPolarCoordinates(...)
+    local count = select("#", ...)
+    if count == 3 then return self:AddForceUsingPolarCoordinates_j3(...) end
+    local parent = getmetatable(GDGameLayer).__index
+    if parent.AddForceUsingPolarCoordinates then return parent.AddForceUsingPolarCoordinates(self, ...) end
+    error("No method AddForceUsingPolarCoordinates takes " .. count .. " arguments")
+end
+GDGameLayer.AddForceUsingPolarCoordinates__jdispatcher = GDGameLayer.AddForceUsingPolarCoordinates
+function GDGameLayer:AddForceUsingPolarCoordinates_j3(...)
+    local java_a1, java_a2, java_a3 = ...
+    if true and type(java_a1) == "number" and type(java_a2) == "number" and type(java_a3) == "number" then return GDGameLayer.AddForceUsingPolarCoordinates_j3_1(self, ...) end
+    return GDGameLayer.AddForceUsingPolarCoordinates_j3_2(self, ...)
+end
+
+
+function GDGameLayer:linearVelocityAngle()
+        local vx = self:getVelocityProperties():getVelocityXBasicDecimalP():getUnscaled()
+        local vy = self:getVelocityProperties():getVelocityYBasicDecimalP():getUnscaled()
+        return JR.toint(math.floor(math.deg(math.atan(vy, vx)) + 0.5))
+end
+java_overload(GDGameLayer, "linearVelocityAngle", 0, nil, "")
 
 
 function GDGameLayer:StopForce()
@@ -616,11 +1219,71 @@ end
 java_overload(GDGameLayer, "StopForce", 0, nil, "")
 
 
-function GDGameLayer:AddForce(x, y)
-        self.velocityInterface:getVelocityXBasicDecimalP():setint(x * self.SCALE_FACTOR2)
-        self.velocityInterface:getVelocityYBasicDecimalP():setint(y * self.SCALE_FACTOR2)
+function GDGameLayer:AddForce_j2_1(x, y)
+        self:AddForce(JR.toint(math.floor(x + 0.5)), JR.toint(math.floor(y + 0.5)))
 end
-java_overload(GDGameLayer, "AddForce", 2, function(java_a1, java_a2) return true and type(java_a1) == "number" and type(java_a2) == "number" end, "INT:,INT:")
+
+
+function GDGameLayer:AddForce_j2_2(x, y)
+        self.velocityInterface:getVelocityXBasicDecimalP():setint(luau_imul(x, self.SCALE_FACTOR2))
+        self.velocityInterface:getVelocityYBasicDecimalP():setint(luau_imul(y, self.SCALE_FACTOR2))
+end
+function GDGameLayer:AddForce(...)
+    local count = select("#", ...)
+    if count == 2 then return self:AddForce_j2(...) end
+    local parent = getmetatable(GDGameLayer).__index
+    if parent.AddForce then return parent.AddForce(self, ...) end
+    error("No method AddForce takes " .. count .. " arguments")
+end
+GDGameLayer.AddForce__jdispatcher = GDGameLayer.AddForce
+function GDGameLayer:AddForce_j2(...)
+    local java_a1, java_a2 = ...
+    if true and math.type(java_a1) == "integer" and math.type(java_a2) == "integer" then return GDGameLayer.AddForce_j2_2(self, ...) end
+    return GDGameLayer.AddForce_j2_1(self, ...)
+end
+
+
+function GDGameLayer:rememberPlacement()
+        self.placementX_pGDGameLayer = self.gdObject.xP
+        self.placementY_pGDGameLayer = self.gdObject.yP
+        self.hasPlacement_pGDGameLayer = true
+end
+java_overload(GDGameLayer, "rememberPlacement", 0, nil, "")
+
+
+function GDGameLayer:restorePlacement()
+        if not rawequal(self.titleMenu, GDTitleMenu.EMPTY) then
+            self.titleMenu:reset(self)
+        end
+        if not rawequal(self.upgradePicker, GDUpgradePicker.EMPTY) then
+            self.upgradePicker:reset()
+        end
+        if not rawequal(self.characterSelector, GDCharacterSelector.EMPTY) then
+            self.characterSelector:reset()
+        end
+        if not rawequal(self.gameOverDialog, GDGameOverDialog.EMPTY) then
+            self.gameOverDialog:reset()
+        end
+        if not rawequal(self.dialogueBox, GDDialogueBox.EMPTY) then
+            self.dialogueBox:reset()
+        end
+        self.transition = GDFlashTransition.NONE
+        self.textEntryActive = false
+        self.textEntryValue = ""
+        if not rawequal(self.dialog, GDSettingsDialog.EMPTY) then
+            self.dialog:reset(self)
+        end
+        if not rawequal(self.shop, GDShopDialog.EMPTY) then
+            self.shop:reset(self)
+        end
+        self.floatingLabel = ""
+        if self.hasPlacement_pGDGameLayer then
+            self.gdObject:setX(self.placementX_pGDGameLayer)
+            self.gdObject:setY(self.placementY_pGDGameLayer)
+            self:updatePosition()
+        end
+end
+java_overload(GDGameLayer, "restorePlacement", 0, nil, "")
 
 
 function GDGameLayer:updatePosition()
@@ -647,7 +1310,7 @@ function GDGameLayer:updateGDObject(timeDelta)
         self.gdObject:setX(self.x)
         self.gdObject:setY(self.y)
         self:updateRotation(timeDelta)
-        local opacity = java_int(self.gdObject.opacity)
+        local opacity = JR.d2i(self.gdObject.opacity)
         if opacity < 0 then
             opacity = 0
         end
@@ -655,7 +1318,7 @@ function GDGameLayer:updateGDObject(timeDelta)
         for index = 0, size - 1 do
             self.initIndexedAnimationInterfaceArrayP[index + 1]:setAlpha(opacity)
             self.scalableProcessor:process(self, self.initIndexedAnimationInterfaceArrayP[index + 1])
-            if self.gdObject.basicColor ~= BasicColorFactory.getInstance().NULL_COLOR then
+            if not rawequal(self.gdObject.basicColor, BasicColorFactory.getInstance().NULL_COLOR) then
                 self.initIndexedAnimationInterfaceArrayP[index + 1]:changeBasicColor(self.gdObject.basicColor)
             end
         end
@@ -663,7 +1326,64 @@ end
 java_overload(GDGameLayer, "updateGDObject", 1, function(java_a1) return true and type(java_a1) == "number" end, "LONG:")
 
 
+-- throws Exception
+function GDGameLayer:hasAnimationEnded()
+        local current = self.initIndexedAnimationInterfaceArrayP[self.gdObject.animation + 1]
+        return GDIndividualAnimationBehavior.hasAnimationEnded(current)
+end
+java_overload(GDGameLayer, "hasAnimationEnded", 0, nil, "")
+
+
+function GDGameLayer:resetFrameTime(animation)
+        if java_instanceof(animation:getAnimationBehavior(), IndexedAnimationBehavior) then
+            local behavior = animation:getAnimationBehavior()
+            behavior.elapsedTime = 0
+        end
+end
+java_overload(GDGameLayer, "resetFrameTime", 1, function(java_a1) return true and (java_a1 == nil or java_is(java_a1, "IndexedAnimation")) end, "ClassOrInterfaceType:IndexedAnimation")
+
+
+function GDGameLayer:pauseAnimation()
+        self.pausedFrame_pGDGameLayer = self:getIndexedAnimationInterface():getFrame()
+        self.animationPaused = true
+end
+java_overload(GDGameLayer, "pauseAnimation", 0, nil, "")
+
+
+function GDGameLayer:changeFrame(frame)
+        self:getIndexedAnimationInterface():setFrame(frame)
+        self.pausedFrame_pGDGameLayer = frame
+end
+java_overload(GDGameLayer, "changeFrame", 1, function(java_a1) return true and type(java_a1) == "number" end, "INT:")
+
+
+function GDGameLayer:advanceSingleFrame(delta, duration)
+        if self.timedAnimation_pGDGameLayer ~= self.gdObject.animation then
+            self.timedAnimation_pGDGameLayer = self.gdObject.animation
+            self.singleFrameElapsed_pGDGameLayer = 0
+        end
+        self.singleFrameDuration_pGDGameLayer = duration
+        if not (self.animationPaused) and duration >= 0 and self.singleFrameElapsed_pGDGameLayer < duration then
+            self.singleFrameElapsed_pGDGameLayer = self.singleFrameElapsed_pGDGameLayer + (math.floor(delta * math.abs(self.gdObject.timeScale) + 0.5))
+        end
+end
+java_overload(GDGameLayer, "advanceSingleFrame", 2, function(java_a1, java_a2) return true and type(java_a1) == "number" and type(java_a2) == "number" end, "LONG:,INT:")
+
+
+-- throws Exception
+function GDGameLayer:singleFrameEnded()
+        if self.timedAnimation_pGDGameLayer ~= self.gdObject.animation then
+            return false
+        end
+        return self.singleFrameDuration_pGDGameLayer >= 0 and self.singleFrameElapsed_pGDGameLayer >= self.singleFrameDuration_pGDGameLayer
+end
+java_overload(GDGameLayer, "singleFrameEnded", 0, nil, "")
+
+
 function GDGameLayer:resetAnimation()
+        self.pausedFrame_pGDGameLayer = 0
+        self.timedAnimation_pGDGameLayer = -(1)
+        self:resetFrameTime(self.initIndexedAnimationInterfaceArrayP[self.gdObject.animation + 1])
         self.resetAnimationBehavior_pGDGameLayer:resetAnimation(self.indexedAnimationInterfaceArrayP, self.gdObject.animation)
 end
 java_overload(GDGameLayer, "resetAnimation", 0, nil, "")
@@ -672,7 +1392,19 @@ java_overload(GDGameLayer, "resetAnimation", 0, nil, "")
 -- throws Exception
 function GDGameLayer:animate(timeDelta)
         self.velocityBehavior:reduce(self.velocityInterface, 30, 100)
-        self.dimensionalBehavior_pGDGameLayer:getAnimationBehavior():animate(self.gdObject, self.initIndexedAnimationInterfaceArrayP, timeDelta)
+        if not rawequal(self.gdObject.video, GDVideoTimeline.EMPTY) then
+            local clip = self.gdObject.video
+            clip:advance(timeDelta)
+            self.gdObject.animation = clip:strip()
+            self:changeFrame(clip:offset())
+        elseif self.animationPaused then
+            local current = self:getIndexedAnimationInterface()
+            if current:getFrame() ~= self.pausedFrame_pGDGameLayer and self.pausedFrame_pGDGameLayer >= 0 and self.pausedFrame_pGDGameLayer < current:getSize() then
+                current:setFrame(self.pausedFrame_pGDGameLayer)
+            end
+        else
+            self.dimensionalBehavior_pGDGameLayer:getAnimationBehavior():animate(self.gdObject, self.initIndexedAnimationInterfaceArrayP, timeDelta)
+        end
         self.primitiveDrawing:nextFrame()
 end
 java_overload(GDGameLayer, "animate", 1, function(java_a1) return true and type(java_a1) == "number" end, "LONG:")
@@ -684,8 +1416,21 @@ end
 java_overload(GDGameLayer, "updateRotation", 1, function(java_a1) return true and type(java_a1) == "number" end, "LONG:")
 
 
+function GDGameLayer:setScaleWidth(value)
+        self.gdObject.scaleX = value
+        self.projectWidth_pGDGameLayer = GDCameraProjection.getInstance():supportsWidthScale() and rawequal(self.scalableProcessor, ScalableBaseProcessor.getInstance())
+        if not (self.projectWidth_pGDGameLayer) then
+            self:setScalable()
+            self:updateGDObject(0)
+        end
+        self:updateSize()
+end
+java_overload(GDGameLayer, "setScaleWidth", 1, function(java_a1) return true and type(java_a1) == "number" end, "FLOAT:")
+
+
 function GDGameLayer:setScalable()
-        if self.scalableProcessor == ScalableBaseProcessor.getInstance() then
+        self.projectWidth_pGDGameLayer = false
+        if rawequal(self.scalableProcessor, ScalableBaseProcessor.getInstance()) then
             local size = (self.initIndexedAnimationInterfaceArrayP.n or #self.initIndexedAnimationInterfaceArrayP)
             for index = 0, size - 1 do
                 self.initIndexedAnimationInterfaceArrayP[index + 1]:setMaxScale(5.0, 5.0)
@@ -711,38 +1456,267 @@ java_overload(GDGameLayer, "AnimationFrameCount", 0, nil, "")
 
 
 function GDGameLayer:paint(graphics)
-        local try_ok, try_error, try_value = pcall(function()
-            java_super(MultiPlayerGameLayer, "paintFirst", 1)(self, graphics)
-            local viewPosition = self:getViewPosition()
-            local x = viewPosition:getX()
-            local y = viewPosition:getY()
-            self.indexedAnimationInterfaceArrayP[self.gdObject.animation + 1]:paintXY(graphics, x, y)
-            self.primitiveDrawing:paintXY(graphics, x, y)
-            self:paintDebug(graphics)
-        end)
-        if not try_ok then
-            local e = try_error
-            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, "paint", e)
-        end
+        self:paintView(graphics, self.viewOriginX, self.viewOriginY, false)
 end
 java_overload(GDGameLayer, "paint", 1, function(java_a1) return true and (java_a1 == nil or java_is(java_a1, "Graphics")) end, "ClassOrInterfaceType:Graphics")
 
 
+function GDGameLayer:paintView(graphics, originX, originY, captured)
+        if self.maskSource_pGDGameLayer then
+            return
+        end
+        local source = self.spriteMask_pGDGameLayer
+        if rawequal(source, self) or not (source.maskSource_pGDGameLayer) or source.assignment_pGDGameLayer ~= self.maskAssignment_pGDGameLayer then
+            self:paintContents(graphics, originX, originY, captured)
+            return
+        end
+        local mask = source.gdObject
+        local width = math.floor(mask.width * math.abs(mask.scaleX) + 0.5)
+        local height = math.floor(mask.height * math.abs(mask.scaleY) + 0.5)
+        if width <= 0 or height <= 0 then
+            return
+        end
+        local x = (((source:getXP() - ((function() if captured then return originX else return source.viewOriginX end end)()) - JR.toint(math.floor((width + 0.0) * mask.maskAnchorX + 0.5))) + 2147483648) % 4294967296 - 2147483648)
+        local y = (((source:getYP() - ((function() if captured then return originY else return source.viewOriginY end end)()) - JR.toint(math.floor((height + 0.0) * mask.maskAnchorY + 0.5))) + 2147483648) % 4294967296 - 2147483648)
+        local clipX = graphics:getClipX()
+        local clipY = graphics:getClipY()
+        local clipWidth = graphics:getClipWidth()
+        local clipHeight = graphics:getClipHeight()
+        local projection = GDCameraProjection.getInstance()
+        local saved = projection:clipViewport(graphics, x, y, width, height)
+        local try_ok, try_error, try_value = pcall(function()
+            self:paintContents(graphics, originX, originY, captured)
+        end)
+        do -- finally
+            projection:restoreViewport(graphics, saved, clipX, clipY, clipWidth, clipHeight)
+        end
+        if not try_ok then error(try_error, 0) end
+end
+java_overload(GDGameLayer, "paintView", 4, function(java_a1, java_a2, java_a3, java_a4) return true and (java_a1 == nil or java_is(java_a1, "Graphics")) and type(java_a2) == "number" and type(java_a3) == "number" and type(java_a4) == "boolean" end, "ClassOrInterfaceType:Graphics,INT:,INT:,BOOLEAN:")
+
+
+function GDGameLayer:paintContents(graphics, originX, originY, captured)
+        if not (self.sceneLayerVisible) then
+            return
+        end
+        if (self.transition.n or #self.transition) ~= 0 then
+            self.transition[1]:paint(graphics)
+            return
+        end
+        if not rawequal(self.lightMap, GDLightMap.NONE) then
+            self.lightMap:paint(graphics)
+            return
+        end
+        if not rawequal(self.chatBubble, GDChatBubble.NONE) then
+            self.chatBubble:paint(graphics, self)
+            return
+        end
+        local try_ok, try_error, try_value = pcall(function()
+            java_super(MultiPlayerGameLayer, "paintFirst", 1)(self, graphics)
+            local viewPosition = self:getViewPosition()
+            local x = (((viewPosition:getX() - originX) + 2147483648) % 4294967296 - 2147483648)
+            local y = (((viewPosition:getY() - originY) + 2147483648) % 4294967296 - 2147483648)
+            if not rawequal(self.strokeSurface, GDStrokeSurface.EMPTY) then
+                self.strokeSurface:paint(graphics, x, y)
+                do return "__jreturn" end
+            end
+            if not (captured) and not rawequal(self.renderView, GDRenderView.EMPTY) and self.renderView:paint(graphics, x, y, self.gdObject.width, self.gdObject.height) then
+                do return "__jreturn" end
+            end
+            local zoom = (function() if captured then return 1.0 else return self.viewZoom end end)()
+            local projection = GDCameraProjection.getInstance()
+            local widthScale = (function() if self.projectWidth_pGDGameLayer then return math.abs(self.gdObject.scaleX) else return 1.0 end end)()
+            if widthScale == 0.0 then
+                do return "__jreturn" end
+            end
+            local spriteGraphics = (function() if widthScale == 1.0 then return graphics else return projection:scaleWidth(graphics, widthScale, x) end end)()
+            if self.mirrored_pGDGameLayer then
+                projection:reflect(graphics, zoom, y, self.gdObject.height)
+            elseif zoom ~= 1.0 then
+                projection:transform(graphics, zoom)
+            end
+            if self.sliderAngle_pGDGameLayer ~= 0 then
+                projection:rotateSlider(graphics, zoom, self.sliderAngle_pGDGameLayer, (((x + luau_idiv(((((self:getX2() - self:getXP()) + 2147483648) % 4294967296 - 2147483648)), 2)) + 2147483648) % 4294967296 - 2147483648), (((y + luau_idiv(((((self:getY2() - self:getYP()) + 2147483648) % 4294967296 - 2147483648)), 2)) + 2147483648) % 4294967296 - 2147483648))
+            end
+            local palette = self.recolorizer
+            local fade = self.gdObject.opacity < 255.0 and ((function() if rawequal(palette, GDRecolorizer.EMPTY) then return (self.worldImage.n or #self.worldImage) == 0 else return self.tiledImage or (self.panelMargins_pGDGameLayer.n or #self.panelMargins_pGDGameLayer) > 0 end end)())
+            local previousAlpha = (function() if fade then return projection:beginOpacity(graphics, math.max(0.0, self.gdObject.opacity / 255.0)) else return 1.0 end end)()
+            local try_ok, try_error, try_value = pcall(function()
+                if not rawequal(self.field, GDMarchingField.EMPTY) then
+                    self.field:paintFill(graphics)
+                end
+                if not rawequal(self.fieldMask, GDMarchingField.EMPTY) and (self.worldImage.n or #self.worldImage) > 0 then
+                    self.fieldMask:paint(spriteGraphics, self.worldImage[1], x, y)
+                    do return "__jreturn" end
+                end
+                if (self.emitters.n or #self.emitters) ~= 0 then
+                    self.emitters[1]:paint(graphics, x, y)
+                    do return "__jreturn" end
+                end
+                if not rawequal(self.pathOverlay, GDPathMotion.EMPTY) then
+                    self.pathOverlay:paint(self, graphics, x, y)
+                end
+                if not rawequal(self.viewControl, GDViewControl.EMPTY) then
+                    self.viewControl:paint(graphics, x, y)
+                    do return "__jreturn" end
+                end
+                if not rawequal(self.dialogueBox, GDDialogueBox.EMPTY) then
+                    self.dialogueBox:paint(graphics, x, y, self.gdObject.width, self.gdObject.height)
+                    do return "__jreturn" end
+                end
+                if not rawequal(self.gameOverDialog, GDGameOverDialog.EMPTY) then
+                    self.gameOverDialog:paint(graphics, x, y, self.gdObject.width, self.gdObject.height)
+                    do return "__jreturn" end
+                end
+                if not rawequal(self.questPanel, GDQuestUI.Panel.EMPTY) then
+                    self.questPanel:paint(graphics, x, y)
+                    do return "__jreturn" end
+                end
+                if not rawequal(self.characterSelector, GDCharacterSelector.EMPTY) then
+                    self.characterSelector:paint(graphics, x, y)
+                    do return "__jreturn" end
+                end
+                if not rawequal(self.weaponHud, GDWeaponHud.EMPTY) then
+                    self.weaponHud:paint(graphics, x, y, require("java.lang.System").currentTimeMillis())
+                    do return "__jreturn" end
+                end
+                if (self.gamepadTester.n or #self.gamepadTester) > 0 then
+                    self.gamepadTester[1]:paint(graphics, self, x, y)
+                    do return "__jreturn" end
+                end
+                if not rawequal(self.upgradePicker, GDUpgradePicker.EMPTY) then
+                    self.upgradePicker:paint(graphics, x, y, self.gdObject.width, self.gdObject.height)
+                    do return "__jreturn" end
+                end
+                if not rawequal(self.abilities, GDAbilityBar.EMPTY) then
+                    self.abilities:paint(graphics, x, y)
+                    do return "__jreturn" end
+                end
+                if not rawequal(self.buttonEffect, GDButtonEffect.EMPTY) and self.buttonEffect:paint(graphics, x, y) then
+                    do return "__jreturn" end
+                end
+                if not rawequal(self.scrollView, GDScrollView.EMPTY) then
+                    self.scrollView:paint(graphics, x, y)
+                    do return "__jreturn" end
+                end
+                if not rawequal(self.styledText_pGDGameLayer, GDRichText.NONE) and self.styledText_pGDGameLayer:paint(graphics, self, x, y) then
+                    self.primitiveDrawing:paintXY(graphics, x, y)
+                elseif (self.worldImage.n or #self.worldImage) > 0 or not rawequal(palette, GDRecolorizer.EMPTY) then
+                    local image = (function() if rawequal(palette, GDRecolorizer.EMPTY) then return self.worldImage[1] else return palette:frame(self.gdObject.animation, self:getIndexedAnimationInterface():getFrame()) end end)()
+                    if self.pathFrame_f_pGDGameLayer then
+                        local sx = math.abs(self.gdObject.scaleX)
+                        local sy = math.abs(self.gdObject.scaleY)
+                        image:draw(graphics, (((x - JR.toint(math.floor(self.pathOriginX_pGDGameLayer * sx + 0.5))) + 2147483648) % 4294967296 - 2147483648), (((y - JR.toint(math.floor(self.pathOriginY_pGDGameLayer * sy + 0.5))) + 2147483648) % 4294967296 - 2147483648), self.gdObject:Angle(), math.floor((self.gdObject.width + 0.0) * sx + 0.5), math.floor((self.gdObject.height + 0.0) * sy + 0.5))
+                    elseif (self.panelMargins_pGDGameLayer.n or #self.panelMargins_pGDGameLayer) > 0 then
+                        image:panel(graphics, x, y, self.gdObject.width, self.gdObject.height, self.panelMargins_pGDGameLayer, self.panelTiled_pGDGameLayer)
+                    elseif self.tiledImage then
+                        image:tile(graphics, x, y, self.gdObject.width, self.gdObject.height, JR.d2i(math.floor(self.textureOffsetX)), JR.d2i(math.floor(self.textureOffsetY)), JR.d2i(self.gdObject.opacity))
+                    else
+                        local rgb = (function() if rawequal(self.gdObject.basicColor, BasicColorFactory.getInstance().NULL_COLOR) then return 0xffffff else return JR.band(require("allbinary_java").number_value(self.gdObject.basicColor, "intValue"), 0xffffff) end end)()
+                        local opacity = math.max(0, math.min(255, JR.d2i(self.gdObject.opacity)))
+                        if rawequal(self.worldImage, self.gdObject.sharedFrame) and (self.worldImage.n or #self.worldImage) > 0 and rawequal(palette, GDRecolorizer.EMPTY) and rgb == 0xffffff and opacity == 255 and self.gdObject:Angle() == 0 and self.gdObject.width == image:getSource():getWidth() and self.gdObject.height == image:getSource():getHeight() then
+                            graphics:drawImage(image:getSource(), x, y, JR.bor(Graphics.LEFT, Graphics.TOP))
+                        else
+                            image:draw(graphics, (((x - self.skeleton:offsetX(self.gdObject.width)) + 2147483648) % 4294967296 - 2147483648), (((y - self.skeleton:offsetY(self.gdObject.height)) + 2147483648) % 4294967296 - 2147483648), self.gdObject:Angle(), self.gdObject.width, self.gdObject.height, JR.bor(JR.lshift(opacity, 24), rgb))
+                        end
+                    end
+                elseif rawequal(self.bitmapText, GDBitmapText.EMPTY) then
+                    if self.centeredTextBox_pGDGameLayer then
+                        local text = self.initIndexedAnimationInterfaceArrayP[1]
+                        local textX = (((x + luau_idiv(((((self.gdObject.width - text:getWidth()) + 2147483648) % 4294967296 - 2147483648)), 2)) + 2147483648) % 4294967296 - 2147483648)
+                        local textY = (((y - luau_idiv(text:getFontHeight(), 2)) + 2147483648) % 4294967296 - 2147483648)
+                        self.indexedAnimationInterfaceArrayP[self.gdObject.animation + 1]:paintXY(spriteGraphics, textX, textY)
+                    elseif self.spriteRasterWidth_pGDGameLayer > 0 then
+                        local width = self.gdObject.width
+                        local height = self.gdObject.height
+                        local left = spriteGraphics:getClipX()
+                        local top = spriteGraphics:getClipY()
+                        local clipWidth = spriteGraphics:getClipWidth()
+                        local clipHeight = spriteGraphics:getClipHeight()
+                        local saved = projection:clipViewport(spriteGraphics, x, y, width, height)
+                        local try_ok, try_error, try_value = pcall(function()
+                            local transformed = projection:viewport(spriteGraphics, x, y, (width + 0.0) / (self.spriteRasterWidth_pGDGameLayer + 0.0), (height + 0.0) / (self.spriteRasterHeight_pGDGameLayer + 0.0))
+                            self.indexedAnimationInterfaceArrayP[self.gdObject.animation + 1]:paintXY(spriteGraphics, (function() if transformed then return 0 else return x end end)(), (function() if transformed then return 0 else return y end end)())
+                        end)
+                        do -- finally
+                            projection:restoreViewport(spriteGraphics, saved, left, top, clipWidth, clipHeight)
+                        end
+                        if not try_ok then error(try_error, 0) end
+                    else
+                        self.indexedAnimationInterfaceArrayP[self.gdObject.animation + 1]:paintXY(spriteGraphics, x, y)
+                    end
+                    self.primitiveDrawing:paintXY(graphics, x, y)
+                elseif self.gdObject.opacity > 0.0 then
+                    self.bitmapText:paint(graphics, x, y)
+                end
+            end)
+            do -- finally
+                if fade then
+                    projection:endOpacity(graphics, previousAlpha)
+                end
+                if self.sliderAngle_pGDGameLayer ~= 0 or self.mirrored_pGDGameLayer or zoom ~= 1.0 then
+                    projection:transform(graphics, 1.0)
+                end
+            end
+            if not try_ok then error(try_error, 0) end
+            if try_ok and try_error == "__jreturn" then return try_error, try_value end
+            if not rawequal(self.titleMenu, GDTitleMenu.EMPTY) then
+                self.titleMenu:paint(graphics, x, y)
+            end
+            if not rawequal(self.dialog, GDSettingsDialog.EMPTY) then
+                self.dialog:paint(graphics, x, y)
+            end
+            if not rawequal(self.shop, GDShopDialog.EMPTY) then
+                self.shop:paint(graphics, x, y)
+            end
+            if not ((#self.floatingLabel == 0)) then
+                GDShopDialog.paintNotice(graphics, x, y, self.floatingLabel)
+            end
+            if not rawequal(self.selector, GDLevelSelector.NONE) then
+                self.selector:paint(graphics, x, y)
+            end
+            if not rawequal(self.minimap, GDMinimap.NONE) then
+                self.minimap:paint(graphics, x, y)
+            end
+            if not (captured) and not (AndroidUtil.isAndroid()) and rawequal(self.bitmapText, GDBitmapText.EMPTY) and (self.worldImage.n or #self.worldImage) == 0 then
+                self:paintDebug(graphics)
+            end
+        end)
+        if not try_ok then
+            try_error = JR.throwable(try_error)
+            if JR.catches(try_error, "Exception") then
+                try_ok = true
+                local e = try_error
+            self.logUtil:put(self.commonStrings.EXCEPTION, self, "paint", e)
+            end
+        end
+        if not try_ok then error(try_error, 0) end
+        if try_ok and try_error == "__jreturn" then return try_value end
+end
+java_overload(GDGameLayer, "paintContents", 4, function(java_a1, java_a2, java_a3, java_a4) return true and (java_a1 == nil or java_is(java_a1, "Graphics")) and type(java_a2) == "number" and type(java_a3) == "number" and type(java_a4) == "boolean" end, "ClassOrInterfaceType:Graphics,INT:,INT:,BOOLEAN:")
+
+
 function GDGameLayer:paintThreed(graphics)
+        if not (self.sceneLayerVisible) then
+            return
+        end
         local try_ok, try_error, try_value = pcall(function()
             local viewPosition = self:getViewPosition()
-            local x = viewPosition:getX()
-            local y = viewPosition:getY()
+            local x = (((viewPosition:getX() - self.viewOriginX) + 2147483648) % 4294967296 - 2147483648)
+            local y = (((viewPosition:getY() - self.viewOriginY) + 2147483648) % 4294967296 - 2147483648)
             local z = viewPosition:getZ()
             self.indexedAnimationInterfaceArrayP[self.gdObject.animation + 1]:paintThreedXYZ(graphics, x, y, z)
             self.primitiveDrawing:paintThreedXYZ(graphics, x, y, z)
         end)
         if not try_ok then
-            local e = try_error
-            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            try_error = JR.throwable(try_error)
+            if JR.catches(try_error, "Exception") then
+                try_ok = true
+                local e = try_error
             self.logUtil:put(self.commonStrings.EXCEPTION, self, "paintThreed", e)
+            end
         end
+        if not try_ok then error(try_error, 0) end
 end
 java_overload(GDGameLayer, "paintThreed", 1, function(java_a1) return true and (java_a1 == nil or java_is(java_a1, "Graphics")) end, "ClassOrInterfaceType:Graphics")
 
@@ -759,6 +1733,9 @@ java_overload(GDGameLayer, "paintAngle", 2, function(java_a1, java_a2) return tr
 
 
 function GDGameLayer:paintDebug(graphics)
+        if not (self.sceneLayerVisible) then
+            return
+        end
         java_super(MultiPlayerGameLayer, "paintDebug", 1)(self, graphics)
         self:getCollidableInferface():paint(self, graphics)
 end
@@ -812,6 +1789,9 @@ java_overload(GDGameLayer, "onMeasure", 0, nil, "")
 
 
 function GDGameLayer:Text()
+        if self.textEntryActive then
+            return self.textEntryValue
+        end
         local textInterface = (self.initIndexedAnimationInterfaceArrayP[1])
         return textInterface:getText()
 end
@@ -855,6 +1835,11 @@ java_overload(GDGameLayer, "toString", 0, nil, "")
 GDGameLayer.__tostring = function(self) return self:toString() end
 
 GDGameLayer.HACK_ANIMATION_NAME = "ttack"
+GDGameLayer.NO_TILE_SURFACES = java_typed_array("I", java_new_array(0, 0))
+GDGameLayer.NO_WORLD_IMAGE = java_new_array(nil, 0)
+GDGameLayer.SHARED_FRAME_FACTORY = {NullRotationAnimationFactory.getFactoryInstance()}
+GDGameLayer.NO_EMITTERS = java_new_array(nil, 0)
+GDGameLayer.MAX_ANDROID_SPRITE_EDGE = 2048
 
 return GDGameLayer
 

@@ -39,6 +39,7 @@ class Animation;
 class AnimationInterfaceFactoryInterface;
 class IndexedAnimation;
 class SimultaneousCompoundIndexedAnimation;
+class GDConfig;
 class GDObject;
 class GPoint;
 class PointFactory;
@@ -82,18 +83,25 @@ class GDSoftJoystickAnimationBehavior: public GDAnimationBehaviorBase {
 
             
     public: GDSoftJoystickAnimationBehavior();
+    public: void javaConstruct();
         
-    private: TouchMotionGestureFactory* touchMotionGestureFactory;
+    public: using JavaTwoStep = void;
+    public: explicit GDSoftJoystickAnimationBehavior(JavaBlank javaBlank);
+        
+    private: /*final*/JavaFin<TouchMotionGestureFactory*> touchMotionGestureFactory = {};
 
-    private: int32_t initialX= 0;
+    private: int32_t initialX = {};
 
-    private: int32_t initialY= 0;
+    private: int32_t initialY = {};
 
-    public: std::vector<IndexedAnimation*> init(GDObject* gdObject, std::vector<AnimationInterfaceFactoryInterface*> animationInterfaceFactoryInterfaceArray);
+    public: JavaArray<IndexedAnimation*> init(GDObject* gdObject, JavaArray<AnimationInterfaceFactoryInterface*> animationInterfaceFactoryInterfaceArray);
+    public: //array parameters by reference: temporaries
 
                 //@Throws(Exception.constructor)
             
-    public: void set(GDGameLayer* gameLayer, GDObject* gdObject);
+    public: virtual void set(GDGameLayer* gameLayer, GDObject* gdObject);
+
+    private: void javaFields();
 
 
 };
@@ -117,6 +125,9 @@ class GDSoftJoystickAnimationBehavior: public GDAnimationBehaviorBase {
 #endif
 #if __has_include(<org/allbinary/animation/compound/SimultaneousCompoundIndexedAnimation.h>)
 #include <org/allbinary/animation/compound/SimultaneousCompoundIndexedAnimation.h>
+#endif
+#if __has_include(<org/allbinary/game/layout/GDConfig.h>)
+#include <org/allbinary/game/layout/GDConfig.h>
 #endif
 #if __has_include(<org/allbinary/game/layout/GDObject.h>)
 #include <org/allbinary/game/layout/GDObject.h>

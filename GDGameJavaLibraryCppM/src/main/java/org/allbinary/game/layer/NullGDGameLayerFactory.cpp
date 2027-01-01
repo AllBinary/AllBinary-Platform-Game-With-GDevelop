@@ -27,8 +27,6 @@
         
         #include "org/allbinary/game/layer/NullGDGameLayerFactory.h"
         
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <vector>
         
@@ -102,19 +100,28 @@
 #include "Object.h"
 #endif
 
-auto NullGDGameLayerFactory::NULL_GD_GAME_LAYER_FACTORY_owner() -> NullGDGameLayerFactory* { static std::unique_ptr<NullGDGameLayerFactory> value(new NullGDGameLayerFactory()); return value.get(); }
-NullGDGameLayerFactory* NullGDGameLayerFactory::NULL_GD_GAME_LAYER_FACTORY = NullGDGameLayerFactory::NULL_GD_GAME_LAYER_FACTORY_owner();
 
-NullGDGameLayerFactory::NullGDGameLayerFactory() : GDGameLayerFactory(BasicArrayListUtil::getInstance()->getImmutableInstance(), BasicArrayListUtil::getInstance()->getImmutableInstance(), GroupFactory::getInstance()->NULL_GROUP_ARRAY, BasicArrayListUtil::getInstance()->getImmutableInstance(), std::vector<AnimationInterfaceFactoryInterface*>
-                                                {
-                                                    NullRotationAnimationFactory::getFactoryInstance()
-                                                }, std::vector<BasicAnimationInterfaceFactoryInterface*>
-                                                {
-                                                    NullRotationAnimationFactory::getFactoryInstance()
-                                                }, RectangleFactory::cppStatic_SINGLETON(), RectangleFactory::ARRAY_OF_ARRAYS, GDRotationBehaviorFactory::getInstance(), false){
+NullGDGameLayerFactory::NullGDGameLayerFactory(JavaBlank javaBlank) : GDGameLayerFactory(javaBlank) {
+            (void) javaBlank;
+        }
 
-                        //super/this constructor call is in the constructor initializer list.
-                        
+        auto NullGDGameLayerFactory::NULL_GD_GAME_LAYER_FACTORY_owner() -> JavaVar<NullGDGameLayerFactory*>& { static JavaOnce<JavaVar<NullGDGameLayerFactory*>> value; return value.get([](JavaVar<NullGDGameLayerFactory*>& made) { made = (JavaTemps(), javaFresh(JavaNew<NullGDGameLayerFactory>().get())); }); }
+/*final*/JavaFin<NullGDGameLayerFactory*> NullGDGameLayerFactory::NULL_GD_GAME_LAYER_FACTORY = std::move(NullGDGameLayerFactory::NULL_GD_GAME_LAYER_FACTORY_owner());
+
+NullGDGameLayerFactory::NullGDGameLayerFactory() : NullGDGameLayerFactory(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
+        }
+        
+auto NullGDGameLayerFactory::javaConstruct() -> void
+            {
+        (JavaTemps(), JavaSuper<GDGameLayerFactory>{this, JavaTemps().keep(javaHere(JavaTemps().keep(BasicArrayListUtil::getInstance()))->getImmutableInstance()), JavaTemps().keep(javaHere(JavaTemps().keep(BasicArrayListUtil::getInstance()))->getImmutableInstance()), JavaTemps().keep(javaHere(JavaTemps().keep(GroupFactory::getInstance()))->NULL_GROUP_ARRAY), JavaTemps().keep(javaHere(JavaTemps().keep(BasicArrayListUtil::getInstance()))->getImmutableInstance()), JavaTemps().keep((JavaArray<AnimationInterfaceFactoryInterface*>
+                                                {
+                                                    JavaTemps().keep(NullRotationAnimationFactory::getFactoryInstance())
+                                                })), JavaTemps().keep((JavaArray<BasicAnimationInterfaceFactoryInterface*>
+                                                {
+                                                    JavaTemps().keep(NullRotationAnimationFactory::getFactoryInstance())
+                                                })),javaOrdered( javaRaw(RectangleFactory::SINGLETON)),javaOrdered( javaRaw(RectangleFactory::ARRAY_OF_ARRAYS)), JavaTemps().keep(GDRotationBehaviorFactory::getInstance()), false});
+
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -122,11 +129,7 @@ NullGDGameLayerFactory::NullGDGameLayerFactory() : GDGameLayerFactory(BasicArray
 
 
     auto NullGDGameLayerFactory::create(GDObject* gdObject) -> GDGameLayer*{
-
-
-
-                            throw RuntimeException();
-                    
+throw (JavaTemps(), RuntimeException());
 }
 
 

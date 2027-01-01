@@ -100,16 +100,20 @@ class GDEventFactory
             : public virtual Object
              {
 
-    private: static GDEventFactory* instance_owner();
-    private: static GDEventFactory* instance;
+    private: static JavaVar<GDEventFactory*>& instance_owner();
+    private: static /*final*/JavaFin<GDEventFactory*> instance;
 
     public: static GDEventFactory* getInstance();
 
 
             
     public: GDEventFactory();
+    public: void javaConstruct();
         
-    public: GDEvent* create(JSONObject* jsonObject);
+    public: using JavaTwoStep = void;
+    public: explicit GDEventFactory(JavaBlank javaBlank);
+        
+    public: virtual GDEvent* create(JSONObject* jsonObject);
 
 };
 

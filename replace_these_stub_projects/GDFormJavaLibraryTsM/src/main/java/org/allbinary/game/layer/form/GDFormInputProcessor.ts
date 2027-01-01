@@ -38,7 +38,9 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { GDFormInput } from './GDFormInput.js';
+        import { GDForm } from './GDForm.js';
+//sameFolderImports - not GWT import - same folder const GDForm
+import { GDFormInput } from './GDFormInput.js';
 //sameFolderImports - not GWT import - same folder const GDFormInput
 
 export class GDFormInputProcessor
@@ -47,6 +49,8 @@ export class GDFormInputProcessor
         
 
     private static readonly instance: GDFormInputProcessor = new GDFormInputProcessor();
+
+    public static readonly gdForm: GDForm = new GDForm();
 
     public static getInstance(): GDFormInputProcessor{
 

@@ -38,6 +38,7 @@ typedef struct GDSpecialAnimation GDSpecialAnimation;
 struct GDSpecialAnimation {
     SpecialAnimation base;
 };
+extern const JavaRefs GDSpecialAnimation_refs;
 
 
 GDSpecialAnimation* GDSpecialAnimation_new(void);

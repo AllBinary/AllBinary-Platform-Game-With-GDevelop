@@ -37,7 +37,7 @@ class GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory extends BaseReso
     
 
     @override
-    void init(int level) {
+    void init([dynamic level = jnone]) {
         this.initImageCache(ImageCacheFactory.getInstance(), level);
     }
     
@@ -51,9 +51,9 @@ class GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory extends BaseReso
         final String loadingString = this.toString() + " Loading: ";
         int index = 0;
         ProgressCanvas progressCanvas = ProgressCanvasFactory.getInstance();
-        progressCanvas.addNormalPortion(portion, loadingString + jstr(index++));
+        progressCanvas.addNormalPortion(portion, jstr(loadingString) + jstr(jold(index, index = jint(index + 1))));
         this.addRectangles();
-        progressCanvas.addNormalPortion(portion, loadingString + jstr(index++));
+        progressCanvas.addNormalPortion(portion, jstr(loadingString) + jstr(jold(index, index = jint(index + 1))));
         super.init(level);
     }
     

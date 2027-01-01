@@ -29,7 +29,7 @@ typedef struct GDBehavior GDBehavior;
 typedef struct Graphics Graphics;
 typedef struct GDGameLayer GDGameLayer;
 typedef struct GDObject GDObject;
-typedef struct GameTickDisplayInfoSingleton GameTickDisplayInfoSingleton;
+typedef struct GDUtil GDUtil;
 typedef struct BasicArrayList BasicArrayList;
 #pragma push_macro("C23_STRUCT_ONLY")
 #undef C23_STRUCT_ONLY
@@ -40,18 +40,26 @@ typedef struct BasicArrayList BasicArrayList;
 typedef struct DestroyOutsideBehavior DestroyOutsideBehavior;
 struct DestroyOutsideBehavior {
     GDBehavior base;
-    GameTickDisplayInfoSingleton* gameTickDisplayInfoSingleton;
+    GDUtil* gdUtil;
 };
+extern const JavaRefs DestroyOutsideBehavior_refs;
 
 
 DestroyOutsideBehavior* DestroyOutsideBehavior_new(void);
 void DestroyOutsideBehavior_init(DestroyOutsideBehavior* this);
+#define DestroyOutsideBehavior_new0 DestroyOutsideBehavior_new
+#define DestroyOutsideBehavior_init0 DestroyOutsideBehavior_init
 
-bool DestroyOutsideBehavior_process(DestroyOutsideBehavior* this, BasicArrayList* gameLayerList, int32_t index, Graphics* graphics);
+bool DestroyOutsideBehavior_process4(DestroyOutsideBehavior* this, BasicArrayList* gameLayerList, int32_t index, Graphics* graphics);
+
+bool DestroyOutsideBehavior_process5(DestroyOutsideBehavior* this, BasicArrayList* gameLayerList, int32_t index, Graphics* graphics, double border);
+
+bool DestroyOutsideBehavior_process7(DestroyOutsideBehavior* this, BasicArrayList* gameLayerList, int32_t index, Graphics* graphics, double border, int32_t sceneWidth, int32_t sceneHeight);
 
 int32_t DestroyOutsideBehavior_SceneWindowWidth(DestroyOutsideBehavior* this);
 
 int32_t DestroyOutsideBehavior_SceneWindowHeight(DestroyOutsideBehavior* this);
+#define DestroyOutsideBehavior_process(...) JAVA_OVERLOADED(DestroyOutsideBehavior_process, __VA_ARGS__)
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void DestroyOutsideBehavior_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
@@ -65,8 +73,8 @@ void DestroyOutsideBehavior_register(void);
 
 #include "org/allbinary/game/layer/behavior/GDBehavior.h"
 
-#if __has_include("org/allbinary/graphics/displayable/GameTickDisplayInfoSingleton.h")
-#include "org/allbinary/graphics/displayable/GameTickDisplayInfoSingleton.h"
+#if __has_include("org/allbinary/game/layout/GDUtil.h")
+#include "org/allbinary/game/layout/GDUtil.h"
 #endif
 
 

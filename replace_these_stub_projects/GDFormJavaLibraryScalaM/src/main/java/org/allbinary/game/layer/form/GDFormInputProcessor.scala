@@ -5,7 +5,8 @@ package org.allbinary.game.layer.form
 
 /**  *  * @author User  */
 class GDFormInputProcessor {
-    import _root_.org.allbinary.game.layer.form.GDFormInputProcessor.{*}
+    import _root_.org.allbinary.game.layer.form.GDFormInputProcessor.{gdForm as _, *}
+    def gdForm : GDForm = _root_.org.allbinary.game.layer.form.GDFormInputProcessor.gdForm
 
     def append(gdFormInput : GDFormInput) : Unit = {
     }
@@ -23,6 +24,8 @@ class GDFormInputProcessor {
 
 object GDFormInputProcessor {
     private val instance : GDFormInputProcessor = new GDFormInputProcessor()
+
+    val gdForm : GDForm = new GDForm()
 
     /**      * @return the instance      */
     def getInstance() : GDFormInputProcessor = {

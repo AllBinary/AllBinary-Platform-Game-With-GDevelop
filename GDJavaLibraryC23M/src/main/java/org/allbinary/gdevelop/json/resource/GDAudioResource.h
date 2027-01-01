@@ -32,6 +32,7 @@ struct GDAudioResource {
     bool preloadAsSound;
     bool preloadAsMusic;
 };
+extern const JavaRefs GDAudioResource_refs;
 
 
 GDAudioResource* GDAudioResource_new(const char* kind, JSONObject* jsonObject);

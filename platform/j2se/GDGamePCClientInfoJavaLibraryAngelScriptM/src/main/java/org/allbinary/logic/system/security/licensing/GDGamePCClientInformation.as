@@ -21,7 +21,7 @@ class GDGamePCClientInformation : AbeClientInformation
 
     GDGamePCClientInformation@ jinit_GDGamePCClientInformation()
     {
-        this.jinit_AbeClientInformation(GDGameSoftwareInfo::getInstance().getName() + GDGamePCClientInformation::PC_DESC, GDGameSoftwareInfo::getInstance().getVersion(), GDGameSoftwareInfo::getInstance().getName() + GDGamePCClientInformation::PC_DESC + jstr(CommonSeps::getInstance().SPACE) + jstr(GDGameSoftwareInfo::getInstance().getVersion()), GDGameSoftwareInfo::getInstance().toShortString());
+        this.jinit_AbeClientInformation(GDGameSoftwareInfo::getInstance().getName() + GDGamePCClientInformation::PC_DESC, GDGameSoftwareInfo::getInstance().getVersion(), GDGameSoftwareInfo::getInstance().getName() + GDGamePCClientInformation::PC_DESC + CommonSeps::getInstance().SPACE + GDGameSoftwareInfo::getInstance().getVersion(), GDGameSoftwareInfo::getInstance().toShortString());
         return this;
     }
 }

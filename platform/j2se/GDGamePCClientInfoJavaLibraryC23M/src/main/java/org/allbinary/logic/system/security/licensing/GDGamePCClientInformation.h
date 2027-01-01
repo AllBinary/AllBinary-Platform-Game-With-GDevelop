@@ -38,6 +38,7 @@ typedef struct GDGamePCClientInformation GDGamePCClientInformation;
 struct GDGamePCClientInformation {
     AbeClientInformation base;
 };
+extern const JavaRefs GDGamePCClientInformation_refs;
 
 extern GDGamePCClientInformation* GDGamePCClientInformation_instance;
 

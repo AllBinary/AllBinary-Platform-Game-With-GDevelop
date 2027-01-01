@@ -43,6 +43,7 @@ struct GDThreedBehavior {
     RotationAnimation** rotationAnimationInterfaceArray;
     float rotationRemainderZ;
 };
+extern const JavaRefs GDThreedBehavior_refs;
 
 
 GDThreedBehavior* GDThreedBehavior_new(GDAnimationBehaviorBase* animationBehavior, RotationAnimation** rotationAnimationInterfaceArray);

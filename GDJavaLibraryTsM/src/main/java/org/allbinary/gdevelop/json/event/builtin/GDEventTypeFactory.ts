@@ -35,6 +35,8 @@ type StringUtil<T = any, U = any> = typeof StringUtil extends abstract new (...a
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
+
 export class GDEventTypeFactory
             extends Object
          {
@@ -70,7 +72,7 @@ export class GDEventTypeFactory
 
     public get(type: string): string{
 
-                        if(type.compareTo(this.COMMENT) == 0)
+                        if(jr$scmp(type, this.COMMENT) == 0)
                         
                                     {
                                     
@@ -83,7 +85,7 @@ export class GDEventTypeFactory
                                     }
                                 
                              else 
-                        if(type.compareTo(this.FOR_EACH) == 0)
+                        if(jr$scmp(type, this.FOR_EACH) == 0)
                         
                                     {
                                     
@@ -96,7 +98,7 @@ export class GDEventTypeFactory
                                     }
                                 
                              else 
-                        if(type.compareTo(this.FOR_EACH_CHILD) == 0)
+                        if((this.FOR_EACH_CHILD === type) || ("BuiltinCommonInstructions::ForEachChildVariable" === type))
                         
                                     {
                                     
@@ -109,7 +111,7 @@ export class GDEventTypeFactory
                                     }
                                 
                              else 
-                        if(type.compareTo(this.GROUP) == 0)
+                        if(jr$scmp(type, this.GROUP) == 0)
                         
                                     {
                                     
@@ -122,7 +124,7 @@ export class GDEventTypeFactory
                                     }
                                 
                              else 
-                        if(type.compareTo(this.LINK) == 0)
+                        if(jr$scmp(type, this.LINK) == 0)
                         
                                     {
                                     
@@ -135,7 +137,7 @@ export class GDEventTypeFactory
                                     }
                                 
                              else 
-                        if(type.compareTo(this.REPEAT) == 0)
+                        if(jr$scmp(type, this.REPEAT) == 0)
                         
                                     {
                                     
@@ -148,7 +150,7 @@ export class GDEventTypeFactory
                                     }
                                 
                              else 
-                        if(type.compareTo(this.STANDARD) == 0)
+                        if(jr$scmp(type, this.STANDARD) == 0)
                         
                                     {
                                     
@@ -161,7 +163,7 @@ export class GDEventTypeFactory
                                     }
                                 
                              else 
-                        if(type.compareTo(this.WHILE) == 0)
+                        if(jr$scmp(type, this.WHILE) == 0)
                         
                                     {
                                     

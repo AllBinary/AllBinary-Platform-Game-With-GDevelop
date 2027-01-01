@@ -39,10 +39,13 @@ typedef struct ResetAnimationBehavior ResetAnimationBehavior;
 struct ResetAnimationBehavior {
     char unused;
 };
+extern const JavaRefs ResetAnimationBehavior_refs;
 
 
 ResetAnimationBehavior* ResetAnimationBehavior_new(void);
 void ResetAnimationBehavior_init(ResetAnimationBehavior* this);
+#define ResetAnimationBehavior_new0 ResetAnimationBehavior_new
+#define ResetAnimationBehavior_init0 ResetAnimationBehavior_init
 
 ResetAnimationBehavior* ResetAnimationBehavior_getInstance(void);
 

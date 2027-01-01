@@ -17,11 +17,11 @@ class GDEffect : JObjectBase
     alias ABHashMap = org_allbinary_util_ABHashMap.ABHashMap;
     alias JSONObject = org_json_JSONObject.JSONObject;
     alias GDProjectStrings = org_allbinary_gdevelop_json_GDProjectStrings.GDProjectStrings;
-    string name;
-    string effectType;
-    ABHashMap doubleParameterMap;
-    ABHashMap stringParameterMap;
-    ABHashMap booleanParameterMap;
+    string name; alias name_jfield = name;
+    string effectType; alias effectType_jfield = effectType;
+    ABHashMap doubleParameterMap; alias doubleParameterMap_jfield = doubleParameterMap;
+    ABHashMap stringParameterMap; alias stringParameterMap_jfield = stringParameterMap;
+    ABHashMap booleanParameterMap; alias booleanParameterMap_jfield = booleanParameterMap;
 
 // Java field initializers and instance initializer blocks run after the super constructor
 private void jfields_GDEffect()

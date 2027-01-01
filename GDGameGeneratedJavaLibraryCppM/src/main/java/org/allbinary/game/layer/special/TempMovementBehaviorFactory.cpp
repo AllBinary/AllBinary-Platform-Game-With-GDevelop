@@ -61,12 +61,28 @@
 #endif
 
 
-TempMovementBehaviorFactory::TempMovementBehaviorFactory() : movementBehavior(TempMovementBehavior::NULL_TEMP_MOVEMENT_BEHAVIOR) {
+TempMovementBehaviorFactory::TempMovementBehaviorFactory() : TempMovementBehaviorFactory(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
-        auto TempMovementBehaviorFactory::instance_owner() -> TempMovementBehaviorFactory* { static std::unique_ptr<TempMovementBehaviorFactory> value(new TempMovementBehaviorFactory()); return value.get(); }
-TempMovementBehaviorFactory* TempMovementBehaviorFactory::instance = nullptr;
+        
+auto TempMovementBehaviorFactory::javaConstruct() -> void {
+        (JavaTemps(), this->javaFields());
+        }
+        
+TempMovementBehaviorFactory::TempMovementBehaviorFactory(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
 
-    auto TempMovementBehaviorFactory::getInstance() -> TempMovementBehaviorFactory* { return instance_owner(); }
+        auto TempMovementBehaviorFactory::instance_owner() -> JavaVar<TempMovementBehaviorFactory*>& { static JavaOnce<JavaVar<TempMovementBehaviorFactory*>> value; return value.get([](JavaVar<TempMovementBehaviorFactory*>& made) { made = (JavaTemps(), javaFresh(JavaNew<TempMovementBehaviorFactory>().get())); }); }
+/*final*/JavaFin<TempMovementBehaviorFactory*> TempMovementBehaviorFactory::instance = std::move(TempMovementBehaviorFactory::instance_owner());
+
+    auto TempMovementBehaviorFactory::getInstance() -> TempMovementBehaviorFactory* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
+
+
+    auto TempMovementBehaviorFactory::javaFields() -> void{
+this->movementBehavior= TempMovementBehavior::NULL_TEMP_MOVEMENT_BEHAVIOR;
+    
+}
 
 
 

@@ -25,9 +25,9 @@ class GDResourceFolder : JObjectBase
     alias JSONArray = org_json_JSONArray.JSONArray;
     alias JSONObject = org_json_JSONObject.JSONObject;
     alias GDProjectStrings = org_allbinary_gdevelop_json_GDProjectStrings.GDProjectStrings;
-    LogUtil logUtil;
-    string name;
-    BasicArrayList resourceList;
+    LogUtil logUtil; alias logUtil_jfield = logUtil;
+    string name; alias name_jfield = name;
+    BasicArrayList resourceList; alias resourceList_jfield = resourceList;
     enum string RESOURCES = "Resources: ";
 
 // Java field initializers and instance initializer blocks run after the super constructor
@@ -51,7 +51,7 @@ private void jfields_GDResourceFolder()
             this.resourceList.add(jbox(nextJSONObject.getString(gdProjectStrings.NAME)));
         }
         CommonStrings commonStrings = CommonStrings.getInstance();
-        this.logUtil.putF(GDResourceFolder.RESOURCES ~ jstr(this.resourceList.size()), this, commonStrings.CONSTRUCTOR);
+        this.logUtil.putF(jstr(GDResourceFolder.RESOURCES) ~ jstr(this.resourceList.size()), this, commonStrings.CONSTRUCTOR);
     }
 }
 

@@ -51,10 +51,13 @@ struct GDPrimitiveDrawingLinesOnly {
     LinePathAnimation* linePathAnimation;
     BasicArrayList* pointList;
 };
+extern const JavaRefs GDPrimitiveDrawingLinesOnly_refs;
 
 
 GDPrimitiveDrawingLinesOnly* GDPrimitiveDrawingLinesOnly_new(void);
 void GDPrimitiveDrawingLinesOnly_init(GDPrimitiveDrawingLinesOnly* this);
+#define GDPrimitiveDrawingLinesOnly_new0 GDPrimitiveDrawingLinesOnly_new
+#define GDPrimitiveDrawingLinesOnly_init0 GDPrimitiveDrawingLinesOnly_init
 
 void GDPrimitiveDrawingLinesOnly_nextFrame(GDPrimitiveDrawingLinesOnly* this);
 

@@ -25,19 +25,19 @@ class GDInitialInstance : JObjectBase
     alias JSONObject = org_json_JSONObject.JSONObject;
     alias GDProjectStrings = org_allbinary_gdevelop_json_GDProjectStrings.GDProjectStrings;
     alias GDVariable = org_allbinary_gdevelop_json_GDVariable.GDVariable;
-    ABHashMap numberPropertiesMap;
-    ABHashMap stringPropertiesMap;
-    string name;
-    double x = 0;
-    double y = 0;
-    double angle = 0;
-    int zOrder;
-    string layer;
-    bool personalizedSize;
-    double width = 0;
-    double height = 0;
-    BasicArrayList initialVariableList;
-    string persistentUuid;
+    ABHashMap numberPropertiesMap; alias numberPropertiesMap_jfield = numberPropertiesMap;
+    ABHashMap stringPropertiesMap; alias stringPropertiesMap_jfield = stringPropertiesMap;
+    string name; alias name_jfield = name;
+    double x = 0; alias x_jfield = x;
+    double y = 0; alias y_jfield = y;
+    double angle = 0; alias angle_jfield = angle;
+    int zOrder; alias zOrder_jfield = zOrder;
+    string layer; alias layer_jfield = layer;
+    bool personalizedSize; alias personalizedSize_jfield = personalizedSize;
+    double width = 0; alias width_jfield = width;
+    double height = 0; alias height_jfield = height;
+    BasicArrayList initialVariableList; alias initialVariableList_jfield = initialVariableList;
+    string persistentUuid; alias persistentUuid_jfield = persistentUuid;
 
 // Java field initializers and instance initializer blocks run after the super constructor
 private void jfields_GDInitialInstance()
@@ -59,9 +59,9 @@ private void jfields_GDInitialInstance()
         this.zOrder = jsonObject.getInt(gdProjectStrings.Z_ORDER);
         this.personalizedSize = jsonObject.getBoolean(gdProjectStrings.CUSTOM_SIZE);
         this.layer = jsonObject.getString(gdProjectStrings.LAYER);
-        this.width = jsonObject.getDouble(gdProjectStrings.WIDTH);
-        this.height = jsonObject.getDouble(gdProjectStrings.HEIGHT);
-        this.persistentUuid = jsonObject.getString(gdProjectStrings.PERSISTED_UUID);
+        this.width = (this.personalizedSize || jsonObject.has(gdProjectStrings.WIDTH) ? jsonObject.getDouble(gdProjectStrings.WIDTH) : 0);
+        this.height = (this.personalizedSize || jsonObject.has(gdProjectStrings.HEIGHT) ? jsonObject.getDouble(gdProjectStrings.HEIGHT) : 0);
+        this.persistentUuid = (jsonObject.has(gdProjectStrings.PERSISTED_UUID) ? jsonObject.getString(gdProjectStrings.PERSISTED_UUID) : "");
         JSONArray numberPropertiesJSONArray = jsonObject.getJSONArray(gdProjectStrings.NUMBER_PROPERTIES);
         int size = numberPropertiesJSONArray.length();
         JSONObject nextJSONObject;
@@ -70,8 +70,8 @@ private void jfields_GDInitialInstance()
         for (int index = 0; index < size; index++) {
             nextJSONObject = numberPropertiesJSONArray.getJSONObject(index);
             name = nextJSONObject.getString(gdProjectStrings.NAME);
-            valueAsDouble = nextJSONObject.getDouble(gdProjectStrings.VALUE);
-            this.numberPropertiesMap.put(name, valueAsDouble);
+            valueAsDouble = Double.valueOf(nextJSONObject.getDouble(gdProjectStrings.VALUE));
+            this.numberPropertiesMap.put(jbox(name), valueAsDouble);
         }
         JSONArray stringPropertiesJSONArray = jsonObject.getJSONArray(gdProjectStrings.STRING_PROPERTIES);
         size = stringPropertiesJSONArray.length();
@@ -80,7 +80,7 @@ private void jfields_GDInitialInstance()
             nextJSONObject = stringPropertiesJSONArray.getJSONObject(index);
             name = nextJSONObject.getString(gdProjectStrings.NAME);
             value = nextJSONObject.getString(gdProjectStrings.VALUE);
-            this.stringPropertiesMap.put(name, jbox(value));
+            this.stringPropertiesMap.put(jbox(name), jbox(value));
         }
         JSONArray variableJSONArray = jsonObject.getJSONArray(gdProjectStrings.INITIAL_VARIABLE);
         size = variableJSONArray.length();

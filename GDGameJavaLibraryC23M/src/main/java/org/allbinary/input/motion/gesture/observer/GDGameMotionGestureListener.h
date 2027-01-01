@@ -56,6 +56,7 @@ struct GDGameMotionGestureListener {
     RectangleCollisionUtil* rectangleCollisionUtil;
     BasicArrayList* gameLayerDraggedList;
 };
+extern const JavaRefs GDGameMotionGestureListener_refs;
 
 
 GDGameMotionGestureListener* GDGameMotionGestureListener_new(void);

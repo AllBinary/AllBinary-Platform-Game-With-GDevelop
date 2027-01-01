@@ -24,7 +24,7 @@ static import org_allbinary_logic_system_security_licensing_GDGameClientInformat
 static import org_allbinary_media_audio_GDGameSoundsFactory;
 static import org_microemu_app_MidletJOGLInterface;
 
-class GDGameMIDlet : org_allbinary_game_GDGameMIDlet.GDGameMIDlet, org_microemu_app_MidletJOGLInterface.MidletJOGLInterface
+class GDGameMIDlet : org_allbinary_game_GDGameMIDlet.GDGameMIDlet
 {
     alias LogUtil = org_allbinary_logic_communication_log_LogUtil.LogUtil;
     alias ResourceUtil = org_allbinary_data_resource_ResourceUtil.ResourceUtil;
@@ -47,9 +47,9 @@ class GDGameMIDlet : org_allbinary_game_GDGameMIDlet.GDGameMIDlet, org_microemu_
     alias GDGameClientInformationInterfaceFactory = org_allbinary_logic_system_security_licensing_GDGameClientInformationInterfaceFactory.GDGameClientInformationInterfaceFactory;
     alias GDGameSoundsFactory = org_allbinary_media_audio_GDGameSoundsFactory.GDGameSoundsFactory;
     alias MidletJOGLInterface = org_microemu_app_MidletJOGLInterface.MidletJOGLInterface;
-    private int DEVICE_ID = 0;
-    private AllMotionRecognizer motionRecognizer;
-    private bool dragged = false;
+    private int DEVICE_ID = 0; alias DEVICE_ID_jfield = DEVICE_ID;
+    private AllMotionRecognizer motionRecognizer; alias motionRecognizer_jfield = motionRecognizer;
+    private bool dragged = false; alias dragged_jfield = dragged;
 
 // Java field initializers and instance initializer blocks run after the super constructor
 private void jfields_GDGameMIDlet()
@@ -70,8 +70,6 @@ private void jfields_GDGameMIDlet()
     static if (__traits(hasMember, org_allbinary_game_GDGameMIDlet.GDGameMIDlet, "mouseWheelMoved") && __traits(getOverloads, org_allbinary_game_GDGameMIDlet.GDGameMIDlet, "mouseWheelMoved").length > 0) alias mouseWheelMoved = org_allbinary_game_GDGameMIDlet.GDGameMIDlet.mouseWheelMoved;
     
 
-    mixin JForwardInherited!(org_allbinary_game_GDGameMIDlet.GDGameMIDlet, org_microemu_app_MidletJOGLInterface.MidletJOGLInterface, "initView");
-
     this()
     {
         super(GDGameClientInformationInterfaceFactory.getFactoryInstance());
@@ -86,7 +84,7 @@ private void jfields_GDGameMIDlet()
 
     override void init_()
     {
-        try {
+        try { try {
             LogUtil logUtil = LogUtil.getInstance();
             logUtil.putF(this.commonStrings.START, this, this.commonStrings.INIT);
             ResourceUtil.getInstance().setClassLoader(ClassLoader.getSystemClassLoader());
@@ -117,7 +115,7 @@ private void jfields_GDGameMIDlet()
             gameConfigurationCentral.PLAYER_INPUT_WAIT.setDefault();
             gameConfigurationCentral.SCALE.setDefaultValue(smallIntegerSingletonFactory.getAt(3));
             gameConfigurationCentral.SCALE.setDefault();
-        } catch (JException e) {
+        } catch (JRangeError jrange) { throw jindexException(jrange); } } catch (JException e) {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e);
         }
     }
@@ -125,10 +123,10 @@ private void jfields_GDGameMIDlet()
 
     override void stopAll()
     {
-        try {
+        try { try {
             new Sounds(EarlySoundsFactory.getInstance()).stopAll();
             new Sounds(GDGameSoundsFactory.getInstance()).stopAll();
-        } catch (JException e) {
+        } catch (JRangeError jrange) { throw jindexException(jrange); } } catch (JException e) {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, "stopAll", e);
         }
     }
@@ -141,9 +139,9 @@ private void jfields_GDGameMIDlet()
 
     override void mousePressed(int x, int y, int button)
     {
-        try {
+        try { try {
             this.motionRecognizer.processStartMotionEvent(x, y, this.DEVICE_ID, button);
-        } catch (JException e) {
+        } catch (JRangeError jrange) { throw jindexException(jrange); } } catch (JException e) {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, "mousePressed", e);
         }
     }
@@ -151,10 +149,10 @@ private void jfields_GDGameMIDlet()
 
     override void mouseReleased(int x, int y, int button)
     {
-        try {
+        try { try {
             this.dragged = false;
             this.motionRecognizer.processEndMotionEvent(x, y, this.DEVICE_ID, button);
-        } catch (JException e) {
+        } catch (JRangeError jrange) { throw jindexException(jrange); } } catch (JException e) {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, "mouseReleased", e);
         }
     }
@@ -164,13 +162,13 @@ private void jfields_GDGameMIDlet()
 
     override void mouseMoved(int x, int y, int button)
     {
-        try {
+        try { try {
             if (this.dragged) {
                 this.motionRecognizer.processDraggedMotionEvent(x, y, this.DEVICE_ID, button);
             } else {
                 this.motionRecognizer.processMovedMotionEvent(x, y, this.DEVICE_ID, button);
             }
-        } catch (JException e) {
+        } catch (JRangeError jrange) { throw jindexException(jrange); } } catch (JException e) {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, "mouseMoved", e);
         }
     }
@@ -178,10 +176,10 @@ private void jfields_GDGameMIDlet()
 
     override void mouseDragged(int x, int y, int button)
     {
-        try {
+        try { try {
             this.dragged = true;
             this.motionRecognizer.processDraggedMotionEvent(x, y, this.DEVICE_ID, button);
-        } catch (JException e) {
+        } catch (JRangeError jrange) { throw jindexException(jrange); } } catch (JException e) {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, "mouseDragged", e);
         }
     }
@@ -189,9 +187,9 @@ private void jfields_GDGameMIDlet()
 
     override void mouseWheelMoved(int x, int y, int button)
     {
-        try {
+        try { try {
             this.motionRecognizer.processScrolledMotionEvent(x, y, this.DEVICE_ID, button);
-        } catch (JException e) {
+        } catch (JRangeError jrange) { throw jindexException(jrange); } } catch (JException e) {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, "mouseWheelMoved", e);
         }
     }

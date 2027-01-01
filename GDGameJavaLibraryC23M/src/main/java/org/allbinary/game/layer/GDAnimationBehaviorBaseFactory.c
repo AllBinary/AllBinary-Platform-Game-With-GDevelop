@@ -6,29 +6,32 @@
 
 
 static GDAnimationBehaviorBaseFactory* GDAnimationBehaviorBaseFactory_instance;
+JAVA_REFS_OF(GDAnimationBehaviorBaseFactory, nullptr, -1);
 
 
+
+
+static void GDAnimationBehaviorBaseFactory_staticInitBody(void) {
+    J_S(J_SET(GDAnimationBehaviorBaseFactory_instance, J_X(GDAnimationBehaviorBaseFactory_new())));
+}
 
 void GDAnimationBehaviorBaseFactory_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
-    GDAnimationBehaviorBaseFactory_instance = GDAnimationBehaviorBaseFactory_new();
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.game.layer.GDAnimationBehaviorBaseFactory", GDAnimationBehaviorBaseFactory_staticInitBody);
 }
 
 void GDAnimationBehaviorBaseFactory_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("GDAnimationBehaviorBaseFactory", nullptr);
+    java_register_class_name("GDAnimationBehaviorBaseFactory", "org.allbinary.game.layer.GDAnimationBehaviorBaseFactory");
     java_register_method("GDAnimationBehaviorBaseFactory", "<new>", (void*) GDAnimationBehaviorBaseFactory_new);
     java_register_method("GDAnimationBehaviorBaseFactory", "create", (void*) GDAnimationBehaviorBaseFactory_create);
     java_register_method("GDAnimationBehaviorBaseFactory", "create()", (void*) GDAnimationBehaviorBaseFactory_create);
     java_register_method("GDAnimationBehaviorBaseFactory", "create@1", (void*) GDAnimationBehaviorBaseFactory_create);
+    registered = true;
 }
 
 void GDAnimationBehaviorBaseFactory_init(GDAnimationBehaviorBaseFactory* this) {
@@ -37,7 +40,7 @@ void GDAnimationBehaviorBaseFactory_init(GDAnimationBehaviorBaseFactory* this) {
 }
 
 GDAnimationBehaviorBaseFactory* GDAnimationBehaviorBaseFactory_new(void) {
-    GDAnimationBehaviorBaseFactory* this = java_object_alloc(sizeof(GDAnimationBehaviorBaseFactory), "GDAnimationBehaviorBaseFactory");
+    GDAnimationBehaviorBaseFactory* this = JAVA_NEW(GDAnimationBehaviorBaseFactory);
     GDAnimationBehaviorBaseFactory_init(this);
     return this;
 }
@@ -45,11 +48,11 @@ GDAnimationBehaviorBaseFactory* GDAnimationBehaviorBaseFactory_new(void) {
 
 GDAnimationBehaviorBaseFactory* GDAnimationBehaviorBaseFactory_getInstance(void) {
     GDAnimationBehaviorBaseFactory_staticInit();
-        return (GDAnimationBehaviorBaseFactory_staticInit(), GDAnimationBehaviorBaseFactory_instance);
+        return J_X(J_LS(GDAnimationBehaviorBaseFactory_staticInit(), GDAnimationBehaviorBaseFactory_instance));
 }
 
 
 GDAnimationBehaviorBase* GDAnimationBehaviorBaseFactory_create(GDAnimationBehaviorBaseFactory* this) {
-        return GDAnimationBehaviorBase_getInstance();
+        return J_X(J_X(GDAnimationBehaviorBase_getInstance()));
 }
 

@@ -258,3 +258,4 @@ fallback workingzig/j2me/input/NoTouchButtonJavaLibraryZigM/src/main/java
 fallback workingzig/allbinary_src/LogJ2MEJavaLibraryZigM/src/main/java
 fallback workingzig/j2me/logging/LoggingJ2MEExceptionZigM/src/main/java
 fallback workingzig/j2me/FullScreenNoneJavaLibraryZigM/src/main/java
+working_thirdpartyzig/physics/jbox2d/jbox2d-libraryZig/src/main/java

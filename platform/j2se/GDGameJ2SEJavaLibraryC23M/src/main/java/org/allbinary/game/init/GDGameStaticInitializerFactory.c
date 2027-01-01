@@ -23,28 +23,32 @@
 
 
 static GameInitializationInterface* GDGameStaticInitializerFactory_STATIC;
+JAVA_REFS_OF(GDGameStaticInitializerFactory, &BasicBuildGameInitializerFactory_refs, -1);
 
+
+
+static void GDGameStaticInitializerFactory_staticInitBody(void) {
+    BasicBuildGameInitializerFactory_staticInit();
+    J_S(J_SET(GDGameStaticInitializerFactory_STATIC, J_X(({ J2MEGDGameStaticInitializer_staticInit(); J2MEGDGameStaticInitializer_new(J_X(({ auto jo1 = J_X(J_X(GDGameJ2MEEarlyResourceInitialization_new())); auto jo2 = J_X(J_X(GDGameResourceInitialization_new())); auto jo3 = J_X(J_X(GDGameJ2MEAnimationInterfaceFactoryEarlyResourceInitialization_new())); ((ResourceInitialization**) JAVA_ARRAY_FROM(ResourceInitialization*, 4, (ResourceInitialization*[]){ jo1, jo2, jo3, J_X(GDGameJ2MEAnimationInterfaceFactoryResourceInitialization_new()) })); })), 15); }))));
+}
 
 void GDGameStaticInitializerFactory_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
-    GDGameStaticInitializerFactory_STATIC = J2MEGDGameStaticInitializer_new(((ResourceInitialization**) java_array_from(sizeof(ResourceInitialization*), sizeof((ResourceInitialization*[]){ GDGameJ2MEEarlyResourceInitialization_new(), GDGameResourceInitialization_new(), GDGameJ2MEAnimationInterfaceFactoryEarlyResourceInitialization_new(), GDGameJ2MEAnimationInterfaceFactoryResourceInitialization_new() }) / sizeof(ResourceInitialization*), (ResourceInitialization*[]){ GDGameJ2MEEarlyResourceInitialization_new(), GDGameResourceInitialization_new(), GDGameJ2MEAnimationInterfaceFactoryEarlyResourceInitialization_new(), GDGameJ2MEAnimationInterfaceFactoryResourceInitialization_new() })), 15);
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.game.init.GDGameStaticInitializerFactory", GDGameStaticInitializerFactory_staticInitBody);
 }
 
 void GDGameStaticInitializerFactory_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("GDGameStaticInitializerFactory", "BasicBuildGameInitializerFactory");
+    java_register_class_name("GDGameStaticInitializerFactory", "org.allbinary.game.init.GDGameStaticInitializerFactory");
     java_register_method("GDGameStaticInitializerFactory", "<new>", (void*) GDGameStaticInitializerFactory_new);
     java_register_method("GDGameStaticInitializerFactory", "getInstance", (void*) GDGameStaticInitializerFactory_getInstance);
     java_register_method("GDGameStaticInitializerFactory", "getInstance()", (void*) GDGameStaticInitializerFactory_getInstance);
     java_register_method("GDGameStaticInitializerFactory", "getInstance@1", (void*) GDGameStaticInitializerFactory_getInstance);
+    registered = true;
 }
 
 void GDGameStaticInitializerFactory_init(GDGameStaticInitializerFactory* this) {
@@ -54,13 +58,13 @@ void GDGameStaticInitializerFactory_init(GDGameStaticInitializerFactory* this) {
 }
 
 GDGameStaticInitializerFactory* GDGameStaticInitializerFactory_new(void) {
-    GDGameStaticInitializerFactory* this = java_object_alloc(sizeof(GDGameStaticInitializerFactory), "GDGameStaticInitializerFactory");
+    GDGameStaticInitializerFactory* this = JAVA_NEW(GDGameStaticInitializerFactory);
     GDGameStaticInitializerFactory_init(this);
     return this;
 }
 
 
 GameInitializationInterface* GDGameStaticInitializerFactory_getInstance(GDGameStaticInitializerFactory* this) {
-        return (GDGameStaticInitializerFactory_staticInit(), GDGameStaticInitializerFactory_STATIC);
+        return J_X(J_LS(GDGameStaticInitializerFactory_staticInit(), GDGameStaticInitializerFactory_STATIC));
 }
 

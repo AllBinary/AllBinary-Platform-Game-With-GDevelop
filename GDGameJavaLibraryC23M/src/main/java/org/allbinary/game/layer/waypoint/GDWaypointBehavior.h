@@ -69,6 +69,7 @@ struct GDWaypointBehavior {
     PathFindingLayerInterface* associatedAdvancedRTSGameLayer;
     TimeDelayHelper* repeatedToLong;
 };
+extern const JavaRefs GDWaypointBehavior_refs;
 
 extern BasicArrayList* GDWaypointBehavior_DEFAULT;
 

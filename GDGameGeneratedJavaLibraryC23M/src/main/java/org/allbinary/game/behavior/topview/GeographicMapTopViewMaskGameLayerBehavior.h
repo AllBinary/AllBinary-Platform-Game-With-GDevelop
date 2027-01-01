@@ -59,6 +59,7 @@ struct GeographicMapTopViewMaskGameLayerBehavior {
     BasicArrayList* unsafePossibleGeographicMapCellPositionList;
     bool autoStepBlocks;
 };
+extern const JavaRefs GeographicMapTopViewMaskGameLayerBehavior_refs;
 
 
 GeographicMapTopViewMaskGameLayerBehavior* GeographicMapTopViewMaskGameLayerBehavior_new(int32_t maxGravityActionIndex, bool autoStepBlocks, int32_t offsetY);

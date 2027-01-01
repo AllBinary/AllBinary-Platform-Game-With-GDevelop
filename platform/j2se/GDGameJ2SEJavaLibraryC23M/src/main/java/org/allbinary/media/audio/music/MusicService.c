@@ -5,23 +5,27 @@
 #endif
 
 
+JAVA_REFS_OF(MusicService, &BaseMusicService_refs, -1);
+
+
+static void MusicService_staticInitBody(void) {
+    BaseMusicService_staticInit();
+}
 
 void MusicService_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.media.audio.music.MusicService", MusicService_staticInitBody);
 }
 
 void MusicService_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("MusicService", "BaseMusicService");
+    java_register_class_name("MusicService", "org.allbinary.media.audio.music.MusicService");
     java_register_method("MusicService", "<new>", (void*) MusicService_new);
+    registered = true;
 }
 
 void MusicService_init(MusicService* this) {
@@ -31,7 +35,7 @@ void MusicService_init(MusicService* this) {
 }
 
 MusicService* MusicService_new(void) {
-    MusicService* this = java_object_alloc(sizeof(MusicService), "MusicService");
+    MusicService* this = JAVA_NEW(MusicService);
     MusicService_init(this);
     return this;
 }

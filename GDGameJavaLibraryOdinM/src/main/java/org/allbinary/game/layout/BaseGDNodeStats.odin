@@ -20,9 +20,10 @@ package allbinary
 // jclass BaseGDNodeStats extends Object
 BaseGDNodeStats__sinit: i64 = 0;
 BaseGDNodeStats__clinit :: proc() -> i64 {
-    if BaseGDNodeStats__sinit != 0 { return 0; }
+    if BaseGDNodeStats__sinit != 0 { return jr_classInitAgain(BaseGDNodeStats__sinit, "org.allbinary.game.layout.BaseGDNodeStats"); }
     BaseGDNodeStats__sinit = 1;
     Object__clinit();
+    if jexc != 0 { BaseGDNodeStats__sinit = 2; }
     return 0;
 }
 BaseGDNodeStats__initFields :: proc(this: i64) -> i64 {
@@ -34,7 +35,7 @@ BaseGDNodeStats__init_0 :: proc(this: i64) -> i64 {
     return BaseGDNodeStats__initFields(this);
 }
 BaseGDNodeStats__new_0 :: proc() -> i64 {
-    BaseGDNodeStats__clinit();
+    if BaseGDNodeStats__sinit != 1 { BaseGDNodeStats__clinit(); if jexc != 0 { return 0; } }
     this := jnew(jcid_BaseGDNodeStats, jsize_BaseGDNodeStats);
     BaseGDNodeStats__init_0(this);
     if jexc != 0 { return 0; }

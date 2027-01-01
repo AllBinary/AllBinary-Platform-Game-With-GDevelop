@@ -73,6 +73,7 @@ struct GDGeographicMap {
     int32_t* currentFrameArray;
     Animation** animationArray;
 };
+extern const JavaRefs GDGeographicMap_refs;
 
 
 GDGeographicMap* GDGeographicMap_new(AllBinaryTiledLayerFactoryInterface* tiledLayerFactoryInterface, TileLayer* tileLayer, int32_t* cellTypeIdToGeographicMapCellType, TiledMap* map, Image* tileSetImage, GeographicMapCellTypeFactory* geographicMapCellTypeFactory, BasicColor* foregroundColor, BasicColor* backgroundColor, BasicColor* debugColor, CustomMapGeneratorBaseFactory* customMapGeneratorBaseFactory);

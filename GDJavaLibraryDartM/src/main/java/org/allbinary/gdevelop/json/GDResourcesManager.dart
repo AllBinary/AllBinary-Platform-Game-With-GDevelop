@@ -21,7 +21,7 @@ import 'package:allbinary/org/allbinary/gdevelop/json/GDProjectStrings.dart';
 class GDResourcesManager {
     static final GDResourcesManager NULL_GDRESOURCEMANAGER = GDResourcesManager(JSONObject.NULL_JSONOBJECT);
     late LogUtil logUtil;
-    late String RESOURCES;
+    dynamic RESOURCES;
     late BasicArrayList resourceList;
 
     // Java field initializers run after the base constructor
@@ -34,7 +34,7 @@ class GDResourcesManager {
 
     GDResourcesManager(JSONObject jsonObject) {
         this.initFieldsGDResourcesManager();
-        if (jsonObject == JSONObject.NULL_JSONOBJECT) {
+        if (jsame(jsonObject, JSONObject.NULL_JSONOBJECT)) {
         } else {
             final CommonStrings commonStrings = CommonStrings.getInstance();
             final GDProjectStrings gdProjectStrings = GDProjectStrings.getInstance();
@@ -46,7 +46,7 @@ class GDResourcesManager {
                 nextJSONObject = conditionJSONArray.getJSONObject(index);
                 this.resourceList.add(resourceFactory.create(nextJSONObject));
             }
-            this.logUtil.putF(this.RESOURCES + jstr(this.resourceList.size()), this, commonStrings.CONSTRUCTOR);
+            this.logUtil.putF(jstr(this.RESOURCES) + jstr(this.resourceList.size()), this, commonStrings.CONSTRUCTOR);
         }
     }
 }

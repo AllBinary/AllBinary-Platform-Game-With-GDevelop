@@ -59,13 +59,23 @@
 #endif
 
 
-OffsetBehavior::OffsetBehavior() {
+OffsetBehavior::OffsetBehavior() : OffsetBehavior(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
         
-    auto OffsetBehavior::getInstance() -> OffsetBehavior* { return instance_owner(); }
+auto OffsetBehavior::javaConstruct() -> void {
+        (JavaTemps(), JavaSuper<BaseOffsetBehavior>{this});
+        }
+        
+OffsetBehavior::OffsetBehavior(JavaBlank javaBlank) : BaseOffsetBehavior(javaBlank) {
+            (void) javaBlank;
+        }
 
-auto OffsetBehavior::instance_owner() -> OffsetBehavior* { static std::unique_ptr<OffsetBehavior> value(new OffsetBehavior()); return value.get(); }
-OffsetBehavior* OffsetBehavior::instance = nullptr;
+        
+    auto OffsetBehavior::getInstance() -> OffsetBehavior* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
+
+auto OffsetBehavior::instance_owner() -> JavaVar<OffsetBehavior*>& { static JavaOnce<JavaVar<OffsetBehavior*>> value; return value.get([](JavaVar<OffsetBehavior*>& made) { made = (JavaTemps(), javaFresh(JavaNew<OffsetBehavior>().get())); }); }
+/*final*/JavaFin<OffsetBehavior*> OffsetBehavior::instance = std::move(OffsetBehavior::instance_owner());
 
     auto OffsetBehavior::PointX(int32_t value) -> int32_t{
 

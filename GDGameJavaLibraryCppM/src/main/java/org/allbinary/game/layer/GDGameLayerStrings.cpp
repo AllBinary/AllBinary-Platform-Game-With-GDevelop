@@ -56,12 +56,21 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-GDGameLayerStrings::GDGameLayerStrings() {
+GDGameLayerStrings::GDGameLayerStrings() : GDGameLayerStrings(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
-        auto GDGameLayerStrings::instance_owner() -> GDGameLayerStrings* { static std::unique_ptr<GDGameLayerStrings> value(new GDGameLayerStrings()); return value.get(); }
-GDGameLayerStrings* GDGameLayerStrings::instance = nullptr;
+        
+auto GDGameLayerStrings::javaConstruct() -> void {
+        }
+        
+GDGameLayerStrings::GDGameLayerStrings(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
 
-    auto GDGameLayerStrings::getInstance() -> GDGameLayerStrings* { return instance_owner(); }
+        auto GDGameLayerStrings::instance_owner() -> JavaVar<GDGameLayerStrings*>& { static JavaOnce<JavaVar<GDGameLayerStrings*>> value; return value.get([](JavaVar<GDGameLayerStrings*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDGameLayerStrings>().get())); }); }
+/*final*/JavaFin<GDGameLayerStrings*> GDGameLayerStrings::instance = std::move(GDGameLayerStrings::instance_owner());
+
+    auto GDGameLayerStrings::getInstance() -> GDGameLayerStrings* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 
 
 

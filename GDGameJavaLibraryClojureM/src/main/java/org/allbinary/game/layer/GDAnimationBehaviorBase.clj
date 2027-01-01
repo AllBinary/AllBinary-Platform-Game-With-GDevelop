@@ -71,6 +71,17 @@
 (JR/signature 'GDAnimationBehaviorBase :jm_setAnimationArray_1 "[Lorg/allbinary/animation/IndexedAnimation;" 'jm_setAnimationArray_1)
 
     
+(defn jm_hasFocus_0 [this]
+  (let []
+        false))
+
+    
+(defn jm_setFocus_1 [this p_focused]
+  (let [ l_focused p_focused]
+        nil))
+(JR/signature 'GDAnimationBehaviorBase :jm_setFocus_1 "Z" 'jm_setFocus_1)
+
+    
 (defn jm_add_1 [this p_gameLayer]
   (let [ l_gameLayer p_gameLayer]
         nil))

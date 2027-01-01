@@ -23,19 +23,31 @@ package allbinary
 
 // jclass GDGameNeededTouchButtonsBuilder extends BaseTouchInput
 // jfield GDGameNeededTouchButtonsBuilder logUtil
+// jref GDGameNeededTouchButtonsBuilder logUtil
 GDGameNeededTouchButtonsBuilder__sinit: i64 = 0;
 GDGameNeededTouchButtonsBuilder__sv_instance: i64 = 0;
-GDGameNeededTouchButtonsBuilder__sget_instance :: proc() -> i64 { GDGameNeededTouchButtonsBuilder__clinit(); return GDGameNeededTouchButtonsBuilder__sv_instance; }
-GDGameNeededTouchButtonsBuilder__sset_instance :: proc(v: i64) -> i64 { GDGameNeededTouchButtonsBuilder__clinit(); GDGameNeededTouchButtonsBuilder__sv_instance = v; return v; }
+GDGameNeededTouchButtonsBuilder__sget_instance :: proc() -> i64 { if GDGameNeededTouchButtonsBuilder__sinit != 1 { GDGameNeededTouchButtonsBuilder__clinit(); if jexc != 0 { return 0; } } return jr_hold(GDGameNeededTouchButtonsBuilder__sv_instance); }
+GDGameNeededTouchButtonsBuilder__sset_instance :: proc(v: i64) -> i64 { if GDGameNeededTouchButtonsBuilder__sinit != 1 { GDGameNeededTouchButtonsBuilder__clinit(); if jexc != 0 { return 0; } } jr_sset(&GDGameNeededTouchButtonsBuilder__sv_instance, v); return v; }
+GDGameNeededTouchButtonsBuilder__sbody :: proc() -> i64 {
+    jfm := jr_enter();
+    jr_sset(&GDGameNeededTouchButtonsBuilder__sv_instance, GDGameNeededTouchButtonsBuilder__new_0());
+    jr_tpop(jfm);
+    if jexc != 0 { return 0; }
+    return 0;
+}
 GDGameNeededTouchButtonsBuilder__clinit :: proc() -> i64 {
-    if GDGameNeededTouchButtonsBuilder__sinit != 0 { return 0; }
+    if GDGameNeededTouchButtonsBuilder__sinit != 0 { return jr_classInitAgain(GDGameNeededTouchButtonsBuilder__sinit, "org.allbinary.input.motion.button.GDGameNeededTouchButtonsBuilder"); }
     GDGameNeededTouchButtonsBuilder__sinit = 1;
     BaseTouchInput__clinit();
-    GDGameNeededTouchButtonsBuilder__sv_instance = GDGameNeededTouchButtonsBuilder__new_0();
+    if jexc != 0 { GDGameNeededTouchButtonsBuilder__sinit = 2; return 0; }
+    GDGameNeededTouchButtonsBuilder__sbody();
+    if jexc != 0 { GDGameNeededTouchButtonsBuilder__sinit = 2; jr_classInitFailed(); }
     return 0;
 }
 GDGameNeededTouchButtonsBuilder__initFields :: proc(this: i64) -> i64 {
+    jfm := jr_enter();
     GDGameNeededTouchButtonsBuilder__uset_logUtil(this, LogUtil__s_getInstance_0());
+    jr_tpop(jfm);
     if jexc != 0 { return 0; }
     return 0;
 }
@@ -45,21 +57,26 @@ GDGameNeededTouchButtonsBuilder__init_0 :: proc(this: i64) -> i64 {
     return GDGameNeededTouchButtonsBuilder__initFields(this);
 }
 GDGameNeededTouchButtonsBuilder__new_0 :: proc() -> i64 {
-    GDGameNeededTouchButtonsBuilder__clinit();
+    if GDGameNeededTouchButtonsBuilder__sinit != 1 { GDGameNeededTouchButtonsBuilder__clinit(); if jexc != 0 { return 0; } }
     this := jnew(jcid_GDGameNeededTouchButtonsBuilder, jsize_GDGameNeededTouchButtonsBuilder);
     GDGameNeededTouchButtonsBuilder__init_0(this);
     if jexc != 0 { return 0; }
     return this;
 }
 GDGameNeededTouchButtonsBuilder__s_getInstance_1 :: proc(p_sensorGameUpdateProcessor: i64) -> i64 {
-    GDGameNeededTouchButtonsBuilder__clinit();
+    if GDGameNeededTouchButtonsBuilder__sinit != 1 { GDGameNeededTouchButtonsBuilder__clinit(); if jexc != 0 { return 0; } }
     l_sensorGameUpdateProcessor: i64 = p_sensorGameUpdateProcessor;
-        { return GDGameNeededTouchButtonsBuilder__sget_instance(); }
+    jfm := jr_enter();
+        { return jr_ret(GDGameNeededTouchButtonsBuilder__sget_instance(), jfm); }
     return 0;
 }
 GDGameNeededTouchButtonsBuilder__m_build_0 :: proc(this: i64) -> i64 {
-        jm_putF_3(GDGameNeededTouchButtonsBuilder__uget_logUtil(this), jgetf_START(GDGameNeededTouchButtonsBuilder__uget_commonStrings(this)), this, jr_str("build"));
+    jfm := jr_enter();
+    jbody: {
+        jm_putF_3(GDGameNeededTouchButtonsBuilder__uget_logUtil(this), (jx(jgetf_START(GDGameNeededTouchButtonsBuilder__uget_commonStrings(this))) or_break jbody), this, jr_str("build"));
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
+    }
     return 0;
 }
 

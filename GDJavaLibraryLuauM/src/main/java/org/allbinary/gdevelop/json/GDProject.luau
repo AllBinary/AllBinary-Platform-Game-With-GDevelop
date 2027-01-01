@@ -115,9 +115,9 @@ function GDProject:load(gameAsConfiguration)
         self.minFPS = properties:getInt(gdProjectStrings.MIN_FPS)
         self.verticalSyncActivatedByDefault = properties:getBoolean(gdProjectStrings.VERTICAL_SYNC)
         self.scaleMode = properties:getString(gdProjectStrings.SCALE_MODE)
-        self.adaptGameResolutionAtRuntime = properties:getBoolean(gdProjectStrings.ADAPT_GAME_RESOLUTION_AT_RUNTIME)
+        self.adaptGameResolutionAtRuntime = properties:has(gdProjectStrings.ADAPT_GAME_RESOLUTION_AT_RUNTIME) and properties:getBoolean(gdProjectStrings.ADAPT_GAME_RESOLUTION_AT_RUNTIME)
         self.sizeOnStartupMode = properties:getString(gdProjectStrings.SIZE_ON_STARTUP_MODE)
-        self.projectUuid = properties:getString(gdProjectStrings.PROJECT_UUID)
+        self.projectUuid = (function() if properties:has(gdProjectStrings.PROJECT_UUID) then return properties:getString(gdProjectStrings.PROJECT_UUID) else return StringUtil.getInstance().EMPTY_STRING end end)()
         local resourceJSONObject = gameAsConfiguration:getJSONObject(gdProjectStrings.RESOURCES)
         self.resourcesManager = GDResourcesManager.new(resourceJSONObject)
         local objectFactory = GDObjectFactory.getInstance()
@@ -128,27 +128,27 @@ function GDProject:load(gameAsConfiguration)
             objectJSONObject = objectJSONArray:getJSONObject(index)
             self.objectList:add(objectFactory:create(objectJSONObject))
         end
-        self.logUtil:putF(self.OBJECTS_pGDProject .. tostring(self.objectList:size()), self, self.LOAD_pGDProject)
+        self.logUtil:putF(JR.to_string(self.OBJECTS_pGDProject) .. tostring(self.objectList:size() + 0), self, self.LOAD_pGDProject)
         local variableJSONArray = gameAsConfiguration:getJSONArray(gdProjectStrings.VARIABLES)
         size = variableJSONArray:length()
         for index = 0, size - 1 do
             self.variableList:add(GDVariable.new(variableJSONArray:getJSONObject(index)))
         end
-        self.logUtil:putF(self.VARIABLES_pGDProject .. tostring(self.variableList:size()), self, self.LOAD_pGDProject)
+        self.logUtil:putF(JR.to_string(self.VARIABLES_pGDProject) .. tostring(self.variableList:size() + 0), self, self.LOAD_pGDProject)
         local layoutsJSONArray = gameAsConfiguration:getJSONArray(gdProjectStrings.LAYOUTS)
         size = layoutsJSONArray:length()
         for index = 0, size - 1 do
             objectJSONObject = layoutsJSONArray:getJSONObject(index)
             self.layoutList:add(GDLayout.new(objectJSONObject))
         end
-        self.logUtil:putF(self.LAYOUTS_pGDProject .. tostring(self.layoutList:size()), self, self.LOAD_pGDProject)
+        self.logUtil:putF(JR.to_string(self.LAYOUTS_pGDProject) .. tostring(self.layoutList:size() + 0), self, self.LOAD_pGDProject)
         local externalLayoutsJSONArray = gameAsConfiguration:getJSONArray(gdProjectStrings.EXTERNAL_LAYOUTS)
         size = externalLayoutsJSONArray:length()
         for index = 0, size - 1 do
             objectJSONObject = externalLayoutsJSONArray:getJSONObject(index)
             self.externalLayoutList:add(GDExternalLayout.new(objectJSONObject))
         end
-        self.logUtil:putF(self.EXTERNAL_LAYOUT_pGDProject .. tostring(self.externalLayoutList:size()), self, self.LOAD_pGDProject)
+        self.logUtil:putF(JR.to_string(self.EXTERNAL_LAYOUT_pGDProject) .. tostring(self.externalLayoutList:size() + 0), self, self.LOAD_pGDProject)
 end
 
 return GDProject

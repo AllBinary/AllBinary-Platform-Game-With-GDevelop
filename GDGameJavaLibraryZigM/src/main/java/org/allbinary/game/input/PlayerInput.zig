@@ -14,7 +14,8 @@
 // package org.allbinary.game.input
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -45,16 +46,17 @@ pub const PlayerInput = struct {
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit5(keyEventList, removalKeyEventList, gameKeyEventList, removalGameKeyEventList, playerInputId);
         return this;
     }
 
     pub fn jinit5(this: *Self, keyEventList: ?*BasicArrayList, removalKeyEventList: ?*BasicArrayList, gameKeyEventList: ?*BasicArrayList, removalGameKeyEventList: ?*BasicArrayList, playerInputId: i32) void {
         _ = &this;
-        Inheritance.construct(&this.base, "create3", .{ gameKeyEventList, removalGameKeyEventList, playerInputId });
+        Inheritance.construct(&this.base, "create3", .{ gameKeyEventList, removalGameKeyEventList, playerInputId }); if (Inheritance.thrown()) return;
         this.initFields();
-        this.keyEventList = keyEventList;
-        this.removalKeyEventList = removalKeyEventList;
+        JavaRc.store(&this.keyEventList, keyEventList);
+        JavaRc.store(&this.removalKeyEventList, removalKeyEventList);
         Inheritance.bindOverrides(this);
     }
     
@@ -63,8 +65,8 @@ pub const PlayerInput = struct {
         // Java synchronized method
         const javaMonitor = Object.monitor(self).enter();
         defer javaMonitor.exit();
-        if (Inheritance.arithmetic(.greater, Inheritance.call(keyInteger.?, "intValue", .{  }), 0)) {
-            _ = Inheritance.call(self, "addKey", .{ keyInteger });
+        if (((Inheritance.jx(Inheritance.call((keyInteger orelse { Inheritance.raiseNull(); return; }), "intValue", .{  })) orelse return) > @as(i32, 0))) {
+            _ = (Inheritance.jx(self.addKey(keyInteger)) orelse return);
         } else {
         }
     }
@@ -74,8 +76,8 @@ pub const PlayerInput = struct {
         // Java synchronized method
         const javaMonitor = Object.monitor(self).enter();
         defer javaMonitor.exit();
-        if (Inheritance.arithmetic(.greater, Inheritance.call(keyInteger.?, "intValue", .{  }), 0)) {
-            _ = Inheritance.call(self, "addKeyForRemoval", .{ keyInteger });
+        if (((Inheritance.jx(Inheritance.call((keyInteger orelse { Inheritance.raiseNull(); return; }), "intValue", .{  })) orelse return) > @as(i32, 0))) {
+            _ = (Inheritance.jx(self.addKeyForRemoval(keyInteger)) orelse return);
         } else {
         }
     }
@@ -85,13 +87,13 @@ pub const PlayerInput = struct {
         // Java synchronized method
         const javaMonitor = Object.monitor(self).enter();
         defer javaMonitor.exit();
-        if (Inheritance.fieldPointer(self, "isRemoveDuplicateKeyPresses").* and Inheritance.call(self.keyEventList.?, "contains", .{ keyInteger })) {
+        if ((self.base.base.isRemoveDuplicateKeyPresses and (Inheritance.jx(Inheritance.call((JavaRc.rd(self.keyEventList) orelse { Inheritance.raiseNull(); return; }), "contains", .{ keyInteger })) orelse return))) {
             return;
         }
         if (!Object.isNull(keyInteger)) {
-            _ = Inheritance.call(self.keyEventList.?, "add", .{ keyInteger });
+            _ = (Inheritance.jx(Inheritance.call((JavaRc.rd(self.keyEventList) orelse { Inheritance.raiseNull(); return; }), "add", .{ keyInteger })) orelse return);
         } else {
-            _ = Inheritance.call(Inheritance.fieldPointer(self, "logUtil").*.?, "putF", .{ String.literal("Danger Passed Null KeyEvent"), self, Inheritance.fieldPointer(Inheritance.fieldPointer(self, "commonStrings").*.?, "ADD").* });
+            _ = (Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.base.logUtil) orelse { Inheritance.raiseNull(); return; }), "putF", .{ String.literal("Danger Passed Null KeyEvent"), self, JavaRc.rd(Inheritance.fieldPointer((self.base.base.commonStrings orelse { Inheritance.raiseNull(); return; }), "ADD").*) })) orelse return);
         }
     }
     
@@ -100,15 +102,16 @@ pub const PlayerInput = struct {
         // Java synchronized method
         const javaMonitor = Object.monitor(self).enter();
         defer javaMonitor.exit();
-        _ = Inheritance.call(self.removalKeyEventList.?, "add", .{ keyInteger });
+        _ = Inheritance.call((JavaRc.rd(self.removalKeyEventList) orelse { Inheritance.raiseNull(); return; }), "add", .{ keyInteger });
     }
     
 
     pub fn isKeyForRemoval(self: *Self, keyInteger: ?*Integer) bool {
+        const JReturn_6 = bool;
         // Java synchronized method
         const javaMonitor = Object.monitor(self).enter();
         defer javaMonitor.exit();
-        return Inheritance.call(self.removalKeyEventList.?, "contains", .{ keyInteger });
+        return Inheritance.call((JavaRc.rd(self.removalKeyEventList) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_6); }), "contains", .{ keyInteger });
     }
     
 
@@ -116,8 +119,8 @@ pub const PlayerInput = struct {
         // Java synchronized method
         const javaMonitor = Object.monitor(self).enter();
         defer javaMonitor.exit();
-        _ = Inheritance.callSuper(&self.base, "clear", .{  });
-        _ = Inheritance.call(self.keyEventList.?, "clear", .{  });
+        _ = (Inheritance.jx(self.base.base.clear()) orelse return);
+        _ = (JavaRc.rd(self.keyEventList) orelse { Inheritance.raiseNull(); return; }).clear();
     }
     
 
@@ -125,12 +128,13 @@ pub const PlayerInput = struct {
         // Java synchronized method
         const javaMonitor = Object.monitor(self).enter();
         defer javaMonitor.exit();
-        _ = Inheritance.callSuper(&self.base, "removeNonAIInputGameKeyEvents", .{  });
-        const list: ?*BasicArrayList = self.keyEventList;
+        _ = (Inheritance.jx(self.base.base.removeNonAIInputGameKeyEvents()) orelse return);
+        const list: ?*BasicArrayList = JavaRc.rd(self.keyEventList);
         {
-            var index: i32 = Inheritance.call(list.?, "size", .{  });
-            while (value_N66916: { index -= 1; break :value_N66916 index; } >= 0) {
-            _ = Inheritance.call(list.?, "removeAt", .{ index });
+            var index: i32 = (Inheritance.jx((list orelse { Inheritance.raiseNull(); return; }).size()) orelse return);
+            while ((value_N67144: { index -%= 1; break :value_N67144 index; } >= @as(i32, 0))) {
+            const jrcl_N67080 = JavaRc.enter(); defer JavaRc.leave(jrcl_N67080);
+            _ = (Inheritance.jx((list orelse { Inheritance.raiseNull(); return; }).removeAt(index)) orelse return);
             }
         }
     }
@@ -140,25 +144,27 @@ pub const PlayerInput = struct {
         // Java synchronized method
         const javaMonitor = Object.monitor(self).enter();
         defer javaMonitor.exit();
-        _ = Inheritance.callSuper(&self.base, "update", .{  });
-        const removeList: ?*BasicArrayList = self.removalKeyEventList;
-        const list: ?*BasicArrayList = self.keyEventList;
-        const size: i32 = Inheritance.call(removeList.?, "size", .{  });
+        _ = (Inheritance.jx(self.base.base.update()) orelse return);
+        const removeList: ?*BasicArrayList = JavaRc.rd(self.removalKeyEventList);
+        const list: ?*BasicArrayList = JavaRc.rd(self.keyEventList);
+        const size: i32 = (Inheritance.jx((removeList orelse { Inheritance.raiseNull(); return; }).size()) orelse return);
         {
             var index: i32 = 0;
-            while (index < size) : (index += 1) {
-            const anyType: ?Object = Inheritance.upcast(?Object, Inheritance.fieldPointer(removeList.?, "objectArray").*[@intCast(index)]);
+            while ((index < size)) : (index +%= 1) {
+            const jrcl_N67430 = JavaRc.enter(); defer JavaRc.leave(jrcl_N67430);
+            const anyType: ?Object = Inheritance.upcast(?Object, JavaRc.rd((Inheritance.at(Inheritance.fieldPointer((removeList orelse { Inheritance.raiseNull(); return; }), "objectArray").*, index) orelse return).*));
             {
-                var index2: i32 = Inheritance.call(list.?, "size", .{  });
-                while (value_N67311: { index2 -= 1; break :value_N67311 index2; } >= 0) {
-                if (Object.same(Inheritance.fieldPointer(list.?, "objectArray").*[@intCast(index2)], anyType)) {
-                    _ = Inheritance.call(list.?, "removeAt", .{ index2 });
+                var index2: i32 = (Inheritance.jx((list orelse { Inheritance.raiseNull(); return; }).size()) orelse return);
+                while ((value_N67636: { index2 -%= 1; break :value_N67636 index2; } >= @as(i32, 0))) {
+                const jrcl_N67506 = JavaRc.enter(); defer JavaRc.leave(jrcl_N67506);
+                if (Object.same(JavaRc.rd((Inheritance.at(Inheritance.fieldPointer((list orelse { Inheritance.raiseNull(); return; }), "objectArray").*, index2) orelse return).*), anyType)) {
+                    _ = (Inheritance.jx((list orelse { Inheritance.raiseNull(); return; }).removeAt(index2)) orelse return);
                 }
                 }
             }
             }
         }
-        _ = Inheritance.call(removeList.?, "clear", .{  });
+        _ = (removeList orelse { Inheritance.raiseNull(); return; }).clear();
     }
 };
 

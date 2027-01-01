@@ -25,13 +25,19 @@ class GDBehaviorUtil {
     static final GDBehaviorUtil instance = GDBehaviorUtil();
     int PATHFINDING_BEHAVIOR_INDEX = 0;
     int DRAGGABLE_BEHAVIOR_INDEX = 0;
+    int PHYSICS2_BEHAVIOR_INDEX = 0;
+    int TOPDOWNMOVEMENT_BEHAVIOR_INDEX = 0;
+    int SPRITEPROJECTION_BEHAVIOR_INDEX = 0;
     int MAX = 0;
 
     // Java field initializers run after the base constructor
     void initFieldsGDBehaviorUtil() {
     this.PATHFINDING_BEHAVIOR_INDEX = 0;
     this.DRAGGABLE_BEHAVIOR_INDEX = 1;
-    this.MAX = this.DRAGGABLE_BEHAVIOR_INDEX + 1;
+    this.PHYSICS2_BEHAVIOR_INDEX = 2;
+    this.TOPDOWNMOVEMENT_BEHAVIOR_INDEX = jint(this.PHYSICS2_BEHAVIOR_INDEX + 1);
+    this.SPRITEPROJECTION_BEHAVIOR_INDEX = jint(this.TOPDOWNMOVEMENT_BEHAVIOR_INDEX + 1);
+    this.MAX = jint(this.SPRITEPROJECTION_BEHAVIOR_INDEX + 1);
     }
 
     GDBehaviorUtil() {

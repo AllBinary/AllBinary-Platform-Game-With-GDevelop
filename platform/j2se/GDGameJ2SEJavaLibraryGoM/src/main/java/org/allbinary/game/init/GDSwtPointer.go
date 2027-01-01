@@ -58,12 +58,53 @@ func (this *GDSwtPointer) WatchButtons() {
 }
 
 
+func (this *GDSwtPointer) Track(display *EclipseDisplay) {
+        if this.Tracking || display.IsDisposed() {
+            return
+        }
+        this.Tracking = true
+        display.AddFilter(EclipseSWT_MouseDown, NewGDSwtPointer_Anonymous2(this))
+}
+
+
 func (this *GDSwtPointer) UpdateCursor(show bool) {
         var display *EclipseDisplay = EclipseDisplay_GetDefault(); _ = display
         if display.IsDisposed() {
             return
         }
         display.AsyncExec(NewGDSwtPointer_Anonymous3(this, display, show))
+}
+
+
+func (this *GDSwtPointer) UpdateShells(display *EclipseDisplay, show bool) {
+        var key string = Java_ClassName(reflect.TypeOf((*GDSwtPointer)(nil)).Elem()); _ = key
+        for shell := range Java_DesktopRange[*EclipseShell](display.GetShells()) { _ = shell;
+            if shell.IsDisposed() || shell.GetParent() != nil {
+                continue
+            }
+            if show {
+                if func() bool { _, ok := any(shell.GetData(key)).(*EclipseCursor); return ok }() {
+                    shell.SetCursor(func() *EclipseCursor { value := any(shell.GetData(key + ".original")); if value == nil { var zero *EclipseCursor; return zero }; return value.(*EclipseCursor) }())
+                }
+            } else {
+                if !(func() bool { _, ok := any(shell.GetData(key)).(*EclipseCursor); return ok }()) {
+                    shell.SetData(key, this.HiddenCursor(display, shell))
+                }
+                if shell.GetCursor() != shell.GetData(key) {
+                    shell.SetData(key + ".original", shell.GetCursor())
+                    shell.SetCursor(func() *EclipseCursor { value := any(shell.GetData(key)); if value == nil { var zero *EclipseCursor; return zero }; return value.(*EclipseCursor) }())
+                }
+            }
+        }
+}
+
+
+func (this *GDSwtPointer) HiddenCursor(display *EclipseDisplay, shell *EclipseShell) *EclipseCursor {
+        var image *EclipseImageData = NewEclipseImageData(16, 16, 24, NewEclipsePaletteData(0xff0000, 0xff00, 0xff)); _ = image
+        image.AlphaData = make([]int8, 256)
+        var hidden *EclipseCursor = NewEclipseCursor(display, image, 0, 0); _ = hidden
+        shell.AddListener(EclipseSWT_Dispose, NewGDSwtPointer_Anonymous4(this, hidden))
+        return hidden
 }
 
 // Java anonymous class body: new Runnable() { ... }
@@ -87,11 +128,7 @@ func JavaInit_NewGDSwtPointer_Anonymous1(this *GDSwtPointer_Anonymous1, javaSelf
             _ = this
             display := jself.jcapture_display
             _ = display
-                if this.Tracking || display.IsDisposed() {
-                    return
-                }
-                this.Tracking = true
-                display.AddFilter(EclipseSWT_MouseDown, NewGDSwtPointer_Anonymous2(this))
+                this.Track(display)
         }
 
 // Java anonymous class body: new EclipseListener() { ... }
@@ -108,13 +145,13 @@ func JavaInit_NewGDSwtPointer_Anonymous2(this *GDSwtPointer_Anonymous2, javaSelf
     return this
 }
 
-                func (jself *GDSwtPointer_Anonymous2) HandleEvent(event IEclipseEvent) {
+        func (jself *GDSwtPointer_Anonymous2) HandleEvent(event IEclipseEvent) {
 event = JavaDesktopDynamic(event)
 
-                    this := jself.Outer
-                    _ = this
-                        this.RecordButton(event.EclipseEvent_().Button)
-                }
+            this := jself.Outer
+            _ = this
+                this.RecordButton(event.EclipseEvent_().Button)
+        }
 
 // Java anonymous class body: new Runnable() { ... }
 type GDSwtPointer_Anonymous3 struct {
@@ -141,29 +178,7 @@ func JavaInit_NewGDSwtPointer_Anonymous3(this *GDSwtPointer_Anonymous3, javaSelf
             _ = display
             show := jself.jcapture_show
             _ = show
-                for shell := range Java_DesktopRange[*EclipseShell](display.GetShells()) { _ = shell;
-                    if shell.IsDisposed() || shell.GetParent() != nil {
-                        continue
-                    }
-                    var key string = Java_ClassName(reflect.TypeOf((*GDSwtPointer)(nil)).Elem()); _ = key
-                    if show {
-                        if func() bool { _, ok := any(shell.GetData(key)).(*EclipseCursor); return ok }() {
-                            shell.SetCursor(func() *EclipseCursor { value := any(shell.GetData(key + ".original")); if value == nil { var zero *EclipseCursor; return zero }; return value.(*EclipseCursor) }())
-                        }
-                    } else {
-                        if !(func() bool { _, ok := any(shell.GetData(key)).(*EclipseCursor); return ok }()) {
-                            var image *EclipseImageData = NewEclipseImageData(16, 16, 24, NewEclipsePaletteData(0xff0000, 0xff00, 0xff)); _ = image
-                            image.AlphaData = make([]int8, 256)
-                            var hidden *EclipseCursor = NewEclipseCursor(display, image, 0, 0); _ = hidden
-                            shell.SetData(key, hidden)
-                            shell.AddListener(EclipseSWT_Dispose, NewGDSwtPointer_Anonymous4(this, hidden))
-                        }
-                        if shell.GetCursor() != shell.GetData(key) {
-                            shell.SetData(key + ".original", shell.GetCursor())
-                            shell.SetCursor(func() *EclipseCursor { value := any(shell.GetData(key)); if value == nil { var zero *EclipseCursor; return zero }; return value.(*EclipseCursor) }())
-                        }
-                    }
-                }
+                this.UpdateShells(display, show)
         }
 
 // Java anonymous class body: new EclipseListener() { ... }
@@ -182,13 +197,13 @@ func JavaInit_NewGDSwtPointer_Anonymous4(this *GDSwtPointer_Anonymous4, javaSelf
     return this
 }
 
-                            func (jself *GDSwtPointer_Anonymous4) HandleEvent(event IEclipseEvent) {
+        func (jself *GDSwtPointer_Anonymous4) HandleEvent(event IEclipseEvent) {
 event = JavaDesktopDynamic(event)
 
-                                this := jself.Outer
-                                _ = this
-                                hidden := jself.jcapture_hidden
-                                _ = hidden
-                                    hidden.Dispose()
-                            }
+            this := jself.Outer
+            _ = this
+            hidden := jself.jcapture_hidden
+            _ = hidden
+                hidden.Dispose()
+        }
 

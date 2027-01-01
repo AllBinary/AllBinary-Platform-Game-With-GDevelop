@@ -19,8 +19,6 @@
         
         #include "org/allbinary/gdevelop/json/resource/GDImageResource.h"
         
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <cstdint>
             #include <memory>
@@ -59,17 +57,26 @@
 #endif
 
 
-GDImageResource::GDImageResource(std::string kind, JSONObject* jsonObject) : GDResource(kind, jsonObject){
+GDImageResource::GDImageResource(JavaBlank javaBlank) : GDResource(javaBlank) {
+            (void) javaBlank;
+        }
 
-                        //super/this constructor call is in the constructor initializer list.
-                        
+        
+GDImageResource::GDImageResource(std::string kind, JSONObject* jsonObject) : GDImageResource(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct(kind, jsonObject));
+        }
+        
+auto GDImageResource::javaConstruct(std::string kind, JSONObject* jsonObject) -> void
+            {
+        (JavaTemps(), JavaSuper<GDResource>{this, kind, jsonObject});
+
 
                             //For kotlin this is before the body of the constructor.
                     
 
-    GDProjectStrings* gdProjectStrings = GDProjectStrings::getInstance();;
+    JavaFin<GDProjectStrings*> gdProjectStrings = (JavaTemps(), javaFresh(GDProjectStrings::getInstance()));;
     
-this->smooth= jsonObject->getBoolean(gdProjectStrings->SMOOTHED);
+(JavaTemps(), this->smooth= javaFresh(javaHere(jsonObject)->optBoolean(JavaTemps().keep(gdProjectStrings->SMOOTHED), false)));
     
 }
 

@@ -14,7 +14,8 @@
 // package org.allbinary.game.configuration.persistance
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -24,29 +25,33 @@ pub const GDStructure = struct {
     const Self = @This();
     pub const java_name = "org.allbinary.game.configuration.persistance.GDStructure";
     pub const java_virtual = true;
-    jdynamic: ?Object = null,
+    jdynamic: ?Object = null, jrc: JavaRc.Rc = .{},
     Size: i32 = 0,
-    var instance: ?*GDStructure = null;
+    pub var instance: ?*GDStructure = null;
 
     // Static fields with runtime initializers: call staticInit once at startup
     pub fn staticInit() void {
-        instance = GDStructure.create();
+        JavaRc.store(&instance, (Inheritance.jx(GDStructure.create()) orelse return));
     }
 
     var jclinit_state: u8 = 0;
-    pub fn jclinit() void {
-        if (@atomicLoad(u8, &jclinit_state, .acquire) == 2) return;
+    pub fn jclinit() bool {
+        const jclinit_now = @atomicLoad(u8, &jclinit_state, .acquire);
+        if (jclinit_now == 2) return false;
+        if (jclinit_now == 3) return Inheritance.classInitFailed("org.allbinary.game.configuration.persistance.GDStructure");
         Inheritance.classInitEnter();
         if (jclinit_state != 0) {
             Inheritance.classInitExit();
-            return;
+            return jclinit_state == 3 and Inheritance.classInitFailed("org.allbinary.game.configuration.persistance.GDStructure");
         }
         jclinit_state = 1;
         defer {
-            @atomicStore(u8, &jclinit_state, 2, .release);
+            @atomicStore(u8, &jclinit_state, if (Inheritance.thrown()) 3 else 2, .release);
             Inheritance.classInitExit();
         }
         staticInit();
+        if (Inheritance.thrown()) return Inheritance.initializerFailed();
+        return false;
     }
 
     fn initFields(this: *Self) void {
@@ -54,10 +59,11 @@ pub const GDStructure = struct {
     }
 
     pub fn create() *Self {
-        Self.jclinit();
+        if (Self.jclinit()) return Inheritance.none(*Self);
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit();
         return this;
     }
@@ -69,20 +75,22 @@ pub const GDStructure = struct {
     
 
     pub fn getInstance() ?*GDStructure {
-        Self.jclinit();
-        return Inheritance.upcast(?*GDStructure, Inheritance.upcast(?*GDStructure, GDStructure.instance));
+        if (Self.jclinit()) return Inheritance.none(?*GDStructure);
+        return Inheritance.upcast(?*GDStructure, Inheritance.upcast(?*GDStructure, JavaRc.rd(GDStructure.instance)));
     }
     
 
     pub fn getJSONType(self: *Self) i32 {
         _ = &self;
-        std.debug.panic("{any}", .{error.RuntimeException});
+        const JReturn_2 = i32;
+        { Inheritance.throwObject((Inheritance.jx(RuntimeException.create()) orelse return Inheritance.none(JReturn_2))); return Inheritance.none(JReturn_2); }
     }
     
 
     pub fn toJSONAsString(self: *Self) ?*String {
         _ = &self;
-        std.debug.panic("{any}", .{error.RuntimeException});
+        const JReturn_3 = ?*String;
+        { Inheritance.throwObject((Inheritance.jx(RuntimeException.create()) orelse return Inheritance.none(JReturn_3))); return Inheritance.none(JReturn_3); }
     }
 };
 

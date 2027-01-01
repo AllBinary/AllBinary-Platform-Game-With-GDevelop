@@ -14,7 +14,8 @@
 // package org.allbinary.animation.compound
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -36,7 +37,7 @@ pub const SliderAnimationInterfaceFactory = struct {
     fn initFields(this: *Self) void {
         
         
-        this.scaleProperties = Inheritance.upcast(?*ScaleProperties, (jclinit_N65786: { Inheritance.clinit(ScaleProperties); break :jclinit_N65786 ScaleProperties.instance; }));
+        JavaRc.store(&this.scaleProperties, Inheritance.upcast(?*ScaleProperties, (jclinit_N65789: { if (Inheritance.initialize(ScaleProperties)) return; break :jclinit_N65789 ScaleProperties.instance; })));
     }
     
 
@@ -44,14 +45,15 @@ pub const SliderAnimationInterfaceFactory = struct {
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit4(basicAnimationInterfaceFactoryInterfaceArray, width, height, animationBehaviorFactory);
         return this;
     }
 
     pub fn jinit4(this: *Self, basicAnimationInterfaceFactoryInterfaceArray: []?*AnimationInterfaceFactoryInterface, width: i32, height: i32, animationBehaviorFactory: ?*AnimationBehaviorFactory) void {
         _ = &this;
-        Inheritance.construct(&this.base, "create2", .{ basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory });
-        this.initFields();
+        Inheritance.construct(&this.base, "create2", .{ basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory }); if (Inheritance.thrown()) return;
+        this.initFields(); if (Inheritance.thrown()) return;
         this.width = width;
         this.height = height;
         Inheritance.bindOverrides(this);
@@ -60,17 +62,19 @@ pub const SliderAnimationInterfaceFactory = struct {
 
     pub fn createArray(self: *Self, size: i32) []?*Animation {
         _ = &self;
-        return array_N66030: { const array_N66030_array = Inheritance.allocateArray(?*Animation, @intCast(size)) catch unreachable; @memset(array_N66030_array, null); break :array_N66030 array_N66030_array; };
+        const JReturn_2 = []?*Animation;
+        return array_N66064: { const array_N66064_array = Inheritance.allocateArray(?*Animation, (Inheritance.arraySize(size) orelse return Inheritance.none(JReturn_2))) catch unreachable; @memset(array_N66064_array, null); break :array_N66064 array_N66064_array; };
     }
     
 
     pub fn createAnimation(self: *Self, animationInterfaceArray: []?*Animation) ?*Animation {
-        return Inheritance.upcast(?*Animation, Inheritance.callStatic(SliderAnimation, "create4", .{ Inheritance.cast([]?*IndexedAnimation, animationInterfaceArray), Inheritance.fieldPointer(self.scaleProperties.?, "scaleWidth").*, Inheritance.fieldPointer(self.scaleProperties.?, "scaleHeight").*, Inheritance.call(Inheritance.fieldPointer(self, "animationBehaviorFactory").*.?, "getOrCreateInstance", .{  }) }));
+        const JReturn_3 = ?*Animation;
+        return Inheritance.upcast(?*Animation, SliderAnimation.create4((Inheritance.jx(Inheritance.cast([]?*IndexedAnimation, animationInterfaceArray)) orelse return Inheritance.none(JReturn_3)), Inheritance.fieldPointer((self.scaleProperties orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_3); }), "scaleWidth").*, Inheritance.fieldPointer((self.scaleProperties orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_3); }), "scaleHeight").*, (Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.animationBehaviorFactory) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_3); }), "getOrCreateInstance", .{  })) orelse return Inheritance.none(JReturn_3))));
     }
     
 
     pub fn setInitialScale(self: *Self, scaleProperties: ?*ScaleProperties) void {
-        self.scaleProperties = scaleProperties;
+        JavaRc.store(&self.scaleProperties, scaleProperties);
     }
 };
 

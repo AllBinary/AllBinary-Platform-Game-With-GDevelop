@@ -1,6 +1,6 @@
 // Generated Code Do Not Modify
 
-class GDGameDesktopMIDlet : GDGameMIDlet, MicroemuMidletJOGLInterface
+class GDGameDesktopMIDlet : GDGameMIDlet
 {
     int DEVICE_ID_GDGameDesktopMIDlet;
     AllMotionRecognizer@ motionRecognizer_GDGameDesktopMIDlet;

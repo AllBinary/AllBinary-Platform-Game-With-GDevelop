@@ -19,6 +19,12 @@ class GDResourceFactory {
 
     val AUDIO : String = "audio"
 
+    val ATLAS : String = "atlas"
+
+    val SPINE : String = "spine"
+
+    val MODEL_3D : String = "model3D"
+
     val FONT : String = "font"
 
     val VIDEO : String = "video"
@@ -32,6 +38,15 @@ class GDResourceFactory {
     val TILE_SET : String = "tileset"
 
     def get(kind : String) : String = {
+        if (this.ATLAS.equals(kind)) {
+            return this.ATLAS
+        }
+        if (this.SPINE.equals(kind)) {
+            return this.SPINE
+        }
+        if (this.MODEL_3D.equals(kind)) {
+            return this.MODEL_3D
+        }
         if (kind.compareTo(this.IMAGE) == 0) {
             return this.IMAGE
         } else if (kind.compareTo(this.AUDIO) == 0) {
@@ -58,6 +73,9 @@ class GDResourceFactory {
 
     def create(jsonObject : JSONObject) : GDResource = {
         val kind : String = this.get(jsonObject.getString(this.KIND))
+        if (((kind eq this.ATLAS) || (kind eq this.SPINE)) || (kind eq this.MODEL_3D)) {
+            return new GDResource(kind, jsonObject)
+        }
         if (kind eq this.IMAGE) {
             return new GDImageResource(kind, jsonObject)
         } else if (kind eq this.AUDIO) {

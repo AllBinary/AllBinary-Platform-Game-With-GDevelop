@@ -13,16 +13,19 @@
 -module('GDObject').
 -allbinary_package('org.allbinary.gdevelop.json').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_rc(1).
 
 init_fields(This) ->
     allbinary_java:init_field(This, jsonObject, undefined),
     allbinary_java:init_field(This, type, undefined),
     allbinary_java:init_field(This, name, undefined),
     allbinary_java:init_field(This, tags, undefined),
-    erlang:put({This, variableList}, 'BasicArrayListD':new()),
-    erlang:put({This, effectsList}, 'BasicArrayListD':new()),
-    erlang:put({This, behaviorContentList}, 'BasicArrayListD':new()),
+    allbinary_java:rput({This,variableList}, 'BasicArrayListD':new()),
+    allbinary_java:rput({This,effectsList}, 'BasicArrayListD':new()),
+    allbinary_java:rput({This,behaviorContentList}, 'BasicArrayListD':new()),
     ok.
+
+'$fields'() -> [jsonObject, type, name, tags, variableList, effectsList, behaviorContentList].
 
 
 new(Type, JsonObject) when (is_list(Type) orelse Type =:= undefined) ->
@@ -38,34 +41,34 @@ new(Type, JsonObject) when (is_list(Type) orelse Type =:= undefined) ->
         erlang:put({'$locals_depth', ?MODULE, 'N65981'}, LocalsDepth + 1),
         LocalsSaved = case LocalsDepth of 0 -> []; _ -> [{LocalsKey, erlang:get(LocalsKey)} || LocalsKey <- [{local, ?MODULE, 'N65981', size}]] end,
         try
-        erlang:put({This, jsonObject}, JsonObject),
+        allbinary_java:rput({This, jsonObject}, JsonObject),
         GdProjectStrings = 'GDProjectStrings':getInstance(),
-        erlang:put({This, type}, Type),
-        erlang:put({This, name}, (erlang:get({JsonObject, '$class'})):getString(JsonObject, erlang:get({GdProjectStrings, 'NAME'}))),
-        case (erlang:get({JsonObject, '$class'})):has(JsonObject, erlang:get({GdProjectStrings, 'TAGS'})) of
+        allbinary_java:rput({This, type}, Type),
+        allbinary_java:rput({This, name}, (erlang:get({JsonObject, '$class'})):getString(JsonObject, allbinary_java:handout({GdProjectStrings, 'NAME'}))),
+        case (erlang:get({JsonObject, '$class'})):has(JsonObject, allbinary_java:handout({GdProjectStrings, 'TAGS'})) of
             true ->
-            erlang:put({This, tags}, (erlang:get({JsonObject, '$class'})):getString(JsonObject, erlang:get({GdProjectStrings, 'TAGS'})));
+            allbinary_java:rput({This, tags}, (erlang:get({JsonObject, '$class'})):getString(JsonObject, allbinary_java:handout({GdProjectStrings, 'TAGS'})));
             false ->
-            erlang:put({This, tags}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'}))
+            allbinary_java:rput({This, tags}, allbinary_java:handout({'StringUtil':getInstance(), 'EMPTY_STRING'}))
         end,
-        VariableJSONArray = (erlang:get({JsonObject, '$class'})):getJSONArray(JsonObject, erlang:get({GdProjectStrings, 'VARIABLES'})),
+        VariableJSONArray = case (erlang:get({JsonObject, '$class'})):has(JsonObject, allbinary_java:handout({GdProjectStrings, 'VARIABLES'})) of true -> (erlang:get({JsonObject, '$class'})):getJSONArray(JsonObject, allbinary_java:handout({GdProjectStrings, 'VARIABLES'})); false -> 'JSONArray':new() end,
         erlang:put({local, ?MODULE, 'N65981', size}, (erlang:get({VariableJSONArray, '$class'})):length(VariableJSONArray)),
         lists:foreach(fun(Index) ->
-            (fun(Target_N66421) -> (erlang:get({Target_N66421, '$class'})):add(Target_N66421, 'GDVariable':new((erlang:get({VariableJSONArray, '$class'})):getJSONObject(VariableJSONArray, Index))) end)(erlang:get({This, variableList}))
+            (fun(Target_N66472) -> (erlang:get({Target_N66472, '$class'})):add(Target_N66472, 'GDVariable':new((erlang:get({VariableJSONArray, '$class'})):getJSONObject(VariableJSONArray, Index))) end)(erlang:get({This, variableList}))
         end, allbinary_java:seq(0, erlang:get({local, ?MODULE, 'N65981', size}) - 1)),
-        case (erlang:get({JsonObject, '$class'})):has(JsonObject, erlang:get({GdProjectStrings, 'EFFECTS'})) of
+        case (erlang:get({JsonObject, '$class'})):has(JsonObject, allbinary_java:handout({GdProjectStrings, 'EFFECTS'})) of
             true ->
-            EffectsJSONArray = (erlang:get({JsonObject, '$class'})):getJSONArray(JsonObject, erlang:get({GdProjectStrings, 'EFFECTS'})),
+            EffectsJSONArray = (erlang:get({JsonObject, '$class'})):getJSONArray(JsonObject, allbinary_java:handout({GdProjectStrings, 'EFFECTS'})),
             erlang:put({local, ?MODULE, 'N65981', size}, (erlang:get({EffectsJSONArray, '$class'})):length(EffectsJSONArray)),
             lists:foreach(fun(Index) ->
-                (fun(Target_N66708) -> (erlang:get({Target_N66708, '$class'})):add(Target_N66708, 'GDEffect':new((erlang:get({EffectsJSONArray, '$class'})):getJSONObject(EffectsJSONArray, Index))) end)(erlang:get({This, effectsList}))
+                (fun(Target_N66759) -> (erlang:get({Target_N66759, '$class'})):add(Target_N66759, 'GDEffect':new((erlang:get({EffectsJSONArray, '$class'})):getJSONObject(EffectsJSONArray, Index))) end)(erlang:get({This, effectsList}))
             end, allbinary_java:seq(0, erlang:get({local, ?MODULE, 'N65981', size}) - 1));
             false -> ok
         end,
-        BehaviorsJSONArray = (erlang:get({JsonObject, '$class'})):getJSONArray(JsonObject, erlang:get({GdProjectStrings, 'BEHAVIORS'})),
+        BehaviorsJSONArray = case (erlang:get({JsonObject, '$class'})):has(JsonObject, allbinary_java:handout({GdProjectStrings, 'BEHAVIORS'})) of true -> (erlang:get({JsonObject, '$class'})):getJSONArray(JsonObject, allbinary_java:handout({GdProjectStrings, 'BEHAVIORS'})); false -> 'JSONArray':new() end,
         erlang:put({local, ?MODULE, 'N65981', size}, (erlang:get({BehaviorsJSONArray, '$class'})):length(BehaviorsJSONArray)),
         lists:foreach(fun(Index) ->
-            (fun(Target_N66955) -> (erlang:get({Target_N66955, '$class'})):add(Target_N66955, 'GDBehavior':new((erlang:get({BehaviorsJSONArray, '$class'})):getJSONObject(BehaviorsJSONArray, Index))) end)(erlang:get({This, behaviorContentList}))
+            (fun(Target_N67057) -> (erlang:get({Target_N67057, '$class'})):add(Target_N67057, 'GDBehavior':new((erlang:get({BehaviorsJSONArray, '$class'})):getJSONObject(BehaviorsJSONArray, Index))) end)(erlang:get({This, behaviorContentList}))
         end, allbinary_java:seq(0, erlang:get({local, ?MODULE, 'N65981', size}) - 1))
         after
             erlang:put({'$locals_depth', ?MODULE, 'N65981'}, LocalsDepth),

@@ -44,7 +44,7 @@ class GDNodeUtil {
     
 
     GDNodes getOrCreateInstance(int index) {
-        while (index > this.gdNodesList.size() - 1) {
+        while (index > jint(this.gdNodesList.size() - 1)) {
             this.gdNodesList.add(GDNodes());
         }
         return jJavaCast<GDNodes>(this.gdNodesList.get(index));

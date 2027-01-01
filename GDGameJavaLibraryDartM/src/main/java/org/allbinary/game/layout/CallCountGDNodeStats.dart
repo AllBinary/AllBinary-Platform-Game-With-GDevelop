@@ -72,8 +72,8 @@ class CallCountGDNodeStats {
             }
         }
         stringBuilder.append(commonSeps.NEW_LINE);
-        if (stringBuilder.length() > this.TOTAL_CALLS.length + 1) {
-            this.logUtil.putF(stringBuilder.toString(), this, commonStrings.PROCESS);
+        if (stringBuilder.length() > jint(this.TOTAL_CALLS.length + 1)) {
+            this.logUtil.putF(jToString(stringBuilder), this, commonStrings.PROCESS);
         }
     }
 }

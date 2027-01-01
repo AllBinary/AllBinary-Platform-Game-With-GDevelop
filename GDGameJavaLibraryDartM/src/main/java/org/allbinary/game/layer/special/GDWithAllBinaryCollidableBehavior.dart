@@ -48,10 +48,10 @@ class GDWithAllBinaryCollidableBehavior extends CollidableBaseBehavior {
     
 
     @override
-    bool isCollision(covariant CollidableCompositeLayer ownerLayer, covariant CollidableCompositeLayer collisionLayer) {
+    bool isCollision(dynamic ownerLayer, dynamic collisionLayer) {
         final GDWithAllBinaryCollidableBehavior gdWithAllBinaryCollidableBehavior = (jJavaCast<GDWithAllBinaryCollidableBehavior>(collisionLayer.getCollidableInferface()));
         if (gdWithAllBinaryCollidableBehavior.conditionWIthGroupActions.groupWithActionsList.size() > 0) {
-            if (ownerLayer.getGroupInterface()[0]! != collisionLayer.getGroupInterface()[0]!) {
+            if (!identical(ownerLayer.getGroupInterface()[0], collisionLayer.getGroupInterface()[0])) {
                 if (!identical(ownerLayer, collisionLayer)) {
                     return super.isCollision(ownerLayer, collisionLayer);
                 }
@@ -76,7 +76,7 @@ class GDWithAllBinaryCollidableBehavior extends CollidableBaseBehavior {
             int indexOfGroup = 0;
             late GDNode node;
             for (int index = 0; index < size; index++) {
-                indexOfGroup = this.conditionWIthGroupActions.groupWithActionsList.indexOf(groupInterfaceArray[index]!);
+                indexOfGroup = this.conditionWIthGroupActions.groupWithActionsList.indexOf((groupInterfaceArray[index] as dynamic));
                 if (indexOfGroup >= 0) {
                     node = (jJavaCast<GDNode>(this.conditionWIthGroupActions.actionForGroupsList.get(indexOfGroup)));
                     final TempGameLayerUtil tempGameLayerUtil = TempGameLayerUtil.getInstance();
@@ -108,14 +108,14 @@ class GDWithAllBinaryCollidableBehavior extends CollidableBaseBehavior {
         final StringUtil stringUtil = StringUtil.getInstance();
         int size = ownerLayer.getGroupInterface().length;
         for (int index = 0; index < size; index++) {
-            stringBuilder.append(stringUtil.toString1(ownerLayer.getGroupInterface()[index]!));
+            stringBuilder.append(stringUtil.toString1((ownerLayer.getGroupInterface()[index] as dynamic)));
         }
         stringBuilder.append(" != ");
         size = collisionLayer.getGroupInterface().length;
         for (int index = 0; index < size; index++) {
-            stringBuilder.append(stringUtil.toString1(collisionLayer.getGroupInterface()[index]!));
+            stringBuilder.append(stringUtil.toString1((collisionLayer.getGroupInterface()[index] as dynamic)));
         }
-        return stringBuilder.toString();
+        return jToString(stringBuilder);
     }
 }
 

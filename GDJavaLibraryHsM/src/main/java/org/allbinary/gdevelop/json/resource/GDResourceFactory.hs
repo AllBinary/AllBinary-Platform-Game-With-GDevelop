@@ -1,4 +1,4 @@
-{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules #-}
+{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules, BangPatterns #-}
 {-# LANGUAGE TypeOperators, FlexibleInstances, FlexibleContexts, DataKinds, TypeApplications, MultiParamTypeClasses, UndecidableInstances #-}
 {-# OPTIONS_GHC -fno-cse -fno-full-laziness #-}
 -- 
@@ -25,13 +25,13 @@ import Numeric (showHex)
 import System.IO
 import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
+import qualified GDResource -- same package or java.lang
 import qualified GDBitmapFontResource -- same package or java.lang
 import qualified GDJsonResource -- same package or java.lang
 import qualified GDVideoResource -- same package or java.lang
 import qualified GDFontResource -- same package or java.lang
 import qualified GDAudioResource -- same package or java.lang
 import qualified GDImageResource -- same package or java.lang
-import qualified GDResource -- same package or java.lang
 import qualified GDProjectStrings -- org.allbinary.gdevelop.json.GDProjectStrings
 import qualified CommonStrings -- org.allbinary.string.CommonStrings
 import qualified LogUtil -- org.allbinary.logic.communication.log.LogUtil
@@ -45,6 +45,9 @@ data GDResourceFactory = GDResourceFactory
     , kIND :: IORef (String)
     , iMAGE :: IORef (String)
     , aUDIO :: IORef (String)
+    , aTLAS :: IORef (String)
+    , sPINE :: IORef (String)
+    , mODEL_3D :: IORef (String)
     , fONT :: IORef (String)
     , vIDEO :: IORef (String)
     , jSON :: IORef (String)
@@ -78,6 +81,15 @@ instance (a ~ (String)) => JavaFieldOf.JFieldOf "iMAGE" GDResourceFactory a wher
 
 instance (a ~ (String)) => JavaFieldOf.JFieldOf "aUDIO" GDResourceFactory a where
     jfieldOf object = object.aUDIO
+
+instance (a ~ (String)) => JavaFieldOf.JFieldOf "aTLAS" GDResourceFactory a where
+    jfieldOf object = object.aTLAS
+
+instance (a ~ (String)) => JavaFieldOf.JFieldOf "sPINE" GDResourceFactory a where
+    jfieldOf object = object.sPINE
+
+instance (a ~ (String)) => JavaFieldOf.JFieldOf "mODEL_3D" GDResourceFactory a where
+    jfieldOf object = object.mODEL_3D
 
 instance (a ~ (String)) => JavaFieldOf.JFieldOf "fONT" GDResourceFactory a where
     jfieldOf object = object.fONT
@@ -114,13 +126,16 @@ newRecord_ = do
     kIND <- newIORef ""
     iMAGE <- newIORef ""
     aUDIO <- newIORef ""
+    aTLAS <- newIORef ""
+    sPINE <- newIORef ""
+    mODEL_3D <- newIORef ""
     fONT <- newIORef ""
     vIDEO <- newIORef ""
     jSON <- newIORef ""
     bITMAP_FONT <- newIORef ""
     tILE_MAP <- newIORef ""
     tILE_SET <- newIORef ""
-    let this = GDResourceFactory header_ logUtil kIND iMAGE aUDIO fONT vIDEO jSON bITMAP_FONT tILE_MAP tILE_SET
+    let this = GDResourceFactory header_ logUtil kIND iMAGE aUDIO aTLAS sPINE mODEL_3D fONT vIDEO jSON bITMAP_FONT tILE_MAP tILE_SET
     jregisterLevel header_ this
     jregisterMethod header_ "get" (\() -> get_impl this)
     jregisterMethod header_ "create" (\() -> create_impl this)
@@ -132,6 +147,9 @@ initFields_ this = do
     jset this.kIND ("kind")
     jset this.iMAGE ("image")
     jset this.aUDIO ("audio")
+    jset this.aTLAS ("atlas")
+    jset this.sPINE ("spine")
+    jset this.mODEL_3D ("model3D")
     jset this.fONT ("font")
     jset this.vIDEO ("video")
     jset this.jSON ("json")
@@ -163,8 +181,14 @@ get_super :: (JavaObjectClass this_) => this_ -> String -> IO (String)
 get_super object_ a1 = (get_impl (javaCast object_ :: GDResourceFactory)) a1
 
 get_impl :: GDResourceFactory -> String -> IO (String)
-get_impl this kind = do
+get_impl this !kind = do
     javaCatchReturn $ do
+        when ((jget (this).aTLAS) == kind) $ do
+            javaReturn ((jget (this).aTLAS))
+        when ((jget (this).sPINE) == kind) $ do
+            javaReturn ((jget (this).sPINE))
+        when ((jget (this).mODEL_3D) == kind) $ do
+            javaReturn ((jget (this).mODEL_3D))
         if ((Prelude.fromEnum (Prelude.compare kind (jget (this).iMAGE)) - 1) == 0) then do
             javaReturn ((jget (this).iMAGE))
         else if ((Prelude.fromEnum (Prelude.compare kind (jget (this).aUDIO)) - 1) == 0) then do
@@ -196,7 +220,10 @@ create_super object_ a1 = (create_impl (javaCast object_ :: GDResourceFactory)) 
 create_impl :: GDResourceFactory -> JSONObject.JSONObject -> IO (GDResource.GDResource)
 create_impl this jsonObject = do
     javaCatchReturn $ do
-        kind <- (GDResourceFactory.get this (jio (JSONObject.getString jsonObject (jget (this).kIND))))
+        hoisted_N67236 <- (JSONObject.getString jsonObject (jget (this).kIND))
+        kind <- (GDResourceFactory.get this (hoisted_N67236))
+        when (((kind == (jget (this).aTLAS)) || (kind == (jget (this).sPINE))) || (kind == (jget (this).mODEL_3D))) $ do
+            javaReturn =<< (GDResource.new_2 kind jsonObject)
         if (kind == (jget (this).iMAGE)) then do
             javaReturn =<< (fmap (\value_ -> javaCast value_ :: GDResource.GDResource) (GDImageResource.new_2 kind jsonObject))
         else if (kind == (jget (this).aUDIO)) then do

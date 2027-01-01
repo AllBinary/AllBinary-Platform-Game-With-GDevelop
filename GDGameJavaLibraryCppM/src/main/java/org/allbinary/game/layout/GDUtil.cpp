@@ -27,29 +27,6 @@
         
         #include "org/allbinary/game/layout/GDUtil.h"
         
-#include <org/allbinary/game/layer/GDGameLayer.h>
-#include <org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h>
-#include <org/allbinary/game/ag/ai/sequence/SequenceAI.h>
-#include <org/allbinary/game/layer/CollidableCompositeLayer.h>
-#include <org/allbinary/game/view/StaticTileLayerIntoPositionViewPosition.h>
-#include <org/allbinary/game/view/TileLayerPositionIntoViewPosition.h>
-#include <org/allbinary/view/StaticViewPosition.h>
-#include <org/allbinary/canvas/GameStatisticsFactory.h>
-#include <org/allbinary/game/ag/ai/DiveAndDirectionalTrackingAI.h>
-#include <org/allbinary/util/ImmutableBasicArrayList.h>
-#include <org/allbinary/view/ViewPosition.h>
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/game/input/event/DownGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/DownKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/UpKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/GameKey.h>
-#include <org/allbinary/game/input/J2MEGameKey.h>
-#include <org/allbinary/game/input/PCGameKey.h>
-#include <org/allbinary/game/score/RecordStoreHighScores.h>
-#include <org/allbinary/graphics/CustomGPoint.h>
-#include <org/allbinary/layer/relationship/RelativeLayerRelationship.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <vector>
         
@@ -71,6 +48,18 @@
         
             #include "java/lang/Float.h"
         
+#include <java/util/Date.h>
+
+      
+#include <org/allbinary/game/canvas/GDSceneGlobals.h>
+
+      
+#include <org/allbinary/graphics/color/BasicColor.h>
+
+      
+#include <org/allbinary/graphics/color/BasicColorFactory.h>
+
+      
 #include <org/allbinary/canvas/GameGlobalsFactory.h>
 
       
@@ -118,12 +107,22 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-GDUtil::GDUtil() : commonSeps(CommonSeps::getInstance()), smallIntegerSingletonFactory(SmallIntegerSingletonFactory::getInstance()), randomFactory(MyRandomFactory::getInstance()), gameGlobalsFactory(GameGlobalsFactory::getInstance()), gameTickDisplayInfoSingleton(GameTickDisplayInfoSingleton::getInstance()), globalsGameTickTimeDelayHelper(new GameTickTimeDelayHelper(System.currentTimeMillis())), fStringMaker(new StringMaker()) {
+GDUtil::GDUtil() : GDUtil(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
-        auto GDUtil::instance_owner() -> GDUtil* { static std::unique_ptr<GDUtil> value(new GDUtil()); return value.get(); }
-GDUtil* GDUtil::instance = nullptr;
+        
+auto GDUtil::javaConstruct() -> void {
+        (JavaTemps(), this->javaFields());
+        }
+        
+GDUtil::GDUtil(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
 
-    auto GDUtil::getInstance() -> GDUtil* { return instance_owner(); }
+        auto GDUtil::instance_owner() -> JavaVar<GDUtil*>& { static JavaOnce<JavaVar<GDUtil*>> value; return value.get([](JavaVar<GDUtil*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDUtil>().get())); }); }
+/*final*/JavaFin<GDUtil*> GDUtil::instance = std::move(GDUtil::instance_owner());
+
+    auto GDUtil::getInstance() -> GDUtil* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 
 
     auto GDUtil::TimeDelta() -> double{
@@ -133,29 +132,408 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->globalsGameTickTimeDelayHelper->timeDelta *.001;
+                        return JavaTemps().keep(javaHere(this->globalsGameTickTimeDelayHelper)->timeDelta *.001);
+}
+
+
+    auto GDUtil::setAdaptResolution(bool enabled, int32_t projectWidth, int32_t projectHeight) -> void{
+
+                        if(enabled && this->resolutionWidth == 0)
+                        
+                                    {
+                                    (JavaTemps(), this->setResolution(projectWidth, projectHeight));
+    
+
+                                    }
+                                
+this->adaptResolution= enabled;
+    
+}
+
+
+    auto GDUtil::setResizeMode(std::string mode) -> void{
+this->resizeMode= mode;
+    
+}
+
+
+    auto GDUtil::mouseInsideCanvas() -> bool{
+
+    int32_t x = (JavaTemps(), this->MouseX());;
+    
+
+    int32_t y = (JavaTemps(), this->MouseY());;
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(x >= 0 && y >= 0 && x < this->ScreenWidth() && y < javaHere(this->gameTickDisplayInfoSingleton)->getLastHeight());
+}
+
+
+    auto GDUtil::setResolution(int32_t width, int32_t height) -> void{
+
+                        if(width > 0 && height > 0)
+                        
+                                    {
+                                    this->resolutionWidth= width;
+    
+this->resolutionHeight= height;
+    
+
+                                    }
+                                
+}
+
+
+    auto GDUtil::resetResolution() -> void{
+this->adaptResolution= false;
+    
+this->resizeMode= "";
+    
+this->resolutionWidth= 0;
+    
+this->resolutionHeight= 0;
+    
+}
+
+
+    auto GDUtil::ScreenWidth() -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(javaHere(this->gameTickDisplayInfoSingleton)->getLastWidth());;
+}
+
+
+    auto GDUtil::setCurrentSceneName(std::string name) -> void{
+this->currentSceneName= name;
+    
+}
+
+
+    auto GDUtil::CurrentSceneName() -> std::string{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return this->currentSceneName;
 }
 
 
     auto GDUtil::SceneWindowWidth() -> int32_t{
 
+    int32_t physical = (JavaTemps(), javaHere(this->gameTickDisplayInfoSingleton)->getLastWidth());;
+    
+
+    int32_t other = (JavaTemps(), javaHere(this->gameTickDisplayInfoSingleton)->getLastHeight());;
+    
+
+                        if((JavaTemps(), this->adaptResolution && this->resolutionHeight > 0 && physical > 0 && other > 0 && (JavaObjects::equals("adaptWidth", javaRaw(this->resizeMode)) || (JavaObjects::equals("scaleOuter", javaRaw(this->resizeMode)) && javaNumberCast<int64_t>(physical) *this->resolutionHeight > javaNumberCast<int64_t>(other) *this->resolutionWidth))))
+                        
+                                    {
+                                    
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->gameTickDisplayInfoSingleton->getLastWidth();;
+                        return JavaTemps().keep(javaNumberCast<int32_t>(JavaTemps().keep((javaNumberCast<int64_t>(javaRaw(this->resolutionHeight)) *physical /javaDivisor(other)))));
+
+                                    }
+                                
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(this->resolutionWidth > 0
+                        ?
+                                javaRaw(this->resolutionWidth)
+                                :
+
+                            physical);;
+}
+
+
+    auto GDUtil::getWindowHeightScale(int32_t designHeight) -> float{
+
+    int32_t height = (JavaTemps(), javaHere(this->gameTickDisplayInfoSingleton)->getLastHeight());;
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(height > 0
+                        ?
+                                (static_cast<float>(height)) /javaDivisor(designHeight)
+                                :
+
+                            1.0f);;
 }
 
 
     auto GDUtil::SceneWindowHeight() -> int32_t{
 
+    int32_t physical = (JavaTemps(), javaHere(this->gameTickDisplayInfoSingleton)->getLastHeight());;
+    
+
+    int32_t other = (JavaTemps(), javaHere(this->gameTickDisplayInfoSingleton)->getLastWidth());;
+    
+
+                        if((JavaTemps(), this->adaptResolution && this->resolutionWidth > 0 && physical > 0 && other > 0 && (JavaObjects::equals("adaptHeight", javaRaw(this->resizeMode)) || (JavaObjects::equals("scaleOuter", javaRaw(this->resizeMode)) && javaNumberCast<int64_t>(physical) *this->resolutionWidth > javaNumberCast<int64_t>(other) *this->resolutionHeight))))
+                        
+                                    {
+                                    
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->gameTickDisplayInfoSingleton->getLastHeight();;
+                        return JavaTemps().keep(javaNumberCast<int32_t>(JavaTemps().keep((javaNumberCast<int64_t>(javaRaw(this->resolutionWidth)) *physical /javaDivisor(other)))));
+
+                                    }
+                                
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(this->resolutionHeight > 0
+                        ?
+                                javaRaw(this->resolutionHeight)
+                                :
+
+                            physical);;
+}
+
+
+    auto GDUtil::createTint(int32_t argb) -> BasicColor*{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(javaHere(JavaTemps().keep(BasicColorFactory::getInstance()))->createInstanceA(argb&(-16777216 /*0xff000000*/), argb&0xffffff));;
+}
+
+
+    auto GDUtil::RandomInRange(int32_t a, int32_t b) -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep([&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(Math::min(a, b))); return javaOrdered1 +this->Random(JavaTemps().keep(Math::abs(b -a))); }());
+}
+
+
+    auto GDUtil::CameraBorderLeft() -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep([&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(this->CameraX("", int32_t(0)))); return javaOrdered1 -this->SceneWindowWidth() /2; }());
+}
+
+
+    auto GDUtil::CameraBorderLeft(std::string layer) -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(this->CameraBorderLeft(layer, int32_t(0)));;
+}
+
+
+    auto GDUtil::CameraBorderTop(std::string layer) -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(this->CameraBorderTop(layer, int32_t(0)));;
+}
+
+
+    auto GDUtil::CameraBorderBottom(std::string layer) -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(this->CameraBorderBottom(layer, int32_t(0)));;
+}
+
+
+    auto GDUtil::CameraZoom(std::string layer, int32_t camera) -> double{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(GDSceneGlobals::hasCurrent()
+                        ?
+                                javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(GDSceneGlobals::current()))->instructions))->cameraZoom(layer)
+                                :
+
+                            1.0);;
+}
+
+
+    auto GDUtil::CameraBorderLeft(std::string layer, int32_t camera) -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep([&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(this->CameraX(layer, camera))); return javaOrdered1 -this->SceneWindowWidth() /2; }());
+}
+
+
+    auto GDUtil::CameraBorderTop(std::string layer, int32_t camera) -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep([&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(this->CameraY(layer, camera))); return javaOrdered1 -this->SceneWindowHeight() /2; }());
+}
+
+
+    auto GDUtil::CameraBorderRight(std::string layer, int32_t camera) -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep([&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(this->CameraBorderLeft(layer, camera))); return javaOrdered1 +this->SceneWindowWidth(); }());
+}
+
+
+    auto GDUtil::CameraBorderBottom(std::string layer, int32_t camera) -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep([&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(this->CameraBorderTop(layer, camera))); return javaOrdered1 +this->SceneWindowHeight(); }());
+}
+
+
+    auto GDUtil::CameraBorderTop() -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep([&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(this->CameraY("", int32_t(0)))); return javaOrdered1 -this->SceneWindowHeight() /2; }());
+}
+
+
+    auto GDUtil::CameraBorderRight() -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep([&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(this->CameraBorderLeft())); return javaOrdered1 +this->SceneWindowWidth(); }());
+}
+
+
+    auto GDUtil::CameraBorderRight(std::string layer) -> int32_t{
+
+    int32_t width = (JavaTemps(), this->SceneWindowWidth());;
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(this->CameraX(layer, int32_t(0)) -width /2 +width);
+}
+
+
+    auto GDUtil::CameraBorderBottom() -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep([&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(this->CameraBorderTop())); return javaOrdered1 +this->SceneWindowHeight(); }());
+}
+
+
+    auto GDUtil::CursorX() -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep([&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(this->MouseX())); return javaOrdered1 +this->CameraBorderLeft(); }());
+}
+
+
+    auto GDUtil::CursorY() -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep([&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(this->MouseY())); return javaOrdered1 +this->CameraBorderTop(); }());
+}
+
+
+    auto GDUtil::CursorX(std::string layer, int32_t camera) -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep([&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(this->MouseX())); return javaOrdered1 +this->CameraBorderLeft(layer, camera); }());
+}
+
+
+    auto GDUtil::CursorY(std::string layer, int32_t camera) -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep([&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(this->MouseY())); return javaOrdered1 +this->CameraBorderTop(layer, camera); }());
 }
 
 
@@ -166,7 +544,136 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->randomFactory->getAbsoluteNextInt(range +1);;
+                        return JavaTemps().keep(javaHere(this->randomFactory)->getAbsoluteNextInt(range +1));;
+}
+
+
+    auto GDUtil::DistanceBetweenPositions(double x, double y, double otherX, double otherY) -> double{
+
+    double dx = otherX -x;;
+    
+
+    double dy = otherY -y;;
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(Math::sqrt(dx *dx +dy *dy));;
+}
+
+
+    auto GDUtil::lerp(int32_t start, int32_t end, double fraction) -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(javaNumberCast<int32_t>(JavaTemps().keep(Math::round(start +(static_cast<double>(end) -start) *fraction))));
+}
+
+
+    auto GDUtil::RandomWithStep(double min, double max, double step) -> double{
+
+                        if(max <= min || step <= 0)
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return min;
+
+                                    }
+                                
+
+    double intervals = (JavaTemps(), (max -min) /javaDivisor(step));;
+    
+
+    double choices = (JavaTemps(), Math::floor(JavaTemps().keep(intervals +Math::ulp(intervals))) +1);;
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(Math::min(max, JavaTemps().keep(min +Math::floor(JavaTemps().keep(Math::random() *choices)) *step)));;
+}
+
+
+    auto GDUtil::RandomWithStep(int32_t min, int32_t max, int32_t step) -> int32_t{
+
+                        if(max <= min)
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return min;
+
+                                    }
+                                
+
+    int64_t stride = (JavaTemps(), Math::max(1, step));;
+    
+
+    int64_t choices = (JavaTemps(), (javaNumberCast<int64_t>(max) -min) /javaDivisor(stride) +1);;
+    
+
+                        if(choices <= Integer.MAX_VALUE)
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(javaNumberCast<int32_t>(JavaTemps().keep((min +this->Random(javaNumberCast<int32_t>(choices) -1) *stride))));
+
+                                    }
+                                
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(javaNumberCast<int32_t>(JavaTemps().keep((min +javaNumberCast<int64_t>(JavaTemps().keep((Math::random() *choices))) *stride))));
+}
+
+
+    auto GDUtil::RandomFloat(double range) -> float{
+
+                        if(range <= 0)
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return 0;
+
+                                    }
+                                
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(this->Random(range));;
 }
 
 
@@ -177,7 +684,7 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return (static_cast<float>(this->randomFactory->getAbsoluteNextInt(static_cast<int32_t>((range *1000))))) /1000;
+                        return JavaTemps().keep((static_cast<float>(JavaTemps().keep(javaHere(this->randomFactory)->getAbsoluteNextInt(javaNumberCast<int32_t>((range *1000)))))) /1000);
 }
 
 
@@ -189,10 +696,10 @@ GDUtil* GDUtil::instance = nullptr;
     float nextF = static_cast<float>(next) *1000;;
     
 
-    int32_t nextI = Math::round(nextF);;
+    int32_t nextI = (JavaTemps(), Math::round(nextF));;
     
 
-    int32_t random = this->randomFactory->getAbsoluteNextInt(nextI);;
+    int32_t random = (JavaTemps(), javaHere(this->randomFactory)->getAbsoluteNextInt(nextI));;
     
 
     float randomF = static_cast<float>(random);;
@@ -215,10 +722,10 @@ GDUtil* GDUtil::instance = nullptr;
     float nextF = static_cast<float>((max -min)) *1000;;
     
 
-    int32_t nextI = Math::round(nextF);;
+    int32_t nextI = (JavaTemps(), Math::round(nextF));;
     
 
-    int32_t random = this->randomFactory->getAbsoluteNextInt(nextI);;
+    int32_t random = (JavaTemps(), javaHere(this->randomFactory)->getAbsoluteNextInt(nextI));;
     
 
     float randomF = static_cast<float>(random);;
@@ -298,7 +805,7 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return JavaString::valueOf(anyType);;
+                        return JavaTemps().keep(JavaString::valueOf(anyType));;
 }
 
 
@@ -313,25 +820,25 @@ GDUtil* GDUtil::instance = nullptr;
 }
 
 
-    auto GDUtil::VariableChildCount(std::vector<std::string> array) -> int32_t{
+    auto GDUtil::VariableChildCount(JavaArray<std::string> array) -> int32_t{
 
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return static_cast<int32_t>(array.size());
+                        return JavaTemps().keep(array.javaLength());
 }
 
 
-    auto GDUtil::VariableChildCount(std::vector<int32_t> array) -> int32_t{
+    auto GDUtil::VariableChildCount(JavaArray<int32_t> array) -> int32_t{
 
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return static_cast<int32_t>(array.size());
+                        return JavaTemps().keep(array.javaLength());
 }
 
 
@@ -379,6 +886,28 @@ GDUtil* GDUtil::instance = nullptr;
 }
 
 
+    auto GDUtil::GlobalVariableString(int32_t value) -> std::string{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(JavaString::numberText(javaRaw(value)));;
+}
+
+
+    auto GDUtil::GlobalVariableString(int64_t value) -> std::string{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(JavaString::numberText(javaRaw(value)));;
+}
+
+
     auto GDUtil::GlobalVariableString(std::string value) -> std::string{
 
 
@@ -390,36 +919,36 @@ GDUtil* GDUtil::instance = nullptr;
 }
 
 
-    auto GDUtil::GlobalVariableChildCount(std::vector<std::string> array) -> int32_t{
+    auto GDUtil::GlobalVariableChildCount(JavaArray<std::string> array) -> int32_t{
 
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return static_cast<int32_t>(array.size());
+                        return JavaTemps().keep(array.javaLength());
 }
 
 
-    auto GDUtil::GlobalVariableChildCount(std::vector<int32_t> array) -> int32_t{
+    auto GDUtil::GlobalVariableChildCount(JavaArray<int32_t> array) -> int32_t{
 
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return static_cast<int32_t>(array.size());
+                        return JavaTemps().keep(array.javaLength());
 }
 
 
-    auto GDUtil::GlobalVariableChildCount(std::vector<int64_t> array) -> int32_t{
+    auto GDUtil::GlobalVariableChildCount(JavaArray<int64_t> array) -> int32_t{
 
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return static_cast<int32_t>(array.size());
+                        return JavaTemps().keep(array.javaLength());
 }
 
 
@@ -441,7 +970,7 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return std::to_string(value);;
+                        return JavaTemps().keep(JavaString::numberText(javaRaw(value)));;
 }
 
 
@@ -452,7 +981,7 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return std::to_string(value);;
+                        return JavaTemps().keep(JavaString::numberText(javaRaw(value)));;
 }
 
 
@@ -463,7 +992,7 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return value->getJSONType();;
+                        return JavaTemps().keep(javaHere(value)->getJSONType());;
 }
 
 
@@ -474,7 +1003,7 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return value->toJSONAsString();;
+                        return JavaTemps().keep(javaHere(value)->toJSONAsString());;
 }
 
 
@@ -496,7 +1025,7 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return std::to_string(value);;
+                        return JavaTemps().keep(JavaString::numberText(javaRaw(value)));;
 }
 
 
@@ -507,7 +1036,7 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return std::to_string(value);;
+                        return JavaTemps().keep(JavaString::numberText(javaRaw(value)));;
 }
 
 
@@ -529,7 +1058,7 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return ([](auto* receiver, auto&&... values) -> decltype(receiver->getX(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getX(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getX(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getX(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getX(values...); if (auto* widget = dynamic_cast<CustomGPoint*>(receiver)) return widget->CustomGPoint::getX(values...); return receiver->getX(values...); }(this->gameGlobalsFactory->point));;
+                        return JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(this->gameGlobalsFactory)->point))->getX());;
 }
 
 
@@ -540,62 +1069,204 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return ([](auto* receiver, auto&&... values) -> decltype(receiver->getY(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getY(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getY(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getY(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getY(values...); if (auto* widget = dynamic_cast<CustomGPoint*>(receiver)) return widget->CustomGPoint::getY(values...); return receiver->getY(values...); }(this->gameGlobalsFactory->point));;
+                        return JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(this->gameGlobalsFactory)->point))->getY());;
 }
 
 
-    auto GDUtil::MouseX(std::string string, int32_t value) -> int32_t{
+    auto GDUtil::MouseX(std::string layer, int32_t camera) -> int32_t{
+
+    double zoom = (JavaTemps(), GDSceneGlobals::hasCurrent()
+                        ?
+                                javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(GDSceneGlobals::current()))->instructions))->cameraZoom(layer)
+                                :
+
+                            1.0);;
+    
+
+    int32_t offset = (JavaTemps(), [&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(this->MouseX())); return javaOrdered1 -this->SceneWindowWidth() /2; }());;
+    
 
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return ([](auto* receiver, auto&&... values) -> decltype(receiver->getX(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getX(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getX(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getX(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getX(values...); if (auto* widget = dynamic_cast<CustomGPoint*>(receiver)) return widget->CustomGPoint::getX(values...); return receiver->getX(values...); }(this->gameGlobalsFactory->point));;
+                        return JavaTemps().keep([&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(this->CameraX(layer, camera))); return javaOrdered1 +javaNumberCast<int32_t>(JavaTemps().keep(Math::round(JavaTemps().keep(offset /javaDivisor(zoom))))); }());
 }
 
 
-    auto GDUtil::MouseY(std::string string, int32_t value) -> int32_t{
+    auto GDUtil::MouseY(std::string layer, int32_t camera) -> int32_t{
+
+    double zoom = (JavaTemps(), GDSceneGlobals::hasCurrent()
+                        ?
+                                javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(GDSceneGlobals::current()))->instructions))->cameraZoom(layer)
+                                :
+
+                            1.0);;
+    
+
+    int32_t offset = (JavaTemps(), [&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(this->MouseY())); return javaOrdered1 -this->SceneWindowHeight() /2; }());;
+    
 
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return ([](auto* receiver, auto&&... values) -> decltype(receiver->getY(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getY(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getY(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getY(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getY(values...); if (auto* widget = dynamic_cast<CustomGPoint*>(receiver)) return widget->CustomGPoint::getY(values...); return receiver->getY(values...); }(this->gameGlobalsFactory->point));;
+                        return JavaTemps().keep([&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(this->CameraY(layer, camera))); return javaOrdered1 +javaNumberCast<int32_t>(JavaTemps().keep(Math::round(JavaTemps().keep(offset /javaDivisor(zoom))))); }());
 }
 
 
-    auto GDUtil::CameraX(std::string string, int32_t value) -> int32_t{
+    auto GDUtil::CameraCenterX() -> int32_t{
 
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return 0;
+                        return JavaTemps().keep(this->CameraX("", int32_t(0)));;
 }
 
 
-    auto GDUtil::CameraY(std::string string, int32_t value) -> int32_t{
+    auto GDUtil::CameraCenterY() -> int32_t{
 
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return 0;
+                        return JavaTemps().keep(this->CameraY("", int32_t(0)));;
 }
 
 
-    auto GDUtil::CameraWidth(std::string string, int32_t value) -> int32_t{
+    auto GDUtil::CameraCenterX(std::string layer) -> int32_t{
 
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->gameTickDisplayInfoSingleton->getLastWidth();;
+                        return JavaTemps().keep(this->CameraX(layer, int32_t(0)));;
+}
+
+
+    auto GDUtil::CameraCenterY(std::string layer) -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(this->CameraY(layer, int32_t(0)));;
+}
+
+
+    auto GDUtil::CameraCenterX(std::string layer, int32_t camera) -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(this->CameraX(layer, camera));;
+}
+
+
+    auto GDUtil::CameraCenterY(std::string layer, int32_t camera) -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(this->CameraY(layer, camera));;
+}
+
+
+    auto GDUtil::CameraX() -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(this->CameraX("", int32_t(0)));;
+}
+
+
+    auto GDUtil::CameraX(std::string layer, int32_t camera) -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep([&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep((GDSceneGlobals::hasCurrent()
+                        ?
+                                javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(GDSceneGlobals::current()))->instructions))->cameraLeft(layer)
+                                :
+
+                            0))); return javaOrdered1 +this->SceneWindowWidth() /2; }());
+}
+
+
+    auto GDUtil::CameraY(std::string layer, int32_t camera) -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep([&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep((GDSceneGlobals::hasCurrent()
+                        ?
+                                javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(GDSceneGlobals::current()))->instructions))->cameraTop(layer)
+                                :
+
+                            0))); return javaOrdered1 +this->SceneWindowHeight() /2; }());
+}
+
+
+    auto GDUtil::CameraWidth() -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(this->CameraWidth("", int32_t(0)));;
+}
+
+
+    auto GDUtil::CameraHeight() -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(this->CameraHeight("", int32_t(0)));;
+}
+
+
+    auto GDUtil::CameraWidth(std::string layer, int32_t camera) -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(this->SceneWindowWidth());;
+}
+
+
+    auto GDUtil::CameraHeight(std::string layer, int32_t camera) -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(this->SceneWindowHeight());;
 }
 
 
@@ -606,7 +1277,29 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return timeDelayHelper->getElapsed(this->globalsGameTickTimeDelayHelper->lastStartTime) /1000;
+                        return JavaTemps().keep(javaHere(timeDelayHelper)->getElapsed(JavaTemps().keep(javaHere(this->globalsGameTickTimeDelayHelper)->lastStartTime)) /1000);
+}
+
+
+    auto GDUtil::GetArgumentAsNumber(int32_t value) -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return value;
+}
+
+
+    auto GDUtil::trunc(double value) -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return javaNumberCast<int32_t>(javaRaw(value));
 }
 
 
@@ -628,7 +1321,7 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return static_cast<float>(value);
+                        return static_cast<float>(javaRaw(value));
 }
 
 
@@ -639,7 +1332,29 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return static_cast<float>(Math::floor(value));
+                        return JavaTemps().keep(static_cast<float>(JavaTemps().keep(Math::floor(static_cast<double>(javaRaw(value))))));
+}
+
+
+    auto GDUtil::floor(double value) -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(javaNumberCast<int32_t>(JavaTemps().keep(Math::floor(javaRaw(value)))));
+}
+
+
+    auto GDUtil::mod(double value, double mod) -> float{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(static_cast<float>(JavaTemps().keep((javaRemainder(javaRaw(value), mod)))));
 }
 
 
@@ -650,7 +1365,62 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return value % mod;
+                        return JavaTemps().keep(javaRemainder(javaRaw(value), mod));
+}
+
+
+    auto GDUtil::XFromAngleAndDistance(double degrees, double distance) -> double{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(distance *Math::cos(JavaTemps().keep(Math::toRadians(degrees))));
+}
+
+
+    auto GDUtil::YFromAngleAndDistance(double degrees, double distance) -> double{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(distance *Math::sin(JavaTemps().keep(Math::toRadians(degrees))));
+}
+
+
+    auto GDUtil::AngleDifference(double first, double second) -> double{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(Math::IEEEremainder(first -second, 360.0));;
+}
+
+
+    auto GDUtil::AngleBetweenPositions(double x1, double y1, double x2, double y2) -> double{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(Math::toDegrees(JavaTemps().keep(Math::atan2(y2 -y1, x2 -x1))));;
+}
+
+
+    auto GDUtil::clamp(int32_t value, int32_t minimum, int32_t maximum) -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(Math::min(maximum, JavaTemps().keep(Math::max(minimum, javaRaw(value)))));;
 }
 
 
@@ -676,6 +1446,17 @@ GDUtil* GDUtil::instance = nullptr;
 }
 
 
+    auto GDUtil::round(double value) -> int64_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(Math::round(javaRaw(value)));;
+}
+
+
     auto GDUtil::round(float value) -> float{
 
 
@@ -683,7 +1464,7 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return static_cast<float>(Math::round(value));
+                        return JavaTemps().keep(static_cast<float>(JavaTemps().keep(Math::round(javaRaw(value)))));
 }
 
 
@@ -694,7 +1475,18 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return Math::abs(value);;
+                        return JavaTemps().keep(Math::abs(javaRaw(value)));;
+}
+
+
+    auto GDUtil::abs(double value) -> double{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(Math::abs(javaRaw(value)));;
 }
 
 
@@ -705,7 +1497,7 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return Math::abs(value);;
+                        return JavaTemps().keep(Math::abs(javaRaw(value)));;
 }
 
 
@@ -716,7 +1508,18 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return Math::log(value);;
+                        return JavaTemps().keep(Math::log(static_cast<double>(javaRaw(value))));;
+}
+
+
+    auto GDUtil::sqrt(double value) -> double{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(Math::sqrt(javaRaw(value)));;
 }
 
 
@@ -727,7 +1530,7 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return Math::sin(angle);;
+                        return JavaTemps().keep(Math::sin(angle));;
 }
 
 
@@ -738,7 +1541,29 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return Math::cos(angle);;
+                        return JavaTemps().keep(Math::cos(angle));;
+}
+
+
+    auto GDUtil::min(double first, double second) -> double{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(Math::min(first, second));;
+}
+
+
+    auto GDUtil::max(double first, double second) -> double{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(Math::max(first, second));;
 }
 
 
@@ -749,7 +1574,7 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return Math::min(min, max);;
+                        return JavaTemps().keep(Math::min(min, max));;
 }
 
 
@@ -760,7 +1585,7 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return Math::max(min, max);;
+                        return JavaTemps().keep(Math::max(min, max));;
 }
 
 
@@ -771,7 +1596,7 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return static_cast<int32_t>(Math::ceil(value));
+                        return JavaTemps().keep(javaNumberCast<int32_t>(JavaTemps().keep(Math::ceil(javaRaw(value)))));
 }
 
 
@@ -786,6 +1611,101 @@ GDUtil* GDUtil::instance = nullptr;
 }
 
 
+    auto GDUtil::Time(std::string field) -> int64_t{
+
+    JavaFin<Date*> now = (JavaTemps(), javaFresh(JavaNew<Date>().get()));;
+    
+
+
+
+        switch ((JavaTemps(), JavaString::switchIndex(field, []() -> const JavaSwitchLabels& { static const JavaSwitchLabels labels{"timestamp", "hour", "min", "sec", "mday", "mon", "year", "wday", "yday"}; return labels; }))) {
+            case 0 /* timestamp */: {
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(now->getTime());;
+}
+case 1 /* hour */: {
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(now->getHours());;
+}
+case 2 /* min */: {
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(now->getMinutes());;
+}
+case 3 /* sec */: {
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(now->getSeconds());;
+}
+case 4 /* mday */: {
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(now->getDate());;
+}
+case 5 /* mon */: {
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(now->getMonth());;
+}
+case 6 /* year */: {
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(now->getYear());;
+}
+case 7 /* wday */: {
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(now->getDay());;
+}
+case 8 /* yday */: {
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep((now->getTime() -javaHere(JavaTemps().keep((JavaNew<Date>(JavaTemps().keep(now->getYear()),javaOrdered( int32_t(0)), int32_t(0)).get())))->getTime()) /javaNumberCast<int64_t>(86400000));
+}
+default: {
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return 0;
+}
+
+        }       
+        
+    
+}
+
+
     auto GDUtil::TimeFromStart() -> int64_t{
 
 
@@ -793,7 +1713,7 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->globalsGameTickTimeDelayHelper->getTimeFromStart() /100;
+                        return JavaTemps().keep(javaHere(this->globalsGameTickTimeDelayHelper)->getTimeFromStart() /100);
 }
 
 
@@ -804,7 +1724,7 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->commonSeps->NEW_LINE;
+                        return JavaTemps().keep(javaHere(this->commonSeps)->NEW_LINE);
 }
 
 
@@ -830,6 +1750,50 @@ GDUtil* GDUtil::instance = nullptr;
 }
 
 
+    auto GDUtil::StartedTouchCount() -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(GDSceneGlobals::current()))->instructions))->startedTouches());;
+}
+
+
+    auto GDUtil::StartedTouchId(int32_t index) -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(GDSceneGlobals::current()))->instructions))->startedId(index));;
+}
+
+
+    auto GDUtil::TouchX(int32_t touchId) -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(GDSceneGlobals::current()))->instructions))->touchCoordinate(touchId, true));;
+}
+
+
+    auto GDUtil::TouchY(int32_t touchId) -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(GDSceneGlobals::current()))->instructions))->touchCoordinate(touchId, false));;
+}
+
+
     auto GDUtil::TouchX(int32_t touchId, std::string name, int32_t unknown) -> int32_t{
 
 
@@ -837,7 +1801,7 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return 0;
+                        return JavaTemps().keep([&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(this->TouchX(touchId))); return javaOrdered1 +javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(GDSceneGlobals::current()))->instructions))->cameraLeft(name); }());
 }
 
 
@@ -848,7 +1812,7 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return 0;
+                        return JavaTemps().keep([&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(this->TouchY(touchId))); return javaOrdered1 +javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(GDSceneGlobals::current()))->instructions))->cameraTop(name); }());
 }
 
 
@@ -859,7 +1823,7 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return Float.parseFloat(string);;
+                        return JavaTemps().keep(Float.parseFloat(string));;
 }
 
 
@@ -870,7 +1834,7 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return JavaString::length(string);;
+                        return JavaTemps().keep(JavaString::length(string));;
 }
 
 
@@ -881,7 +1845,7 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return JavaString::indexOf(string, key);;
+                        return JavaTemps().keep(JavaString::indexOf(string, key));;
 }
 
 
@@ -892,7 +1856,7 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return JavaString::replace(string, find, replace);;
+                        return JavaTemps().keep(JavaString::replace(string, find, replace));;
 }
 
 
@@ -903,7 +1867,7 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return JavaString::substring(string, startIndex, endIndex);;
+                        return JavaTemps().keep(JavaString::substring(string, startIndex, endIndex));;
 }
 
 
@@ -920,7 +1884,7 @@ GDUtil* GDUtil::instance = nullptr;
 
     auto GDUtil::ToString(int32_t value) -> std::string{
 
-                        if(this->abs(value) > 499)
+                        if((JavaTemps(), this->abs(javaRaw(value)) > 499))
                         
                                     {
                                     
@@ -929,7 +1893,7 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return std::to_string(value);;
+                        return JavaTemps().keep(JavaString::numberText(javaRaw(value)));;
 
                                     }
                                 
@@ -940,7 +1904,7 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->smallIntegerSingletonFactory->getString(value);;
+                        return JavaTemps().keep(javaHere(this->smallIntegerSingletonFactory)->getString(javaRaw(value)));;
 
                         }
                             
@@ -954,7 +1918,7 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return std::to_string(value);;
+                        return JavaTemps().keep(JavaString::numberText(javaRaw(value)));;
 }
 
 
@@ -965,7 +1929,7 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return std::to_string(value);;
+                        return JavaTemps().keep(JavaString::numberText(javaRaw(value)));;
 }
 
 
@@ -976,12 +1940,12 @@ GDUtil* GDUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return std::to_string(value);;
+                        return JavaTemps().keep(JavaString::numberText(javaNumberCast<int64_t>(javaRaw(value))));;
 }
 
 
     auto GDUtil::ToString(float value) -> std::string{
-this->fStringMaker->delete_(int32_t(0), this->fStringMaker->length());
+(JavaTemps(), javaHere(this->fStringMaker)->delete_(int32_t(0), JavaTemps().keep(javaHere(this->fStringMaker)->length())));
     
 
 
@@ -989,7 +1953,7 @@ this->fStringMaker->delete_(int32_t(0), this->fStringMaker->length());
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return JavaString::valueOf(this->fStringMaker->appendfloat(value));;
+                        return JavaTemps().keep(JavaString::valueOf(JavaTemps().keep(javaHere(this->fStringMaker)->appendfloat(javaRaw(value)))));;
 }
 
 
@@ -1001,6 +1965,28 @@ this->fStringMaker->delete_(int32_t(0), this->fStringMaker->length());
                         
                         
                         return value;
+}
+
+
+    auto GDUtil::javaFields() -> void{
+(JavaTemps(), this->commonSeps= javaFresh(CommonSeps::getInstance()));
+    
+(JavaTemps(), this->smallIntegerSingletonFactory= javaFresh(SmallIntegerSingletonFactory::getInstance()));
+    
+(JavaTemps(), this->randomFactory= javaFresh(MyRandomFactory::getInstance()));
+    
+(JavaTemps(), this->gameGlobalsFactory= javaFresh(GameGlobalsFactory::getInstance()));
+    
+(JavaTemps(), this->gameTickDisplayInfoSingleton= javaFresh(GameTickDisplayInfoSingleton::getInstance()));
+    
+(JavaTemps(), this->globalsGameTickTimeDelayHelper= javaFresh(JavaNew<GameTickTimeDelayHelper>(JavaTemps().keep(System.currentTimeMillis())).get()));
+    
+this->resizeMode= "";
+    
+this->currentSceneName= "";
+    
+(JavaTemps(), this->fStringMaker= javaFresh(JavaNew<StringMaker>().get()));
+    
 }
 
 

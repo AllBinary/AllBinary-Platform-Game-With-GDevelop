@@ -17,14 +17,14 @@ class GDImageResource : org_allbinary_gdevelop_json_resource_GDResource.GDResour
     alias GDProjectStrings = org_allbinary_gdevelop_json_GDProjectStrings.GDProjectStrings;
     alias JSONObject = org_json_JSONObject.JSONObject;
     alias GDResource = org_allbinary_gdevelop_json_resource_GDResource.GDResource;
-    bool smooth;
+    bool smooth; alias smooth_jfield = smooth;
     
 
     this(string kind, JSONObject jsonObject)
     {
         super(kind, jsonObject);
         GDProjectStrings gdProjectStrings = GDProjectStrings.getInstance();
-        this.smooth = jsonObject.getBoolean(gdProjectStrings.SMOOTHED);
+        this.smooth = jsonObject.optBoolean(gdProjectStrings.SMOOTHED, false);
     }
 }
 

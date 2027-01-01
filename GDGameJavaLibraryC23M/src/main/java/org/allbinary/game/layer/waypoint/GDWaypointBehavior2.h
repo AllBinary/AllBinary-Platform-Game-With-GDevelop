@@ -49,7 +49,7 @@ typedef struct BasicArrayListUtil BasicArrayListUtil;
 #include "org/allbinary/game/layer/waypoint/GDWaypointBehavior.h"
 #pragma pop_macro("C23_STRUCT_ONLY")
 
-typedef struct BuildingSteeringVisitor BuildingSteeringVisitor;
+typedef struct GDWaypointBehavior2_BuildingSteeringVisitor GDWaypointBehavior2_BuildingSteeringVisitor;
 typedef struct GDWaypointBehavior2 GDWaypointBehavior2;
 struct GDWaypointBehavior2 {
     GDWaypointBehavior base;
@@ -67,8 +67,9 @@ struct GDWaypointBehavior2 {
     bool waitingOnTargetPath;
     bool waitingOnWaypointPath;
     CollidableDestroyableDamageableLayer* targetWithoutCachedPathLayerInterface;
-    BuildingSteeringVisitor* buildingSteeringVisitor;
+    GDWaypointBehavior2_BuildingSteeringVisitor* buildingSteeringVisitor;
 };
+extern const JavaRefs GDWaypointBehavior2_refs;
 
 
 GDWaypointBehavior2* GDWaypointBehavior2_new(PathFindingLayerInterface* ownerAdvancedRTSGameLayer, CollidableDestroyableDamageableLayer* fakeWaypoint);

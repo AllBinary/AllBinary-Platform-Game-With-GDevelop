@@ -69,23 +69,29 @@ class CallStackGDNodeStats
 
             
     public: CallStackGDNodeStats();
+    public: void javaConstruct();
         
-    /*protected*/ public: LogUtil* logUtil;
+    public: using JavaTwoStep = void;
+    public: explicit CallStackGDNodeStats(JavaBlank javaBlank);
+        
+    /*protected*/ public: /*final*/JavaFin<LogUtil*> logUtil = {};
 
-    private: const int32_t SIZE = 16;
+    private: const /*final*/int32_t SIZE = 16;
 
-    private: std::vector<std::vector<int32_t>> callStack;
+    private: /*final*/JavaFin<JavaArray<JavaArray<int32_t>>> callStack = {};
 
-    private: int32_t total = 0;
+    private: int32_t total = {};
 
-    public: void reset();
+    public: virtual void reset();
 
-    public: void push(int32_t index, int32_t name);
+    public: virtual void push(int32_t index, int32_t name);
 
-    public: void log(StringMaker* stringBuilder, Object* anyType);
-    public: void log(StringMaker* stringBuilder, const std::string& anyType) { return log(stringBuilder, JavaString::box(anyType)); }
-    public: template<typename BoxValue, typename std::enable_if<std::is_arithmetic<BoxValue>::value, int>::type = 0> void log(StringMaker* stringBuilder, BoxValue anyType) { return log(stringBuilder, JavaBoxes::toObject(anyType)); }
-    public: template<typename BoxElement> void log(StringMaker* stringBuilder, const std::vector<BoxElement>& anyType) { return log(stringBuilder, JavaBoxes::toObject(anyType)); }
+    public: virtual void log(StringMaker* stringBuilder, Object* anyType);
+    public: void log(StringMaker* stringBuilder, const std::string& anyType) { (JavaTemps(), log(stringBuilder, JavaTemps().keep(JavaString::box(anyType)))); }
+    public: template<typename BoxValue, typename std::enable_if<std::is_arithmetic<BoxValue>::value, int>::type = 0> void log(StringMaker* stringBuilder, BoxValue anyType) { (JavaTemps(), log(stringBuilder, JavaTemps().keep(JavaBoxes::toObject(anyType)))); }
+    public: template<typename BoxElement> void log(StringMaker* stringBuilder, JavaArray<BoxElement> anyType) { (JavaTemps(), log(stringBuilder, JavaTemps().keep(JavaBoxes::toObject(anyType)))); }
+
+    private: void javaFields();
 
 };
 

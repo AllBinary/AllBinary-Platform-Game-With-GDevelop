@@ -14,7 +14,8 @@
 // package org.allbinary.game.layer
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -31,40 +32,45 @@ pub const GDAnimationBehaviorBase = struct {
     const Self = @This();
     pub const java_name = "org.allbinary.game.layer.GDAnimationBehaviorBase";
     pub const java_virtual = true;
-    jdynamic: ?Object = null,
+    jdynamic: ?Object = null, jrc: JavaRc.Rc = .{},
     logUtil: ?*LogUtil = null,
-    var instance: ?*GDAnimationBehaviorBase = null;
+    pub var instance: ?*GDAnimationBehaviorBase = null;
 
     // Static fields with runtime initializers: call staticInit once at startup
     pub fn staticInit() void {
-        instance = GDAnimationBehaviorBase.create();
+        JavaRc.store(&instance, (Inheritance.jx(GDAnimationBehaviorBase.create()) orelse return));
     }
 
     var jclinit_state: u8 = 0;
-    pub fn jclinit() void {
-        if (@atomicLoad(u8, &jclinit_state, .acquire) == 2) return;
+    pub fn jclinit() bool {
+        const jclinit_now = @atomicLoad(u8, &jclinit_state, .acquire);
+        if (jclinit_now == 2) return false;
+        if (jclinit_now == 3) return Inheritance.classInitFailed("org.allbinary.game.layer.GDAnimationBehaviorBase");
         Inheritance.classInitEnter();
         if (jclinit_state != 0) {
             Inheritance.classInitExit();
-            return;
+            return jclinit_state == 3 and Inheritance.classInitFailed("org.allbinary.game.layer.GDAnimationBehaviorBase");
         }
         jclinit_state = 1;
         defer {
-            @atomicStore(u8, &jclinit_state, 2, .release);
+            @atomicStore(u8, &jclinit_state, if (Inheritance.thrown()) 3 else 2, .release);
             Inheritance.classInitExit();
         }
         staticInit();
+        if (Inheritance.thrown()) return Inheritance.initializerFailed();
+        return false;
     }
 
     fn initFields(this: *Self) void {
-        this.logUtil = Inheritance.upcast(?*LogUtil, LogUtil.getInstance());
+        JavaRc.store(&this.logUtil, Inheritance.upcast(?*LogUtil, (Inheritance.jx(LogUtil.getInstance()) orelse return)));
     }
 
     pub fn create() *Self {
-        Self.jclinit();
+        if (Self.jclinit()) return Inheritance.none(*Self);
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit();
         return this;
     }
@@ -76,25 +82,32 @@ pub const GDAnimationBehaviorBase = struct {
     
 
     pub fn getInstance() ?*GDAnimationBehaviorBase {
-        Self.jclinit();
-        return Inheritance.upcast(?*GDAnimationBehaviorBase, Inheritance.upcast(?*GDAnimationBehaviorBase, GDAnimationBehaviorBase.instance));
+        if (Self.jclinit()) return Inheritance.none(?*GDAnimationBehaviorBase);
+        return Inheritance.upcast(?*GDAnimationBehaviorBase, Inheritance.upcast(?*GDAnimationBehaviorBase, JavaRc.rd(GDAnimationBehaviorBase.instance)));
     }
     
 
     pub fn init(self: *Self, gdObject: ?*GDObject, animationInterfaceFactoryInterfaceArray: []?*AnimationInterfaceFactoryInterface) []?*IndexedAnimation {
-        _ = &self;
-        const size: i32 = @as(i32, @intCast(animationInterfaceFactoryInterfaceArray.len));
-        const initIndexedAnimationInterfaceArray: []?*IndexedAnimation = array_N65987: { const array_N65987_array = Inheritance.allocateArray(?*IndexedAnimation, @intCast(size)) catch unreachable; @memset(array_N65987_array, null); break :array_N65987 array_N65987_array; };
+        const JReturn_2 = []?*IndexedAnimation;
+        const size: i32 = (Inheritance.arrayLength(animationInterfaceFactoryInterfaceArray) orelse return Inheritance.none(JReturn_2));
+        const initIndexedAnimationInterfaceArray: []?*IndexedAnimation = array_N66017: { const array_N66017_array = Inheritance.allocateArray(?*IndexedAnimation, (Inheritance.arraySize(size) orelse return Inheritance.none(JReturn_2))) catch unreachable; @memset(array_N66017_array, null); break :array_N66017 array_N66017_array; };
         {
             var index: i32 = 0;
-            while (index < size) : (index += 1) {
+            while ((index < size)) : (index +%= 1) {
+            const jrcl_N66070 = JavaRc.enter(); defer JavaRc.leave(jrcl_N66070);
             { // try
-                initIndexedAnimationInterfaceArray[@intCast(index)] = Inheritance.upcast(@TypeOf(initIndexedAnimationInterfaceArray[@intCast(index)]), Inheritance.cast(?*IndexedAnimation, Inheritance.call(animationInterfaceFactoryInterfaceArray[@intCast(index)].?, "getInstance", .{ Object.hashCode(Object.of(gdObject)) })));
+                jtry_4: {
+                _ = value_N66093: { const value_N66093_ja = initIndexedAnimationInterfaceArray; const value_N66093_ji = index; const value_N66093_jv = Inheritance.upcast(@TypeOf(value_N66093_ja[0]), Inheritance.upcast(@TypeOf((Inheritance.at(initIndexedAnimationInterfaceArray, index) orelse break :jtry_4).*), (Inheritance.jx(Inheritance.cast(?*IndexedAnimation, (Inheritance.jx(jcall_N66132: { const jcall_N66132_jo = JavaRc.rd((Inheritance.at(animationInterfaceFactoryInterfaceArray, index) orelse break :jtry_4).*); const jcall_N66132_ja = .{ (Inheritance.jx(Object.hashCode(Object.of(gdObject))) orelse break :jtry_4) }; break :jcall_N66132 Inheritance.call((jcall_N66132_jo orelse { Inheritance.raiseNull(); break :jtry_4; }), "getInstance", jcall_N66132_ja); }) orelse break :jtry_4))) orelse break :jtry_4))); JavaRc.store(&(Inheritance.at(value_N66093_ja, value_N66093_ji) orelse break :jtry_4).*, value_N66093_jv); break :value_N66093 {}; };
+                }
+                if (Inheritance.thrown()) {
+                if (Inheritance.caught(Exception)) |e| {
+                const commonStrings: ?*CommonStrings = Inheritance.upcast(?*CommonStrings, (Inheritance.jx(CommonStrings.getInstance()) orelse return Inheritance.none(JReturn_2)));
+                _ = (Inheritance.jx(jcall_N66286: { const jcall_N66286_jo = JavaRc.rd(self.logUtil); const jcall_N66286_ja = .{ (Inheritance.jx(Object.toString(Object.of((Inheritance.jx(((Inheritance.jx(((Inheritance.jx((Inheritance.jx(StringMaker.create()) orelse return Inheritance.none(JReturn_2)).append((Inheritance.jx(Object.toString(Object.of(JavaRc.rd((Inheritance.at(animationInterfaceFactoryInterfaceArray, index) orelse return Inheritance.none(JReturn_2)).*)))) orelse return Inheritance.none(JReturn_2)))) orelse return Inheritance.none(JReturn_2)) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }).append(String.literal(" index: "))) orelse return Inheritance.none(JReturn_2)) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }).appendint(index)) orelse return Inheritance.none(JReturn_2))))) orelse return Inheritance.none(JReturn_2)), self, JavaRc.rd(Inheritance.fieldPointer((commonStrings orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }), "CONSTRUCTOR").*), e }; break :jcall_N66286 Inheritance.call((jcall_N66286_jo orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }), "put", jcall_N66286_ja); }) orelse return Inheritance.none(JReturn_2));
+                _ = (Inheritance.jx(jcall_N66499: { const jcall_N66499_jo = JavaRc.rd(self.logUtil); const jcall_N66499_ja = .{ (Inheritance.jx(Object.toString(Object.of(gdObject))) orelse return Inheritance.none(JReturn_2)), self, JavaRc.rd(Inheritance.fieldPointer((commonStrings orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }), "CONSTRUCTOR").*), e }; break :jcall_N66499 Inheritance.call((jcall_N66499_jo orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }), "put", jcall_N66499_ja); }) orelse return Inheritance.none(JReturn_2));
+                }
+                }
+                if (Inheritance.thrown()) return Inheritance.none(JReturn_2);
             }
-            // catch (Exception e):
-//                 const commonStrings: ?*CommonStrings = Inheritance.upcast(?*CommonStrings, CommonStrings.getInstance()); _ = commonStrings;
-//                 _ = Inheritance.call(self.logUtil.?, "put", .{ Object.toString(Object.of(Inheritance.call(Inheritance.call(Inheritance.call(StringMaker.create(), "append", .{ Object.toString(Object.of(animationInterfaceFactoryInterfaceArray[@intCast(index)])) }).?, "append", .{ String.literal(" index: ") }).?, "appendint", .{ index }))), self, Inheritance.fieldPointer(commonStrings.?, "CONSTRUCTOR").*, e });
-//                 _ = Inheritance.call(self.logUtil.?, "put", .{ Object.toString(Object.of(gdObject)), self, Inheritance.fieldPointer(commonStrings.?, "CONSTRUCTOR").*, e });
             }
         }
         return initIndexedAnimationInterfaceArray;
@@ -103,6 +116,18 @@ pub const GDAnimationBehaviorBase = struct {
 
     pub fn setAnimationArray(self: *Self, rotationAnimationInterfaceArray: []?*IndexedAnimation) void {
         _ = rotationAnimationInterfaceArray;
+        _ = &self;
+    }
+    
+
+    pub fn hasFocus(self: *Self) bool {
+        _ = &self;
+        return false;
+    }
+    
+
+    pub fn setFocus(self: *Self, focused: bool) void {
+        _ = focused;
         _ = &self;
     }
     

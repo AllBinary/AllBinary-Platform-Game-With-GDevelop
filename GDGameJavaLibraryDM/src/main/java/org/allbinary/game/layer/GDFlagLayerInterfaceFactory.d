@@ -48,8 +48,8 @@ class GDFlagLayerInterfaceFactory : JObjectBase, org_allbinary_layer_LayerInterf
     alias GDRotationBehaviorFactory = org_allbinary_game_layer_GDRotationBehaviorFactory.GDRotationBehaviorFactory;
     alias GDGameLayer = org_allbinary_game_layer_GDGameLayer.GDGameLayer;
     alias AllBinaryGameLayerManager = org_allbinary_game_layer_AllBinaryGameLayerManager.AllBinaryGameLayerManager;
-    LogUtil logUtil;
-    private int index = 0;
+    LogUtil logUtil; alias logUtil_jfield = logUtil;
+    private int index = 0; alias index_jfield = index;
     private static __gshared GDFlagLayerInterfaceFactory jcell_instance;
     private static ref GDFlagLayerInterfaceFactory instance() { jclinit(); return jcell_instance; }
     enum string NAME = "GDFlagLayerInterfaceFactory";

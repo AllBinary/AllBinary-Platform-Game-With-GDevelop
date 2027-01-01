@@ -44,10 +44,10 @@
         (vreset! l_levelIndex 0)
         (if (JR/invoke l_jsonObject :jm_has_1 (JR/fget @l_projectStrings :LEVEL_INDEX))
             (do
-            (JR/invoke l_jsonObject :jm_getInt_1 (JR/fget @l_projectStrings :LEVEL_INDEX))))
+            (vreset! l_levelIndex (JR/invoke l_jsonObject :jm_getInt_1 (JR/fget @l_projectStrings :LEVEL_INDEX)))))
         (JR/fset this :levelIndex @l_levelIndex)
-        (JR/fset this :animationSpeedScale (JR/invoke l_jsonObject :jm_getNumber_1 (JR/fget @l_projectStrings :ANIMATION_SPEED_SCALE)))
-        (JR/fset this :animationFps (JR/invoke l_jsonObject :jm_getNumber_1 (JR/fget @l_projectStrings :ANIMATION_FPS))))
+        (JR/fset this :animationSpeedScale (JR/s (JR/invoke l_jsonObject :jm_getDouble_1 (JR/fget @l_projectStrings :ANIMATION_SPEED_SCALE))))
+        (JR/fset this :animationFps (JR/s (JR/invoke l_jsonObject :jm_getDouble_1 (JR/fget @l_projectStrings :ANIMATION_FPS)))))
   this)
 
 (defn jnew_1 [p_jsonObject ]

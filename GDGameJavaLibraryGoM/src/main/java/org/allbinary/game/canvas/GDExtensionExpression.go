@@ -1133,10 +1133,10 @@ b = JavaDesktopDynamic(b)
                         return
                     }
                     break
-                case "SceneVariablePushNumber", "SceneVariableRemoveAt", "GlobalVariableRemoveAt", "GlobalVariablePushString", "PushStringToObjectVariable", "CopyVariableToArgument", "CopyVariableToArgument2", "CopyArgumentToVariable", "CopyArgumentToVariable2", "PlaySound":
+                case "PlaySound":
                     this.Game.PlayExtensionSound(parameters[1])
                     return
-                case "SetZOrder", "VariableRemoveChild":
+                case "SceneVariablePushNumber", "SceneVariableRemoveAt", "GlobalVariableRemoveAt", "GlobalVariablePushString", "PushStringToObjectVariable", "CopyVariableToArgument", "CopyVariableToArgument2", "CopyArgumentToVariable", "CopyArgumentToVariable2", "SetZOrder", "VariableRemoveChild":
                     var operation string = func() string { if ("CopyArgumentToVariable" == type_) { return "CopyArgumentToVariable2" }; return type_ }(); _ = operation
                     var copyOut bool = (type_ == "CopyVariableToArgument") || (type_ == "CopyVariableToArgument2"); _ = copyOut
                     var operands []string = func() []string { if copyOut { return []string{parameters[0], this.IndexedPath(parameters[1])} }; return parameters }(); _ = operands

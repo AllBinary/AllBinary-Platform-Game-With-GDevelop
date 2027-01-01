@@ -119,7 +119,7 @@ this.platformSpecificAssets= propertiesJSONObject!.getJSONObject(gdProjectString
     
 this.loadingScreen= propertiesJSONObject!.getJSONObject(gdProjectStrings!.LOADING_SCREEN);
     
-this.extensionProperties= propertiesJSONObject!.getJSONArray(gdProjectStrings!.EXTENSION_PROPERTIES);
+this.extensionProperties= (propertiesJSONObject!.has(gdProjectStrings!.EXTENSION_PROPERTIES) ? propertiesJSONObject!.getJSONArray(gdProjectStrings!.EXTENSION_PROPERTIES) : JSONArray.NULL_JSONARRAY);
     
 this.currentPlatformName= propertiesJSONObject!.getString(gdProjectStrings!.CURRENT_PLATFORM);
     

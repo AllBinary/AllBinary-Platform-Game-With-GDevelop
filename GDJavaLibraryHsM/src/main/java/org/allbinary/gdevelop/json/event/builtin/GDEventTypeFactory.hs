@@ -1,4 +1,4 @@
-{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules #-}
+{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules, BangPatterns #-}
 {-# LANGUAGE TypeOperators, FlexibleInstances, FlexibleContexts, DataKinds, TypeApplications, MultiParamTypeClasses, UndecidableInstances #-}
 {-# OPTIONS_GHC -fno-cse -fno-full-laziness #-}
 -- 
@@ -140,13 +140,13 @@ get_super :: (JavaObjectClass this_) => this_ -> String -> IO (String)
 get_super object_ a1 = (get_impl (javaCast object_ :: GDEventTypeFactory)) a1
 
 get_impl :: GDEventTypeFactory -> String -> IO (String)
-get_impl this type_ = do
+get_impl this !type_ = do
     javaCatchReturn $ do
         if ((Prelude.fromEnum (Prelude.compare type_ (jget (this).cOMMENT)) - 1) == 0) then do
             javaReturn ((jget (this).cOMMENT))
         else if ((Prelude.fromEnum (Prelude.compare type_ (jget (this).fOR_EACH)) - 1) == 0) then do
             javaReturn ((jget (this).fOR_EACH))
-        else if ((Prelude.fromEnum (Prelude.compare type_ (jget (this).fOR_EACH_CHILD)) - 1) == 0) then do
+        else if (((jget (this).fOR_EACH_CHILD) == type_) || ("BuiltinCommonInstructions::ForEachChildVariable" == type_)) then do
             javaReturn ((jget (this).fOR_EACH_CHILD))
         else if ((Prelude.fromEnum (Prelude.compare type_ (jget (this).gROUP)) - 1) == 0) then do
             javaReturn ((jget (this).gROUP))
@@ -158,6 +158,7 @@ get_impl this type_ = do
             javaReturn ((jget (this).sTANDARD))
         else when ((Prelude.fromEnum (Prelude.compare type_ (jget (this).wHILE)) - 1) == 0) $ do
             javaReturn ((jget (this).wHILE))
-        jpure ((jget ((jio (StringUtil.getInstance))).nULL_STRING))
+        hoisted_N66596 <- (StringUtil.getInstance)
+        jpure ((jget (hoisted_N66596).nULL_STRING))
 
 

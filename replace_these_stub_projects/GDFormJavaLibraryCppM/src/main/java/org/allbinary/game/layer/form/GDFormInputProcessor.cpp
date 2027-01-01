@@ -54,19 +54,35 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #if __has_include("org/allbinary/game/layer/form/GDFormInput.h")
+        #if __has_include("org/allbinary/game/layer/form/GDForm.h")
+#include "org/allbinary/game/layer/form/GDForm.h"
+#elif __has_include("GDForm.h")
+#include "GDForm.h"
+#endif
+#if __has_include("org/allbinary/game/layer/form/GDFormInput.h")
 #include "org/allbinary/game/layer/form/GDFormInput.h"
 #elif __has_include("GDFormInput.h")
 #include "GDFormInput.h"
 #endif
 
 
-GDFormInputProcessor::GDFormInputProcessor() {
+GDFormInputProcessor::GDFormInputProcessor() : GDFormInputProcessor(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
-        auto GDFormInputProcessor::instance_owner() -> GDFormInputProcessor* { static std::unique_ptr<GDFormInputProcessor> value(new GDFormInputProcessor()); return value.get(); }
-GDFormInputProcessor* GDFormInputProcessor::instance = nullptr;
+        
+auto GDFormInputProcessor::javaConstruct() -> void {
+        }
+        
+GDFormInputProcessor::GDFormInputProcessor(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
 
-    auto GDFormInputProcessor::getInstance() -> GDFormInputProcessor* { return instance_owner(); }
+        auto GDFormInputProcessor::instance_owner() -> JavaVar<GDFormInputProcessor*>& { static JavaOnce<JavaVar<GDFormInputProcessor*>> value; return value.get([](JavaVar<GDFormInputProcessor*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDFormInputProcessor>().get())); }); }
+/*final*/JavaFin<GDFormInputProcessor*> GDFormInputProcessor::instance = std::move(GDFormInputProcessor::instance_owner());
+auto GDFormInputProcessor::gdForm_owner() -> JavaVar<GDForm*>& { static JavaOnce<JavaVar<GDForm*>> value; return value.get([](JavaVar<GDForm*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDForm>().get())); }); }
+/*final*/JavaFin<GDForm*> GDFormInputProcessor::gdForm = std::move(GDFormInputProcessor::gdForm_owner());
+
+    auto GDFormInputProcessor::getInstance() -> GDFormInputProcessor* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 
 
     auto GDFormInputProcessor::append(GDFormInput* gdFormInput) -> void{

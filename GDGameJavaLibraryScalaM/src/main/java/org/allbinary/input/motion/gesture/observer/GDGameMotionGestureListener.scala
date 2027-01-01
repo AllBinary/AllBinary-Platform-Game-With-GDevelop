@@ -83,15 +83,21 @@ class GDGameMotionGestureListener() extends MotionGestureEventListener {
         {
             var index : Int = 0
             while (index < size) {
-                draggableGameLayer = allBinaryGameLayerManager.getLayerAt(index).asInstanceOf[CollidableDestroyableDamageableLayer]
-                if (this.gameLayerDraggedList.size() == 0) {
-                    if (draggableGameLayer.isDraggable) {
-                        //logUtil.putF(draggableGameLayer.toString(), this, "draggable");
-                        if (this.rectangleCollisionUtil.isInside(draggableGameLayer.getXP(), draggableGameLayer.getYP(), draggableGameLayer.getX2(), draggableGameLayer.getY2(), point.getX(), point.getY())) {
-                            //logUtil.putF(draggableGameLayer.toString(), this, "press");
-                            draggableGameLayer.isDropped = false
-                            draggableGameLayer.isDragged = true
-                            this.gameLayerDraggedList.add(draggableGameLayer)
+                scala.util.boundary { (continue_N73854 : scala.util.boundary.Label[Unit]) ?=>
+                    //A 3D game also has its camera in the list.
+                    if (!(allBinaryGameLayerManager.getLayerAt(index).isInstanceOf[CollidableDestroyableDamageableLayer])) {
+                        scala.util.boundary.break()(using continue_N73854)
+                    }
+                    draggableGameLayer = allBinaryGameLayerManager.getLayerAt(index).asInstanceOf[CollidableDestroyableDamageableLayer]
+                    if (this.gameLayerDraggedList.size() == 0) {
+                        if (draggableGameLayer.isDraggable) {
+                            //logUtil.putF(draggableGameLayer.toString(), this, "draggable");
+                            if (this.rectangleCollisionUtil.isInside(draggableGameLayer.getXP(), draggableGameLayer.getYP(), draggableGameLayer.getX2(), draggableGameLayer.getY2(), point.getX(), point.getY())) {
+                                //logUtil.putF(draggableGameLayer.toString(), this, "press");
+                                draggableGameLayer.isDropped = false
+                                draggableGameLayer.isDragged = true
+                                this.gameLayerDraggedList.add(draggableGameLayer)
+                            }
                         }
                     }
                 }

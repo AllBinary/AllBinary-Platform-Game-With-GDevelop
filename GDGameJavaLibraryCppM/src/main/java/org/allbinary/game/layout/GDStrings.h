@@ -60,20 +60,24 @@ class GDStrings
             : public virtual Object
              {
 
-    private: static GDStrings* instance_owner();
-    private: static GDStrings* instance;
+    private: static JavaVar<GDStrings*>& instance_owner();
+    private: static /*final*/JavaFin<GDStrings*> instance;
 
     public: static GDStrings* getInstance();
 
 
             
     public: GDStrings();
+    public: void javaConstruct();
         
-    public: const std::string CANVAS_NEW = "Canvas is to new to process this action: ";
+    public: using JavaTwoStep = void;
+    public: explicit GDStrings(JavaBlank javaBlank);
+        
+    public: const /*final*/std::string CANVAS_NEW = "Canvas is to new to process this action: ";
 
-    public: const std::string SCENE_NEW = "Scene is to new to process this action: ";
+    public: const /*final*/std::string SCENE_NEW = "Scene is to new to process this action: ";
 
-    public: const std::string LONG_RUNNING_WHILE_LOOP = " Long Running While Loop: ";
+    public: const /*final*/std::string LONG_RUNNING_WHILE_LOOP = " Long Running While Loop: ";
 
 };
 

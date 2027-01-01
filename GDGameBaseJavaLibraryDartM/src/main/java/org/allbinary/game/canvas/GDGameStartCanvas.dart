@@ -47,7 +47,7 @@ class GDGameStartCanvas extends DemoCanvas {
 
     // Java field initializers run after the base constructor
     void initFieldsGDGameStartCanvas() {
-    this.WAIT = (((GameSpeed.getInstance().getDelay() * 3) as int) >> 1);
+    this.WAIT = (jint((GameSpeed.getInstance().getDelay() * 3)) >> 1);
     }
     
 

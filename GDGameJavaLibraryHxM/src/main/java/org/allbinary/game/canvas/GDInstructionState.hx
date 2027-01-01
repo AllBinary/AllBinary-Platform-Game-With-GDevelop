@@ -359,7 +359,7 @@ using jre.lang.JavaStringMethods;
     public function chooseRandom(layers : BasicArrayList, visibility : Int) : Bool {
         var count : Int = 0;
         this.randomIndexField = 0;
-        for (index in 0...layers.size()) {
+        for (index in 0...Std.int(layers.size())) {
             final layer : GDGameLayer = (cast layers.get(index) : GDGameLayer);
             if (layer.isDestroyed() || (visibility != 0 && (visibility > 0) != layer.isVisible())) {
                 continue;
@@ -373,7 +373,7 @@ using jre.lang.JavaStringMethods;
     }
 
     public function pressedCenter(objects : BasicArrayList, horizontal : Bool, fallback : Int) : Int {
-        for (index in 0...objects.size()) {
+        for (index in 0...Std.int(objects.size())) {
             final layer : GDGameLayer = (cast objects.get(index) : GDGameLayer);
             if (this.pressing(layer)) {
                 return (horizontal ? layer.gdObject.CenterX() : layer.gdObject.CenterY());
@@ -392,7 +392,7 @@ using jre.lang.JavaStringMethods;
             this.selectorStart = this.frameIndexField;
         }
         layer.selector.chosen = 0;
-        for (index in 0...this.clickEnds.size()) {
+        for (index in 0...Std.int(this.clickEnds.size())) {
             final point : GPoint = this.clickEnds.get(index);
             if (this.inside(layer, this.clickStarts.get(index)) && this.inside_GDGameLayer_GPoint(layer, point)) {
                 layer.selector.click(point.getX() - layer.getXP(), point.getY() - layer.getYP());
@@ -401,7 +401,7 @@ using jre.lang.JavaStringMethods;
     }
 
     public function pressingAny(objects : BasicArrayList) : Bool {
-        for (i in 0...objects.size()) {
+        for (i in 0...Std.int(objects.size())) {
             if (this.pressing((cast objects.get(i) : GDGameLayer))) {
                 return true;
             }
@@ -459,7 +459,7 @@ using jre.lang.JavaStringMethods;
         if (layers == null || layers.size() == 0) {
             return 0.0;
         }
-        for (index in 0...layers.size()) {
+        for (index in 0...Std.int(layers.size())) {
             final layer : GDGameLayer = (cast layers.get(index) : GDGameLayer);
             if (this.stickPosition(layer) != this.idlePoint) {
                 return this.joystick(layer, angle);
@@ -570,7 +570,7 @@ using jre.lang.JavaStringMethods;
 
     // throws Exception
     public function clickedIndex(layers : BasicArrayList) : Int {
-        for (i in 0...layers.size()) {
+        for (i in 0...Std.int(layers.size())) {
             final layer : GDGameLayer = (cast layers.get(i) : GDGameLayer);
             if (!layer.isDestroyed() && this.clicked(layer)) {
                 return i;
@@ -583,7 +583,10 @@ using jre.lang.JavaStringMethods;
         if (!this.clickEnds.isEmpty()) {
             final last : Int = jre.lang.JavaNumber.toInt(this.clickEnds.size() - 1);
             final focused : Bool = layer.isVisible() && layer.sceneLayerVisible && this.inside(layer, this.clickStarts.get(last)) && this.inside(layer, this.clickEnds.get(last));
-            layer.getDimensionalBehavior().getAnimationBehavior().setFocus(focused);
+            GDTextInputFocus.getInstance().click(layer, focused);
+            if (focused) {
+                GDTextInputFocus.getInstance().press(layer, this.clickEnds.get(last).getX() - layer.getXP());
+            }
         }
     }
 
@@ -614,7 +617,7 @@ using jre.lang.JavaStringMethods;
         if (!this.layerVisible(layer.gdObject.gdLayerName)) {
             return -1;
         }
-        for (i in 0...this.clickEnds.size()) {
+        for (i in 0...Std.int(this.clickEnds.size())) {
             {
                 var start : Int = 2;
                 while (start + 3 < bounds.length) {
@@ -632,7 +635,7 @@ using jre.lang.JavaStringMethods;
         if (!this.layerVisible(layer.gdObject.gdLayerName)) {
             return false;
         }
-        for (i in 0...this.clickEnds.size()) {
+        for (i in 0...Std.int(this.clickEnds.size())) {
             {
                 var start : Int = 2;
                 while (start + 3 < bounds.length) {
@@ -651,7 +654,7 @@ using jre.lang.JavaStringMethods;
     }
 
     public function clicked(layer : GDGameLayer) : Bool {
-        for (i in 0...this.clickEnds.size()) {
+        for (i in 0...Std.int(this.clickEnds.size())) {
             if (this.inside(layer, this.clickStarts.get(i)) && this.inside(layer, this.clickEnds.get(i))) {
                 this.clickedObject = layer.gdObject.name;
                 return true;
@@ -680,8 +683,8 @@ using jre.lang.JavaStringMethods;
         if (members.isEmpty()) {
             this.variables.collect(game, name, members);
         }
-        for (jforeachN94328 in jre.lang.JavaIterable.of(members)) {
-            var item : GDGameLayer = jforeachN94328;
+        for (jforeachN94445 in jre.lang.JavaIterable.of(members)) {
+            var item : GDGameLayer = jforeachN94445;
             if (item.isDestroyed() || !item.isVisible() || !this.layerVisible(item.gdObject.gdLayerName)) {
                 continue;
             }
@@ -745,8 +748,8 @@ using jre.lang.JavaStringMethods;
     }
 
     public function dragging(layer : GDGameLayer, behavior : String) : Bool {
-        for (jforeachN97495 in jre.lang.JavaIterable.of(this.drags.values())) {
-            var drag : GDInstructionState_Drag = jforeachN97495;
+        for (jforeachN97612 in jre.lang.JavaIterable.of(this.drags.values())) {
+            var drag : GDInstructionState_Drag = jforeachN97612;
             if (jre.lang.JavaNumber.promoted(drag.layer == layer) && (behavior == drag.behavior)) {
                 return true;
             }
@@ -775,8 +778,8 @@ using jre.lang.JavaStringMethods;
         if (this.drags.containsKey(id) && this.drags.get(id).layer.getZP() > layer.getZP()) {
             return;
         }
-        for (jforeachN98373 in jre.lang.JavaIterable.of(this.drags.values())) {
-            var active : GDInstructionState_Drag = jforeachN98373;
+        for (jforeachN98490 in jre.lang.JavaIterable.of(this.drags.values())) {
+            var active : GDInstructionState_Drag = jforeachN98490;
             if (jre.lang.JavaNumber.promoted(active.layer == layer)) {
                 return;
             }
@@ -877,7 +880,7 @@ using jre.lang.JavaStringMethods;
     public final linkMotion : WeakHashMap<GDGameLayer, GDLinkedGrid_Motion> = new WeakHashMap();
     // throws Exception
     public function stepLinkedPaths(layers : BasicArrayList, behavior : String, elapsed : haxe.Int64, acceleration : Float, maximum : Float, rotate : Bool, rotationSpeed : Float, offset : Float) : Void {
-        for (i in 0...layers.size()) {
+        for (i in 0...Std.int(layers.size())) {
             final actor : GDGameLayer = (cast layers.get(i) : GDGameLayer);
             if (actor.isDestroyed()) {
                 this.linkMotion.remove(actor);
@@ -889,7 +892,7 @@ using jre.lang.JavaStringMethods;
 
     // throws Exception
     public function stepTurrets(layers : BasicArrayList, name : String, elapsed : haxe.Int64) : Void {
-        for (i in 0...layers.size()) {
+        for (i in 0...Std.int(layers.size())) {
             final layer : GDGameLayer = (cast layers.get(i) : GDGameLayer);
             if (!layer.isDestroyed() && this.enabled(layer, name)) {
                 layer.gdObject.turret(name).step(layer, this.layerDelta(layer.gdObject.gdLayerName, elapsed));
@@ -904,14 +907,14 @@ using jre.lang.JavaStringMethods;
             return;
         }
         if (layer.abilities.keys()) {
-            for (index in 0...layer.abilities.count()) {
+            for (index in 0...Std.int(layer.abilities.count())) {
                 final key : String = layer.abilities.key(index);
                 if (!(key.length == 0)) {
                     layer.abilities.input(index, this.held(key), this.justPressed(key));
                 }
             }
         }
-        for (index in 0...this.clickStarts.size()) {
+        for (index in 0...Std.int(this.clickStarts.size())) {
             final down : GPoint = this.clickStarts.get(index);
             final up : GPoint = this.clickEnds.get(index);
             layer.abilities.click(down.getX() - layer.getXP(), down.getY() - layer.getYP(), up.getX() - layer.getXP(), up.getY() - layer.getYP());
@@ -926,14 +929,14 @@ using jre.lang.JavaStringMethods;
         }
         final x : Int = layer.getXP();
         final y : Int = layer.getYP();
-        for (jforeachN104970 in jre.lang.JavaIterable.of(this.pressedPoints.keySet())) {
-            var id : Int = jforeachN104970;
+        for (jforeachN105087 in jre.lang.JavaIterable.of(this.pressedPoints.keySet())) {
+            var id : Int = jforeachN105087;
             final start : GPoint = this.pressedPoints.get(id);
             if (this.touchPoints.containsKey(id)) {
                 layer.scrollView.drag(id, start.getX() - x, start.getY() - y, this.touchPoints.get(id).getY() - y, false);
             }
         }
-        for (i in 0...this.clickStarts.size()) {
+        for (i in 0...Std.int(this.clickStarts.size())) {
             final start : GPoint = this.clickStarts.get(i);
             layer.scrollView.drag(0, start.getX() - x, start.getY() - y, this.clickEnds.get(i).getY() - y, true);
         }
@@ -951,8 +954,8 @@ using jre.lang.JavaStringMethods;
             return 0.0;
         }
         var sum : Float = 0.0;
-        for (jforeachN105821 in jre.lang.JavaIterable.of(this.touchPoints.values())) {
-            var point : GPoint = jforeachN105821;
+        for (jforeachN105938 in jre.lang.JavaIterable.of(this.touchPoints.values())) {
+            var point : GPoint = jforeachN105938;
             sum += (horizontal ? point.getX() : point.getY());
         }
         return sum / 2.0 + ((horizontal ? this.cameraLeft(layer) : this.cameraTop(layer)));
@@ -1011,8 +1014,8 @@ using jre.lang.JavaStringMethods;
     private function controlInput(id : Int, point : GPoint, press : Bool, ended : Bool) : Void {
         if (press) {
             this.controlPointers.remove(id);
-            for (jforeachN107353 in jre.lang.JavaIterable.of(this.viewControls)) {
-                var control : GDGameLayer = jforeachN107353;
+            for (jforeachN107470 in jre.lang.JavaIterable.of(this.viewControls)) {
+                var control : GDGameLayer = jforeachN107470;
                 if (control.isVisible() && !control.isDestroyed() && this.layerVisible(control.gdObject.gdLayerName) && control.viewControl.contains(point.getX() - control.getXP(), point.getY() - control.getYP())) {
                     this.controlPointers.put(id, control);
                     break;
@@ -1390,8 +1393,8 @@ using jre.lang.JavaStringMethods;
         var ready : ArrayList<GDInstructionState_DeferredCall> = null;
         {
         #if (cpp && allbinary_swt)
-        var jmonitorN120247 = jre.lang.JavaMonitor.enter(this);
-        untyped __cpp__('struct JScopeN120247 { ::jre::lang::JavaMonitor lock; ~JScopeN120247() { lock->leave(); } } jscopeN120247{ {0} }', jmonitorN120247);
+        var jmonitorN120364 = jre.lang.JavaMonitor.enter(this);
+        untyped __cpp__('struct JScopeN120364 { ::jre::lang::JavaMonitor lock; ~JScopeN120364() { lock->leave(); } } jscopeN120364{ {0} }', jmonitorN120364);
         #end
             if (this.deferred.isEmpty()) {
                 return;
@@ -1408,8 +1411,8 @@ using jre.lang.JavaStringMethods;
                 }
             }
         }
-        for (jforeachN120536 in jre.lang.JavaIterable.of(ready)) {
-            var call : GDInstructionState_DeferredCall = jforeachN120536;
+        for (jforeachN120653 in jre.lang.JavaIterable.of(ready)) {
+            var call : GDInstructionState_DeferredCall = jforeachN120653;
             call.action.run();
         }
     }
@@ -1486,7 +1489,7 @@ using jre.lang.JavaStringMethods;
             }
         }
         final text : String = prefix + value;
-        for (i in 0...labels.size()) {
+        for (i in 0...Std.int(labels.size())) {
             final label : GDGameLayer = (cast labels.get(i) : GDGameLayer);
             if (!(text == label.Text())) {
                 label.setText_String(text);
@@ -1516,8 +1519,8 @@ using jre.lang.JavaStringMethods;
     public function beginFrame_long_int(elapsed : haxe.Int64, minimumFPS : Int) : haxe.Int64 {
         this.frameIndexField++;
         this.dialogueDelta = jre.lang.JavaNumber.toFloat(jre.lang.JavaMath.max(0, jre.lang.JavaMath.min(elapsed, 100))) /1000.0;
-        for (jforeachN123598 in jre.lang.JavaIterable.of(this.viewControls)) {
-            var control : GDGameLayer = jforeachN123598;
+        for (jforeachN123715 in jre.lang.JavaIterable.of(this.viewControls)) {
+            var control : GDGameLayer = jforeachN123715;
             control.viewControl.beginFrame();
         }
         this.sampled = false;
@@ -1645,7 +1648,7 @@ using jre.lang.JavaStringMethods;
     public function placeExternalLayout(scene : GDSceneGlobals, game : GDGlobals, layout : GDNode, x : String, y : String) : Void {
         final priorX : Int = this.externalX;
         final priorY : Int = this.externalY;
-        var jfin_N128081 : Int = 0; var jfinExc_N128081 : Dynamic = null;
+        var jfin_N128198 : Int = 0; var jfinExc_N128198 : Dynamic = null;
         do {
             try {
             {
@@ -1653,13 +1656,13 @@ using jre.lang.JavaStringMethods;
             this.externalY = (jre.lang.JavaMath.roundD(this.readDecimal(scene, game, y))).low;
             layout.process();
         }
-            } catch (jfinx_N128081 : Dynamic) { jfin_N128081 = 1; jfinExc_N128081 = jfinx_N128081; }
+            } catch (jfinx_N128198 : Dynamic) { jfin_N128198 = 1; jfinExc_N128198 = jfinx_N128198; }
         } while (false);
         {
             this.externalX = priorX;
             this.externalY = priorY;
         }
-        if (jfin_N128081 == 1) throw jfinExc_N128081;
+        if (jfin_N128198 == 1) throw jfinExc_N128198;
     }
 
     public function offsetExternalObject(anyType : GDObject) : Void {
@@ -1687,8 +1690,8 @@ using jre.lang.JavaStringMethods;
     }
 
     public function physicsPress(layer : GDGameLayer) : Int {
-        for (jforeachN129363 in jre.lang.JavaIterable.of(this.touchStarts)) {
-            var id : Null<Int> = jforeachN129363;
+        for (jforeachN129480 in jre.lang.JavaIterable.of(this.touchStarts)) {
+            var id : Null<Int> = jforeachN129480;
             if (!this.touchPoints.containsKey(id)) {
                 continue;
             }
@@ -1815,7 +1818,7 @@ using jre.lang.JavaStringMethods;
     private function projectView(name : String, originX : Int, originY : Int) : Void {
         this.cameraX.put(name, originX);
         this.cameraY.put(name, originY);
-        for (index in 0...this.layerManager.getSize()) {
+        for (index in 0...Std.int(this.layerManager.getSize())) {
             if (Std.isOfType(this.layerManager.getLayerAt(index), GDGameLayer)) {
                 final item : GDGameLayer = (cast this.layerManager.getLayerAt(index) : GDGameLayer);
                 if ((name == item.gdObject.gdLayerName)) {
@@ -1928,8 +1931,8 @@ using jre.lang.JavaStringMethods;
         this.heldButtons.clear();
         this.controllerDown.clear();
         this.sceneStarted = false;
-        for (jforeachN138253 in jre.lang.JavaIterable.of(this.originalColors.keySet())) {
-            var layer : GDGameLayer = jforeachN138253;
+        for (jforeachN138370 in jre.lang.JavaIterable.of(this.originalColors.keySet())) {
+            var layer : GDGameLayer = jforeachN138370;
             layer.gdObject.basicColor = this.originalColors.get(layer);
             layer.setBasicColor(layer.gdObject.basicColor);
         }
@@ -1963,8 +1966,8 @@ using jre.lang.JavaStringMethods;
         this.framesPerSecond = 0.0;
         {
         #if (cpp && allbinary_swt)
-        var jmonitorN139078 = jre.lang.JavaMonitor.enter(this);
-        untyped __cpp__('struct JScopeN139078 { ::jre::lang::JavaMonitor lock; ~JScopeN139078() { lock->leave(); } } jscopeN139078{ {0} }', jmonitorN139078);
+        var jmonitorN139195 = jre.lang.JavaMonitor.enter(this);
+        untyped __cpp__('struct JScopeN139195 { ::jre::lang::JavaMonitor lock; ~JScopeN139195() { lock->leave(); } } jscopeN139195{ {0} }', jmonitorN139195);
         #end
             this.deferred.clear();
         }
@@ -2172,15 +2175,15 @@ using jre.lang.JavaStringMethods;
     }
 
     public function updateTextEntries(entries : BasicArrayList) : Void {
-        for (index in 0...entries.size()) {
+        for (index in 0...Std.int(entries.size())) {
             final entry : GDGameLayer = (cast entries.get(index) : GDGameLayer);
             if (!entry.textEntryActive) {
                 entry.textEntryActive = true;
                 entry.textEntryValue = "";
                 continue;
             }
-            for (jforeachN145052 in jre.lang.JavaIterable.of(this.pressed)) {
-                var code : Int = jforeachN145052;
+            for (jforeachN145169 in jre.lang.JavaIterable.of(this.pressed)) {
+                var code : Int = jforeachN145169;
                 if (code == 8 && !entry.textEntryValue.isEmpty()) {
                     entry.textEntryValue = entry.textEntryValue.substring(0, jre.lang.JavaString.length(entry.textEntryValue) - 1);
                 } else if (code >= 32 && code <= 126) {
@@ -2284,8 +2287,8 @@ using jre.lang.JavaStringMethods;
         if (("Return".toLowerCase() == name.toLowerCase()) || ("NumpadReturn".toLowerCase() == name.toLowerCase()) || ("Fire".toLowerCase() == name.toLowerCase())) {
             return keys.contains(Canvas.KEY_NUM0);
         }
-        for (jforeachN147899 in jre.lang.JavaIterable.of(keys)) {
-            var code : Null<Int> = jforeachN147899;
+        for (jforeachN148016 in jre.lang.JavaIterable.of(keys)) {
+            var code : Null<Int> = jforeachN148016;
             if (name.length == 1 && jre.lang.JavaNumber.promoted(String.fromCharCode(((jre.lang.JavaNumber.toInt(jre.lang.JavaNumber.toInt(code))) & 0xFFFF)).toLowerCase().charCodeAt(0) == String.fromCharCode(name.charCodeAt(0)).toLowerCase().charCodeAt(0))) {
                 return true;
             }
@@ -2321,8 +2324,8 @@ using jre.lang.JavaStringMethods;
             if (source.isDestroyed() || !source.isVisible() || !source.sceneLayerVisible || !this.inside(source, this.pressedPoints.get(pointerId)) || !this.inside(source, this.touchPoints.get(pointerId))) {
                 { index--; continue; }
             }
-            for (jforeachN149743 in jre.lang.JavaIterable.of(targets)) {
-                var target : GDGameLayer = jforeachN149743;
+            for (jforeachN149860 in jre.lang.JavaIterable.of(targets)) {
+                var target : GDGameLayer = jforeachN149860;
                 if (target.isDestroyed() || !(source.linkedGDGameLayerList.contains(target) || target.linkedGDGameLayerList.contains(source))) {
                     continue;
                 }
@@ -2353,8 +2356,8 @@ using jre.lang.JavaStringMethods;
         if (!this.pointerDown_String(button)) {
             return false;
         }
-        for (jforeachN150764 in jre.lang.JavaIterable.of(this.pressedPoints.values())) {
-            var start : GPoint = jforeachN150764;
+        for (jforeachN150881 in jre.lang.JavaIterable.of(this.pressedPoints.values())) {
+            var start : GPoint = jforeachN150881;
             if (this.pickGroupAt(scene, game, group, start.getX(), start.getY())) {
                 return true;
             }
@@ -2448,8 +2451,8 @@ using jre.lang.JavaStringMethods;
     public function pickedLayer(scene : GDSceneGlobals, name : String, node : Int) : GDGameLayer {
         final candidates : ArrayList<GDGameLayer> = new ArrayList();
         this.variables.collect(scene, name, candidates);
-        for (jforeachN154076 in jre.lang.JavaIterable.of(candidates)) {
-            var layer : GDGameLayer = jforeachN154076;
+        for (jforeachN154193 in jre.lang.JavaIterable.of(candidates)) {
+            var layer : GDGameLayer = jforeachN154193;
             if (this.isPicked(node, layer)) {
                 return layer;
             }
@@ -2461,8 +2464,8 @@ using jre.lang.JavaStringMethods;
         this.cancelledDrags.clear();
         this.relativePointer.finishFrame();
         this.nearestByNode.clear();
-        for (jforeachN154395 in jre.lang.JavaIterable.of(this.instancePicks.values())) {
-            var selection : GDInstanceSelection = jforeachN154395;
+        for (jforeachN154512 in jre.lang.JavaIterable.of(this.instancePicks.values())) {
+            var selection : GDInstanceSelection = jforeachN154512;
             selection.reset();
         }
         this.touchStarted = false;
@@ -2531,7 +2534,7 @@ using jre.lang.JavaStringMethods;
     private final oscillations : WeakHashMap<GDGameLayer, haxe.ds.Vector<Float>> = new WeakHashMap();
     // throws Exception
     public function sineMotion(layers : BasicArrayList, behavior : String, x : Float, y : Float, horizontal : Float, vertical : Float, speedX : Float, speedY : Float, phaseX : Float, phaseY : Float, elapsed : haxe.Int64) : Void {
-        for (i in 0...layers.size()) {
+        for (i in 0...Std.int(layers.size())) {
             final layer : GDGameLayer = (cast layers.get(i) : GDGameLayer);
             if (layer.isDestroyed() || !this.enabled(layer, behavior)) {
                 continue;
@@ -2569,8 +2572,8 @@ using jre.lang.JavaStringMethods;
     // throws Exception
     public function updateAttachments() : Void {
         if (!this.attachments.isEmpty()) {
-            for (jforeachN160927 in jre.lang.JavaIterable.of(this.attachments.keySet())) {
-                var child : GDGameLayer = jforeachN160927;
+            for (jforeachN161044 in jre.lang.JavaIterable.of(this.attachments.keySet())) {
+                var child : GDGameLayer = jforeachN161044;
                 final attachment : GDInstructionState_Attachment = this.attachments.get(child);
                 if (!child.isDestroyed() && !attachment.base.isDestroyed()) {
                     attachment.apply(child);
@@ -2671,8 +2674,8 @@ using jre.lang.JavaStringMethods;
         while (((response = this.responses.poll())) != null) {
             if (jre.lang.JavaNumber.promoted(response.generation == this.generation)) {
                 this.variables.set(scene, response.destination, response.body);
-                for (jforeachN163779 in jre.lang.JavaIterable.of(response.continuation)) {
-                    var action : GDNode = jforeachN163779;
+                for (jforeachN163896 in jre.lang.JavaIterable.of(response.continuation)) {
+                    var action : GDNode = jforeachN163896;
                     action.process();
                 }
             }

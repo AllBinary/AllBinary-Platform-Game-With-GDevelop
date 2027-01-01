@@ -112,7 +112,7 @@ export class GDWaypointBehavior2 extends GDWaypointBehavior {
     initRange(weaponRange) {
         super.initRange(weaponRange);
         this.closeRange = weaponRange;
-        this.sensorRange = weaponRange * 4;
+        this.sensorRange = weaponRange * 4 | 0;
         this.associatedAdvancedRTSGameLayer.getWaypoint2LogHelper().initRange(this.associatedAdvancedRTSGameLayer, this.closeRange, this.sensorRange);
     }
     isRunning() {
@@ -210,7 +210,7 @@ export class GDWaypointBehavior2 extends GDWaypointBehavior {
                 this.associatedAdvancedRTSGameLayer.teleportTo(this.nextUnvisitedPathGeographicMapCellPositionP);
             }
             if (this.getCompleteTimeDelayHelper().isTimeTNT()) {
-                let geographicMapCellPosition = this.currentGeographicMapCellHistoryP.getTracked().get(this.currentGeographicMapCellHistoryP.getSize() - 1);
+                let geographicMapCellPosition = this.currentGeographicMapCellHistoryP.getTracked().get((this.currentGeographicMapCellHistoryP.getSize() - 1 | 0));
                 ;
                 this.associatedAdvancedRTSGameLayer.teleportTo(geographicMapCellPosition);
             }
@@ -373,24 +373,24 @@ export class GDWaypointBehavior2 extends GDWaypointBehavior {
             if (geographicMapCellPosition.getColumn() == this.afterNextUnvisitedPathGeographicMapCellPosition.getColumn()) {
             }
             else if (point.getX() < afterNextPoint.getX()) {
-                if (unitLayer.getXP() + unitLayer.getHalfWidth() < point.getX()) {
+                if ((unitLayer.getXP() + unitLayer.getHalfWidth() | 0) < point.getX()) {
                     beyondMidPoint = false;
                 }
             }
             else {
-                if (unitLayer.getXP() + unitLayer.getHalfWidth() > point.getX()) {
+                if ((unitLayer.getXP() + unitLayer.getHalfWidth() | 0) > point.getX()) {
                     beyondMidPoint = false;
                 }
             }
             if (geographicMapCellPosition.getRow() == this.afterNextUnvisitedPathGeographicMapCellPosition.getRow()) {
             }
             else if (point.getY() < afterNextPoint.getY()) {
-                if (unitLayer.getYP() + unitLayer.getHalfHeight() < point.getY()) {
+                if ((unitLayer.getYP() + unitLayer.getHalfHeight() | 0) < point.getY()) {
                     beyondMidPoint = false;
                 }
             }
             else {
-                if (unitLayer.getYP() + unitLayer.getHalfHeight() > point.getY()) {
+                if ((unitLayer.getYP() + unitLayer.getHalfHeight() | 0) > point.getY()) {
                     beyondMidPoint = false;
                 }
             }
@@ -405,7 +405,7 @@ export class GDWaypointBehavior2 extends GDWaypointBehavior {
     }
     //@Throws(Exception.constructor)
     processTargetList() {
-        for (let index = this.getPossibleTargetList().size() - 1; index >= 0; index--) {
+        for (let index = this.getPossibleTargetList().size() - 1 | 0; index >= 0; index--) {
             let layerInterface = this.getPossibleTargetList().get(index);
             ;
             if (layerInterface.isDestroyed()) {
@@ -449,14 +449,14 @@ export class GDWaypointBehavior2 extends GDWaypointBehavior {
                 ;
                 let tiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
                 ;
-                dx = associatedAdvancedRTSGameLayer2.getXP() + associatedAdvancedRTSGameLayer2.getHalfWidth() - point.getX() + tiledLayer.getXP();
-                dy = associatedAdvancedRTSGameLayer2.getYP() + associatedAdvancedRTSGameLayer2.getHalfHeight() - point.getY() + tiledLayer.getYP();
+                dx = associatedAdvancedRTSGameLayer2.getXP() + associatedAdvancedRTSGameLayer2.getHalfWidth() - point.getX() + tiledLayer.getXP() | 0;
+                dy = associatedAdvancedRTSGameLayer2.getYP() + associatedAdvancedRTSGameLayer2.getHalfHeight() - point.getY() + tiledLayer.getYP() | 0;
                 this.associatedAdvancedRTSGameLayer.getWaypoint2LogHelper().processTargeting(this.associatedAdvancedRTSGameLayer, dx, dy);
             }
             else {
                 this.associatedAdvancedRTSGameLayer.getWaypoint2LogHelper().processTargetingNonWayPoint(this.associatedAdvancedRTSGameLayer, dx, dy);
-                dx = (associatedAdvancedRTSGameLayer2.getXP() + associatedAdvancedRTSGameLayer2.getHalfWidth()) - (this.currentTargetLayerInterfaceP.getXP() + this.currentTargetLayerInterfaceP.getHalfWidth());
-                dy = (associatedAdvancedRTSGameLayer2.getYP() + associatedAdvancedRTSGameLayer2.getHalfHeight()) - (this.currentTargetLayerInterfaceP.getYP() + this.currentTargetLayerInterfaceP.getHalfHeight());
+                dx = (associatedAdvancedRTSGameLayer2.getXP() + associatedAdvancedRTSGameLayer2.getHalfWidth()) - (this.currentTargetLayerInterfaceP.getXP() + this.currentTargetLayerInterfaceP.getHalfWidth()) | 0;
+                dy = (associatedAdvancedRTSGameLayer2.getYP() + associatedAdvancedRTSGameLayer2.getHalfHeight()) - (this.currentTargetLayerInterfaceP.getYP() + this.currentTargetLayerInterfaceP.getHalfHeight()) | 0;
             }
             this.associatedAdvancedRTSGameLayer.trackToDXY(dx, dy);
         }
@@ -481,7 +481,7 @@ export class GDWaypointBehavior2 extends GDWaypointBehavior {
     setWaypointPath(waypointLayer) {
         if (this.waypointPathsListP.size() != 0) {
             this.setCurrentTargetLayerInterface(waypointLayer);
-            this.setCurrentTargetDistance(MAX_VALUE());
+            this.setCurrentTargetDistance(2.147483647E9);
             this.setRandomGeographicMapCellHistory(this.waypointPathsListP);
         }
         else {
@@ -516,7 +516,7 @@ export class GDWaypointBehavior2 extends GDWaypointBehavior {
         this.associatedAdvancedRTSGameLayer.getWaypoint2LogHelper().clearTarget(this.associatedAdvancedRTSGameLayer);
         this.setCurrentTargetLayerInterface(CollidableDestroyableDamageableLayer.getNullInstance());
         this.setTrackingWaypoint(false);
-        this.setCurrentTargetDistance(MAX_VALUE());
+        this.setCurrentTargetDistance(2.147483647E9);
         TrackingEventHandler.getInstance().fireEvent(this.associatedAdvancedRTSGameLayer.getTrackingEvent());
     }
     isWaypointListEmptyOrOnlyTargets() {
@@ -526,7 +526,7 @@ export class GDWaypointBehavior2 extends GDWaypointBehavior {
             //if statement needs to be on the same line and ternary does not work the same way.
             return true;
         }
-        for (let index = list.size() - 1; index >= 0; index--) {
+        for (let index = list.size() - 1 | 0; index >= 0; index--) {
             let layerInterface = list.get(index);
             ;
             if (layerInterface.isWaypointListEmptyOrOnlyTargets()) {
@@ -539,11 +539,11 @@ export class GDWaypointBehavior2 extends GDWaypointBehavior {
     }
     isCloseRange(layerInterface, targetDistance) {
         //if statement needs to be on the same line and ternary does not work the same way.
-        return targetDistance < this.closeRange + layerInterface.getHalfHeight();
+        return targetDistance < (this.closeRange + layerInterface.getHalfHeight() | 0);
     }
     isInSensorRange(layerInterface, targetDistance) {
         //if statement needs to be on the same line and ternary does not work the same way.
-        return targetDistance < this.sensorRange + layerInterface.getHalfHeight();
+        return targetDistance < (this.sensorRange + layerInterface.getHalfHeight() | 0);
     }
     getCurrentTargetingStateString() {
         let stringBuffer = new StringMaker();

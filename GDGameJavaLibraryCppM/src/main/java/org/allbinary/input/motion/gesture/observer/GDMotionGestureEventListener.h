@@ -67,20 +67,26 @@ class GDMotionGestureEventListener
             : public virtual Object
             , public virtual BaseMotionGestureEventListener {
 
-    private: static GDMotionGestureEventListener* NULL_GD_MOTION_GESTURE_EVENT_LISTENER_owner();
-    public: static GDMotionGestureEventListener* NULL_GD_MOTION_GESTURE_EVENT_LISTENER;
+    private: static JavaVar<GDMotionGestureEventListener*>& NULL_GD_MOTION_GESTURE_EVENT_LISTENER_owner();
+    public: static /*final*/JavaFin<GDMotionGestureEventListener*> NULL_GD_MOTION_GESTURE_EVENT_LISTENER;
 
 
             
     public: GDMotionGestureEventListener();
+    public: void javaConstruct();
         
-    public: bool initialized = false;
+    public: using JavaTwoStep = void;
+    public: explicit GDMotionGestureEventListener(JavaBlank javaBlank);
+        
+    public: bool initialized = {};
 
-    public: void onEvent(AllBinaryEventObject* eventObject);
+    public: virtual void onEvent(AllBinaryEventObject* eventObject);
 
-    public: void onMotionGestureEvent(MotionGestureEvent* motionGestureEvent);
+    public: virtual void onMotionGestureEvent(MotionGestureEvent* motionGestureEvent);
 
-    public: void onScrolledMotionGestureEvent(MotionGestureEvent* motionGestureEvent);
+    public: virtual void onScrolledMotionGestureEvent(MotionGestureEvent* motionGestureEvent);
+
+    private: void javaFields();
 
 };
 

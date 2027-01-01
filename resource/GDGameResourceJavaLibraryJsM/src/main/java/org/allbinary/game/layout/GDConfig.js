@@ -25,6 +25,11 @@ import { OpenGLFeatureFactory } from '../../../../org/allbinary/graphics/opengle
 //not GWT import const OpenGLFeatureFactory
 //Current folder imports from return types, extended types, and scope (deduplicated)
 export class GDConfig extends Object {
+    constructor() {
+        super(...arguments);
+        this.fingerControls = false;
+        this.exactText = false;
+    }
     static getInstance() {
         //if statement needs to be on the same line and ternary does not work the same way.
         return GDConfig.instance;
@@ -94,6 +99,20 @@ export class GDConfig extends Object {
                 return j2seScale;
             }
         }
+    }
+    setFingerControls(fingerControls) {
+        this.fingerControls = fingerControls;
+    }
+    isFingerControls() {
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return this.fingerControls;
+    }
+    setExactText(exactText) {
+        this.exactText = exactText;
+    }
+    getTextScale(layoutScale) {
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return (this.exactText ? 1.0 : this.getScaleThreed(layoutScale));
     }
     getScaleThreed(layoutScale) {
         let features = Features.getInstance();

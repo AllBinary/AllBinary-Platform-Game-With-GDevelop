@@ -83,6 +83,26 @@ class GD0SpecialAnimation;
 #else
 class GDGameGameCanvas;
 #endif
+#if !__has_include("org/allbinary/game/canvas/StatePaintable.h") && __has_include("StatePaintable.h")
+#include "StatePaintable.h"
+#else
+class StatePaintable;
+#endif
+#if !__has_include("org/allbinary/game/canvas/ScrollSelectionForm.h") && __has_include("ScrollSelectionForm.h")
+#include "ScrollSelectionForm.h"
+#else
+class ScrollSelectionForm;
+#endif
+#if !__has_include("org/allbinary/game/canvas/SpecialAnimation.h") && __has_include("SpecialAnimation.h")
+#include "SpecialAnimation.h"
+#else
+class SpecialAnimation;
+#endif
+#if !__has_include("org/allbinary/game/canvas/Paintable.h") && __has_include("Paintable.h")
+#include "Paintable.h"
+#else
+class Paintable;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -90,9 +110,13 @@ class GDGameGameCanvas;
         
 class GDGameStartCanvas: public DemoCanvas {
 
-    private: const int32_t WAIT;
+    public: using JavaTwoStep = void;
+    public: explicit GDGameStartCanvas(JavaBlank javaBlank);
+        
+    private: /*final*/int32_t WAIT = {};
 
 public: GDGameStartCanvas(AbeClientInformationInterface* abeClientInformation, CommandListener* commandListener);
+public: void javaConstruct(AbeClientInformationInterface* abeClientInformation, CommandListener* commandListener);
 
                 //@Throws(Exception.constructor)
             
@@ -107,6 +131,22 @@ public: GDGameStartCanvas(AbeClientInformationInterface* abeClientInformation, C
                 //@Throws(Exception.constructor)
             
     public: GameCanvasRunnableInterface* createRunnable(int32_t randomValue);
+
+    private: void javaFields();
+
+    /*protected*/ public: void setWait_construct(int32_t wait);
+
+    /*protected*/ public: void setBasicGameDemoPaintable_construct(StatePaintable* basicGameDemoPaintable);
+
+    /*protected*/ public: ScrollSelectionForm* getMenuForm_construct();
+
+    /*protected*/ public: void setSpecialAnimationInterface_construct(SpecialAnimation* specialAnimationInterface);
+
+    /*protected*/ public: void setDefaultPaintableInterface_construct(Paintable* defaultPaintableInterface);
+
+    /*protected*/ public: AllBinaryGameLayerManager* createGameLayerManager_construct(int32_t randomValue);
+
+    /*protected*/ public: int32_t getNextRandom_construct();
 
 
 };
@@ -190,6 +230,18 @@ public: GDGameStartCanvas(AbeClientInformationInterface* abeClientInformation, C
 #endif
 #if __has_include("org/allbinary/game/canvas/GDGameGameCanvas.h")
 #include "org/allbinary/game/canvas/GDGameGameCanvas.h"
+#endif
+#if __has_include("org/allbinary/game/canvas/StatePaintable.h")
+#include "org/allbinary/game/canvas/StatePaintable.h"
+#endif
+#if __has_include("org/allbinary/game/canvas/ScrollSelectionForm.h")
+#include "org/allbinary/game/canvas/ScrollSelectionForm.h"
+#endif
+#if __has_include("org/allbinary/game/canvas/SpecialAnimation.h")
+#include "org/allbinary/game/canvas/SpecialAnimation.h"
+#endif
+#if __has_include("org/allbinary/game/canvas/Paintable.h")
+#include "org/allbinary/game/canvas/Paintable.h"
 #endif
 
         #endif

@@ -270,3 +270,4 @@ xml working_thirdpartyjavaparserxml/graphics/map/TileMapGeneratorJavaLibraryM/sr
 AllBinary-Platform-Integrationdart/data/json/j2me-jsonDart/src
 xml AllBinary-Platform-Integrationjavaparserxml/embedded/j2me/microemulator/custom/MicroEmulatorCustomGameJavaLibraryM/src/main/java
 AllBinary-Platform-Integrationdart/communication/XmlRpc/XmlRpcJavaLibraryDartM/src/main/java/org/apache/xmlrpc/Base64.dart
+working_thirdpartydart/physics/jbox2d/jbox2d-libraryDart/src/main/java

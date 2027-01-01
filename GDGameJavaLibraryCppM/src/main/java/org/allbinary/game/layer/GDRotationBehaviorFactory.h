@@ -67,16 +67,20 @@ class GDAnimationBehaviorBase;
         
 class GDRotationBehaviorFactory: public GDAnimationBehaviorBaseFactory {
 
-    private: static GDRotationBehaviorFactory* instance_owner();
-    private: static GDRotationBehaviorFactory* instance;
+    private: static JavaVar<GDRotationBehaviorFactory*>& instance_owner();
+    private: static /*final*/JavaFin<GDRotationBehaviorFactory*> instance;
 
     public: static GDAnimationBehaviorBaseFactory* getInstance();
 
 
             
     public: GDRotationBehaviorFactory();
+    public: void javaConstruct();
         
-    public: GDAnimationBehaviorBase* create();
+    public: using JavaTwoStep = void;
+    public: explicit GDRotationBehaviorFactory(JavaBlank javaBlank);
+        
+    public: virtual GDAnimationBehaviorBase* create();
 
 
 };

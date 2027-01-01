@@ -9,6 +9,7 @@
 (def- jfile (dyn :current-file))
 (defn- StringUtil/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/logic/string/StringUtil" "jm_getInstance" args))
 (defn- BasicArrayListD/jnew_0 [& args] (JR/call jfile "../../../../org/allbinary/util/BasicArrayListD" "jnew_0" args))
+(defn- JSONArray/jnew_0 [& args] (JR/call jfile "../../../../org/json/JSONArray" "jnew_0" args))
 (defn- GDProjectStrings/jm_getInstance [& args] (JR/call jfile "./GDProjectStrings" "jm_getInstance" args))
 (defn- GDVariable/jnew_1 [& args] (JR/call jfile "./GDVariable" "jnew_1" args))
 (defn- GDEffect/jnew_1 [& args] (JR/call jfile "./GDEffect" "jnew_1" args))
@@ -37,11 +38,11 @@
             (set (this :f_tags) (JR/invoke _jsonObject :jm_getString (_gdProjectStrings :f_TAGS))))
             (do
             (set (this :f_tags) ((StringUtil/jm_getInstance) :f_EMPTY_STRING))))
-        (var _variableJSONArray (JR/invoke _jsonObject :jm_getJSONArray (_gdProjectStrings :f_VARIABLES)))
+        (var _variableJSONArray (if (JR/invoke _jsonObject :jm_has (_gdProjectStrings :f_VARIABLES)) (JR/invoke _jsonObject :jm_getJSONArray (_gdProjectStrings :f_VARIABLES)) (JSONArray/jnew_0)))
         (var _size (JR/invoke _variableJSONArray :jm_length))
         (do
             (var _index 0)
-            (while (< _index _size)
+            (while (< (let [jv _index] jv) _size)
                 (do
             (JR/invoke (this :f_variableList) :jm_add (GDVariable/jnew_1 (JR/invoke _variableJSONArray :jm_getJSONObject _index))))
                 (do (set _index (JR/i32 (+ _index 1))))))
@@ -51,15 +52,15 @@
             (set _size (JR/invoke _effectsJSONArray :jm_length))
             (do
                 (var _index 0)
-                (while (< _index _size)
+                (while (< (let [jv _index] jv) _size)
                     (do
                 (JR/invoke (this :f_effectsList) :jm_add (GDEffect/jnew_1 (JR/invoke _effectsJSONArray :jm_getJSONObject _index))))
                     (do (set _index (JR/i32 (+ _index 1))))))))
-        (var _behaviorsJSONArray (JR/invoke _jsonObject :jm_getJSONArray (_gdProjectStrings :f_BEHAVIORS)))
+        (var _behaviorsJSONArray (if (JR/invoke _jsonObject :jm_has (_gdProjectStrings :f_BEHAVIORS)) (JR/invoke _jsonObject :jm_getJSONArray (_gdProjectStrings :f_BEHAVIORS)) (JSONArray/jnew_0)))
         (set _size (JR/invoke _behaviorsJSONArray :jm_length))
         (do
             (var _index 0)
-            (while (< _index _size)
+            (while (< (let [jv _index] jv) _size)
                 (do
             (JR/invoke (this :f_behaviorContentList) :jm_add (GDBehavior/jnew_1 (JR/invoke _behaviorsJSONArray :jm_getJSONObject _index))))
                 (do (set _index (JR/i32 (+ _index 1))))))

@@ -638,7 +638,7 @@
         (if (numberp _value)
             (progn
             (setf _number _value)
-            (if (eq (jm_doubleValue_0 _number) (jm_longValue_0 _number))
+            (if (= (jm_doubleValue_0 _number) (coerce (jm_longValue_0 _number) 'double-float))
                 (progn
                 (return-from jreturn (JR.str (jm_longValue_0 _number)))))))
         (return-from jreturn (JR.str _value)))))
@@ -811,7 +811,7 @@
                 (block jcontinue
             (setf _index (JR.i32 (+ _index 1))))))
         (setf _digits (JR.i32 (- _index _start)))
-        (if (and (< _index (length _value)) (eq (JR.charAt _value _index) (char-code #\.)))
+        (if (and (< _index (length _value)) (= (JR.charAt _value _index) (char-code #\.)))
             (progn
             (setf _index (JR.i32 (+ _index 1)))
             (block jbreak (loop while (and (and (< _index (length _value)) (>= (JR.charAt _value _index) (char-code #\0))) (<= (JR.charAt _value _index) (char-code #\9))) do
@@ -821,10 +821,10 @@
         (if (= _digits 0)
             (progn
             (return-from jreturn (Double.jstatic_NaN))))
-        (if (and (< _index (length _value)) (or (eq (JR.charAt _value _index) (char-code #\E)) (eq (JR.charAt _value _index) (char-code #\e))))
+        (if (and (< _index (length _value)) (or (= (JR.charAt _value _index) (char-code #\E)) (= (JR.charAt _value _index) (char-code #\e))))
             (progn
             (setf _exp (prog1 _index (setf _index (JR.i32 (+ _index 1)))))
-            (if (and (< _index (length _value)) (or (eq (JR.charAt _value _index) (char-code #\-)) (eq (JR.charAt _value _index) (char-code #\+))))
+            (if (and (< _index (length _value)) (or (= (JR.charAt _value _index) (char-code #\-)) (= (JR.charAt _value _index) (char-code #\+))))
                 (progn
                 (setf _index (JR.i32 (+ _index 1)))))
             (setf _after _index)
@@ -850,8 +850,8 @@
 (unless (fboundp 'jm_text_1) (defgeneric jm_text_1 (this p1)))
 (defmethod jm_text_1 ((this GDInstructionOperands) _value)
   (declare (ignorable this _value))
-  (let (_expression _plus _objectName _open _function _arg _operation _box _owner _shop _globalTextPath _comma _source _values _end _split _original _begin _length _layoutComma _seconds _partial _millis _clock _anyType _animated _name _separator _data _property _arrayStart _bracket _close _index _field _childPath _childOwner _scope)
-  (declare (ignorable _expression _plus _objectName _open _function _arg _operation _box _owner _shop _globalTextPath _comma _source _values _end _split _original _begin _length _layoutComma _seconds _partial _millis _clock _anyType _animated _name _separator _data _property _arrayStart _bracket _close _index _field _childPath _childOwner _scope))
+  (let (_expression _plus _objectName _open _function _arg _operation _box _owner _shop _globalTextPath _comma _source _values _last _first _whole _find _replacement _found _end _split _original _begin _length _layoutComma _seconds _partial _millis _clock _anyType _animated _name _separator _data _property _arrayStart _bracket _close _index _field _childPath _childOwner _scope)
+  (declare (ignorable _expression _plus _objectName _open _function _arg _operation _box _owner _shop _globalTextPath _comma _source _values _last _first _whole _find _replacement _found _end _split _original _begin _length _layoutComma _seconds _partial _millis _clock _anyType _animated _name _separator _data _property _arrayStart _bracket _close _index _field _childPath _childOwner _scope))
     (block jreturn
         (setf _expression (GDInstructionOperands.jm_term_1 _value))
         (if (or (= (length _expression) 0) (equal _expression "EMPTY_STRING"))
@@ -948,6 +948,12 @@
                     (return-from jreturn (jm_documentsPath_0 (GDDirectories.jm_getInstance_0))))
                     ((or (equal jswitch "FileSystem.PathDelimiter") (equal jswitch "FileSystem::PathDelimiter") (equal jswitch "FileSystem::this.gdUtil.PathDelimiter"))
                     (return-from jreturn (JR.charString (FileSystem.jm_PathDelimiter_0))))
+                    ((or (equal jswitch "FileSystem.UserHomePath") (equal jswitch "FileSystem::UserHomePath") (equal jswitch "FileSystem::this.gdUtil.UserHomePath"))
+                    (return-from jreturn (FileSystem.jm_UserHomePath_0)))
+                    ((or (equal jswitch "FileSystem.DirectoryName") (equal jswitch "FileSystem::DirectoryName") (equal jswitch "FileSystem::this.gdUtil.DirectoryName"))
+                    (return-from jreturn (FileSystem.jm_DirectoryName_1 (jm_text_1 this _arg))))
+                    ((or (equal jswitch "FileSystem.ExtensionName") (equal jswitch "FileSystem::ExtensionName") (equal jswitch "FileSystem::this.gdUtil.ExtensionName"))
+                    (return-from jreturn (FileSystem.jm_ExtensionName_1 (jm_text_1 this _arg))))
                     ((or (equal jswitch "LastPressedKey"))
                     (return-from jreturn (jm_lastPressedKey_0 (JR.lexicalField this 'f_state))))
                     ((or (equal jswitch "Toolbar::SelectedTool") (equal jswitch "Toolbar::this.gdUtil.SelectedTool"))
@@ -974,6 +980,17 @@
                         (progn
                         (return-from jreturn "")))
                     (return-from jreturn (String.jm_join_2 (jm_text_1 this (JR.substring _arg (JR.i32 (+ _comma 1)))) _values)))
+                    ((or (equal jswitch "StrReplaceAll") (equal jswitch "StrReplaceOne"))
+                    (setf _last (GDInstructionOperands.jm_operator_2 _arg ","))
+                    (setf _first (GDInstructionOperands.jm_operator_2 (JR.substring _arg 0 _last) ","))
+                    (setf _whole (jm_text_1 this (JR.substring _arg 0 _first)))
+                    (setf _find (jm_text_1 this (JR.substring _arg (JR.i32 (+ _first 1)) _last)))
+                    (setf _replacement (jm_text_1 this (JR.substring _arg (JR.i32 (+ _last 1)))))
+                    (if (equal _function "StrReplaceAll")
+                        (progn
+                        (return-from jreturn (JR.replace _whole _find _replacement))))
+                    (setf _found (JR.indexOf _whole _find))
+                    (return-from jreturn (if (< _found 0) _whole (JR.concat (JR.concat (JR.substring _whole 0 _found) _replacement) (JR.substring _whole (JR.i32 (+ _found (length _find))))))))
                     ((or (equal jswitch "SubStr"))
                     (setf _end (GDInstructionOperands.jm_operator_2 _arg ","))
                     (setf _split (GDInstructionOperands.jm_operator_2 (JR.substring _arg 0 _end) ","))
@@ -1000,7 +1017,7 @@
                         (setf _partial (JR.concat (JR.concat (JR.str (jm_digits_2 this (rem (JR.ldiv _seconds 60) 60) 2)) ":") (JR.str (jm_digits_2 this (rem _seconds 60) 2))))
                         (return-from jreturn (if (< _seconds 3600) _partial (JR.concat (JR.concat (JR.str (jm_digits_2 this (JR.ldiv _seconds 3600) 2)) ":") _partial)))))
                     ((or (equal jswitch "TimeFormatter::this.gdUtil.SecondsToHHMMSS000"))
-                    (setf _millis (floorMod (JR.d2l (* (jm_number_1 this _arg) 1000.0d0)) 86400000))
+                    (setf _millis (JR.floorMod (JR.d2l (* (jm_number_1 this _arg) 1000.0d0)) 86400000))
                     (setf _clock (JR.concat (JR.concat (JR.concat (JR.concat (JR.concat (JR.concat (JR.str (jm_digits_2 this (JR.ldiv _millis 3600000) 2)) ":") (JR.str (jm_digits_2 this (rem (JR.ldiv _millis 60000) 60) 2))) ":") (JR.str (jm_digits_2 this (rem (JR.ldiv _millis 1000) 60) 2))) ".") (JR.str (jm_digits_2 this (rem _millis 1000) 3))))
                     (return-from jreturn (if (< _millis 3600000) (JR.substring _clock 3) _clock)))
                     ((or (equal jswitch "PlayerAuthentication::this.gdUtil.Username"))
@@ -1523,7 +1540,7 @@
                     (return-from jreturn (coerce (jm_optionCount_0 (slot-value (JR.lexicalField this 'f_state) 'f_dialogue)) 'double-float)))
                     ((or (equal jswitch "AngleDifference"))
                     (setf _angleSeparator (GDInstructionOperands.jm_operator_2 _arg ","))
-                    (return-from jreturn (IEEEremainder (- (jm_number_1 this (JR.substring _arg 0 _angleSeparator)) (jm_number_1 this (JR.substring _arg (JR.i32 (+ _angleSeparator 1))))) 360.0d0)))
+                    (return-from jreturn (JR.IEEEremainder (- (jm_number_1 this (JR.substring _arg 0 _angleSeparator)) (jm_number_1 this (JR.substring _arg (JR.i32 (+ _angleSeparator 1))))) 360.0d0)))
                     ((or (equal jswitch "exp"))
                     (return-from jreturn (exp (jm_number_1 this _arg))))
                     ((or (equal jswitch "abs"))
@@ -1539,10 +1556,10 @@
                     (setf _axis (jm_text_1 this _arg))
                     (if (equal "X" _axis)
                         (progn
-                        (return-from jreturn (JR.i32 (- (IEEEremainder (slot-value (JR.lexicalField this 'f_state) 'f_cameraPitch) 360))))))
+                        (return-from jreturn (JR.i32 (- (JR.IEEEremainder (slot-value (JR.lexicalField this 'f_state) 'f_cameraPitch) 360))))))
                     (if (equal "Y" _axis)
                         (progn
-                        (return-from jreturn (IEEEremainder (slot-value (JR.lexicalField this 'f_state) 'f_cameraYaw) 360))))
+                        (return-from jreturn (JR.IEEEremainder (slot-value (JR.lexicalField this 'f_state) 'f_cameraYaw) 360))))
                     (JR.throw (JR.newException "UnsupportedOperationException" (JR.concat "Camera axis " _axis))))
                     ((or (equal jswitch "TimerElapsedTime"))
                     (return-from jreturn (jm_timerSeconds_1 (JR.lexicalField this 'f_state) (jm_text_1 this _arg))))
@@ -1613,7 +1630,7 @@
                         (block jbreak (loop while (< _at (Array.jm_getLength_1 _items)) do
                             (block jcontinue
                         (setf _item (Array.jm_get_2 _items _at))
-                        (if (and (numberp _item) (eq (jm_doubleValue_0 _item) _sought))
+                        (if (and (numberp _item) (= (jm_doubleValue_0 _item) _sought))
                             (progn
                             (return-from jreturn (coerce _at 'double-float)))))
                             (setf _at (JR.i32 (+ _at 1))))))

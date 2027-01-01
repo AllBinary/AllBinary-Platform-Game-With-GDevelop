@@ -64,16 +64,20 @@ class GDGameLayer;
         
 class ScalableProcessor: public ScalableBaseProcessor {
 
-    private: static ScalableProcessor* instance_owner();
-    private: static ScalableProcessor* instance;
+    private: static JavaVar<ScalableProcessor*>& instance_owner();
+    private: static /*final*/JavaFin<ScalableProcessor*> instance;
 
     public: static ScalableProcessor* getInstance();
 
 
             
     public: ScalableProcessor();
+    public: void javaConstruct();
         
-    public: void process(GDGameLayer* gameLayer, IndexedAnimation* initIndexedAnimationInterface);
+    public: using JavaTwoStep = void;
+    public: explicit ScalableProcessor(JavaBlank javaBlank);
+        
+    public: virtual void process(GDGameLayer* gameLayer, IndexedAnimation* initIndexedAnimationInterface);
 
 
 };

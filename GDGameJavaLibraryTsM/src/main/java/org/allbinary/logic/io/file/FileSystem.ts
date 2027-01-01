@@ -20,6 +20,9 @@
 
             import { Object } from '../../../../../java/lang/Object.js';
         
+import { GDScreenshot } from '../../../../../org/allbinary/game/layout/GDScreenshot.js';
+//not GWT import const GDScreenshot
+
 //not plain js import { LogUtil } 
 const LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
 type LogUtil<T = any, U = any> = typeof LogUtil extends abstract new (...args: any[]) => infer Instance ? Instance : typeof LogUtil;
@@ -99,7 +102,7 @@ logUtil!.putF(path, commonStrings, commonStrings!.PROCESS);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return AbFileSystem.getInstance()!.readAsString(path);;
+                        return AbFileSystem.getInstance()!.readAsString$overload1(path);;
     
 }
 
@@ -146,15 +149,15 @@ logUtil!.putF(path, commonStrings, commonStrings!.PROCESS);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return new Array(PAGE_SIZE);
+                        return new Array(PAGE_SIZE).fill(null);
     
 
                                     }
                                 
 
-    let totalPages: number = (globalThis.Math.trunc(realFilePathAsStringArray!.length /PAGE_SIZE)) +1;;
+    let totalPages: number = ((realFilePathAsStringArray!.length /PAGE_SIZE | 0)) +1;;
     
-fileList= new Array(totalPages *PAGE_SIZE);
+fileList= new Array((totalPages *PAGE_SIZE | 0)).fill(null);
     
 
     let size: number = realFilePathAsStringArray!.length
@@ -215,6 +218,16 @@ fileList[index]= realFilePathAsStringArray[index]!;
 
                         //if statement needs to be on the same line and ternary does not work the same way.
                         return path;
+    
+}
+
+
+    public static DesktopPath(): string{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return GDScreenshot.getInstance()!.desktopPath();;
     
 }
 

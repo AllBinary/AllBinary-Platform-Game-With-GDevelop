@@ -216,7 +216,7 @@
             (progn
             (setf _ticks (JR.round (/ _offset (JR.lexicalField this 'f_spacing))))
             (setf _inverse (/ 1.0d0 (JR.lexicalField this 'f_spacing)))
-            (jm_setValue_1 this (+ (JR.lexicalField this 'f_low) (if (= _inverse (rint _inverse)) (/ (coerce _ticks 'double-float) _inverse) (* (coerce _ticks 'double-float) (JR.lexicalField this 'f_spacing))))))
+            (jm_setValue_1 this (+ (JR.lexicalField this 'f_low) (if (= _inverse (JR.rint _inverse)) (/ (coerce _ticks 'double-float) _inverse) (* (coerce _ticks 'double-float) (JR.lexicalField this 'f_spacing))))))
             (progn
             (jm_setValue_1 this (+ (JR.lexicalField this 'f_low) _offset)))))))
 

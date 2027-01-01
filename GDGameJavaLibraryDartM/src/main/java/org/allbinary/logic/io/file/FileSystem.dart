@@ -17,6 +17,7 @@
 // package org.allbinary.logic.io.file
 
 import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layout/GDScreenshot.dart';
 import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
 import 'package:allbinary/org/allbinary/logic/io/path/AbPathData.dart';
 import 'package:allbinary/org/allbinary/logic/string/StringMaker.dart';
@@ -43,7 +44,7 @@ class FileSystem {
     }
     
 
-    static String DirectoryName(String currentDirPath) {
+    static String DirectoryName(dynamic currentDirPath) {
         final String name = AbPathData.getInstance().removeNameFromPath(currentDirPath);
         return name;
     }
@@ -59,16 +60,16 @@ class FileSystem {
         if (realFilePathAsStringArray == null) {
             return List<String?>.filled(PAGE_SIZE, null);
         }
-        final int totalPages = ((realFilePathAsStringArray.length ~/ PAGE_SIZE) + 1).toInt();
-        fileList = List<String?>.filled(totalPages * PAGE_SIZE, null);
+        final int totalPages = jint((realFilePathAsStringArray.length ~/ PAGE_SIZE) + 1);
+        fileList = List<String?>.filled(jint(totalPages * PAGE_SIZE), null);
         final int size = realFilePathAsStringArray.length;
-        logUtil.putF(StringMaker().append("FileSystem::ReadDirectory - total files: ").appendint(size).toString(), currentDirPath, commonStrings.PROCESS);
-        final int remainingPageSize = (fileList.length - realFilePathAsStringArray.length).toInt();
+        logUtil.putF(jToString(StringMaker().append("FileSystem::ReadDirectory - total files: ").appendint(size)), currentDirPath, commonStrings.PROCESS);
+        final int remainingPageSize = fileList.length - (realFilePathAsStringArray.length as int);
         for (int index = size; index < remainingPageSize; index++) {
             fileList[index] = stringUtil.EMPTY_STRING;
         }
         for (int index = 0; index < size; index++) {
-            fileList[index] = realFilePathAsStringArray[index]!;
+            fileList[index] = (realFilePathAsStringArray[index] as dynamic);
         }
         return fileList;
     }
@@ -76,9 +77,14 @@ class FileSystem {
 
     static String FixPath(String path) {
         if (path.endsWith(CommonSeps.getInstance().COLON)) {
-            return path + jchar(FilePathData.getInstance().SEPARATORCHAR);
+            return jstr(path) + jchar(FilePathData.getInstance().SEPARATORCHAR);
         }
         return path;
+    }
+    
+
+    static String DesktopPath() {
+        return GDScreenshot.getInstance().desktopPath();
     }
     
 
@@ -93,7 +99,7 @@ class FileSystem {
     }
     
 
-    static String ExtensionName(String fullPath) {
+    static String ExtensionName(dynamic fullPath) {
         final AbPathData pathData = AbPathData.getInstance();
         final String name = pathData.getNameFromPath(fullPath);
         if (name.startsWith(pathData.EXTENSION_SEP)) {

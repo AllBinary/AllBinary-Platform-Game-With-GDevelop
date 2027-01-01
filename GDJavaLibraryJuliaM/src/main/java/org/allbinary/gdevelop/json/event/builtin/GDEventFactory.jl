@@ -17,6 +17,7 @@ end
 const GDEventFactory_instanceValue = Ref{Any}(nothing)
 const GDEventFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{GDEventFactory})
+    initializeJavaClass(GDEventFactory)
     if !GDEventFactory_instanceSet[]
         GDEventFactory_instanceSet[] = true
         GDEventFactory_instanceValue[] = AllBinary.newGDEventFactory()
@@ -24,9 +25,21 @@ function staticGet_instance(::Type{GDEventFactory})
     GDEventFactory_instanceValue[]
 end
 function staticSet_instance(::Type{GDEventFactory}, value)
+    initializeJavaClass(GDEventFactory)
     GDEventFactory_instanceSet[] = true
     GDEventFactory_instanceValue[] = value
 end
+const GDEventFactory_javaInit = JClassInit()
+function initializeJavaClass(::Type{GDEventFactory})
+    GDEventFactory_javaInit.state[] == 2 && return nothing
+    jInitialize!(GDEventFactory_javaInit, GDEventFactory) do
+        GDEventFactory_instanceValue[] = nothing
+        GDEventFactory_instanceSet[] = true
+        GDEventFactory_instanceValue[] = AllBinary.newGDEventFactory()
+    end
+    nothing
+end
+
 
 function initFieldsGDEventFactory(this::GDEventFactory)
     nothing
@@ -37,6 +50,7 @@ function initGDEventFactory(this::GDEventFactory)
 end
 
 function newGDEventFactory()
+    initializeJavaClass(GDEventFactory)
     this = GDEventFactory()
     initGDEventFactory(this)
     this
@@ -44,6 +58,7 @@ end
 
 
 function getInstance(::Type{GDEventFactory})
+        initializeJavaClass(GDEventFactory)
         return staticGet_instance(GDEventFactory)
 end
 
@@ -52,6 +67,9 @@ function create(this::GDEventFactory, jsonObject::jOverloadType(:JSONObject))
         local gdProjectStrings = AllBinary.getInstance(GDProjectStrings)
         local eventTypeFactory = AllBinary.getInstance(GDEventTypeFactory)
         local type_ = AllBinary.getString(jsonObject, gdProjectStrings.TYPE)
+        if ("BuiltinCommonInstructions::JsCode" == type_)
+            return AllBinary.newGDEvent(type_, jsonObject)
+        end
         type_ = AllBinary.get(eventTypeFactory, type_)
         if type_ == eventTypeFactory.COMMENT
             return AllBinary.newGDCommentEvent(type_, jsonObject)

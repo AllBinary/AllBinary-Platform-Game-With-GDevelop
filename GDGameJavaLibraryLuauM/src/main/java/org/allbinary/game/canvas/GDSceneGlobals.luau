@@ -22,8 +22,25 @@ JR.loaded["org.allbinary.game.canvas.GDSceneGlobals"] = GDSceneGlobals
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local ThreadLocal = JR.java_lazy("java.lang.ThreadLocal")
+local IllegalStateException = JR.java_lazy("java.lang.IllegalStateException")
 local GameInputProcessor = java_lazy("org.allbinary.game.input.GameInputProcessor")
 local InputFactory = java_lazy("org.allbinary.game.input.InputFactory")
+local GDInstructionState = java_lazy("org.allbinary.game.canvas.GDInstructionState")
+local VariablePoint
+
+-- Java library Throwable. tostring gives the message like Java getMessage.
+local function java_exception(className, message, cause)
+    if cause == nil and type(message) == "table" then
+        cause = message
+        message = tostring(message)
+    end
+    local exception = {className = className, message = message, cause = cause}
+    function exception:getMessage() return self.message end
+    function exception:getCause() return self.cause end
+    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
+    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
+end
 
 local function java_new_array(default, size, ...)
     local array = {n = size}
@@ -71,8 +88,35 @@ end
 GDSceneGlobals.__index = GDSceneGlobals
 GDSceneGlobals.className = "GDSceneGlobals"
 GDSceneGlobals.javaClassName = "org.allbinary.game.canvas.GDSceneGlobals"
+-- Public field names match the named children in a GDevelop coordinate array. 
+    VariablePoint = {}
+    VariablePoint.__index = VariablePoint
+    VariablePoint.className = "VariablePoint"
+    VariablePoint.javaClassName = "org.allbinary.game.canvas.GDSceneGlobals$VariablePoint"
+    GDSceneGlobals.VariablePoint = VariablePoint
+
+    function VariablePoint:_init_fields()
+        if self.X == nil then self.X = 0.0 end
+        if self.Y == nil then self.Y = 0.0 end
+    end
+    
+
+    function VariablePoint._jinit(self, x, y)
+        VariablePoint._init_fields(self)
+            self.X = x
+            self.Y = y
+        return self
+    end
+
+    function VariablePoint.new(...)
+        local self = setmetatable({}, VariablePoint)
+        VariablePoint._jinit(self, ...)
+        return self
+    end
+
 
 function GDSceneGlobals:_init_fields()
+    self.instructions = GDInstructionState.new()
     self.anyKeyProcessorArray = java_new_array(nil, 1)
     self.inputProcessorArray = java_new_array(nil, InputFactory.getInstance().MAX)
     self.unmappedInputProcessorArray = java_new_array(nil, InputFactory.getInstance().MAX)
@@ -86,6 +130,34 @@ end
 function GDSceneGlobals.new()
     return GDSceneGlobals._jinit(setmetatable({}, GDSceneGlobals))
 end
+
+
+function GDSceneGlobals.hasCurrent()
+        return GDSceneGlobals.ACTIVE:get() ~= nil
+end
+
+
+function GDSceneGlobals:deactivate()
+        if rawequal(GDSceneGlobals.ACTIVE:get(), self) then
+            GDSceneGlobals.ACTIVE:remove()
+        end
+end
+
+
+function GDSceneGlobals.current()
+        local globals = GDSceneGlobals.ACTIVE:get()
+        if globals == nil then
+            error(require("java.lang.IllegalStateException").new("No active GDevelop scene"), 0)
+        end
+        return globals
+end
+
+
+function GDSceneGlobals:activate()
+        GDSceneGlobals.ACTIVE:set(self)
+end
+
+GDSceneGlobals.ACTIVE = require("java.lang.ThreadLocal").new()
 
 return GDSceneGlobals
 

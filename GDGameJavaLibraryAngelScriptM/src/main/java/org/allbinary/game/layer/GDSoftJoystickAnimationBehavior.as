@@ -42,6 +42,10 @@ class GDSoftJoystickAnimationBehavior : GDAnimationBehaviorBase
         IndexedAnimation@[]@ indexedAnimationArray = GDAnimationBehaviorBase::init(gdObject, animationInterfaceFactoryInterfaceArray);
         SimultaneousCompoundIndexedAnimation@ simultaneousCompoundIndexedAnimation = cast<SimultaneousCompoundIndexedAnimation>(indexedAnimationArray[0]);
         Animation@ animation = simultaneousCompoundIndexedAnimation.getAnimationInterfaceArray()[1];
+        if (GDConfig::getInstance().isFingerControls()) {
+            animation.setDx(gdObject.width >>> 2);
+            animation.setDy(gdObject.height >>> 2);
+        }
         this.initialX_GDSoftJoystickAnimationBehavior = animation.getDx();
         this.initialY_GDSoftJoystickAnimationBehavior = animation.getDy();
         return indexedAnimationArray;

@@ -36,7 +36,7 @@ class GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory ex
     
 
     @override
-    void init(int level) {
+    void init([dynamic level = jnone]) {
         this.initImageCache(ImageCacheFactory.getInstance(), level);
     }
     

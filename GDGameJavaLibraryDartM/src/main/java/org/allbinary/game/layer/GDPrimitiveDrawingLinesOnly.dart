@@ -78,7 +78,7 @@ class GDPrimitiveDrawingLinesOnly extends Animation {
         final int size = this.pointList.size();
         late GPoint point;
         late GPoint nextPoint;
-        for (int index = 1; index < size; index += (2) as int) {
+        for (int index = 1; index < size; index = jint(index + 2)) {
             point = jJavaCast<GPoint>(this.pointList.get(index - 1));
             nextPoint = jJavaCast<GPoint>(this.pointList.get(index));
             this.linePathAnimation.paint(graphics, point, nextPoint, this.NULL_ALLBINARY_LAYER);

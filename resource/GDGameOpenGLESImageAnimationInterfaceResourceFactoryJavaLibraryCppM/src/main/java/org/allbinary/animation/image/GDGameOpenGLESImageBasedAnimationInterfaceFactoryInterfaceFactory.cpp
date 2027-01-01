@@ -27,11 +27,6 @@
         
         #include "org/allbinary/animation/image/GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory.h"
         
-#include <org/allbinary/animation/image/GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.h>
-#include <org/allbinary/animation/image/GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory.h>
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/input/motion/button/TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <cstdint>
             #include <memory>
@@ -78,10 +73,19 @@
 #endif
 
 
-GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory::GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory() : GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory("OpenGL Image Animations"){
+GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory::GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory(JavaBlank javaBlank) : GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory(javaBlank) {
+            (void) javaBlank;
+        }
 
-                        //super/this constructor call is in the constructor initializer list.
-                        
+        
+GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory::GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory() : GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
+        }
+        
+auto GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory::javaConstruct() -> void
+            {
+        (JavaTemps(), JavaSuper<GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory>{this, "OpenGL Image Animations"});
+
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -91,17 +95,17 @@ GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory::GDGameOpenGLE
                 //@Throws(Exception.constructor)
             
     auto GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory::init(int32_t level) -> void{
-GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory::initImageCache(OpenGLImageCacheFactory::getInstance(), level);
+(JavaTemps(), GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory::initImageCache(JavaTemps().keep(OpenGLImageCacheFactory::getInstance()), level));
     
 }
 
 
     auto GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory::isFeature() -> bool{
 
-    Features* features = Features::getInstance();;
+    JavaFin<Features*> features = (JavaTemps(), javaFresh(Features::getInstance()));;
     
 
-                        if(features->isFeature(GraphicsFeatureFactory::getInstance()->IMAGE_GRAPHICS) && features->isFeature(GraphicsFeatureFactory::getInstance()->IMAGE_TO_ARRAY_GRAPHICS) && features->isDefault(OpenGLFeatureFactory::getInstance()->OPENGL))
+                        if((JavaTemps(), features->isFeature(JavaTemps().keep(javaHere(JavaTemps().keep(GraphicsFeatureFactory::getInstance()))->IMAGE_GRAPHICS)) && features->isFeature(JavaTemps().keep(javaHere(JavaTemps().keep(GraphicsFeatureFactory::getInstance()))->IMAGE_TO_ARRAY_GRAPHICS)) && features->isDefault(JavaTemps().keep(javaHere(JavaTemps().keep(OpenGLFeatureFactory::getInstance()))->OPENGL))))
                         
                                     {
                                     

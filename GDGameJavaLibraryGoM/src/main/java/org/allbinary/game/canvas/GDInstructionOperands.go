@@ -895,6 +895,12 @@ func (this *GDInstructionOperands) Text(value string) string {
                     return GDDirectories_GetInstance().DocumentsPath()
                 case "FileSystem.PathDelimiter", "FileSystem::PathDelimiter", "FileSystem::this.gdUtil.PathDelimiter":
                     return JavaDesktopString(FileSystem_PathDelimiter())
+                case "FileSystem.UserHomePath", "FileSystem::UserHomePath", "FileSystem::this.gdUtil.UserHomePath":
+                    return FileSystem_UserHomePath()
+                case "FileSystem.DirectoryName", "FileSystem::DirectoryName", "FileSystem::this.gdUtil.DirectoryName":
+                    return FileSystem_DirectoryName(JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg))
+                case "FileSystem.ExtensionName", "FileSystem::ExtensionName", "FileSystem::this.gdUtil.ExtensionName":
+                    return FileSystem_ExtensionName(JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg))
                 case "LastPressedKey":
                     return this.State.LastPressedKey()
                 case "Toolbar::SelectedTool", "Toolbar::this.gdUtil.SelectedTool":
@@ -921,6 +927,17 @@ func (this *GDInstructionOperands) Text(value string) string {
                         return ""
                     }
                     return String_Join(JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg[comma + 1:]), func() []string { value := any(values); if value == nil { var zero []string; return zero }; return value.([]string) }())
+                case "StrReplaceAll", "StrReplaceOne":
+                    var last int = GDInstructionOperands_Operator(arg, ","); _ = last
+                    var first int = GDInstructionOperands_Operator(arg[0:last], ","); _ = first
+                    var whole string = JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg[0:first]); _ = whole
+                    var find string = JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg[first + 1:last]); _ = find
+                    var replacement string = JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg[last + 1:]); _ = replacement
+                    if (function == "StrReplaceAll") {
+                        return strings.ReplaceAll(whole, string(find), string(replacement))
+                    }
+                    var found int = strings.Index(whole, string(find)); _ = found
+                    return func() string { if found < 0 { return whole }; return whole[0:found] + replacement + whole[found + len(find):] }()
                 case "SubStr":
                     var end int = GDInstructionOperands_Operator(arg, ","); _ = end
                     var split int = GDInstructionOperands_Operator(arg[0:end], ","); _ = split

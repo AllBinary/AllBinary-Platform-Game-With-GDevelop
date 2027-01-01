@@ -38,6 +38,7 @@ struct GDTwodBehavior2 {
     GDTwodBehavior base;
     float rotationRemainder;
 };
+extern const JavaRefs GDTwodBehavior2_refs;
 
 
 GDTwodBehavior2* GDTwodBehavior2_new(GDAnimationBehaviorBase* animationBehavior);

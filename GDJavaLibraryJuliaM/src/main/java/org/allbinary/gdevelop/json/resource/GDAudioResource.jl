@@ -28,8 +28,8 @@ function initGDAudioResource(this::GDAudioResource, kind, jsonObject::jOverloadT
         jInitBase(:GDResource, this, kind, jsonObject)
         initFieldsGDAudioResource(this)
         local gdProjectStrings = AllBinary.getInstance(GDProjectStrings)
-        this.preloadAsSound = AllBinary.getBoolean(jsonObject, gdProjectStrings.PRELOAD_AS_SOUND)
-        this.preloadAsMusic = AllBinary.getBoolean(jsonObject, gdProjectStrings.PRELOAD_AS_MUSIC)
+        this.preloadAsSound = AllBinary.has(jsonObject, gdProjectStrings.PRELOAD_AS_SOUND) && AllBinary.getBoolean(jsonObject, gdProjectStrings.PRELOAD_AS_SOUND)
+        this.preloadAsMusic = AllBinary.has(jsonObject, gdProjectStrings.PRELOAD_AS_MUSIC) && AllBinary.getBoolean(jsonObject, gdProjectStrings.PRELOAD_AS_MUSIC)
         nothing
 end
 

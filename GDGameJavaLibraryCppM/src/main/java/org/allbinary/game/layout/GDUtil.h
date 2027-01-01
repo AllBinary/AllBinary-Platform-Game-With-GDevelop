@@ -45,6 +45,10 @@
         
             #include "java/lang/Float.h"
         
+#include <java/util/Date.h>
+class GDSceneGlobals;
+class BasicColor;
+class BasicColorFactory;
 class GameGlobalsFactory;
 class GDStructure;
 class MyRandomFactory;
@@ -81,178 +85,327 @@ class GDUtil
             : public virtual Object
              {
 
-    private: static GDUtil* instance_owner();
-    private: static GDUtil* instance;
+    private: static JavaVar<GDUtil*>& instance_owner();
+    private: static /*final*/JavaFin<GDUtil*> instance;
 
     public: static GDUtil* getInstance();
 
 
             
     public: GDUtil();
+    public: void javaConstruct();
         
-    private: CommonSeps* commonSeps;
+    public: using JavaTwoStep = void;
+    public: explicit GDUtil(JavaBlank javaBlank);
+        
+    private: /*final*/JavaFin<CommonSeps*> commonSeps = {};
 
-    private: SmallIntegerSingletonFactory* smallIntegerSingletonFactory;
+    private: /*final*/JavaFin<SmallIntegerSingletonFactory*> smallIntegerSingletonFactory = {};
 
-    private: MyRandomFactory* randomFactory;
+    private: /*final*/JavaFin<MyRandomFactory*> randomFactory = {};
 
-    private: GameGlobalsFactory* gameGlobalsFactory;
+    private: /*final*/JavaFin<GameGlobalsFactory*> gameGlobalsFactory = {};
 
-    private: GameTickDisplayInfoSingleton* gameTickDisplayInfoSingleton;
+    private: /*final*/JavaFin<GameTickDisplayInfoSingleton*> gameTickDisplayInfoSingleton = {};
 
-    public: GameTickTimeDelayHelper* globalsGameTickTimeDelayHelper;
+    public: /*final*/JavaFin<GameTickTimeDelayHelper*> globalsGameTickTimeDelayHelper = {};
 
-    public: double TimeDelta();
+    public: virtual double TimeDelta();
 
-    public: int32_t SceneWindowWidth();
+    private: bool adaptResolution = {};
 
-    public: int32_t SceneWindowHeight();
+    private: std::string resizeMode = {};
 
-    public: int32_t Random(int32_t range);
+    public: virtual void setAdaptResolution(bool enabled, int32_t projectWidth, int32_t projectHeight);
 
-    public: float Random(double range);
+    public: virtual void setResizeMode(std::string mode);
 
-    public: float RandomFloatInRange(double min, double max);
+    public: virtual bool mouseInsideCanvas();
 
-    public: float RandomFloatInRange(float min, float max);
+    private: int32_t resolutionWidth = {};
 
-    public: int32_t Variable(int32_t value);
+    private: int32_t resolutionHeight = {};
 
-    public: float Variable(float value);
+    public: virtual void setResolution(int32_t width, int32_t height);
 
-    public: double Variable(double value);
+    public: virtual void resetResolution();
 
-    public: std::string Variable(std::string value);
+    public: virtual int32_t ScreenWidth();
 
-    public: std::string VariableString(std::string string);
+    private: std::string currentSceneName = {};
 
-    public: std::string VariableString(Object* anyType);
+    public: virtual void setCurrentSceneName(std::string name);
 
-    public: int32_t VariableString(int32_t value);
+    public: virtual std::string CurrentSceneName();
 
-    public: int32_t VariableChildCount(std::vector<std::string> array);
+    public: virtual int32_t SceneWindowWidth();
 
-    public: int32_t VariableChildCount(std::vector<int32_t> array);
+    public: virtual float getWindowHeightScale(int32_t designHeight);
 
-    public: std::string GlobalVariable(std::string value);
+    public: virtual int32_t SceneWindowHeight();
 
-    public: float GlobalVariable(float value);
+    public: virtual BasicColor* createTint(int32_t argb);
 
-    public: int64_t GlobalVariable(int64_t value);
+    public: virtual int32_t RandomInRange(int32_t a, int32_t b);
 
-    public: int32_t GlobalVariable(int32_t value);
+    public: virtual int32_t CameraBorderLeft();
 
-    public: std::string GlobalVariableString(std::string value);
+    public: virtual int32_t CameraBorderLeft(std::string layer);
 
-    public: int32_t GlobalVariableChildCount(std::vector<std::string> array);
+    public: virtual int32_t CameraBorderTop(std::string layer);
 
-    public: int32_t GlobalVariableChildCount(std::vector<int32_t> array);
+    public: virtual int32_t CameraBorderBottom(std::string layer);
 
-    public: int32_t GlobalVariableChildCount(std::vector<int64_t> array);
+    public: virtual double CameraZoom(std::string layer, int32_t camera);
 
-    public: std::string GlobalVarToJSON(std::string value);
+    public: virtual int32_t CameraBorderLeft(std::string layer, int32_t camera);
 
-    public: std::string GlobalVarToJSON(int32_t value);
+    public: virtual int32_t CameraBorderTop(std::string layer, int32_t camera);
 
-    public: std::string GlobalVarToJSON(int64_t value);
+    public: virtual int32_t CameraBorderRight(std::string layer, int32_t camera);
 
-    public: int32_t ToJSONType(GDStructure* value);
+    public: virtual int32_t CameraBorderBottom(std::string layer, int32_t camera);
 
-    public: std::string ToJSON(GDStructure* value);
+    public: virtual int32_t CameraBorderTop();
 
-    public: std::string ToJSON(std::string value);
+    public: virtual int32_t CameraBorderRight();
 
-    public: std::string ToJSON(int32_t value);
+    public: virtual int32_t CameraBorderRight(std::string layer);
 
-    public: std::string ToJSON(int64_t value);
+    public: virtual int32_t CameraBorderBottom();
 
-    public: int32_t SceneInstancesCount(int32_t size);
+    public: virtual int32_t CursorX();
 
-    public: int32_t MouseX();
+    public: virtual int32_t CursorY();
 
-    public: int32_t MouseY();
+    public: virtual int32_t CursorX(std::string layer, int32_t camera);
 
-    public: int32_t MouseX(std::string string, int32_t value);
+    public: virtual int32_t CursorY(std::string layer, int32_t camera);
 
-    public: int32_t MouseY(std::string string, int32_t value);
+    public: virtual int32_t Random(int32_t range);
 
-    public: int32_t CameraX(std::string string, int32_t value);
+    public: virtual double DistanceBetweenPositions(double x, double y, double otherX, double otherY);
 
-    public: int32_t CameraY(std::string string, int32_t value);
+    public: virtual int32_t lerp(int32_t start, int32_t end, double fraction);
 
-    public: int32_t CameraWidth(std::string string, int32_t value);
+    public: virtual double RandomWithStep(double min, double max, double step);
 
-    public: int64_t TimerElapsedTime(TimeDelayHelper* timeDelayHelper);
+    public: virtual int32_t RandomWithStep(int32_t min, int32_t max, int32_t step);
 
-    public: int32_t floor(int32_t value);
+    public: virtual float RandomFloat(double range);
 
-    public: float floor(int64_t value);
+    public: virtual float Random(double range);
 
-    public: float floor(float value);
+    public: virtual float RandomFloatInRange(double min, double max);
 
-    public: int32_t mod(int32_t value, int32_t mod);
+    public: virtual float RandomFloatInRange(float min, float max);
 
-    public: int32_t round(int32_t value);
+    public: virtual int32_t Variable(int32_t value);
 
-    public: int64_t round(int64_t value);
+    public: virtual float Variable(float value);
 
-    public: float round(float value);
+    public: virtual double Variable(double value);
 
-    public: int32_t abs(int32_t value);
+    public: virtual std::string Variable(std::string value);
 
-    public: float abs(float value);
+    public: virtual std::string VariableString(std::string string);
 
-    public: double log2(int32_t value);
+    public: virtual std::string VariableString(Object* anyType);
 
-    public: double sin(double angle);
+    public: virtual int32_t VariableString(int32_t value);
 
-    public: double cos(double angle);
+    public: virtual int32_t VariableChildCount(JavaArray<std::string> array);
+    public: //array parameters by reference: temporaries
 
-    public: int32_t min(int32_t min, int32_t max);
+    public: virtual int32_t VariableChildCount(JavaArray<int32_t> array);
+    public: //array parameters by reference: temporaries
 
-    public: int32_t max(int32_t min, int32_t max);
+    public: virtual std::string GlobalVariable(std::string value);
 
-    public: int32_t ceil(double value);
+    public: virtual float GlobalVariable(float value);
 
-    public: double ToRad(double angdeg);
+    public: virtual int64_t GlobalVariable(int64_t value);
 
-    public: int64_t TimeFromStart();
+    public: virtual int32_t GlobalVariable(int32_t value);
 
-    public: std::string NewLine();
+    public: virtual std::string GlobalVariableString(int32_t value);
 
-    public: int32_t LastTouchId();
+    public: virtual std::string GlobalVariableString(int64_t value);
 
-    public: int32_t LastEndedTouchId();
+    public: virtual std::string GlobalVariableString(std::string value);
 
-    public: int32_t TouchX(int32_t touchId, std::string name, int32_t unknown);
+    public: virtual int32_t GlobalVariableChildCount(JavaArray<std::string> array);
+    public: //array parameters by reference: temporaries
 
-    public: int32_t TouchY(int32_t touchId, std::string name, int32_t unknown);
+    public: virtual int32_t GlobalVariableChildCount(JavaArray<int32_t> array);
+    public: //array parameters by reference: temporaries
 
-    public: float ToNumber(std::string string);
+    public: virtual int32_t GlobalVariableChildCount(JavaArray<int64_t> array);
+    public: //array parameters by reference: temporaries
 
-    public: int32_t StrLength(std::string string);
+    public: virtual std::string GlobalVarToJSON(std::string value);
 
-    public: int32_t StrFind(std::string string, std::string key);
+    public: virtual std::string GlobalVarToJSON(int32_t value);
 
-    public: std::string StrReplaceAll(std::string string, std::string find, std::string replace);
+    public: virtual std::string GlobalVarToJSON(int64_t value);
 
-    public: std::string SubStr(std::string string, int32_t startIndex, int32_t endIndex);
+    public: virtual int32_t ToJSONType(GDStructure* value);
 
-    public: std::string ToString(std::string value);
+    public: virtual std::string ToJSON(GDStructure* value);
 
-    public: std::string ToString(int32_t value);
+    public: virtual std::string ToJSON(std::string value);
 
-    public: std::string ToString(int64_t value);
+    public: virtual std::string ToJSON(int32_t value);
 
-    public: std::string LargeNumberToString(int64_t value);
+    public: virtual std::string ToJSON(int64_t value);
 
-    public: std::string LargeNumberToString(float value);
+    public: virtual int32_t SceneInstancesCount(int32_t size);
 
-    private: StringMaker* fStringMaker;
+    public: virtual int32_t MouseX();
 
-    public: std::string ToString(float value);
+    public: virtual int32_t MouseY();
 
-    public: int32_t ToNotString(int32_t value);
+    public: virtual int32_t MouseX(std::string layer, int32_t camera);
+
+    public: virtual int32_t MouseY(std::string layer, int32_t camera);
+
+    public: virtual int32_t CameraCenterX();
+
+    public: virtual int32_t CameraCenterY();
+
+    public: virtual int32_t CameraCenterX(std::string layer);
+
+    public: virtual int32_t CameraCenterY(std::string layer);
+
+    public: virtual int32_t CameraCenterX(std::string layer, int32_t camera);
+
+    public: virtual int32_t CameraCenterY(std::string layer, int32_t camera);
+
+    public: virtual int32_t CameraX();
+
+    public: virtual int32_t CameraX(std::string layer, int32_t camera);
+
+    public: virtual int32_t CameraY(std::string layer, int32_t camera);
+
+    public: virtual int32_t CameraWidth();
+
+    public: virtual int32_t CameraHeight();
+
+    public: virtual int32_t CameraWidth(std::string layer, int32_t camera);
+
+    public: virtual int32_t CameraHeight(std::string layer, int32_t camera);
+
+    public: virtual int64_t TimerElapsedTime(TimeDelayHelper* timeDelayHelper);
+
+    public: virtual int32_t GetArgumentAsNumber(int32_t value);
+
+    public: virtual int32_t trunc(double value);
+
+    public: virtual int32_t floor(int32_t value);
+
+    public: virtual float floor(int64_t value);
+
+    public: virtual float floor(float value);
+
+    public: virtual int32_t floor(double value);
+
+    public: virtual float mod(double value, double mod);
+
+    public: virtual int32_t mod(int32_t value, int32_t mod);
+
+    public: virtual double XFromAngleAndDistance(double degrees, double distance);
+
+    public: virtual double YFromAngleAndDistance(double degrees, double distance);
+
+    public: virtual double AngleDifference(double first, double second);
+
+    public: virtual double AngleBetweenPositions(double x1, double y1, double x2, double y2);
+
+    public: virtual int32_t clamp(int32_t value, int32_t minimum, int32_t maximum);
+
+    public: virtual int32_t round(int32_t value);
+
+    public: virtual int64_t round(int64_t value);
+
+    public: virtual int64_t round(double value);
+
+    public: virtual float round(float value);
+
+    public: virtual int32_t abs(int32_t value);
+
+    public: virtual double abs(double value);
+
+    public: virtual float abs(float value);
+
+    public: virtual double log2(int32_t value);
+
+    public: virtual double sqrt(double value);
+
+    public: virtual double sin(double angle);
+
+    public: virtual double cos(double angle);
+
+    public: virtual double min(double first, double second);
+
+    public: virtual double max(double first, double second);
+
+    public: virtual int32_t min(int32_t min, int32_t max);
+
+    public: virtual int32_t max(int32_t min, int32_t max);
+
+    public: virtual int32_t ceil(double value);
+
+    public: virtual double ToRad(double angdeg);
+
+    public: virtual int64_t Time(std::string field);
+
+    public: virtual int64_t TimeFromStart();
+
+    public: virtual std::string NewLine();
+
+    public: virtual int32_t LastTouchId();
+
+    public: virtual int32_t LastEndedTouchId();
+
+    public: virtual int32_t StartedTouchCount();
+
+    public: virtual int32_t StartedTouchId(int32_t index);
+
+    public: virtual int32_t TouchX(int32_t touchId);
+
+    public: virtual int32_t TouchY(int32_t touchId);
+
+    public: virtual int32_t TouchX(int32_t touchId, std::string name, int32_t unknown);
+
+    public: virtual int32_t TouchY(int32_t touchId, std::string name, int32_t unknown);
+
+    public: virtual float ToNumber(std::string string);
+
+    public: virtual int32_t StrLength(std::string string);
+
+    public: virtual int32_t StrFind(std::string string, std::string key);
+
+    public: virtual std::string StrReplaceAll(std::string string, std::string find, std::string replace);
+
+    public: virtual std::string SubStr(std::string string, int32_t startIndex, int32_t endIndex);
+
+    public: virtual std::string ToString(std::string value);
+
+    public: virtual std::string ToString(int32_t value);
+
+    public: virtual std::string ToString(int64_t value);
+
+    public: virtual std::string LargeNumberToString(int64_t value);
+
+    public: virtual std::string LargeNumberToString(float value);
+
+    private: /*final*/JavaFin<StringMaker*> fStringMaker = {};
+
+    public: virtual std::string ToString(float value);
+
+    public: virtual int32_t ToNotString(int32_t value);
+
+    private: void javaFields();
 
 };
 
@@ -264,7 +417,19 @@ class GDUtil
         
         #if defined(JAVA_COMPLETE_TYPES) && !defined(ORG_ALLBINARY_GAME_LAYOUT_GDUTIL_H_COMPLETE)
         #define ORG_ALLBINARY_GAME_LAYOUT_GDUTIL_H_COMPLETE
-        #if __has_include(<org/allbinary/canvas/GameGlobalsFactory.h>)
+        #if __has_include(<java/util/Date.h>)
+#include <java/util/Date.h>
+#endif
+#if __has_include(<org/allbinary/game/canvas/GDSceneGlobals.h>)
+#include <org/allbinary/game/canvas/GDSceneGlobals.h>
+#endif
+#if __has_include(<org/allbinary/graphics/color/BasicColor.h>)
+#include <org/allbinary/graphics/color/BasicColor.h>
+#endif
+#if __has_include(<org/allbinary/graphics/color/BasicColorFactory.h>)
+#include <org/allbinary/graphics/color/BasicColorFactory.h>
+#endif
+#if __has_include(<org/allbinary/canvas/GameGlobalsFactory.h>)
 #include <org/allbinary/canvas/GameGlobalsFactory.h>
 #endif
 #if __has_include(<org/allbinary/game/configuration/persistance/GDStructure.h>)

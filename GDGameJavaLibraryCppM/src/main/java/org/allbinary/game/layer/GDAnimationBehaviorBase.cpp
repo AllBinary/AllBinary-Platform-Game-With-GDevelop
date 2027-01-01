@@ -27,37 +27,6 @@
         
         #include "org/allbinary/game/layer/GDAnimationBehaviorBase.h"
         
-#include <org/allbinary/game/layer/GDGameLayer.h>
-#include <org/allbinary/graphics/form/CommandCurrentSelectionForm.h>
-#include <org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h>
-#include <org/allbinary/graphics/form/ScrollSelectionForm.h>
-#include <org/allbinary/game/ag/ai/sequence/SequenceAI.h>
-#include <org/allbinary/game/layer/CollidableCompositeLayer.h>
-#include <org/allbinary/canvas/GameStatisticsFactory.h>
-#include <org/allbinary/game/ag/ai/DiveAndDirectionalTrackingAI.h>
-#include <org/allbinary/util/ImmutableBasicArrayList.h>
-#include <org/allbinary/animation/image/BottomToTopImageAnimationFactory.h>
-#include <org/allbinary/animation/image/ImageAnimationFactory.h>
-#include <org/allbinary/animation/image/ImageRotationAnimationFactory.h>
-#include <org/allbinary/animation/image/LeftToRightImageAnimationFactory.h>
-#include <org/allbinary/animation/image/RightToLeftImageAnimationFactory.h>
-#include <org/allbinary/animation/image/sprite/AllBinarySpriteRotationAnimationFactory.h>
-#include <org/allbinary/animation/image/sprite/ColorCompositeSpriteIndexedAnimationFactory.h>
-#include <org/allbinary/animation/image/sprite/OneRowSpriteIndexedAnimationFactory.h>
-#include <org/allbinary/animation/image/sprite/SpriteIndexedAnimationFactory.h>
-#include <org/allbinary/animation/image/TopToBottomImageAnimationFactory.h>
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/game/input/event/DownGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/DownKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/UpKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/GameKey.h>
-#include <org/allbinary/game/input/J2MEGameKey.h>
-#include <org/allbinary/game/input/PCGameKey.h>
-#include <org/allbinary/game/score/RecordStoreHighScores.h>
-#include <org/allbinary/layer/AllBinaryLayerManager.h>
-#include <org/allbinary/layer/LayerManagerLogging.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <vector>
         
@@ -114,20 +83,30 @@
 #endif
 
 
-GDAnimationBehaviorBase::GDAnimationBehaviorBase() : logUtil(LogUtil::getInstance()) {
+GDAnimationBehaviorBase::GDAnimationBehaviorBase() : GDAnimationBehaviorBase(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
-        auto GDAnimationBehaviorBase::instance_owner() -> GDAnimationBehaviorBase* { static std::unique_ptr<GDAnimationBehaviorBase> value(new GDAnimationBehaviorBase()); return value.get(); }
-GDAnimationBehaviorBase* GDAnimationBehaviorBase::instance = nullptr;
+        
+auto GDAnimationBehaviorBase::javaConstruct() -> void {
+        (JavaTemps(), this->javaFields());
+        }
+        
+GDAnimationBehaviorBase::GDAnimationBehaviorBase(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
 
-    auto GDAnimationBehaviorBase::getInstance() -> GDAnimationBehaviorBase* { return instance_owner(); }
+        auto GDAnimationBehaviorBase::instance_owner() -> JavaVar<GDAnimationBehaviorBase*>& { static JavaOnce<JavaVar<GDAnimationBehaviorBase*>> value; return value.get([](JavaVar<GDAnimationBehaviorBase*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDAnimationBehaviorBase>().get())); }); }
+/*final*/JavaFin<GDAnimationBehaviorBase*> GDAnimationBehaviorBase::instance = std::move(GDAnimationBehaviorBase::instance_owner());
+
+    auto GDAnimationBehaviorBase::getInstance() -> GDAnimationBehaviorBase* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 
 
-    auto GDAnimationBehaviorBase::init(GDObject* gdObject, std::vector<AnimationInterfaceFactoryInterface*> animationInterfaceFactoryInterfaceArray) -> std::vector<IndexedAnimation*>{
+    auto GDAnimationBehaviorBase::init(GDObject* gdObject, JavaArray<AnimationInterfaceFactoryInterface*> animationInterfaceFactoryInterfaceArray) -> JavaArray<IndexedAnimation*>{
 
-    int32_t size = static_cast<int32_t>(animationInterfaceFactoryInterfaceArray.size());;
+    int32_t size = (JavaTemps(), animationInterfaceFactoryInterfaceArray.javaLength());;
     
 
-    std::vector<IndexedAnimation*> initIndexedAnimationInterfaceArray = std::vector<IndexedAnimation*>(size);;
+    JavaArray<IndexedAnimation*> initIndexedAnimationInterfaceArray = (JavaTemps(), JavaArray<IndexedAnimation*>(size));;
     
 
 
@@ -138,18 +117,18 @@ GDAnimationBehaviorBase* GDAnimationBehaviorBase::instance = nullptr;
         {
 
         try {
-            initIndexedAnimationInterfaceArray[index]= dynamic_cast<IndexedAnimation*>(animationInterfaceFactoryInterfaceArray[index]->getInstance(gdObject->hashCode()));
+            (JavaTemps(), initIndexedAnimationInterfaceArray[index]= javaFresh(javaCast<IndexedAnimation*>(JavaTemps().keep(javaHere(JavaTemps().keep(animationInterfaceFactoryInterfaceArray[index]))->getInstance(JavaTemps().keep(javaHere(gdObject)->hashCode()))))));
     
 
                 //: 
-} catch(Exception& e) 
-            {
+} catch(Exception& e_javaThrown)
+            { const auto e_javaHeld = javaCaught(e_javaThrown); Exception& e = *e_javaHeld.get(); (void) e;
 
-    CommonStrings* commonStrings = CommonStrings::getInstance();;
+    JavaFin<CommonStrings*> commonStrings = (JavaTemps(), javaFresh(CommonStrings::getInstance()));;
     
-this->logUtil->put(JavaString::valueOf((new StringMaker())->append(JavaString::valueOf(animationInterfaceFactoryInterfaceArray[index]))->append(" index: ")->appendint(index)), this, commonStrings->CONSTRUCTOR, &e);
+(JavaTemps(), javaHere(this->logUtil)->put(JavaTemps().keep(JavaString::valueOf(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep((JavaNew<StringMaker>().get())))->append(JavaTemps().keep(JavaString::valueOf(JavaTemps().keep(animationInterfaceFactoryInterfaceArray[index]))))))->append(" index: ")))->appendint(index)))), this, JavaTemps().keep(commonStrings->CONSTRUCTOR), &e));
     
-this->logUtil->put(JavaString::valueOf(gdObject), this, commonStrings->CONSTRUCTOR, &e);
+(JavaTemps(), javaHere(this->logUtil)->put(JavaTemps().keep(JavaString::valueOf(gdObject)), this, JavaTemps().keep(commonStrings->CONSTRUCTOR), &e));
     
 }
 
@@ -165,7 +144,22 @@ this->logUtil->put(JavaString::valueOf(gdObject), this, commonStrings->CONSTRUCT
 }
 
 
-    auto GDAnimationBehaviorBase::setAnimationArray(std::vector<IndexedAnimation*> rotationAnimationInterfaceArray) -> void{
+    auto GDAnimationBehaviorBase::setAnimationArray(JavaArray<IndexedAnimation*> rotationAnimationInterfaceArray) -> void{
+}
+
+
+    auto GDAnimationBehaviorBase::hasFocus() -> bool{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return false;
+}
+
+
+    auto GDAnimationBehaviorBase::setFocus(bool focused) -> void{
 }
 
 
@@ -183,11 +177,17 @@ this->logUtil->put(JavaString::valueOf(gdObject), this, commonStrings->CONSTRUCT
 }
 
 
-    auto GDAnimationBehaviorBase::animate(GDObject* gdObject, std::vector<IndexedAnimation*> initIndexedAnimationInterfaceArray, int64_t timeDelta) -> void{
+    auto GDAnimationBehaviorBase::animate(GDObject* gdObject, JavaArray<IndexedAnimation*> initIndexedAnimationInterfaceArray, int64_t timeDelta) -> void{
 }
 
 
     auto GDAnimationBehaviorBase::toString(GDObject* gdObject, StringMaker* stringBuffer) -> void{
+}
+
+
+    auto GDAnimationBehaviorBase::javaFields() -> void{
+(JavaTemps(), this->logUtil= javaFresh(LogUtil::getInstance()));
+    
 }
 
 

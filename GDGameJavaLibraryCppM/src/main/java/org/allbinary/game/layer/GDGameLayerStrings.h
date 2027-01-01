@@ -60,20 +60,24 @@ class GDGameLayerStrings
             : public virtual Object
              {
 
-    private: static GDGameLayerStrings* instance_owner();
-    private: static GDGameLayerStrings* instance;
+    private: static JavaVar<GDGameLayerStrings*>& instance_owner();
+    private: static /*final*/JavaFin<GDGameLayerStrings*> instance;
 
     public: static GDGameLayerStrings* getInstance();
 
 
             
     public: GDGameLayerStrings();
+    public: void javaConstruct();
         
-    public: const std::string ADD_FORCE_AL = "AddForceUsingPolarCoordinates";
+    public: using JavaTwoStep = void;
+    public: explicit GDGameLayerStrings(JavaBlank javaBlank);
+        
+    public: const /*final*/std::string ADD_FORCE_AL = "AddForceUsingPolarCoordinates";
 
-    public: const std::string LENGTH = "length: ";
+    public: const /*final*/std::string LENGTH = "length: ";
 
-    public: const std::string MULTIPLE_TIMES = "Attempting to add to cache more than 1 time: ";
+    public: const /*final*/std::string MULTIPLE_TIMES = "Attempting to add to cache more than 1 time: ";
 
 };
 

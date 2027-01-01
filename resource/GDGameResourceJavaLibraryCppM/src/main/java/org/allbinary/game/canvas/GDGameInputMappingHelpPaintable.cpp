@@ -27,8 +27,6 @@
         
         #include "org/allbinary/game/canvas/GDGameInputMappingHelpPaintable.h"
         
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <vector>
         
@@ -84,7 +82,12 @@
 #include "Object.h"
 #endif
 
-decltype(GDGameInputMappingHelpPaintable::SINGLETON) GDGameInputMappingHelpPaintable::SINGLETON = new GDGameInputMappingHelpPaintable();
+
+GDGameInputMappingHelpPaintable::GDGameInputMappingHelpPaintable(JavaBlank javaBlank) : InputMappingHelpPaintable(javaBlank) {
+            (void) javaBlank;
+        }
+
+        decltype(GDGameInputMappingHelpPaintable::SINGLETON) GDGameInputMappingHelpPaintable::SINGLETON = (JavaTemps(), JavaNew<GDGameInputMappingHelpPaintable>().get());
 
     auto GDGameInputMappingHelpPaintable::getInstance() -> HelpPaintable*{
 
@@ -97,10 +100,14 @@ decltype(GDGameInputMappingHelpPaintable::SINGLETON) GDGameInputMappingHelpPaint
 }
 
 
-GDGameInputMappingHelpPaintable::GDGameInputMappingHelpPaintable() : InputMappingHelpPaintable(GDGameGameInputMappingFactory::getInstance()->get(), BasicColorFactory::getInstance()->BLACK, BasicColorFactory::getInstance()->YELLOW){
+GDGameInputMappingHelpPaintable::GDGameInputMappingHelpPaintable() : GDGameInputMappingHelpPaintable(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
+        }
+        
+auto GDGameInputMappingHelpPaintable::javaConstruct() -> void
+            {
+        (JavaTemps(), JavaSuper<InputMappingHelpPaintable>{this, JavaTemps().keep(javaHere(JavaTemps().keep(GDGameGameInputMappingFactory::getInstance()))->get()), JavaTemps().keep(javaHere(JavaTemps().keep(BasicColorFactory::getInstance()))->BLACK), JavaTemps().keep(javaHere(JavaTemps().keep(BasicColorFactory::getInstance()))->YELLOW)});
 
-                        //super/this constructor call is in the constructor initializer list.
-                        
 
                             //For kotlin this is before the body of the constructor.
                     

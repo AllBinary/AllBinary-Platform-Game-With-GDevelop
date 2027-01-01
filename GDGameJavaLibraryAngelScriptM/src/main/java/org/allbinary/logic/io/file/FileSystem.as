@@ -61,7 +61,7 @@ namespace FileSystem
         if (realFilePathAsStringArray is null) {
             return array<string>(PAGE_SIZE);
         }
-        int totalPages = (int(realFilePathAsStringArray.length()) / PAGE_SIZE) + 1;
+        int totalPages = ((PAGE_SIZE == -1 ? jdiv(PAGE_SIZE, int(realFilePathAsStringArray.length())) : int(realFilePathAsStringArray.length()) / PAGE_SIZE)) + 1;
         @fileList = array<string>(totalPages * PAGE_SIZE);
         int size = int(realFilePathAsStringArray.length());
         logUtil.putF(StringMaker().jinit_StringMaker().append("FileSystem::ReadDirectory - total files: ").appendint(size).toString(), jbox(currentDirPath), commonStrings.PROCESS);
@@ -79,9 +79,15 @@ namespace FileSystem
     string FixPath(string path)
     {
         if (String::endsWith(path, CommonSeps::getInstance().COLON)) {
-            return path + jstr(FilePathData::getInstance().SEPARATORCHAR);
+            return path + jcharToString(FilePathData::getInstance().SEPARATORCHAR);
         }
         return path;
+    }
+    
+
+    string DesktopPath()
+    {
+        return GDScreenshot::getInstance().desktopPath();
     }
     
 

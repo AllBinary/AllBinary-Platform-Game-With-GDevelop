@@ -36,10 +36,13 @@ typedef struct TempNoMapMovementBehavior TempNoMapMovementBehavior;
 struct TempNoMapMovementBehavior {
     TempMovementBehavior base;
 };
+extern const JavaRefs TempNoMapMovementBehavior_refs;
 
 
 TempNoMapMovementBehavior* TempNoMapMovementBehavior_new(void);
 void TempNoMapMovementBehavior_init(TempNoMapMovementBehavior* this);
+#define TempNoMapMovementBehavior_new0 TempNoMapMovementBehavior_new
+#define TempNoMapMovementBehavior_init0 TempNoMapMovementBehavior_init
 
 TempNoMapMovementBehavior* TempNoMapMovementBehavior_getInstance(void);
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.

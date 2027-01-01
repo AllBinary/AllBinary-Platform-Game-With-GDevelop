@@ -38,6 +38,8 @@
         
             #include "java/lang/Exception.h"
         
+            #include "java/lang/Math.h"
+        
 #include <org/allbinary/animation/Animation.h>
 
       
@@ -75,9 +77,86 @@
 #endif
 
 
-GDPrimitiveDrawingAnimationFactory::GDPrimitiveDrawingAnimationFactory() {
+GDPrimitiveDrawingAnimationFactory::GDPrimitiveDrawingAnimationFactory(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
+
+        
+GDPrimitiveDrawingAnimationFactory::GDPrimitiveDrawingAnimationFactory() : GDPrimitiveDrawingAnimationFactory(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
         
+auto GDPrimitiveDrawingAnimationFactory::javaConstruct() -> void
+            {
+        (JavaTemps(), JavaSuper<GDPrimitiveDrawingAnimationFactory>{this,javaOrdered( false),javaOrdered( true),javaOrdered( 1), int32_t(0), 0xffffff});
+
+
+                            //For kotlin this is before the body of the constructor.
+                    
+}
+
+
+GDPrimitiveDrawingAnimationFactory::GDPrimitiveDrawingAnimationFactory(bool absolute, bool filled, int32_t outlineSize, int32_t outlineColor, int32_t fillColor) : GDPrimitiveDrawingAnimationFactory(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct(absolute, filled, outlineSize, outlineColor, fillColor));
+        }
+        
+auto GDPrimitiveDrawingAnimationFactory::javaConstruct(bool absolute, bool filled, int32_t outlineSize, int32_t outlineColor, int32_t fillColor) -> void
+            {
+        (JavaTemps(), JavaSuper<GDPrimitiveDrawingAnimationFactory>{this, absolute, filled, outlineSize, outlineColor, fillColor, true});
+
+
+                            //For kotlin this is before the body of the constructor.
+                    
+}
+
+
+GDPrimitiveDrawingAnimationFactory::GDPrimitiveDrawingAnimationFactory(bool absolute, bool filled, int32_t outlineSize, int32_t outlineColor, int32_t fillColor, bool clearBetweenFrames) : GDPrimitiveDrawingAnimationFactory(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct(absolute, filled, outlineSize, outlineColor, fillColor, clearBetweenFrames));
+        }
+        
+auto GDPrimitiveDrawingAnimationFactory::javaConstruct(bool absolute, bool filled, int32_t outlineSize, int32_t outlineColor, int32_t fillColor, bool clearBetweenFrames) -> void
+            {
+this->clearBetweenFrames= clearBetweenFrames;
+    
+this->absolute= absolute;
+    
+this->filled= filled;
+    
+(JavaTemps(), this->outlineSize= javaFresh(Math::max(int32_t(0), outlineSize)));
+    
+this->outlineColor= outlineColor;
+    
+this->fillColor= fillColor;
+    
+}
+
+
+    auto GDPrimitiveDrawingAnimationFactory::drawing() -> GDPrimitiveDrawing*{
+
+    JavaFin<GDPrimitiveDrawing*> drawing = (JavaTemps(), javaFresh(JavaNew<GDPrimitiveDrawing>().get()));;
+    
+(JavaTemps(), drawing->clearBetweenFrames= this->clearBetweenFrames);
+    
+(JavaTemps(), drawing->absolute= this->absolute);
+    
+(JavaTemps(), drawing->filled= this->filled);
+    
+(JavaTemps(), drawing->outlineSize= this->outlineSize);
+    
+(JavaTemps(), drawing->color(false, javaRaw(this->outlineColor)));
+    
+(JavaTemps(), drawing->color(true, javaRaw(this->fillColor)));
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(drawing);
+}
+
+
                 //@Throws(Exception.constructor)
             
     auto GDPrimitiveDrawingAnimationFactory::getInstance(int32_t instanceId) -> Animation*{
@@ -87,7 +166,7 @@ GDPrimitiveDrawingAnimationFactory::GDPrimitiveDrawingAnimationFactory() {
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new GDPrimitiveDrawing();
+                        return JavaTemps().keep(this->drawing());;
 }
 
 
@@ -100,7 +179,7 @@ GDPrimitiveDrawingAnimationFactory::GDPrimitiveDrawingAnimationFactory() {
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new GDPrimitiveDrawing();
+                        return JavaTemps().keep(this->drawing());;
 }
 
 

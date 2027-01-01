@@ -71,141 +71,147 @@ class ImmutableBasicArrayList;
         
 class GDWaypointBehavior: public WaypointBehaviorBase, public virtual WaypointEventListenerInterface {
 
-    /*protected*/ public: static BasicArrayList* DEFAULT;
+    /*protected*/ public: static /*final*/JavaFin<BasicArrayList*> DEFAULT;
 
-    /*protected*/ public: LogUtil* logUtil;
+    public: using JavaTwoStep = void;
+    public: explicit GDWaypointBehavior(JavaBlank javaBlank);
+        
+    /*protected*/ public: /*final*/JavaFin<LogUtil*> logUtil = {};
 
-    private: UnitWaypointStrings* unitWaypointStrings;
+    private: /*final*/JavaFin<UnitWaypointStrings*> unitWaypointStrings = {};
 
-    private: int32_t longWeaponRange = 0;
+    private: int32_t longWeaponRange = {};
 
-    private: SensorAction* sensorAction;
+    private: JavaVar<SensorAction*> sensorAction = {};
 
-    private: TimeDelayHelper* completeTimeDelayHelper = {};
+    private: /*final*/JavaFin<TimeDelayHelper*> completeTimeDelayHelper = {};
 
-    /*protected*/ public: GeographicMapCellHistory* currentGeographicMapCellHistoryP = {};
+    /*protected*/ public: JavaVar<GeographicMapCellHistory*> currentGeographicMapCellHistoryP = {};
 
-    private: GeographicMapCellPosition* lastPathGeographicMapCellPosition;
+    private: JavaVar<GeographicMapCellPosition*> lastPathGeographicMapCellPosition = {};
 
-    private: GeographicMapCellPosition* currentPathGeographicMapCellPosition;
+    private: JavaVar<GeographicMapCellPosition*> currentPathGeographicMapCellPosition = {};
 
-    private: CollidableDestroyableDamageableLayer* FAKE_WAYPOINT_LAYER = {};
+    private: /*final*/JavaFin<CollidableDestroyableDamageableLayer*> FAKE_WAYPOINT_LAYER = {};
 
-    /*protected*/ public: BasicArrayList* targetListP = {};
+    /*protected*/ public: /*final*/JavaFin<BasicArrayList*> targetListP = {};
 
-    private: bool moving = false;
+    private: bool moving = {};
 
-    private: bool movingFromStopped = false;
+    private: bool movingFromStopped = {};
 
-    /*protected*/ public: BasicArrayList* waypointPathsListP;
+    /*protected*/ public: JavaVar<BasicArrayList*> waypointPathsListP = {};
 
-    private: BasicArrayList* possibleTargetList = {};
+    private: /*final*/JavaFin<BasicArrayList*> possibleTargetList = {};
 
-    private: int32_t currentTargetDistance;
+    private: int32_t currentTargetDistance = {};
 
-    /*protected*/ public: CollidableDestroyableDamageableLayer* currentTargetLayerInterfaceP;
+    /*protected*/ public: JavaVar<CollidableDestroyableDamageableLayer*> currentTargetLayerInterfaceP = {};
 
-    /*protected*/ public: GeographicMapCellPosition* currentTargetGeographicMapCellPosition;
+    /*protected*/ public: JavaVar<GeographicMapCellPosition*> currentTargetGeographicMapCellPosition = {};
 
-    private: bool trackingWaypoint= false;
+    private: bool trackingWaypoint = {};
 
-    /*protected*/ public: PathFindingLayerInterface* associatedAdvancedRTSGameLayer = {};
+    /*protected*/ public: /*final*/JavaFin<PathFindingLayerInterface*> associatedAdvancedRTSGameLayer = {};
 
 /*protected*/ public: GDWaypointBehavior(PathFindingLayerInterface* associatedAdvancedRTSGameLayer, CollidableDestroyableDamageableLayer* fakeWaypoint);
+public: void javaConstruct(PathFindingLayerInterface* associatedAdvancedRTSGameLayer, CollidableDestroyableDamageableLayer* fakeWaypoint);
 
-    /*protected*/ public: void initRange(int32_t weaponRange);
+    /*protected*/ public: virtual void initRange(int32_t weaponRange);
 
-    public: void onEvent(AllBinaryEventObject* eventObject);
-
-                //@Throws(Exception.constructor)
-            
-    public: void onWaypointEvent(RTSLayerEvent* event);
+    public: virtual void onEvent(AllBinaryEventObject* eventObject);
 
                 //@Throws(Exception.constructor)
             
-    /*protected*/ public: void addWaypointFromUser(PathFindingLayerInterface* advancedRTSGameLayer);
+    public: virtual void onWaypointEvent(RTSLayerEvent* event);
+
+                //@Throws(Exception.constructor)
+            
+    /*protected*/ public: virtual void addWaypointFromUser(PathFindingLayerInterface* advancedRTSGameLayer);
 
                 //@Throws(Exception.constructor)
             
     private: void addWaypointFromBuilding(PathFindingLayerInterface* advancedRTSGameLayer);
 
-    public: bool isWaypointListEmptyOrOnlyTargets();
+    public: virtual bool isWaypointListEmptyOrOnlyTargets();
 
                 //@Throws(Exception.constructor)
             
-    public: bool insertWaypoint(int32_t index, CollidableDestroyableDamageableLayer* rtsLayer);
+    public: virtual bool insertWaypoint(int32_t index, CollidableDestroyableDamageableLayer* rtsLayer);
 
-    /*protected*/ public: void move();
-
-                //@Throws(Exception.constructor)
-            
-    /*protected*/ public: void setRandomGeographicMapCellHistory(BasicArrayList* pathsList);
+    /*protected*/ public: virtual void move();
 
                 //@Throws(Exception.constructor)
             
-    /*protected*/ public: void setGeographicMapCellHistoryPath(BasicArrayList* geographicMapCellPositionBasicArrayList);
-
-    /*protected*/ public: bool canInsertWaypoint(int32_t index, CollidableDestroyableDamageableLayer* rtsLayer);
+    /*protected*/ public: virtual void setRandomGeographicMapCellHistory(BasicArrayList* pathsList);
 
                 //@Throws(Exception.constructor)
             
-    public: void addBuildingChase(AllBinaryLayer* allbinaryLayer, GeographicMapCellPosition* cellPosition);
+    /*protected*/ public: virtual void setGeographicMapCellHistoryPath(BasicArrayList* geographicMapCellPositionBasicArrayList);
+
+    /*protected*/ public: virtual bool canInsertWaypoint(int32_t index, CollidableDestroyableDamageableLayer* rtsLayer);
 
                 //@Throws(Exception.constructor)
             
-    /*protected*/ public: void moveAwayFromBuilding(PathFindingLayerInterface* buildingLayer);
-
-    private: TimeDelayHelper* repeatedToLong;
-
-    public: bool needToMove();
-
-    public: std::string getMovementLogicAsString();
-
-    public: bool isMovingFromStopped();
-
-    /*protected*/ public: void setMovingFromStopped(bool movingFromStopped);
-
-    public: void setWaypointPathsList(BasicArrayList* waypointPathsList);
-
-    public: BasicArrayList* getWaypointPathsList();
-
-    /*protected*/ public: bool isMoving();
-
-    /*protected*/ public: void setMoving(bool moving);
-
-    public: bool isTrackingWaypoint();
-
-    /*protected*/ public: BasicArrayList* getPossibleTargetList();
-
-    /*protected*/ public: void setLastPathGeographicMapCellPosition(GeographicMapCellPosition* lastPathGeographicMapCellPosition);
-
-    /*protected*/ public: GeographicMapCellPosition* getLastPathGeographicMapCellPosition();
-
-    /*protected*/ public: void setCurrentPathGeographicMapCellPosition(GeographicMapCellPosition* currentPathGeographicMapCellPosition);
-
-    public: GeographicMapCellPosition* getCurrentPathGeographicMapCellPosition();
-
-    /*protected*/ public: void setSensorAction(SensorAction* sensorAction);
-
-    /*protected*/ public: SensorAction* getSensorAction();
-
-    /*protected*/ public: BasicArrayList* getTargetList();
+    public: virtual void addBuildingChase(AllBinaryLayer* allbinaryLayer, GeographicMapCellPosition* cellPosition);
 
                 //@Throws(Exception.constructor)
             
-    /*protected*/ public: void setCurrentTargetLayerInterface(CollidableDestroyableDamageableLayer* currentTargetLayerInterface);
+    /*protected*/ public: virtual void moveAwayFromBuilding(PathFindingLayerInterface* buildingLayer);
 
-    public: CollidableDestroyableDamageableLayer* getCurrentTargetLayerInterface();
+    private: /*final*/JavaFin<TimeDelayHelper*> repeatedToLong = {};
 
-    /*protected*/ public: void setCurrentTargetDistance(int32_t currentTargetDistance);
+    public: virtual bool needToMove();
 
-    /*protected*/ public: int32_t getCurrentTargetDistance();
+    public: virtual std::string getMovementLogicAsString();
 
-    /*protected*/ public: TimeDelayHelper* getCompleteTimeDelayHelper();
+    public: virtual bool isMovingFromStopped();
 
-    public: GeographicMapCellHistory* getCurrentGeographicMapCellHistory();
+    /*protected*/ public: virtual void setMovingFromStopped(bool movingFromStopped);
 
-    /*protected*/ public: void setTrackingWaypoint(bool trackingWaypoint);
+    public: virtual void setWaypointPathsList(BasicArrayList* waypointPathsList);
+
+    public: virtual BasicArrayList* getWaypointPathsList();
+
+    /*protected*/ public: virtual bool isMoving();
+
+    /*protected*/ public: virtual void setMoving(bool moving);
+
+    public: virtual bool isTrackingWaypoint();
+
+    /*protected*/ public: virtual BasicArrayList* getPossibleTargetList();
+
+    /*protected*/ public: virtual void setLastPathGeographicMapCellPosition(GeographicMapCellPosition* lastPathGeographicMapCellPosition);
+
+    /*protected*/ public: virtual GeographicMapCellPosition* getLastPathGeographicMapCellPosition();
+
+    /*protected*/ public: virtual void setCurrentPathGeographicMapCellPosition(GeographicMapCellPosition* currentPathGeographicMapCellPosition);
+
+    public: virtual GeographicMapCellPosition* getCurrentPathGeographicMapCellPosition();
+
+    /*protected*/ public: virtual void setSensorAction(SensorAction* sensorAction);
+
+    /*protected*/ public: virtual SensorAction* getSensorAction();
+
+    /*protected*/ public: virtual BasicArrayList* getTargetList();
+
+                //@Throws(Exception.constructor)
+            
+    /*protected*/ public: virtual void setCurrentTargetLayerInterface(CollidableDestroyableDamageableLayer* currentTargetLayerInterface);
+
+    public: virtual CollidableDestroyableDamageableLayer* getCurrentTargetLayerInterface();
+
+    /*protected*/ public: virtual void setCurrentTargetDistance(int32_t currentTargetDistance);
+
+    /*protected*/ public: virtual int32_t getCurrentTargetDistance();
+
+    /*protected*/ public: virtual TimeDelayHelper* getCompleteTimeDelayHelper();
+
+    public: virtual GeographicMapCellHistory* getCurrentGeographicMapCellHistory();
+
+    /*protected*/ public: virtual void setTrackingWaypoint(bool trackingWaypoint);
+
+    private: void javaFields();
 
 
 };

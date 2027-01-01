@@ -53,7 +53,7 @@ class StartRunnable implements Runnable {
     @override
     void run() {
         try {
-            this.logUtil.putF(CommonLabels.getInstance().START_LABEL + "GameCanvasRunnableInterface", this, this.commonStrings.RUN);
+            this.logUtil.putF(jfieldstr(() => CommonLabels.getInstance().START_LABEL) + "GameCanvasRunnableInterface", this, this.commonStrings.RUN);
             this.demoGameMidlet.commandAction(MyCommandsFactory.getInstance().SET_DISPLAYABLE, ProgressCanvasFactory.getInstance());
             this.demoGameMidlet.setGameCanvasRunnableInterface(this.demoGameMidlet.createDemoGameCanvasRunnableInterface());
             this.demoGameMidlet.demoSetup();

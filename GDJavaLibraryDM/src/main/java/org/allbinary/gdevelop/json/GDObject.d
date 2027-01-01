@@ -29,13 +29,13 @@ class GDObject : JObjectBase
     alias GDVariable = org_allbinary_gdevelop_json_GDVariable.GDVariable;
     alias GDEffect = org_allbinary_gdevelop_json_GDEffect.GDEffect;
     alias GDBehavior = org_allbinary_gdevelop_json_GDBehavior.GDBehavior;
-    JSONObject jsonObject;
-    string type;
-    string name;
-    string tags;
-    BasicArrayList variableList;
-    BasicArrayList effectsList;
-    BasicArrayList behaviorContentList;
+    JSONObject jsonObject; alias jsonObject_jfield = jsonObject;
+    string type; alias type_jfield = type;
+    string name; alias name_jfield = name;
+    string tags; alias tags_jfield = tags;
+    BasicArrayList variableList; alias variableList_jfield = variableList;
+    BasicArrayList effectsList; alias effectsList_jfield = effectsList;
+    BasicArrayList behaviorContentList; alias behaviorContentList_jfield = behaviorContentList;
 
 // Java field initializers and instance initializer blocks run after the super constructor
 private void jfields_GDObject()
@@ -58,7 +58,7 @@ private void jfields_GDObject()
         } else {
             this.tags = StringUtil.getInstance().EMPTY_STRING;
         }
-        JSONArray variableJSONArray = jsonObject.getJSONArray(gdProjectStrings.VARIABLES);
+        JSONArray variableJSONArray = (jsonObject.has(gdProjectStrings.VARIABLES) ? jsonObject.getJSONArray(gdProjectStrings.VARIABLES) : new JSONArray());
         int size = variableJSONArray.length();
         for (int index = 0; index < size; index++) {
             this.variableList.add(new GDVariable(variableJSONArray.getJSONObject(index)));
@@ -70,7 +70,7 @@ private void jfields_GDObject()
                 this.effectsList.add(new GDEffect(effectsJSONArray.getJSONObject(index)));
             }
         }
-        JSONArray behaviorsJSONArray = jsonObject.getJSONArray(gdProjectStrings.BEHAVIORS);
+        JSONArray behaviorsJSONArray = (jsonObject.has(gdProjectStrings.BEHAVIORS) ? jsonObject.getJSONArray(gdProjectStrings.BEHAVIORS) : new JSONArray());
         size = behaviorsJSONArray.length();
         for (int index = 0; index < size; index++) {
             this.behaviorContentList.add(new GDBehavior(behaviorsJSONArray.getJSONObject(index)));

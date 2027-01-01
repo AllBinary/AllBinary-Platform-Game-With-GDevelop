@@ -13,10 +13,12 @@ func jfields_GDImageResource():
 func jinit_GDImageResource_2(kind, jsonObject):
     super.jinit_GDResource_2(kind, jsonObject)
     self.jfields_GDImageResource()
-    if JThrowable.any_pending and JThrowable.pending != null: return self
+    if jexc_pending[0] and JThrowable.pending != null: return self
     var gdProjectStrings = GDProjectStrings.getInstance_0()
-    if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.smooth = jsonObject.getBoolean_1(gdProjectStrings.SMOOTHED)
-    if JThrowable.any_pending and JThrowable.pending != null: return self
+    if jexc_pending[0] and JThrowable.pending != null: return self
+    var jcN84908 = jsonObject.optBoolean_2(gdProjectStrings.SMOOTHED, false)
+    if jexc_pending[0] and JThrowable.pending != null: return self
+    self.smooth = jcN84908
+    if jexc_pending[0] and JThrowable.pending != null: return self
     return self
 

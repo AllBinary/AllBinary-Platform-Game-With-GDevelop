@@ -76,7 +76,7 @@ class GeographicMapTopViewMaskGameLayerBehavior extends GeographicMapTopViewLaye
     }
 
     void gravity$4(covariant VelocityProperties velocityProperties, covariant List<BasicGeographicMap?> geographicMapInterfaceArray, covariant List<GeographicMapCellType?> geographicMapCellTypeArray, covariant GeographicMapCellPosition geographicMapCellPosition) {
-        if (geographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
+        if (!identical(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)) {
             this.geographicMapBehavior.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition);
             final bool hasSolidBlock = this.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray);
             if (!hasSolidBlock) {
@@ -97,10 +97,10 @@ class GeographicMapTopViewMaskGameLayerBehavior extends GeographicMapTopViewLaye
         final dynamic viewPosition = customGameLayer.getViewPosition();
         final int viewX = viewPosition.getX();
         final int viewY = viewPosition.getY();
-        final int xCellPosition = (viewX + maskPoint.getX() + -x).toInt();
-        final int yCellPosition = (viewY + maskPoint.getY() + -y).toInt();
-        final int x2CellPosition = (viewX + maskPoint.getX() + -x + maskRectangle.getWidth()).toInt();
-        final int y2CellPosition = (viewY + maskPoint.getY() + -y + maskRectangle.getHeight()).toInt();
+        final int xCellPosition = jint(viewX + (maskPoint.getX() as int) + -x);
+        final int yCellPosition = jint(viewY + (maskPoint.getY() as int) + -y);
+        final int x2CellPosition = jint(viewX + (maskPoint.getX() as int) + -x + (maskRectangle.getWidth() as int));
+        final int y2CellPosition = jint(viewY + (maskPoint.getY() as int) + -y + (maskRectangle.getHeight() as int));
         return geographicMapInterfaceArray[0]!.getCellPositionAtNoThrow(xCellPosition, yCellPosition, x2CellPosition, y2CellPosition, geographicMapCellPositionList);
     }
     
@@ -113,8 +113,8 @@ class GeographicMapTopViewMaskGameLayerBehavior extends GeographicMapTopViewLaye
         final dynamic viewPosition = customGameLayer.getViewPosition();
         final int viewX = viewPosition.getX();
         final int viewY = viewPosition.getY();
-        final int xCellPosition = (viewX + maskPoint.getX()).toInt();
-        final int yCellPosition = (viewY + maskPoint.getY() + maskRectangle.getHeight()).toInt();
+        final int xCellPosition = jint(viewX + (maskPoint.getX() as int));
+        final int yCellPosition = jint(viewY + (maskPoint.getY() as int) + (maskRectangle.getHeight() as int));
         return geographicMapInterfaceArray[0]!.getCellPositionAtXYNoThrow(xCellPosition, yCellPosition);
     }
     
@@ -127,8 +127,8 @@ class GeographicMapTopViewMaskGameLayerBehavior extends GeographicMapTopViewLaye
         final dynamic viewPosition = customGameLayer.getViewPosition();
         final int viewX = viewPosition.getX();
         final int viewY = viewPosition.getY();
-        final int xCellPosition = (viewX + maskPoint.getX() + maskRectangle.getWidth()).toInt();
-        final int yCellPosition = (viewY + maskPoint.getY() + maskRectangle.getHeight()).toInt();
+        final int xCellPosition = jint(viewX + (maskPoint.getX() as int) + (maskRectangle.getWidth() as int));
+        final int yCellPosition = jint(viewY + (maskPoint.getY() as int) + (maskRectangle.getHeight() as int));
         return geographicMapInterfaceArray[0]!.getCellPositionAtXYNoThrow(xCellPosition, yCellPosition);
     }
     
@@ -138,7 +138,7 @@ class GeographicMapTopViewMaskGameLayerBehavior extends GeographicMapTopViewLaye
         final BasicArrayList geographicMapCellPositionList = this.unsafeGeographicMapCellPositionList;
         this.get(geographicMapInterfaceArray, geographicMapCellPositionList, layer, x, y);
         final GeographicMapCellPosition geographicMapCellPosition = this.getGeographicMapCellPositionFromListIfNotSolidBlockOrOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPositionList, velocityProperties, layer);
-        if (geographicMapCellPosition == SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
+        if (identical(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)) {
             return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
         } else {
         }
@@ -176,7 +176,7 @@ class GeographicMapTopViewMaskGameLayerBehavior extends GeographicMapTopViewLaye
 
     @override
     void moveAndLand(covariant List<BasicGeographicMap?> geographicMapInterfaceArray, covariant List<GeographicMapCellType?> geographicMapCellTypeArray, covariant GeographicMapCellPosition geographicMapCellPosition, covariant VelocityProperties velocityProperties, covariant AllBinaryLayer layer, int x, int y) {
-        if (geographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
+        if (!identical(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)) {
             final TopViewCharacterInterface topViewCharacterInterface = (((layer as dynamic) as TopViewCharacterInterface));
             topViewCharacterInterface.terrainMove(geographicMapInterfaceArray, geographicMapCellTypeArray, x, y);
         } else {
@@ -188,7 +188,7 @@ class GeographicMapTopViewMaskGameLayerBehavior extends GeographicMapTopViewLaye
     bool move(covariant List<BasicGeographicMap?> geographicMapInterfaceArray, covariant List<GeographicMapCellType?> geographicMapCellTypeArray, covariant VelocityProperties velocityProperties, covariant AllBinaryLayer layer, int x, int y) {
         final GeographicMapCellPosition geographicMapCellPosition = this.getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(geographicMapInterfaceArray, geographicMapCellTypeArray, velocityProperties, layer, x, y);
         this.moveAndLand(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition, velocityProperties, layer, x, y);
-        if (geographicMapCellPosition == SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
+        if (identical(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)) {
             return false;
         } else {
             return true;
@@ -199,8 +199,8 @@ class GeographicMapTopViewMaskGameLayerBehavior extends GeographicMapTopViewLaye
     @override
     void left(covariant List<BasicGeographicMap?> geographicMapInterfaceArray, covariant List<GeographicMapCellType?> geographicMapCellTypeArray, covariant VelocityProperties velocityProperties, covariant AllBinaryLayer layer) {
         final GeographicMapCellPosition geographicMapCellPosition = this.getLeftPosition(geographicMapInterfaceArray, layer);
-        if (geographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
-            final GeographicMapCellPosition possibleStepGeographicMapCellPosition = geographicMapInterfaceArray[0]!.getGeographicMapCellPositionFactory().getAt(geographicMapCellPosition.getColumn(), (geographicMapCellPosition.getRow() - 1).toInt());
+        if (!identical(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)) {
+            final GeographicMapCellPosition possibleStepGeographicMapCellPosition = geographicMapInterfaceArray[0]!.getGeographicMapCellPositionFactory().getAt(geographicMapCellPosition.getColumn(), jint(geographicMapCellPosition.getRow() - 1));
             this.geographicMapBehavior.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, possibleStepGeographicMapCellPosition);
             final bool hasSolidBlock = this.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray);
             final TopViewCharacterInterface topViewCharacterInterface = (((layer as dynamic) as TopViewCharacterInterface));
@@ -220,8 +220,8 @@ class GeographicMapTopViewMaskGameLayerBehavior extends GeographicMapTopViewLaye
     @override
     void right(covariant List<BasicGeographicMap?> geographicMapInterfaceArray, covariant List<GeographicMapCellType?> geographicMapCellTypeArray, covariant VelocityProperties velocityProperties, covariant AllBinaryLayer layer) {
         final GeographicMapCellPosition geographicMapCellPosition = this.getRightPosition(geographicMapInterfaceArray, layer);
-        if (geographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
-            final GeographicMapCellPosition possibleStepGeographicMapCellPosition = geographicMapInterfaceArray[0]!.getGeographicMapCellPositionFactory().getAt(geographicMapCellPosition.getColumn(), (geographicMapCellPosition.getRow() - 1).toInt());
+        if (!identical(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)) {
+            final GeographicMapCellPosition possibleStepGeographicMapCellPosition = geographicMapInterfaceArray[0]!.getGeographicMapCellPositionFactory().getAt(geographicMapCellPosition.getColumn(), jint(geographicMapCellPosition.getRow() - 1));
             this.geographicMapBehavior.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, possibleStepGeographicMapCellPosition);
             final bool hasSolidBlock = this.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray);
             final TopViewCharacterInterface topViewCharacterInterface = (((layer as dynamic) as TopViewCharacterInterface));

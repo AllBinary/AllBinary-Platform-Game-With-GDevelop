@@ -162,7 +162,7 @@ class GDGlobals extends ::JObject {
     
 
     function setMasterVolume_1(value) {
-        this.masterVolume = (::Math.max_2(0, ::Math.min_2(100, value))).tofloat();
+        this.masterVolume = ::Math.max_2(0, ::Math.min_2(100, value));
         foreach (channel in ::jforeach(this.soundChannels.values_0())) {
             channel.setVolume_1(channel.volume);
         }
@@ -222,14 +222,27 @@ class GDGlobals extends ::JObject {
     }
     
 
+    function removeChannels_2(channels, player) {
+        local matching = ::HashSet().jinit_HashSet_0();
+        foreach (index in ::jforeach(channels.keySet_0())) {
+            if ((channels.get_1(index).player == player)) {
+                matching.add_1(index);
+            }
+        }
+        foreach (index in ::jforeach(matching)) {
+            channels.remove_1(index);
+        }
+    }
+    
+
     function unloadAudio_1(sound) {
         this.loadedSounds.remove_1(sound);
         if ((sound.getPlayerP_0() == ::NoPlayer.staticGet_NO_PLAYER())) {
             return;
         }
         local player = sound.getPlayerP_0();
-        this.soundChannels.values_0().removeIf_1(::jlambda(this, function(channel) { return (channel.player == player); }));
-        this.musicChannels.values_0().removeIf_1(::jlambda(this, function(channel) { return (channel.player == player); }));
+        ::GDGlobals.removeChannels_2(this.soundChannels, player);
+        ::GDGlobals.removeChannels_2(this.musicChannels, player);
         this.songVolumes.remove_1(player);
         player.stop_0();
         player.deallocate_0();
@@ -312,7 +325,7 @@ class GDGlobals extends ::JObject {
         }
         local control = channel.player.getControl_1("RateControl");
         if (jinstanceof(control, "RateControl")) {
-            return ((control).getRate_0() / 100000.0);
+            return ((((control).getRate_0()).tofloat()).tofloat() / 100000.0);
         }
         return 1.0;
     }
@@ -321,7 +334,7 @@ class GDGlobals extends ::JObject {
     function applyPitch_2(player, pitch) {
         local control = player.getControl_1("RateControl");
         if (jinstanceof(control, "RateControl")) {
-            (control).setRate_1(jint(::Math.round_1(jint(::Math.max_2(0.5, ::Math.min_2(4, pitch)) * 100000))));
+            (control).setRate_1(jint(::Math.round_1((::Math.max_2(0.5, ::Math.min_2(4, pitch)) * 100000))));
         }
     }
     
@@ -381,7 +394,7 @@ class GDGlobals_Channel extends ::JObject {
             local distance = ::Math.sqrt_1((((dx * dx) + (dy * dy)) + (dz * dz)));
             local horizontal = ::Math.hypot_2(dx, dz);
             local pan = ((horizontal == 0.0) ? 0 : (dx / horizontal));
-            local level = (((volume * this.jouter.masterVolume) * this.jouter.soundShare) / (jint(10000 * ::Math.max_2(1, distance))));
+            local level = (((volume * this.jouter.masterVolume) * this.jouter.soundShare) / ((10000 * ::Math.max_2(1, distance))));
             local angle = ((((pan + 1.0)) * ::Math.staticGet_PI()) / (4.0).tofloat());
             this.player.setVolume_2(jint(::Math.round_1((level * ::Math.cos_1(angle)))), jint(::Math.round_1((level * ::Math.sin_1(angle)))));
         }

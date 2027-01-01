@@ -85,12 +85,16 @@ class Object;
         
 class NullGDGameLayerFactory: public GDGameLayerFactory {
 
-    private: static NullGDGameLayerFactory* NULL_GD_GAME_LAYER_FACTORY_owner();
-    public: static NullGDGameLayerFactory* NULL_GD_GAME_LAYER_FACTORY;
+    private: static JavaVar<NullGDGameLayerFactory*>& NULL_GD_GAME_LAYER_FACTORY_owner();
+    public: static /*final*/JavaFin<NullGDGameLayerFactory*> NULL_GD_GAME_LAYER_FACTORY;
 
+    public: using JavaTwoStep = void;
+    public: explicit NullGDGameLayerFactory(JavaBlank javaBlank);
+        
 private: NullGDGameLayerFactory();
+public: void javaConstruct();
 
-    public: GDGameLayer* create(GDObject* gdObject);
+    public: virtual GDGameLayer* create(GDObject* gdObject);
 
 
     public: using GDGameLayerFactory::create;

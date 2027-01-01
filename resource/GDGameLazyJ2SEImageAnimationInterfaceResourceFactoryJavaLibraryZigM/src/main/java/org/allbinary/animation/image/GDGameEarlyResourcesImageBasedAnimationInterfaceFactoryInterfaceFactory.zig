@@ -14,7 +14,8 @@
 // package org.allbinary.animation.image
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -39,37 +40,39 @@ pub const GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactor
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit1(name);
         return this;
     }
 
     pub fn jinit1(this: *Self, name: ?*String) void {
         _ = &this;
-        Inheritance.construct(&this.base, "create4", .{ name, Inheritance.call(StdUtil.getInstance().?, "createHashtable", .{  }), Inheritance.call(StdUtil.getInstance().?, "createHashtable", .{  }), Inheritance.call(StdUtil.getInstance().?, "createHashtable", .{  }) });
+        Inheritance.construct(&this.base, "create4", .{ name, (Inheritance.jx(((Inheritance.jx(StdUtil.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }).createHashtable()) orelse return), (Inheritance.jx(((Inheritance.jx(StdUtil.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }).createHashtable()) orelse return), (Inheritance.jx(((Inheritance.jx(StdUtil.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }).createHashtable()) orelse return) }); if (Inheritance.thrown()) return;
         Inheritance.bindOverrides(this);
     }
     
 
     // throws Exception
     pub fn init(self: *Self, level: i32) void {
-        _ = Inheritance.call(self, "initImageCache", .{ ImageCacheFactory.getInstance(), level });
+        _ = self.initImageCache((Inheritance.jx(ImageCacheFactory.getInstance()) orelse return), level);
     }
     
 
     // throws Exception
     pub fn initImageCache(self: *Self, imageCache: ?*ImageCache, level: i32) void {
         _ = imageCache;
-        if (Inheritance.call(self, "isInitialized", .{  })) {
+        if ((Inheritance.jx(self.base.isInitialized()) orelse return)) {
             return;
         }
-        _ = Inheritance.callSuper(&self.base, "init", .{ level });
+        _ = self.base.init(level);
     }
     
 
     pub fn isFeature(self: *Self) bool {
         _ = &self;
-        const features: ?*Features = Inheritance.upcast(?*Features, Features.getInstance());
-        if (Inheritance.call(features.?, "isFeature", .{ Inheritance.fieldPointer(GraphicsFeatureFactory.getInstance().?, "IMAGE_GRAPHICS").* }) and Inheritance.call(features.?, "isFeature", .{ Inheritance.fieldPointer(GraphicsFeatureFactory.getInstance().?, "IMAGE_TO_ARRAY_GRAPHICS").* }) and !Inheritance.call(features.?, "isDefault", .{ Inheritance.fieldPointer(OpenGLFeatureFactory.getInstance().?, "OPENGL").* })) {
+        const JReturn_4 = bool;
+        const features: ?*Features = Inheritance.upcast(?*Features, (Inheritance.jx(Features.getInstance()) orelse return Inheritance.none(JReturn_4)));
+        if ((((Inheritance.jx(jcall_N66427: { const jcall_N66427_jo = features; const jcall_N66427_ja = .{ JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(GraphicsFeatureFactory.getInstance()) orelse return Inheritance.none(JReturn_4)) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_4); }), "IMAGE_GRAPHICS").*) }; break :jcall_N66427 Inheritance.call((jcall_N66427_jo orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_4); }), "isFeature", jcall_N66427_ja); }) orelse return Inheritance.none(JReturn_4)) and (Inheritance.jx(jcall_N66487: { const jcall_N66487_jo = features; const jcall_N66487_ja = .{ JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(GraphicsFeatureFactory.getInstance()) orelse return Inheritance.none(JReturn_4)) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_4); }), "IMAGE_TO_ARRAY_GRAPHICS").*) }; break :jcall_N66487 Inheritance.call((jcall_N66487_jo orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_4); }), "isFeature", jcall_N66487_ja); }) orelse return Inheritance.none(JReturn_4))) and !(Inheritance.jx(jcall_N66554: { const jcall_N66554_jo = features; const jcall_N66554_ja = .{ JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(OpenGLFeatureFactory.getInstance()) orelse return Inheritance.none(JReturn_4)) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_4); }), "OPENGL").*) }; break :jcall_N66554 Inheritance.call((jcall_N66554_jo orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_4); }), "isDefault", jcall_N66554_ja); }) orelse return Inheritance.none(JReturn_4)))) {
             return true;
         } else {
             return false;
@@ -78,10 +81,11 @@ pub const GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactor
     
 
     pub fn isLoadingLevel(self: *Self, level: i32) bool {
-        if (level == Inheritance.call(Inheritance.fieldPointer(ResourceLoadingLevelFactory.getInstance().?, "LOAD_EARLY").*.?, "getLevel", .{  })) {
+        const JReturn_5 = bool;
+        if ((level == (Inheritance.jx((JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(ResourceLoadingLevelFactory.getInstance()) orelse return Inheritance.none(JReturn_5)) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_5); }), "LOAD_EARLY").*) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_5); }).getLevel()) orelse return Inheritance.none(JReturn_5)))) {
             return true;
         } else {
-            return Inheritance.callSuper(&self.base, "isLoadingLevel", .{ level });
+            return self.base.isLoadingLevel(level);
         }
     }
     

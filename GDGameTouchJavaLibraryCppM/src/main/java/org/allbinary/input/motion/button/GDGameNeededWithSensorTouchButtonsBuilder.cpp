@@ -27,23 +27,6 @@
         
         #include "org/allbinary/input/motion/button/GDGameNeededWithSensorTouchButtonsBuilder.h"
         
-#include <org/allbinary/canvas/GameStatisticsFactory.h>
-#include <org/allbinary/game/combat/damage/AnimationDamageFloaters.h>
-#include <org/allbinary/game/combat/damage/PtsDamageFloaters.h>
-#include <org/allbinary/util/ImmutableBasicArrayList.h>
-#include <org/allbinary/animation/image/BottomToTopImageAnimationFactory.h>
-#include <org/allbinary/animation/image/ImageAnimationFactory.h>
-#include <org/allbinary/animation/image/ImageRotationAnimationFactory.h>
-#include <org/allbinary/animation/image/LeftToRightImageAnimationFactory.h>
-#include <org/allbinary/animation/image/RightToLeftImageAnimationFactory.h>
-#include <org/allbinary/animation/image/sprite/AllBinarySpriteRotationAnimationFactory.h>
-#include <org/allbinary/animation/image/sprite/ColorCompositeSpriteIndexedAnimationFactory.h>
-#include <org/allbinary/animation/image/sprite/OneRowSpriteIndexedAnimationFactory.h>
-#include <org/allbinary/animation/image/sprite/SpriteIndexedAnimationFactory.h>
-#include <org/allbinary/animation/image/TopToBottomImageAnimationFactory.h>
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingletonDebug.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <cstdint>
             #include <memory>
@@ -134,96 +117,107 @@
 #endif
 
 
-GDGameNeededWithSensorTouchButtonsBuilder::GDGameNeededWithSensorTouchButtonsBuilder() : logUtil(LogUtil::getInstance()) {
+GDGameNeededWithSensorTouchButtonsBuilder::GDGameNeededWithSensorTouchButtonsBuilder() : GDGameNeededWithSensorTouchButtonsBuilder(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
+        
+auto GDGameNeededWithSensorTouchButtonsBuilder::javaConstruct() -> void {
+        (JavaTemps(), JavaSuper<BaseTouchInput>{this});
+        (JavaTemps(), this->javaFields());
+        }
+        
+GDGameNeededWithSensorTouchButtonsBuilder::GDGameNeededWithSensorTouchButtonsBuilder(JavaBlank javaBlank) : BaseTouchInput(javaBlank) {
+            (void) javaBlank;
+        }
+
         
     auto GDGameNeededWithSensorTouchButtonsBuilder::getList() -> BasicArrayList*{
 
         try {
-            this->logUtil->putF(this->commonStrings->START, this, this->commonStrings->CONSTRUCTOR);
+            (JavaTemps(), javaHere(this->logUtil)->putF(JavaTemps().keep(javaHere(this->commonStrings)->START), this, JavaTemps().keep(javaHere(this->commonStrings)->CONSTRUCTOR)));
     
 
-    BasicArrayList* list = new BasicArrayListD();;
+    JavaFin<BasicArrayList*> list = (JavaTemps(), javaFresh(JavaNew<BasicArrayListD>().get()));;
     
 
-    TouchButtonLocationHelper* touchButtonLocationHelper = new TouchButtonLocationHelper();;
+    JavaFin<TouchButtonLocationHelper*> touchButtonLocationHelper = (JavaTemps(), javaFresh(JavaNew<TouchButtonLocationHelper>().get()));;
     
 
-    BasicTouchButtonCellPositionFactory* basicTouchButtonCellPositionFactory = new BasicTouchButtonCellPositionFactory();;
+    JavaFin<BasicTouchButtonCellPositionFactory*> basicTouchButtonCellPositionFactory = (JavaTemps(), javaFresh(JavaNew<BasicTouchButtonCellPositionFactory>().get()));;
     
 
-    CommonButtons* commonButtons = CommonButtons::getInstance();;
+    JavaFin<CommonButtons*> commonButtons = (JavaTemps(), javaFresh(CommonButtons::getInstance()));;
     
 
-    Animation* animationInterface = NullAnimationFactory::getFactoryInstance()->getInstance(int32_t(0));;
+    JavaFin<Animation*> animationInterface = (JavaTemps(), javaFresh(javaHere(JavaTemps().keep(NullAnimationFactory::getFactoryInstance()))->getInstance(int32_t(0))));;
     
 
-    Animation* hintAnimationInterface = animationInterface;;
+    JavaFin<Animation*> hintAnimationInterface = animationInterface;;
     
 
-    BasicTouchInputFactory* basicTouchInputFactory = BasicTouchInputFactory::getInstance();;
+    JavaFin<BasicTouchInputFactory*> basicTouchInputFactory = (JavaTemps(), javaFresh(BasicTouchInputFactory::getInstance()));;
     
 
-    TouchButton* LEFT = new FullTouchButton(basicTouchInputFactory->LEFT, animationInterface, hintAnimationInterface, commonButtons->NORMAL_BUTTON, basicTouchButtonCellPositionFactory->BOTTOM_LEFT, touchButtonLocationHelper->getColumnsRemainderHalf(), touchButtonLocationHelper->getRowsRemainderHalf());;
+    JavaFin<TouchButton*> LEFT = (JavaTemps(), javaFresh(JavaNew<FullTouchButton>(JavaTemps().keep(basicTouchInputFactory->LEFT),javaOrdered( javaRaw(animationInterface)),javaOrdered( javaRaw(hintAnimationInterface)), JavaTemps().keep(commonButtons->NORMAL_BUTTON), JavaTemps().keep(basicTouchButtonCellPositionFactory->BOTTOM_LEFT), JavaTemps().keep(touchButtonLocationHelper->getColumnsRemainderHalf()), JavaTemps().keep(touchButtonLocationHelper->getRowsRemainderHalf())).get()));;
     
 
-    TouchButton* LEFT2 = new FullTouchButton(basicTouchInputFactory->LEFT, animationInterface, hintAnimationInterface, commonButtons->NORMAL_BUTTON, basicTouchButtonCellPositionFactory->BOTTOM_SECOND_FROM_LEFT, touchButtonLocationHelper->getColumnsRemainderHalf(), touchButtonLocationHelper->getRowsRemainderHalf());;
+    JavaFin<TouchButton*> LEFT2 = (JavaTemps(), javaFresh(JavaNew<FullTouchButton>(JavaTemps().keep(basicTouchInputFactory->LEFT),javaOrdered( javaRaw(animationInterface)),javaOrdered( javaRaw(hintAnimationInterface)), JavaTemps().keep(commonButtons->NORMAL_BUTTON), JavaTemps().keep(basicTouchButtonCellPositionFactory->BOTTOM_SECOND_FROM_LEFT), JavaTemps().keep(touchButtonLocationHelper->getColumnsRemainderHalf()), JavaTemps().keep(touchButtonLocationHelper->getRowsRemainderHalf())).get()));;
     
 
-    TouchButton* LEFT3 = new FullTouchButton(basicTouchInputFactory->LEFT, animationInterface, hintAnimationInterface, commonButtons->NORMAL_BUTTON, basicTouchButtonCellPositionFactory->SECOND_FROM_BOTTOM_LEFT, touchButtonLocationHelper->getColumnsRemainderHalf(), touchButtonLocationHelper->getRowsRemainderHalf());;
+    JavaFin<TouchButton*> LEFT3 = (JavaTemps(), javaFresh(JavaNew<FullTouchButton>(JavaTemps().keep(basicTouchInputFactory->LEFT),javaOrdered( javaRaw(animationInterface)),javaOrdered( javaRaw(hintAnimationInterface)), JavaTemps().keep(commonButtons->NORMAL_BUTTON), JavaTemps().keep(basicTouchButtonCellPositionFactory->SECOND_FROM_BOTTOM_LEFT), JavaTemps().keep(touchButtonLocationHelper->getColumnsRemainderHalf()), JavaTemps().keep(touchButtonLocationHelper->getRowsRemainderHalf())).get()));;
     
 
-    TouchButton* LEFT4 = new FullTouchButton(basicTouchInputFactory->LEFT, animationInterface, hintAnimationInterface, commonButtons->NORMAL_BUTTON, basicTouchButtonCellPositionFactory->SECOND_FROM_BOTTOM_SECOND_FROM_LEFT, touchButtonLocationHelper->getColumnsRemainderHalf(), touchButtonLocationHelper->getRowsRemainderHalf());;
+    JavaFin<TouchButton*> LEFT4 = (JavaTemps(), javaFresh(JavaNew<FullTouchButton>(JavaTemps().keep(basicTouchInputFactory->LEFT),javaOrdered( javaRaw(animationInterface)),javaOrdered( javaRaw(hintAnimationInterface)), JavaTemps().keep(commonButtons->NORMAL_BUTTON), JavaTemps().keep(basicTouchButtonCellPositionFactory->SECOND_FROM_BOTTOM_SECOND_FROM_LEFT), JavaTemps().keep(touchButtonLocationHelper->getColumnsRemainderHalf()), JavaTemps().keep(touchButtonLocationHelper->getRowsRemainderHalf())).get()));;
     
 
-    TouchButton* RIGHT = new FullTouchButton(basicTouchInputFactory->RIGHT, animationInterface, hintAnimationInterface, commonButtons->NORMAL_BUTTON, basicTouchButtonCellPositionFactory->BOTTOM_RIGHT, touchButtonLocationHelper->getColumnsRemainderHalf(), touchButtonLocationHelper->getRowsRemainderHalf());;
+    JavaFin<TouchButton*> RIGHT = (JavaTemps(), javaFresh(JavaNew<FullTouchButton>(JavaTemps().keep(basicTouchInputFactory->RIGHT),javaOrdered( javaRaw(animationInterface)),javaOrdered( javaRaw(hintAnimationInterface)), JavaTemps().keep(commonButtons->NORMAL_BUTTON), JavaTemps().keep(basicTouchButtonCellPositionFactory->BOTTOM_RIGHT), JavaTemps().keep(touchButtonLocationHelper->getColumnsRemainderHalf()), JavaTemps().keep(touchButtonLocationHelper->getRowsRemainderHalf())).get()));;
     
 
-    TouchButton* RIGHT2 = new FullTouchButton(basicTouchInputFactory->RIGHT, animationInterface, hintAnimationInterface, commonButtons->NORMAL_BUTTON, basicTouchButtonCellPositionFactory->BOTTOM_SECOND_FROM_RIGHT, touchButtonLocationHelper->getColumnsRemainderHalf(), touchButtonLocationHelper->getRowsRemainderHalf());;
+    JavaFin<TouchButton*> RIGHT2 = (JavaTemps(), javaFresh(JavaNew<FullTouchButton>(JavaTemps().keep(basicTouchInputFactory->RIGHT),javaOrdered( javaRaw(animationInterface)),javaOrdered( javaRaw(hintAnimationInterface)), JavaTemps().keep(commonButtons->NORMAL_BUTTON), JavaTemps().keep(basicTouchButtonCellPositionFactory->BOTTOM_SECOND_FROM_RIGHT), JavaTemps().keep(touchButtonLocationHelper->getColumnsRemainderHalf()), JavaTemps().keep(touchButtonLocationHelper->getRowsRemainderHalf())).get()));;
     
 
-    TouchButton* RIGHT3 = new FullTouchButton(basicTouchInputFactory->RIGHT, animationInterface, hintAnimationInterface, commonButtons->NORMAL_BUTTON, basicTouchButtonCellPositionFactory->SECOND_FROM_BOTTOM_RIGHT, touchButtonLocationHelper->getColumnsRemainderHalf(), touchButtonLocationHelper->getRowsRemainderHalf());;
+    JavaFin<TouchButton*> RIGHT3 = (JavaTemps(), javaFresh(JavaNew<FullTouchButton>(JavaTemps().keep(basicTouchInputFactory->RIGHT),javaOrdered( javaRaw(animationInterface)),javaOrdered( javaRaw(hintAnimationInterface)), JavaTemps().keep(commonButtons->NORMAL_BUTTON), JavaTemps().keep(basicTouchButtonCellPositionFactory->SECOND_FROM_BOTTOM_RIGHT), JavaTemps().keep(touchButtonLocationHelper->getColumnsRemainderHalf()), JavaTemps().keep(touchButtonLocationHelper->getRowsRemainderHalf())).get()));;
     
 
-    TouchButton* RIGHT4 = new FullTouchButton(basicTouchInputFactory->RIGHT, animationInterface, hintAnimationInterface, commonButtons->NORMAL_BUTTON, basicTouchButtonCellPositionFactory->SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT, touchButtonLocationHelper->getColumnsRemainderHalf(), touchButtonLocationHelper->getRowsRemainderHalf());;
+    JavaFin<TouchButton*> RIGHT4 = (JavaTemps(), javaFresh(JavaNew<FullTouchButton>(JavaTemps().keep(basicTouchInputFactory->RIGHT),javaOrdered( javaRaw(animationInterface)),javaOrdered( javaRaw(hintAnimationInterface)), JavaTemps().keep(commonButtons->NORMAL_BUTTON), JavaTemps().keep(basicTouchButtonCellPositionFactory->SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT), JavaTemps().keep(touchButtonLocationHelper->getColumnsRemainderHalf()), JavaTemps().keep(touchButtonLocationHelper->getRowsRemainderHalf())).get()));;
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->add(values...)) { if (auto* widget = dynamic_cast<ImmutableBasicArrayList*>(receiver)) return widget->ImmutableBasicArrayList::add(values...); return receiver->add(values...); }(list, LEFT));;
+(JavaTemps(), list->add(javaRaw(LEFT)));
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->add(values...)) { if (auto* widget = dynamic_cast<ImmutableBasicArrayList*>(receiver)) return widget->ImmutableBasicArrayList::add(values...); return receiver->add(values...); }(list, LEFT2));;
+(JavaTemps(), list->add(javaRaw(LEFT2)));
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->add(values...)) { if (auto* widget = dynamic_cast<ImmutableBasicArrayList*>(receiver)) return widget->ImmutableBasicArrayList::add(values...); return receiver->add(values...); }(list, LEFT3));;
+(JavaTemps(), list->add(javaRaw(LEFT3)));
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->add(values...)) { if (auto* widget = dynamic_cast<ImmutableBasicArrayList*>(receiver)) return widget->ImmutableBasicArrayList::add(values...); return receiver->add(values...); }(list, LEFT4));;
+(JavaTemps(), list->add(javaRaw(LEFT4)));
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->add(values...)) { if (auto* widget = dynamic_cast<ImmutableBasicArrayList*>(receiver)) return widget->ImmutableBasicArrayList::add(values...); return receiver->add(values...); }(list, RIGHT));;
+(JavaTemps(), list->add(javaRaw(RIGHT)));
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->add(values...)) { if (auto* widget = dynamic_cast<ImmutableBasicArrayList*>(receiver)) return widget->ImmutableBasicArrayList::add(values...); return receiver->add(values...); }(list, RIGHT2));;
+(JavaTemps(), list->add(javaRaw(RIGHT2)));
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->add(values...)) { if (auto* widget = dynamic_cast<ImmutableBasicArrayList*>(receiver)) return widget->ImmutableBasicArrayList::add(values...); return receiver->add(values...); }(list, RIGHT3));;
+(JavaTemps(), list->add(javaRaw(RIGHT3)));
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->add(values...)) { if (auto* widget = dynamic_cast<ImmutableBasicArrayList*>(receiver)) return widget->ImmutableBasicArrayList::add(values...); return receiver->add(values...); }(list, RIGHT4));;
+(JavaTemps(), list->add(javaRaw(RIGHT4)));
     
 
-                        if(basicTouchButtonCellPositionFactory->THIRD_FROM_BOTTOM_RIGHT != CellPositionFactory::getInstance()->NONE)
+                        if((JavaTemps(), basicTouchButtonCellPositionFactory->THIRD_FROM_BOTTOM_RIGHT != javaHere(JavaTemps().keep(CellPositionFactory::getInstance()))->NONE))
                         
                                     {
                                     
-    TouchButton* WEAPON = TouchButton::createButton(basicTouchInputFactory->SPECIAL_BUTTON_FIVE, TouchButtonGenericActionResource::getInstance(), commonButtons->NORMAL_BUTTON, basicTouchButtonCellPositionFactory->THIRD_FROM_BOTTOM_RIGHT, touchButtonLocationHelper->getColumnsRemainderHalf(), touchButtonLocationHelper->getRowsRemainderHalf());;
+    JavaFin<TouchButton*> WEAPON = (JavaTemps(), javaFresh(TouchButton::createButton(JavaTemps().keep(basicTouchInputFactory->SPECIAL_BUTTON_FIVE), JavaTemps().keep(TouchButtonGenericActionResource::getInstance()), JavaTemps().keep(commonButtons->NORMAL_BUTTON), JavaTemps().keep(basicTouchButtonCellPositionFactory->THIRD_FROM_BOTTOM_RIGHT), JavaTemps().keep(touchButtonLocationHelper->getColumnsRemainderHalf()), JavaTemps().keep(touchButtonLocationHelper->getRowsRemainderHalf()))));;
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->add(values...)) { if (auto* widget = dynamic_cast<ImmutableBasicArrayList*>(receiver)) return widget->ImmutableBasicArrayList::add(values...); return receiver->add(values...); }(list, WEAPON));;
+(JavaTemps(), list->add(javaRaw(WEAPON)));
     
 
                                     }
                                 
 
-    TouchButton* SPECIAL3 = TouchButton::createButton(basicTouchInputFactory->SPECIAL_BUTTON_SIX, TouchButtonGenericActionResource::getInstance(), commonButtons->NORMAL_BUTTON, basicTouchButtonCellPositionFactory->TOP_LEFT, touchButtonLocationHelper->getColumnsRemainderHalf(), touchButtonLocationHelper->getRowsRemainderHalf());;
+    JavaFin<TouchButton*> SPECIAL3 = (JavaTemps(), javaFresh(TouchButton::createButton(JavaTemps().keep(basicTouchInputFactory->SPECIAL_BUTTON_SIX), JavaTemps().keep(TouchButtonGenericActionResource::getInstance()), JavaTemps().keep(commonButtons->NORMAL_BUTTON), JavaTemps().keep(basicTouchButtonCellPositionFactory->TOP_LEFT), JavaTemps().keep(touchButtonLocationHelper->getColumnsRemainderHalf()), JavaTemps().keep(touchButtonLocationHelper->getRowsRemainderHalf()))));;
     
 
-    TouchButton* SPECIAL4 = TouchButton::createButton(basicTouchInputFactory->SPECIAL_BUTTON_SEVEN_TESTING_ONLY, TouchButtonGenericActionResource::getInstance(), commonButtons->NORMAL_BUTTON, basicTouchButtonCellPositionFactory->TOP_SECOND_FROM_LEFT, touchButtonLocationHelper->getColumnsRemainderHalf(), touchButtonLocationHelper->getRowsRemainderHalf());;
+    JavaFin<TouchButton*> SPECIAL4 = (JavaTemps(), javaFresh(TouchButton::createButton(JavaTemps().keep(basicTouchInputFactory->SPECIAL_BUTTON_SEVEN_TESTING_ONLY), JavaTemps().keep(TouchButtonGenericActionResource::getInstance()), JavaTemps().keep(commonButtons->NORMAL_BUTTON), JavaTemps().keep(basicTouchButtonCellPositionFactory->TOP_SECOND_FROM_LEFT), JavaTemps().keep(touchButtonLocationHelper->getColumnsRemainderHalf()), JavaTemps().keep(touchButtonLocationHelper->getRowsRemainderHalf()))));;
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->add(values...)) { if (auto* widget = dynamic_cast<ImmutableBasicArrayList*>(receiver)) return widget->ImmutableBasicArrayList::add(values...); return receiver->add(values...); }(list, SPECIAL3));;
+(JavaTemps(), list->add(javaRaw(SPECIAL3)));
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->add(values...)) { if (auto* widget = dynamic_cast<ImmutableBasicArrayList*>(receiver)) return widget->ImmutableBasicArrayList::add(values...); return receiver->add(values...); }(list, SPECIAL4));;
+(JavaTemps(), list->add(javaRaw(SPECIAL4)));
     
 
 
@@ -231,12 +225,12 @@ GDGameNeededWithSensorTouchButtonsBuilder::GDGameNeededWithSensorTouchButtonsBui
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return list;
+                        return JavaTemps().keep(list);
 
                 //: 
-} catch(Exception& e) 
-            {
-this->logUtil->put(this->commonStrings->EXCEPTION, this, this->commonStrings->GET_LIST, &e);
+} catch(Exception& e_javaThrown)
+            { const auto e_javaHeld = javaCaught(e_javaThrown); Exception& e = *e_javaHeld.get(); (void) e;
+(JavaTemps(), javaHere(this->logUtil)->put(JavaTemps().keep(javaHere(this->commonStrings)->EXCEPTION), this, JavaTemps().keep(javaHere(this->commonStrings)->GET_LIST), &e));
     
 
 
@@ -244,9 +238,15 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->commonStrings->GE
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return BasicArrayListUtil::getInstance()->getImmutableInstance();;
+                        return JavaTemps().keep(javaHere(JavaTemps().keep(BasicArrayListUtil::getInstance()))->getImmutableInstance());;
 }
 
+}
+
+
+    auto GDGameNeededWithSensorTouchButtonsBuilder::javaFields() -> void{
+(JavaTemps(), this->logUtil= javaFresh(LogUtil::getInstance()));
+    
 }
 
 

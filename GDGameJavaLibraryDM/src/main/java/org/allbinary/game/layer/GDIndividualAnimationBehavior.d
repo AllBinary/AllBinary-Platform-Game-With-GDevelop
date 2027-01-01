@@ -48,23 +48,54 @@ static synchronized void jclinit()
     }
     
 
+    static bool hasAnimationEnded(IndexedAnimation current)
+    {
+        if (!current.isLastFrame() || !((jcast!(IndexedAnimationBehavior)(current.getAnimationBehavior()) !is null))) {
+            return false;
+        }
+        IndexedAnimationBehavior behavior = jcast!(IndexedAnimationBehavior)(current.getAnimationBehavior());
+        return behavior.loopTotal >= 0 && behavior.elapsedTime >= behavior.frameDelayTime;
+    }
+    
+
     override void animate(GDObject gdObject, IndexedAnimation[] initIndexedAnimationInterfaceArray, long timeDelta)
     {
-        try {
-            IndexedAnimation indexedAnimation = initIndexedAnimationInterfaceArray[gdObject.animation];
-            IndexedAnimationBehavior indexedAnimationBehavior = jcast!(IndexedAnimationBehavior)(indexedAnimation.getAnimationBehavior());
-            if (indexedAnimationBehavior.loopTotal < 0 || !indexedAnimation.isLastFrame()) {
-                indexedAnimationBehavior.elapsedTime += timeDelta;
-                if (indexedAnimationBehavior.elapsedTime > (indexedAnimationBehavior.frameDelayTime / Math.abs(gdObject.timeScale))) {
-                    indexedAnimationBehavior.elapsedTime = 0L;
-                    if (gdObject.timeScale > 0.0f) {
-                        indexedAnimation.nextFrame();
-                    } else {
-                        indexedAnimation.previousFrame();
-                    }
-                }
+        try { try {
+            if (timeDelta <= 0L || gdObject.timeScale == 0.0f) {
+                return;
             }
-        } catch (JException e) {
+            IndexedAnimation indexedAnimation = initIndexedAnimationInterfaceArray[gdObject.animation];
+            int expected = gdObject.animationFrameCount();
+            if (expected > 0 && expected != indexedAnimation.getSize()) {
+                return;
+            }
+            IndexedAnimationBehavior timing = jcast!(IndexedAnimationBehavior)(indexedAnimation.getAnimationBehavior());
+            bool forward = gdObject.timeScale > 0.0f;
+            bool looping = timing.loopTotal < 0;
+            long delay = timing.frameDelayTime;
+            long scaledDelta = Math.round(timeDelta * Math.abs(cast(double) (gdObject.timeScale)));
+            long elapsed = Math.min(timing.elapsedTime, Long.MAX_VALUE - scaledDelta) + scaledDelta;
+            long steps = (delay > 0L ? jdiv(elapsed, delay) : 1);
+            timing.elapsedTime = (delay > 0L ? jrem(elapsed, delay) : 0);
+            int size = indexedAnimation.getSize();
+            if (looping && size > 0) {
+                jop!"%"(steps, size);
+            } else {
+                steps = Math.min(steps, Math.max(1, size));
+            }
+            while (steps > 0L) {
+                if (!looping && forward && indexedAnimation.isLastFrame()) {
+                    timing.elapsedTime = delay;
+                    break;
+                }
+                if (forward) {
+                    indexedAnimation.nextFrame();
+                } else {
+                    indexedAnimation.previousFrame();
+                }
+                steps--;
+            }
+        } catch (JRangeError jrange) { throw jindexException(jrange); } } catch (JException e) {
             CommonStrings commonStrings = CommonStrings.getInstance();
             this.logUtil.put(commonStrings.EXCEPTION, this, "animate", e);
         }

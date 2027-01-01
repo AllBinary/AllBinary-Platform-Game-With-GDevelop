@@ -4,26 +4,28 @@
 
 
 static TempGameLayerUtil* TempGameLayerUtil_instance;
+JAVA_REFS_OF(TempGameLayerUtil, nullptr, JAVA_FIELD_OFFSET(TempGameLayerUtil, gameLayerArray), -1);
 
 
 
+
+
+static void TempGameLayerUtil_staticInitBody(void) {
+    J_S(J_SET(TempGameLayerUtil_instance, J_X(TempGameLayerUtil_new())));
+}
 
 void TempGameLayerUtil_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
-    TempGameLayerUtil_instance = TempGameLayerUtil_new();
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.game.layer.special.TempGameLayerUtil", TempGameLayerUtil_staticInitBody);
 }
 
 void TempGameLayerUtil_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("TempGameLayerUtil", nullptr);
+    java_register_class_name("TempGameLayerUtil", "org.allbinary.game.layer.special.TempGameLayerUtil");
     java_register_method("TempGameLayerUtil", "<new>", (void*) TempGameLayerUtil_new);
     java_register_method("TempGameLayerUtil", "clear", (void*) TempGameLayerUtil_clear);
     java_register_method("TempGameLayerUtil", "clear()", (void*) TempGameLayerUtil_clear);
@@ -31,10 +33,11 @@ void TempGameLayerUtil_register(void) {
     java_register_method("TempGameLayerUtil", "clear2", (void*) TempGameLayerUtil_clear2);
     java_register_method("TempGameLayerUtil", "clear2()", (void*) TempGameLayerUtil_clear2);
     java_register_method("TempGameLayerUtil", "clear2@1", (void*) TempGameLayerUtil_clear2);
+    registered = true;
 }
 
 static void TempGameLayerUtil_initFields(TempGameLayerUtil* this) {
-    this->gameLayerArray = ((CollidableCompositeLayer**) java_array_new(sizeof(CollidableCompositeLayer*), 5));
+    J_S(J_SET(this->gameLayerArray, J_X(JAVA_ARRAY_NEW(CollidableCompositeLayer*, 5))));
 }
 
 void TempGameLayerUtil_init(TempGameLayerUtil* this) {
@@ -44,7 +47,7 @@ void TempGameLayerUtil_init(TempGameLayerUtil* this) {
 }
 
 TempGameLayerUtil* TempGameLayerUtil_new(void) {
-    TempGameLayerUtil* this = java_object_alloc(sizeof(TempGameLayerUtil), "TempGameLayerUtil");
+    TempGameLayerUtil* this = JAVA_NEW(TempGameLayerUtil);
     TempGameLayerUtil_init(this);
     return this;
 }
@@ -52,18 +55,18 @@ TempGameLayerUtil* TempGameLayerUtil_new(void) {
 
 TempGameLayerUtil* TempGameLayerUtil_getInstance(void) {
     TempGameLayerUtil_staticInit();
-        return (TempGameLayerUtil_staticInit(), TempGameLayerUtil_instance);
+        return J_X(J_LS(TempGameLayerUtil_staticInit(), TempGameLayerUtil_instance));
 }
 
 
 void TempGameLayerUtil_clear(TempGameLayerUtil* this) {
         for (int32_t index = 0; index < 5; index++) {
-            this->gameLayerArray[index] = nullptr;
+            J_S(J_SET((*JAVA_AT(J_F(this->gameLayerArray), index)), nullptr));
         }
 }
 
 
 void TempGameLayerUtil_clear2(TempGameLayerUtil* this) {
-        ((typeof(&TempGameLayerUtil_clear)) java_virtual_method(this, "clear", "clear()", (void*) &TempGameLayerUtil_clear))(this);
+        J_S(((typeof(&TempGameLayerUtil_clear)) java_virtual_method(this, "clear", "clear()", (void*) &TempGameLayerUtil_clear))(this));
 }
 

@@ -58,29 +58,37 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-GDStructure::GDStructure() {
+GDStructure::GDStructure() : GDStructure(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
-        auto GDStructure::instance_owner() -> GDStructure* { static std::unique_ptr<GDStructure> value(new GDStructure()); return value.get(); }
-GDStructure* GDStructure::instance = nullptr;
+        
+auto GDStructure::javaConstruct() -> void {
+        (JavaTemps(), this->javaFields());
+        }
+        
+GDStructure::GDStructure(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
 
-    auto GDStructure::getInstance() -> GDStructure* { return instance_owner(); }
+        auto GDStructure::instance_owner() -> JavaVar<GDStructure*>& { static JavaOnce<JavaVar<GDStructure*>> value; return value.get([](JavaVar<GDStructure*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDStructure>().get())); }); }
+/*final*/JavaFin<GDStructure*> GDStructure::instance = std::move(GDStructure::instance_owner());
+
+    auto GDStructure::getInstance() -> GDStructure* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 
 
     auto GDStructure::getJSONType() -> int32_t{
-
-
-
-                            throw RuntimeException();
-                    
+throw (JavaTemps(), RuntimeException());
 }
 
 
     auto GDStructure::toJSONAsString() -> std::string{
+throw (JavaTemps(), RuntimeException());
+}
 
 
-
-                            throw RuntimeException();
-                    
+    auto GDStructure::javaFields() -> void{
+this->Size=  -1;
+    
 }
 
 

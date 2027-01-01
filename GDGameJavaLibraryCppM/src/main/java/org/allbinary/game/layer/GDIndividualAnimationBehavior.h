@@ -37,6 +37,8 @@
         
             #include "java/lang/Math.h"
         
+            #include "java/lang/Long.h"
+        
 class IndexedAnimation;
 class IndexedAnimationBehavior;
 class GDObject;
@@ -67,16 +69,23 @@ class CommonStrings;
         
 class GDIndividualAnimationBehavior: public GDAnimationBehaviorBase {
 
-    private: static GDIndividualAnimationBehavior* instance_owner();
-    private: static GDIndividualAnimationBehavior* instance;
+    private: static JavaVar<GDIndividualAnimationBehavior*>& instance_owner();
+    private: static /*final*/JavaFin<GDIndividualAnimationBehavior*> instance;
 
     public: static GDIndividualAnimationBehavior* getInstance();
+
+    public: static bool hasAnimationEnded(IndexedAnimation* current);
 
 
             
     public: GDIndividualAnimationBehavior();
+    public: void javaConstruct();
         
-    public: void animate(GDObject* gdObject, std::vector<IndexedAnimation*> initIndexedAnimationInterfaceArray, int64_t timeDelta);
+    public: using JavaTwoStep = void;
+    public: explicit GDIndividualAnimationBehavior(JavaBlank javaBlank);
+        
+    public: virtual void animate(GDObject* gdObject, JavaArray<IndexedAnimation*> initIndexedAnimationInterfaceArray, int64_t timeDelta);
+    public: //array parameters by reference: temporaries
 
 
 };

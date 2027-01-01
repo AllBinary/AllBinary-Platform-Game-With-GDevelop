@@ -272,3 +272,4 @@ workingquirrel/j2me/media/graphics/geography/PathFindingNodeCostPerformantJavaLi
 workingquirrel/j2me/media/sound/MusicJ2MEJavaLibraryQuirrelM/src/main/java
 working_thirdpartyquirrel/graphics/map/dungeon/DungeonGeneratorJavaLibraryQuirrelM/src/main/java
 working_thirdpartyquirrel/graphics/map/TileMapGeneratorJavaLibraryQuirrelM/src/main/java
+working_thirdpartyquirrel/physics/jbox2d/jbox2d-libraryQuirrel/src/main/java

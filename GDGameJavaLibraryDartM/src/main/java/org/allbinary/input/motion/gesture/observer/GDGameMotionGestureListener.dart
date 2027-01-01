@@ -123,6 +123,9 @@ class GDGameMotionGestureListener implements MotionGestureEventListener {
         final int size = allBinaryGameLayerManager.getSize();
         late CollidableDestroyableDamageableLayer draggableGameLayer;
         for (int index = 0; index < size; index++) {
+            if (!((allBinaryGameLayerManager.getLayerAt(index) is CollidableDestroyableDamageableLayer))) {
+                continue;
+            }
             draggableGameLayer = jJavaCast<CollidableDestroyableDamageableLayer>(allBinaryGameLayerManager.getLayerAt(index));
             if (this.gameLayerDraggedList.size() == 0) {
                 if (draggableGameLayer.isDraggable) {
@@ -154,7 +157,7 @@ class GDGameMotionGestureListener implements MotionGestureEventListener {
             final StringMaker stringBuffer = StringMaker();
             stringBuffer.append(this.commonStrings.EXCEPTION_LABEL);
             stringBuffer.append(StringUtil.getInstance().toString1(ev.getMotionGesture()));
-            this.logUtil.put(stringBuffer.toString(), this, "release", e);
+            this.logUtil.put(jToString(stringBuffer), this, "release", e);
             }
         }
     }
@@ -164,9 +167,9 @@ class GDGameMotionGestureListener implements MotionGestureEventListener {
     void onMotionGestureEvent(covariant MotionGestureEvent ev) {
         try {
             final MotionGestureInput motionGestureInput = ev.getMotionGesture();
-            if (motionGestureInput == TouchMotionGestureFactory.getInstance().PRESSED) {
+            if (identical(motionGestureInput, TouchMotionGestureFactory.getInstance().PRESSED)) {
                 this.onPressedMotionGestureEvent(ev);
-            } else if (motionGestureInput == TouchMotionGestureFactory.getInstance().RELEASED) {
+            } else if (identical(motionGestureInput, TouchMotionGestureFactory.getInstance().RELEASED)) {
                 this.released(ev);
             }
         } catch (jraw, jtrace) { final dynamic jcaught = jCaughtThrowable(jraw, jtrace);
@@ -175,7 +178,7 @@ class GDGameMotionGestureListener implements MotionGestureEventListener {
             final StringMaker stringBuffer = StringMaker();
             stringBuffer.append(this.commonStrings.EXCEPTION_LABEL);
             stringBuffer.append(StringUtil.getInstance().toString1(ev.getMotionGesture()));
-            this.logUtil.put(stringBuffer.toString(), this, "onMotionGestureEvent", e);
+            this.logUtil.put(jToString(stringBuffer), this, "onMotionGestureEvent", e);
             }
         }
     }

@@ -27,8 +27,6 @@
         
         #include "org/allbinary/game/layer/GDAnimationBehaviorBaseFactory.h"
         
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <cstdint>
             #include <memory>
@@ -63,12 +61,21 @@
 #endif
 
 
-GDAnimationBehaviorBaseFactory::GDAnimationBehaviorBaseFactory() {
+GDAnimationBehaviorBaseFactory::GDAnimationBehaviorBaseFactory() : GDAnimationBehaviorBaseFactory(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
-        auto GDAnimationBehaviorBaseFactory::instance_owner() -> GDAnimationBehaviorBaseFactory* { static std::unique_ptr<GDAnimationBehaviorBaseFactory> value(new GDAnimationBehaviorBaseFactory()); return value.get(); }
-GDAnimationBehaviorBaseFactory* GDAnimationBehaviorBaseFactory::instance = nullptr;
+        
+auto GDAnimationBehaviorBaseFactory::javaConstruct() -> void {
+        }
+        
+GDAnimationBehaviorBaseFactory::GDAnimationBehaviorBaseFactory(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
 
-    auto GDAnimationBehaviorBaseFactory::getInstance() -> GDAnimationBehaviorBaseFactory* { return instance_owner(); }
+        auto GDAnimationBehaviorBaseFactory::instance_owner() -> JavaVar<GDAnimationBehaviorBaseFactory*>& { static JavaOnce<JavaVar<GDAnimationBehaviorBaseFactory*>> value; return value.get([](JavaVar<GDAnimationBehaviorBaseFactory*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDAnimationBehaviorBaseFactory>().get())); }); }
+/*final*/JavaFin<GDAnimationBehaviorBaseFactory*> GDAnimationBehaviorBaseFactory::instance = std::move(GDAnimationBehaviorBaseFactory::instance_owner());
+
+    auto GDAnimationBehaviorBaseFactory::getInstance() -> GDAnimationBehaviorBaseFactory* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 
 
     auto GDAnimationBehaviorBaseFactory::create() -> GDAnimationBehaviorBase*{
@@ -78,7 +85,7 @@ GDAnimationBehaviorBaseFactory* GDAnimationBehaviorBaseFactory::instance = nullp
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return GDAnimationBehaviorBase::getInstance();;
+                        return JavaTemps().keep(GDAnimationBehaviorBase::getInstance());;
 }
 
 

@@ -34,7 +34,7 @@
 class Graphics;
 class GDGameLayer;
 class GDObject;
-class GameTickDisplayInfoSingleton;
+class GDUtil;
 class BasicArrayList;
 
 
@@ -65,14 +65,24 @@ class DestroyOutsideBehavior: public GDBehavior {
 
             
     public: DestroyOutsideBehavior();
+    public: void javaConstruct();
         
-    private: GameTickDisplayInfoSingleton* gameTickDisplayInfoSingleton;
+    public: using JavaTwoStep = void;
+    public: explicit DestroyOutsideBehavior(JavaBlank javaBlank);
+        
+    private: /*final*/JavaFin<GDUtil*> gdUtil = {};
 
-    public: bool process(BasicArrayList* gameLayerList, int32_t index, Graphics* graphics);
+    public: virtual bool process(BasicArrayList* gameLayerList, int32_t index, Graphics* graphics);
 
-    public: int32_t SceneWindowWidth();
+    public: virtual bool process(BasicArrayList* gameLayerList, int32_t index, Graphics* graphics, double border);
 
-    public: int32_t SceneWindowHeight();
+    public: virtual bool process(BasicArrayList* gameLayerList, int32_t index, Graphics* graphics, double border, int32_t sceneWidth, int32_t sceneHeight);
+
+    public: virtual int32_t SceneWindowWidth();
+
+    public: virtual int32_t SceneWindowHeight();
+
+    private: void javaFields();
 
 
 };
@@ -94,8 +104,8 @@ class DestroyOutsideBehavior: public GDBehavior {
 #if __has_include(<org/allbinary/game/layout/GDObject.h>)
 #include <org/allbinary/game/layout/GDObject.h>
 #endif
-#if __has_include(<org/allbinary/graphics/displayable/GameTickDisplayInfoSingleton.h>)
-#include <org/allbinary/graphics/displayable/GameTickDisplayInfoSingleton.h>
+#if __has_include(<org/allbinary/game/layout/GDUtil.h>)
+#include <org/allbinary/game/layout/GDUtil.h>
 #endif
 #if __has_include(<org/allbinary/util/BasicArrayList.h>)
 #include <org/allbinary/util/BasicArrayList.h>

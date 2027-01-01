@@ -77,22 +77,34 @@ class GDBehaviorUtil
             : public virtual Object
              {
 
-    private: static GDBehaviorUtil* instance_owner();
-    private: static GDBehaviorUtil* instance;
+    private: static JavaVar<GDBehaviorUtil*>& instance_owner();
+    private: static /*final*/JavaFin<GDBehaviorUtil*> instance;
 
     public: static GDBehaviorUtil* getInstance();
 
 
             
     public: GDBehaviorUtil();
+    public: void javaConstruct();
         
-    public: const int32_t PATHFINDING_BEHAVIOR_INDEX = 0;
+    public: using JavaTwoStep = void;
+    public: explicit GDBehaviorUtil(JavaBlank javaBlank);
+        
+    public: const /*final*/int32_t PATHFINDING_BEHAVIOR_INDEX = 0;
 
-    public: const int32_t DRAGGABLE_BEHAVIOR_INDEX = 1;
+    public: const /*final*/int32_t DRAGGABLE_BEHAVIOR_INDEX = 1;
 
-    public: const int32_t MAX;
+    public: const /*final*/int32_t PHYSICS2_BEHAVIOR_INDEX = 2;
 
-    public: GDBehavior* getInstance(int32_t index);
+    public: /*final*/int32_t TOPDOWNMOVEMENT_BEHAVIOR_INDEX = {};
+
+    public: /*final*/int32_t SPRITEPROJECTION_BEHAVIOR_INDEX = {};
+
+    public: /*final*/int32_t MAX = {};
+
+    public: virtual GDBehavior* getInstance(int32_t index);
+
+    private: void javaFields();
 
 };
 

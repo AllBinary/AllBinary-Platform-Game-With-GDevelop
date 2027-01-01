@@ -47,6 +47,7 @@ struct PlayerInput {
     BasicArrayList* keyEventList;
     BasicArrayList* removalKeyEventList;
 };
+extern const JavaRefs PlayerInput_refs;
 
 
 PlayerInput* PlayerInput_new(BasicArrayList* keyEventList, BasicArrayList* removalKeyEventList, BasicArrayList* gameKeyEventList, BasicArrayList* removalGameKeyEventList, int32_t playerInputId);

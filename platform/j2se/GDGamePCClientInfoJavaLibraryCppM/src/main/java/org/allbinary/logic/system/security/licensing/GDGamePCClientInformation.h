@@ -59,12 +59,16 @@ class GDGameSoftwareInfo;
         
 class GDGamePCClientInformation: public AbeClientInformation {
 
-    private: static GDGamePCClientInformation* instance_owner();
-    /*protected*/ public: static GDGamePCClientInformation* instance;
+    private: static JavaVar<GDGamePCClientInformation*>& instance_owner();
+    /*protected*/ public: static /*final*/JavaFin<GDGamePCClientInformation*> instance;
 
-    private: static inline const std::string PC_DESC = "PC";
+    private: static inline const /*final*/std::string PC_DESC = "PC";
 
+    public: using JavaTwoStep = void;
+    public: explicit GDGamePCClientInformation(JavaBlank javaBlank);
+        
 public: GDGamePCClientInformation();
+public: void javaConstruct();
 
 
 };

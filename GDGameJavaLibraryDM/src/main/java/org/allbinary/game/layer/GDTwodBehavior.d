@@ -27,8 +27,8 @@ class GDTwodBehavior : JObjectBase
     alias GDObject = org_allbinary_game_layout_GDObject.GDObject;
     alias GDAnimationBehaviorBase = org_allbinary_game_layer_GDAnimationBehaviorBase.GDAnimationBehaviorBase;
     alias GDGameLayer = org_allbinary_game_layer_GDGameLayer.GDGameLayer;
-    private GDAnimationBehaviorBase animationBehavior;
-    private float rotationRemainder = 0;
+    private GDAnimationBehaviorBase animationBehavior; alias animationBehavior_jfield = animationBehavior;
+    private float rotationRemainder = 0; alias rotationRemainder_jfield = rotationRemainder;
     
 
     this(GDAnimationBehaviorBase animationBehavior)
@@ -66,7 +66,7 @@ class GDTwodBehavior : JObjectBase
             gdObject.setAngle(cast(short) (adjustedAngle2));
             gdObject.angleP = cast(short) (adjustedAngle2);
             this.getAnimationBehavior().setRotation(gameLayer, angleAdjustment);
-            this.rotationRemainder -= cast(float) (angleAdjustment);
+            this.rotationRemainder -= angleAdjustment;
         } else {
         }
     }

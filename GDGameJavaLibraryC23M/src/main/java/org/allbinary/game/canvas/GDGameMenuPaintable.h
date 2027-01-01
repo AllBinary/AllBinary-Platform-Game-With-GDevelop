@@ -41,6 +41,7 @@ typedef struct GDGameMenuPaintable GDGameMenuPaintable;
 struct GDGameMenuPaintable {
     GameScrollMenuPaintable base;
 };
+extern const JavaRefs GDGameMenuPaintable_refs;
 
 
 GDGameMenuPaintable* GDGameMenuPaintable_new(Paintable* paintable);

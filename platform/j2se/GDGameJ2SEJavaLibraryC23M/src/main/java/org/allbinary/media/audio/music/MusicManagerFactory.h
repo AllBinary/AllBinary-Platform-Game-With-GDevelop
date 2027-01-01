@@ -37,10 +37,13 @@ typedef struct MusicManagerFactory MusicManagerFactory;
 struct MusicManagerFactory {
     char unused;
 };
+extern const JavaRefs MusicManagerFactory_refs;
 
 
 MusicManagerFactory* MusicManagerFactory_new(void);
 void MusicManagerFactory_init(MusicManagerFactory* this);
+#define MusicManagerFactory_new0 MusicManagerFactory_new
+#define MusicManagerFactory_init0 MusicManagerFactory_init
 
 MusicManager* MusicManagerFactory_createMusicManager(BasicArrayList* list);
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.

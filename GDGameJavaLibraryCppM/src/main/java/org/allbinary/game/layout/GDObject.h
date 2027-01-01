@@ -37,10 +37,19 @@
         
             #include "java/lang/RuntimeException.h"
         
+            #include "java/lang/IllegalArgumentException.h"
+        
+            #include "java/lang/System.h"
+        
+            #include "java/lang/Math.h"
+        
+            #include "java/lang/Double.h"
+        
 class Graphics;
 
 class Features;
 class GDGameLayer;
+class GDWorldImage;
 class GDBehavior;
 class GDBehaviorUtil;
 class GPoint;
@@ -83,20 +92,30 @@ class GDInitialVariables;
 #else
 class BaseOffsetBehavior;
 #endif
+#if !__has_include("org/allbinary/game/layout/GDVideoTimeline.h") && __has_include("GDVideoTimeline.h")
+#include "GDVideoTimeline.h"
+#else
+class GDVideoTimeline;
+#endif
+#if !__has_include("org/allbinary/game/layout/GDTurret.h") && __has_include("GDTurret.h")
+#include "GDTurret.h"
+#else
+class GDTurret;
+#endif
 #if !__has_include("org/allbinary/game/layout/OffsetBehavior.h") && __has_include("OffsetBehavior.h")
 #include "OffsetBehavior.h"
 #else
 class OffsetBehavior;
 #endif
-#if !__has_include("org/allbinary/game/layout/GDConfig.h") && __has_include("GDConfig.h")
-#include "GDConfig.h"
-#else
-class GDConfig;
-#endif
 #if !__has_include("org/allbinary/game/layout/GDObjectStrings.h") && __has_include("GDObjectStrings.h")
 #include "GDObjectStrings.h"
 #else
 class GDObjectStrings;
+#endif
+#if !__has_include("org/allbinary/game/layout/GDConfig.h") && __has_include("GDConfig.h")
+#include "GDConfig.h"
+#else
+class GDConfig;
 #endif
 
                                 
@@ -107,141 +126,249 @@ class GDObject
             : public virtual Object
              {
 
-    /*protected*/ public: LogUtil* logUtil;
+    public: static /*final*/JavaFin<JavaArray<GDWorldImage*>> NO_SHARED_FRAME;
 
-    private: NoDecimalTrigTable* noDecimalTrigTable;
+    private: static /*final*/JavaFin<JavaArray<GDTurret*>> NO_TURRETS;
 
-    public: GDInitialVariables* initialVariables;
+    private: static /*final*/JavaFin<JavaArray<JavaArray<double>>> NO_PARTS;
 
-    public: std::string name = {};
+    private: static /*final*/JavaFin<JavaArray<JavaArray<JavaArray<double>>>> NO_ANIMATION_PARTS;
 
-    public: std::string type = {};
+    public: using JavaTwoStep = void;
+    public: explicit GDObject(JavaBlank javaBlank);
+        
+    /*protected*/ public: /*final*/JavaFin<LogUtil*> logUtil = {};
 
-    public: std::vector<GDBehavior*> behaviorArray;
+    private: /*final*/JavaFin<NoDecimalTrigTable*> noDecimalTrigTable = {};
 
-    public: std::vector<bool> isBehaviorEnabledArray;
+    public: JavaVar<GDInitialVariables*> initialVariables = {};
 
-    public: std::vector<bool> hasBehaviorArray;
+    public: /*final*/std::string name = {};
 
-    private: BaseOffsetBehavior* offsetBehavior = {};
+    public: /*final*/std::string type = {};
 
-    public: int32_t xP= 0;
+    public: /*final*/JavaFin<JavaArray<GDBehavior*>> behaviorArray = {};
 
-    public: int32_t yP= 0;
+    public: /*final*/JavaFin<JavaArray<bool>> isBehaviorEnabledArray = {};
 
-    public: int32_t zOrder= 0;
+    public: /*final*/JavaFin<JavaArray<bool>> hasBehaviorArray = {};
 
-    public: float rotationP= 0.0;
+    private: /*final*/JavaFin<BaseOffsetBehavior*> offsetBehavior = {};
 
-    public: float rotationZP= 0.0;
+    public: int32_t xP = {};
 
-    public: int16_t angleP= 0;
+    public: int32_t yP = {};
 
-    public: int32_t movement_angle= 0;
+    public: int32_t zOrder = {};
 
-    public: float scaleX = 1.0;
+    public: int32_t placementDepthBase = {};
 
-    public: float scaleY = 1.0;
+    public: std::string gdLayerName = {};
 
-    public: float initScaleX = 1.0;
+    public: JavaArray<GDWorldImage*> sharedFrame = {};
 
-    public: float initScaleY = 1.0;
+    public: float rotationP = {};
 
-    public: float customScale = 1.0;
+    public: float rotationZP = {};
 
-    public: int32_t animation= 0;
+    public: int16_t angleP = {};
 
-    public: float timeScale = 1.0;
+    public: int32_t movement_angle = {};
 
-    public: float opacity = 255;
+    public: float scaleX = {};
 
-    public: BasicColor* basicColor;
+    public: float scaleY = {};
 
-    public: int32_t widthAtInitialScale= 0;
+    public: float initScaleX = {};
 
-    public: int32_t heightAtInitialScale= 0;
+    public: float initScaleY = {};
 
-    public: int32_t width= 0;
+    public: float customScale = {};
 
-    public: int32_t height= 0;
+    public: double maskAnchorX = {};
 
-    private: int32_t halfWidth= 0;
+    public: double maskAnchorY = {};
 
-    private: int32_t halfHeight= 0;
+    public: int32_t animation = {};
 
-    public: bool updateSinceSetAngle= false;
+    public: JavaVar<GDVideoTimeline*> video = {};
 
-    public: int32_t forceAngle = 0;
+    private: JavaArray<GDTurret*> turrets = {};
+
+    public: virtual void configureTurret(std::string name, double minimum, double maximum, double speedMax, double acceleration, double deceleration, bool rotate);
+
+    public: virtual GDTurret* turret(std::string name);
+
+    public: virtual void configureClip(int32_t frames, int32_t strip, double rate, bool loop, double volume);
+
+    public: float timeScale = {};
+
+    public: float animationMixingDuration = {};
+
+    public: float opacity = {};
+
+    public: JavaVar<BasicColor*> basicColor = {};
+
+    public: int32_t widthAtInitialScale = {};
+
+    public: int32_t heightAtInitialScale = {};
+
+    public: int32_t width = {};
+
+    public: int32_t height = {};
+
+    private: int32_t halfWidth = {};
+
+    private: int32_t halfHeight = {};
+
+    public: bool updateSinceSetAngle = {};
+
+    public: int32_t forceAngle = {};
 
 public: GDObject(int32_t width, int32_t height, std::string name, std::string type);
+public: void javaConstruct(int32_t width, int32_t height, std::string name, std::string type);
 
-    public: void set(std::string unknown, int32_t x, int32_t y, int32_t zOrder);
+    public: virtual void set(std::string unknown, double x, double y, int32_t zOrder);
 
-    public: void updateScale(float scaleX, float scaleY);
+    public: virtual void set(std::string unknown, int32_t x, int32_t y, int32_t zOrder);
 
-    public: void updateSize(int32_t width, int32_t height);
+    public: virtual void updateScale(float scaleX, float scaleY);
 
-    public: int32_t ForceAngle();
+    public: virtual void updateSize(int32_t width, int32_t height);
 
-    public: std::string getAnimationFromIndex(int32_t index);
+    public: virtual bool hasEffect(std::string name);
 
-    public: std::string getAnimation(std::string animationName);
+    public: virtual bool usesMultipleDirections();
 
-    public: bool setAnimation(std::string animationName);
+    public: virtual int32_t Direction();
 
-    public: int32_t Width(Graphics* graphicsCanBeNull);
+    public: virtual int32_t Animation();
 
-    public: int32_t Height(Graphics* graphicsCanBeNull);
+    public: virtual int32_t directionOrAngle();
 
-    public: void setX(double x);
+    public: virtual int32_t ForceAngle();
 
-    public: void setX(int32_t x);
+    public: virtual int32_t animationFrameCount();
 
-    public: void setY(double y);
+    public: virtual bool setAnimationByIndex(int32_t index);
 
-    public: void setY(int32_t y);
+    public: virtual std::string getAnimationFromIndex(int32_t index);
 
-    public: int32_t X();
+    public: virtual std::string getAnimation(std::string animationName);
 
-    public: int32_t Y();
+    public: virtual bool setAnimation(std::string animationName);
 
-    public: int32_t X2();
+    public: virtual int32_t Width(Graphics* graphicsCanBeNull);
 
-    public: int32_t Y2();
+    public: virtual int32_t Height(Graphics* graphicsCanBeNull);
 
-    private: const float offsetX;
+    private: double remainderX = {};
 
-    private: const float offsetY = 1.00;
+    public: virtual void addX(double change);
 
-    public: int32_t PointX(GPoint* point);
+    public: virtual void setX(double x);
 
-    public: int32_t PointY(GPoint* point);
+    public: virtual void setX(int32_t x);
 
-    public: void setAngle(int16_t angle);
+    private: double remainderY = {};
 
-    public: void setAngle(int16_t angle, GDGameLayer* gameLayer);
+    public: virtual void addY(double change);
 
-    public: int16_t Angle(GDGameLayer* gameLayer);
+    public: virtual void setY(double y);
 
-    public: int16_t Angle();
+    public: virtual void setY(int32_t y);
 
-    public: int32_t Variable(int32_t value);
+    public: virtual int32_t X();
 
-    public: float Variable(float value);
+    public: virtual int32_t Y();
 
-    public: int32_t VariableChildCount(std::vector<int32_t> array);
+    public: virtual int32_t AngleToObject(GDObject* other);
 
-    public: int32_t VariableChildCount(std::vector<std::string> array);
+    public: virtual int32_t AngleToPosition(int32_t x, int32_t y);
 
-    public: std::string ObjectName();
+    public: virtual int32_t BoundingBoxLeft();
 
-    public: void reset();
+    public: virtual int32_t BoundingBoxBottom();
 
-    public: GDBehavior* getBehavior(int32_t index);
+    public: virtual int32_t BoundingBoxTop();
 
-    public: std::string toShortString();
+    public: virtual double XFromAngleAndDistance(double degrees, double distance);
 
-    public: std::string toString();
+    public: virtual double YFromAngleAndDistance(double degrees, double distance);
+
+    public: virtual int32_t BoundingBoxCenterX();
+
+    public: virtual int32_t BoundingBoxCenterY();
+
+    public: virtual int32_t BoundingBoxRight();
+
+    public: virtual float ScaleX();
+
+    public: virtual float ScaleY();
+
+    public: JavaArray<JavaArray<double>> centeredParts = {};
+
+    public: JavaArray<JavaArray<JavaArray<double>>> animationParts = {};
+
+    public: bool orbitSurface = {};
+
+    public: double boxOriginX = {};
+
+    public: double boxOriginY = {};
+
+    public: JavaArray<JavaArray<double>> collisionParts();
+
+    public: virtual bool intersectsCenteredParts(GDObject* box);
+
+    private: bool centerAtOrigin = {};
+
+    public: virtual void rotateAboutOrigin(double originX, double originY);
+
+    public: virtual int32_t CenterX();
+
+    public: virtual int32_t CenterY();
+
+    public: virtual int32_t X2();
+
+    public: virtual int32_t Y2();
+
+    private: /*final*/float offsetX = {};
+
+    private: const /*final*/float offsetY = 1.00f;
+
+    public: virtual int32_t PointX(GPoint* point);
+
+    public: virtual int32_t PointY(GPoint* point);
+
+    public: virtual void setAngle(int16_t angle);
+
+    public: virtual void setAngle(int16_t angle, GDGameLayer* gameLayer);
+
+    public: virtual int16_t Angle(GDGameLayer* gameLayer);
+
+    public: virtual int16_t Angle();
+
+    public: virtual int32_t Variable(int32_t value);
+
+    public: virtual float Variable(float value);
+
+    public: virtual int32_t VariableChildCount(JavaArray<int32_t> array);
+    public: //array parameters by reference: temporaries
+
+    public: virtual int32_t VariableChildCount(JavaArray<std::string> array);
+    public: //array parameters by reference: temporaries
+
+    public: virtual std::string ObjectName();
+
+    public: virtual void reset();
+
+    public: virtual GDBehavior* getBehavior(int32_t index);
+
+    public: virtual std::string toShortString();
+
+    public: virtual std::string toString();
+
+    private: void javaFields();
 
 };
 
@@ -262,6 +389,9 @@ public: GDObject(int32_t width, int32_t height, std::string name, std::string ty
 #endif
 #if __has_include(<org/allbinary/game/layer/GDGameLayer.h>)
 #include <org/allbinary/game/layer/GDGameLayer.h>
+#endif
+#if __has_include(<org/allbinary/game/layer/GDWorldImage.h>)
+#include <org/allbinary/game/layer/GDWorldImage.h>
 #endif
 #if __has_include(<org/allbinary/game/layer/behavior/GDBehavior.h>)
 #include <org/allbinary/game/layer/behavior/GDBehavior.h>
@@ -311,14 +441,20 @@ public: GDObject(int32_t width, int32_t height, std::string name, std::string ty
 #if __has_include("org/allbinary/game/layout/BaseOffsetBehavior.h")
 #include "org/allbinary/game/layout/BaseOffsetBehavior.h"
 #endif
+#if __has_include("org/allbinary/game/layout/GDVideoTimeline.h")
+#include "org/allbinary/game/layout/GDVideoTimeline.h"
+#endif
+#if __has_include("org/allbinary/game/layout/GDTurret.h")
+#include "org/allbinary/game/layout/GDTurret.h"
+#endif
 #if __has_include("org/allbinary/game/layout/OffsetBehavior.h")
 #include "org/allbinary/game/layout/OffsetBehavior.h"
 #endif
-#if __has_include("org/allbinary/game/layout/GDConfig.h")
-#include "org/allbinary/game/layout/GDConfig.h"
-#endif
 #if __has_include("org/allbinary/game/layout/GDObjectStrings.h")
 #include "org/allbinary/game/layout/GDObjectStrings.h"
+#endif
+#if __has_include("org/allbinary/game/layout/GDConfig.h")
+#include "org/allbinary/game/layout/GDConfig.h"
 #endif
 
         #endif

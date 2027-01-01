@@ -592,25 +592,25 @@
                 (block jcontinue
             (setf _end _first)
             (setf _space (JR.i32 (- 1)))
-            (block jbreak (loop while (and (< _end (length _text)) (not (eq (JR.charAt _text _end) 10))) do
+            (block jbreak (loop while (and (< _end (length _text)) (/= (JR.charAt _text _end) 10)) do
                     (block jcontinue
                 (if (and (> _end _first) (> (jm_stringWidth_1 _font (JR.substring _text _first (JR.i32 (+ _end 1)))) _width))
                     (progn
                     (return-from jbreak)))
-                (if (eq (JR.charAt _text _end) (char-code #\ ))
+                (if (= (JR.charAt _text _end) (char-code #\ ))
                     (progn
                     (setf _space _end)))
                 (setf _end (JR.i32 (+ _end 1))))))
-            (if (and (and (< _end (length _text)) (not (eq (JR.charAt _text _end) 10))) (> _space _first))
+            (if (and (and (< _end (length _text)) (/= (JR.charAt _text _end) 10)) (> _space _first))
                 (progn
                 (setf _end _space)))
             (jm_add_1 (JR.lexicalField this 'f_starts) _first)
             (jm_add_1 (JR.lexicalField this 'f_ends) _end)
             (setf _first _end)
-            (block jbreak (loop while (and (< _first (length _text)) (eq (JR.charAt _text _first) (char-code #\ ))) do
+            (block jbreak (loop while (and (< _first (length _text)) (= (JR.charAt _text _first) (char-code #\ ))) do
                     (block jcontinue
                 (setf _first (JR.i32 (+ _first 1))))))
-            (if (and (< _first (length _text)) (eq (JR.charAt _text _first) 10))
+            (if (and (< _first (length _text)) (= (JR.charAt _text _first) 10))
                 (progn
                 (setf _first (JR.i32 (+ _first 1)))))))))))
 

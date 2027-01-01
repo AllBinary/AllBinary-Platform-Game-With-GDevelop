@@ -96,21 +96,27 @@ type GDGameMotionGestureListener =
     
     abstract onPressedMotionGestureEvent : ev: MotionGestureEvent -> unit
     default this.onPressedMotionGestureEvent(ev: MotionGestureEvent) : unit =
+        let mutable jflow = 0
         let mutable abToGBUtil : ABToGBUtil = ABToGBUtil.getInstance()
         let mutable allBinaryGameLayerManager : AllBinaryGameLayerManager = abToGBUtil.allBinaryGameLayerManager
         let mutable point : GPoint = ev.getCurrentPoint()
         let mutable size : int = allBinaryGameLayerManager.getSize()
         let mutable draggableGameLayer : CollidableDestroyableDamageableLayer = null
         let mutable index : int = 0
-        while index < size do
-            draggableGameLayer <- (box (allBinaryGameLayerManager.getLayerAt(index)) :?> CollidableDestroyableDamageableLayer)
-            if this.gameLayerDraggedList.size() = 0 then
-                if draggableGameLayer.isDraggable then
-                    if this.rectangleCollisionUtil.isInside(draggableGameLayer.getXP(), draggableGameLayer.getYP(), draggableGameLayer.getX2(), draggableGameLayer.getY2(), point.getX(), point.getY()) then
-                        draggableGameLayer.isDropped <- false
-                        draggableGameLayer.isDragged <- true
-                        ignore (this.gameLayerDraggedList.add(draggableGameLayer))
-            index <- index + 1
+        while jflow = 0 && (index < size) do
+            if not (((box (allBinaryGameLayerManager.getLayerAt(index)) :? CollidableDestroyableDamageableLayer))) then
+                jflow <- 200001
+            if jflow = 0 then
+                draggableGameLayer <- (box (allBinaryGameLayerManager.getLayerAt(index)) :?> CollidableDestroyableDamageableLayer)
+                if this.gameLayerDraggedList.size() = 0 then
+                    if draggableGameLayer.isDraggable then
+                        if this.rectangleCollisionUtil.isInside(draggableGameLayer.getXP(), draggableGameLayer.getYP(), draggableGameLayer.getX2(), draggableGameLayer.getY2(), point.getX(), point.getY()) then
+                            draggableGameLayer.isDropped <- false
+                            draggableGameLayer.isDragged <- true
+                            ignore (this.gameLayerDraggedList.add(draggableGameLayer))
+            if jflow = 200001 then jflow <- 0
+            if jflow = 0 then index <- index + 1
+        if jflow = 100001 then jflow <- 0
     
     abstract released : ev: MotionGestureEvent -> unit
     default this.released(ev: MotionGestureEvent) : unit =

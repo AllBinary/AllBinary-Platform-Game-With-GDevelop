@@ -46,7 +46,9 @@ import { JSONObject } from '../../../../../org/json/JSONObject.js';
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { GDBitmapFontResource } from './GDBitmapFontResource.js';
+        import { GDResource } from './GDResource.js';
+//sameFolderImports - not GWT import - same folder const GDResource
+import { GDBitmapFontResource } from './GDBitmapFontResource.js';
 //sameFolderImports - not GWT import - same folder const GDBitmapFontResource
 import { GDJsonResource } from './GDJsonResource.js';
 //sameFolderImports - not GWT import - same folder const GDJsonResource
@@ -58,8 +60,8 @@ import { GDAudioResource } from './GDAudioResource.js';
 //sameFolderImports - not GWT import - same folder const GDAudioResource
 import { GDImageResource } from './GDImageResource.js';
 //sameFolderImports - not GWT import - same folder const GDImageResource
-import { GDResource } from './GDResource.js';
-//sameFolderImports - not GWT import - same folder const GDResource
+
+function jr$scmp(a: any, b: any): number { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) { const c = a.charCodeAt(i) - b.charCodeAt(i); if (c !== 0) return c; } return a.length - b.length; }
 
 export class GDResourceFactory
             extends Object
@@ -86,6 +88,12 @@ export class GDResourceFactory
 
     public readonly AUDIO: string = "audio";
 
+    public readonly ATLAS: string = "atlas";
+
+    public readonly SPINE: string = "spine";
+
+    public readonly MODEL_3D: string = "model3D";
+
     public readonly FONT: string = "font";
 
     public readonly VIDEO: string = "video";
@@ -100,7 +108,46 @@ export class GDResourceFactory
 
     public get(kind: string): string{
 
-                        if(kind.compareTo(this.IMAGE) == 0)
+                        if((this.ATLAS === kind))
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return this.ATLAS;
+    
+
+                                    }
+                                
+
+                        if((this.SPINE === kind))
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return this.SPINE;
+    
+
+                                    }
+                                
+
+                        if((this.MODEL_3D === kind))
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return this.MODEL_3D;
+    
+
+                                    }
+                                
+
+                        if(jr$scmp(kind, this.IMAGE) == 0)
                         
                                     {
                                     
@@ -113,7 +160,7 @@ export class GDResourceFactory
                                     }
                                 
                              else 
-                        if(kind.compareTo(this.AUDIO) == 0)
+                        if(jr$scmp(kind, this.AUDIO) == 0)
                         
                                     {
                                     
@@ -126,7 +173,7 @@ export class GDResourceFactory
                                     }
                                 
                              else 
-                        if(kind.compareTo(this.FONT) == 0)
+                        if(jr$scmp(kind, this.FONT) == 0)
                         
                                     {
                                     
@@ -139,7 +186,7 @@ export class GDResourceFactory
                                     }
                                 
                              else 
-                        if(kind.compareTo(this.VIDEO) == 0)
+                        if(jr$scmp(kind, this.VIDEO) == 0)
                         
                                     {
                                     
@@ -152,7 +199,7 @@ export class GDResourceFactory
                                     }
                                 
                              else 
-                        if(kind.compareTo(this.JSON) == 0)
+                        if(jr$scmp(kind, this.JSON) == 0)
                         
                                     {
                                     
@@ -165,7 +212,7 @@ export class GDResourceFactory
                                     }
                                 
                              else 
-                        if(kind.compareTo(this.TILE_MAP) == 0)
+                        if(jr$scmp(kind, this.TILE_MAP) == 0)
                         
                                     {
                                     
@@ -178,7 +225,7 @@ export class GDResourceFactory
                                     }
                                 
                              else 
-                        if(kind.compareTo(this.TILE_SET) == 0)
+                        if(jr$scmp(kind, this.TILE_SET) == 0)
                         
                                     {
                                     
@@ -191,7 +238,7 @@ export class GDResourceFactory
                                     }
                                 
                              else 
-                        if(kind.compareTo(this.BITMAP_FONT) == 0)
+                        if(jr$scmp(kind, this.BITMAP_FONT) == 0)
                         
                                     {
                                     
@@ -224,6 +271,19 @@ this.logUtil!.putF(kind, this, commonStrings!.CONSTRUCTOR);
 
     let kind: string = this.get(jsonObject!.getString(this.KIND))!;;
     
+
+                        if(kind == this.ATLAS || kind == this.SPINE || kind == this.MODEL_3D)
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return new GDResource(kind, jsonObject);
+    
+
+                                    }
+                                
 
                         if(kind == this.IMAGE)
                         

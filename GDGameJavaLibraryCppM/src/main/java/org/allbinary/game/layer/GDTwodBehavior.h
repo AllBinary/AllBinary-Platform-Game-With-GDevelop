@@ -76,21 +76,25 @@ class GDTwodBehavior
             : public virtual Object
              {
 
-    private: GDAnimationBehaviorBase* animationBehavior = {};
+    public: using JavaTwoStep = void;
+    public: explicit GDTwodBehavior(JavaBlank javaBlank);
+        
+    private: /*final*/JavaFin<GDAnimationBehaviorBase*> animationBehavior = {};
 
-    private: float rotationRemainder= 0.0;
+    private: float rotationRemainder = {};
 
 public: GDTwodBehavior(GDAnimationBehaviorBase* animationBehavior);
+public: void javaConstruct(GDAnimationBehaviorBase* animationBehavior);
 
-    public: void process(GDObject* gdObject, RotationAnimation* rotationAnimation);
+    public: virtual void process(GDObject* gdObject, RotationAnimation* rotationAnimation);
 
                 //@Throws(Exception.constructor)
             
-    public: void reset(GDGameLayer* gameLayer, GDObject* gdObject);
+    public: virtual void reset(GDGameLayer* gameLayer, GDObject* gdObject);
 
-    public: void updateRotation(GDGameLayer* gameLayer, int64_t timeDelta);
+    public: virtual void updateRotation(GDGameLayer* gameLayer, int64_t timeDelta);
 
-    public: GDAnimationBehaviorBase* getAnimationBehavior();
+    public: virtual GDAnimationBehaviorBase* getAnimationBehavior();
 
 };
 

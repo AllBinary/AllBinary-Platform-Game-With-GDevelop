@@ -168,7 +168,7 @@ function GDImageResource._jinit(self, kind, jsonObject)
     GDImageResource._init_fields(self)
         -- super(...) made self above
         local gdProjectStrings = GDProjectStrings.getInstance()
-        self.smooth = jsonObject:getBoolean(gdProjectStrings.SMOOTHED)
+        self.smooth = jsonObject:optBoolean(gdProjectStrings.SMOOTHED, false)
     return self
 end
 

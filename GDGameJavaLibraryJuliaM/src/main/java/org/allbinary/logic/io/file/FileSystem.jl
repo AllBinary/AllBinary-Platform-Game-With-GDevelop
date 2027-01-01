@@ -14,6 +14,7 @@
 =#
 # Generated Code Do Not Modify
 # package org.allbinary.logic.io.file
+# java-import org.allbinary.game.layout.GDScreenshot
 # java-import org.allbinary.logic.communication.log.LogUtil
 # java-import org.allbinary.logic.io.path.AbPathData
 # java-import org.allbinary.logic.string.StringMaker
@@ -79,21 +80,15 @@ function ReadDirectory(::Type{FileSystem}, currentDirPath, fileList)
         let
             local index::Int32 = size
             while index < remainingPageSize
-            try
             fileList[index + 1] = stringUtil.EMPTY_STRING
-            finally
                 index += Int32(1)
-            end
             end
         end
         let
             index = (0 % Int32)
             while index < size
-            try
             fileList[index + 1] = realFilePathAsStringArray[index + 1]
-            finally
                 index += Int32(1)
-            end
             end
         end
         return fileList
@@ -105,6 +100,11 @@ function FixPath(::Type{FileSystem}, path)
             return jstr(path) * jstr(AllBinary.getInstance(FilePathData).SEPARATORCHAR)
         end
         return path
+end
+
+
+function DesktopPath(::Type{FileSystem})
+        return AllBinary.desktopPath(AllBinary.getInstance(GDScreenshot))
 end
 
 

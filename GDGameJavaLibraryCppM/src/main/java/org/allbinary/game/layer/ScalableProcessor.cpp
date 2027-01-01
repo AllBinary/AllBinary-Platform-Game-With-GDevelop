@@ -27,9 +27,6 @@
         
         #include "org/allbinary/game/layer/ScalableProcessor.h"
         
-#include <org/allbinary/animation/text/CustomTextAnimation.h>
-#include <org/allbinary/animation/FillAnimation.h>
-#include <org/allbinary/animation/VectorAnimation.h>
 
             #include <cstdint>
             #include <memory>
@@ -73,19 +70,29 @@
 #endif
 
 
-ScalableProcessor::ScalableProcessor() {
+ScalableProcessor::ScalableProcessor() : ScalableProcessor(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
-        auto ScalableProcessor::instance_owner() -> ScalableProcessor* { static std::unique_ptr<ScalableProcessor> value(new ScalableProcessor()); return value.get(); }
-ScalableProcessor* ScalableProcessor::instance = nullptr;
+        
+auto ScalableProcessor::javaConstruct() -> void {
+        (JavaTemps(), JavaSuper<ScalableBaseProcessor>{this});
+        }
+        
+ScalableProcessor::ScalableProcessor(JavaBlank javaBlank) : ScalableBaseProcessor(javaBlank) {
+            (void) javaBlank;
+        }
 
-    auto ScalableProcessor::getInstance() -> ScalableProcessor* { return instance_owner(); }
+        auto ScalableProcessor::instance_owner() -> JavaVar<ScalableProcessor*>& { static JavaOnce<JavaVar<ScalableProcessor*>> value; return value.get([](JavaVar<ScalableProcessor*>& made) { made = (JavaTemps(), javaFresh(JavaNew<ScalableProcessor>().get())); }); }
+/*final*/JavaFin<ScalableProcessor*> ScalableProcessor::instance = std::move(ScalableProcessor::instance_owner());
+
+    auto ScalableProcessor::getInstance() -> ScalableProcessor* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 
 
     auto ScalableProcessor::process(GDGameLayer* gameLayer, IndexedAnimation* initIndexedAnimationInterface) -> void{
 
-    GDObject* gdObject = gameLayer->gdObject;;
+    JavaFin<GDObject*> gdObject = (JavaTemps(), javaFresh(javaHere(gameLayer)->gdObject));;
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->setScale(values...)) { if (auto* widget = dynamic_cast<CustomTextAnimation*>(receiver)) return widget->CustomTextAnimation::setScale(values...); if (auto* widget = dynamic_cast<FillAnimation*>(receiver)) return widget->FillAnimation::setScale(values...); if (auto* widget = dynamic_cast<VectorAnimation*>(receiver)) return widget->VectorAnimation::setScale(values...); return receiver->setScale(values...); }(initIndexedAnimationInterface, gdObject->scaleX, gdObject->scaleY));;
+(JavaTemps(), javaHere(initIndexedAnimationInterface)->setScale(JavaTemps().keep(gdObject->scaleX), JavaTemps().keep(gdObject->scaleY)));
     
 }
 

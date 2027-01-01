@@ -199,6 +199,16 @@ this.onMotionGestureEvent(ev);
                         for (
     let index: number = 0;index < size; index++)
         {
+
+                        if(!(allBinaryGameLayerManager!.getLayerAt(index) instanceof CollidableDestroyableDamageableLayer))
+                        
+                                    {
+                                    
+
+                        continue
+
+                                    }
+                                
 draggableGameLayer= allBinaryGameLayerManager!.getLayerAt(index) as CollidableDestroyableDamageableLayer;
     
 

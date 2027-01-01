@@ -1,4 +1,4 @@
-{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules #-}
+{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules, BangPatterns #-}
 {-# LANGUAGE TypeOperators, FlexibleInstances, FlexibleContexts, DataKinds, TypeApplications, MultiParamTypeClasses, UndecidableInstances #-}
 {-# OPTIONS_GHC -fno-cse -fno-full-laziness #-}
 -- 
@@ -35,6 +35,7 @@ import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
 import qualified AbFileSystem -- same package or java.lang
 import qualified FilePathData -- same package or java.lang
+import qualified GDScreenshot -- org.allbinary.game.layout.GDScreenshot
 import qualified LogUtil -- org.allbinary.logic.communication.log.LogUtil
 import qualified AbPathData -- org.allbinary.logic.io.path.AbPathData
 import qualified StringMaker -- org.allbinary.logic.string.StringMaker
@@ -92,26 +93,26 @@ init_ this = do
 
 
 pathExists :: String -> IO (Bool)
-pathExists path = do
+pathExists !path = do
         (AbFileSystem.isDirectoryOrFile ((jio (AbFileSystem.getInstance))) path)
 
 
 loadStringFromFileSync :: String -> IO (String)
-loadStringFromFileSync path = do
+loadStringFromFileSync !path = do
         logUtil <- (LogUtil.getInstance)
         commonStrings <- (CommonStrings.getInstance)
         Control.Monad.void (LogUtil.putF logUtil path commonStrings (jget (commonStrings).pROCESS))
-        (AbFileSystem.readAsString_j1 ((jio (AbFileSystem.getInstance))) path)
+        (AbFileSystem.readAsString ((jio (AbFileSystem.getInstance))) path)
 
 
 directoryName :: String -> IO (String)
-directoryName currentDirPath = do
+directoryName !currentDirPath = do
         name <- (AbPathData.removeNameFromPath ((jio (AbPathData.getInstance))) currentDirPath)
         jpure (name)
 
 
 readDirectory :: String -> JavaArray (String) -> IO (JavaArray (String))
-readDirectory currentDirPath fileList = do
+readDirectory !currentDirPath fileList = do
     fileList <- newIORef fileList
     javaCatchReturn $ do
         pAGE_SIZE <- jpure (15)
@@ -122,24 +123,31 @@ readDirectory currentDirPath fileList = do
         realFilePathAsStringArray <- (AbFileSystem.getFilesAsStringArrayForPath ((jio (AbFileSystem.getInstance))) path)
         when (realFilePathAsStringArray == javaNull) $ do
             javaReturn ((jnewArray (pAGE_SIZE) javaNull :: JavaArray (String)))
-        totalPages <- jpure (((((jlength realFilePathAsStringArray) `quot` pAGE_SIZE)) + 1))
-        jset fileList ((jnewArray ((totalPages * pAGE_SIZE)) javaNull))
+        totalPages <- jpure ((jint (((jidiv (jlength realFilePathAsStringArray) pAGE_SIZE)) + 1)))
+        jset fileList ((jnewArray ((jint (totalPages * pAGE_SIZE))) javaNull))
         size <- jpure ((jlength realFilePathAsStringArray))
-        Control.Monad.void (LogUtil.putF logUtil (jio (StringMaker.toString ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.new_))) "FileSystem::ReadDirectory - total files: "))) size))))) currentDirPath (jget (commonStrings).pROCESS))
-        remainingPageSize <- jpure (((jlength (jget fileList)) - (jlength realFilePathAsStringArray)))
+        hoisted_N66926 <- (StringMaker.toString ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.new_))) "FileSystem::ReadDirectory - total files: "))) size))))
+        Control.Monad.void (LogUtil.putF logUtil (hoisted_N66926) currentDirPath (jget (commonStrings).pROCESS))
+        remainingPageSize <- jpure ((jint ((jlength (jget fileList)) - (jlength realFilePathAsStringArray))))
         forM_ [size .. remainingPageSize - 1] $ \index -> javaIteration (pure ()) $ do
             jsetIndex ((jget fileList)) (index) ((jget (stringUtil).eMPTY_STRING))
         forM_ [0 .. size - 1] $ \index -> javaIteration (pure ()) $ do
-            jsetIndex ((jget fileList)) (index) ((jindex realFilePathAsStringArray (index)))
+            jsetIndex ((jget fileList)) (index) (jforceString ((jindex realFilePathAsStringArray (index))))
         jpure ((jget fileList))
 
 
 fixPath :: String -> IO (String)
-fixPath path = do
+fixPath !path = do
     javaCatchReturn $ do
         when (Data.List.isSuffixOf (jget ((jio (CommonSeps.getInstance))).cOLON) path) $ do
-            javaReturn ((path ++ javaToString (jget ((jio (FilePathData.getInstance))).sEPARATORCHAR)))
+            hoisted_N67497 <- (FilePathData.getInstance)
+            javaReturn ((jconcatStrings [(path), (javaToString (jget (hoisted_N67497).sEPARATORCHAR))]))
         jpure (path)
+
+
+desktopPath :: IO (String)
+desktopPath = do
+        (GDScreenshot.desktopPath ((jio (GDScreenshot.getInstance))))
 
 
 userHomePath :: IO (String)
@@ -149,17 +157,19 @@ userHomePath = do
 
 pathDelimiter :: IO (Char)
 pathDelimiter = do
-        sEPARATOR <- jpure ((jget ((jio (FilePathData.getInstance))).sEPARATORCHAR))
+        hoisted_N67734 <- (FilePathData.getInstance)
+        sEPARATOR <- jpure ((jget (hoisted_N67734).sEPARATORCHAR))
         jpure (sEPARATOR)
 
 
 extensionName :: String -> IO (String)
-extensionName fullPath = do
+extensionName !fullPath = do
     javaCatchReturn $ do
         pathData <- (AbPathData.getInstance)
         name <- (AbPathData.getNameFromPath pathData fullPath)
         if (Data.List.isPrefixOf (jget (pathData).eXTENSION_SEP) name) then do
-            javaReturn ((jget ((jio (StringUtil.getInstance))).eMPTY_STRING))
+            hoisted_N68023 <- (StringUtil.getInstance)
+            javaReturn ((jget (hoisted_N68023).eMPTY_STRING))
         else do
             javaReturn =<< (AbPathData.getExtensionWithDot pathData name)
 

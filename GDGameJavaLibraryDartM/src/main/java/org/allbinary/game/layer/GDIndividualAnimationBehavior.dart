@@ -32,21 +32,51 @@ class GDIndividualAnimationBehavior extends GDAnimationBehaviorBase {
     }
     
 
+    static bool hasAnimationEnded(IndexedAnimation current) {
+        if (!current.isLastFrame() || !((current.getAnimationBehavior() is IndexedAnimationBehavior))) {
+            return false;
+        }
+        final IndexedAnimationBehavior behavior = jJavaCast<IndexedAnimationBehavior>(current.getAnimationBehavior());
+        return behavior.loopTotal >= 0 && behavior.elapsedTime >= behavior.frameDelayTime;
+    }
+    
+
     @override
     void animate(covariant GDObject gdObject, covariant List<IndexedAnimation?> initIndexedAnimationInterfaceArray, int timeDelta) {
         try {
+            if (timeDelta <= 0 || gdObject.timeScale == 0.0) {
+                return;
+            }
             final IndexedAnimation indexedAnimation = initIndexedAnimationInterfaceArray[gdObject.animation]!;
-            final IndexedAnimationBehavior indexedAnimationBehavior = jJavaCast<IndexedAnimationBehavior>(indexedAnimation.getAnimationBehavior());
-            if (indexedAnimationBehavior.loopTotal < 0 || !indexedAnimation.isLastFrame()) {
-                indexedAnimationBehavior.elapsedTime += (timeDelta) as int;
-                if (indexedAnimationBehavior.elapsedTime > (indexedAnimationBehavior.frameDelayTime / (gdObject.timeScale).abs())) {
-                    indexedAnimationBehavior.elapsedTime = 0;
-                    if (gdObject.timeScale > 0.0) {
-                        indexedAnimation.nextFrame();
-                    } else {
-                        indexedAnimation.previousFrame();
-                    }
+            final int expected = gdObject.animationFrameCount();
+            if (expected > 0 && expected != indexedAnimation.getSize()) {
+                return;
+            }
+            final IndexedAnimationBehavior timing = jJavaCast<IndexedAnimationBehavior>(indexedAnimation.getAnimationBehavior());
+            final bool forward = gdObject.timeScale > 0.0;
+            final bool looping = timing.loopTotal < 0;
+            final int delay = timing.frameDelayTime;
+            final int scaledDelta = JMath.round((timeDelta).toDouble() * (gdObject.timeScale).abs());
+            final int elapsed = JMath.minInt(timing.elapsedTime, Long.MAX_VALUE - scaledDelta) + scaledDelta;
+            int steps = (delay > 0 ? elapsed ~/ delay : 1);
+            timing.elapsedTime = (delay > 0 ? (elapsed).remainder(delay) : 0);
+            final int size = indexedAnimation.getSize();
+            if (looping && size > 0) {
+                steps = (steps).remainder(size);
+            } else {
+                steps = JMath.minInt(steps, (1 > size ? 1 : size));
+            }
+            while (steps > 0) {
+                if (!looping && forward && indexedAnimation.isLastFrame()) {
+                    timing.elapsedTime = delay;
+                    break;
                 }
+                if (forward) {
+                    indexedAnimation.nextFrame();
+                } else {
+                    indexedAnimation.previousFrame();
+                }
+                steps--;
             }
         } catch (jraw, jtrace) { final dynamic jcaught = jCaughtThrowable(jraw, jtrace);
             {

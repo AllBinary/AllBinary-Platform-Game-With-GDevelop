@@ -62,20 +62,26 @@ class GDStructure
             : public virtual Object
              {
 
-    private: static GDStructure* instance_owner();
-    private: static GDStructure* instance;
+    private: static JavaVar<GDStructure*>& instance_owner();
+    private: static /*final*/JavaFin<GDStructure*> instance;
 
     public: static GDStructure* getInstance();
 
 
             
     public: GDStructure();
+    public: void javaConstruct();
         
-    public: int32_t Size =  -1;
+    public: using JavaTwoStep = void;
+    public: explicit GDStructure(JavaBlank javaBlank);
+        
+    public: int32_t Size = {};
 
-    public: int32_t getJSONType();
+    public: virtual int32_t getJSONType();
 
-    public: std::string toJSONAsString();
+    public: virtual std::string toJSONAsString();
+
+    private: void javaFields();
 
 };
 

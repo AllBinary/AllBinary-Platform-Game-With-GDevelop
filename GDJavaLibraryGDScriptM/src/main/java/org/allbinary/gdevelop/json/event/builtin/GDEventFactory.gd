@@ -36,13 +36,16 @@ static func getInstance_0():
 
 func create_1(jsonObject):
     var gdProjectStrings = GDProjectStrings.getInstance_0()
-    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if jexc_pending[0] and JThrowable.pending != null: return J.jnil()
     var eventTypeFactory = GDEventTypeFactory.getInstance_0()
-    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if jexc_pending[0] and JThrowable.pending != null: return J.jnil()
     var type = jsonObject.getString_1(gdProjectStrings.TYPE)
-    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if jexc_pending[0] and JThrowable.pending != null: return J.jnil()
+    if J.s_equals_1("BuiltinCommonInstructions::JsCode", type):
+        return GDEvent.new().jinit_GDEvent_2(type, jsonObject)
+    if jexc_pending[0] and JThrowable.pending != null: return J.jnil()
     type = eventTypeFactory.get_1(type)
-    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if jexc_pending[0] and JThrowable.pending != null: return J.jnil()
     if J.jsame(type, eventTypeFactory.COMMENT):
         return GDCommentEvent.new().jinit_GDCommentEvent_2(type, jsonObject)
     elif J.jsame(type, eventTypeFactory.FOR_EACH):
@@ -59,6 +62,6 @@ func create_1(jsonObject):
         return GDStandardEvent.new().jinit_GDStandardEvent_2(type, jsonObject)
     elif J.jsame(type, eventTypeFactory.WHILE):
         return GDWhileEvent.new().jinit_GDWhileEvent_2(type, jsonObject)
-    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if jexc_pending[0] and JThrowable.pending != null: return J.jnil()
     return GDEvent.jget_NULL_GDEVENT()
 

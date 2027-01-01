@@ -45,6 +45,7 @@ struct ScrollBarAnimationInterfaceFactory {
     int32_t height;
     ScaleProperties* scaleProperties;
 };
+extern const JavaRefs ScrollBarAnimationInterfaceFactory_refs;
 
 
 ScrollBarAnimationInterfaceFactory* ScrollBarAnimationInterfaceFactory_new(AnimationInterfaceFactoryInterface** basicAnimationInterfaceFactoryInterfaceArray, int32_t width, int32_t height, AnimationBehaviorFactory* animationBehaviorFactory);

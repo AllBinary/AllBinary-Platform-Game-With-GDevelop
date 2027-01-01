@@ -7,6 +7,9 @@ const jinterfaces_GDBehaviorUtil = " "
 const jclassname_GDBehaviorUtil = "org.allbinary.game.layer.behavior.GDBehaviorUtil"
 var PATHFINDING_BEHAVIOR_INDEX = 0
 var DRAGGABLE_BEHAVIOR_INDEX = 1
+var PHYSICS2_BEHAVIOR_INDEX = 2
+var TOPDOWNMOVEMENT_BEHAVIOR_INDEX = 0
+var SPRITEPROJECTION_BEHAVIOR_INDEX = 0
 var MAX = 0
 static var instance = null
 static func jget_instance():
@@ -25,7 +28,9 @@ static func jclinit_GDBehaviorUtil():
     instance = GDBehaviorUtil.new().jinit_GDBehaviorUtil_0()
 
 func jfields_GDBehaviorUtil():
-    self.MAX = (((int(self.DRAGGABLE_BEHAVIOR_INDEX + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    self.TOPDOWNMOVEMENT_BEHAVIOR_INDEX = (((int(self.PHYSICS2_BEHAVIOR_INDEX + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    self.SPRITEPROJECTION_BEHAVIOR_INDEX = (((int(self.TOPDOWNMOVEMENT_BEHAVIOR_INDEX + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
+    self.MAX = (((int(self.SPRITEPROJECTION_BEHAVIOR_INDEX + 1) + 0x80000000) & 0xFFFFFFFF) - 0x80000000)
     return self
 
 func jinit_GDBehaviorUtil_0():
@@ -46,5 +51,5 @@ func getInstance_1(index):
     else:
         JThrowable.jraise(RuntimeException.new().jinit_RuntimeException_0())
         return J.jnil()
-    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if jexc_pending[0] and JThrowable.pending != null: return J.jnil()
 

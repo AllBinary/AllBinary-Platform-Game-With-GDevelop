@@ -35,10 +35,13 @@ typedef struct NativeBareMain NativeBareMain;
 struct NativeBareMain {
     char unused;
 };
+extern const JavaRefs NativeBareMain_refs;
 
 
 NativeBareMain* NativeBareMain_new(void);
 void NativeBareMain_init(NativeBareMain* this);
+#define NativeBareMain_new0 NativeBareMain_new
+#define NativeBareMain_init0 NativeBareMain_init
 
 void NativeBareMain_main(const char** args);
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.

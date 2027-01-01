@@ -36,7 +36,7 @@ class GDTiledLayerFactory : JObjectBase, AllBinaryTiledLayerFactoryInterface
 
     AllBinaryTiledLayer@ getInstance(RaceTrackInfo@ raceTrackInfo, RaceTrackData@ raceTrackData)
     {
-        @this.useAsMiniAllBinaryTiledLayerLateInit_GDTiledLayerFactory = PlacementAllBinaryJ2METiledLayer().jinit_PlacementAllBinaryJ2METiledLayer(SmallIntegerSingletonFactory::getInstance().getAt(-1), TiledLayer().jinit_TiledLayer(this.map_GDTiledLayerFactory.getWidth(), this.map_GDTiledLayerFactory.getHeight(), this.tileSetImage_GDTiledLayerFactory, int((this.map_GDTiledLayerFactory.getTileWidth())), int((this.map_GDTiledLayerFactory.getTileHeight()))), this.tileLayer_GDTiledLayerFactory.getMapArray(), this.debugColor_GDTiledLayerFactory.intValue());
+        auto jo1 = SmallIntegerSingletonFactory::getInstance().getAt(-1); auto jo2 = TiledLayer().jinit_TiledLayer(this.map_GDTiledLayerFactory.getWidth(), this.map_GDTiledLayerFactory.getHeight(), this.tileSetImage_GDTiledLayerFactory, (this.map_GDTiledLayerFactory.getTileWidth()), (this.map_GDTiledLayerFactory.getTileHeight())); @this.useAsMiniAllBinaryTiledLayerLateInit_GDTiledLayerFactory = PlacementAllBinaryJ2METiledLayer().jinit_PlacementAllBinaryJ2METiledLayer(jo1, jo2, this.tileLayer_GDTiledLayerFactory.getMapArray(), this.debugColor_GDTiledLayerFactory.intValue());
         return this.useAsMiniAllBinaryTiledLayerLateInit_GDTiledLayerFactory;
     }
     

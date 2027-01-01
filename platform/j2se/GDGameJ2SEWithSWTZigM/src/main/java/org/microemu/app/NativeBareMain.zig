@@ -14,7 +14,8 @@
 // package org.microemu.app
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -23,12 +24,13 @@ pub const NativeBareMain = struct {
     const Self = @This();
     pub const java_name = "org.microemu.app.NativeBareMain";
     pub const java_virtual = true;
-    jdynamic: ?Object = null,
+    jdynamic: ?Object = null, jrc: JavaRc.Rc = .{},
 
     pub fn create() *Self {
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit();
         return this;
     }

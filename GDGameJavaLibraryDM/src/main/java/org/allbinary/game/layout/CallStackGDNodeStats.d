@@ -27,16 +27,16 @@ class CallStackGDNodeStats : JObjectBase
     alias LogUtil = org_allbinary_logic_communication_log_LogUtil.LogUtil;
     alias StringMaker = org_allbinary_logic_string_StringMaker.StringMaker;
     alias CommonSeps = org_allbinary_string_CommonSeps.CommonSeps;
-    LogUtil logUtil;
-    private int SIZE = 16;
-    private int[][] callStack;
-    private int total = 0;
+    LogUtil logUtil; alias logUtil_jfield = logUtil;
+    private int SIZE = 16; alias SIZE_jfield = SIZE;
+    private int[][] callStack; alias callStack_jfield = callStack;
+    private int total = 0; alias total_jfield = total;
 
 // Java field initializers and instance initializer blocks run after the super constructor
 private void jfields_CallStackGDNodeStats()
 {
     this.logUtil = LogUtil.getInstance();
-    this.callStack = new int[][](this.SIZE, 6000);
+    this.callStack = jnewArray!(int[][])(this.SIZE, 6000);
 }
 
 this()
@@ -74,7 +74,7 @@ this()
                     stringBuilder.append(commonSeps.COLON);
                     stringBuilder.appendint(index);
                     stringBuilder.append(commonSeps.COLON);
-                    stringBuilder.appendint(cast(int) (this.callStack[index][index2]));
+                    stringBuilder.appendint(jprim!(int)(this.callStack[index][index2]));
                     stringBuilder.append(commonSeps.SEMICOLON);
                     if (stringBuilder.length() > 256) {
                         this.logUtil.putF(jstr(stringBuilder), anyType, commonStrings.PROCESS);

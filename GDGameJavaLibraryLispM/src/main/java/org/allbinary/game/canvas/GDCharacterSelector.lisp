@@ -297,7 +297,7 @@
                 (if (>= (abs _delta) (jm_size_0 (JR.lexicalField this 'f_cards)))
                     (progn
                     (return-from jcontinue)))
-                (setf _card (jm_get_1 (JR.lexicalField this 'f_cards) (floorMod (JR.i32 (+ (JR.lexicalField this 'f_focused) _delta)) (jm_size_0 (JR.lexicalField this 'f_cards)))))
+                (setf _card (jm_get_1 (JR.lexicalField this 'f_cards) (JR.floorMod (JR.i32 (+ (JR.lexicalField this 'f_focused) _delta)) (jm_size_0 (JR.lexicalField this 'f_cards)))))
                 (setf _mid (JR.i32 (+ _center (JR.i32 (* _delta 258)))))
                 (setf _top (JR.i32 (+ (JR.i32 (+ _y 128)) (JR.i32 (* 28 (abs _delta))))))
                 (setf _width (if (= _delta 0) 268 190))

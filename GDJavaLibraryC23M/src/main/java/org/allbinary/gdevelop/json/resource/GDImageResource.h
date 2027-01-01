@@ -31,6 +31,7 @@ struct GDImageResource {
     GDResource base;
     bool smooth;
 };
+extern const JavaRefs GDImageResource_refs;
 
 
 GDImageResource* GDImageResource_new(const char* kind, JSONObject* jsonObject);

@@ -71,23 +71,30 @@ class GDGameLayerManager: public AllBinaryGameLayerManager, public virtual Geogr
 
     public: static inline int32_t MAX_LEVEL = 7;
 
-    private: std::vector<BasicGeographicMap*> geographicMapInterfaceArray;
+    public: using JavaTwoStep = void;
+    public: explicit GDGameLayerManager(JavaBlank javaBlank);
+        
+    private: JavaArray<BasicGeographicMap*> geographicMapInterfaceArray = {};
 
-    private: std::vector<GeographicMapCellType*> geographicMapCellTypeArray_;
+    private: JavaArray<GeographicMapCellType*> geographicMapCellTypeArray_ = {};
 
-    public: int32_t layout = 0;
+    public: int32_t layout = {};
 
 public: GDGameLayerManager(BasicColor* backgroundBasicColor, BasicColor* foregroundBasicColor, GameInfo* gameInfo);
+public: void javaConstruct(BasicColor* backgroundBasicColor, BasicColor* foregroundBasicColor, GameInfo* gameInfo);
 
                 //@Throws(Exception.constructor)
             
-    public: void remove(AllBinaryLayer* layerInterface);
+    public: virtual void remove(AllBinaryLayer* layerInterface);
 
-    public: std::vector<BasicGeographicMap*> getGeographicMapInterface();
+    public: JavaArray<BasicGeographicMap*> getGeographicMapInterface();
 
-    public: void setGeographicMapInterface(std::vector<BasicGeographicMap*> geographicMapInterfaceArray);
+    public: virtual void setGeographicMapInterface(JavaArray<BasicGeographicMap*> geographicMapInterfaceArray);
+    public: //array parameters by reference: temporaries
 
-    public: std::vector<GeographicMapCellType*> geographicMapCellTypeArray();
+    public: JavaArray<GeographicMapCellType*> geographicMapCellTypeArray();
+
+    private: void javaFields();
 
 
 };

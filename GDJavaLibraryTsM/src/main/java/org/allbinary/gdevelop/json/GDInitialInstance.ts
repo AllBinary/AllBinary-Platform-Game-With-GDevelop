@@ -107,11 +107,11 @@ this.personalizedSize= jsonObject!.getBoolean(gdProjectStrings!.CUSTOM_SIZE);
     
 this.layer= jsonObject!.getString(gdProjectStrings!.LAYER);
     
-this.width= jsonObject!.getDouble(gdProjectStrings!.WIDTH);
+this.width= (this.personalizedSize || jsonObject!.has(gdProjectStrings!.WIDTH) ? jsonObject!.getDouble(gdProjectStrings!.WIDTH) : 0);
     
-this.height= jsonObject!.getDouble(gdProjectStrings!.HEIGHT);
+this.height= (this.personalizedSize || jsonObject!.has(gdProjectStrings!.HEIGHT) ? jsonObject!.getDouble(gdProjectStrings!.HEIGHT) : 0);
     
-this.persistentUuid= jsonObject!.getString(gdProjectStrings!.PERSISTED_UUID);
+this.persistentUuid= (jsonObject!.has(gdProjectStrings!.PERSISTED_UUID) ? jsonObject!.getString(gdProjectStrings!.PERSISTED_UUID) : "");
     
 
     let numberPropertiesJSONArray: JSONArray = jsonObject!.getJSONArray(gdProjectStrings!.NUMBER_PROPERTIES)!;;

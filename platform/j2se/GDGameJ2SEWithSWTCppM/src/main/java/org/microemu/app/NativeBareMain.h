@@ -67,11 +67,16 @@ class NativeBareMain
             : public virtual Object
              {
 
-    public: static void main(std::vector<std::string> args);
+    public: static void main(JavaArray<std::string> args);
+    public: //array parameters by reference: temporaries
 
 
             
     public: NativeBareMain();
+    public: void javaConstruct();
+        
+    public: using JavaTwoStep = void;
+    public: explicit NativeBareMain(JavaBlank javaBlank);
         
 };
 

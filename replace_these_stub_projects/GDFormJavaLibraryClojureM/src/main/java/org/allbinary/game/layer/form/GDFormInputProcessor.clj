@@ -18,14 +18,18 @@
 (JR/register 'GDFormInputProcessor nil '[])
 
 (def jsv_instance (atom nil))
+(def jsv_gdForm (atom nil))
 (def jclinit-state (atom 0))
 (declare jclinit)
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
+(defn jstatic_gdForm [] (JR/ensure-init jclinit-state jclinit) @jsv_gdForm)
+(defn jstatic_set_gdForm [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_gdForm v))
 
 (defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (GDFormInputProcessor/jnew_0))
+    (reset! jsv_gdForm (GDForm/jnew_0))
     nil))
 
 (defn jclinit [] (jclinit_p1) nil)

@@ -22,64 +22,80 @@ func jinit_GDLayer_1(jsonObject):
     super.jinit_JObject_0()
     self.jfields_GDLayer()
     var gdProjectStrings = GDProjectStrings.getInstance_0()
-    if JThrowable.any_pending and JThrowable.pending != null: return self
+    if jexc_pending[0] and JThrowable.pending != null: return self
     var name = null
     if jsonObject.has_1(gdProjectStrings.NAME):
         name = jsonObject.getString_1(gdProjectStrings.NAME)
-        if JThrowable.any_pending and JThrowable.pending != null: return self
+        if jexc_pending[0] and JThrowable.pending != null: return self
     else:
-        name = Integer.toHexString_1(hashCode_0())
-        if JThrowable.any_pending and JThrowable.pending != null: return self
-    if JThrowable.any_pending and JThrowable.pending != null: return self
+        var jcN85918 = hashCode_0()
+        if jexc_pending[0] and JThrowable.pending != null: return self
+        name = Integer.toHexString_1(jcN85918)
+        if jexc_pending[0] and JThrowable.pending != null: return self
+    if jexc_pending[0] and JThrowable.pending != null: return self
     self.name = name
     var isVisible = false
     if jsonObject.has_1(gdProjectStrings.VISIBILITY):
         isVisible = jsonObject.getBoolean_1(gdProjectStrings.VISIBILITY)
-        if JThrowable.any_pending and JThrowable.pending != null: return self
+        if jexc_pending[0] and JThrowable.pending != null: return self
     else:
         isVisible = false
-    if JThrowable.any_pending and JThrowable.pending != null: return self
+    if jexc_pending[0] and JThrowable.pending != null: return self
     self.isVisible = isVisible
     var isLightingLayer = false
-    if jsonObject.has_1(gdProjectStrings.VISIBILITY):
+    if jsonObject.has_1(gdProjectStrings.IS_LIGHTING_LAYER):
         isLightingLayer = jsonObject.getBoolean_1(gdProjectStrings.IS_LIGHTING_LAYER)
-        if JThrowable.any_pending and JThrowable.pending != null: return self
+        if jexc_pending[0] and JThrowable.pending != null: return self
     else:
         isLightingLayer = false
-    if JThrowable.any_pending and JThrowable.pending != null: return self
+    if jexc_pending[0] and JThrowable.pending != null: return self
     self.isLightingLayer = isLightingLayer
     var followBaseLayerCamera = false
     if jsonObject.has_1(gdProjectStrings.FOLLOW_BASE_LAYER_CAMERA):
         followBaseLayerCamera = jsonObject.getBoolean_1(gdProjectStrings.FOLLOW_BASE_LAYER_CAMERA)
-        if JThrowable.any_pending and JThrowable.pending != null: return self
+        if jexc_pending[0] and JThrowable.pending != null: return self
     else:
         followBaseLayerCamera = false
-    if JThrowable.any_pending and JThrowable.pending != null: return self
+    if jexc_pending[0] and JThrowable.pending != null: return self
     self.followBaseLayerCamera = followBaseLayerCamera
     var ambientLightBasicColor = null
     if jsonObject.has_1(gdProjectStrings.AMBIENT_LIGHT_COLOR_R):
-        ambientLightBasicColor = BasicColorFactory.getInstance_0().createInstanceARGB_5(BasicColorUtil.getInstance_0().ALPHA, jsonObject.getInt_1(gdProjectStrings.AMBIENT_LIGHT_COLOR_R), jsonObject.getInt_1(gdProjectStrings.AMBIENT_LIGHT_COLOR_G), jsonObject.getInt_1(gdProjectStrings.AMBIENT_LIGHT_COLOR_B), self.name)
-        if JThrowable.any_pending and JThrowable.pending != null: return self
+        var jcN86701 = BasicColorFactory.getInstance_0()
+        if jexc_pending[0] and JThrowable.pending != null: return self
+        var jcN86726 = BasicColorUtil.getInstance_0()
+        if jexc_pending[0] and JThrowable.pending != null: return self
+        var jrN86760 = gdProjectStrings.AMBIENT_LIGHT_COLOR_R
+        var jcN86743 = jsonObject.getInt_1(jrN86760)
+        if jexc_pending[0] and JThrowable.pending != null: return self
+        var jrN86795 = gdProjectStrings.AMBIENT_LIGHT_COLOR_G
+        var jcN86778 = jsonObject.getInt_1(jrN86795)
+        if jexc_pending[0] and JThrowable.pending != null: return self
+        var jcN86813 = jsonObject.getInt_1(gdProjectStrings.AMBIENT_LIGHT_COLOR_B)
+        if jexc_pending[0] and JThrowable.pending != null: return self
+        ambientLightBasicColor = jcN86701.createInstanceARGB_5(jcN86726.ALPHA, jcN86743, jcN86778, jcN86813, self.name)
+        if jexc_pending[0] and JThrowable.pending != null: return self
     else:
         ambientLightBasicColor = BasicColorFactory.getInstance_0().BLACK
-        if JThrowable.any_pending and JThrowable.pending != null: return self
-    if JThrowable.any_pending and JThrowable.pending != null: return self
+        if jexc_pending[0] and JThrowable.pending != null: return self
+    if jexc_pending[0] and JThrowable.pending != null: return self
     self.ambientLightBasicColor = ambientLightBasicColor
     if jsonObject.has_1(gdProjectStrings.CAMERAS):
         var camerasJSONArray = jsonObject.getJSONArray_1(gdProjectStrings.CAMERAS)
-        if JThrowable.any_pending and JThrowable.pending != null: return self
+        if jexc_pending[0] and JThrowable.pending != null: return self
         var size = camerasJSONArray.length_0()
-        if JThrowable.any_pending and JThrowable.pending != null: return self
+        if jexc_pending[0] and JThrowable.pending != null: return self
         var nextJSONObject = null
         if true:
             var index = 0
-            while (index < size):
+            while ((index < size)):
                 nextJSONObject = camerasJSONArray.getJSONObject_1(index)
-                if JThrowable.any_pending and JThrowable.pending != null: return self
-                self.cameraList.add_1(GDLayer.new().jinit_GDLayer_1(nextJSONObject))
-                if JThrowable.any_pending and JThrowable.pending != null: return self
+                if jexc_pending[0] and JThrowable.pending != null: return self
+                var jcN87147 = GDLayer.new().jinit_GDLayer_1(nextJSONObject)
+                if jexc_pending[0] and JThrowable.pending != null: return self
+                self.cameraList.add_1(jcN87147)
+                if jexc_pending[0] and JThrowable.pending != null: return self
                 index = J.jint(index + 1)
-        if JThrowable.any_pending and JThrowable.pending != null: return self
-    if JThrowable.any_pending and JThrowable.pending != null: return self
+        if jexc_pending[0] and JThrowable.pending != null: return self
+    if jexc_pending[0] and JThrowable.pending != null: return self
     return self
 

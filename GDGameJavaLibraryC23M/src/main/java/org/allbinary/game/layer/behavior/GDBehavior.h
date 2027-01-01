@@ -36,10 +36,13 @@ typedef struct GDBehavior GDBehavior;
 struct GDBehavior {
     char unused;
 };
+extern const JavaRefs GDBehavior_refs;
 
 
 GDBehavior* GDBehavior_new(void);
 void GDBehavior_init(GDBehavior* this);
+#define GDBehavior_new0 GDBehavior_new
+#define GDBehavior_init0 GDBehavior_init
 
 bool GDBehavior_process(GDBehavior* this, BasicArrayList* gameLayerList, int32_t index, Graphics* graphics);
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.

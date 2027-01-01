@@ -12,6 +12,12 @@ import _root_.org.allbinary.graphics.opengles.OpenGLFeatureFactory
 class GDConfig {
     import _root_.org.allbinary.game.layout.GDConfig.{*}
 
+    //A game with it follows each finger on its own, and only a real touch screen counts as one.
+    private var fingerControls : Boolean = scala.compiletime.uninitialized
+
+    //The font that draws the text is measured as well, so no scale is needed.
+    private var exactText : Boolean = scala.compiletime.uninitialized
+
     def getScale() : Float = {
         if (AndroidUtil.isAndroid()) {
             return 0.75f
@@ -68,6 +74,23 @@ class GDConfig {
             }
         }
         throw new IllegalStateException()
+    }
+
+    def setFingerControls(fingerControls : Boolean) : Unit = {
+        this.fingerControls = fingerControls
+    }
+
+    def isFingerControls() : Boolean = {
+        return this.fingerControls
+    }
+
+    def setExactText(exactText : Boolean) : Unit = {
+        this.exactText = exactText
+    }
+
+    /**      * @return what the measured width of a text is divided by      */
+    def getTextScale(layoutScale : Float) : Float = {
+        return (if (this.exactText) 1.0f else this.getScaleThreed(layoutScale))
     }
 
     def getScaleThreed(layoutScale : Float) : Float = {

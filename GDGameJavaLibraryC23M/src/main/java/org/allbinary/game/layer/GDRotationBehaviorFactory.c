@@ -12,29 +12,33 @@
 
 
 static GDRotationBehaviorFactory* GDRotationBehaviorFactory_instance;
+JAVA_REFS_OF(GDRotationBehaviorFactory, &GDAnimationBehaviorBaseFactory_refs, -1);
 
 
+
+
+static void GDRotationBehaviorFactory_staticInitBody(void) {
+    GDAnimationBehaviorBaseFactory_staticInit();
+    J_S(J_SET(GDRotationBehaviorFactory_instance, J_X(GDRotationBehaviorFactory_new())));
+}
 
 void GDRotationBehaviorFactory_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
-    GDRotationBehaviorFactory_instance = GDRotationBehaviorFactory_new();
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.game.layer.GDRotationBehaviorFactory", GDRotationBehaviorFactory_staticInitBody);
 }
 
 void GDRotationBehaviorFactory_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("GDRotationBehaviorFactory", "GDAnimationBehaviorBaseFactory");
+    java_register_class_name("GDRotationBehaviorFactory", "org.allbinary.game.layer.GDRotationBehaviorFactory");
     java_register_method("GDRotationBehaviorFactory", "<new>", (void*) GDRotationBehaviorFactory_new);
     java_register_method("GDRotationBehaviorFactory", "create", (void*) GDRotationBehaviorFactory_create);
     java_register_method("GDRotationBehaviorFactory", "create()", (void*) GDRotationBehaviorFactory_create);
     java_register_method("GDRotationBehaviorFactory", "create@1", (void*) GDRotationBehaviorFactory_create);
+    registered = true;
 }
 
 void GDRotationBehaviorFactory_init(GDRotationBehaviorFactory* this) {
@@ -44,7 +48,7 @@ void GDRotationBehaviorFactory_init(GDRotationBehaviorFactory* this) {
 }
 
 GDRotationBehaviorFactory* GDRotationBehaviorFactory_new(void) {
-    GDRotationBehaviorFactory* this = java_object_alloc(sizeof(GDRotationBehaviorFactory), "GDRotationBehaviorFactory");
+    GDRotationBehaviorFactory* this = JAVA_NEW(GDRotationBehaviorFactory);
     GDRotationBehaviorFactory_init(this);
     return this;
 }
@@ -52,11 +56,11 @@ GDRotationBehaviorFactory* GDRotationBehaviorFactory_new(void) {
 
 GDAnimationBehaviorBaseFactory* GDRotationBehaviorFactory_getInstance(void) {
     GDRotationBehaviorFactory_staticInit();
-        return (GDRotationBehaviorFactory_staticInit(), GDRotationBehaviorFactory_instance);
+        return J_X(J_LS(GDRotationBehaviorFactory_staticInit(), GDRotationBehaviorFactory_instance));
 }
 
 
 GDAnimationBehaviorBase* GDRotationBehaviorFactory_create(GDRotationBehaviorFactory* this) {
-        return GDRotationBehavior_new();
+        return J_X(J_X(GDRotationBehavior_new()));
 }
 

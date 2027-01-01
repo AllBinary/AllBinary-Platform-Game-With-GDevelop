@@ -22,7 +22,7 @@ import 'package:allbinary/org/allbinary/gdevelop/json/GDBehavior.dart';
 class GDObject {
     late JSONObject jsonObject;
     late String type;
-    dynamic name;
+    late String name;
     late String tags;
     late BasicArrayList variableList;
     late BasicArrayList effectsList;
@@ -40,7 +40,7 @@ class GDObject {
     }
     
 
-    GDObject(String type, JSONObject jsonObject) {
+    GDObject(String type, dynamic jsonObject) {
         this.initFieldsGDObject();
         this.jsonObject = jsonObject;
         final GDProjectStrings gdProjectStrings = GDProjectStrings.getInstance();
@@ -51,7 +51,7 @@ class GDObject {
         } else {
             this.tags = StringUtil.getInstance().EMPTY_STRING;
         }
-        final JSONArray variableJSONArray = jsonObject.getJSONArray(gdProjectStrings.VARIABLES);
+        final JSONArray variableJSONArray = (jsonObject.has(gdProjectStrings.VARIABLES) ? jsonObject.getJSONArray(gdProjectStrings.VARIABLES) : JSONArray());
         int size = variableJSONArray.length();
         for (int index = 0; index < size; index++) {
             this.variableList.add(GDVariable(variableJSONArray.getJSONObject(index)));
@@ -63,7 +63,7 @@ class GDObject {
                 this.effectsList.add(GDEffect(effectsJSONArray.getJSONObject(index)));
             }
         }
-        final JSONArray behaviorsJSONArray = jsonObject.getJSONArray(gdProjectStrings.BEHAVIORS);
+        final JSONArray behaviorsJSONArray = (jsonObject.has(gdProjectStrings.BEHAVIORS) ? jsonObject.getJSONArray(gdProjectStrings.BEHAVIORS) : JSONArray());
         size = behaviorsJSONArray.length();
         for (int index = 0; index < size; index++) {
             this.behaviorContentList.add(GDBehavior(behaviorsJSONArray.getJSONObject(index)));

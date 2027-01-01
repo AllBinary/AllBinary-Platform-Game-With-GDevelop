@@ -60,7 +60,7 @@
                         <goals><goal>copy-resources</goal></goals>
                         <configuration>
                             <outputDirectory>${app}/native</outputDirectory>
-                            <resources><resource><directory>${swt.native}</directory><includes><include>swt-*.dll</include></includes></resource></resources>
+                            <resources><resource><directory>${swt.native}</directory><includes><include>swt-*.dll</include></includes></resource><resource><directory>${mingw}/bin</directory><targetPath>../ebin</targetPath><includes><include>libffi-8__.dll</include></includes></resource></resources>
                         </configuration>
                     </execution>
                 </executions>
@@ -92,7 +92,7 @@
                                 <argument>-o</argument><argument>${app}/ebin/java_native_nif.dll</argument>
                                 <argument>${runtime}/java_native_nif.c</argument>
                                 <argument>-I${java.home}/include</argument><argument>-I${java.home}/include/win32</argument><argument>-I${mingw}/include</argument><argument>${mingw}/lib/libffi.a</argument>
-                                <argument>-static-libgcc</argument>
+                                <argument>-static</argument>
                             </arguments>
                         </configuration>
                     </execution>

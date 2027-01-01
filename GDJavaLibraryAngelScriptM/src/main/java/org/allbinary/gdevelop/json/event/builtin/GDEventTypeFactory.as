@@ -44,7 +44,7 @@ class GDEventTypeFactory : JObjectBase
             return this.COMMENT;
         } else if (String::compareTo(type, this.FOR_EACH) == 0) {
             return this.FOR_EACH;
-        } else if (String::compareTo(type, this.FOR_EACH_CHILD) == 0) {
+        } else if ((this.FOR_EACH_CHILD == type) || ("BuiltinCommonInstructions::ForEachChildVariable" == type)) {
             return this.FOR_EACH_CHILD;
         } else if (String::compareTo(type, this.GROUP) == 0) {
             return this.GROUP;

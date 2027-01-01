@@ -28,7 +28,7 @@ class GDImageResource is GDResource {
         super(kind, jsonObject)
         initFields_GDImageResource()
         var gdProjectStrings = GDProjectStrings.getInstance()
-        _smooth = jsonObject.getBoolean(gdProjectStrings.SMOOTHED)
+        _smooth = jsonObject.optBoolean(gdProjectStrings.SMOOTHED, false)
     }
 }
 

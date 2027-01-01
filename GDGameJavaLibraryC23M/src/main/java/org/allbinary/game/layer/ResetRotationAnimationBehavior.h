@@ -39,10 +39,13 @@ struct ResetRotationAnimationBehavior {
     ResetAnimationBehavior base;
     FrameUtil* frameUtil;
 };
+extern const JavaRefs ResetRotationAnimationBehavior_refs;
 
 
 ResetRotationAnimationBehavior* ResetRotationAnimationBehavior_new(void);
 void ResetRotationAnimationBehavior_init(ResetRotationAnimationBehavior* this);
+#define ResetRotationAnimationBehavior_new0 ResetRotationAnimationBehavior_new
+#define ResetRotationAnimationBehavior_init0 ResetRotationAnimationBehavior_init
 
 ResetRotationAnimationBehavior* ResetRotationAnimationBehavior_getInstance(void);
 

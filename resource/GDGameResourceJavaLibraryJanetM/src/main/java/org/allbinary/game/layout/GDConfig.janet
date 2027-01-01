@@ -34,6 +34,10 @@
 (var jm_getScaleHack nil)
 (var jm_getFontScale nil)
 (var jm_getGameScale nil)
+(var jm_setFingerControls nil)
+(var jm_isFingerControls nil)
+(var jm_setExactText nil)
+(var jm_getTextScale nil)
 (var jm_getScaleThreed nil)
 
 (set jstatic_instance (fn jstatic_instance []
@@ -42,7 +46,9 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (JR/constructorTable @{:jclass "GDConfig" :jname "org.allbinary.game.layout.GDConfig"} jproto))
+    (var this (JR/constructorTable @{:jclass "GDConfig" :jname "org.allbinary.game.layout.GDConfig" :f_fingerControls false :f_exactText false} jproto))
+    
+    
     this))
 
     
@@ -95,6 +101,18 @@
                 (do
                 (break _j2seScale)))))))
     
+(set jm_setFingerControls (fn jm_setFingerControls [this _fingerControls]
+        (set (this :f_fingerControls) _fingerControls)))
+    
+(set jm_isFingerControls (fn jm_isFingerControls [this]
+        (this :f_fingerControls)))
+    
+(set jm_setExactText (fn jm_setExactText [this _exactText]
+        (set (this :f_exactText) _exactText)))
+    
+(set jm_getTextScale (fn jm_getTextScale [this _layoutScale]
+        (if (this :f_exactText) 1.0 (JR/invoke this :jm_getScaleThreed _layoutScale))))
+    
 (set jm_getScaleThreed (fn jm_getScaleThreed [this _layoutScale]
         (var _features (Features/jm_getInstance))
         (var _openGLFeatureFactory (OpenGLFeatureFactory/jm_getInstance))
@@ -108,6 +126,6 @@
             (do
             (break 1.0)))))
 
-(set jproto @{:java-type "GDConfig" :java-interfaces [] :jm_getScale jm_getScale :jm_getScale_0 jm_getScale :jm_getScale2 jm_getScale2 :jm_getScale2_0 jm_getScale2 :jm_getInverseScale jm_getInverseScale :jm_getInverseScale_0 jm_getInverseScale :jm_getScaleHack jm_getScaleHack :jm_getScaleHack_0 jm_getScaleHack :jm_getFontScale jm_getFontScale :jm_getFontScale_1 jm_getFontScale :jm_getGameScale jm_getGameScale :jm_getGameScale_3 jm_getGameScale :jm_getScaleThreed jm_getScaleThreed :jm_getScaleThreed_1 jm_getScaleThreed})
+(set jproto @{:java-type "GDConfig" :java-interfaces [] :jm_getScale jm_getScale :jm_getScale_0 jm_getScale :jm_getScale2 jm_getScale2 :jm_getScale2_0 jm_getScale2 :jm_getInverseScale jm_getInverseScale :jm_getInverseScale_0 jm_getInverseScale :jm_getScaleHack jm_getScaleHack :jm_getScaleHack_0 jm_getScaleHack :jm_getFontScale jm_getFontScale :jm_getFontScale_1 jm_getFontScale :jm_getGameScale jm_getGameScale :jm_getGameScale_3 jm_getGameScale :jm_setFingerControls jm_setFingerControls :jm_setFingerControls_1 jm_setFingerControls :jm_isFingerControls jm_isFingerControls :jm_isFingerControls_0 jm_isFingerControls :jm_setExactText jm_setExactText :jm_setExactText_1 jm_setExactText :jm_getTextScale jm_getTextScale :jm_getTextScale_1 jm_getTextScale :jm_getScaleThreed jm_getScaleThreed :jm_getScaleThreed_1 jm_getScaleThreed})
 
 

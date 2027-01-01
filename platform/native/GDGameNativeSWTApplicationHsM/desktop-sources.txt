@@ -269,3 +269,4 @@ workinghaskell/j2me/media/graphics/GraphicsBasicImageJavaLibraryHsM/src/main/jav
 workhaskell/j2me/media/graphics/animation/sprite/AllBinaryQuarterSpriteAnimationJavaLibraryHsM/src/main/java
 workinghaskell/j2me/input/platform/pc/GameInputSwtJavaLibraryHsM/src/main/java
 AllBinary-Platform-Integrationhaskell/graphics/layer/TiledJSONJavaLibraryHsM/src/main/java
+working_thirdpartyhaskell/physics/jbox2d/jbox2d-libraryHs/src/main/java

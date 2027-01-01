@@ -13,6 +13,14 @@ static func jset_instance(value):
     jclinit_GDFormInputProcessor()
     instance = value
     return value
+static var gdForm = null
+static func jget_gdForm():
+    jclinit_GDFormInputProcessor()
+    return gdForm
+static func jset_gdForm(value):
+    jclinit_GDFormInputProcessor()
+    gdForm = value
+    return value
 
 static var jclinitstate_GDFormInputProcessor = false
 static func jclinit_GDFormInputProcessor():
@@ -20,6 +28,7 @@ static func jclinit_GDFormInputProcessor():
         return
     jclinitstate_GDFormInputProcessor = true
     instance = GDFormInputProcessor.new().jinit_GDFormInputProcessor_0()
+    gdForm = GDForm.new().jinit_GDForm_0()
 
 func jfields_GDFormInputProcessor():
     return self

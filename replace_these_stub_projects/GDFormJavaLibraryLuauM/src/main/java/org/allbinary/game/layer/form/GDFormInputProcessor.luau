@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.layer.form.GDFormInputProcessor"] = GDFormInputPro
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local GDForm = java_lazy("org.allbinary.game.layer.form.GDForm")
 local GDFormInput = java_lazy("org.allbinary.game.layer.form.GDFormInput")
 
 local function java_idiv(a, b)
@@ -85,6 +86,7 @@ function GDFormInputProcessor:reset()
 end
 
 GDFormInputProcessor.instance_f = GDFormInputProcessor.new()
+GDFormInputProcessor.gdForm = GDForm.new()
 
 return GDFormInputProcessor
 

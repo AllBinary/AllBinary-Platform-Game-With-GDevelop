@@ -51,6 +51,7 @@ struct GDTiledLayerFactory {
     BasicColor* debugColor;
     AllBinaryTiledLayer* useAsMiniAllBinaryTiledLayerLateInit;
 };
+extern const JavaRefs GDTiledLayerFactory_refs;
 
 
 GDTiledLayerFactory* GDTiledLayerFactory_new(TileLayer* tileLayer, int32_t* cellTypeIdToGeographicMapCellType, TiledMap* map, Image* tileSetImage, BasicColor* debugColor);

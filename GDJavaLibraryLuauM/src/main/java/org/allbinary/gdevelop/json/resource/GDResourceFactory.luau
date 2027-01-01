@@ -77,6 +77,9 @@ function GDResourceFactory:_init_fields()
     self.KIND = "kind"
     self.IMAGE = "image"
     self.AUDIO = "audio"
+    self.ATLAS = "atlas"
+    self.SPINE = "spine"
+    self.MODEL_3D = "model3D"
     self.FONT = "font"
     self.VIDEO = "video"
     self.JSON = "json"
@@ -101,6 +104,15 @@ end
 
 
 function GDResourceFactory:get(kind)
+        if (self.ATLAS == kind) then
+            return self.ATLAS
+        end
+        if (self.SPINE == kind) then
+            return self.SPINE
+        end
+        if (self.MODEL_3D == kind) then
+            return self.MODEL_3D
+        end
         if ((kind < self.IMAGE and -1) or (kind > self.IMAGE and 1) or 0) == 0 then
             return self.IMAGE
         elseif ((kind < self.AUDIO and -1) or (kind > self.AUDIO and 1) or 0) == 0 then
@@ -127,21 +139,24 @@ end
 
 function GDResourceFactory:create(jsonObject)
         local kind = self:get(jsonObject:getString(self.KIND))
-        if kind == self.IMAGE then
+        if rawequal(kind, self.ATLAS) or rawequal(kind, self.SPINE) or rawequal(kind, self.MODEL_3D) then
+            return GDResource.new(kind, jsonObject)
+        end
+        if rawequal(kind, self.IMAGE) then
             return GDImageResource.new(kind, jsonObject)
-        elseif kind == self.AUDIO then
+        elseif rawequal(kind, self.AUDIO) then
             return GDAudioResource.new(kind, jsonObject)
-        elseif kind == self.FONT then
+        elseif rawequal(kind, self.FONT) then
             return GDFontResource.new(kind, jsonObject)
-        elseif kind == self.VIDEO then
+        elseif rawequal(kind, self.VIDEO) then
             return GDVideoResource.new(kind, jsonObject)
-        elseif kind == self.JSON then
+        elseif rawequal(kind, self.JSON) then
             return GDJsonResource.new(kind, jsonObject)
-        elseif kind == self.TILE_MAP then
+        elseif rawequal(kind, self.TILE_MAP) then
             return GDJsonResource.new(kind, jsonObject)
-        elseif kind == self.TILE_SET then
+        elseif rawequal(kind, self.TILE_SET) then
             return GDJsonResource.new(kind, jsonObject)
-        elseif kind == self.BITMAP_FONT then
+        elseif rawequal(kind, self.BITMAP_FONT) then
             return GDBitmapFontResource.new(kind, jsonObject)
         else
             error(require("java.lang.RuntimeException").new(kind), 0)

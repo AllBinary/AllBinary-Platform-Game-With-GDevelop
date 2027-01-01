@@ -28,6 +28,8 @@
 (var jm_getInstance nil)
 (var jm_init nil)
 (var jm_setAnimationArray nil)
+(var jm_hasFocus nil)
+(var jm_setFocus nil)
 (var jm_add nil)
 (var jm_set nil)
 (var jm_setRotation nil)
@@ -53,19 +55,26 @@
         (var _initIndexedAnimationInterfaceArray (array/new-filled _size nil))
         (do
             (var _index 0)
-            (while (< _index _size)
+            (while (< (let [jv _index] jv) _size)
                 (do
             (try
                 (do
                 (set (_initIndexedAnimationInterfaceArray _index) (JR/invoke (_animationInterfaceFactoryInterfaceArray _index) :jm_getInstance (JR/invoke _gdObject :jm_hashCode))))
-                ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+                ([jerror jfiber] (do (def jexception (JR/javaException jerror)) (cond (or (JR/exceptionIs jexception "Exception"))
+                (do (var _e jexception)
                 (var _commonStrings (CommonStrings/jm_getInstance))
                 (JR/invoke (this :f_logUtil) :jm_put (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append (JR/toString (_animationInterfaceFactoryInterfaceArray _index))) :jm_append " index: ") :jm_appendint _index) :jm_toString) this (_commonStrings :f_CONSTRUCTOR) _e)
-                (JR/invoke (this :f_logUtil) :jm_put (JR/invoke _gdObject :jm_toString) this (_commonStrings :f_CONSTRUCTOR) _e)))))
+                (JR/invoke (this :f_logUtil) :jm_put (JR/invoke _gdObject :jm_toString) this (_commonStrings :f_CONSTRUCTOR) _e)) (propagate jerror jfiber))))))
                 (do (set _index (JR/i32 (+ _index 1))))))
         _initIndexedAnimationInterfaceArray))
     
 (set jm_setAnimationArray (fn jm_setAnimationArray [this _rotationAnimationInterfaceArray]
+    nil))
+    
+(set jm_hasFocus (fn jm_hasFocus [this]
+        false))
+    
+(set jm_setFocus (fn jm_setFocus [this _focused]
     nil))
     
 (set jm_add (fn jm_add [this _gameLayer]
@@ -83,6 +92,6 @@
 (set jm_toString_2 (fn jm_toString_2 [this _gdObject _stringBuffer]
     nil))
 
-(set jproto @{:java-type "GDAnimationBehaviorBase" :java-interfaces [] :jm_init jm_init :types_jm_init_2 ["Any" "GDObject" "[AnimationInterfaceFactoryInterface" ]  :jm_init_2 jm_init :jm_setAnimationArray jm_setAnimationArray :jm_setAnimationArray_1 jm_setAnimationArray :jm_add jm_add :types_jm_add_1 ["Any" "GDGameLayer" ]  :jm_add_1 jm_add :jm_set jm_set :types_jm_set_2 ["Any" "GDGameLayer" "GDObject" ]  :jm_set_2 jm_set :jm_setRotation jm_setRotation :types_jm_setRotation_2 ["Any" "GDGameLayer" "SHORT" ]  :jm_setRotation_2 jm_setRotation :jm_animate jm_animate :types_jm_animate_3 ["Any" "GDObject" "[IndexedAnimation" "LONG" ]  :jm_animate_3 jm_animate :jm_toString_2 jm_toString_2 :types_jm_toString_2 ["Any" "GDObject" "StringMaker" ] })
+(set jproto @{:java-type "GDAnimationBehaviorBase" :java-interfaces [] :jm_init jm_init :types_jm_init_2 ["Any" "GDObject" "[AnimationInterfaceFactoryInterface" ]  :jm_init_2 jm_init :jm_setAnimationArray jm_setAnimationArray :jm_setAnimationArray_1 jm_setAnimationArray :jm_hasFocus jm_hasFocus :jm_hasFocus_0 jm_hasFocus :jm_setFocus jm_setFocus :jm_setFocus_1 jm_setFocus :jm_add jm_add :types_jm_add_1 ["Any" "GDGameLayer" ]  :jm_add_1 jm_add :jm_set jm_set :types_jm_set_2 ["Any" "GDGameLayer" "GDObject" ]  :jm_set_2 jm_set :jm_setRotation jm_setRotation :types_jm_setRotation_2 ["Any" "GDGameLayer" "SHORT" ]  :jm_setRotation_2 jm_setRotation :jm_animate jm_animate :types_jm_animate_3 ["Any" "GDObject" "[IndexedAnimation" "LONG" ]  :jm_animate_3 jm_animate :jm_toString_2 jm_toString_2 :types_jm_toString_2 ["Any" "GDObject" "StringMaker" ] })
 
 

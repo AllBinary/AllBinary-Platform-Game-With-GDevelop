@@ -25,6 +25,8 @@
         
             #include "java/lang/Object.h"
         
+            #include "java/lang/Double.h"
+        
 class GDProjectStrings;
 class BasicArrayList;
 class BasicArrayListD;
@@ -56,25 +58,31 @@ class GDContent
             : public virtual Object
              {
 
-    public: std::string tilemapJsonFile = {};
+    public: using JavaTwoStep = void;
+    public: explicit GDContent(JavaBlank javaBlank);
+        
+    public: /*final*/std::string tilemapJsonFile = {};
 
-    public: std::string tilesetJsonFile = {};
+    public: /*final*/std::string tilesetJsonFile = {};
 
-    public: std::string tilemapAtlasImage = {};
+    public: /*final*/std::string tilemapAtlasImage = {};
 
-    public: std::string displayMode = {};
+    public: /*final*/std::string displayMode = {};
 
-    public: int32_t layerIndex= 0;
+    public: /*final*/int32_t layerIndex = {};
 
-    public: int32_t levelIndex= 0;
+    public: /*final*/int32_t levelIndex = {};
 
-    public: Object* animationSpeedScale = {};
+    public: /*final*/JavaFin<Object*> animationSpeedScale = {};
 
-    public: Object* animationFps = {};
+    public: /*final*/JavaFin<Object*> animationFps = {};
 
-    public: BasicArrayList* directionList;
+    public: /*final*/JavaFin<BasicArrayList*> directionList = {};
 
 public: GDContent(JSONObject* jsonObject);
+public: void javaConstruct(JSONObject* jsonObject);
+
+    private: void javaFields();
 
 };
 

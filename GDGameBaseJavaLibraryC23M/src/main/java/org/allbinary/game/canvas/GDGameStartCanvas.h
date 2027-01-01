@@ -60,6 +60,7 @@ struct GDGameStartCanvas {
     DemoCanvas base;
     int32_t WAIT;
 };
+extern const JavaRefs GDGameStartCanvas_refs;
 
 
 GDGameStartCanvas* GDGameStartCanvas_new(AbeClientInformationInterface* abeClientInformation, CommandListener* commandListener);
@@ -519,6 +520,15 @@ GameCanvasRunnableInterface* GDGameStartCanvas_createRunnable(GDGameStartCanvas*
 #ifndef GDGameStartCanvas_getTypeAsInt
 #define GDGameStartCanvas_getTypeAsInt Canvas_getTypeAsInt
 #endif
+#ifndef GDGameStartCanvas_repaintXYWH
+#define GDGameStartCanvas_repaintXYWH Canvas_repaintXYWH
+#endif
+#ifndef GDGameStartCanvas_getDisplayableType
+#define GDGameStartCanvas_getDisplayableType Canvas_getDisplayableType
+#endif
+#ifndef GDGameStartCanvas_setUIProcess
+#define GDGameStartCanvas_setUIProcess Canvas_setUIProcess
+#endif
 #ifndef GDGameStartCanvas_setUI
 #define GDGameStartCanvas_setUI Displayable_setUI
 #endif
@@ -629,6 +639,36 @@ GameCanvasRunnableInterface* GDGameStartCanvas_createRunnable(GDGameStartCanvas*
 #endif
 #ifndef GDGameStartCanvas_getTypeAsInt
 #define GDGameStartCanvas_getTypeAsInt Displayable_getTypeAsInt
+#endif
+#ifndef GDGameStartCanvas_drawThreed
+#define GDGameStartCanvas_drawThreed Displayable_drawThreed
+#endif
+#ifndef GDGameStartCanvas_onDraw
+#define GDGameStartCanvas_onDraw Displayable_onDraw
+#endif
+#ifndef GDGameStartCanvas_repaintXYWH
+#define GDGameStartCanvas_repaintXYWH Displayable_repaintXYWH
+#endif
+#ifndef GDGameStartCanvas_getAndroidDisplayGraphicsBase
+#define GDGameStartCanvas_getAndroidDisplayGraphicsBase Displayable_getAndroidDisplayGraphicsBase
+#endif
+#ifndef GDGameStartCanvas_getUI
+#define GDGameStartCanvas_getUI Displayable_getUI
+#endif
+#ifndef GDGameStartCanvas_hideNotifyForDisplay
+#define GDGameStartCanvas_hideNotifyForDisplay Displayable_hideNotifyForDisplay
+#endif
+#ifndef GDGameStartCanvas_sizeChangedForDisplay
+#define GDGameStartCanvas_sizeChangedForDisplay Displayable_sizeChangedForDisplay
+#endif
+#ifndef GDGameStartCanvas_showNotifyForDisplay
+#define GDGameStartCanvas_showNotifyForDisplay Displayable_showNotifyForDisplay
+#endif
+#ifndef GDGameStartCanvas_getDisplayableType
+#define GDGameStartCanvas_getDisplayableType Displayable_getDisplayableType
+#endif
+#ifndef GDGameStartCanvas_setUIProcess
+#define GDGameStartCanvas_setUIProcess Displayable_setUIProcess
 #endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void GDGameStartCanvas_staticInit(void);

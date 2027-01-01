@@ -1,4 +1,4 @@
-{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules #-}
+{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules, BangPatterns #-}
 {-# LANGUAGE TypeOperators, FlexibleInstances, FlexibleContexts, DataKinds, TypeApplications, MultiParamTypeClasses, UndecidableInstances #-}
 {-# OPTIONS_GHC -fno-cse -fno-full-laziness #-}
 -- 
@@ -33,6 +33,8 @@ import Numeric (showHex)
 import System.IO
 import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
+import qualified ThreadLocal -- same package or java.lang
+import qualified GDInstructionState -- same package or java.lang
 import qualified GameInputProcessor -- org.allbinary.game.input.GameInputProcessor
 import qualified InputFactory -- org.allbinary.game.input.InputFactory
 
@@ -40,6 +42,7 @@ default (Int, Int64, Double)
 
 data GDSceneGlobals = GDSceneGlobals
     { header_ :: JavaHeader
+    , instructions :: IORef (GDInstructionState.GDInstructionState)
     , anyKeyProcessorArray :: IORef (JavaArray (GameInputProcessor.GameInputProcessor))
     , inputProcessorArray :: IORef (JavaArray (GameInputProcessor.GameInputProcessor))
     , unmappedInputProcessorArray :: IORef (JavaArray (GameInputProcessor.GameInputProcessor))
@@ -59,6 +62,9 @@ instance JavaObjectClass GDSceneGlobals where
     jheaderMaybe object = if jrecordIsNull object then Nothing else Just object.header_
     javaClassName _ = "org.allbinary.game.canvas.GDSceneGlobals"
 
+instance (a ~ (GDInstructionState.GDInstructionState)) => JavaFieldOf.JFieldOf "instructions" GDSceneGlobals a where
+    jfieldOf object = object.instructions
+
 instance (a ~ (JavaArray (GameInputProcessor.GameInputProcessor))) => JavaFieldOf.JFieldOf "anyKeyProcessorArray" GDSceneGlobals a where
     jfieldOf object = object.anyKeyProcessorArray
 
@@ -67,6 +73,10 @@ instance (a ~ (JavaArray (GameInputProcessor.GameInputProcessor))) => JavaFieldO
 
 instance (a ~ (JavaArray (GameInputProcessor.GameInputProcessor))) => JavaFieldOf.JFieldOf "unmappedInputProcessorArray" GDSceneGlobals a where
     jfieldOf object = object.unmappedInputProcessorArray
+
+aCTIVE :: ThreadLocal.ThreadLocal
+{-# NOINLINE aCTIVE #-}
+aCTIVE = unsafePerformIO ((ThreadLocal.new_))
 
 toString :: (JavaObjectClass this_) => this_ -> IO (String)
 toString object_ = jmethod object_ "toString" (\() -> jobjectToString object_) ()
@@ -77,15 +87,19 @@ toString_super object_ = jobjectToString object_
 newRecord_ :: IO GDSceneGlobals
 newRecord_ = do
     header_ <- newJavaHeader
+    instructions <- newIORef javaNull
     anyKeyProcessorArray <- newIORef javaNull
     inputProcessorArray <- newIORef javaNull
     unmappedInputProcessorArray <- newIORef javaNull
-    let this = GDSceneGlobals header_ anyKeyProcessorArray inputProcessorArray unmappedInputProcessorArray
+    let this = GDSceneGlobals header_ instructions anyKeyProcessorArray inputProcessorArray unmappedInputProcessorArray
     jregisterLevel header_ this
+    jregisterMethod header_ "deactivate" (\() -> deactivate_impl this)
+    jregisterMethod header_ "activate" (\() -> activate_impl this)
     pure this
 
 initFields_ :: GDSceneGlobals -> IO ()
 initFields_ this = do
+    jset this.instructions =<< (GDInstructionState.new_)
     jset this.anyKeyProcessorArray ((jnewArray (1) javaNull))
     jset this.inputProcessorArray ((jnewArray ((jget ((jio (InputFactory.getInstance))).mAX)) javaNull))
     jset this.unmappedInputProcessorArray ((jnewArray ((jget ((jio (InputFactory.getInstance))).mAX)) javaNull))
@@ -101,4 +115,44 @@ init_ :: GDSceneGlobals -> IO ()
 init_ this = do
     initFields_ this
 
+
+hasCurrent :: IO (Bool)
+hasCurrent = do
+        hoisted_N65929 <- (ThreadLocal.get GDSceneGlobals.aCTIVE)
+        jpure ((hoisted_N65929 /= javaNull))
+
+
+deactivate :: (JavaObjectClass this_) => this_ -> IO (())
+deactivate object_ = jmethod object_ "deactivate" (\() -> (deactivate_impl (javaCast object_ :: GDSceneGlobals))) ()
+
+deactivate_super :: (JavaObjectClass this_) => this_ -> IO (())
+deactivate_super object_ = (deactivate_impl (javaCast object_ :: GDSceneGlobals))
+
+deactivate_impl :: GDSceneGlobals -> IO (())
+deactivate_impl this = do
+        (ThreadLocal.get GDSceneGlobals.aCTIVE) >>= \javaGuardValue_ -> when (javaGuardValue_ == this) $ do
+            Control.Monad.void (ThreadLocal.remove GDSceneGlobals.aCTIVE)
+        pure ()
+
+
+current :: IO (GDSceneGlobals)
+current = do
+        globals <- (fmap (\value_ -> javaCast value_ :: GDSceneGlobals) (ThreadLocal.get GDSceneGlobals.aCTIVE))
+        when (globals == javaNull) $ do
+            javaThrow ((JavaException "IllegalStateException" "No active GDevelop scene"))
+        jpure (globals)
+
+
+activate :: (JavaObjectClass this_) => this_ -> IO (())
+activate object_ = jmethod object_ "activate" (\() -> (activate_impl (javaCast object_ :: GDSceneGlobals))) ()
+
+activate_super :: (JavaObjectClass this_) => this_ -> IO (())
+activate_super object_ = (activate_impl (javaCast object_ :: GDSceneGlobals))
+
+activate_impl :: GDSceneGlobals -> IO (())
+activate_impl this = do
+        Control.Monad.void (ThreadLocal.set GDSceneGlobals.aCTIVE this)
+        pure ()
+
+-- Java nested class VariablePoint: move it to its own module VariablePoint
 

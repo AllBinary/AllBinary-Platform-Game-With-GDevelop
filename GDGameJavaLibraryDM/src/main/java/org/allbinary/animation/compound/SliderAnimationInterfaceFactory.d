@@ -33,9 +33,9 @@ class SliderAnimationInterfaceFactory : org_allbinary_animation_compound_Compoun
     alias ScaleProperties = org_allbinary_media_ScaleProperties.ScaleProperties;
     alias CompoundAnimationInterfaceFactory = org_allbinary_animation_compound_CompoundAnimationInterfaceFactory.CompoundAnimationInterfaceFactory;
     alias SliderAnimation = org_allbinary_animation_compound_SliderAnimation.SliderAnimation;
-    private int width;
-    private int height;
-    ScaleProperties scaleProperties;
+    private int width; alias width_jfield = width;
+    private int height; alias height_jfield = height;
+    ScaleProperties scaleProperties; alias scaleProperties_jfield = scaleProperties;
 
 // Java field initializers and instance initializer blocks run after the super constructor
 private void jfields_SliderAnimationInterfaceFactory()
@@ -58,7 +58,7 @@ private void jfields_SliderAnimationInterfaceFactory()
 
     override Animation[] createArray(int size)
     {
-        return new IndexedAnimation[](size);
+        return jnewArray!(IndexedAnimation[])(size);
     }
     
 

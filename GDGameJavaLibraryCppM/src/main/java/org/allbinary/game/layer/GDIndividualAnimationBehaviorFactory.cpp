@@ -69,12 +69,22 @@
 #endif
 
 
-GDIndividualAnimationBehaviorFactory::GDIndividualAnimationBehaviorFactory() {
+GDIndividualAnimationBehaviorFactory::GDIndividualAnimationBehaviorFactory() : GDIndividualAnimationBehaviorFactory(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
-        auto GDIndividualAnimationBehaviorFactory::instance_owner() -> GDIndividualAnimationBehaviorFactory* { static std::unique_ptr<GDIndividualAnimationBehaviorFactory> value(new GDIndividualAnimationBehaviorFactory()); return value.get(); }
-GDIndividualAnimationBehaviorFactory* GDIndividualAnimationBehaviorFactory::instance = nullptr;
+        
+auto GDIndividualAnimationBehaviorFactory::javaConstruct() -> void {
+        (JavaTemps(), JavaSuper<GDAnimationBehaviorBaseFactory>{this});
+        }
+        
+GDIndividualAnimationBehaviorFactory::GDIndividualAnimationBehaviorFactory(JavaBlank javaBlank) : GDAnimationBehaviorBaseFactory(javaBlank) {
+            (void) javaBlank;
+        }
 
-    auto GDIndividualAnimationBehaviorFactory::getInstance() -> GDAnimationBehaviorBaseFactory* { return instance_owner(); }
+        auto GDIndividualAnimationBehaviorFactory::instance_owner() -> JavaVar<GDIndividualAnimationBehaviorFactory*>& { static JavaOnce<JavaVar<GDIndividualAnimationBehaviorFactory*>> value; return value.get([](JavaVar<GDIndividualAnimationBehaviorFactory*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDIndividualAnimationBehaviorFactory>().get())); }); }
+/*final*/JavaFin<GDIndividualAnimationBehaviorFactory*> GDIndividualAnimationBehaviorFactory::instance = std::move(GDIndividualAnimationBehaviorFactory::instance_owner());
+
+    auto GDIndividualAnimationBehaviorFactory::getInstance() -> GDAnimationBehaviorBaseFactory* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 
 
     auto GDIndividualAnimationBehaviorFactory::create() -> GDAnimationBehaviorBase*{
@@ -84,7 +94,7 @@ GDIndividualAnimationBehaviorFactory* GDIndividualAnimationBehaviorFactory::inst
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new GDIndividualAnimationBehavior();
+                        return JavaTemps().keep(JavaNew<GDIndividualAnimationBehavior>().get());
 }
 
 

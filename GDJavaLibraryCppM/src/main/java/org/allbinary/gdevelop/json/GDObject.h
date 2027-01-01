@@ -77,21 +77,27 @@ class GDObject
             : public virtual Object
              {
 
-    public: JSONObject* jsonObject = {};
+    public: using JavaTwoStep = void;
+    public: explicit GDObject(JavaBlank javaBlank);
+        
+    public: /*final*/JavaFin<JSONObject*> jsonObject = {};
 
-    public: std::string type = {};
+    public: /*final*/std::string type = {};
 
-    public: std::string name = {};
+    public: /*final*/std::string name = {};
 
-    public: std::string tags = {};
+    public: /*final*/std::string tags = {};
 
-    public: BasicArrayList* variableList;
+    public: /*final*/JavaFin<BasicArrayList*> variableList = {};
 
-    public: BasicArrayList* effectsList;
+    public: /*final*/JavaFin<BasicArrayList*> effectsList = {};
 
-    public: BasicArrayList* behaviorContentList;
+    public: /*final*/JavaFin<BasicArrayList*> behaviorContentList = {};
 
 public: GDObject(std::string type, JSONObject* jsonObject);
+public: void javaConstruct(std::string type, JSONObject* jsonObject);
+
+    private: void javaFields();
 
 };
 

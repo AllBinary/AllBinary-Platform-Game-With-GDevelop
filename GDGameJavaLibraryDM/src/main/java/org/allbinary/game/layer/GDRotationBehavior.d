@@ -41,8 +41,8 @@ class GDRotationBehavior : org_allbinary_game_layer_GDAnimationBehaviorBase.GDAn
     alias FrameUtil = org_allbinary_math_FrameUtil.FrameUtil;
     alias GDAnimationBehaviorBase = org_allbinary_game_layer_GDAnimationBehaviorBase.GDAnimationBehaviorBase;
     alias GDGameLayer = org_allbinary_game_layer_GDGameLayer.GDGameLayer;
-    FrameUtil frameUtil;
-    RotationAnimation[] rotationAnimationInterfaceArrayP;
+    FrameUtil frameUtil; alias frameUtil_jfield = frameUtil;
+    RotationAnimation[] rotationAnimationInterfaceArrayP; alias rotationAnimationInterfaceArrayP_jfield = rotationAnimationInterfaceArrayP;
 
 // Java field initializers and instance initializer blocks run after the super constructor
 private void jfields_GDRotationBehavior()
@@ -65,18 +65,18 @@ this()
     override IndexedAnimation[] init_(GDObject gdObject, AnimationInterfaceFactoryInterface[] animationInterfaceFactoryInterfaceArray)
     {
         int size = cast(int) animationInterfaceFactoryInterfaceArray.length;
-        RotationAnimation[] initIndexedAnimationInterfaceArray = new RotationAnimation[](size);
+        RotationAnimation[] initIndexedAnimationInterfaceArray = jnewArray!(RotationAnimation[])(size);
         for (int index = 0; index < size; index++) {
-            try {
+            try { try {
                 initIndexedAnimationInterfaceArray[index] = jcast!(RotationAnimation)(animationInterfaceFactoryInterfaceArray[index].getInstance(0));
-            } catch (JException e) {
+            } catch (JRangeError jrange) { throw jindexException(jrange); } } catch (JException e) {
                 CommonStrings commonStrings = CommonStrings.getInstance();
                 this.logUtil.put(jstr(new StringMaker().append(jstr(animationInterfaceFactoryInterfaceArray[index])).append(" index: ").appendint(index)), this, commonStrings.CONSTRUCTOR, e);
                 this.logUtil.put(jstr(gdObject), this, commonStrings.CONSTRUCTOR, e);
             }
         }
         this.rotationAnimationInterfaceArrayP = initIndexedAnimationInterfaceArray;
-        return cast(IndexedAnimation[]) initIndexedAnimationInterfaceArray;
+        return initIndexedAnimationInterfaceArray;
     }
     
 

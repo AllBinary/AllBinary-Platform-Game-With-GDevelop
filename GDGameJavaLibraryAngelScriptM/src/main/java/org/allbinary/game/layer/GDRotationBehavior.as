@@ -47,18 +47,14 @@ class GDRotationBehavior : GDAnimationBehaviorBase
                 if (cast<Exception>(jex0) !is null) {
                     Exception@ e = cast<Exception>(jex0);
                 CommonStrings@ commonStrings = CommonStrings::getInstance();
-                this.logUtil.put(StringMaker().jinit_StringMaker().append(animationInterfaceFactoryInterfaceArray[index].toString()).append(" index: ").appendint(index).toString(), this, commonStrings.CONSTRUCTOR, e);
+                auto jo1 = StringMaker().jinit_StringMaker(); this.logUtil.put(jo1.append(animationInterfaceFactoryInterfaceArray[index].toString()).append(" index: ").appendint(index).toString(), this, commonStrings.CONSTRUCTOR, e);
                 this.logUtil.put(gdObject.toString(), this, commonStrings.CONSTRUCTOR, e);
                 }
                 else { jthrow(jex0); }
             }
         }
         @this.rotationAnimationInterfaceArrayP = initIndexedAnimationInterfaceArray;
-        IndexedAnimation@[]@ animations = array<IndexedAnimation@>(size);
-        for (int i = 0; i < size; ++i) {
-            @animations[i] = initIndexedAnimationInterfaceArray[i];
-        }
-        return animations;
+        return initIndexedAnimationInterfaceArray;
     }
     
 

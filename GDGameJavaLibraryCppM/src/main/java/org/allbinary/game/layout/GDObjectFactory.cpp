@@ -63,15 +63,20 @@
 #endif
 
 
-GDObjectFactory::GDObjectFactory() {
+GDObjectFactory::GDObjectFactory() : GDObjectFactory(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
         
+auto GDObjectFactory::javaConstruct() -> void {
+        }
+        
+GDObjectFactory::GDObjectFactory(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
+
+        
     auto GDObjectFactory::get(int32_t width, int32_t height, std::string name) -> GDObject*{
-
-
-
-                            throw RuntimeException();
-                    
+throw (JavaTemps(), RuntimeException());
 }
 
 

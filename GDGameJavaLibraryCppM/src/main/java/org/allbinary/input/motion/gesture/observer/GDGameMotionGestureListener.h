@@ -83,41 +83,47 @@ class GDGameMotionGestureListener
             : public virtual Object
             , public virtual MotionGestureEventListener {
 
-    /*protected*/ public: LogUtil* logUtil;
+    public: using JavaTwoStep = void;
+    public: explicit GDGameMotionGestureListener(JavaBlank javaBlank);
+        
+    /*protected*/ public: /*final*/JavaFin<LogUtil*> logUtil = {};
 
-    private: CommonStrings* commonStrings;
+    private: /*final*/JavaFin<CommonStrings*> commonStrings = {};
 
-    private: RectangleCollisionUtil* rectangleCollisionUtil;
+    private: /*final*/JavaFin<RectangleCollisionUtil*> rectangleCollisionUtil = {};
 
-    private: BasicArrayList* gameLayerDraggedList;
+    private: JavaVar<BasicArrayList*> gameLayerDraggedList = {};
 
 public: GDGameMotionGestureListener();
+public: void javaConstruct();
 
-    public: void onEvent(AllBinaryEventObject* eventObject);
+    public: virtual void onEvent(AllBinaryEventObject* eventObject);
 
-    public: void onUpMotionGestureEvent(MotionGestureEvent* ev);
+    public: virtual void onUpMotionGestureEvent(MotionGestureEvent* ev);
 
-    public: void onDownMotionGestureEvent(MotionGestureEvent* ev);
+    public: virtual void onDownMotionGestureEvent(MotionGestureEvent* ev);
 
-    public: void onLeftMotionGestureEvent(MotionGestureEvent* ev);
+    public: virtual void onLeftMotionGestureEvent(MotionGestureEvent* ev);
 
-    public: void onRightMotionGestureEvent(MotionGestureEvent* ev);
+    public: virtual void onRightMotionGestureEvent(MotionGestureEvent* ev);
 
-    public: void onDiagonalDownRightMotionGestureEvent(MotionGestureEvent* ev);
+    public: virtual void onDiagonalDownRightMotionGestureEvent(MotionGestureEvent* ev);
 
-    public: void onDiagonalDownLeftMotionGestureEvent(MotionGestureEvent* ev);
+    public: virtual void onDiagonalDownLeftMotionGestureEvent(MotionGestureEvent* ev);
 
-    public: void onDiagonalUpRightMotionGestureEvent(MotionGestureEvent* ev);
+    public: virtual void onDiagonalUpRightMotionGestureEvent(MotionGestureEvent* ev);
 
-    public: void onDiagonalUpLeftMotionGestureEvent(MotionGestureEvent* ev);
+    public: virtual void onDiagonalUpLeftMotionGestureEvent(MotionGestureEvent* ev);
 
-    public: void onScrolledMotionGestureEvent(MotionGestureEvent* motionGestureEvent);
+    public: virtual void onScrolledMotionGestureEvent(MotionGestureEvent* motionGestureEvent);
 
-    public: void onPressedMotionGestureEvent(MotionGestureEvent* ev);
+    public: virtual void onPressedMotionGestureEvent(MotionGestureEvent* ev);
 
-    public: void released(MotionGestureEvent* ev);
+    public: virtual void released(MotionGestureEvent* ev);
 
-    public: void onMotionGestureEvent(MotionGestureEvent* ev);
+    public: virtual void onMotionGestureEvent(MotionGestureEvent* ev);
+
+    private: void javaFields();
 
 };
 

@@ -27,8 +27,6 @@
         
         #include "org/allbinary/game/canvas/GDGameHelpPaintable.h"
         
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <vector>
         
@@ -70,7 +68,12 @@
 #include "Object.h"
 #endif
 
-decltype(GDGameHelpPaintable::SINGLETON) GDGameHelpPaintable::SINGLETON = new GDGameHelpPaintable();
+
+GDGameHelpPaintable::GDGameHelpPaintable(JavaBlank javaBlank) : HelpPaintable(javaBlank) {
+            (void) javaBlank;
+        }
+
+        decltype(GDGameHelpPaintable::SINGLETON) GDGameHelpPaintable::SINGLETON = (JavaTemps(), JavaNew<GDGameHelpPaintable>().get());
 
     auto GDGameHelpPaintable::getInstance() -> HelpPaintable*{
 
@@ -83,17 +86,21 @@ decltype(GDGameHelpPaintable::SINGLETON) GDGameHelpPaintable::SINGLETON = new GD
 }
 
 
-GDGameHelpPaintable::GDGameHelpPaintable() : HelpPaintable("Help Screen", BasicColorFactory::getInstance()->BLACK, BasicColorFactory::getInstance()->RED){
+GDGameHelpPaintable::GDGameHelpPaintable() : GDGameHelpPaintable(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
+        }
+        
+auto GDGameHelpPaintable::javaConstruct() -> void
+            {
+        (JavaTemps(), JavaSuper<HelpPaintable>{this,javaOrdered( "Help Screen"), JavaTemps().keep(javaHere(JavaTemps().keep(BasicColorFactory::getInstance()))->BLACK), JavaTemps().keep(javaHere(JavaTemps().keep(BasicColorFactory::getInstance()))->RED)});
 
-                        //super/this constructor call is in the constructor initializer list.
-                        
 
                             //For kotlin this is before the body of the constructor.
                     
-this->setInputInfoP(std::vector<std::string>
+(JavaTemps(), this->setInputInfoP(JavaTemps().keep((JavaArray<std::string>
                                                 {
                                                     "Line 1","Line 2"
-                                                });
+                                                }))));
     
 }
 

@@ -270,3 +270,4 @@ workingsquirrel/j2me/media/graphics/geography/map/RaceTrackGeographicMapLibraryS
 workingsquirrel/j2me/media/graphics/geography/PathFindingNodeCostJavaLibrarySquirrelM/src/main/java
 workingsquirrel/j2me/media/graphics/geography/PathFindingNodeCostPerformantJavaLibrarySquirrelM/src/main/java
 workingsquirrel/j2me/media/sound/MusicJ2MEJavaLibrarySquirrelM/src/main/java
+working_thirdpartysquirrel/physics/jbox2d/jbox2d-librarySquirrel/src/main/java

@@ -45,6 +45,7 @@ struct SliderAnimationInterfaceFactory {
     int32_t height;
     ScaleProperties* scaleProperties;
 };
+extern const JavaRefs SliderAnimationInterfaceFactory_refs;
 
 
 SliderAnimationInterfaceFactory* SliderAnimationInterfaceFactory_new(AnimationInterfaceFactoryInterface** basicAnimationInterfaceFactoryInterfaceArray, int32_t width, int32_t height, AnimationBehaviorFactory* animationBehaviorFactory);

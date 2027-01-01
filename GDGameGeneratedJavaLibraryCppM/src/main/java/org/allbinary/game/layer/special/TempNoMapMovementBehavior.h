@@ -57,14 +57,18 @@
         
 class TempNoMapMovementBehavior: public TempMovementBehavior {
 
-    private: static TempNoMapMovementBehavior* instance_owner();
-    private: static TempNoMapMovementBehavior* instance;
+    private: static JavaVar<TempNoMapMovementBehavior*>& instance_owner();
+    private: static /*final*/JavaFin<TempNoMapMovementBehavior*> instance;
 
     public: static TempNoMapMovementBehavior* getInstance();
 
 
             
     public: TempNoMapMovementBehavior();
+    public: void javaConstruct();
+        
+    public: using JavaTwoStep = void;
+    public: explicit TempNoMapMovementBehavior(JavaBlank javaBlank);
         
 
 };

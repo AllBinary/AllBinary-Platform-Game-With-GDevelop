@@ -64,10 +64,19 @@
 #endif
 
 
-GDTwodBehavior2::GDTwodBehavior2(GDAnimationBehaviorBase* animationBehavior) : GDTwodBehavior(animationBehavior){
+GDTwodBehavior2::GDTwodBehavior2(JavaBlank javaBlank) : GDTwodBehavior(javaBlank) {
+            (void) javaBlank;
+        }
 
-                        //super/this constructor call is in the constructor initializer list.
-                        
+        
+GDTwodBehavior2::GDTwodBehavior2(GDAnimationBehaviorBase* animationBehavior) : GDTwodBehavior2(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct(animationBehavior));
+        }
+        
+auto GDTwodBehavior2::javaConstruct(GDAnimationBehaviorBase* animationBehavior) -> void
+            {
+        (JavaTemps(), JavaSuper<GDTwodBehavior>{this, animationBehavior});
+
 
                             //For kotlin this is before the body of the constructor.
                     

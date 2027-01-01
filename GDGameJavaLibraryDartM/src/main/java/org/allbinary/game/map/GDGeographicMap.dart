@@ -66,7 +66,7 @@ class GDGeographicMap extends RaceTrackGeographicMap {
     }
     
 
-    GDGeographicMap(AllBinaryTiledLayerFactoryInterface tiledLayerFactoryInterface, TileLayer tileLayer, List<int> cellTypeIdToGeographicMapCellType, TiledMap map, Image tileSetImage, GeographicMapCellTypeFactory geographicMapCellTypeFactory, BasicColor foregroundColor, BasicColor backgroundColor, BasicColor debugColor, CustomMapGeneratorBaseFactory customMapGeneratorBaseFactory) : super(RaceTrackInfo(SmallIntegerSingletonFactory.getInstance().getAt(tileLayer.getId()), SmallIntegerSingletonFactory.getInstance().getAt(tileLayer.getId()).toString(), RaceTrackFrictionProperties(0, 0), foregroundColor, backgroundColor, 0, 0, 0), RaceTrackData(SmallIntegerSingletonFactory.getInstance().getAt(0), map.getTileWidth(), map.getTileHeight(), map.getTileWidth() ~/ 4, map.getTileHeight() ~/ 4, cellTypeIdToGeographicMapCellType, tileLayer.getMapArray()), tiledLayerFactoryInterface, SimpleGeographicMapCellPositionFactory(), GeographicMapCellPositionBaseFactory(), geographicMapCellTypeFactory, customMapGeneratorBaseFactory) {
+    GDGeographicMap(AllBinaryTiledLayerFactoryInterface tiledLayerFactoryInterface, TileLayer tileLayer, List<int> cellTypeIdToGeographicMapCellType, TiledMap map, Image tileSetImage, GeographicMapCellTypeFactory geographicMapCellTypeFactory, BasicColor foregroundColor, BasicColor backgroundColor, BasicColor debugColor, CustomMapGeneratorBaseFactory customMapGeneratorBaseFactory) : super(RaceTrackInfo(SmallIntegerSingletonFactory.getInstance().getAt(tileLayer.getId()), jstr(SmallIntegerSingletonFactory.getInstance().getAt(tileLayer.getId())), RaceTrackFrictionProperties(0, 0), foregroundColor, backgroundColor, 0, 0, 0), RaceTrackData(SmallIntegerSingletonFactory.getInstance().getAt(0), map.getTileWidth(), map.getTileHeight(), map.getTileWidth() ~/ 4, map.getTileHeight() ~/ 4, cellTypeIdToGeographicMapCellType, tileLayer.getMapArray()), tiledLayerFactoryInterface, SimpleGeographicMapCellPositionFactory(), GeographicMapCellPositionBaseFactory(), geographicMapCellTypeFactory, customMapGeneratorBaseFactory) {
         this.initFieldsGDGeographicMap();
         
         this.map = map;
@@ -100,7 +100,7 @@ class GDGeographicMap extends RaceTrackGeographicMap {
                 for (int index2 = 0; index2 < tileCount; index2++) {
                     tile = tileSet.getTile(index2);
                     animation = tile.getAnimation();
-                    if (animation != Animation.NULL_ANIMATION) {
+                    if (!identical(animation, Animation.NULL_ANIMATION)) {
                         tileList.add(tile);
                     }
                 }
@@ -125,9 +125,8 @@ class GDGeographicMap extends RaceTrackGeographicMap {
         for (int index = 0; index < size; index++) {
             tile = jJavaCast<Tile>(tileList.get(index));
             animationTileIndex = tiledLayer.createAnimatedTile(tile.getId());
-            this.logUtil.putF(CREATING_ANIMATION_TILE + jstr(animationTileIndex), this, this.commonStrings.PROCESS);
-            animation = tile.getAnimation();
-            this.animationArray[index] = animation;
+            this.logUtil.putF(jstr(CREATING_ANIMATION_TILE) + jstr(animationTileIndex), this, this.commonStrings.PROCESS);
+            this.animationArray[index] = (animation = tile.getAnimation());
             this.animationTileIndexArray[index] = animationTileIndex;
             allBinaryJ2METiledLayer.updateCells((jJavaCast<TileLayer>(this.map.getLayer(0))).getMapArray(), (jJavaCast<Frame>(animation.getFrame().get(0))).getTileid(), animationTileIndex);
         }
@@ -146,13 +145,13 @@ class GDGeographicMap extends RaceTrackGeographicMap {
         late Frame frame;
         final TiledLayer tiledLayer = (jJavaCast<AllBinaryJ2METiledLayer>(this.getAllBinaryTiledLayer())).getTiledLayer();
         for (int index = 0; index < size; index++) {
-            animation = (this.animationArray[index]! as Animation);
+            animation = ((this.animationArray[index] as dynamic) as Animation);
             frame = jJavaCast<Frame>(animation.getFrame().get(this.currentFrameArray[index]));
-            if (startTime - this.startTimeFrameArray[index] > frame.getDuration()) {
+            if (startTime - (this.startTimeFrameArray[index] as int) > frame.getDuration()) {
                 this.startTimeFrameArray[index] = startTime;
                 tiledLayer.setAnimatedTile(this.animationTileIndexArray[index], frame.getTileid());
-                if (this.currentFrameArray[index] + 1 < animation.getFrame().size()) {
-                    this.currentFrameArray[index]++;
+                if (jint(this.currentFrameArray[index] + 1) < animation.getFrame().size()) {
+                    this.currentFrameArray[index] = jint(this.currentFrameArray[index] + 1);
                 } else {
                     this.currentFrameArray[index] = 0;
                 }
@@ -165,22 +164,22 @@ class GDGeographicMap extends RaceTrackGeographicMap {
     void reset() {
         final dynamic allBinaryTiledLayer = this.getAllBinaryTiledLayer();
         final int lastHeight = GameTickDisplayInfoSingleton.getInstance().getLastHeight();
-        final int y = (-lastHeight + allBinaryTiledLayer.getHeight()).toInt();
-        allBinaryTiledLayer.setPosition(0, -y, allBinaryTiledLayer.getZP());
+        final int y = jint(-lastHeight + (allBinaryTiledLayer.getHeight() as int));
+        allBinaryTiledLayer.setPosition(0, jint(-y), allBinaryTiledLayer.getZP());
     }
     
 
     @override
     GeographicMapCellPosition getCellPositionAtXY(int x, int y) {
         final dynamic allBinaryTiledLayer = this.getAllBinaryTiledLayer();
-        return super.getCellPositionAtXY((x + allBinaryTiledLayer.getXP()).toInt(), (y + allBinaryTiledLayer.getYP()).toInt());
+        return super.getCellPositionAtXY(jint(x + (allBinaryTiledLayer.getXP() as int)), jint(y + (allBinaryTiledLayer.getYP() as int)));
     }
     
 
     @override
     GeographicMapCellPosition getCellPositionAtXYNoThrow(int x, int y) {
         final dynamic allBinaryTiledLayer = this.getAllBinaryTiledLayer();
-        return super.getCellPositionAtXYNoThrow((x + allBinaryTiledLayer.getXP()).toInt(), (y + allBinaryTiledLayer.getYP()).toInt());
+        return super.getCellPositionAtXYNoThrow(jint(x + (allBinaryTiledLayer.getXP() as int)), jint(y + (allBinaryTiledLayer.getYP() as int)));
     }
 }
 

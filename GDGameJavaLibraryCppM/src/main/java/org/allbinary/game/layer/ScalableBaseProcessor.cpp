@@ -64,12 +64,21 @@
 #endif
 
 
-ScalableBaseProcessor::ScalableBaseProcessor() {
+ScalableBaseProcessor::ScalableBaseProcessor() : ScalableBaseProcessor(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
-        auto ScalableBaseProcessor::instance_owner() -> ScalableBaseProcessor* { static std::unique_ptr<ScalableBaseProcessor> value(new ScalableBaseProcessor()); return value.get(); }
-ScalableBaseProcessor* ScalableBaseProcessor::instance = nullptr;
+        
+auto ScalableBaseProcessor::javaConstruct() -> void {
+        }
+        
+ScalableBaseProcessor::ScalableBaseProcessor(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
 
-    auto ScalableBaseProcessor::getInstance() -> ScalableBaseProcessor* { return instance_owner(); }
+        auto ScalableBaseProcessor::instance_owner() -> JavaVar<ScalableBaseProcessor*>& { static JavaOnce<JavaVar<ScalableBaseProcessor*>> value; return value.get([](JavaVar<ScalableBaseProcessor*>& made) { made = (JavaTemps(), javaFresh(JavaNew<ScalableBaseProcessor>().get())); }); }
+/*final*/JavaFin<ScalableBaseProcessor*> ScalableBaseProcessor::instance = std::move(ScalableBaseProcessor::instance_owner());
+
+    auto ScalableBaseProcessor::getInstance() -> ScalableBaseProcessor* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 
 
     auto ScalableBaseProcessor::process(GDGameLayer* gameLayer, IndexedAnimation* initIndexedAnimationInterface) -> void{

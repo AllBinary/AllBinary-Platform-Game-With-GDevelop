@@ -1,4 +1,4 @@
-{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules #-}
+{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules, BangPatterns #-}
 {-# LANGUAGE TypeOperators, FlexibleInstances, FlexibleContexts, DataKinds, TypeApplications, MultiParamTypeClasses, UndecidableInstances #-}
 {-# OPTIONS_GHC -fno-cse -fno-full-laziness #-}
 -- 
@@ -162,12 +162,12 @@ init_1 this jsonObject = do
         jset (this).personalizedSize (assignedValue)
         assignedValue <- (JSONObject.getString jsonObject (jget (gdProjectStrings).lAYER))
         jset (this).layer (assignedValue)
-        assignedValue <- (JSONObject.getDouble jsonObject (jget (gdProjectStrings).wIDTH))
-        jset (this).width (assignedValue)
-        assignedValue <- (JSONObject.getDouble jsonObject (jget (gdProjectStrings).hEIGHT))
-        jset (this).height (assignedValue)
-        assignedValue <- (JSONObject.getString jsonObject (jget (gdProjectStrings).pERSISTED_UUID))
-        jset (this).persistentUuid (assignedValue)
+        hoisted_N66700 <- jpure ((jget (this).personalizedSize))
+        jset (this).width ((if (hoisted_N66700 || (jio (JSONObject.has jsonObject (jget (gdProjectStrings).wIDTH)))) then (jio (JSONObject.getDouble jsonObject (jget (gdProjectStrings).wIDTH))) else 0))
+        hoisted_N66818 <- jpure ((jget (this).personalizedSize))
+        jset (this).height ((if (hoisted_N66818 || (jio (JSONObject.has jsonObject (jget (gdProjectStrings).hEIGHT)))) then (jio (JSONObject.getDouble jsonObject (jget (gdProjectStrings).hEIGHT))) else 0))
+        hoisted_N66928 <- (JSONObject.has jsonObject (jget (gdProjectStrings).pERSISTED_UUID))
+        jset (this).persistentUuid (jforceString ((if hoisted_N66928 then (jio (JSONObject.getString jsonObject (jget (gdProjectStrings).pERSISTED_UUID))) else "")))
         numberPropertiesJSONArray <- (JSONObject.getJSONArray jsonObject (jget (gdProjectStrings).nUMBER_PROPERTIES))
         size <- newIORef =<< (JSONArray.length numberPropertiesJSONArray)
         nextJSONObject <- newIORef =<< jpure (javaNull)
@@ -197,7 +197,9 @@ init_1 this jsonObject = do
         assignedValue <- (JSONArray.length variableJSONArray)
         jset size (assignedValue)
         forM_ [0 .. (jget size) - 1] $ \index -> javaIteration (pure ()) $ do
-            Control.Monad.void (BasicArrayList.add ((jget (this).initialVariableList)) (jio (GDVariable.new_1 (jio (JSONArray.getJSONObject variableJSONArray index)))))
+            hoisted_N68001 <- (JSONArray.getJSONObject variableJSONArray index)
+            hoisted_N67988 <- (GDVariable.new_1 (hoisted_N68001))
+            Control.Monad.void (BasicArrayList.add ((jget (this).initialVariableList)) (hoisted_N67988))
         pure ()
 
 

@@ -27,8 +27,6 @@
         
         #include "org/allbinary/game/input/GDRGameInputProcessor.h"
         
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <cstdint>
             #include <memory>
@@ -69,12 +67,29 @@
 #endif
 
 
-GDRGameInputProcessor::GDRGameInputProcessor() : releasedGameInputProcessor(GameInputProcessor::getInstance()) {
+GDRGameInputProcessor::GDRGameInputProcessor() : GDRGameInputProcessor(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
+        
+auto GDRGameInputProcessor::javaConstruct() -> void {
+        (JavaTemps(), JavaSuper<GameInputProcessor>{this});
+        (JavaTemps(), this->javaFields());
+        }
+        
+GDRGameInputProcessor::GDRGameInputProcessor(JavaBlank javaBlank) : GameInputProcessor(javaBlank) {
+            (void) javaBlank;
+        }
+
         
                 //@Throws(Exception.constructor)
             
     auto GDRGameInputProcessor::processReleasedEvent(AllBinaryLayerManager* allbinaryLayerManager, GameKeyEvent* gameKeyEvent) -> void{
+}
+
+
+    auto GDRGameInputProcessor::javaFields() -> void{
+(JavaTemps(), this->releasedGameInputProcessor= javaFresh(GameInputProcessor::getInstance()));
+    
 }
 
 

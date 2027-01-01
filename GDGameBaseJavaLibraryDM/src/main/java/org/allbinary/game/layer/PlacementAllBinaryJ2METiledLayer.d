@@ -27,7 +27,7 @@ class PlacementAllBinaryJ2METiledLayer : org_allbinary_game_layer_AllBinaryJ2MET
     alias TiledLayer = javax_microedition_lcdui_game_TiledLayer.TiledLayer;
     alias BasicColorFactory = org_allbinary_graphics_color_BasicColorFactory.BasicColorFactory;
     alias AllBinaryJ2METiledLayer = org_allbinary_game_layer_AllBinaryJ2METiledLayer.AllBinaryJ2METiledLayer;
-    private int[] colorArray;
+    private int[] colorArray; alias colorArray_jfield = colorArray;
 
 // Java field initializers and instance initializer blocks run after the super constructor
 private void jfields_PlacementAllBinaryJ2METiledLayer()

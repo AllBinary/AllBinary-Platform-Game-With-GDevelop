@@ -20,7 +20,7 @@
         (JR/initReceiver this GDResource/jproto GDResource/jnew_2 _kind _jsonObject)
     
         (var _gdProjectStrings (GDProjectStrings/jm_getInstance))
-        (set (this :f_smooth) (JR/invoke _jsonObject :jm_getBoolean (_gdProjectStrings :f_SMOOTHED)))
+        (set (this :f_smooth) (JR/invoke _jsonObject :jm_optBoolean (_gdProjectStrings :f_SMOOTHED) false))
     this))
 
 (set jproto (table/setproto @{:java-type "GDImageResource" :java-interfaces [] } GDResource/jproto))

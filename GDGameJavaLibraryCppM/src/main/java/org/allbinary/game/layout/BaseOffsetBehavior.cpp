@@ -56,12 +56,21 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-BaseOffsetBehavior::BaseOffsetBehavior() {
+BaseOffsetBehavior::BaseOffsetBehavior() : BaseOffsetBehavior(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
-        auto BaseOffsetBehavior::instance_owner() -> BaseOffsetBehavior* { static std::unique_ptr<BaseOffsetBehavior> value(new BaseOffsetBehavior()); return value.get(); }
-BaseOffsetBehavior* BaseOffsetBehavior::instance = nullptr;
+        
+auto BaseOffsetBehavior::javaConstruct() -> void {
+        }
+        
+BaseOffsetBehavior::BaseOffsetBehavior(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
 
-    auto BaseOffsetBehavior::getInstance() -> BaseOffsetBehavior* { return instance_owner(); }
+        auto BaseOffsetBehavior::instance_owner() -> JavaVar<BaseOffsetBehavior*>& { static JavaOnce<JavaVar<BaseOffsetBehavior*>> value; return value.get([](JavaVar<BaseOffsetBehavior*>& made) { made = (JavaTemps(), javaFresh(JavaNew<BaseOffsetBehavior>().get())); }); }
+/*final*/JavaFin<BaseOffsetBehavior*> BaseOffsetBehavior::instance = std::move(BaseOffsetBehavior::instance_owner());
+
+    auto BaseOffsetBehavior::getInstance() -> BaseOffsetBehavior* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 
 
     auto BaseOffsetBehavior::PointX(int32_t value) -> int32_t{

@@ -107,10 +107,13 @@ class GDGameMotionGestureListener : JObjectBase, MotionGestureEventListener
         int size = allBinaryGameLayerManager.getSize();
         CollidableDestroyableDamageableLayer@ draggableGameLayer;
         for (int index = 0; index < size; index++) {
+            if (!((cast<CollidableDestroyableDamageableLayer>(allBinaryGameLayerManager.getLayerAt(index)) !is null))) {
+                continue;
+            }
             @draggableGameLayer = cast<CollidableDestroyableDamageableLayer>(allBinaryGameLayerManager.getLayerAt(index));
             if (this.gameLayerDraggedList_GDGameMotionGestureListener.size() == 0) {
                 if (draggableGameLayer.isDraggable) {
-                    if (this.rectangleCollisionUtil_GDGameMotionGestureListener.isInside(draggableGameLayer.getXP(), draggableGameLayer.getYP(), draggableGameLayer.getX2(), draggableGameLayer.getY2(), point.getX(), point.getY())) {
+                    auto jo1 = draggableGameLayer.getXP(); auto jo2 = draggableGameLayer.getYP(); auto jo3 = draggableGameLayer.getX2(); auto jo4 = draggableGameLayer.getY2(); auto jo5 = point.getX(); if (this.rectangleCollisionUtil_GDGameMotionGestureListener.isInside(jo1, jo2, jo3, jo4, jo5, point.getY())) {
                         draggableGameLayer.isDropped = false;
                         draggableGameLayer.isDragged = true;
                         this.gameLayerDraggedList_GDGameMotionGestureListener.add(draggableGameLayer);

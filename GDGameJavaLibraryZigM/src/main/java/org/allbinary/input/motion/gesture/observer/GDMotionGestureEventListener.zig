@@ -14,7 +14,8 @@
 // package org.allbinary.input.motion.gesture.observer
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -24,30 +25,34 @@ pub const GDMotionGestureEventListener = struct {
     const Self = @This();
     pub const java_name = "org.allbinary.input.motion.gesture.observer.GDMotionGestureEventListener";
     pub const java_virtual = true;
-    jdynamic: ?Object = null,
+    jdynamic: ?Object = null, jrc: JavaRc.Rc = .{},
     initialized: bool = false,
     // Implements BaseMotionGestureEventListener
     pub var NULL_GD_MOTION_GESTURE_EVENT_LISTENER: ?*GDMotionGestureEventListener = null;
 
     // Static fields with runtime initializers: call staticInit once at startup
     pub fn staticInit() void {
-        NULL_GD_MOTION_GESTURE_EVENT_LISTENER = GDMotionGestureEventListener.create();
+        JavaRc.store(&NULL_GD_MOTION_GESTURE_EVENT_LISTENER, (Inheritance.jx(GDMotionGestureEventListener.create()) orelse return));
     }
 
     var jclinit_state: u8 = 0;
-    pub fn jclinit() void {
-        if (@atomicLoad(u8, &jclinit_state, .acquire) == 2) return;
+    pub fn jclinit() bool {
+        const jclinit_now = @atomicLoad(u8, &jclinit_state, .acquire);
+        if (jclinit_now == 2) return false;
+        if (jclinit_now == 3) return Inheritance.classInitFailed("org.allbinary.input.motion.gesture.observer.GDMotionGestureEventListener");
         Inheritance.classInitEnter();
         if (jclinit_state != 0) {
             Inheritance.classInitExit();
-            return;
+            return jclinit_state == 3 and Inheritance.classInitFailed("org.allbinary.input.motion.gesture.observer.GDMotionGestureEventListener");
         }
         jclinit_state = 1;
         defer {
-            @atomicStore(u8, &jclinit_state, 2, .release);
+            @atomicStore(u8, &jclinit_state, if (Inheritance.thrown()) 3 else 2, .release);
             Inheritance.classInitExit();
         }
         staticInit();
+        if (Inheritance.thrown()) return Inheritance.initializerFailed();
+        return false;
     }
 
     fn initFields(this: *Self) void {
@@ -55,10 +60,11 @@ pub const GDMotionGestureEventListener = struct {
     }
 
     pub fn create() *Self {
-        Self.jclinit();
+        if (Self.jclinit()) return Inheritance.none(*Self);
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit();
         return this;
     }

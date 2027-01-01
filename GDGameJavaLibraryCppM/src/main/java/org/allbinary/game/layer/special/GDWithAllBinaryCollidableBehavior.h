@@ -84,25 +84,29 @@ class TempGameLayerUtil;
         
 class GDWithAllBinaryCollidableBehavior: public CollidableBaseBehavior {
 
-    public: GDConditionWithGroupActions* conditionWIthGroupActions = {};
+    public: using JavaTwoStep = void;
+    public: explicit GDWithAllBinaryCollidableBehavior(JavaBlank javaBlank);
+        
+    public: /*final*/JavaFin<GDConditionWithGroupActions*> conditionWIthGroupActions = {};
 
 public: GDWithAllBinaryCollidableBehavior(GDConditionWithGroupActions* collidableBehavior, bool collidable);
+public: void javaConstruct(GDConditionWithGroupActions* collidableBehavior, bool collidable);
 
-    private: const std::string IS_COLLISION = "isCollision";
+    private: const /*final*/std::string IS_COLLISION = "isCollision";
 
-    public: bool isCollision(CollidableCompositeLayer* ownerLayer, CollidableCompositeLayer* collisionLayer);
-
-                //@Throws(Exception.constructor)
-            
-    public: void collide(CollidableCompositeLayer* ownerLayer, CollidableCompositeLayer* collisionLayer);
-
-    public: bool isCollisionInterface(CollidableCompositeLayer* ownerLayer, CollidableInterfaceCompositeInterface* collidableInterfaceCompositeInterface);
+    public: virtual bool isCollision(CollidableCompositeLayer* ownerLayer, CollidableCompositeLayer* collisionLayer);
 
                 //@Throws(Exception.constructor)
             
-    public: void collideInterface(CollidableCompositeLayer* ownerLayer, CollidableInterfaceCompositeInterface* collidableInterfaceCompositeInterface);
+    public: virtual void collide(CollidableCompositeLayer* ownerLayer, CollidableCompositeLayer* collisionLayer);
 
-    public: std::string toString(CollidableCompositeLayer* ownerLayer, CollidableCompositeLayer* collisionLayer, StringMaker* stringBuilder);
+    public: virtual bool isCollisionInterface(CollidableCompositeLayer* ownerLayer, CollidableInterfaceCompositeInterface* collidableInterfaceCompositeInterface);
+
+                //@Throws(Exception.constructor)
+            
+    public: virtual void collideInterface(CollidableCompositeLayer* ownerLayer, CollidableInterfaceCompositeInterface* collidableInterfaceCompositeInterface);
+
+    public: virtual std::string toString(CollidableCompositeLayer* ownerLayer, CollidableCompositeLayer* collisionLayer, StringMaker* stringBuilder);
 
 
 };

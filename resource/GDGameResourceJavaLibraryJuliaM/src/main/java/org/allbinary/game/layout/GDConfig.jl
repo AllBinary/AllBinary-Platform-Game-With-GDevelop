@@ -21,12 +21,15 @@
 # java-import org.allbinary.graphics.opengles.OpenGLFeatureFactory
 
 mutable struct GDConfig <: JObject
-    GDConfig() = new()
+    fingerControls_pGDConfig::Bool
+    exactText_pGDConfig::Bool
+    GDConfig() = new(false, false)
 end
 
 const GDConfig_instanceValue = Ref{Any}(nothing)
 const GDConfig_instanceSet = Ref(false)
 function staticGet_instance(::Type{GDConfig})
+    initializeJavaClass(GDConfig)
     if !GDConfig_instanceSet[]
         GDConfig_instanceSet[] = true
         GDConfig_instanceValue[] = AllBinary.newGDConfig()
@@ -34,11 +37,25 @@ function staticGet_instance(::Type{GDConfig})
     GDConfig_instanceValue[]
 end
 function staticSet_instance(::Type{GDConfig}, value)
+    initializeJavaClass(GDConfig)
     GDConfig_instanceSet[] = true
     GDConfig_instanceValue[] = value
 end
+const GDConfig_javaInit = JClassInit()
+function initializeJavaClass(::Type{GDConfig})
+    GDConfig_javaInit.state[] == 2 && return nothing
+    jInitialize!(GDConfig_javaInit, GDConfig) do
+        GDConfig_instanceValue[] = nothing
+        GDConfig_instanceSet[] = true
+        GDConfig_instanceValue[] = AllBinary.newGDConfig()
+    end
+    nothing
+end
+
 
 function initFieldsGDConfig(this::GDConfig)
+    
+    
     nothing
 end
 
@@ -47,6 +64,7 @@ function initGDConfig(this::GDConfig)
 end
 
 function newGDConfig()
+    initializeJavaClass(GDConfig)
     this = GDConfig()
     initGDConfig(this)
     this
@@ -54,6 +72,7 @@ end
 
 
 function getInstance(::Type{GDConfig})
+        initializeJavaClass(GDConfig)
         return staticGet_instance(GDConfig)
 end
 
@@ -95,6 +114,7 @@ end
 
 
 function getFontScale(this::GDConfig, fontSize)
+        fontSize = jAs(Float32, fontSize)
         if AllBinary.isAndroid(AndroidUtil)
             return fontSize
         else
@@ -104,6 +124,9 @@ end
 
 
 function getGameScale(this::GDConfig, androidScale, htmlScale, j2seScale)
+        androidScale = jAs(Float32, androidScale)
+        htmlScale = jAs(Float32, htmlScale)
+        j2seScale = jAs(Float32, j2seScale)
         if AllBinary.isAndroid(AndroidUtil)
             return androidScale
         else
@@ -116,7 +139,31 @@ function getGameScale(this::GDConfig, androidScale, htmlScale, j2seScale)
 end
 
 
+function setFingerControls(this::GDConfig, fingerControls)
+        this.fingerControls_pGDConfig = fingerControls
+        nothing
+end
+
+
+function isFingerControls(this::GDConfig)
+        return this.fingerControls_pGDConfig
+end
+
+
+function setExactText(this::GDConfig, exactText)
+        this.exactText_pGDConfig = exactText
+        nothing
+end
+
+
+function getTextScale(this::GDConfig, layoutScale)
+        layoutScale = jAs(Float32, layoutScale)
+        return (this.exactText_pGDConfig ? 1.0f0 : AllBinary.getScaleThreed(this, layoutScale))
+end
+
+
 function getScaleThreed(this::GDConfig, layoutScale)
+        layoutScale = jAs(Float32, layoutScale)
         local features = AllBinary.getInstance(Features)
         local openGLFeatureFactory = AllBinary.getInstance(OpenGLFeatureFactory)
         local isThreed::Bool = false

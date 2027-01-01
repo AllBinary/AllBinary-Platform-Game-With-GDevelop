@@ -27,20 +27,6 @@
         
         #include "org/allbinary/game/layout/GDNodes.h"
         
-#include <org/allbinary/game/displayable/canvas/NullGameCanvas.h>
-#include <org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h>
-#include <org/allbinary/game/displayable/canvas/DemoCanvas.h>
-#include <org/allbinary/game/displayable/canvas/StartCanvas.h>
-#include <org/allbinary/game/displayable/canvas/DemoGameRunnable.h>
-#include <org/allbinary/game/displayable/canvas/DemoGameStartupRunnable.h>
-#include <org/allbinary/game/displayable/canvas/GameCanvasPauseRunnable.h>
-#include <org/allbinary/game/displayable/canvas/GameCanvasRunnable.h>
-#include <org/allbinary/game/displayable/canvas/GameFrameRunnable.h>
-#include <org/allbinary/game/displayable/canvas/RunnableCanvasSingleThreadStartRunnable.h>
-#include <org/allbinary/game/displayable/RepaintRunnable.h>
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/game/score/displayable/HighScoreRunnable.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <cstdint>
             #include <memory>
@@ -93,15 +79,25 @@
 #endif
 
 
-GDNodes::GDNodes() : runnableList(new BasicArrayListD()) {
+GDNodes::GDNodes() : GDNodes(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
+        
+auto GDNodes::javaConstruct() -> void {
+        (JavaTemps(), this->javaFields());
+        }
+        
+GDNodes::GDNodes(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
+
         
     auto GDNodes::process() -> void{
 
-    GDNode* gdNode;;
+    JavaVar<GDNode*> gdNode;;
     
 
-    int32_t size2 = this->runnableList->size();;
+    int32_t size2 = (JavaTemps(), javaHere(this->runnableList)->size());;
     
 
 
@@ -110,9 +106,9 @@ GDNodes::GDNodes() : runnableList(new BasicArrayListD()) {
                         for (
     int32_t index = 0;index < size2; index++)
         {
-gdNode= dynamic_cast<GDNode*>(this->runnableList->get(index));
+(JavaTemps(), gdNode= javaFresh(javaCast<GDNode*>(JavaTemps().keep(javaHere(this->runnableList)->get(index)))));
     
-gdNode->currentRunnable->run();
+(JavaTemps(), javaHere(JavaTemps().keep(gdNode->currentRunnable))->run());
     
 }
 
@@ -121,10 +117,10 @@ gdNode->currentRunnable->run();
 
     auto GDNodes::clear() -> void{
 
-    GDNode* gdNode;;
+    JavaVar<GDNode*> gdNode;;
     
 
-    int32_t size2 = this->runnableList->size();;
+    int32_t size2 = (JavaTemps(), javaHere(this->runnableList)->size());;
     
 
 
@@ -133,12 +129,18 @@ gdNode->currentRunnable->run();
                         for (
     int32_t index = 0;index < size2; index++)
         {
-gdNode= dynamic_cast<GDNode*>(this->runnableList->get(index));
+(JavaTemps(), gdNode= javaFresh(javaCast<GDNode*>(JavaTemps().keep(javaHere(this->runnableList)->get(index)))));
     
-gdNode->currentRunnable= NullRunnable::getInstance();
+(JavaTemps(), gdNode->currentRunnable= javaFresh(NullRunnable::getInstance()));
     
 }
 
+}
+
+
+    auto GDNodes::javaFields() -> void{
+(JavaTemps(), this->runnableList= javaFresh(JavaNew<BasicArrayListD>().get()));
+    
 }
 
 

@@ -39,6 +39,7 @@ struct GDConditionWithGroupActions {
     BasicArrayList* groupWithActionsList;
     BasicArrayList* actionForGroupsList;
 };
+extern const JavaRefs GDConditionWithGroupActions_refs;
 
 extern GDConditionWithGroupActions* GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS;
 

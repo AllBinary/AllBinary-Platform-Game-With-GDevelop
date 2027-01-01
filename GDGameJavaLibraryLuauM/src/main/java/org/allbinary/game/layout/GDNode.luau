@@ -133,6 +133,7 @@ function GDNode:_init_fields()
     self.commonStrings = CommonStrings.getInstance()
     self.nodeStatsFactory_pGDNode = GDNodeStatsFactory.getInstance()
     self.currentRunnable = NullRunnable.getInstance()
+    if self.matchedForElse == nil then self.matchedForElse = false end
     if self.name_f_pGDNode == nil then self.name_f_pGDNode = 0 end
 end
 

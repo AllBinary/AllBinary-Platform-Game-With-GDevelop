@@ -27,47 +27,6 @@
         
         #include "org/allbinary/game/layer/GDGameLayerFactory.h"
         
-#include <org/allbinary/game/layer/GDGameLayer.h>
-#include <org/allbinary/graphics/form/CommandCurrentSelectionForm.h>
-#include <org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h>
-#include <org/allbinary/graphics/form/ScrollSelectionForm.h>
-#include <org/allbinary/animation/image/ImageBaseRotationAnimation.h>
-#include <org/allbinary/animation/text/CustomTextAnimation.h>
-#include <org/allbinary/game/ag/ai/sequence/SequenceAI.h>
-#include <org/allbinary/game/layer/CollidableCompositeLayer.h>
-#include <org/allbinary/graphics/form/PaintableForm.h>
-#include <org/allbinary/animation/text/CustomTextBoxIndexedAnimation.h>
-#include <org/allbinary/canvas/GameStatisticsFactory.h>
-#include <org/allbinary/game/ag/ai/DiveAndDirectionalTrackingAI.h>
-#include <org/allbinary/graphics/displayable/MyCanvas.h>
-#include <org/allbinary/util/ImmutableBasicArrayList.h>
-#include <org/allbinary/animation/image/BottomToTopImageAnimationFactory.h>
-#include <org/allbinary/animation/image/ImageAnimationFactory.h>
-#include <org/allbinary/animation/image/ImageRotationAnimationFactory.h>
-#include <org/allbinary/animation/image/LeftToRightImageAnimationFactory.h>
-#include <org/allbinary/animation/image/RightToLeftImageAnimationFactory.h>
-#include <org/allbinary/animation/image/sprite/AllBinarySpriteRotationAnimationFactory.h>
-#include <org/allbinary/animation/image/sprite/ColorCompositeSpriteIndexedAnimationFactory.h>
-#include <org/allbinary/animation/image/sprite/OneRowSpriteIndexedAnimationFactory.h>
-#include <org/allbinary/animation/image/sprite/SpriteIndexedAnimationFactory.h>
-#include <org/allbinary/animation/image/TopToBottomImageAnimationFactory.h>
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/game/input/event/DownGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/DownKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/UpKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/GameKey.h>
-#include <org/allbinary/game/input/J2MEGameKey.h>
-#include <org/allbinary/game/input/PCGameKey.h>
-#include <org/allbinary/game/layer/GDIndividualAnimationBehaviorFactory.h>
-#include <org/allbinary/game/layer/GDRotationBehaviorFactory.h>
-#include <org/allbinary/game/layer/GDSingleAnimationBehaviorFactory.h>
-#include <org/allbinary/game/layer/GDSoftJoystickAnimationBehaviorBaseFactory.h>
-#include <org/allbinary/game/score/RecordStoreHighScores.h>
-#include <org/allbinary/layer/AllBinaryLayer.h>
-#include <org/allbinary/layer/AllBinaryLayerManager.h>
-#include <org/allbinary/layer/LayerManagerLogging.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <vector>
         
@@ -156,7 +115,18 @@
 #endif
 
 
-GDGameLayerFactory::GDGameLayerFactory(BasicArrayList* gameLayerList, BasicArrayList* gameLayerDestroyedList, std::vector<Group*> groupInterface, BasicArrayList* behaviorList, std::vector<AnimationInterfaceFactoryInterface*> animationInterfaceFactoryInterfaceArray, std::vector<BasicAnimationInterfaceFactoryInterface*> proceduralAnimationInterfaceFactoryInterfaceArray, Rectangle* layerInfo, std::vector<std::vector<Rectangle*>> rectangleArrayOfArrays, GDAnimationBehaviorBaseFactory* animationBehaviorFactory, bool resetAnimationBehavior) : logUtil(LogUtil::getInstance()){
+GDGameLayerFactory::GDGameLayerFactory(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
+
+        
+GDGameLayerFactory::GDGameLayerFactory(BasicArrayList* gameLayerList, BasicArrayList* gameLayerDestroyedList, JavaArray<Group*> groupInterface, BasicArrayList* behaviorList, JavaArray<AnimationInterfaceFactoryInterface*> animationInterfaceFactoryInterfaceArray, JavaArray<BasicAnimationInterfaceFactoryInterface*> proceduralAnimationInterfaceFactoryInterfaceArray, Rectangle* layerInfo, JavaArray<JavaArray<Rectangle*>> rectangleArrayOfArrays, GDAnimationBehaviorBaseFactory* animationBehaviorFactory, bool resetAnimationBehavior) : GDGameLayerFactory(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct(gameLayerList, gameLayerDestroyedList, groupInterface, behaviorList, animationInterfaceFactoryInterfaceArray, proceduralAnimationInterfaceFactoryInterfaceArray, layerInfo, rectangleArrayOfArrays, animationBehaviorFactory, resetAnimationBehavior));
+        }
+        
+auto GDGameLayerFactory::javaConstruct(BasicArrayList* gameLayerList, BasicArrayList* gameLayerDestroyedList, JavaArray<Group*> groupInterface, BasicArrayList* behaviorList, JavaArray<AnimationInterfaceFactoryInterface*> animationInterfaceFactoryInterfaceArray, JavaArray<BasicAnimationInterfaceFactoryInterface*> proceduralAnimationInterfaceFactoryInterfaceArray, Rectangle* layerInfo, JavaArray<JavaArray<Rectangle*>> rectangleArrayOfArrays, GDAnimationBehaviorBaseFactory* animationBehaviorFactory, bool resetAnimationBehavior) -> void
+            {
+        (JavaTemps(), this->javaFields());
 this->groupInterface= groupInterface;
     
 this->behaviorList= behaviorList;
@@ -184,29 +154,29 @@ this->resetAnimationBehavior= resetAnimationBehavior;
             
     auto GDGameLayerFactory::create(int32_t layoutIndex, std::string name, GDObject* gdObject, float scaleX, float scaleY, GDConditionWithGroupActions* collidableBehavior) -> GDGameLayer*{
 
-                        if(!JavaString::startsWith(name, gdObject->name))
+                        if((JavaTemps(), !JavaString::startsWith(name, JavaTemps().keep(javaHere(gdObject)->name))))
                         
                                     {
                                     
-    std::string animationName = static_cast<int32_t>(this->animationInterfaceFactoryInterfaceArray.size()) > 0
+    std::string animationName = (JavaTemps(), this->animationInterfaceFactoryInterfaceArray.javaLength() > 0
                         ?
-                                JavaString::valueOf(this->animationInterfaceFactoryInterfaceArray[0])
+                                JavaString::valueOf(JavaTemps().keep(this->animationInterfaceFactoryInterfaceArray[0]))
                                 :
 
-                            "empty";;
+                            "empty");;
     
-this->logUtil->put(JavaString::valueOf((new StringMaker())->append(name)->append(" GDObject name: ")->append(gdObject->name)->append(" animationInterfaceFactoryInterfaceArray size: ")->appendint(static_cast<int32_t>(this->animationInterfaceFactoryInterfaceArray.size()))->append(" animationInterfaceFactoryInterfaceArray[0]: ")->append(animationName)), this, "create", new Exception());
+(JavaTemps(), javaHere(this->logUtil)->put(JavaTemps().keep(JavaString::valueOf(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep((JavaNew<StringMaker>().get())))->append(name)))->append(" GDObject name: ")))->append(JavaTemps().keep(javaHere(gdObject)->name))))->append(" animationInterfaceFactoryInterfaceArray size: ")))->appendint(JavaTemps().keep(this->animationInterfaceFactoryInterfaceArray.javaLength()))))->append(" animationInterfaceFactoryInterfaceArray[0]: ")))->append(animationName)))), this, "create", JavaTemps().keep(JavaNew<Exception>().get())));
     
 
                                     }
                                 
 
-    Rectangle* rectangle = new Rectangle(PointFactory::getInstance()->ZERO_ZERO, static_cast<int32_t>((this->layerInfo->getWidth() *scaleX)), static_cast<int32_t>((this->layerInfo->getHeight() *scaleY)));;
+    JavaFin<Rectangle*> rectangle = (JavaTemps(), javaFresh(JavaNew<Rectangle>(JavaTemps().keep(javaHere(JavaTemps().keep(PointFactory::getInstance()))->ZERO_ZERO), JavaTemps().keep(javaNumberCast<int32_t>(JavaTemps().keep((javaHere(this->layerInfo)->getWidth() *scaleX)))), JavaTemps().keep(javaNumberCast<int32_t>(JavaTemps().keep((javaHere(this->layerInfo)->getHeight() *scaleY))))).get()));;
     
-gdObject->updateScale(scaleX, scaleY);
+(JavaTemps(), javaHere(gdObject)->updateScale(scaleX, scaleY));
     
 
-    GDGameLayer* gameLayer = new GDGameLayer(NullAnimationFactory::getFactoryInstance()->getInstance(int32_t(0)), this->gameLayerList, this->gameLayerDestroyedList, this->behaviorList, new VelocityProperties(9600, 9600), RemoteInfo::REMOTE_INFO, this->groupInterface, name, this->animationInterfaceFactoryInterfaceArray, this->proceduralAnimationInterfaceFactoryInterfaceArray, rectangle, this->rectangleArrayOfArrays, ViewPosition::getInstanceD(), gdObject, ([](auto* receiver, auto&&... values) -> decltype(receiver->create(values...)) { if (auto* widget = dynamic_cast<GDIndividualAnimationBehaviorFactory*>(receiver)) return widget->GDIndividualAnimationBehaviorFactory::create(values...); if (auto* widget = dynamic_cast<GDRotationBehaviorFactory*>(receiver)) return widget->GDRotationBehaviorFactory::create(values...); if (auto* widget = dynamic_cast<GDSingleAnimationBehaviorFactory*>(receiver)) return widget->GDSingleAnimationBehaviorFactory::create(values...); if (auto* widget = dynamic_cast<GDSoftJoystickAnimationBehaviorBaseFactory*>(receiver)) return widget->GDSoftJoystickAnimationBehaviorBaseFactory::create(values...); return receiver->create(values...); }(this->animationBehaviorFactory)), this->resetAnimationBehavior);;
+    JavaFin<GDGameLayer*> gameLayer = (JavaTemps(), javaFresh(JavaNew<GDGameLayer>{JavaTemps().keep(javaHere(JavaTemps().keep(NullAnimationFactory::getFactoryInstance()))->getInstance(int32_t(0))),javaOrdered( javaRaw(this->gameLayerList)),javaOrdered( javaRaw(this->gameLayerDestroyedList)),javaOrdered( javaRaw(this->behaviorList)), JavaTemps().keep(JavaNew<VelocityProperties>(9600, 9600).get()),javaOrdered( javaRaw(RemoteInfo::REMOTE_INFO)),javaOrdered( javaRaw(this->groupInterface)),javaOrdered( name),javaOrdered( javaRaw(this->animationInterfaceFactoryInterfaceArray)),javaOrdered( javaRaw(this->proceduralAnimationInterfaceFactoryInterfaceArray)),javaOrdered( javaRaw(rectangle)),javaOrdered( javaRaw(this->rectangleArrayOfArrays)), JavaTemps().keep(ViewPosition::getInstanceD()),javaOrdered( gdObject), JavaTemps().keep(javaHere(this->animationBehaviorFactory)->create()), javaRaw(this->resetAnimationBehavior)}.get()));;
     
 
 
@@ -214,7 +184,13 @@ gdObject->updateScale(scaleX, scaleY);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return gameLayer;
+                        return JavaTemps().keep(gameLayer);
+}
+
+
+    auto GDGameLayerFactory::javaFields() -> void{
+(JavaTemps(), this->logUtil= javaFresh(LogUtil::getInstance()));
+    
 }
 
 

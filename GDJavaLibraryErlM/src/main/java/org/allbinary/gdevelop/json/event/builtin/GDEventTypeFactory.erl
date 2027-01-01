@@ -9,21 +9,24 @@
 -module('GDEventTypeFactory').
 -allbinary_package('org.allbinary.gdevelop.json.event.builtin').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_rc(1).
 
 static_init() ->
-    erlang:put({?MODULE, instance}, 'GDEventTypeFactory':new()),
+    allbinary_java:rput({?MODULE, instance}, 'GDEventTypeFactory':new()),
     ok.
 
 init_fields(This) ->
-    erlang:put({This, 'COMMENT'}, "BuiltinCommonInstructions::Comment"),
-    erlang:put({This, 'FOR_EACH'}, "BuiltinCommonInstructions::ForEach"),
-    erlang:put({This, 'FOR_EACH_CHILD'}, "BuiltinCommonInstructions::ForEachChild"),
-    erlang:put({This, 'GROUP'}, "BuiltinCommonInstructions::Group"),
-    erlang:put({This, 'LINK'}, "BuiltinCommonInstructions::Link"),
-    erlang:put({This, 'REPEAT'}, "BuiltinCommonInstructions::Repeat"),
-    erlang:put({This, 'STANDARD'}, "BuiltinCommonInstructions::Standard"),
-    erlang:put({This, 'WHILE'}, "BuiltinCommonInstructions::While"),
+    erlang:put({This,'COMMENT'}, "BuiltinCommonInstructions::Comment"),
+    erlang:put({This,'FOR_EACH'}, "BuiltinCommonInstructions::ForEach"),
+    erlang:put({This,'FOR_EACH_CHILD'}, "BuiltinCommonInstructions::ForEachChild"),
+    erlang:put({This,'GROUP'}, "BuiltinCommonInstructions::Group"),
+    erlang:put({This,'LINK'}, "BuiltinCommonInstructions::Link"),
+    erlang:put({This,'REPEAT'}, "BuiltinCommonInstructions::Repeat"),
+    erlang:put({This,'STANDARD'}, "BuiltinCommonInstructions::Standard"),
+    erlang:put({This,'WHILE'}, "BuiltinCommonInstructions::While"),
     ok.
+
+'$fields'() -> ['COMMENT', 'FOR_EACH', 'FOR_EACH_CHILD', 'GROUP', 'LINK', 'REPEAT', 'STANDARD', 'WHILE'].
 
 new() ->
     allbinary_java:class_init(?MODULE),
@@ -49,7 +52,7 @@ get(This, Type) when (is_list(Type) orelse Type =:= undefined) ->
             true ->
             throw({'$return', erlang:get({This, 'FOR_EACH'})});
             false ->
-            case ((erlang:get({Type, '$class'})):compareTo(Type, erlang:get({This, 'FOR_EACH_CHILD'})) =:= 0) of
+            case ((erlang:get({This, 'FOR_EACH_CHILD'}) =:= Type) orelse ("BuiltinCommonInstructions::ForEachChildVariable" =:= Type)) of
             true ->
             throw({'$return', erlang:get({This, 'FOR_EACH_CHILD'})});
             false ->
@@ -81,6 +84,6 @@ get(This, Type) when (is_list(Type) orelse Type =:= undefined) ->
         end
         end
         end,
-        erlang:get({'StringUtil':getInstance(), 'NULL_STRING'})
+        allbinary_java:handout({'StringUtil':getInstance(), 'NULL_STRING'})
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

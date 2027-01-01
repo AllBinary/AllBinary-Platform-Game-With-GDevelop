@@ -42,7 +42,7 @@ class GDObject : JObjectBase
         } else {
             this.tags = StringUtil::getInstance().EMPTY_STRING;
         }
-        JSONArray@ variableJSONArray = jsonObject.getJSONArray(gdProjectStrings.VARIABLES);
+        JSONArray@ variableJSONArray = (jsonObject.has(gdProjectStrings.VARIABLES) ? jsonObject.getJSONArray(gdProjectStrings.VARIABLES) : JSONArray().jinit_JSONArray());
         int size = variableJSONArray.length();
         for (int index = 0; index < size; index++) {
             this.variableList.add(GDVariable().jinit_GDVariable(variableJSONArray.getJSONObject(index)));
@@ -54,7 +54,7 @@ class GDObject : JObjectBase
                 this.effectsList.add(GDEffect().jinit_GDEffect(effectsJSONArray.getJSONObject(index)));
             }
         }
-        JSONArray@ behaviorsJSONArray = jsonObject.getJSONArray(gdProjectStrings.BEHAVIORS);
+        JSONArray@ behaviorsJSONArray = (jsonObject.has(gdProjectStrings.BEHAVIORS) ? jsonObject.getJSONArray(gdProjectStrings.BEHAVIORS) : JSONArray().jinit_JSONArray());
         size = behaviorsJSONArray.length();
         for (int index = 0; index < size; index++) {
             this.behaviorContentList.add(GDBehavior().jinit_GDBehavior(behaviorsJSONArray.getJSONObject(index)));

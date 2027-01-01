@@ -51,7 +51,7 @@ public constructor (kind: string, jsonObject: JSONObject){
 
     let gdProjectStrings: GDProjectStrings = GDProjectStrings.getInstance()!;;
     
-this.smooth= jsonObject!.getBoolean(gdProjectStrings!.SMOOTHED);
+this.smooth= jsonObject!.optBoolean$overload2(gdProjectStrings!.SMOOTHED, false);
     
 }
 

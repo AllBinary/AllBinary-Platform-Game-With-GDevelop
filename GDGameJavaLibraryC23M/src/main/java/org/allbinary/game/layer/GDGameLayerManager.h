@@ -49,6 +49,7 @@ struct GDGameLayerManager {
     GeographicMapCellType** geographicMapCellTypeArray;
     int32_t layout;
 };
+extern const JavaRefs GDGameLayerManager_refs;
 
 extern int32_t GDGameLayerManager_MAX_LEVEL;
 

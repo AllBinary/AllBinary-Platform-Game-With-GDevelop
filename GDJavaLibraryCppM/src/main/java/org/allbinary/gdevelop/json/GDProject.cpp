@@ -19,13 +19,6 @@
         
         #include "org/allbinary/gdevelop/json/GDProject.h"
         
-#include <org/allbinary/canvas/GameStatisticsFactory.h>
-#include <org/allbinary/game/combat/damage/AnimationDamageFloaters.h>
-#include <org/allbinary/game/combat/damage/PtsDamageFloaters.h>
-#include <org/allbinary/util/ImmutableBasicArrayList.h>
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingletonDebug.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <cstdint>
             #include <memory>
@@ -120,84 +113,79 @@
 #endif
 
 
-GDProject::GDProject() : logUtil(LogUtil::getInstance()), gdIde(new GDIde()), packageName(StringUtil::getInstance()->EMPTY_STRING), name(StringUtil::getInstance()->EMPTY_STRING), version(StringUtil::getInstance()->EMPTY_STRING), gameResolutionSize(RectangleFactory::cppStatic_SINGLETON()), scaleMode(StringUtil::getInstance()->EMPTY_STRING), sizeOnStartupMode(StringUtil::getInstance()->EMPTY_STRING), projectUuid(StringUtil::getInstance()->EMPTY_STRING), resourcesManager(GDResourcesManager::NULL_GDRESOURCEMANAGER), objectList(new BasicArrayListD()), variableList(new BasicArrayListD()), layoutList(new BasicArrayListD()), externalLayoutList(new BasicArrayListD()) {
+GDProject::GDProject() : GDProject(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
+        
+auto GDProject::javaConstruct() -> void {
+        (JavaTemps(), this->javaFields());
+        }
+        
+GDProject::GDProject(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
+
         
                 //@Throws(JSONException.constructor)
             
     auto GDProject::load(JSONObject* gameAsConfiguration) -> void{
 
-    GDProjectStrings* gdProjectStrings = GDProjectStrings::getInstance();;
+    JavaFin<GDProjectStrings*> gdProjectStrings = (JavaTemps(), javaFresh(GDProjectStrings::getInstance()));;
     
-this->gdIde->load(gameAsConfiguration);
-    
-
-    JSONObject* properties = gameAsConfiguration->getJSONObject(gdProjectStrings->PROPERTIES);;
-    
-this->packageName= properties->getString(gdProjectStrings->PACKAGE_NAME);
-    
-this->name= properties->getString(gdProjectStrings->NAME);
-    
-this->version= properties->getString(gdProjectStrings->VERSION);
+(JavaTemps(), javaHere(this->gdIde)->load(gameAsConfiguration));
     
 
-    int32_t width = properties->getInt(gdProjectStrings->WINDOW_WIDTH);;
+    JavaFin<JSONObject*> properties = (JavaTemps(), javaFresh(javaHere(gameAsConfiguration)->getJSONObject(JavaTemps().keep(gdProjectStrings->PROPERTIES))));;
+    
+(JavaTemps(), this->packageName= javaFresh(properties->getString(JavaTemps().keep(gdProjectStrings->PACKAGE_NAME))));
+    
+(JavaTemps(), this->name= javaFresh(properties->getString(JavaTemps().keep(gdProjectStrings->NAME))));
+    
+(JavaTemps(), this->version= javaFresh(properties->getString(JavaTemps().keep(gdProjectStrings->VERSION))));
     
 
-    int32_t height = properties->getInt(gdProjectStrings->WINDOW_HEIGHT);;
-    
-this->gameResolutionSize= new Rectangle(PointFactory::getInstance()->ZERO_ZERO, width, height);
-    
-this->maxFPS= properties->getInt(gdProjectStrings->MAX_FPS);
-    
-this->minFPS= properties->getInt(gdProjectStrings->MIN_FPS);
-    
-this->verticalSyncActivatedByDefault= properties->getBoolean(gdProjectStrings->VERTICAL_SYNC);
-    
-this->scaleMode= properties->getString(gdProjectStrings->SCALE_MODE);
-    
-this->adaptGameResolutionAtRuntime= properties->getBoolean(gdProjectStrings->ADAPT_GAME_RESOLUTION_AT_RUNTIME);
-    
-this->sizeOnStartupMode= properties->getString(gdProjectStrings->SIZE_ON_STARTUP_MODE);
-    
-this->projectUuid= properties->getString(gdProjectStrings->PROJECT_UUID);
+    int32_t width = (JavaTemps(), properties->getInt(JavaTemps().keep(gdProjectStrings->WINDOW_WIDTH)));;
     
 
-    JSONObject* resourceJSONObject = gameAsConfiguration->getJSONObject(gdProjectStrings->RESOURCES);;
+    int32_t height = (JavaTemps(), properties->getInt(JavaTemps().keep(gdProjectStrings->WINDOW_HEIGHT)));;
     
-this->resourcesManager= new GDResourcesManager(resourceJSONObject);
+(JavaTemps(), this->gameResolutionSize= javaFresh(JavaNew<Rectangle>(JavaTemps().keep(javaHere(JavaTemps().keep(PointFactory::getInstance()))->ZERO_ZERO), width, height).get()));
+    
+(JavaTemps(), this->maxFPS= javaFresh(properties->getInt(JavaTemps().keep(gdProjectStrings->MAX_FPS))));
+    
+(JavaTemps(), this->minFPS= javaFresh(properties->getInt(JavaTemps().keep(gdProjectStrings->MIN_FPS))));
+    
+(JavaTemps(), this->verticalSyncActivatedByDefault= javaFresh(properties->getBoolean(JavaTemps().keep(gdProjectStrings->VERTICAL_SYNC))));
+    
+(JavaTemps(), this->scaleMode= javaFresh(properties->getString(JavaTemps().keep(gdProjectStrings->SCALE_MODE))));
+    
+(JavaTemps(), this->adaptGameResolutionAtRuntime= javaFresh(properties->has(JavaTemps().keep(gdProjectStrings->ADAPT_GAME_RESOLUTION_AT_RUNTIME)) && properties->getBoolean(JavaTemps().keep(gdProjectStrings->ADAPT_GAME_RESOLUTION_AT_RUNTIME))));
+    
+(JavaTemps(), this->sizeOnStartupMode= javaFresh(properties->getString(JavaTemps().keep(gdProjectStrings->SIZE_ON_STARTUP_MODE))));
+    
+(JavaTemps(), this->projectUuid= javaFresh(properties->has(JavaTemps().keep(gdProjectStrings->PROJECT_UUID))
+                        ?
+                                properties->getString(JavaTemps().keep(gdProjectStrings->PROJECT_UUID))
+                                :
+
+                            javaRaw(javaHere(JavaTemps().keep(StringUtil::getInstance()))->EMPTY_STRING)));
     
 
-    GDObjectFactory* objectFactory = GDObjectFactory::getInstance();;
+    JavaFin<JSONObject*> resourceJSONObject = (JavaTemps(), javaFresh(javaHere(gameAsConfiguration)->getJSONObject(JavaTemps().keep(gdProjectStrings->RESOURCES))));;
+    
+(JavaTemps(), this->resourcesManager= javaFresh(JavaNew<GDResourcesManager>(javaRaw(resourceJSONObject)).get()));
     
 
-    JSONArray* objectJSONArray = gameAsConfiguration->getJSONArray(gdProjectStrings->OBJECTS);;
+    JavaFin<GDObjectFactory*> objectFactory = (JavaTemps(), javaFresh(GDObjectFactory::getInstance()));;
     
 
-    int32_t size = objectJSONArray->length();;
+    JavaFin<JSONArray*> objectJSONArray = (JavaTemps(), javaFresh(javaHere(gameAsConfiguration)->getJSONArray(JavaTemps().keep(gdProjectStrings->OBJECTS))));;
     
 
-    JSONObject* objectJSONObject;;
+    int32_t size = (JavaTemps(), objectJSONArray->length());;
     
 
-
-
-        
-                        for (
-    int32_t index = 0;index < size; index++)
-        {
-objectJSONObject= objectJSONArray->getJSONObject(index);
-    
-([](auto* receiver, auto&&... values) -> decltype(receiver->add(values...)) { if (auto* widget = dynamic_cast<ImmutableBasicArrayList*>(receiver)) return widget->ImmutableBasicArrayList::add(values...); return receiver->add(values...); }(this->objectList, objectFactory->create(objectJSONObject)));;
-    
-}
-
-this->logUtil->putF(this->OBJECTS +this->objectList->size(), this, this->LOAD);
-    
-
-    JSONArray* variableJSONArray = gameAsConfiguration->getJSONArray(gdProjectStrings->VARIABLES);;
-    
-size= variableJSONArray->length();
+    JavaVar<JSONObject*> objectJSONObject;;
     
 
 
@@ -206,16 +194,18 @@ size= variableJSONArray->length();
                         for (
     int32_t index = 0;index < size; index++)
         {
-([](auto* receiver, auto&&... values) -> decltype(receiver->add(values...)) { if (auto* widget = dynamic_cast<ImmutableBasicArrayList*>(receiver)) return widget->ImmutableBasicArrayList::add(values...); return receiver->add(values...); }(this->variableList, new GDVariable(variableJSONArray->getJSONObject(index))));;
+(JavaTemps(), objectJSONObject= javaFresh(objectJSONArray->getJSONObject(index)));
+    
+(JavaTemps(), javaHere(this->objectList)->add(JavaTemps().keep(objectFactory->create(javaRaw(objectJSONObject)))));
     
 }
 
-this->logUtil->putF(this->VARIABLES +this->variableList->size(), this, this->LOAD);
+(JavaTemps(), javaHere(this->logUtil)->putF(JavaTemps().keep(this->OBJECTS +javaHere(this->objectList)->size()), this, javaRaw(this->LOAD)));
     
 
-    JSONArray* layoutsJSONArray = gameAsConfiguration->getJSONArray(gdProjectStrings->LAYOUTS);;
+    JavaFin<JSONArray*> variableJSONArray = (JavaTemps(), javaFresh(javaHere(gameAsConfiguration)->getJSONArray(JavaTemps().keep(gdProjectStrings->VARIABLES))));;
     
-size= layoutsJSONArray->length();
+(JavaTemps(), size= variableJSONArray->length());
     
 
 
@@ -224,18 +214,16 @@ size= layoutsJSONArray->length();
                         for (
     int32_t index = 0;index < size; index++)
         {
-objectJSONObject= layoutsJSONArray->getJSONObject(index);
-    
-([](auto* receiver, auto&&... values) -> decltype(receiver->add(values...)) { if (auto* widget = dynamic_cast<ImmutableBasicArrayList*>(receiver)) return widget->ImmutableBasicArrayList::add(values...); return receiver->add(values...); }(this->layoutList, new GDLayout(objectJSONObject)));;
+(JavaTemps(), javaHere(this->variableList)->add(JavaTemps().keep(JavaNew<GDVariable>(JavaTemps().keep(variableJSONArray->getJSONObject(index))).get())));
     
 }
 
-this->logUtil->putF(this->LAYOUTS +this->layoutList->size(), this, this->LOAD);
+(JavaTemps(), javaHere(this->logUtil)->putF(JavaTemps().keep(this->VARIABLES +javaHere(this->variableList)->size()), this, javaRaw(this->LOAD)));
     
 
-    JSONArray* externalLayoutsJSONArray = gameAsConfiguration->getJSONArray(gdProjectStrings->EXTERNAL_LAYOUTS);;
+    JavaFin<JSONArray*> layoutsJSONArray = (JavaTemps(), javaFresh(javaHere(gameAsConfiguration)->getJSONArray(JavaTemps().keep(gdProjectStrings->LAYOUTS))));;
     
-size= externalLayoutsJSONArray->length();
+(JavaTemps(), size= layoutsJSONArray->length());
     
 
 
@@ -244,13 +232,65 @@ size= externalLayoutsJSONArray->length();
                         for (
     int32_t index = 0;index < size; index++)
         {
-objectJSONObject= externalLayoutsJSONArray->getJSONObject(index);
+(JavaTemps(), objectJSONObject= javaFresh(layoutsJSONArray->getJSONObject(index)));
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->add(values...)) { if (auto* widget = dynamic_cast<ImmutableBasicArrayList*>(receiver)) return widget->ImmutableBasicArrayList::add(values...); return receiver->add(values...); }(this->externalLayoutList, new GDExternalLayout(objectJSONObject)));;
+(JavaTemps(), javaHere(this->layoutList)->add(JavaTemps().keep(JavaNew<GDLayout>(javaRaw(objectJSONObject)).get())));
     
 }
 
-this->logUtil->putF(this->EXTERNAL_LAYOUT +this->externalLayoutList->size(), this, this->LOAD);
+(JavaTemps(), javaHere(this->logUtil)->putF(JavaTemps().keep(this->LAYOUTS +javaHere(this->layoutList)->size()), this, javaRaw(this->LOAD)));
+    
+
+    JavaFin<JSONArray*> externalLayoutsJSONArray = (JavaTemps(), javaFresh(javaHere(gameAsConfiguration)->getJSONArray(JavaTemps().keep(gdProjectStrings->EXTERNAL_LAYOUTS))));;
+    
+(JavaTemps(), size= externalLayoutsJSONArray->length());
+    
+
+
+
+        
+                        for (
+    int32_t index = 0;index < size; index++)
+        {
+(JavaTemps(), objectJSONObject= javaFresh(externalLayoutsJSONArray->getJSONObject(index)));
+    
+(JavaTemps(), javaHere(this->externalLayoutList)->add(JavaTemps().keep(JavaNew<GDExternalLayout>(javaRaw(objectJSONObject)).get())));
+    
+}
+
+(JavaTemps(), javaHere(this->logUtil)->putF(JavaTemps().keep(this->EXTERNAL_LAYOUT +javaHere(this->externalLayoutList)->size()), this, javaRaw(this->LOAD)));
+    
+}
+
+
+    auto GDProject::javaFields() -> void{
+(JavaTemps(), this->logUtil= javaFresh(LogUtil::getInstance()));
+    
+(JavaTemps(), this->gdIde= javaFresh(JavaNew<GDIde>().get()));
+    
+(JavaTemps(), this->packageName= javaFresh(javaHere(JavaTemps().keep(StringUtil::getInstance()))->EMPTY_STRING));
+    
+(JavaTemps(), this->name= javaFresh(javaHere(JavaTemps().keep(StringUtil::getInstance()))->EMPTY_STRING));
+    
+(JavaTemps(), this->version= javaFresh(javaHere(JavaTemps().keep(StringUtil::getInstance()))->EMPTY_STRING));
+    
+this->gameResolutionSize= RectangleFactory::SINGLETON;
+    
+(JavaTemps(), this->scaleMode= javaFresh(javaHere(JavaTemps().keep(StringUtil::getInstance()))->EMPTY_STRING));
+    
+(JavaTemps(), this->sizeOnStartupMode= javaFresh(javaHere(JavaTemps().keep(StringUtil::getInstance()))->EMPTY_STRING));
+    
+(JavaTemps(), this->projectUuid= javaFresh(javaHere(JavaTemps().keep(StringUtil::getInstance()))->EMPTY_STRING));
+    
+this->resourcesManager= GDResourcesManager::NULL_GDRESOURCEMANAGER;
+    
+(JavaTemps(), this->objectList= javaFresh(JavaNew<BasicArrayListD>().get()));
+    
+(JavaTemps(), this->variableList= javaFresh(JavaNew<BasicArrayListD>().get()));
+    
+(JavaTemps(), this->layoutList= javaFresh(JavaNew<BasicArrayListD>().get()));
+    
+(JavaTemps(), this->externalLayoutList= javaFresh(JavaNew<BasicArrayListD>().get()));
     
 }
 

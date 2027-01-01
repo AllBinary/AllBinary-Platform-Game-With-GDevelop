@@ -46,6 +46,7 @@ struct GDInitialInstance {
     BasicArrayList* initialVariableList;
     const char* persistentUuid;
 };
+extern const JavaRefs GDInitialInstance_refs;
 
 
 GDInitialInstance* GDInitialInstance_new(JSONObject* jsonObject);

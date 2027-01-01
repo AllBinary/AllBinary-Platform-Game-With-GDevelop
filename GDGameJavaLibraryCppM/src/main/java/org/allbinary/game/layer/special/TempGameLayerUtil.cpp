@@ -27,20 +27,6 @@
         
         #include "org/allbinary/game/layer/special/TempGameLayerUtil.h"
         
-#include <org/allbinary/game/ag/layer/hud/basic/PlayerGameNotificationHud.h>
-#include <org/allbinary/game/input/PlayerInput.h>
-#include <org/allbinary/logic/util/cache/KeylessBasicArrayListCache.h>
-#include <org/allbinary/layer/LayerManagerLogging.h>
-#include <string>
-#include <type_traits>
-#include <vector>
-template<class T, class A> static bool cppDesktopNull(const std::vector<T,A>& value) { return value.empty(); }
-template<class T> static bool cppDesktopNull(const T& value) {
-    if constexpr (std::is_same_v<T, std::string>) return value.empty();
-    else if constexpr (std::is_pointer_v<T>) return value == nullptr;
-    else return false;
-}
-
 
             #include <vector>
         
@@ -75,12 +61,22 @@ template<class T> static bool cppDesktopNull(const T& value) {
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-TempGameLayerUtil::TempGameLayerUtil() : gameLayerArray(std::vector<CollidableCompositeLayer*>(5)) {
+TempGameLayerUtil::TempGameLayerUtil() : TempGameLayerUtil(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
-        auto TempGameLayerUtil::instance_owner() -> TempGameLayerUtil* { static std::unique_ptr<TempGameLayerUtil> value(new TempGameLayerUtil()); return value.get(); }
-TempGameLayerUtil* TempGameLayerUtil::instance = nullptr;
+        
+auto TempGameLayerUtil::javaConstruct() -> void {
+        (JavaTemps(), this->javaFields());
+        }
+        
+TempGameLayerUtil::TempGameLayerUtil(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
 
-    auto TempGameLayerUtil::getInstance() -> TempGameLayerUtil* { return instance_owner(); }
+        auto TempGameLayerUtil::instance_owner() -> JavaVar<TempGameLayerUtil*>& { static JavaOnce<JavaVar<TempGameLayerUtil*>> value; return value.get([](JavaVar<TempGameLayerUtil*>& made) { made = (JavaTemps(), javaFresh(JavaNew<TempGameLayerUtil>().get())); }); }
+/*final*/JavaFin<TempGameLayerUtil*> TempGameLayerUtil::instance = std::move(TempGameLayerUtil::instance_owner());
+
+    auto TempGameLayerUtil::getInstance() -> TempGameLayerUtil* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 
 
     auto TempGameLayerUtil::clear() -> void{
@@ -91,7 +87,7 @@ TempGameLayerUtil* TempGameLayerUtil::instance = nullptr;
                         for (
     int32_t index = 0;index < 5; index++)
         {
-this->gameLayerArray[index]= JavaNull();
+(JavaTemps(), this->gameLayerArray[index]= javaFresh(JavaNull()));
     
 }
 
@@ -99,7 +95,13 @@ this->gameLayerArray[index]= JavaNull();
 
 
     auto TempGameLayerUtil::clear2() -> void{
-this->clear();
+(JavaTemps(), this->clear());
+    
+}
+
+
+    auto TempGameLayerUtil::javaFields() -> void{
+(JavaTemps(), this->gameLayerArray= javaFresh(JavaArray<CollidableCompositeLayer*>(5)));
     
 }
 

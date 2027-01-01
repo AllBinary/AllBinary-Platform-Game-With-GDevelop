@@ -40,6 +40,10 @@ export class GDEventFactory extends Object {
         ;
         let type = jsonObject.getString(gdProjectStrings.TYPE);
         ;
+        if (("BuiltinCommonInstructions::JsCode" === type)) {
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return new GDEvent(type, jsonObject);
+        }
         type = eventTypeFactory.get(type);
         if (type == eventTypeFactory.COMMENT) {
             //if statement needs to be on the same line and ternary does not work the same way.

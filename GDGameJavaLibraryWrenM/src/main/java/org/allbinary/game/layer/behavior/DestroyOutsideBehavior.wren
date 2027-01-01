@@ -21,14 +21,14 @@ import "./GDBehavior" for GDBehavior
 class DestroyOutsideBehavior is GDBehavior {
   javaClassName { "org.allbinary.game.layer.behavior.DestroyOutsideBehavior" }
 
-  gameTickDisplayInfoSingleton { _gameTickDisplayInfoSingleton }
-  gameTickDisplayInfoSingleton=(value) { _gameTickDisplayInfoSingleton = value }
+  gdUtil { _gdUtil }
+  gdUtil=(value) { _gdUtil = value }
 
   initZeroes_DestroyOutsideBehavior() {
-    _gameTickDisplayInfoSingleton = null
+    _gdUtil = null
   }
   initFields_DestroyOutsideBehavior() {
-        _gameTickDisplayInfoSingleton = GameTickDisplayInfoSingleton.getInstance()
+        _gdUtil = GDUtil.getInstance()
   }
 
   construct new() {
@@ -39,21 +39,31 @@ class DestroyOutsideBehavior is GDBehavior {
     
 
     process(gameLayerList, index, graphics) {
+        return this.process(gameLayerList, index, graphics, 0)
+    }
+    
+
+    process(gameLayerList, index, graphics, border) {
+        return this.process(gameLayerList, index, graphics, border, this.SceneWindowWidth(), this.SceneWindowHeight())
+    }
+    
+
+    process(gameLayerList, index, graphics, border, sceneWidth, sceneHeight) {
         var gameLayer = gameLayerList.get(index)
         var gdObject = gameLayer.gdObject
         if ((gdObject == null)) {
             return false
         }
-        if ((gdObject.xP > (this.SceneWindowWidth() + gdObject.Width(graphics)))) {
+        if ((gdObject.xP > (JR.i32(sceneWidth + gdObject.Width(graphics)) + border))) {
             return true
         }
-        if ((gdObject.yP > (this.SceneWindowHeight() + gdObject.Width(graphics)))) {
+        if ((gdObject.yP > (JR.i32(sceneHeight + gdObject.Height(graphics)) + border))) {
             return true
         }
-        if ((gdObject.yP < -gdObject.Width(graphics))) {
+        if ((JR.i32(gdObject.yP + gdObject.Height(graphics)) < -border)) {
             return true
         }
-        if ((gdObject.xP < -gdObject.Height(graphics))) {
+        if ((JR.i32(gdObject.xP + gdObject.Width(graphics)) < -border)) {
             return true
         }
         return false
@@ -61,14 +71,14 @@ class DestroyOutsideBehavior is GDBehavior {
     
 
     SceneWindowWidth() {
-        return _gameTickDisplayInfoSingleton.getLastWidth()
+        return _gdUtil.SceneWindowWidth()
     }
     
 
     SceneWindowHeight() {
-        return _gameTickDisplayInfoSingleton.getLastHeight()
+        return _gdUtil.SceneWindowHeight()
     }
 }
 
-import "../../../../../org/allbinary/graphics/displayable/GameTickDisplayInfoSingleton" for GameTickDisplayInfoSingleton
+import "../../../../../org/allbinary/game/layout/GDUtil" for GDUtil
 

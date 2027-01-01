@@ -12,29 +12,33 @@
 
 
 static GDIndividualAnimationBehaviorFactory* GDIndividualAnimationBehaviorFactory_instance;
+JAVA_REFS_OF(GDIndividualAnimationBehaviorFactory, &GDAnimationBehaviorBaseFactory_refs, -1);
 
 
+
+
+static void GDIndividualAnimationBehaviorFactory_staticInitBody(void) {
+    GDAnimationBehaviorBaseFactory_staticInit();
+    J_S(J_SET(GDIndividualAnimationBehaviorFactory_instance, J_X(GDIndividualAnimationBehaviorFactory_new())));
+}
 
 void GDIndividualAnimationBehaviorFactory_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
-    GDIndividualAnimationBehaviorFactory_instance = GDIndividualAnimationBehaviorFactory_new();
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.game.layer.GDIndividualAnimationBehaviorFactory", GDIndividualAnimationBehaviorFactory_staticInitBody);
 }
 
 void GDIndividualAnimationBehaviorFactory_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("GDIndividualAnimationBehaviorFactory", "GDAnimationBehaviorBaseFactory");
+    java_register_class_name("GDIndividualAnimationBehaviorFactory", "org.allbinary.game.layer.GDIndividualAnimationBehaviorFactory");
     java_register_method("GDIndividualAnimationBehaviorFactory", "<new>", (void*) GDIndividualAnimationBehaviorFactory_new);
     java_register_method("GDIndividualAnimationBehaviorFactory", "create", (void*) GDIndividualAnimationBehaviorFactory_create);
     java_register_method("GDIndividualAnimationBehaviorFactory", "create()", (void*) GDIndividualAnimationBehaviorFactory_create);
     java_register_method("GDIndividualAnimationBehaviorFactory", "create@1", (void*) GDIndividualAnimationBehaviorFactory_create);
+    registered = true;
 }
 
 void GDIndividualAnimationBehaviorFactory_init(GDIndividualAnimationBehaviorFactory* this) {
@@ -44,7 +48,7 @@ void GDIndividualAnimationBehaviorFactory_init(GDIndividualAnimationBehaviorFact
 }
 
 GDIndividualAnimationBehaviorFactory* GDIndividualAnimationBehaviorFactory_new(void) {
-    GDIndividualAnimationBehaviorFactory* this = java_object_alloc(sizeof(GDIndividualAnimationBehaviorFactory), "GDIndividualAnimationBehaviorFactory");
+    GDIndividualAnimationBehaviorFactory* this = JAVA_NEW(GDIndividualAnimationBehaviorFactory);
     GDIndividualAnimationBehaviorFactory_init(this);
     return this;
 }
@@ -52,11 +56,11 @@ GDIndividualAnimationBehaviorFactory* GDIndividualAnimationBehaviorFactory_new(v
 
 GDAnimationBehaviorBaseFactory* GDIndividualAnimationBehaviorFactory_getInstance(void) {
     GDIndividualAnimationBehaviorFactory_staticInit();
-        return (GDIndividualAnimationBehaviorFactory_staticInit(), GDIndividualAnimationBehaviorFactory_instance);
+        return J_X(J_LS(GDIndividualAnimationBehaviorFactory_staticInit(), GDIndividualAnimationBehaviorFactory_instance));
 }
 
 
 GDAnimationBehaviorBase* GDIndividualAnimationBehaviorFactory_create(GDIndividualAnimationBehaviorFactory* this) {
-        return GDIndividualAnimationBehavior_new();
+        return J_X(J_X(GDIndividualAnimationBehavior_new()));
 }
 

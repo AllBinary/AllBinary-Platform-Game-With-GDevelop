@@ -75,7 +75,7 @@
     }
     
 
-    popVec2_0(): Vec2 | null {
+    popVec2(): Vec2 | null {
         if (JThrowable.pending !== null) return null;
         if (this.vectors == this.vectorStack!.size()) { if (JThrowable.pending !== null) return null;
             this.vectorStack!.add1(new Vec2().jinit_Vec2_0()); if (JThrowable.pending !== null) return null;
@@ -84,11 +84,11 @@
     }
     
 
-    popVec2_1(count: i32): StaticArray<Vec2 | null> | null {
+    popVec2Array(count: i32): StaticArray<Vec2 | null> | null {
         if (JThrowable.pending !== null) return null;
         let values: StaticArray<Vec2 | null> | null = new StaticArray<Vec2 | null>(count);
         for (let index: i32 = 0; index < count; index++) {
-            JArrays.put(values, index, this.popVec2_0()); if (JThrowable.pending !== null) return null;
+            JArrays.put(values, index, this.popVec2()); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return values;
     }
@@ -145,15 +145,15 @@
     }
     
 
-    popVec3_0(): Vec3 | null {
+    popVec3(): Vec3 | null {
         if (JThrowable.pending !== null) return null;
         return this.pool!.popVec3();
     }
     
 
-    popVec3_1(count: i32): StaticArray<Vec3 | null> | null {
+    popVec3Array(count: i32): StaticArray<Vec3 | null> | null {
         if (JThrowable.pending !== null) return null;
-        return this.pool!.popVec3(count);
+        return this.pool!.popVec3Array(count);
     }
     
 
@@ -163,15 +163,15 @@
     }
     
 
-    popMat22_0(): Mat22 | null {
+    popMat22(): Mat22 | null {
         if (JThrowable.pending !== null) return null;
         return this.pool!.popMat22();
     }
     
 
-    popMat22_1(count: i32): StaticArray<Mat22 | null> | null {
+    popMat22Array(count: i32): StaticArray<Mat22 | null> | null {
         if (JThrowable.pending !== null) return null;
-        return this.pool!.popMat22(count);
+        return this.pool!.popMat22Array(count);
     }
     
 
@@ -193,15 +193,15 @@
     }
     
 
-    popAABB_0(): AABB | null {
+    popAABB(): AABB | null {
         if (JThrowable.pending !== null) return null;
         return this.pool!.popAABB();
     }
     
 
-    popAABB_1(count: i32): StaticArray<AABB | null> | null {
+    popAABBArray(count: i32): StaticArray<AABB | null> | null {
         if (JThrowable.pending !== null) return null;
-        return this.pool!.popAABB(count);
+        return this.pool!.popAABBArray(count);
     }
     
 

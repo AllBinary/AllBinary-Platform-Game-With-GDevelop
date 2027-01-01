@@ -65,8 +65,12 @@ class GDBehavior
 
             
     public: GDBehavior();
+    public: void javaConstruct();
         
-    public: bool process(BasicArrayList* gameLayerList, int32_t index, Graphics* graphics);
+    public: using JavaTwoStep = void;
+    public: explicit GDBehavior(JavaBlank javaBlank);
+        
+    public: virtual bool process(BasicArrayList* gameLayerList, int32_t index, Graphics* graphics);
 
 };
 

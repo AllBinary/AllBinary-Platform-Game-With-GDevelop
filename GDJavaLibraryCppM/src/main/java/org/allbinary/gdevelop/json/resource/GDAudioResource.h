@@ -51,11 +51,15 @@ class JSONObject;
         
 class GDAudioResource: public GDResource {
 
-    public: bool preloadAsSound= false;
+    public: using JavaTwoStep = void;
+    public: explicit GDAudioResource(JavaBlank javaBlank);
+        
+    public: /*final*/bool preloadAsSound = {};
 
-    public: bool preloadAsMusic= false;
+    public: /*final*/bool preloadAsMusic = {};
 
 public: GDAudioResource(std::string kind, JSONObject* jsonObject);
+public: void javaConstruct(std::string kind, JSONObject* jsonObject);
 
 
 };

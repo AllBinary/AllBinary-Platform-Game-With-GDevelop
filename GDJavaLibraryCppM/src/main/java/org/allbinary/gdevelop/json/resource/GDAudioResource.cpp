@@ -19,8 +19,6 @@
         
         #include "org/allbinary/gdevelop/json/resource/GDAudioResource.h"
         
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <cstdint>
             #include <memory>
@@ -59,19 +57,28 @@
 #endif
 
 
-GDAudioResource::GDAudioResource(std::string kind, JSONObject* jsonObject) : GDResource(kind, jsonObject){
+GDAudioResource::GDAudioResource(JavaBlank javaBlank) : GDResource(javaBlank) {
+            (void) javaBlank;
+        }
 
-                        //super/this constructor call is in the constructor initializer list.
-                        
+        
+GDAudioResource::GDAudioResource(std::string kind, JSONObject* jsonObject) : GDAudioResource(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct(kind, jsonObject));
+        }
+        
+auto GDAudioResource::javaConstruct(std::string kind, JSONObject* jsonObject) -> void
+            {
+        (JavaTemps(), JavaSuper<GDResource>{this, kind, jsonObject});
+
 
                             //For kotlin this is before the body of the constructor.
                     
 
-    GDProjectStrings* gdProjectStrings = GDProjectStrings::getInstance();;
+    JavaFin<GDProjectStrings*> gdProjectStrings = (JavaTemps(), javaFresh(GDProjectStrings::getInstance()));;
     
-this->preloadAsSound= jsonObject->getBoolean(gdProjectStrings->PRELOAD_AS_SOUND);
+(JavaTemps(), this->preloadAsSound= javaFresh(javaHere(jsonObject)->has(JavaTemps().keep(gdProjectStrings->PRELOAD_AS_SOUND)) && javaHere(jsonObject)->getBoolean(JavaTemps().keep(gdProjectStrings->PRELOAD_AS_SOUND))));
     
-this->preloadAsMusic= jsonObject->getBoolean(gdProjectStrings->PRELOAD_AS_MUSIC);
+(JavaTemps(), this->preloadAsMusic= javaFresh(javaHere(jsonObject)->has(JavaTemps().keep(gdProjectStrings->PRELOAD_AS_MUSIC)) && javaHere(jsonObject)->getBoolean(JavaTemps().keep(gdProjectStrings->PRELOAD_AS_MUSIC))));
     
 }
 

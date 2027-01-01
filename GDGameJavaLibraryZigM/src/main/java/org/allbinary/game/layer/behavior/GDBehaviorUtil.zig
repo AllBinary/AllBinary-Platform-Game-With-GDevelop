@@ -14,7 +14,8 @@
 // package org.allbinary.game.layer.behavior
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -27,44 +28,55 @@ pub const GDBehaviorUtil = struct {
     const Self = @This();
     pub const java_name = "org.allbinary.game.layer.behavior.GDBehaviorUtil";
     pub const java_virtual = true;
-    jdynamic: ?Object = null,
+    jdynamic: ?Object = null, jrc: JavaRc.Rc = .{},
     PATHFINDING_BEHAVIOR_INDEX: i32 = 0,
     DRAGGABLE_BEHAVIOR_INDEX: i32 = 0,
+    PHYSICS2_BEHAVIOR_INDEX: i32 = 0,
+    TOPDOWNMOVEMENT_BEHAVIOR_INDEX: i32 = 0,
+    SPRITEPROJECTION_BEHAVIOR_INDEX: i32 = 0,
     MAX: i32 = 0,
-    var instance: ?*GDBehaviorUtil = null;
+    pub var instance: ?*GDBehaviorUtil = null;
 
     // Static fields with runtime initializers: call staticInit once at startup
     pub fn staticInit() void {
-        instance = GDBehaviorUtil.create();
+        JavaRc.store(&instance, (Inheritance.jx(GDBehaviorUtil.create()) orelse return));
     }
 
     var jclinit_state: u8 = 0;
-    pub fn jclinit() void {
-        if (@atomicLoad(u8, &jclinit_state, .acquire) == 2) return;
+    pub fn jclinit() bool {
+        const jclinit_now = @atomicLoad(u8, &jclinit_state, .acquire);
+        if (jclinit_now == 2) return false;
+        if (jclinit_now == 3) return Inheritance.classInitFailed("org.allbinary.game.layer.behavior.GDBehaviorUtil");
         Inheritance.classInitEnter();
         if (jclinit_state != 0) {
             Inheritance.classInitExit();
-            return;
+            return jclinit_state == 3 and Inheritance.classInitFailed("org.allbinary.game.layer.behavior.GDBehaviorUtil");
         }
         jclinit_state = 1;
         defer {
-            @atomicStore(u8, &jclinit_state, 2, .release);
+            @atomicStore(u8, &jclinit_state, if (Inheritance.thrown()) 3 else 2, .release);
             Inheritance.classInitExit();
         }
         staticInit();
+        if (Inheritance.thrown()) return Inheritance.initializerFailed();
+        return false;
     }
 
     fn initFields(this: *Self) void {
         this.PATHFINDING_BEHAVIOR_INDEX = 0;
         this.DRAGGABLE_BEHAVIOR_INDEX = 1;
-        this.MAX = this.DRAGGABLE_BEHAVIOR_INDEX + 1;
+        this.PHYSICS2_BEHAVIOR_INDEX = 2;
+        this.TOPDOWNMOVEMENT_BEHAVIOR_INDEX = (this.PHYSICS2_BEHAVIOR_INDEX +% @as(i32, 1));
+        this.SPRITEPROJECTION_BEHAVIOR_INDEX = (this.TOPDOWNMOVEMENT_BEHAVIOR_INDEX +% @as(i32, 1));
+        this.MAX = (this.SPRITEPROJECTION_BEHAVIOR_INDEX +% @as(i32, 1));
     }
 
     pub fn create() *Self {
-        Self.jclinit();
+        if (Self.jclinit()) return Inheritance.none(*Self);
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit();
         return this;
     }
@@ -76,18 +88,19 @@ pub const GDBehaviorUtil = struct {
     
 
     pub fn getInstance() ?*GDBehaviorUtil {
-        Self.jclinit();
-        return Inheritance.upcast(?*GDBehaviorUtil, Inheritance.upcast(?*GDBehaviorUtil, GDBehaviorUtil.instance));
+        if (Self.jclinit()) return Inheritance.none(?*GDBehaviorUtil);
+        return Inheritance.upcast(?*GDBehaviorUtil, Inheritance.upcast(?*GDBehaviorUtil, JavaRc.rd(GDBehaviorUtil.instance)));
     }
     
 
     pub fn getInstance1(self: *Self, index: i32) ?*GDBehavior {
-        if (index == self.PATHFINDING_BEHAVIOR_INDEX) {
+        const JReturn_2 = ?*GDBehavior;
+        if ((index == self.PATHFINDING_BEHAVIOR_INDEX)) {
             return Inheritance.upcast(?*GDBehavior, PathFindingBehavior.getInstance());
-        } else if (index == self.DRAGGABLE_BEHAVIOR_INDEX) {
+        } else if ((index == self.DRAGGABLE_BEHAVIOR_INDEX)) {
             return Inheritance.upcast(?*GDBehavior, DraggableBehavior.getInstance());
         } else {
-            std.debug.panic("{any}", .{error.RuntimeException});
+            { Inheritance.throwObject((Inheritance.jx(RuntimeException.create()) orelse return Inheritance.none(JReturn_2))); return Inheritance.none(JReturn_2); }
         }
     }
 };

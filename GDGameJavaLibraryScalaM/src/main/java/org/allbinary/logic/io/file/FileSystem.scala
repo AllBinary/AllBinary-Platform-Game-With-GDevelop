@@ -2,6 +2,7 @@
 /* Generated Code Do Not Modify */
 package org.allbinary.logic.io.file
 
+import _root_.org.allbinary.game.layout.GDScreenshot
 import _root_.org.allbinary.logic.communication.log.LogUtil
 import _root_.org.allbinary.logic.io.path.AbPathData
 import _root_.org.allbinary.logic.string.StringMaker
@@ -78,6 +79,10 @@ object FileSystem {
             return path + FilePathData.getInstance().SEPARATORCHAR
         }
         return path
+    }
+
+    def DesktopPath() : String = {
+        return GDScreenshot.getInstance().desktopPath()
     }
 
     def UserHomePath() : String = {

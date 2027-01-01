@@ -22,6 +22,7 @@ JR.loaded["org.allbinary.game.layer.GDIndividualAnimationBehavior"] = GDIndividu
 require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
+local Long = JR.java_lazy("java.lang.Long")
 local Math = JR.java_lazy("java.lang.Math")
 local Exception = JR.java_lazy("java.lang.Exception")
 local IndexedAnimation = java_lazy("org.allbinary.animation.IndexedAnimation")
@@ -29,6 +30,32 @@ local IndexedAnimationBehavior = java_lazy("org.allbinary.animation.IndexedAnima
 local GDObject = java_lazy("org.allbinary.game.layout.GDObject")
 local CommonStrings = java_lazy("org.allbinary.string.CommonStrings")
 local GDAnimationBehaviorBase = require("org.allbinary.game.layer.GDAnimationBehaviorBase")
+
+local function java_instanceof_interface(interface, wanted, depth)
+    interface = java_real(interface)
+    if interface == wanted then return true end
+    if type(interface) ~= "table" or depth > 32 then return false end
+    local interfaces = rawget(interface, "java_interfaces")
+    if interfaces ~= nil then
+        for _, each in pairs(interfaces()) do if java_instanceof_interface(each, wanted, depth + 1) then return true end end
+    end
+    return false
+end
+
+local function java_instanceof(object, class)
+    class = java_real(class)
+    local metatable = getmetatable(object)
+    while metatable do
+        if metatable == class then return true end
+        local interfaces = rawget(metatable, "java_interfaces")
+        if interfaces ~= nil then
+            for _, each in pairs(interfaces()) do if java_instanceof_interface(each, class, 0) then return true end end
+        end
+        local parent = getmetatable(metatable)
+        metatable = parent and java_real(parent.__index)
+    end
+    return false
+end
 
 -- Sub interfaces: the interface tables a class implements (java_interfaces) and the interfaces they extend
 local function java_is_interface(interface, name, depth)
@@ -163,6 +190,8 @@ local function java_int(value)
     return math.tointeger(math.floor(value))
 end
 
+local luau_idiv, luau_ldiv, luau_irem, luau_imul = JR.idiv, JR.ldiv, JR.irem, JR.imul
+
 -- class table GDIndividualAnimationBehavior is declared before the requires
 GDIndividualAnimationBehavior.__index = GDIndividualAnimationBehavior
 GDIndividualAnimationBehavior.className = "GDIndividualAnimationBehavior"
@@ -184,28 +213,63 @@ function GDIndividualAnimationBehavior.getInstance()
 end
 
 
+function GDIndividualAnimationBehavior.hasAnimationEnded(current)
+        if not (current:isLastFrame()) or not (java_instanceof(current:getAnimationBehavior(), IndexedAnimationBehavior)) then
+            return false
+        end
+        local behavior = current:getAnimationBehavior()
+        return behavior.loopTotal >= 0 and behavior.elapsedTime >= behavior.frameDelayTime
+end
+
+
 function GDIndividualAnimationBehavior:animate(gdObject, initIndexedAnimationInterfaceArray, timeDelta)
         local try_ok, try_error, try_value = pcall(function()
+            if timeDelta <= 0 or gdObject.timeScale == 0.0 then
+                do return "__jreturn" end
+            end
             local indexedAnimation = initIndexedAnimationInterfaceArray[gdObject.animation + 1]
-            local indexedAnimationBehavior = indexedAnimation:getAnimationBehavior()
-            if indexedAnimationBehavior.loopTotal < 0 or not (indexedAnimation:isLastFrame()) then
-                indexedAnimationBehavior.elapsedTime = JR.add(indexedAnimationBehavior.elapsedTime, (timeDelta))
-                if indexedAnimationBehavior.elapsedTime > (indexedAnimationBehavior.frameDelayTime / math.abs(gdObject.timeScale)) then
-                    indexedAnimationBehavior.elapsedTime = 0
-                    if gdObject.timeScale > 0 then
-                        indexedAnimation:nextFrame()
-                    else
-                        indexedAnimation:previousFrame()
-                    end
+            local expected = gdObject:animationFrameCount()
+            if expected > 0 and expected ~= indexedAnimation:getSize() then
+                do return "__jreturn" end
+            end
+            local timing = indexedAnimation:getAnimationBehavior()
+            local forward = gdObject.timeScale > 0.0
+            local looping = timing.loopTotal < 0
+            local delay = timing.frameDelayTime
+            local scaledDelta = math.floor(timeDelta * math.abs(gdObject.timeScale) + 0.5)
+            local elapsed = JR.add(math.min(timing.elapsedTime, require("java.lang.Long").MAX_VALUE - scaledDelta), scaledDelta)
+            local steps = (function() if delay > 0 then return luau_ldiv(elapsed, delay) else return 1 end end)()
+            timing.elapsedTime = (function() if delay > 0 then return luau_irem(elapsed, delay) else return 0 end end)()
+            local size = indexedAnimation:getSize()
+            if looping and size > 0 then
+                steps = luau_irem(steps, (size))
+            else
+                steps = math.min(steps, math.max(1, size))
+            end
+            while steps > 0 do
+                if not (looping) and forward and indexedAnimation:isLastFrame() then
+                    timing.elapsedTime = delay
+                    break
                 end
+                if forward then
+                    indexedAnimation:nextFrame()
+                else
+                    indexedAnimation:previousFrame()
+                end
+                steps = steps - (1)
             end
         end)
         if not try_ok then
-            local e = try_error
-            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            try_error = JR.throwable(try_error)
+            if JR.catches(try_error, "Exception") then
+                try_ok = true
+                local e = try_error
             local commonStrings = CommonStrings.getInstance()
             self.logUtil:put(commonStrings.EXCEPTION, self, "animate", e)
+            end
         end
+        if not try_ok then error(try_error, 0) end
+        if try_ok and try_error == "__jreturn" then return try_value end
 end
 java_overload(GDIndividualAnimationBehavior, "animate", 3, function(java_a1, java_a2, java_a3) return true and (java_a1 == nil or java_is(java_a1, "GDObject")) and (java_a2 == nil or (type(java_a2) == "table" and getmetatable(java_a2) == nil and java_a2.jt == nil and (java_a2[1] == nil or type(java_a2[1]) == "table"))) and type(java_a3) == "number" end, "ClassOrInterfaceType:GDObject,ArrayType:[ClassOrInterfaceType:IndexedAnimation,LONG:")
 

@@ -40,16 +40,25 @@ struct GDSingleAnimationBehavior {
     GDAnimationBehaviorBase base;
     int64_t elapsedTime;
 };
+extern const JavaRefs GDSingleAnimationBehavior_refs;
 
 
 GDSingleAnimationBehavior* GDSingleAnimationBehavior_new(void);
 void GDSingleAnimationBehavior_init(GDSingleAnimationBehavior* this);
+#define GDSingleAnimationBehavior_new0 GDSingleAnimationBehavior_new
+#define GDSingleAnimationBehavior_init0 GDSingleAnimationBehavior_init
 
 GDSingleAnimationBehavior* GDSingleAnimationBehavior_getInstance(void);
 
 void GDSingleAnimationBehavior_animate(GDSingleAnimationBehavior* this, GDObject* gdObject, IndexedAnimation** initIndexedAnimationInterfaceArray, int64_t timeDelta);
 #ifndef GDSingleAnimationBehavior_setAnimationArray
 #define GDSingleAnimationBehavior_setAnimationArray GDAnimationBehaviorBase_setAnimationArray
+#endif
+#ifndef GDSingleAnimationBehavior_hasFocus
+#define GDSingleAnimationBehavior_hasFocus GDAnimationBehaviorBase_hasFocus
+#endif
+#ifndef GDSingleAnimationBehavior_setFocus
+#define GDSingleAnimationBehavior_setFocus GDAnimationBehaviorBase_setFocus
 #endif
 #ifndef GDSingleAnimationBehavior_add
 #define GDSingleAnimationBehavior_add GDAnimationBehaviorBase_add

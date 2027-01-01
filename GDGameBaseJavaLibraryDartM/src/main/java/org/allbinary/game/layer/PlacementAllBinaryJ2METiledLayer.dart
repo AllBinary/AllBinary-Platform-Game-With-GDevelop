@@ -23,7 +23,7 @@ import 'package:allbinary/org/allbinary/graphics/color/BasicColorFactory.dart';
 import 'package:allbinary/org/allbinary/game/layer/AllBinaryJ2METiledLayer.dart';
 
 class PlacementAllBinaryJ2METiledLayer extends AllBinaryJ2METiledLayer {
-    late List<int> colorArray;
+    dynamic colorArray;
 
     // Java field initializers run after the base constructor
     void initFieldsPlacementAllBinaryJ2METiledLayer() {
@@ -44,7 +44,7 @@ class PlacementAllBinaryJ2METiledLayer extends AllBinaryJ2METiledLayer {
     
 
     @override
-    void paint(dynamic graphics) {
+    void paint([dynamic graphics = jnone]) {
         super.paint(graphics);
     }
     

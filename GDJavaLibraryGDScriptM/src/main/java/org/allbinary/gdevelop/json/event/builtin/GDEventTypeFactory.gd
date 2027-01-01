@@ -43,22 +43,30 @@ static func getInstance_0():
     return GDEventTypeFactory.instance
 
 func get_1(type):
-    if (J.s_compareTo_1(type, self.COMMENT) == 0):
+    if ((J.s_compareTo_1(type, self.COMMENT) == 0)) and not (jexc_pending[0] and JThrowable.pending != null):
         return self.COMMENT
-    elif (J.s_compareTo_1(type, self.FOR_EACH) == 0):
+    elif jexc_pending[0] and JThrowable.pending != null: return J.jnil()
+    elif ((J.s_compareTo_1(type, self.FOR_EACH) == 0)) and not (jexc_pending[0] and JThrowable.pending != null):
         return self.FOR_EACH
-    elif (J.s_compareTo_1(type, self.FOR_EACH_CHILD) == 0):
+    elif jexc_pending[0] and JThrowable.pending != null: return J.jnil()
+    elif ((J.s_equals_1(self.FOR_EACH_CHILD, type) or J.s_equals_1("BuiltinCommonInstructions::ForEachChildVariable", type))) and not (jexc_pending[0] and JThrowable.pending != null):
         return self.FOR_EACH_CHILD
-    elif (J.s_compareTo_1(type, self.GROUP) == 0):
+    elif jexc_pending[0] and JThrowable.pending != null: return J.jnil()
+    elif ((J.s_compareTo_1(type, self.GROUP) == 0)) and not (jexc_pending[0] and JThrowable.pending != null):
         return self.GROUP
-    elif (J.s_compareTo_1(type, self.LINK) == 0):
+    elif jexc_pending[0] and JThrowable.pending != null: return J.jnil()
+    elif ((J.s_compareTo_1(type, self.LINK) == 0)) and not (jexc_pending[0] and JThrowable.pending != null):
         return self.LINK
-    elif (J.s_compareTo_1(type, self.REPEAT) == 0):
+    elif jexc_pending[0] and JThrowable.pending != null: return J.jnil()
+    elif ((J.s_compareTo_1(type, self.REPEAT) == 0)) and not (jexc_pending[0] and JThrowable.pending != null):
         return self.REPEAT
-    elif (J.s_compareTo_1(type, self.STANDARD) == 0):
+    elif jexc_pending[0] and JThrowable.pending != null: return J.jnil()
+    elif ((J.s_compareTo_1(type, self.STANDARD) == 0)) and not (jexc_pending[0] and JThrowable.pending != null):
         return self.STANDARD
-    elif (J.s_compareTo_1(type, self.WHILE) == 0):
+    elif jexc_pending[0] and JThrowable.pending != null: return J.jnil()
+    elif ((J.s_compareTo_1(type, self.WHILE) == 0)) and not (jexc_pending[0] and JThrowable.pending != null):
         return self.WHILE
-    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    elif jexc_pending[0] and JThrowable.pending != null: return J.jnil()
+    if jexc_pending[0] and JThrowable.pending != null: return J.jnil()
     return StringUtil.getInstance_0().NULL_STRING
 

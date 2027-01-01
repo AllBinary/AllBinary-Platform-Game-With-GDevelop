@@ -171,7 +171,7 @@
                 (progn
                 (setf _heading (+ (JR.toDegrees (atan _dy _dx)) _offset))
                 (setf _angle (coerce (jm_Angle_0 (slot-value _actor 'f_gdObject)) 'double-float))
-                (setf _turn (IEEEremainder (- _heading _angle) 360))
+                (setf _turn (JR.IEEEremainder (- _heading _angle) 360))
                 (setf _maxTurn (* _rotationSpeed _dt))
                 (jm_setAngle_2 (slot-value _actor 'f_gdObject) (JR.i16 (JR.round (+ _angle (max (- _maxTurn) (min _maxTurn _turn))))) _actor)))
             (jm_setPosition_3 _actor (JR.i32 (JR.round (JR.lexicalField this 'f_x))) (JR.i32 (JR.round (JR.lexicalField this 'f_y))) (jm_getZP_0 _actor))

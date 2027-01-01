@@ -151,14 +151,61 @@ local function java_overload(class, name, count, test, signature)
     class[name .. "__jdispatcher"] = dispatcher
 end
 
+local java_super_found = setmetatable({}, {__mode = "k"})
+local function java_super(class, name, count)
+    local byName = java_super_found[class]
+    local byCount = byName and byName[name]
+    local found = byCount and byCount[count]
+    if found ~= nil then return found end
+    local mangled = name .. "_j" .. count
+    local current = class
+    while type(current) == "table" do
+        local method = rawget(current, mangled)
+        if method == nil then
+            method = rawget(current, name)
+            if method ~= nil and method == rawget(current, name .. "__jdispatcher") then method = nil end
+        end
+        if method ~= nil then found = method break end
+        local parent = getmetatable(current)
+        local index = parent and parent.__index
+        if index == current then index = nil end
+        current = index
+    end
+    if found == nil then return class[name] end
+    if byName == nil then byName = {} java_super_found[class] = byName end
+    if byCount == nil then byCount = {} byName[name] = byCount end
+    byCount[count] = found
+    return found
+end
+
+local java_fmod = math.fmod
+local function java_div_zero()
+    error(require("java.lang.ArithmeticException").new("/ by zero"), 0)
+end
+
 local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
+    if b == 0 then java_div_zero() end
+    local q = a // b
+    if q < 0 and q * b ~= a then q = q + 1 end
+    if q == 0x80000000 then return -0x80000000 end
+    return q | 0
+end
+
+local function java_ldiv(a, b)
+    if b == 0 then java_div_zero() end
+    local q = a // b
+    if q < 0 and q * b ~= a then q = q + 1 end
+    return q | 0
+end
+
+local function java_irem(a, b)
+    if b == 0 then java_div_zero() end
+    return java_fmod(a, b)
 end
 
 local function java_div(a, b)
     if math.type(a) == "integer" and math.type(b) == "integer" then
+        if b == 0 then java_div_zero() end
         local q = a // b
         if q < 0 and q * b ~= a then q = q + 1 end
         return q
@@ -166,15 +213,40 @@ local function java_div(a, b)
     return a / b
 end
 
+local function java_rem(a, b)
+    if b == 0 and math.type(a) == "integer" and math.type(b) == "integer" then java_div_zero() end
+    return java_fmod(a, b)
+end
+
+local function java_lsar(a, n)
+    n = n & 63
+    if n == 63 then if a < 0 then return -1 end return 0 end
+    return a // (1 << n)
+end
+
 local function java_int(value)
+    if math.type(value) == "integer" then return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000 end
     -- a char (1 character string) whose type the converter did not know: (byte) name.charAt(i)
     if type(value) == "string" then
         local ok, code = pcall(utf8.codepoint, value)
         if ok and code ~= nil then return code end
         return string.byte(value) or 0
     end
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
+    if value ~= value then return 0 end
+    if value >= 2147483647 then return 2147483647 end
+    if value <= -2147483648 then return -2147483648 end
+    if value < 0 then return (-((-value) // 1)) | 0 end
+    return (value // 1) | 0
+end
+
+local function java_long(value)
+    if math.type(value) == "integer" then return value end
+    if type(value) == "string" then return java_int(value) end
+    if value ~= value then return 0 end
+    if value >= 9.2233720368547758e18 then return math.maxinteger end
+    if value <= -9.2233720368547758e18 then return math.mininteger end
+    if value < 0 then return (-((-value) // 1)) | 0 end
+    return (value // 1) | 0
 end
 
 -- class table JSONPersistance is declared before the requires
@@ -202,6 +274,21 @@ function JSONPersistance.new(...)
 end
 
 
+function JSONPersistance:getRecordId(client)
+        return JSONPersistance.recordName(java_super(BasicPersitance, "getRecordId", 1)(self, client))
+end
+java_overload(JSONPersistance, "getRecordId", 1, function(java_a1) return true and (java_a1 == nil or java_is(java_a1, "AbeClientInformationInterface")) end, "ClassOrInterfaceType:AbeClientInformationInterface")
+
+
+function JSONPersistance.recordName(fullName)
+        if #fullName <= 32 then
+            return fullName
+        end
+        local suffix = string.format("%x", (require("allbinary_java").hash_code(fullName)) & 0xFFFFFFFF)
+        return require("allbinary_java").to_string(string.sub(fullName, (0) + 1, 31 - #suffix)) .. "_" .. require("allbinary_java").to_string(suffix)
+end
+
+
 -- throws Exception
 function JSONPersistance:loadAll_j1(abeClientInformation)
         self:loadAll(abeClientInformation, 1)
@@ -212,7 +299,7 @@ end
 function JSONPersistance:loadAll_j2(abeClientInformation, size)
         local recordStore = RecordStore.openRecordStore(self:getRecordId(abeClientInformation), true)
         local recordEnum = recordStore:enumerateRecords(NullRecordFilter.NULL_RECORD_FILTER, NullRecordComparator.NULL_RECORD_COMPARATOR, true)
-        self.logUtil:putF(tostring(StringMaker.new():append(self.persistanceStrings.NUMBER_OF_RECORDS):appendint(java_int(recordEnum:numRecords()))), self, self.persistanceStrings.LOAD_ALL)
+        self.logUtil:putF(require("allbinary_java").to_string(StringMaker.new():append(self.persistanceStrings.NUMBER_OF_RECORDS):appendint(recordEnum:numRecords())), self, self.persistanceStrings.LOAD_ALL)
         local smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
         local stringBuffer = StringMaker.new()
         local byteArrayInputStream = nil
@@ -222,7 +309,7 @@ function JSONPersistance:loadAll_j2(abeClientInformation, size)
         while recordEnum:hasNextElement() do
             id = recordEnum:nextRecordId()
             stringBuffer:delete(0, stringBuffer:length())
-            self.logUtil:putF(tostring(stringBuffer:append(JSONPersistance.JSON_):append(self.persistanceStrings.LOADING_ID):appendint(id)), self, self.persistanceStrings.LOAD_ALL)
+            self.logUtil:putF(require("allbinary_java").to_string(stringBuffer:append(JSONPersistance.JSON_):append(self.persistanceStrings.LOADING_ID):appendint(id)), self, self.persistanceStrings.LOAD_ALL)
             byteArrayInputStream = ByteArrayInputStream.new(self.tsUtil_pJSONPersistance:getRecord(recordStore, id))
             inputStream = DataInputStream.new(byteArrayInputStream)
             for index = 0, size - 1 do
@@ -247,14 +334,30 @@ JSONPersistance.loadAll__jdispatcher = JSONPersistance.loadAll
 
 -- throws Exception
 function JSONPersistance:save(abeClientInformation, stringAsJSON)
-        self.logUtil:putF(tostring(StringMaker.new():append(JSONPersistance.JSON_):append(self.persistanceStrings.SAVING):append(stringAsJSON)), self, self.commonStrings.SAVE)
+        self.logUtil:putF(require("allbinary_java").to_string(StringMaker.new():append(JSONPersistance.JSON_):append(self.persistanceStrings.SAVING):append(stringAsJSON)), self, self.commonStrings.SAVE)
         local recordStore = RecordStore.openRecordStore(self:getRecordId(abeClientInformation), true)
         local byteArrayOutputStream = require("java.io.ByteArrayOutputStream").new()
         local outputStream = DataOutputStream.new(byteArrayOutputStream)
         outputStream:writeUTF(stringAsJSON)
         local savedGameBytes = byteArrayOutputStream:toByteArray()
-        recordStore:addRecord(savedGameBytes, 0, (savedGameBytes.n or #savedGameBytes))
-        recordStore:closeRecordStore()
+        local try_ok, try_error, try_value = pcall(function()
+            local records = recordStore:enumerateRecords(NullRecordFilter.NULL_RECORD_FILTER, NullRecordComparator.NULL_RECORD_COMPARATOR, false)
+            local try_ok, try_error, try_value = pcall(function()
+                if records:hasNextElement() then
+                    recordStore:setRecord(records:nextRecordId(), savedGameBytes, 0, (savedGameBytes.n or #savedGameBytes))
+                else
+                    recordStore:addRecord(savedGameBytes, 0, (savedGameBytes.n or #savedGameBytes))
+                end
+            end)
+            do -- finally
+                records:destroy()
+            end
+            if not try_ok then error(try_error, 0) end
+        end)
+        do -- finally
+            recordStore:closeRecordStore()
+        end
+        if not try_ok then error(try_error, 0) end
 end
 java_overload(JSONPersistance, "save", 2, function(java_a1, java_a2) return true and (java_a1 == nil or java_is(java_a1, "AbeClientInformationInterface")) and (java_a2 == nil or type(java_a2) == "string") end, "ClassOrInterfaceType:AbeClientInformationInterface,ClassOrInterfaceType:String")
 

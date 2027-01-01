@@ -27,11 +27,6 @@
         
         #include "org/allbinary/logic/system/security/licensing/GDGamePCClientInformation.h"
         
-#include <org/allbinary/game/ag/ai/sequence/SequenceAI.h>
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
-#include <org/allbinary/media/graphics/geography/map/BasicGeographicMap.h>
-#include <org/microemu/util/RecordStoreImpl.h>
 
             #include <cstdint>
             #include <memory>
@@ -69,13 +64,22 @@
 #include "AbeClientInformation.h"
 #endif
 
-auto GDGamePCClientInformation::instance_owner() -> GDGamePCClientInformation* { static std::unique_ptr<GDGamePCClientInformation> value(new GDGamePCClientInformation()); return value.get(); }
-GDGamePCClientInformation* GDGamePCClientInformation::instance = GDGamePCClientInformation::instance_owner();
 
-GDGamePCClientInformation::GDGamePCClientInformation() : AbeClientInformation(GDGameSoftwareInfo::getInstance()->getName() +GDGamePCClientInformation::PC_DESC, GDGameSoftwareInfo::getInstance()->getVersion(), GDGameSoftwareInfo::getInstance()->getName() +GDGamePCClientInformation::PC_DESC +CommonSeps::getInstance()->SPACE +GDGameSoftwareInfo::getInstance()->getVersion(), GDGameSoftwareInfo::getInstance()->toShortString()){
+GDGamePCClientInformation::GDGamePCClientInformation(JavaBlank javaBlank) : AbeClientInformation(javaBlank) {
+            (void) javaBlank;
+        }
 
-                        //super/this constructor call is in the constructor initializer list.
-                        
+        auto GDGamePCClientInformation::instance_owner() -> JavaVar<GDGamePCClientInformation*>& { static JavaOnce<JavaVar<GDGamePCClientInformation*>> value; return value.get([](JavaVar<GDGamePCClientInformation*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDGamePCClientInformation>().get())); }); }
+/*final*/JavaFin<GDGamePCClientInformation*> GDGamePCClientInformation::instance = std::move(GDGamePCClientInformation::instance_owner());
+
+GDGamePCClientInformation::GDGamePCClientInformation() : GDGamePCClientInformation(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
+        }
+        
+auto GDGamePCClientInformation::javaConstruct() -> void
+            {
+        (JavaTemps(), JavaSuper<AbeClientInformation>{this, JavaTemps().keep(javaHere(JavaTemps().keep(GDGameSoftwareInfo::getInstance()))->getName() +GDGamePCClientInformation::PC_DESC), JavaTemps().keep(javaHere(JavaTemps().keep(GDGameSoftwareInfo::getInstance()))->getVersion()), JavaTemps().keep(javaHere(JavaTemps().keep(GDGameSoftwareInfo::getInstance()))->getName() +GDGamePCClientInformation::PC_DESC +javaHere(JavaTemps().keep(CommonSeps::getInstance()))->SPACE +javaHere(JavaTemps().keep(GDGameSoftwareInfo::getInstance()))->getVersion()), JavaTemps().keep(javaHere(JavaTemps().keep(GDGameSoftwareInfo::getInstance()))->toShortString())});
+
 
                             //For kotlin this is before the body of the constructor.
                     

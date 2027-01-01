@@ -23,6 +23,7 @@ end
 const GDEventTypeFactory_instanceValue = Ref{Any}(nothing)
 const GDEventTypeFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{GDEventTypeFactory})
+    initializeJavaClass(GDEventTypeFactory)
     if !GDEventTypeFactory_instanceSet[]
         GDEventTypeFactory_instanceSet[] = true
         GDEventTypeFactory_instanceValue[] = AllBinary.newGDEventTypeFactory()
@@ -30,9 +31,21 @@ function staticGet_instance(::Type{GDEventTypeFactory})
     GDEventTypeFactory_instanceValue[]
 end
 function staticSet_instance(::Type{GDEventTypeFactory}, value)
+    initializeJavaClass(GDEventTypeFactory)
     GDEventTypeFactory_instanceSet[] = true
     GDEventTypeFactory_instanceValue[] = value
 end
+const GDEventTypeFactory_javaInit = JClassInit()
+function initializeJavaClass(::Type{GDEventTypeFactory})
+    GDEventTypeFactory_javaInit.state[] == 2 && return nothing
+    jInitialize!(GDEventTypeFactory_javaInit, GDEventTypeFactory) do
+        GDEventTypeFactory_instanceValue[] = nothing
+        GDEventTypeFactory_instanceSet[] = true
+        GDEventTypeFactory_instanceValue[] = AllBinary.newGDEventTypeFactory()
+    end
+    nothing
+end
+
 
 function initFieldsGDEventTypeFactory(this::GDEventTypeFactory)
     this.COMMENT = "BuiltinCommonInstructions::Comment"
@@ -51,6 +64,7 @@ function initGDEventTypeFactory(this::GDEventTypeFactory)
 end
 
 function newGDEventTypeFactory()
+    initializeJavaClass(GDEventTypeFactory)
     this = GDEventTypeFactory()
     initGDEventTypeFactory(this)
     this
@@ -58,6 +72,7 @@ end
 
 
 function getInstance(::Type{GDEventTypeFactory})
+        initializeJavaClass(GDEventTypeFactory)
         return staticGet_instance(GDEventTypeFactory)
 end
 
@@ -67,7 +82,7 @@ function get(this::GDEventTypeFactory, type_)
             return this.COMMENT
         elseif jCompareTo(type_, this.FOR_EACH) == (0 % Int32)
             return this.FOR_EACH
-        elseif jCompareTo(type_, this.FOR_EACH_CHILD) == (0 % Int32)
+        elseif (this.FOR_EACH_CHILD == type_) || ("BuiltinCommonInstructions::ForEachChildVariable" == type_)
             return this.FOR_EACH_CHILD
         elseif jCompareTo(type_, this.GROUP) == (0 % Int32)
             return this.GROUP

@@ -62,26 +62,32 @@ class AppShaderResources
             : public virtual Object
              {
 
-    private: static AppShaderResources* instance_owner();
-    private: static AppShaderResources* instance;
+    private: static JavaVar<AppShaderResources*>& instance_owner();
+    private: static /*final*/JavaFin<AppShaderResources*> instance;
 
     public: static AppShaderResources* getInstance();
 
 
             
     public: AppShaderResources();
+    public: void javaConstruct();
         
-    public: const std::string LIKE2_FIXED_PIPLINE_LIGHTING_VERTEX_SHADER = "like2_fixed_pipeline_lighting_vertex_shader_glsl";
+    public: using JavaTwoStep = void;
+    public: explicit AppShaderResources(JavaBlank javaBlank);
+        
+    public: const /*final*/std::string LIKE2_FIXED_PIPLINE_LIGHTING_VERTEX_SHADER = "like2_fixed_pipeline_lighting_vertex_shader_glsl";
 
-    public: const std::string LIKE2_FIXED_PIPLINE_LIGHTING_FRAGMENT_SHADER = "like2_fixed_pipeline_lighting_fragment_shader_glsl";
+    public: const /*final*/std::string LIKE2_FIXED_PIPLINE_LIGHTING_FRAGMENT_SHADER = "like2_fixed_pipeline_lighting_fragment_shader_glsl";
 
-    private: std::vector<std::string> VERTEX_ARRAY;
+    private: /*final*/JavaFin<JavaArray<std::string>> VERTEX_ARRAY = {};
 
-    private: std::vector<std::string> FRAGMENT_ARRAY;
+    private: /*final*/JavaFin<JavaArray<std::string>> FRAGMENT_ARRAY = {};
 
-    public: std::string getVertexShader(int32_t shaderIndex);
+    public: virtual std::string getVertexShader(int32_t shaderIndex);
 
-    public: std::string getFragmentShader(int32_t shaderIndex);
+    public: virtual std::string getFragmentShader(int32_t shaderIndex);
+
+    private: void javaFields();
 
 };
 

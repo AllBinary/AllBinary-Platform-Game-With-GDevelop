@@ -27,27 +27,6 @@
         
         #include "org/allbinary/game/layer/special/GDConditionWithGroupActions.h"
         
-#include <org/allbinary/game/layer/GDGameLayer.h>
-#include <org/allbinary/graphics/form/CommandCurrentSelectionForm.h>
-#include <org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h>
-#include <org/allbinary/graphics/form/ScrollSelectionForm.h>
-#include <org/allbinary/game/ag/ai/sequence/SequenceAI.h>
-#include <org/allbinary/game/layer/CollidableCompositeLayer.h>
-#include <org/allbinary/canvas/GameStatisticsFactory.h>
-#include <org/allbinary/game/ag/ai/DiveAndDirectionalTrackingAI.h>
-#include <org/allbinary/util/ImmutableBasicArrayList.h>
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/game/input/event/DownGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/DownKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/UpKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/GameKey.h>
-#include <org/allbinary/game/input/J2MEGameKey.h>
-#include <org/allbinary/game/input/PCGameKey.h>
-#include <org/allbinary/game/score/RecordStoreHighScores.h>
-#include <org/allbinary/layer/AllBinaryLayerManager.h>
-#include <org/allbinary/layer/LayerManagerLogging.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <cstdint>
             #include <memory>
@@ -88,22 +67,33 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-auto GDConditionWithGroupActions::NULL_GD_CONDITION_WITH_GROUP_ACTIONS_owner() -> GDConditionWithGroupActions* { static std::unique_ptr<GDConditionWithGroupActions> value(new GDConditionWithGroupActions()); return value.get(); }
-GDConditionWithGroupActions* GDConditionWithGroupActions::NULL_GD_CONDITION_WITH_GROUP_ACTIONS = GDConditionWithGroupActions::NULL_GD_CONDITION_WITH_GROUP_ACTIONS_owner();
 
-GDConditionWithGroupActions::GDConditionWithGroupActions() : groupWithActionsList(new BasicArrayListD()), actionForGroupsList(new BasicArrayListD()){
+GDConditionWithGroupActions::GDConditionWithGroupActions(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
+
+        auto GDConditionWithGroupActions::NULL_GD_CONDITION_WITH_GROUP_ACTIONS_owner() -> JavaVar<GDConditionWithGroupActions*>& { static JavaOnce<JavaVar<GDConditionWithGroupActions*>> value; return value.get([](JavaVar<GDConditionWithGroupActions*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDConditionWithGroupActions>().get())); }); }
+/*final*/JavaFin<GDConditionWithGroupActions*> GDConditionWithGroupActions::NULL_GD_CONDITION_WITH_GROUP_ACTIONS = std::move(GDConditionWithGroupActions::NULL_GD_CONDITION_WITH_GROUP_ACTIONS_owner());
+
+GDConditionWithGroupActions::GDConditionWithGroupActions() : GDConditionWithGroupActions(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
+        }
+        
+auto GDConditionWithGroupActions::javaConstruct() -> void
+            {
+        (JavaTemps(), this->javaFields());
 }
 
 
     auto GDConditionWithGroupActions::append(StringMaker* stringBuilder) -> void{
-stringBuilder->append("GDConditionWithGroupActions: ");
+(JavaTemps(), javaHere(stringBuilder)->append("GDConditionWithGroupActions: "));
     
 
-    int32_t size = this->groupWithActionsList->size();;
+    int32_t size = (JavaTemps(), javaHere(this->groupWithActionsList)->size());;
     
-stringBuilder->appendint(size);
+(JavaTemps(), javaHere(stringBuilder)->appendint(size));
     
-stringBuilder->append(CommonSeps::getInstance()->SPACE);
+(JavaTemps(), javaHere(stringBuilder)->append(JavaTemps().keep(javaHere(JavaTemps().keep(CommonSeps::getInstance()))->SPACE)));
     
 
 
@@ -112,10 +102,18 @@ stringBuilder->append(CommonSeps::getInstance()->SPACE);
                         for (
     int32_t index = 0;index < size; index++)
         {
-stringBuilder->append(JavaString::valueOf(this->groupWithActionsList->get(index)));
+(JavaTemps(), javaHere(stringBuilder)->append(JavaTemps().keep(JavaString::valueOf(JavaTemps().keep(javaHere(this->groupWithActionsList)->get(index))))));
     
 }
 
+}
+
+
+    auto GDConditionWithGroupActions::javaFields() -> void{
+(JavaTemps(), this->groupWithActionsList= javaFresh(JavaNew<BasicArrayListD>().get()));
+    
+(JavaTemps(), this->actionForGroupsList= javaFresh(JavaNew<BasicArrayListD>().get()));
+    
 }
 
 

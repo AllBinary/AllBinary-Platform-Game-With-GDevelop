@@ -27,17 +27,6 @@
         
         #include "org/allbinary/game/layer/behavior/PathFindingBehavior.h"
         
-#include <org/allbinary/game/layer/waypoint/GDWaypointBehavior2.h>
-#include <string>
-#include <type_traits>
-#include <vector>
-template<class T, class A> static bool cppDesktopNull(const std::vector<T,A>& value) { return value.empty(); }
-template<class T> static bool cppDesktopNull(const T& value) {
-    if constexpr (std::is_same_v<T, std::string>) return value.empty();
-    else if constexpr (std::is_pointer_v<T>) return value == nullptr;
-    else return false;
-}
-
 
             #include <cstdint>
             #include <memory>
@@ -86,22 +75,33 @@ template<class T> static bool cppDesktopNull(const T& value) {
 #include "GDBehavior.h"
 #endif
 
-auto PathFindingBehavior::instance_owner() -> PathFindingBehavior* { static std::unique_ptr<PathFindingBehavior> value(new PathFindingBehavior()); return value.get(); }
-PathFindingBehavior* PathFindingBehavior::instance = nullptr;
 
-    auto PathFindingBehavior::getInstance() -> PathFindingBehavior* { return instance_owner(); }
+PathFindingBehavior::PathFindingBehavior(JavaBlank javaBlank) : GDBehavior(javaBlank) {
+            (void) javaBlank;
+        }
+
+        auto PathFindingBehavior::instance_owner() -> JavaVar<PathFindingBehavior*>& { static JavaOnce<JavaVar<PathFindingBehavior*>> value; return value.get([](JavaVar<PathFindingBehavior*>& made) { made = (JavaTemps(), javaFresh(JavaNew<PathFindingBehavior>().get())); }); }
+/*final*/JavaFin<PathFindingBehavior*> PathFindingBehavior::instance = std::move(PathFindingBehavior::instance_owner());
+
+    auto PathFindingBehavior::getInstance() -> PathFindingBehavior* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 
 
-PathFindingBehavior::PathFindingBehavior(){
+PathFindingBehavior::PathFindingBehavior() : PathFindingBehavior(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
+        }
+        
+auto PathFindingBehavior::javaConstruct() -> void
+            {
+        (JavaTemps(), JavaSuper<GDBehavior>{this});
 }
 
 
     auto PathFindingBehavior::process(BasicArrayList* gameLayerList, int32_t index, Graphics* graphics) -> bool{
 
-    GDGameLayer* gameLayer = dynamic_cast<GDGameLayer*>(gameLayerList->get(index));;
+    JavaFin<GDGameLayer*> gameLayer = (JavaTemps(), javaFresh(javaCast<GDGameLayer*>(JavaTemps().keep(javaHere(gameLayerList)->get(index)))));;
     
 
-    GDObject* gdObject = gameLayer->gdObject;;
+    JavaFin<GDObject*> gdObject = (JavaTemps(), javaFresh(gameLayer->gdObject));;
     
 
                         if(gdObject == 
@@ -132,12 +132,12 @@ PathFindingBehavior::PathFindingBehavior(){
                 //@Throws(Exception.constructor)
             
     auto PathFindingBehavior::setTarget(GDGameLayer* sourceGameLayer, GDGameLayer* targetGameLayer, int32_t x, int32_t y) -> void{
-targetGameLayer->setAllBinaryGameLayerManager(sourceGameLayer->allBinaryGameLayerManagerP);
+(JavaTemps(), javaHere(targetGameLayer)->setAllBinaryGameLayerManager(JavaTemps().keep(javaHere(sourceGameLayer)->allBinaryGameLayerManagerP)));
     
 
-    PathFindingLayerInterface* pathFindingLayerInterface = (dynamic_cast<PathFindingLayerInterface*>(sourceGameLayer));;
+    JavaFin<PathFindingLayerInterface*> pathFindingLayerInterface = (JavaTemps(), javaFresh((javaCast<PathFindingLayerInterface*>(javaRaw(sourceGameLayer)))));;
     
-pathFindingLayerInterface->setTarget(dynamic_cast<PathFindingLayerInterface*>(targetGameLayer));
+(JavaTemps(), pathFindingLayerInterface->setTarget(JavaTemps().keep(javaCast<PathFindingLayerInterface*>(javaRaw(targetGameLayer)))));
     
 }
 

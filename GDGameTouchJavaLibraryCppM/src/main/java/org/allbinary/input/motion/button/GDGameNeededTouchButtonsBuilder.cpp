@@ -27,8 +27,6 @@
         
         #include "org/allbinary/input/motion/button/GDGameNeededTouchButtonsBuilder.h"
         
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <cstdint>
             #include <memory>
@@ -81,12 +79,21 @@
 #endif
 
 
-GDGameNeededTouchButtonsBuilder::GDGameNeededTouchButtonsBuilder() {
+GDGameNeededTouchButtonsBuilder::GDGameNeededTouchButtonsBuilder() : GDGameNeededTouchButtonsBuilder(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
+        
+auto GDGameNeededTouchButtonsBuilder::javaConstruct() -> void {
+        }
+        
+GDGameNeededTouchButtonsBuilder::GDGameNeededTouchButtonsBuilder(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
+
         
     auto GDGameNeededTouchButtonsBuilder::getInstance(SensorGameUpdateProcessor* sensorGameUpdateProcessor) -> BaseTouchInput*{
 
-                        if(sensorGameUpdateProcessor->isAnySensor())
+                        if((JavaTemps(), javaHere(sensorGameUpdateProcessor)->isAnySensor()))
                         
                                     {
                                     
@@ -95,12 +102,12 @@ GDGameNeededTouchButtonsBuilder::GDGameNeededTouchButtonsBuilder() {
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new GDGameNeededWithSensorTouchButtonsBuilder();
+                        return JavaTemps().keep(JavaNew<GDGameNeededWithSensorTouchButtonsBuilder>().get());
 
                                     }
                                 
                              else 
-                        if(TouchScreenFactory::getInstance()->isMultiTouch())
+                        if((JavaTemps(), javaHere(JavaTemps().keep(TouchScreenFactory::getInstance()))->isMultiTouch()))
                         
                                     {
                                     
@@ -109,7 +116,7 @@ GDGameNeededTouchButtonsBuilder::GDGameNeededTouchButtonsBuilder() {
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new GDGameNeededMultiTouchButtonsBuilder();
+                        return JavaTemps().keep(JavaNew<GDGameNeededMultiTouchButtonsBuilder>().get());
 
                                     }
                                 
@@ -120,7 +127,7 @@ GDGameNeededTouchButtonsBuilder::GDGameNeededTouchButtonsBuilder() {
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new GDGameNeededMultiTouchButtonsBuilder();
+                        return JavaTemps().keep(JavaNew<GDGameNeededMultiTouchButtonsBuilder>().get());
 
                         }
                             

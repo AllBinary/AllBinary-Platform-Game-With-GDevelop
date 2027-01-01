@@ -41,11 +41,26 @@ typedef struct GDPrimitiveDrawingAnimationFactory GDPrimitiveDrawingAnimationFac
 struct GDPrimitiveDrawingAnimationFactory {
     AnimationInterfaceFactoryInterface AnimationInterfaceFactoryInterface_interface;
     ProceduralAnimationInterfaceFactoryInterface ProceduralAnimationInterfaceFactoryInterface_interface;
+    bool clearBetweenFrames;
+    bool absolute;
+    bool filled;
+    int32_t outlineSize;
+    int32_t outlineColor;
+    int32_t fillColor;
 };
+extern const JavaRefs GDPrimitiveDrawingAnimationFactory_refs;
 
 
 GDPrimitiveDrawingAnimationFactory* GDPrimitiveDrawingAnimationFactory_new(void);
+
 void GDPrimitiveDrawingAnimationFactory_init(GDPrimitiveDrawingAnimationFactory* this);
+
+GDPrimitiveDrawingAnimationFactory* GDPrimitiveDrawingAnimationFactory_new5(bool absolute, bool filled, int32_t outlineSize, int32_t outlineColor, int32_t fillColor);
+void GDPrimitiveDrawingAnimationFactory_init5(GDPrimitiveDrawingAnimationFactory* this, bool absolute, bool filled, int32_t outlineSize, int32_t outlineColor, int32_t fillColor);
+
+GDPrimitiveDrawingAnimationFactory* GDPrimitiveDrawingAnimationFactory_new6(bool absolute, bool filled, int32_t outlineSize, int32_t outlineColor, int32_t fillColor, bool clearBetweenFrames);
+void GDPrimitiveDrawingAnimationFactory_init6(GDPrimitiveDrawingAnimationFactory* this, bool absolute, bool filled, int32_t outlineSize, int32_t outlineColor, int32_t fillColor, bool clearBetweenFrames);
+
 
 Animation* GDPrimitiveDrawingAnimationFactory_getInstance(GDPrimitiveDrawingAnimationFactory* this, int32_t instanceId);
 

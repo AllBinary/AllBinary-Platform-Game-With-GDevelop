@@ -1,4 +1,4 @@
-{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules #-}
+{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules, BangPatterns #-}
 {-# LANGUAGE TypeOperators, FlexibleInstances, FlexibleContexts, DataKinds, TypeApplications, MultiParamTypeClasses, UndecidableInstances #-}
 {-# OPTIONS_GHC -fno-cse -fno-full-laziness #-}
 -- 
@@ -34,10 +34,6 @@ import System.IO
 import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
 import qualified GDGameLayer -- same package or java.lang
-import qualified AllBinaryGameLayer -- same package or java.lang
-import qualified Layer -- same package or java.lang
-import qualified LayerManager -- same package or java.lang
-import qualified BasicVelocityProperties -- same package or java.lang
 import qualified AnimationInterfaceFactoryInterface -- org.allbinary.animation.AnimationInterfaceFactoryInterface
 import qualified IndexedAnimation -- org.allbinary.animation.IndexedAnimation
 import qualified GDObject -- org.allbinary.game.layout.GDObject
@@ -81,6 +77,8 @@ newRecord_ = do
     jregisterLevel header_ this
     jregisterMethod header_ "init" (\() -> init_impl this)
     jregisterMethod header_ "setAnimationArray" (\() -> setAnimationArray_impl this)
+    jregisterMethod header_ "hasFocus" (\() -> hasFocus_impl this)
+    jregisterMethod header_ "setFocus" (\() -> setFocus_impl this)
     jregisterMethod header_ "add" (\() -> add_impl this)
     jregisterMethod header_ "set" (\() -> set_impl this)
     jregisterMethod header_ "setRotation" (\() -> setRotation_impl this)
@@ -122,10 +120,16 @@ init_impl this gdObject animationInterfaceFactoryInterfaceArray = do
         forM_ [0 .. size - 1] $ \index -> javaIteration (pure ()) $ do
             Control.Exception.handle (\(e :: JavaException) -> do
                 commonStrings <- (CommonStrings.getInstance)
-                Control.Monad.void (LogUtil.put ((jget (this).logUtil)) (jio (StringMaker.toString ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.new_))) (jio (AnimationInterfaceFactoryInterface.toString ((jindex animationInterfaceFactoryInterfaceArray (index)))))))) " index: "))) index))))) this (jget (commonStrings).cONSTRUCTOR) e)
-                Control.Monad.void (LogUtil.put ((jget (this).logUtil)) (jio (GDObject.toString gdObject)) this (jget (commonStrings).cONSTRUCTOR) e)
+                hoisted_N66256 <- (StringMaker.new_)
+                hoisted_N66270 <- (AnimationInterfaceFactoryInterface.toString ((jindex animationInterfaceFactoryInterfaceArray (index))))
+                hoisted_N66228 <- (StringMaker.toString ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append hoisted_N66256 (hoisted_N66270)))) " index: "))) index))))
+                Control.Monad.void (LogUtil.put ((jget (this).logUtil)) (hoisted_N66228) this (jget (commonStrings).cONSTRUCTOR) e)
+                hoisted_N66374 <- (GDObject.toString gdObject)
+                Control.Monad.void (LogUtil.put ((jget (this).logUtil)) (hoisted_N66374) this (jget (commonStrings).cONSTRUCTOR) e)
                 ) $ do
-                jsetIndex initIndexedAnimationInterfaceArray (index) ((javaCast (jio (AnimationInterfaceFactoryInterface.getInstance ((jindex animationInterfaceFactoryInterfaceArray (index))) (jio (jobjectHashCode gdObject)))) :: IndexedAnimation.IndexedAnimation))
+                hoisted_N66110 <- (GDObject.hashCode gdObject)
+                hoisted_N66081 <- (AnimationInterfaceFactoryInterface.getInstance ((jindex animationInterfaceFactoryInterfaceArray (index))) (hoisted_N66110))
+                jsetIndex initIndexedAnimationInterfaceArray (index) ((javaCast hoisted_N66081 :: IndexedAnimation.IndexedAnimation))
         jpure (initIndexedAnimationInterfaceArray)
 
 
@@ -137,6 +141,28 @@ setAnimationArray_super object_ a1 = (setAnimationArray_impl (javaCast object_ :
 
 setAnimationArray_impl :: GDAnimationBehaviorBase -> JavaArray (IndexedAnimation.IndexedAnimation) -> IO (())
 setAnimationArray_impl this rotationAnimationInterfaceArray = do
+        pure ()
+
+
+hasFocus :: (JavaObjectClass this_) => this_ -> IO (Bool)
+hasFocus object_ = jmethod object_ "hasFocus" (\() -> (hasFocus_impl (javaCast object_ :: GDAnimationBehaviorBase))) ()
+
+hasFocus_super :: (JavaObjectClass this_) => this_ -> IO (Bool)
+hasFocus_super object_ = (hasFocus_impl (javaCast object_ :: GDAnimationBehaviorBase))
+
+hasFocus_impl :: GDAnimationBehaviorBase -> IO (Bool)
+hasFocus_impl this = do
+        jpure (False)
+
+
+setFocus :: (JavaObjectClass this_) => this_ -> Bool -> IO (())
+setFocus object_ a1 = jmethod object_ "setFocus" (\() -> (setFocus_impl (javaCast object_ :: GDAnimationBehaviorBase))) () a1
+
+setFocus_super :: (JavaObjectClass this_) => this_ -> Bool -> IO (())
+setFocus_super object_ a1 = (setFocus_impl (javaCast object_ :: GDAnimationBehaviorBase)) a1
+
+setFocus_impl :: GDAnimationBehaviorBase -> Bool -> IO (())
+setFocus_impl this !focused = do
         pure ()
 
 
@@ -170,7 +196,7 @@ setRotation_super :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer
 setRotation_super object_ a1 a2 = (setRotation_impl (javaCast object_ :: GDAnimationBehaviorBase)) a1 a2
 
 setRotation_impl :: GDAnimationBehaviorBase -> GDGameLayer.GDGameLayer -> Int16 -> IO (())
-setRotation_impl this gameLayer angleAdjustment = do
+setRotation_impl this gameLayer !angleAdjustment = do
         pure ()
 
 
@@ -181,7 +207,7 @@ animate_super :: (JavaObjectClass this_) => this_ -> GDObject.GDObject -> JavaAr
 animate_super object_ a1 a2 a3 = (animate_impl (javaCast object_ :: GDAnimationBehaviorBase)) a1 a2 a3
 
 animate_impl :: GDAnimationBehaviorBase -> GDObject.GDObject -> JavaArray (IndexedAnimation.IndexedAnimation) -> Int64 -> IO (())
-animate_impl this gdObject initIndexedAnimationInterfaceArray timeDelta = do
+animate_impl this gdObject initIndexedAnimationInterfaceArray !timeDelta = do
         pure ()
 
 

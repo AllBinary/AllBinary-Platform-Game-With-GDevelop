@@ -35,6 +35,7 @@
 #endif
 
 
+JAVA_REFS_OF(GDGameMotionGestureListener, nullptr, JAVA_FIELD_OFFSET(GDGameMotionGestureListener, logUtil), JAVA_FIELD_OFFSET(GDGameMotionGestureListener, commonStrings), JAVA_FIELD_OFFSET(GDGameMotionGestureListener, rectangleCollisionUtil), JAVA_FIELD_OFFSET(GDGameMotionGestureListener, gameLayerDraggedList), -1);
 
 
 
@@ -49,22 +50,24 @@
 
 
 
+
+
+static void GDGameMotionGestureListener_staticInitBody(void) {
+}
 
 void GDGameMotionGestureListener_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.input.motion.gesture.observer.GDGameMotionGestureListener", GDGameMotionGestureListener_staticInitBody);
 }
 
 void GDGameMotionGestureListener_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("GDGameMotionGestureListener", nullptr);
+    java_register_class_name("GDGameMotionGestureListener", "org.allbinary.input.motion.gesture.observer.GDGameMotionGestureListener");
+    java_register_interfaces("GDGameMotionGestureListener", " MotionGestureEventListener BaseMotionGestureEventListener EventListenerInterface ");
     java_register_method("GDGameMotionGestureListener", "<new>", (void*) GDGameMotionGestureListener_new);
     java_register_method("GDGameMotionGestureListener", "onEvent", (void*) GDGameMotionGestureListener_onEvent);
     java_register_method("GDGameMotionGestureListener", "onEvent(AllBinaryEventObject|)", (void*) GDGameMotionGestureListener_onEvent);
@@ -105,13 +108,14 @@ void GDGameMotionGestureListener_register(void) {
     java_register_method("GDGameMotionGestureListener", "onMotionGestureEvent", (void*) GDGameMotionGestureListener_onMotionGestureEvent);
     java_register_method("GDGameMotionGestureListener", "onMotionGestureEvent(MotionGestureEvent|)", (void*) GDGameMotionGestureListener_onMotionGestureEvent);
     java_register_method("GDGameMotionGestureListener", "onMotionGestureEvent@2", (void*) GDGameMotionGestureListener_onMotionGestureEvent);
+    registered = true;
 }
 
 static void GDGameMotionGestureListener_initFields(GDGameMotionGestureListener* this) {
-    this->logUtil = LogUtil_getInstance();
-    this->commonStrings = CommonStrings_getInstance();
-    this->rectangleCollisionUtil = RectangleCollisionUtil_getInstance();
-    this->gameLayerDraggedList = BasicArrayListD_new();
+    J_S(J_SET(this->logUtil, J_X(LogUtil_getInstance())));
+    J_S(J_SET(this->commonStrings, J_X(CommonStrings_getInstance())));
+    J_S(J_SET(this->rectangleCollisionUtil, J_X(RectangleCollisionUtil_getInstance())));
+    J_S(J_SET(this->gameLayerDraggedList, J_X(BasicArrayListD_new())));
 }
 
 
@@ -119,58 +123,58 @@ void GDGameMotionGestureListener_init(GDGameMotionGestureListener* this) {
     GDGameMotionGestureListener_register();
     GDGameMotionGestureListener_staticInit();
     GDGameMotionGestureListener_initFields(this);
-        ({ void* c23_receiver = (void*) (this->logUtil); ((typeof(&LogUtil_putF)) java_virtual_method(c23_receiver, "putF", "putF(String|Any|String|)", (void*) &LogUtil_putF))(c23_receiver, this->commonStrings->START, this, this->commonStrings->CONSTRUCTOR); });
+        J_S(({ void* c23_receiver = (void*) (J_F(this->logUtil)); ((typeof(&LogUtil_putF)) java_virtual_method(c23_receiver, "putF", "putF(String|Any|String|)", (void*) &LogUtil_putF))(c23_receiver, J_L(J_F(this->commonStrings)->START), this, J_L(J_F(this->commonStrings)->CONSTRUCTOR)); }));
 }
 
 GDGameMotionGestureListener* GDGameMotionGestureListener_new(void) {
-    GDGameMotionGestureListener* this = java_object_alloc(sizeof(GDGameMotionGestureListener), "GDGameMotionGestureListener");
+    GDGameMotionGestureListener* this = JAVA_NEW(GDGameMotionGestureListener);
     GDGameMotionGestureListener_init(this);
     return this;
 }
 
 
 void GDGameMotionGestureListener_onEvent(GDGameMotionGestureListener* this, AllBinaryEventObject* eventObject) {
-        ForcedLogUtil_log(this->commonStrings->NOT_IMPLEMENTED, this);
+        J_S(ForcedLogUtil_log(J_L(J_F(this->commonStrings)->NOT_IMPLEMENTED), this));
 }
 
 
 void GDGameMotionGestureListener_onUpMotionGestureEvent(GDGameMotionGestureListener* this, MotionGestureEvent* ev) {
-        ((typeof(&GDGameMotionGestureListener_onMotionGestureEvent)) java_virtual_method(this, "onMotionGestureEvent", "onMotionGestureEvent(MotionGestureEvent|)", (void*) &GDGameMotionGestureListener_onMotionGestureEvent))(this, ev);
+        J_S(((typeof(&GDGameMotionGestureListener_onMotionGestureEvent)) java_virtual_method(this, "onMotionGestureEvent", "onMotionGestureEvent(MotionGestureEvent|)", (void*) &GDGameMotionGestureListener_onMotionGestureEvent))(this, ev));
 }
 
 
 void GDGameMotionGestureListener_onDownMotionGestureEvent(GDGameMotionGestureListener* this, MotionGestureEvent* ev) {
-        ((typeof(&GDGameMotionGestureListener_onMotionGestureEvent)) java_virtual_method(this, "onMotionGestureEvent", "onMotionGestureEvent(MotionGestureEvent|)", (void*) &GDGameMotionGestureListener_onMotionGestureEvent))(this, ev);
+        J_S(((typeof(&GDGameMotionGestureListener_onMotionGestureEvent)) java_virtual_method(this, "onMotionGestureEvent", "onMotionGestureEvent(MotionGestureEvent|)", (void*) &GDGameMotionGestureListener_onMotionGestureEvent))(this, ev));
 }
 
 
 void GDGameMotionGestureListener_onLeftMotionGestureEvent(GDGameMotionGestureListener* this, MotionGestureEvent* ev) {
-        ((typeof(&GDGameMotionGestureListener_onMotionGestureEvent)) java_virtual_method(this, "onMotionGestureEvent", "onMotionGestureEvent(MotionGestureEvent|)", (void*) &GDGameMotionGestureListener_onMotionGestureEvent))(this, ev);
+        J_S(((typeof(&GDGameMotionGestureListener_onMotionGestureEvent)) java_virtual_method(this, "onMotionGestureEvent", "onMotionGestureEvent(MotionGestureEvent|)", (void*) &GDGameMotionGestureListener_onMotionGestureEvent))(this, ev));
 }
 
 
 void GDGameMotionGestureListener_onRightMotionGestureEvent(GDGameMotionGestureListener* this, MotionGestureEvent* ev) {
-        ((typeof(&GDGameMotionGestureListener_onMotionGestureEvent)) java_virtual_method(this, "onMotionGestureEvent", "onMotionGestureEvent(MotionGestureEvent|)", (void*) &GDGameMotionGestureListener_onMotionGestureEvent))(this, ev);
+        J_S(((typeof(&GDGameMotionGestureListener_onMotionGestureEvent)) java_virtual_method(this, "onMotionGestureEvent", "onMotionGestureEvent(MotionGestureEvent|)", (void*) &GDGameMotionGestureListener_onMotionGestureEvent))(this, ev));
 }
 
 
 void GDGameMotionGestureListener_onDiagonalDownRightMotionGestureEvent(GDGameMotionGestureListener* this, MotionGestureEvent* ev) {
-        ((typeof(&GDGameMotionGestureListener_onMotionGestureEvent)) java_virtual_method(this, "onMotionGestureEvent", "onMotionGestureEvent(MotionGestureEvent|)", (void*) &GDGameMotionGestureListener_onMotionGestureEvent))(this, ev);
+        J_S(((typeof(&GDGameMotionGestureListener_onMotionGestureEvent)) java_virtual_method(this, "onMotionGestureEvent", "onMotionGestureEvent(MotionGestureEvent|)", (void*) &GDGameMotionGestureListener_onMotionGestureEvent))(this, ev));
 }
 
 
 void GDGameMotionGestureListener_onDiagonalDownLeftMotionGestureEvent(GDGameMotionGestureListener* this, MotionGestureEvent* ev) {
-        ((typeof(&GDGameMotionGestureListener_onMotionGestureEvent)) java_virtual_method(this, "onMotionGestureEvent", "onMotionGestureEvent(MotionGestureEvent|)", (void*) &GDGameMotionGestureListener_onMotionGestureEvent))(this, ev);
+        J_S(((typeof(&GDGameMotionGestureListener_onMotionGestureEvent)) java_virtual_method(this, "onMotionGestureEvent", "onMotionGestureEvent(MotionGestureEvent|)", (void*) &GDGameMotionGestureListener_onMotionGestureEvent))(this, ev));
 }
 
 
 void GDGameMotionGestureListener_onDiagonalUpRightMotionGestureEvent(GDGameMotionGestureListener* this, MotionGestureEvent* ev) {
-        ((typeof(&GDGameMotionGestureListener_onMotionGestureEvent)) java_virtual_method(this, "onMotionGestureEvent", "onMotionGestureEvent(MotionGestureEvent|)", (void*) &GDGameMotionGestureListener_onMotionGestureEvent))(this, ev);
+        J_S(((typeof(&GDGameMotionGestureListener_onMotionGestureEvent)) java_virtual_method(this, "onMotionGestureEvent", "onMotionGestureEvent(MotionGestureEvent|)", (void*) &GDGameMotionGestureListener_onMotionGestureEvent))(this, ev));
 }
 
 
 void GDGameMotionGestureListener_onDiagonalUpLeftMotionGestureEvent(GDGameMotionGestureListener* this, MotionGestureEvent* ev) {
-        ((typeof(&GDGameMotionGestureListener_onMotionGestureEvent)) java_virtual_method(this, "onMotionGestureEvent", "onMotionGestureEvent(MotionGestureEvent|)", (void*) &GDGameMotionGestureListener_onMotionGestureEvent))(this, ev);
+        J_S(((typeof(&GDGameMotionGestureListener_onMotionGestureEvent)) java_virtual_method(this, "onMotionGestureEvent", "onMotionGestureEvent(MotionGestureEvent|)", (void*) &GDGameMotionGestureListener_onMotionGestureEvent))(this, ev));
 }
 
 
@@ -179,19 +183,22 @@ void GDGameMotionGestureListener_onScrolledMotionGestureEvent(GDGameMotionGestur
 
 
 void GDGameMotionGestureListener_onPressedMotionGestureEvent(GDGameMotionGestureListener* this, MotionGestureEvent* ev) {
-        ABToGBUtil* abToGBUtil = ABToGBUtil_getInstance();
-        AllBinaryGameLayerManager* allBinaryGameLayerManager = abToGBUtil->allBinaryGameLayerManager;
-        GPoint* point = ({ void* c23_receiver = (void*) (ev); ((typeof(&MotionGestureEvent_getCurrentPoint)) java_virtual_method(c23_receiver, "getCurrentPoint", "getCurrentPoint()", (void*) &MotionGestureEvent_getCurrentPoint))(c23_receiver); });
-        int32_t size = ({ void* c23_receiver = (void*) (allBinaryGameLayerManager); ((typeof(&LayerManager_getSize)) java_virtual_method(c23_receiver, "getSize", "getSize()", (void*) &LayerManager_getSize))(c23_receiver); });
-        CollidableDestroyableDamageableLayer* draggableGameLayer = nullptr;
+        J_VAR(ABToGBUtil*, abToGBUtil, J_X(ABToGBUtil_getInstance()));
+        J_VAR(AllBinaryGameLayerManager*, allBinaryGameLayerManager, J_F(abToGBUtil->allBinaryGameLayerManager));
+        J_VAR(GPoint*, point, J_X(({ void* c23_receiver = (void*) (ev); ((typeof(&MotionGestureEvent_getCurrentPoint)) java_virtual_method(c23_receiver, "getCurrentPoint", "getCurrentPoint()", (void*) &MotionGestureEvent_getCurrentPoint))(c23_receiver); })));
+        int32_t size = J_X(J_X(({ void* c23_receiver = (void*) (allBinaryGameLayerManager); ((typeof(&LayerManager_getSize)) java_virtual_method(c23_receiver, "getSize", "getSize()", (void*) &LayerManager_getSize))(c23_receiver); })));
+        J_VAR0(CollidableDestroyableDamageableLayer*, draggableGameLayer);
         for (int32_t index = 0; index < size; index++) {
-            draggableGameLayer = ((CollidableDestroyableDamageableLayer*) ({ void* c23_receiver = (void*) (allBinaryGameLayerManager); ((typeof(&LayerManager_getLayerAt)) java_virtual_method(c23_receiver, "getLayerAt", "getLayerAt(int|)", (void*) &LayerManager_getLayerAt))(c23_receiver, index); }));
-            if (({ void* c23_receiver = (void*) (this->gameLayerDraggedList); ((typeof(&BasicArrayList_size)) java_virtual_method(c23_receiver, "size", "size()", (void*) &BasicArrayList_size))(c23_receiver); }) == 0) {
-                if (draggableGameLayer->isDraggable) {
-                    if (({ void* c23_receiver = (void*) (this->rectangleCollisionUtil); ((typeof(&RectangleCollisionUtil_isInside)) java_virtual_method(c23_receiver, "isInside", "isInside(int|int|int|int|int|int|)", (void*) &RectangleCollisionUtil_isInside))(c23_receiver, ({ void* c23_receiver = (void*) (draggableGameLayer); ((typeof(&AllBinaryLayer_getXP)) java_virtual_method(c23_receiver, "getXP", "getXP()", (void*) &AllBinaryLayer_getXP))(c23_receiver); }), ({ void* c23_receiver = (void*) (draggableGameLayer); ((typeof(&AllBinaryLayer_getYP)) java_virtual_method(c23_receiver, "getYP", "getYP()", (void*) &AllBinaryLayer_getYP))(c23_receiver); }), ({ void* c23_receiver = (void*) (draggableGameLayer); ((typeof(&AllBinaryLayer_getX2)) java_virtual_method(c23_receiver, "getX2", "getX2()", (void*) &AllBinaryLayer_getX2))(c23_receiver); }), ({ void* c23_receiver = (void*) (draggableGameLayer); ((typeof(&AllBinaryLayer_getY2)) java_virtual_method(c23_receiver, "getY2", "getY2()", (void*) &AllBinaryLayer_getY2))(c23_receiver); }), ({ void* c23_receiver = (void*) (point); ((typeof(&GPoint_getX)) java_virtual_method(c23_receiver, "getX", "getX()", (void*) &GPoint_getX))(c23_receiver); }), ({ void* c23_receiver = (void*) (point); ((typeof(&GPoint_getY)) java_virtual_method(c23_receiver, "getY", "getY()", (void*) &GPoint_getY))(c23_receiver); })); })) {
-                        draggableGameLayer->isDropped = false;
-                        draggableGameLayer->isDragged = true;
-                        ({ void* c23_receiver = (void*) (this->gameLayerDraggedList); ((typeof(&BasicArrayList_add)) java_virtual_method(c23_receiver, "add", "add(Any|)", (void*) &BasicArrayList_add))(c23_receiver, draggableGameLayer); });
+            if (J_X(!(J_X(java_instanceof(J_X(({ void* c23_receiver = (void*) (allBinaryGameLayerManager); ((typeof(&LayerManager_getLayerAt)) java_virtual_method(c23_receiver, "getLayerAt", "getLayerAt(int|)", (void*) &LayerManager_getLayerAt))(c23_receiver, index); })), "CollidableDestroyableDamageableLayer"))))) {
+                continue;
+            }
+            J_S(J_SETV(draggableGameLayer, J_X(((CollidableDestroyableDamageableLayer*) J_X(({ void* c23_receiver = (void*) (allBinaryGameLayerManager); ((typeof(&LayerManager_getLayerAt)) java_virtual_method(c23_receiver, "getLayerAt", "getLayerAt(int|)", (void*) &LayerManager_getLayerAt))(c23_receiver, index); }))))));
+            if (J_X(J_X(({ void* c23_receiver = (void*) (J_F(this->gameLayerDraggedList)); ((typeof(&BasicArrayList_size)) java_virtual_method(c23_receiver, "size", "size()", (void*) &BasicArrayList_size))(c23_receiver); })) == 0)) {
+                if (J_F(draggableGameLayer->isDraggable)) {
+                    if (J_X(({ auto jo1 = J_X(J_X(({ void* c23_receiver = (void*) (draggableGameLayer); ((typeof(&AllBinaryLayer_getXP)) java_virtual_method(c23_receiver, "getXP", "getXP()", (void*) &AllBinaryLayer_getXP))(c23_receiver); }))); auto jo2 = J_X(J_X(({ void* c23_receiver = (void*) (draggableGameLayer); ((typeof(&AllBinaryLayer_getYP)) java_virtual_method(c23_receiver, "getYP", "getYP()", (void*) &AllBinaryLayer_getYP))(c23_receiver); }))); auto jo3 = J_X(J_X(({ void* c23_receiver = (void*) (draggableGameLayer); ((typeof(&AllBinaryLayer_getX2)) java_virtual_method(c23_receiver, "getX2", "getX2()", (void*) &AllBinaryLayer_getX2))(c23_receiver); }))); auto jo4 = J_X(J_X(({ void* c23_receiver = (void*) (draggableGameLayer); ((typeof(&AllBinaryLayer_getY2)) java_virtual_method(c23_receiver, "getY2", "getY2()", (void*) &AllBinaryLayer_getY2))(c23_receiver); }))); auto jo5 = J_X(J_X(({ void* c23_receiver = (void*) (point); ((typeof(&GPoint_getX)) java_virtual_method(c23_receiver, "getX", "getX()", (void*) &GPoint_getX))(c23_receiver); }))); ({ void* c23_receiver = (void*) (J_F(this->rectangleCollisionUtil)); ((typeof(&RectangleCollisionUtil_isInside)) java_virtual_method(c23_receiver, "isInside", "isInside(int|int|int|int|int|int|)", (void*) &RectangleCollisionUtil_isInside))(c23_receiver, jo1, jo2, jo3, jo4, jo5, J_X(({ void* c23_receiver = (void*) (point); ((typeof(&GPoint_getY)) java_virtual_method(c23_receiver, "getY", "getY()", (void*) &GPoint_getY))(c23_receiver); }))); }); }))) {
+                        J_S(J_SET(draggableGameLayer->isDropped, false));
+                        J_S(J_SET(draggableGameLayer->isDragged, true));
+                        J_S(({ void* c23_receiver = (void*) (J_F(this->gameLayerDraggedList)); ((typeof(&BasicArrayList_add)) java_virtual_method(c23_receiver, "add", "add(Any|)", (void*) &BasicArrayList_add))(c23_receiver, draggableGameLayer); }));
                     }
                 }
             }
@@ -200,37 +207,37 @@ void GDGameMotionGestureListener_onPressedMotionGestureEvent(GDGameMotionGesture
 
 
 void GDGameMotionGestureListener_released(GDGameMotionGestureListener* this, MotionGestureEvent* ev) {
-        JAVA_TRY_NAMED(c23_frame_N73536) {
-            int32_t size = ({ void* c23_receiver = (void*) (this->gameLayerDraggedList); ((typeof(&BasicArrayList_size)) java_virtual_method(c23_receiver, "size", "size()", (void*) &BasicArrayList_size))(c23_receiver); });
-            CollidableDestroyableDamageableLayer* draggableGameLayer = nullptr;
+        { JAVA_TRY_BEGIN(jtry1); if (setjmp(jtry1.jumpBuffer) == 0) {
+            int32_t size = J_X(J_X(({ void* c23_receiver = (void*) (J_F(this->gameLayerDraggedList)); ((typeof(&BasicArrayList_size)) java_virtual_method(c23_receiver, "size", "size()", (void*) &BasicArrayList_size))(c23_receiver); })));
+            J_VAR0(CollidableDestroyableDamageableLayer*, draggableGameLayer);
             for (int32_t index = 0; index < size; index++) {
-                draggableGameLayer = ((CollidableDestroyableDamageableLayer*) ({ void* c23_receiver = (void*) (this->gameLayerDraggedList); ((typeof(&BasicArrayList_get)) java_virtual_method(c23_receiver, "get", "get(int|)", (void*) &BasicArrayList_get))(c23_receiver, index); }));
-                draggableGameLayer->isDragged = false;
-                draggableGameLayer->isDropped = true;
+                J_S(J_SETV(draggableGameLayer, J_X(((CollidableDestroyableDamageableLayer*) J_X(({ void* c23_receiver = (void*) (J_F(this->gameLayerDraggedList)); ((typeof(&BasicArrayList_get)) java_virtual_method(c23_receiver, "get", "get(int|)", (void*) &BasicArrayList_get))(c23_receiver, index); }))))));
+                J_S(J_SET(draggableGameLayer->isDragged, false));
+                J_S(J_SET(draggableGameLayer->isDropped, true));
             }
-            ({ void* c23_receiver = (void*) (this->gameLayerDraggedList); ((typeof(&BasicArrayList_clear)) java_virtual_method(c23_receiver, "clear", "clear()", (void*) &BasicArrayList_clear))(c23_receiver); });
-        } JAVA_CATCH(Exception, e) {
-            StringMaker* stringBuffer = StringMaker_new();
-            ({ void* c23_receiver = (void*) (stringBuffer); ((typeof(&StringMaker_append)) java_virtual_method(c23_receiver, "append", "append(String|)", (void*) &StringMaker_append))(c23_receiver, this->commonStrings->EXCEPTION_LABEL); });
-            ({ void* c23_receiver = (void*) (stringBuffer); ((typeof(&StringMaker_append)) java_virtual_method(c23_receiver, "append", "append(String|)", (void*) &StringMaker_append))(c23_receiver, ({ void* c23_receiver = (void*) (StringUtil_getInstance()); ((typeof(&StringUtil_toString)) java_virtual_method(c23_receiver, "toString", "toString(Any|)", (void*) &StringUtil_toString))(c23_receiver, ({ void* c23_receiver = (void*) (ev); ((typeof(&MotionGestureEvent_getMotionGesture)) java_virtual_method(c23_receiver, "getMotionGesture", "getMotionGesture()", (void*) &MotionGestureEvent_getMotionGesture))(c23_receiver); })); })); });
-            ({ void* c23_receiver = (void*) (this->logUtil); ((typeof(&LogUtil_put)) java_virtual_method(c23_receiver, "put", "put(String|Any|String|Any|)", (void*) &LogUtil_put))(c23_receiver, java_string_of(stringBuffer), this, "release", e); });
-        } JAVA_END_TRY;
+            J_S(({ void* c23_receiver = (void*) (J_F(this->gameLayerDraggedList)); ((typeof(&BasicArrayList_clear)) java_virtual_method(c23_receiver, "clear", "clear()", (void*) &BasicArrayList_clear))(c23_receiver); }));
+        } else if (java_catches(&jtry1, "Exception")) { JAVA_CATCH_BEGIN(e, jtry1);
+            J_VAR(StringMaker*, stringBuffer, J_X(StringMaker_new()));
+            J_S(({ void* c23_receiver = (void*) (stringBuffer); ((typeof(&StringMaker_append)) java_virtual_method(c23_receiver, "append", "append(String|)", (void*) &StringMaker_append))(c23_receiver, J_L(J_F(this->commonStrings)->EXCEPTION_LABEL)); }));
+            J_S(({ void* c23_receiver = (void*) (stringBuffer); ((typeof(&StringMaker_append)) java_virtual_method(c23_receiver, "append", "append(String|)", (void*) &StringMaker_append))(c23_receiver, J_X(({ void* c23_receiver = (void*) (J_X(StringUtil_getInstance())); ((typeof(&StringUtil_toString)) java_virtual_method(c23_receiver, "toString", "toString(Any|)", (void*) &StringUtil_toString))(c23_receiver, J_X(({ void* c23_receiver = (void*) (ev); ((typeof(&MotionGestureEvent_getMotionGesture)) java_virtual_method(c23_receiver, "getMotionGesture", "getMotionGesture()", (void*) &MotionGestureEvent_getMotionGesture))(c23_receiver); }))); }))); }));
+            J_S(({ void* c23_receiver = (void*) (J_F(this->logUtil)); ((typeof(&LogUtil_put)) java_virtual_method(c23_receiver, "put", "put(String|Any|String|Any|)", (void*) &LogUtil_put))(c23_receiver, J_X(java_to_string(stringBuffer)), this, "release", e); }));
+        } else { java_throw_exception(jtry1.exception); } }
 }
 
 
 void GDGameMotionGestureListener_onMotionGestureEvent(GDGameMotionGestureListener* this, MotionGestureEvent* ev) {
-        JAVA_TRY_NAMED(c23_frame_N74139) {
-            MotionGestureInput* motionGestureInput = ({ void* c23_receiver = (void*) (ev); ((typeof(&MotionGestureEvent_getMotionGesture)) java_virtual_method(c23_receiver, "getMotionGesture", "getMotionGesture()", (void*) &MotionGestureEvent_getMotionGesture))(c23_receiver); });
-            if (motionGestureInput == TouchMotionGestureFactory_getInstance()->PRESSED) {
-                ((typeof(&GDGameMotionGestureListener_onPressedMotionGestureEvent)) java_virtual_method(this, "onPressedMotionGestureEvent", "onPressedMotionGestureEvent(MotionGestureEvent|)", (void*) &GDGameMotionGestureListener_onPressedMotionGestureEvent))(this, ev);
-            } else if (motionGestureInput == TouchMotionGestureFactory_getInstance()->RELEASED) {
-                ((typeof(&GDGameMotionGestureListener_released)) java_virtual_method(this, "released", "released(MotionGestureEvent|)", (void*) &GDGameMotionGestureListener_released))(this, ev);
+        { JAVA_TRY_BEGIN(jtry2); if (setjmp(jtry2.jumpBuffer) == 0) {
+            J_VAR(MotionGestureInput*, motionGestureInput, J_X(({ void* c23_receiver = (void*) (ev); ((typeof(&MotionGestureEvent_getMotionGesture)) java_virtual_method(c23_receiver, "getMotionGesture", "getMotionGesture()", (void*) &MotionGestureEvent_getMotionGesture))(c23_receiver); })));
+            if (J_X(motionGestureInput == J_L(J_X(TouchMotionGestureFactory_getInstance())->PRESSED))) {
+                J_S(((typeof(&GDGameMotionGestureListener_onPressedMotionGestureEvent)) java_virtual_method(this, "onPressedMotionGestureEvent", "onPressedMotionGestureEvent(MotionGestureEvent|)", (void*) &GDGameMotionGestureListener_onPressedMotionGestureEvent))(this, ev));
+            } else if (J_X(motionGestureInput == J_L(J_X(TouchMotionGestureFactory_getInstance())->RELEASED))) {
+                J_S(((typeof(&GDGameMotionGestureListener_released)) java_virtual_method(this, "released", "released(MotionGestureEvent|)", (void*) &GDGameMotionGestureListener_released))(this, ev));
             }
-        } JAVA_CATCH(Exception, e) {
-            StringMaker* stringBuffer = StringMaker_new();
-            ({ void* c23_receiver = (void*) (stringBuffer); ((typeof(&StringMaker_append)) java_virtual_method(c23_receiver, "append", "append(String|)", (void*) &StringMaker_append))(c23_receiver, this->commonStrings->EXCEPTION_LABEL); });
-            ({ void* c23_receiver = (void*) (stringBuffer); ((typeof(&StringMaker_append)) java_virtual_method(c23_receiver, "append", "append(String|)", (void*) &StringMaker_append))(c23_receiver, ({ void* c23_receiver = (void*) (StringUtil_getInstance()); ((typeof(&StringUtil_toString)) java_virtual_method(c23_receiver, "toString", "toString(Any|)", (void*) &StringUtil_toString))(c23_receiver, ({ void* c23_receiver = (void*) (ev); ((typeof(&MotionGestureEvent_getMotionGesture)) java_virtual_method(c23_receiver, "getMotionGesture", "getMotionGesture()", (void*) &MotionGestureEvent_getMotionGesture))(c23_receiver); })); })); });
-            ({ void* c23_receiver = (void*) (this->logUtil); ((typeof(&LogUtil_put)) java_virtual_method(c23_receiver, "put", "put(String|Any|String|Any|)", (void*) &LogUtil_put))(c23_receiver, java_string_of(stringBuffer), this, "onMotionGestureEvent", e); });
-        } JAVA_END_TRY;
+        } else if (java_catches(&jtry2, "Exception")) { JAVA_CATCH_BEGIN(e, jtry2);
+            J_VAR(StringMaker*, stringBuffer, J_X(StringMaker_new()));
+            J_S(({ void* c23_receiver = (void*) (stringBuffer); ((typeof(&StringMaker_append)) java_virtual_method(c23_receiver, "append", "append(String|)", (void*) &StringMaker_append))(c23_receiver, J_L(J_F(this->commonStrings)->EXCEPTION_LABEL)); }));
+            J_S(({ void* c23_receiver = (void*) (stringBuffer); ((typeof(&StringMaker_append)) java_virtual_method(c23_receiver, "append", "append(String|)", (void*) &StringMaker_append))(c23_receiver, J_X(({ void* c23_receiver = (void*) (J_X(StringUtil_getInstance())); ((typeof(&StringUtil_toString)) java_virtual_method(c23_receiver, "toString", "toString(Any|)", (void*) &StringUtil_toString))(c23_receiver, J_X(({ void* c23_receiver = (void*) (ev); ((typeof(&MotionGestureEvent_getMotionGesture)) java_virtual_method(c23_receiver, "getMotionGesture", "getMotionGesture()", (void*) &MotionGestureEvent_getMotionGesture))(c23_receiver); }))); }))); }));
+            J_S(({ void* c23_receiver = (void*) (J_F(this->logUtil)); ((typeof(&LogUtil_put)) java_virtual_method(c23_receiver, "put", "put(String|Any|String|Any|)", (void*) &LogUtil_put))(c23_receiver, J_X(java_to_string(stringBuffer)), this, "onMotionGestureEvent", e); }));
+        } else { java_throw_exception(jtry2.exception); } }
 }
 

@@ -69,12 +69,22 @@
 #endif
 
 
-GDSoftJoystickAnimationBehaviorBaseFactory::GDSoftJoystickAnimationBehaviorBaseFactory() {
+GDSoftJoystickAnimationBehaviorBaseFactory::GDSoftJoystickAnimationBehaviorBaseFactory() : GDSoftJoystickAnimationBehaviorBaseFactory(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
-        auto GDSoftJoystickAnimationBehaviorBaseFactory::instance_owner() -> GDSoftJoystickAnimationBehaviorBaseFactory* { static std::unique_ptr<GDSoftJoystickAnimationBehaviorBaseFactory> value(new GDSoftJoystickAnimationBehaviorBaseFactory()); return value.get(); }
-GDSoftJoystickAnimationBehaviorBaseFactory* GDSoftJoystickAnimationBehaviorBaseFactory::instance = nullptr;
+        
+auto GDSoftJoystickAnimationBehaviorBaseFactory::javaConstruct() -> void {
+        (JavaTemps(), JavaSuper<GDAnimationBehaviorBaseFactory>{this});
+        }
+        
+GDSoftJoystickAnimationBehaviorBaseFactory::GDSoftJoystickAnimationBehaviorBaseFactory(JavaBlank javaBlank) : GDAnimationBehaviorBaseFactory(javaBlank) {
+            (void) javaBlank;
+        }
 
-    auto GDSoftJoystickAnimationBehaviorBaseFactory::getInstance() -> GDAnimationBehaviorBaseFactory* { return instance_owner(); }
+        auto GDSoftJoystickAnimationBehaviorBaseFactory::instance_owner() -> JavaVar<GDSoftJoystickAnimationBehaviorBaseFactory*>& { static JavaOnce<JavaVar<GDSoftJoystickAnimationBehaviorBaseFactory*>> value; return value.get([](JavaVar<GDSoftJoystickAnimationBehaviorBaseFactory*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDSoftJoystickAnimationBehaviorBaseFactory>().get())); }); }
+/*final*/JavaFin<GDSoftJoystickAnimationBehaviorBaseFactory*> GDSoftJoystickAnimationBehaviorBaseFactory::instance = std::move(GDSoftJoystickAnimationBehaviorBaseFactory::instance_owner());
+
+    auto GDSoftJoystickAnimationBehaviorBaseFactory::getInstance() -> GDAnimationBehaviorBaseFactory* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 
 
     auto GDSoftJoystickAnimationBehaviorBaseFactory::create() -> GDAnimationBehaviorBase*{
@@ -84,7 +94,7 @@ GDSoftJoystickAnimationBehaviorBaseFactory* GDSoftJoystickAnimationBehaviorBaseF
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new GDSoftJoystickAnimationBehavior();
+                        return JavaTemps().keep(JavaNew<GDSoftJoystickAnimationBehavior>().get());
 }
 
 

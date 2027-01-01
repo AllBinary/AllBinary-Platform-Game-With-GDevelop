@@ -11,6 +11,7 @@
         *
         *  Created By: Travis Berthelot
 */
+import { Integer } from '../../../../../java/lang/Integer.js';
 import { ByteArrayInputStream } from '../../../../../java/io/ByteArrayInputStream.js';
 //not GWT import const ByteArrayInputStream
 import { ByteArrayOutputStream } from '../../../../../java/io/ByteArrayOutputStream.js';
@@ -37,22 +38,45 @@ import { NullRecordFilter } from './NullRecordFilter.js';
 //sameFolderImports - not GWT import - same folder const NullRecordFilter
 import { NullRecordComparator } from './NullRecordComparator.js';
 //sameFolderImports - not GWT import - same folder const NullRecordComparator
+function jr$hash(a) { if (a === null || a === undefined)
+    jr$null(); if (typeof a === 'string') {
+    let h = 0;
+    for (let i = 0; i < a.length; i++)
+        h = globalThis.Math.imul(31, h) + a.charCodeAt(i) | 0;
+    return h;
+} return typeof a === 'number' ? a | 0 : typeof a === 'boolean' ? a ? 1231 : 1237 : typeof a.hashCode === 'function' ? a.hashCode() : -1; }
+function jr$null() { throw new TypeError('null'); }
 export class JSONPersistance extends BasicPersitance {
+    static recordName(fullName) {
+        if (fullName.length <= 32) {
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return fullName;
+        }
+        let suffix = Integer.toHexString(jr$hash(fullName));
+        ;
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return fullName.substring(0, (31 - suffix.length | 0)) + "_" + suffix;
+    }
     constructor(recordId) {
         super(recordId);
         this.tsUtil = TsUtil.getInstance();
         //For kotlin this is before the body of the constructor.
     }
+    getRecordId(client) {
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return JSONPersistance.recordName(super.getRecordId(client));
+        ;
+    }
     loadAll(...args) {
-        if (args.length === 1)
-            return this.loadAll$overload1(args[0]);
         if (args.length === 2 && typeof args[1] === 'number')
             return this.loadAll$overload2(args[0], args[1]);
+        if (args.length === 1)
+            return this.loadAll$overload1(args[0]);
         throw new TypeError('No matching overload: loadAll');
     }
     //@Throws(Exception.constructor)
     loadAll$overload1(abeClientInformation) {
-        this.loadAll(abeClientInformation, 1);
+        this.loadAll$overload2(abeClientInformation, 1);
     }
     //@Throws(Exception.constructor)
     loadAll$overload2(abeClientInformation, size) {
@@ -100,8 +124,24 @@ export class JSONPersistance extends BasicPersitance {
         outputStream.writeUTF(stringAsJSON);
         let savedGameBytes = byteArrayOutputStream.toByteArray();
         ;
-        recordStore.addRecord(savedGameBytes, 0, savedGameBytes.length);
-        recordStore.closeRecordStore();
+        try {
+            let records = recordStore.enumerateRecords(NullRecordFilter.NULL_RECORD_FILTER, NullRecordComparator.NULL_RECORD_COMPARATOR, false);
+            ;
+            try {
+                if (records.hasNextElement()) {
+                    recordStore.setRecord(records.nextRecordId(), savedGameBytes, 0, savedGameBytes.length);
+                }
+                else {
+                    recordStore.addRecord(savedGameBytes, 0, savedGameBytes.length);
+                }
+            }
+            finally {
+                records.destroy();
+            }
+        }
+        finally {
+            recordStore.closeRecordStore();
+        }
     }
     getJSONAsString() {
         if (this.valueList.size() > 0) {

@@ -45,8 +45,18 @@
 #endif
 
 
-MusicService::MusicService() {
+MusicService::MusicService() : MusicService(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
+        
+auto MusicService::javaConstruct() -> void {
+        (JavaTemps(), JavaSuper<BaseMusicService>{this});
+        }
+        
+MusicService::MusicService(JavaBlank javaBlank) : BaseMusicService(javaBlank) {
+            (void) javaBlank;
+        }
+
         
 
 

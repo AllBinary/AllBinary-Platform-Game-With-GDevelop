@@ -31,7 +31,6 @@ import org.allbinary.game.identification.GroupFactory;
 import org.allbinary.logic.NullUtil;
 import org.allbinary.string.CommonStrings;
 import org.allbinary.util.ArrayUtil;
-import jre.util.jfunction.Predicate;
 
 // Sound and music channels have separate identifiers and persist across scenes.
 @:allow(org.allbinary.game.canvas) class GDGlobals_Channel {
@@ -57,8 +56,8 @@ import jre.util.jfunction.Predicate;
         final horizontal : Float = jre.lang.JavaNumber.toFloat(jre.lang.JavaMath.hypot(dx, dz)
             );
         final pan : Float = (horizontal == 0.0 ? 0 : dx / horizontal);
-        final level : Float = jre.lang.JavaNumber.toFloat(volume * this.jouter.masterVolumeField * this.jouter.soundShare) /(10000.0 * jre.lang.JavaMath.dmax(1, distance));
-        final angle : Float = (pan + 1.0)* jre.lang.JavaNumber.toFloat(Math.PI) / 4.0;
+        final level : Float = jre.lang.JavaNumber.toFloat(jre.lang.JavaNumber.promoted(jre.lang.JavaNumber.promoted(volume * this.jouter.masterVolumeField) * this.jouter.soundShare)) /(10000.0 * jre.lang.JavaMath.dmax(1, distance));
+        final angle : Float = jre.lang.JavaNumber.promoted((pan + 1.0)* jre.lang.JavaNumber.toFloat(Math.PI)) / 4.0;
         this.player.setVolume((jre.lang.JavaMath.roundD(level * Math.cos(angle))).low, (jre.lang.JavaMath.roundD(level * Math.sin(angle))).low);
     }
 

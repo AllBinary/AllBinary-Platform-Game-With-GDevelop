@@ -15,7 +15,7 @@ public class GDImageResource extends GDResource {
         super(kind, jsonObject);
         final GDProjectStrings gdProjectStrings = GDProjectStrings.getInstance();
         //this.alwaysLoaded = jsonObject.getBoolean(gdProjectStrings.ALWAYS_LOADED);
-        this.@smooth = jsonObject.getBoolean(gdProjectStrings.@SMOOTHED);
+        this.@smooth = jsonObject.optBoolean(gdProjectStrings.@SMOOTHED, false);
     }
 
 }

@@ -27,28 +27,6 @@
         
         #include "org/allbinary/game/layer/GDSoftJoystickAnimationBehavior.h"
         
-#include <org/allbinary/graphics/form/MultipleScrollSelectionHorizontalForm.h>
-#include <org/allbinary/graphics/form/ScrollCurrentSelectionForm.h>
-#include <org/allbinary/animation/text/AdjustCustomTextAnimation.h>
-#include <org/allbinary/graphics/form/ScrollSelectionForm.h>
-#include <org/allbinary/animation/image/AdjustedImageAnimation.h>
-#include <org/allbinary/animation/image/AdjustedImageArrayAnimation.h>
-#include <org/allbinary/animation/image/ImageBaseRotationAnimation.h>
-#include <org/allbinary/animation/text/CustomTextAnimation.h>
-#include <org/allbinary/game/view/StaticTileLayerIntoPositionViewPosition.h>
-#include <org/allbinary/game/view/TileLayerPositionIntoViewPosition.h>
-#include <org/allbinary/graphics/form/PaintableForm.h>
-#include <org/allbinary/view/StaticViewPosition.h>
-#include <org/allbinary/animation/text/CustomTextBoxIndexedAnimation.h>
-#include <org/allbinary/graphics/displayable/MyCanvas.h>
-#include <org/allbinary/view/ViewPosition.h>
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/game/layer/GDRotationBehavior.h>
-#include <org/allbinary/game/layer/GDSoftJoystickAnimationBehavior.h>
-#include <org/allbinary/graphics/CustomGPoint.h>
-#include <org/allbinary/layer/AllBinaryLayer.h>
-#include <org/allbinary/layer/relationship/RelativeLayerRelationship.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <vector>
         
@@ -70,6 +48,9 @@
 
       
 #include <org/allbinary/animation/compound/SimultaneousCompoundIndexedAnimation.h>
+
+      
+#include <org/allbinary/game/layout/GDConfig.h>
 
       
 #include <org/allbinary/game/layout/GDObject.h>
@@ -119,22 +100,44 @@
 #endif
 
 
-GDSoftJoystickAnimationBehavior::GDSoftJoystickAnimationBehavior() : touchMotionGestureFactory(TouchMotionGestureFactory::getInstance()) {
+GDSoftJoystickAnimationBehavior::GDSoftJoystickAnimationBehavior() : GDSoftJoystickAnimationBehavior(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
         
-    auto GDSoftJoystickAnimationBehavior::init(GDObject* gdObject, std::vector<AnimationInterfaceFactoryInterface*> animationInterfaceFactoryInterfaceArray) -> std::vector<IndexedAnimation*>{
+auto GDSoftJoystickAnimationBehavior::javaConstruct() -> void {
+        (JavaTemps(), JavaSuper<GDAnimationBehaviorBase>{this});
+        (JavaTemps(), this->javaFields());
+        }
+        
+GDSoftJoystickAnimationBehavior::GDSoftJoystickAnimationBehavior(JavaBlank javaBlank) : GDAnimationBehaviorBase(javaBlank) {
+            (void) javaBlank;
+        }
 
-    std::vector<IndexedAnimation*> indexedAnimationArray = GDAnimationBehaviorBase::init(gdObject, animationInterfaceFactoryInterfaceArray);;
+        
+    auto GDSoftJoystickAnimationBehavior::init(GDObject* gdObject, JavaArray<AnimationInterfaceFactoryInterface*> animationInterfaceFactoryInterfaceArray) -> JavaArray<IndexedAnimation*>{
+
+    JavaArray<IndexedAnimation*> indexedAnimationArray = (JavaTemps(), GDAnimationBehaviorBase::init(gdObject, animationInterfaceFactoryInterfaceArray));;
     
 
-    SimultaneousCompoundIndexedAnimation* simultaneousCompoundIndexedAnimation = dynamic_cast<SimultaneousCompoundIndexedAnimation*>(indexedAnimationArray[0]);;
+    JavaFin<SimultaneousCompoundIndexedAnimation*> simultaneousCompoundIndexedAnimation = (JavaTemps(), javaFresh(javaCast<SimultaneousCompoundIndexedAnimation*>(JavaTemps().keep(indexedAnimationArray[0]))));;
     
 
-    Animation* animation = simultaneousCompoundIndexedAnimation->getAnimationInterfaceArray()[1];;
+    JavaFin<Animation*> animation = (JavaTemps(), javaFresh(simultaneousCompoundIndexedAnimation->getAnimationInterfaceArray()[1]));;
     
-this->initialX= ([](auto* receiver, auto&&... values) -> decltype(receiver->getDx(values...)) { if (auto* widget = dynamic_cast<AdjustCustomTextAnimation*>(receiver)) return widget->AdjustCustomTextAnimation::getDx(values...); if (auto* widget = dynamic_cast<AdjustedImageAnimation*>(receiver)) return widget->AdjustedImageAnimation::getDx(values...); if (auto* widget = dynamic_cast<AdjustedImageArrayAnimation*>(receiver)) return widget->AdjustedImageArrayAnimation::getDx(values...); return receiver->getDx(values...); }(animation));
+
+                        if((JavaTemps(), javaHere(JavaTemps().keep(GDConfig::getInstance()))->isFingerControls()))
+                        
+                                    {
+                                    (JavaTemps(), animation->setDx(JavaTemps().keep(javaHere(gdObject)->width>>2)));
     
-this->initialY= ([](auto* receiver, auto&&... values) -> decltype(receiver->getDy(values...)) { if (auto* widget = dynamic_cast<AdjustCustomTextAnimation*>(receiver)) return widget->AdjustCustomTextAnimation::getDy(values...); if (auto* widget = dynamic_cast<AdjustedImageAnimation*>(receiver)) return widget->AdjustedImageAnimation::getDy(values...); if (auto* widget = dynamic_cast<AdjustedImageArrayAnimation*>(receiver)) return widget->AdjustedImageArrayAnimation::getDy(values...); return receiver->getDy(values...); }(animation));
+(JavaTemps(), animation->setDy(JavaTemps().keep(javaHere(gdObject)->height>>2)));
+    
+
+                                    }
+                                
+(JavaTemps(), this->initialX= javaFresh(animation->getDx()));
+    
+(JavaTemps(), this->initialY= javaFresh(animation->getDy()));
     
 
 
@@ -150,36 +153,42 @@ this->initialY= ([](auto* receiver, auto&&... values) -> decltype(receiver->getD
             
     auto GDSoftJoystickAnimationBehavior::set(GDGameLayer* gameLayer, GDObject* gdObject) -> void{
 
-    SimultaneousCompoundIndexedAnimation* simultaneousCompoundIndexedAnimation = dynamic_cast<SimultaneousCompoundIndexedAnimation*>(gameLayer->getIndexedAnimationInterfaceArray()[0]);;
+    JavaFin<SimultaneousCompoundIndexedAnimation*> simultaneousCompoundIndexedAnimation = (JavaTemps(), javaFresh(javaCast<SimultaneousCompoundIndexedAnimation*>(javaTemps([&] { return javaHere(gameLayer)->getIndexedAnimationInterfaceArray()[0]; }))));;
     
 
-    Animation* animation = simultaneousCompoundIndexedAnimation->getAnimationInterfaceArray()[1];;
+    JavaFin<Animation*> animation = (JavaTemps(), javaFresh(simultaneousCompoundIndexedAnimation->getAnimationInterfaceArray()[1]));;
     
 
-    SoftJoystickInterface* softJoystickInterface = dynamic_cast<SoftJoystickInterface*>(gdObject);;
+    JavaFin<SoftJoystickInterface*> softJoystickInterface = (JavaTemps(), javaFresh(javaCast<SoftJoystickInterface*>(javaRaw(gdObject))));;
     
 
-    GPoint* point = softJoystickInterface->getPoint();;
+    JavaFin<GPoint*> point = (JavaTemps(), javaFresh(softJoystickInterface->getPoint()));;
     
 
-                        if((dynamic_cast<const void*>(point) == dynamic_cast<const void*>(PointFactory::getInstance()->ZERO_ZERO)))
+                        if((JavaTemps(), (dynamic_cast<const void*>(javaRaw(point)) == dynamic_cast<const void*>(JavaTemps().keep(javaHere(JavaTemps().keep(PointFactory::getInstance()))->ZERO_ZERO)))))
                         
                                     {
-                                    ([](auto* receiver, auto&&... values) -> decltype(receiver->setDx(values...)) { if (auto* widget = dynamic_cast<AdjustCustomTextAnimation*>(receiver)) return widget->AdjustCustomTextAnimation::setDx(values...); if (auto* widget = dynamic_cast<AdjustedImageAnimation*>(receiver)) return widget->AdjustedImageAnimation::setDx(values...); if (auto* widget = dynamic_cast<AdjustedImageArrayAnimation*>(receiver)) return widget->AdjustedImageArrayAnimation::setDx(values...); return receiver->setDx(values...); }(animation, this->initialX));;
+                                    (JavaTemps(), animation->setDx(javaRaw(this->initialX)));
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->setDy(values...)) { if (auto* widget = dynamic_cast<AdjustCustomTextAnimation*>(receiver)) return widget->AdjustCustomTextAnimation::setDy(values...); if (auto* widget = dynamic_cast<AdjustedImageAnimation*>(receiver)) return widget->AdjustedImageAnimation::setDy(values...); if (auto* widget = dynamic_cast<AdjustedImageArrayAnimation*>(receiver)) return widget->AdjustedImageArrayAnimation::setDy(values...); return receiver->setDy(values...); }(animation, this->initialY));;
+(JavaTemps(), animation->setDy(javaRaw(this->initialY)));
     
 
                                     }
                                 
                         else {
-                            ([](auto* receiver, auto&&... values) -> decltype(receiver->setDx(values...)) { if (auto* widget = dynamic_cast<AdjustCustomTextAnimation*>(receiver)) return widget->AdjustCustomTextAnimation::setDx(values...); if (auto* widget = dynamic_cast<AdjustedImageAnimation*>(receiver)) return widget->AdjustedImageAnimation::setDx(values...); if (auto* widget = dynamic_cast<AdjustedImageArrayAnimation*>(receiver)) return widget->AdjustedImageArrayAnimation::setDx(values...); return receiver->setDx(values...); }(animation, ([](auto* receiver, auto&&... values) -> decltype(receiver->getX(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getX(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getX(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getX(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getX(values...); if (auto* widget = dynamic_cast<CustomGPoint*>(receiver)) return widget->CustomGPoint::getX(values...); return receiver->getX(values...); }(point)) -gameLayer->getXP() -(gameLayer->getWidth()>>2)));;
+                            (JavaTemps(), animation->setDx(JavaTemps().keep(point->getX() -javaHere(gameLayer)->getXP() -(javaHere(gameLayer)->getWidth()>>2))));
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->setDy(values...)) { if (auto* widget = dynamic_cast<AdjustCustomTextAnimation*>(receiver)) return widget->AdjustCustomTextAnimation::setDy(values...); if (auto* widget = dynamic_cast<AdjustedImageAnimation*>(receiver)) return widget->AdjustedImageAnimation::setDy(values...); if (auto* widget = dynamic_cast<AdjustedImageArrayAnimation*>(receiver)) return widget->AdjustedImageArrayAnimation::setDy(values...); return receiver->setDy(values...); }(animation, ([](auto* receiver, auto&&... values) -> decltype(receiver->getY(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getY(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getY(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getY(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getY(values...); if (auto* widget = dynamic_cast<CustomGPoint*>(receiver)) return widget->CustomGPoint::getY(values...); return receiver->getY(values...); }(point)) -gameLayer->getYP() -(gameLayer->getHeight()>>2)));;
+(JavaTemps(), animation->setDy(JavaTemps().keep(point->getY() -javaHere(gameLayer)->getYP() -(javaHere(gameLayer)->getHeight()>>2))));
     
 
                         }
                             
+}
+
+
+    auto GDSoftJoystickAnimationBehavior::javaFields() -> void{
+(JavaTemps(), this->touchMotionGestureFactory= javaFresh(TouchMotionGestureFactory::getInstance()));
+    
 }
 
 

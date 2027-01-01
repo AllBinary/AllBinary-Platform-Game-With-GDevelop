@@ -75,40 +75,44 @@ class AllBinaryEventObject;
         
 class PlayerInput: public PlayerGameInput, public virtual DownKeyEventListenerInterface, public virtual UpKeyEventListenerInterface {
 
-    private: BasicArrayList* keyEventList = {};
+    public: using JavaTwoStep = void;
+    public: explicit PlayerInput(JavaBlank javaBlank);
+        
+    private: /*final*/JavaFin<BasicArrayList*> keyEventList = {};
 
-    private: BasicArrayList* removalKeyEventList = {};
+    private: /*final*/JavaFin<BasicArrayList*> removalKeyEventList = {};
 
 public: PlayerInput(BasicArrayList* keyEventList, BasicArrayList* removalKeyEventList, BasicArrayList* gameKeyEventList, BasicArrayList* removalGameKeyEventList, int32_t playerInputId);
-//@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.
+public: void javaConstruct(BasicArrayList* keyEventList, BasicArrayList* removalKeyEventList, BasicArrayList* gameKeyEventList, BasicArrayList* removalGameKeyEventList, int32_t playerInputId);
+//@Synchronized
 
-    public: void onDownKey(int32_t keyInteger);
-//@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.
+    public: virtual void onDownKey(int32_t keyInteger);
+//@Synchronized
 
-    public: void onUpKeyEvent(int32_t keyInteger);
-//@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.
+    public: virtual void onUpKeyEvent(int32_t keyInteger);
+//@Synchronized
 
-    public: void addKey(int32_t keyInteger);
-//@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.
+    public: virtual void addKey(int32_t keyInteger);
+//@Synchronized
 
-    public: void addKeyForRemoval(int32_t keyInteger);
-//@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.
+    public: virtual void addKeyForRemoval(int32_t keyInteger);
+//@Synchronized
 
-    public: bool isKeyForRemoval(int32_t keyInteger);
-//@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.
+    public: virtual bool isKeyForRemoval(int32_t keyInteger);
+//@Synchronized
 
-    public: void clear();
-//@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.
+    public: virtual void clear();
+//@Synchronized
 
-    public: void removeNonAIInputGameKeyEvents();
-//@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.
+    public: virtual void removeNonAIInputGameKeyEvents();
+//@Synchronized
 
-    public: void update();
+    public: virtual void update();
 
     public: using PlayerGameInput::onDownKeyEvent;
-    public: void onDownKeyEvent(GameKeyEvent* keyInteger) override { return PlayerGameInput::onDownKeyEvent(keyInteger); } //inherited interface method
+    public: void onDownKeyEvent(GameKeyEvent* keyInteger) override { (JavaTemps(), PlayerGameInput::onDownKeyEvent(keyInteger)); } //inherited interface method
     public: using PlayerGameInput::onEvent;
-    public: void onEvent(AllBinaryEventObject* eventObject) override { return PlayerGameInput::onEvent(eventObject); } //inherited interface method
+    public: void onEvent(AllBinaryEventObject* eventObject) override { (JavaTemps(), PlayerGameInput::onEvent(eventObject)); } //inherited interface method
 
 };
 

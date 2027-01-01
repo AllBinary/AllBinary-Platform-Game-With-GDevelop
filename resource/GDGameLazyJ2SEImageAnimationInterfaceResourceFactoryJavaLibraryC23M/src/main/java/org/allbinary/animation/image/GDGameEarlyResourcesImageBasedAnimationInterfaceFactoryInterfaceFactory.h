@@ -43,6 +43,7 @@ typedef struct GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceF
 struct GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory {
     BaseResourceAnimationInterfaceFactoryInterfaceFactory base;
 };
+extern const JavaRefs GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_refs;
 
 extern const char* GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_DEFAULT_EARLY_IMAGE_ANIMATIONS;
 

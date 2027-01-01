@@ -14,7 +14,8 @@
 // package org.allbinary.game.configuration
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -32,12 +33,12 @@ pub const GDGameGameFeatures = struct {
     pub const java_name = "org.allbinary.game.configuration.GDGameGameFeatures";
     pub const java_virtual = true;
     pub const java_interfaces = .{ InitInterface };
-    jdynamic: ?Object = null,
+    jdynamic: ?Object = null, jrc: JavaRc.Rc = .{},
     GRAPHICS_OPTIONS: ?*String = null,
     // Implements InitInterface
 
     fn initFields(this: *Self) void {
-        this.GRAPHICS_OPTIONS = String.literal("Graphics Options");
+        JavaRc.store(&this.GRAPHICS_OPTIONS, String.literal("Graphics Options"));
     }
     
 
@@ -45,6 +46,7 @@ pub const GDGameGameFeatures = struct {
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit();
         return this;
     }
@@ -56,17 +58,17 @@ pub const GDGameGameFeatures = struct {
     
 
     pub fn init(self: *Self) void {
-        const sensorFeatureFactory: ?*SensorFeatureFactory = Inheritance.upcast(?*SensorFeatureFactory, SensorFeatureFactory.getInstance()); _ = sensorFeatureFactory;
-        const gameFeatureFactory: ?*GameFeatureFactory = Inheritance.upcast(?*GameFeatureFactory, GameFeatureFactory.getInstance());
-        const gameConfigurationSingleton: ?*GameConfigurationSingleton = Inheritance.upcast(?*GameConfigurationSingleton, GameConfigurationSingleton.getInstance());
-        const gameConfigurationCentral: ?*GameConfigurationCentral = Inheritance.upcast(?*GameConfigurationCentral, GameConfigurationCentral.getInstance());
-        _ = Inheritance.call(gameConfigurationSingleton.?, "add", .{ Inheritance.fieldPointer(gameConfigurationCentral.?, "VIBRATION").* });
-        _ = Inheritance.call(gameConfigurationSingleton.?, "add", .{ Inheritance.fieldPointer(gameConfigurationCentral.?, "ORIENTATION").* });
-        _ = Inheritance.call(gameConfigurationSingleton.?, "add", .{ Inheritance.fieldPointer(gameConfigurationCentral.?, "SPEED").* });
-        const multipleList: ?*BasicArrayList = Inheritance.upcast(?*BasicArrayList, BasicArrayListD.create());
-        _ = Inheritance.call(multipleList.?, "add", .{ Inheritance.fieldPointer(gameFeatureFactory.?, "SOUND").* });
-        _ = Inheritance.call(multipleList.?, "add", .{ Inheritance.fieldPointer(gameFeatureFactory.?, "SCREEN_SHAKE").* });
-        _ = Inheritance.call(GameFeatureChoiceGroups.getMultipleInstance().?, "add", .{ self.GRAPHICS_OPTIONS, multipleList });
+        const sensorFeatureFactory: ?*SensorFeatureFactory = Inheritance.upcast(?*SensorFeatureFactory, (Inheritance.jx(SensorFeatureFactory.getInstance()) orelse return)); _ = sensorFeatureFactory;
+        const gameFeatureFactory: ?*GameFeatureFactory = Inheritance.upcast(?*GameFeatureFactory, (Inheritance.jx(GameFeatureFactory.getInstance()) orelse return));
+        const gameConfigurationSingleton: ?*GameConfigurationSingleton = Inheritance.upcast(?*GameConfigurationSingleton, (Inheritance.jx(GameConfigurationSingleton.getInstance()) orelse return));
+        const gameConfigurationCentral: ?*GameConfigurationCentral = Inheritance.upcast(?*GameConfigurationCentral, (Inheritance.jx(GameConfigurationCentral.getInstance()) orelse return));
+        _ = (Inheritance.jx((gameConfigurationSingleton orelse { Inheritance.raiseNull(); return; }).add(JavaRc.rd(Inheritance.fieldPointer((gameConfigurationCentral orelse { Inheritance.raiseNull(); return; }), "VIBRATION").*))) orelse return);
+        _ = (Inheritance.jx((gameConfigurationSingleton orelse { Inheritance.raiseNull(); return; }).add(JavaRc.rd(Inheritance.fieldPointer((gameConfigurationCentral orelse { Inheritance.raiseNull(); return; }), "ORIENTATION").*))) orelse return);
+        _ = (Inheritance.jx((gameConfigurationSingleton orelse { Inheritance.raiseNull(); return; }).add(JavaRc.rd(Inheritance.fieldPointer((gameConfigurationCentral orelse { Inheritance.raiseNull(); return; }), "SPEED").*))) orelse return);
+        const multipleList: ?*BasicArrayList = Inheritance.upcast(?*BasicArrayList, (Inheritance.jx(BasicArrayListD.create()) orelse return));
+        _ = (Inheritance.jx(Inheritance.call((multipleList orelse { Inheritance.raiseNull(); return; }), "add", .{ JavaRc.rd(Inheritance.fieldPointer((gameFeatureFactory orelse { Inheritance.raiseNull(); return; }), "SOUND").*) })) orelse return);
+        _ = (Inheritance.jx(Inheritance.call((multipleList orelse { Inheritance.raiseNull(); return; }), "add", .{ JavaRc.rd(Inheritance.fieldPointer((gameFeatureFactory orelse { Inheritance.raiseNull(); return; }), "SCREEN_SHAKE").*) })) orelse return);
+        _ = ((Inheritance.jx(GameFeatureChoiceGroups.getMultipleInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }).add(JavaRc.rd(self.GRAPHICS_OPTIONS), multipleList);
     }
 };
 

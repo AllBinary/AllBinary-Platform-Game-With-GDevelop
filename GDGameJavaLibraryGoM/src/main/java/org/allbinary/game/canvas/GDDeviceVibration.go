@@ -37,7 +37,7 @@ type GDDeviceVibration struct {
     LastPulseField int
 }
 
-var GDDeviceVibration_Output *Output 
+var GDDeviceVibration_Output *GDDeviceVibration__Output 
 var GDDeviceVibration_PlatformInstalled bool
 var GDDeviceVibration_EMPTY []int 
 
@@ -61,7 +61,7 @@ GDDeviceVibration_EnsureInitialized()
 }
 
 
-func GDDeviceVibration_InstallPlatform(output *Output) {
+func GDDeviceVibration_InstallPlatform(output *GDDeviceVibration__Output) {
 GDDeviceVibration_EnsureInitialized()
 
         (*GDDeviceVibration_Output_Access()) = output
@@ -69,7 +69,7 @@ GDDeviceVibration_EnsureInitialized()
 }
 
 
-func GDDeviceVibration_InstallDisplay(output *Output) {
+func GDDeviceVibration_InstallDisplay(output *GDDeviceVibration__Output) {
 GDDeviceVibration_EnsureInitialized()
 
         if !GDDeviceVibration_PlatformInstalled {
@@ -187,29 +187,31 @@ func (this *GDDeviceVibration) Advance_2(elapsed int64, starting bool) {
         }
 }
 
-type Output struct {
+type GDDeviceVibration__Output struct {
 }
 
 
-func NewOutput() *Output {
-javaObject := new(Output)
- return JavaInit_NewOutput(javaObject, javaObject) }
-func JavaInit_NewOutput(this *Output, javaSelf any) *Output {
+func NewGDDeviceVibration__Output() *GDDeviceVibration__Output {
+javaObject := new(GDDeviceVibration__Output)
+ return JavaInit_NewGDDeviceVibration__Output(javaObject, javaObject) }
+func JavaInit_NewGDDeviceVibration__Output(this *GDDeviceVibration__Output, javaSelf any) *GDDeviceVibration__Output {
+GDDeviceVibration_EnsureInitialized()
+
     
     return this
 }
     
 
-    func (this *Output) Vibrate(milliseconds int) {
+    func (this *GDDeviceVibration__Output) Vibrate(milliseconds int) {
     }
 
 
 var GDDeviceVibration_classInit JavaClassInit
 func GDDeviceVibration_EnsureInitialized() {
 GDDeviceVibration_classInit.Ensure(func() {
-GDDeviceVibration_Output = NewOutput()
+GDDeviceVibration_Output = NewGDDeviceVibration__Output()
 GDDeviceVibration_EMPTY = make([]int, 0)
 })
 }
-func GDDeviceVibration_Output_Access() **Output { GDDeviceVibration_EnsureInitialized(); return &GDDeviceVibration_Output }
+func GDDeviceVibration_Output_Access() **GDDeviceVibration__Output { GDDeviceVibration_EnsureInitialized(); return &GDDeviceVibration_Output }
 func GDDeviceVibration_EMPTY_Access() *[]int { GDDeviceVibration_EnsureInitialized(); return &GDDeviceVibration_EMPTY }

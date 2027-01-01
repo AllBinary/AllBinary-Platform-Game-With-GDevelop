@@ -43,6 +43,9 @@
         (vreset! l_gdProjectStrings (JR/scall 'GDProjectStrings :jm_getInstance_0))
         (vreset! l_eventTypeFactory (JR/scall 'GDEventTypeFactory :jm_getInstance_0))
         (vreset! l_type (JR/invoke l_jsonObject :jm_getString_1 (JR/fget @l_gdProjectStrings :TYPE)))
+        (if (JR/sequals "BuiltinCommonInstructions::JsCode" @l_type)
+            (do
+            (JR/jreturn (GDEvent/jnew_2 @l_type l_jsonObject))))
         (vreset! l_type (JR/invoke @l_eventTypeFactory :jm_get_1 @l_type))
         (if (JR/eq @l_type (JR/fget @l_eventTypeFactory :COMMENT))
             (do

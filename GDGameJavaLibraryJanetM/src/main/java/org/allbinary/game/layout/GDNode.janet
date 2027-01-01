@@ -65,11 +65,12 @@
 
     
 (set jnew_1 (fn jnew_1 [_name]
-    (var this (JR/constructorTable @{:jclass "GDNode" :jname "org.allbinary.game.layout.GDNode" :f_logUtil nil :f_commonStrings nil :f_nodeStatsFactory nil :f_currentRunnable nil :f_name 0} jproto))
+    (var this (JR/constructorTable @{:jclass "GDNode" :jname "org.allbinary.game.layout.GDNode" :f_logUtil nil :f_commonStrings nil :f_nodeStatsFactory nil :f_currentRunnable nil :f_matchedForElse false :f_name 0} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_commonStrings (CommonStrings/jm_getInstance))
     (put this :f_nodeStatsFactory (GDNodeStatsFactory/jm_getInstance))
     (put this :f_currentRunnable (NullRunnable/jm_getInstance))
+    
     
         (set (this :f_name) _name)
         (JR/invoke this :jm_init)

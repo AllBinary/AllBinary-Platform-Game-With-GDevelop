@@ -28,18 +28,39 @@ class GDIndividualAnimationBehavior : GDAnimationBehaviorBase
     void animate(GDObject@ gdObject, IndexedAnimation@[]@ initIndexedAnimationInterfaceArray, int64 timeDelta)
     {
         try {
+            if (timeDelta <= 0 || gdObject.timeScale == 0.0f) {
+                return;
+            }
             IndexedAnimation@ indexedAnimation = initIndexedAnimationInterfaceArray[gdObject.animation];
-            IndexedAnimationBehavior@ indexedAnimationBehavior = cast<IndexedAnimationBehavior>(indexedAnimation.getAnimationBehavior());
-            if (indexedAnimationBehavior.loopTotal < 0 || !indexedAnimation.isLastFrame()) {
-                indexedAnimationBehavior.elapsedTime += timeDelta;
-                if (indexedAnimationBehavior.elapsedTime > (indexedAnimationBehavior.frameDelayTime / Math::abs(gdObject.timeScale))) {
-                    indexedAnimationBehavior.elapsedTime = 0;
-                    if (gdObject.timeScale > 0) {
-                        indexedAnimation.nextFrame();
-                    } else {
-                        indexedAnimation.previousFrame();
-                    }
+            int expected = gdObject.animationFrameCount();
+            if (expected > 0 && expected != indexedAnimation.getSize()) {
+                return;
+            }
+            IndexedAnimationBehavior@ timing = cast<IndexedAnimationBehavior>(indexedAnimation.getAnimationBehavior());
+            bool forward = 0.0f < gdObject.timeScale;
+            bool looping = timing.loopTotal < 0;
+            int64 delay = timing.frameDelayTime;
+            int64 scaledDelta = Math::round(timeDelta * Math::abs(double(gdObject.timeScale)));
+            int64 elapsed = Math::min(timing.elapsedTime, Long::MAX_VALUE - scaledDelta) + scaledDelta;
+            int64 steps = (delay > 0 ? (delay == -1 ? jdiv(delay, elapsed) : elapsed / delay) : 1);
+            timing.elapsedTime = (delay > 0 ? (delay == -1 ? jrem(delay, elapsed) : elapsed % delay) : 0);
+            int size = indexedAnimation.getSize();
+            if (looping && size > 0) {
+                steps = (int64(size) == -1 ? jrem(int64(size), steps) : steps % int64(size));
+            } else {
+                steps = Math::min(steps, Math::max(1, size));
+            }
+            while (steps > 0) {
+                if (!looping && forward && indexedAnimation.isLastFrame()) {
+                    timing.elapsedTime = delay;
+                    break;
                 }
+                if (forward) {
+                    indexedAnimation.nextFrame();
+                } else {
+                    indexedAnimation.previousFrame();
+                }
+                steps--;
             }
         } catch {
             Throwable@ jex0 = jcatch();
@@ -72,6 +93,16 @@ namespace GDIndividualAnimationBehavior
     GDIndividualAnimationBehavior@ getInstance()
     {
         return GDIndividualAnimationBehavior::instance;
+    }
+    
+
+    bool hasAnimationEnded(IndexedAnimation@ current)
+    {
+        if (!current.isLastFrame() || !((cast<IndexedAnimationBehavior>(current.getAnimationBehavior()) !is null))) {
+            return false;
+        }
+        IndexedAnimationBehavior@ behavior = cast<IndexedAnimationBehavior>(current.getAnimationBehavior());
+        return behavior.loopTotal >= 0 && behavior.elapsedTime >= behavior.frameDelayTime;
     }
 }
 

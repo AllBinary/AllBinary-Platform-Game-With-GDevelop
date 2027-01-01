@@ -27,8 +27,6 @@
         
         #include "org/allbinary/game/layout/GDConfig.h"
         
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <cstdint>
             #include <memory>
@@ -73,17 +71,26 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-GDConfig::GDConfig() {
+GDConfig::GDConfig() : GDConfig(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
-        auto GDConfig::instance_owner() -> GDConfig* { static std::unique_ptr<GDConfig> value(new GDConfig()); return value.get(); }
-GDConfig* GDConfig::instance = nullptr;
+        
+auto GDConfig::javaConstruct() -> void {
+        }
+        
+GDConfig::GDConfig(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
 
-    auto GDConfig::getInstance() -> GDConfig* { return instance_owner(); }
+        auto GDConfig::instance_owner() -> JavaVar<GDConfig*>& { static JavaOnce<JavaVar<GDConfig*>> value; return value.get([](JavaVar<GDConfig*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDConfig>().get())); }); }
+/*final*/JavaFin<GDConfig*> GDConfig::instance = std::move(GDConfig::instance_owner());
+
+    auto GDConfig::getInstance() -> GDConfig* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 
 
     auto GDConfig::getScale() -> float{
 
-                        if(AndroidUtil::isAndroid())
+                        if((JavaTemps(), AndroidUtil::isAndroid()))
                         
                                     {
                                     
@@ -92,7 +99,7 @@ GDConfig* GDConfig::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return 0.75;
+                        return 0.75f;
 
                                     }
                                 
@@ -103,7 +110,7 @@ GDConfig* GDConfig::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return 1.0;
+                        return 1.0f;
 
                         }
                             
@@ -112,7 +119,7 @@ GDConfig* GDConfig::instance = nullptr;
 
     auto GDConfig::getScale2() -> float{
 
-                        if(AndroidUtil::isAndroid())
+                        if((JavaTemps(), AndroidUtil::isAndroid()))
                         
                                     {
                                     
@@ -121,7 +128,7 @@ GDConfig* GDConfig::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return 0.75;
+                        return 0.75f;
 
                                     }
                                 
@@ -132,7 +139,7 @@ GDConfig* GDConfig::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return 2.0;
+                        return 2.0f;
 
                         }
                             
@@ -141,7 +148,7 @@ GDConfig* GDConfig::instance = nullptr;
 
     auto GDConfig::getInverseScale() -> float{
 
-                        if(AndroidUtil::isAndroid())
+                        if((JavaTemps(), AndroidUtil::isAndroid()))
                         
                                     {
                                     
@@ -150,7 +157,7 @@ GDConfig* GDConfig::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return 1.0;
+                        return 1.0f;
 
                                     }
                                 
@@ -161,7 +168,7 @@ GDConfig* GDConfig::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return 0.75;
+                        return 0.75f;
 
                         }
                             
@@ -170,7 +177,7 @@ GDConfig* GDConfig::instance = nullptr;
 
     auto GDConfig::getScaleHack() -> int32_t{
 
-                        if(SWTUtil::isSWT || AndroidUtil::isAndroid())
+                        if((JavaTemps(), SWTUtil::isSWT || AndroidUtil::isAndroid()))
                         
                                     {
                                     
@@ -199,7 +206,7 @@ GDConfig* GDConfig::instance = nullptr;
 
     auto GDConfig::getFontScale(float fontSize) -> float{
 
-                        if(AndroidUtil::isAndroid())
+                        if((JavaTemps(), AndroidUtil::isAndroid()))
                         
                                     {
                                     
@@ -228,7 +235,7 @@ GDConfig* GDConfig::instance = nullptr;
 
     auto GDConfig::getGameScale(float androidScale, float htmlScale, float j2seScale) -> float{
 
-                        if(AndroidUtil::isAndroid())
+                        if((JavaTemps(), AndroidUtil::isAndroid()))
                         
                                     {
                                     
@@ -243,7 +250,7 @@ GDConfig* GDConfig::instance = nullptr;
                                 
                         else {
                             
-                        if(J2MEUtil::isHTML())
+                        if((JavaTemps(), J2MEUtil::isHTML()))
                         
                                     {
                                     
@@ -273,18 +280,57 @@ GDConfig* GDConfig::instance = nullptr;
 }
 
 
+    auto GDConfig::setFingerControls(bool fingerControls) -> void{
+this->fingerControls= fingerControls;
+    
+}
+
+
+    auto GDConfig::isFingerControls() -> bool{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return this->fingerControls;
+}
+
+
+    auto GDConfig::setExactText(bool exactText) -> void{
+this->exactText= exactText;
+    
+}
+
+
+    auto GDConfig::getTextScale(float layoutScale) -> float{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(this->exactText
+                        ?
+                                1.0f
+                                :
+
+                            this->getScaleThreed(layoutScale));;
+}
+
+
     auto GDConfig::getScaleThreed(float layoutScale) -> float{
 
-    Features* features = Features::getInstance();;
+    JavaFin<Features*> features = (JavaTemps(), javaFresh(Features::getInstance()));;
     
 
-    OpenGLFeatureFactory* openGLFeatureFactory = OpenGLFeatureFactory::getInstance();;
+    JavaFin<OpenGLFeatureFactory*> openGLFeatureFactory = (JavaTemps(), javaFresh(OpenGLFeatureFactory::getInstance()));;
     
 
     bool isThreed = false;;
     
 
-                        if(features->isFeature(openGLFeatureFactory->OPENGL_2D_AND_3D) || features->isFeature(openGLFeatureFactory->OPENGL_3D))
+                        if((JavaTemps(), features->isFeature(JavaTemps().keep(openGLFeatureFactory->OPENGL_2D_AND_3D)) || features->isFeature(JavaTemps().keep(openGLFeatureFactory->OPENGL_3D))))
                         
                                     {
                                     isThreed= true;
@@ -293,7 +339,7 @@ GDConfig* GDConfig::instance = nullptr;
                                     }
                                 
 
-                        if(AndroidUtil::isAndroid() && isThreed)
+                        if((JavaTemps(), AndroidUtil::isAndroid() && isThreed))
                         
                                     {
                                     
@@ -313,7 +359,7 @@ GDConfig* GDConfig::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return 1.0;
+                        return 1.0f;
 
                         }
                             

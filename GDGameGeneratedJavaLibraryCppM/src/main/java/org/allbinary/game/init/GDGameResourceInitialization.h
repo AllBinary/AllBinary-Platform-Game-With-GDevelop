@@ -59,11 +59,15 @@
         
 class GDGameResourceInitialization: public ResourceInitialization {
 
+    public: using JavaTwoStep = void;
+    public: explicit GDGameResourceInitialization(JavaBlank javaBlank);
+        
 public: GDGameResourceInitialization();
+public: void javaConstruct();
 
                 //@Throws(Exception.constructor)
             
-    public: void init();
+    public: virtual void init();
 
 
 };

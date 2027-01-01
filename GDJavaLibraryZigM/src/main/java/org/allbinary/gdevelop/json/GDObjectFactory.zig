@@ -6,7 +6,8 @@
 // package org.allbinary.gdevelop.json
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -21,44 +22,49 @@ pub const GDObjectFactory = struct {
     const Self = @This();
     pub const java_name = "org.allbinary.gdevelop.json.GDObjectFactory";
     pub const java_virtual = true;
-    jdynamic: ?Object = null,
+    jdynamic: ?Object = null, jrc: JavaRc.Rc = .{},
     SPRITE: ?*String = null,
     TILE_MAP: ?*String = null,
     PARTICLE_SYSTEM_PARTICLE_EMITTER: ?*String = null,
-    var instance: ?*GDObjectFactory = null;
+    pub var instance: ?*GDObjectFactory = null;
 
     // Static fields with runtime initializers: call staticInit once at startup
     pub fn staticInit() void {
-        instance = GDObjectFactory.create();
+        JavaRc.store(&instance, (Inheritance.jx(GDObjectFactory.create()) orelse return));
     }
 
     var jclinit_state: u8 = 0;
-    pub fn jclinit() void {
-        if (@atomicLoad(u8, &jclinit_state, .acquire) == 2) return;
+    pub fn jclinit() bool {
+        const jclinit_now = @atomicLoad(u8, &jclinit_state, .acquire);
+        if (jclinit_now == 2) return false;
+        if (jclinit_now == 3) return Inheritance.classInitFailed("org.allbinary.gdevelop.json.GDObjectFactory");
         Inheritance.classInitEnter();
         if (jclinit_state != 0) {
             Inheritance.classInitExit();
-            return;
+            return jclinit_state == 3 and Inheritance.classInitFailed("org.allbinary.gdevelop.json.GDObjectFactory");
         }
         jclinit_state = 1;
         defer {
-            @atomicStore(u8, &jclinit_state, 2, .release);
+            @atomicStore(u8, &jclinit_state, if (Inheritance.thrown()) 3 else 2, .release);
             Inheritance.classInitExit();
         }
         staticInit();
+        if (Inheritance.thrown()) return Inheritance.initializerFailed();
+        return false;
     }
 
     fn initFields(this: *Self) void {
-        this.SPRITE = String.literal("Sprite");
-        this.TILE_MAP = String.literal("TileMap::TileMap");
-        this.PARTICLE_SYSTEM_PARTICLE_EMITTER = String.literal("ParticleSystem::ParticleEmitter");
+        JavaRc.store(&this.SPRITE, String.literal("Sprite"));
+        JavaRc.store(&this.TILE_MAP, String.literal("TileMap::TileMap"));
+        JavaRc.store(&this.PARTICLE_SYSTEM_PARTICLE_EMITTER, String.literal("ParticleSystem::ParticleEmitter"));
     }
 
     pub fn create() *Self {
-        Self.jclinit();
+        if (Self.jclinit()) return Inheritance.none(*Self);
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit();
         return this;
     }
@@ -70,22 +76,23 @@ pub const GDObjectFactory = struct {
     
 
     pub fn getInstance() ?*GDObjectFactory {
-        Self.jclinit();
-        return Inheritance.upcast(?*GDObjectFactory, Inheritance.upcast(?*GDObjectFactory, GDObjectFactory.instance));
+        if (Self.jclinit()) return Inheritance.none(?*GDObjectFactory);
+        return Inheritance.upcast(?*GDObjectFactory, Inheritance.upcast(?*GDObjectFactory, JavaRc.rd(GDObjectFactory.instance)));
     }
     
 
     pub fn create_Method(self: *Self, jsonObject: ?*JSONObject) ?*GDObject {
-        const gdProjectStrings: ?*GDProjectStrings = Inheritance.upcast(?*GDProjectStrings, GDProjectStrings.getInstance());
-        const @"type": ?*String = Inheritance.upcast(?*String, Inheritance.call(jsonObject.?, "getString", .{ Inheritance.fieldPointer(gdProjectStrings.?, "TYPE").* }));
-        if (Inheritance.call(@"type".?, "compareTo", .{ self.SPRITE }) == 0) {
-            return Inheritance.upcast(?*GDObject, Inheritance.callStatic(GDSpriteObject, "create2", .{ self.SPRITE, jsonObject }));
-        } else if (Inheritance.call(@"type".?, "compareTo", .{ self.PARTICLE_SYSTEM_PARTICLE_EMITTER }) == 0) {
-            return Inheritance.upcast(?*GDObject, Inheritance.callStatic(GDParticleSystemParticleEmitterObject, "create2", .{ self.PARTICLE_SYSTEM_PARTICLE_EMITTER, jsonObject }));
-        } else if (Inheritance.call(@"type".?, "compareTo", .{ self.TILE_MAP }) == 0) {
-            return Inheritance.upcast(?*GDObject, Inheritance.callStatic(GDTileMapObject, "create2", .{ self.TILE_MAP, jsonObject }));
+        const JReturn_2 = ?*GDObject;
+        const gdProjectStrings: ?*GDProjectStrings = Inheritance.upcast(?*GDProjectStrings, (Inheritance.jx(GDProjectStrings.getInstance()) orelse return Inheritance.none(JReturn_2)));
+        const @"type": ?*String = Inheritance.upcast(?*String, (Inheritance.jx((jsonObject orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }).getString(JavaRc.rd(Inheritance.fieldPointer((gdProjectStrings orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }), "TYPE").*))) orelse return Inheritance.none(JReturn_2)));
+        if (((Inheritance.jx(Inheritance.call((@"type" orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }), "compareTo", .{ JavaRc.rd(self.SPRITE) })) orelse return Inheritance.none(JReturn_2)) == @as(i32, 0))) {
+            return Inheritance.upcast(?*GDObject, GDSpriteObject.create2(JavaRc.rd(self.SPRITE), jsonObject));
+        } else if (((Inheritance.jx(Inheritance.call((@"type" orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }), "compareTo", .{ JavaRc.rd(self.PARTICLE_SYSTEM_PARTICLE_EMITTER) })) orelse return Inheritance.none(JReturn_2)) == @as(i32, 0))) {
+            return Inheritance.upcast(?*GDObject, GDParticleSystemParticleEmitterObject.create2(JavaRc.rd(self.PARTICLE_SYSTEM_PARTICLE_EMITTER), jsonObject));
+        } else if (((Inheritance.jx(Inheritance.call((@"type" orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }), "compareTo", .{ JavaRc.rd(self.TILE_MAP) })) orelse return Inheritance.none(JReturn_2)) == @as(i32, 0))) {
+            return Inheritance.upcast(?*GDObject, GDTileMapObject.create2(JavaRc.rd(self.TILE_MAP), jsonObject));
         } else {
-            return Inheritance.callStatic(GDObject, "create2", .{ @"type", jsonObject });
+            return GDObject.create2(@"type", jsonObject);
         }
     }
 };

@@ -8,6 +8,8 @@ package org.allbinary.game.layer.form;
 public class GDFormInputProcessor {
     private static final GDFormInputProcessor instance = new GDFormInputProcessor();
 
+    public static final GDForm gdForm = new GDForm();
+
     /**      * @return the instance      */
     public static GDFormInputProcessor getInstance() {
         return GDFormInputProcessor.instance;

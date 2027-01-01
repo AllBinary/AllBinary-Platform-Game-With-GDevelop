@@ -26,7 +26,7 @@ function initGDImageResource(this::GDImageResource, kind, jsonObject::jOverloadT
         jInitBase(:GDResource, this, kind, jsonObject)
         initFieldsGDImageResource(this)
         local gdProjectStrings = AllBinary.getInstance(GDProjectStrings)
-        this.smooth = AllBinary.getBoolean(jsonObject, gdProjectStrings.SMOOTHED)
+        this.smooth = AllBinary.optBoolean(jsonObject, gdProjectStrings.SMOOTHED, false)
         nothing
 end
 

@@ -69,10 +69,20 @@
 #endif
 
 
-GDMotionGestureEventListener::GDMotionGestureEventListener() {
+GDMotionGestureEventListener::GDMotionGestureEventListener() : GDMotionGestureEventListener(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
-        auto GDMotionGestureEventListener::NULL_GD_MOTION_GESTURE_EVENT_LISTENER_owner() -> GDMotionGestureEventListener* { static std::unique_ptr<GDMotionGestureEventListener> value(new GDMotionGestureEventListener()); return value.get(); }
-GDMotionGestureEventListener* GDMotionGestureEventListener::NULL_GD_MOTION_GESTURE_EVENT_LISTENER = GDMotionGestureEventListener::NULL_GD_MOTION_GESTURE_EVENT_LISTENER_owner();
+        
+auto GDMotionGestureEventListener::javaConstruct() -> void {
+        (JavaTemps(), this->javaFields());
+        }
+        
+GDMotionGestureEventListener::GDMotionGestureEventListener(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
+
+        auto GDMotionGestureEventListener::NULL_GD_MOTION_GESTURE_EVENT_LISTENER_owner() -> JavaVar<GDMotionGestureEventListener*>& { static JavaOnce<JavaVar<GDMotionGestureEventListener*>> value; return value.get([](JavaVar<GDMotionGestureEventListener*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDMotionGestureEventListener>().get())); }); }
+/*final*/JavaFin<GDMotionGestureEventListener*> GDMotionGestureEventListener::NULL_GD_MOTION_GESTURE_EVENT_LISTENER = std::move(GDMotionGestureEventListener::NULL_GD_MOTION_GESTURE_EVENT_LISTENER_owner());
 
     auto GDMotionGestureEventListener::onEvent(AllBinaryEventObject* eventObject) -> void{
 }
@@ -83,6 +93,12 @@ GDMotionGestureEventListener* GDMotionGestureEventListener::NULL_GD_MOTION_GESTU
 
 
     auto GDMotionGestureEventListener::onScrolledMotionGestureEvent(MotionGestureEvent* motionGestureEvent) -> void{
+}
+
+
+    auto GDMotionGestureEventListener::javaFields() -> void{
+this->initialized= false;
+    
 }
 
 

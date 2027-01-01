@@ -53,14 +53,34 @@ local function java_typed_array(code, array)
     return array
 end
 
+local java_fmod = math.fmod
+local function java_div_zero()
+    error(require("java.lang.ArithmeticException").new("/ by zero"), 0)
+end
+
 local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
+    if b == 0 then java_div_zero() end
+    local q = a // b
+    if q < 0 and q * b ~= a then q = q + 1 end
+    if q == 0x80000000 then return -0x80000000 end
+    return q | 0
+end
+
+local function java_ldiv(a, b)
+    if b == 0 then java_div_zero() end
+    local q = a // b
+    if q < 0 and q * b ~= a then q = q + 1 end
+    return q | 0
+end
+
+local function java_irem(a, b)
+    if b == 0 then java_div_zero() end
+    return java_fmod(a, b)
 end
 
 local function java_div(a, b)
     if math.type(a) == "integer" and math.type(b) == "integer" then
+        if b == 0 then java_div_zero() end
         local q = a // b
         if q < 0 and q * b ~= a then q = q + 1 end
         return q
@@ -68,15 +88,40 @@ local function java_div(a, b)
     return a / b
 end
 
+local function java_rem(a, b)
+    if b == 0 and math.type(a) == "integer" and math.type(b) == "integer" then java_div_zero() end
+    return java_fmod(a, b)
+end
+
+local function java_lsar(a, n)
+    n = n & 63
+    if n == 63 then if a < 0 then return -1 end return 0 end
+    return a // (1 << n)
+end
+
 local function java_int(value)
+    if math.type(value) == "integer" then return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000 end
     -- a char (1 character string) whose type the converter did not know: (byte) name.charAt(i)
     if type(value) == "string" then
         local ok, code = pcall(utf8.codepoint, value)
         if ok and code ~= nil then return code end
         return string.byte(value) or 0
     end
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
+    if value ~= value then return 0 end
+    if value >= 2147483647 then return 2147483647 end
+    if value <= -2147483648 then return -2147483648 end
+    if value < 0 then return (-((-value) // 1)) | 0 end
+    return (value // 1) | 0
+end
+
+local function java_long(value)
+    if math.type(value) == "integer" then return value end
+    if type(value) == "string" then return java_int(value) end
+    if value ~= value then return 0 end
+    if value >= 9.2233720368547758e18 then return math.maxinteger end
+    if value <= -9.2233720368547758e18 then return math.mininteger end
+    if value < 0 then return (-((-value) // 1)) | 0 end
+    return (value // 1) | 0
 end
 
 -- class table GDAnimationBehaviorBase is declared before the requires
@@ -111,18 +156,31 @@ function GDAnimationBehaviorBase:init(gdObject, animationInterfaceFactoryInterfa
                 initIndexedAnimationInterfaceArray[index + 1] = animationInterfaceFactoryInterfaceArray[index + 1]:getInstance(require("allbinary_java").hash_code(gdObject))
             end)
             if not try_ok then
-                local e = try_error
-                if type(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+                try_error = require("allbinary_java").throwable(try_error)
+                if require("allbinary_java").catches(try_error, "Exception") then
+                    try_ok = true
+                    local e = try_error
                 local commonStrings = CommonStrings.getInstance()
-                self.logUtil:put(tostring(StringMaker.new():append(tostring(animationInterfaceFactoryInterfaceArray[index + 1])):append(" index: "):appendint(index)), self, commonStrings.CONSTRUCTOR, e)
-                self.logUtil:put(tostring(gdObject), self, commonStrings.CONSTRUCTOR, e)
+                self.logUtil:put(require("allbinary_java").to_string(StringMaker.new():append(require("allbinary_java").to_string(animationInterfaceFactoryInterfaceArray[index + 1])):append(" index: "):appendint(index)), self, commonStrings.CONSTRUCTOR, e)
+                self.logUtil:put(require("allbinary_java").to_string(gdObject), self, commonStrings.CONSTRUCTOR, e)
+                end
             end
+            if not try_ok then error(try_error, 0) end
         end
         return initIndexedAnimationInterfaceArray
 end
 
 
 function GDAnimationBehaviorBase:setAnimationArray(rotationAnimationInterfaceArray)
+end
+
+
+function GDAnimationBehaviorBase:hasFocus()
+        return false
+end
+
+
+function GDAnimationBehaviorBase:setFocus(focused)
 end
 
 

@@ -169,8 +169,8 @@ function GDAudioResource._jinit(self, kind, jsonObject)
     GDAudioResource._init_fields(self)
         -- super(...) made self above
         local gdProjectStrings = GDProjectStrings.getInstance()
-        self.preloadAsSound = jsonObject:getBoolean(gdProjectStrings.PRELOAD_AS_SOUND)
-        self.preloadAsMusic = jsonObject:getBoolean(gdProjectStrings.PRELOAD_AS_MUSIC)
+        self.preloadAsSound = jsonObject:has(gdProjectStrings.PRELOAD_AS_SOUND) and jsonObject:getBoolean(gdProjectStrings.PRELOAD_AS_SOUND)
+        self.preloadAsMusic = jsonObject:has(gdProjectStrings.PRELOAD_AS_MUSIC) and jsonObject:getBoolean(gdProjectStrings.PRELOAD_AS_MUSIC)
     return self
 end
 

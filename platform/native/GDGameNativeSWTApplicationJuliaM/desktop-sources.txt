@@ -267,3 +267,4 @@ workingjulia/j2me/media/graphics/layer/AllBinaryTiledLayerJavaLibraryJuliaM/src/
 workingjulia/j2me/media/graphics/GraphicsBasicImageJavaLibraryJuliaM/src/main/java
 workjulia/j2me/media/graphics/animation/sprite/AllBinaryQuarterSpriteAnimationJavaLibraryJuliaM/src/main/java
 workingjulia/j2me/input/platform/pc/GameInputSwtJavaLibraryJuliaM/src/main/java
+working_thirdpartyjulia/physics/jbox2d/jbox2d-libraryJulia/src/main/java

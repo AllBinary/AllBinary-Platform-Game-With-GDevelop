@@ -27,62 +27,6 @@
         
         #include "org/allbinary/input/motion/gesture/observer/GDGameMotionGestureListener.h"
         
-#include <org/allbinary/game/layer/GDGameLayer.h>
-#include <org/allbinary/graphics/form/CommandCurrentSelectionForm.h>
-#include <org/allbinary/game/displayable/canvas/ImmediateCommandFormInputProcessor.h>
-#include <org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h>
-#include <org/allbinary/graphics/form/ScrollSelectionForm.h>
-#include <org/allbinary/animation/compound/AutoCompoundRotationAnimation.h>
-#include <org/allbinary/animation/compound/CompoundRotationAnimation.h>
-#include <org/allbinary/animation/compound/SimultaneousCompoundRotationAnimation.h>
-#include <org/allbinary/animation/image/ImageSegmentAnimation.h>
-#include <org/allbinary/animation/image/sprite/HackRotationSpriteIndexedAnimation.h>
-#include <org/allbinary/animation/special/TitleAnimation.h>
-#include <org/allbinary/animation/VectorBaseRotationAnimation.h>
-#include <org/allbinary/game/ag/ai/sequence/SequenceAI.h>
-#include <org/allbinary/game/displayable/canvas/NoMenuInputProcessor.h>
-#include <org/allbinary/game/layer/CollidableCompositeLayer.h>
-#include <org/allbinary/game/view/StaticTileLayerIntoPositionViewPosition.h>
-#include <org/allbinary/game/view/TileLayerPositionIntoViewPosition.h>
-#include <org/allbinary/view/StaticViewPosition.h>
-#include <org/allbinary/animation/caption/CaptionIndexedAnimation.h>
-#include <org/allbinary/animation/compound/CompoundIndexedAnimation.h>
-#include <org/allbinary/animation/compound/ScrollBarAnimation.h>
-#include <org/allbinary/animation/compound/SimultaneousCompoundIndexedAnimation.h>
-#include <org/allbinary/animation/compound/SliderAnimation.h>
-#include <org/allbinary/animation/image/ImageAnimation.h>
-#include <org/allbinary/animation/image/ImageArrayAnimation.h>
-#include <org/allbinary/animation/image/sprite/SpriteIndexedAnimation.h>
-#include <org/allbinary/animation/image/TweenedImageAnimation.h>
-#include <org/allbinary/animation/RotationAnimation.h>
-#include <org/allbinary/animation/VectorAnimation.h>
-#include <org/allbinary/canvas/GameStatisticsFactory.h>
-#include <org/allbinary/game/ag/ai/DiveAndDirectionalTrackingAI.h>
-#include <org/allbinary/game/ag/layer/hud/basic/PlayerGameNotificationHud.h>
-#include <org/allbinary/game/combat/damage/AnimationDamageFloaters.h>
-#include <org/allbinary/game/combat/damage/PtsDamageFloaters.h>
-#include <org/allbinary/game/input/PlayerInput.h>
-#include <org/allbinary/logic/util/cache/KeylessBasicArrayListCache.h>
-#include <org/allbinary/util/ImmutableBasicArrayList.h>
-#include <org/allbinary/view/ViewPosition.h>
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/game/input/event/DownGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/DownKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/UpKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/GameKey.h>
-#include <org/allbinary/game/input/J2MEGameKey.h>
-#include <org/allbinary/game/input/PCGameKey.h>
-#include <org/allbinary/game/layout/GDNodeStatsFactory.h>
-#include <org/allbinary/game/score/RecordStoreHighScores.h>
-#include <org/allbinary/graphics/CustomGPoint.h>
-#include <org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingletonDebug.h>
-#include <org/allbinary/layer/AllBinaryLayer.h>
-#include <org/allbinary/layer/AllBinaryLayerManager.h>
-#include <org/allbinary/layer/LayerManagerLogging.h>
-#include <org/allbinary/layer/relationship/RelativeLayerRelationship.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
-#include <org/microemu/util/RecordStoreImpl.h>
 
             #include <cstdint>
             #include <memory>
@@ -169,62 +113,73 @@
 #endif
 
 
-GDGameMotionGestureListener::GDGameMotionGestureListener() : logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()), rectangleCollisionUtil(RectangleCollisionUtil::getInstance()), gameLayerDraggedList(new BasicArrayListD()){
-this->logUtil->putF(this->commonStrings->START, this, this->commonStrings->CONSTRUCTOR);
+GDGameMotionGestureListener::GDGameMotionGestureListener(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
+
+        
+GDGameMotionGestureListener::GDGameMotionGestureListener() : GDGameMotionGestureListener(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
+        }
+        
+auto GDGameMotionGestureListener::javaConstruct() -> void
+            {
+        (JavaTemps(), this->javaFields());
+(JavaTemps(), javaHere(this->logUtil)->putF(JavaTemps().keep(javaHere(this->commonStrings)->START), this, JavaTemps().keep(javaHere(this->commonStrings)->CONSTRUCTOR)));
     
 }
 
 
     auto GDGameMotionGestureListener::onEvent(AllBinaryEventObject* eventObject) -> void{
-ForcedLogUtil::log(this->commonStrings->NOT_IMPLEMENTED, this);
+(JavaTemps(), ForcedLogUtil::log(JavaTemps().keep(javaHere(this->commonStrings)->NOT_IMPLEMENTED), this));
     
 }
 
 
     auto GDGameMotionGestureListener::onUpMotionGestureEvent(MotionGestureEvent* ev) -> void{
-this->onMotionGestureEvent(ev);
+(JavaTemps(), this->onMotionGestureEvent(ev));
     
 }
 
 
     auto GDGameMotionGestureListener::onDownMotionGestureEvent(MotionGestureEvent* ev) -> void{
-this->onMotionGestureEvent(ev);
+(JavaTemps(), this->onMotionGestureEvent(ev));
     
 }
 
 
     auto GDGameMotionGestureListener::onLeftMotionGestureEvent(MotionGestureEvent* ev) -> void{
-this->onMotionGestureEvent(ev);
+(JavaTemps(), this->onMotionGestureEvent(ev));
     
 }
 
 
     auto GDGameMotionGestureListener::onRightMotionGestureEvent(MotionGestureEvent* ev) -> void{
-this->onMotionGestureEvent(ev);
+(JavaTemps(), this->onMotionGestureEvent(ev));
     
 }
 
 
     auto GDGameMotionGestureListener::onDiagonalDownRightMotionGestureEvent(MotionGestureEvent* ev) -> void{
-this->onMotionGestureEvent(ev);
+(JavaTemps(), this->onMotionGestureEvent(ev));
     
 }
 
 
     auto GDGameMotionGestureListener::onDiagonalDownLeftMotionGestureEvent(MotionGestureEvent* ev) -> void{
-this->onMotionGestureEvent(ev);
+(JavaTemps(), this->onMotionGestureEvent(ev));
     
 }
 
 
     auto GDGameMotionGestureListener::onDiagonalUpRightMotionGestureEvent(MotionGestureEvent* ev) -> void{
-this->onMotionGestureEvent(ev);
+(JavaTemps(), this->onMotionGestureEvent(ev));
     
 }
 
 
     auto GDGameMotionGestureListener::onDiagonalUpLeftMotionGestureEvent(MotionGestureEvent* ev) -> void{
-this->onMotionGestureEvent(ev);
+(JavaTemps(), this->onMotionGestureEvent(ev));
     
 }
 
@@ -235,19 +190,19 @@ this->onMotionGestureEvent(ev);
 
     auto GDGameMotionGestureListener::onPressedMotionGestureEvent(MotionGestureEvent* ev) -> void{
 
-    ABToGBUtil* abToGBUtil = ABToGBUtil::getInstance();;
+    JavaFin<ABToGBUtil*> abToGBUtil = (JavaTemps(), javaFresh(ABToGBUtil::getInstance()));;
     
 
-    AllBinaryGameLayerManager* allBinaryGameLayerManager = abToGBUtil->allBinaryGameLayerManager;;
+    JavaFin<AllBinaryGameLayerManager*> allBinaryGameLayerManager = (JavaTemps(), javaFresh(abToGBUtil->allBinaryGameLayerManager));;
     
 
-    GPoint* point = ev->getCurrentPoint();;
+    JavaFin<GPoint*> point = (JavaTemps(), javaFresh(javaHere(ev)->getCurrentPoint()));;
     
 
-    int32_t size = allBinaryGameLayerManager->getSize();;
+    int32_t size = (JavaTemps(), allBinaryGameLayerManager->getSize());;
     
 
-    CollidableDestroyableDamageableLayer* draggableGameLayer;;
+    JavaVar<CollidableDestroyableDamageableLayer*> draggableGameLayer;;
     
 
 
@@ -256,25 +211,36 @@ this->onMotionGestureEvent(ev);
                         for (
     int32_t index = 0;index < size; index++)
         {
-draggableGameLayer= dynamic_cast<CollidableDestroyableDamageableLayer*>(allBinaryGameLayerManager->getLayerAt(index));
+
+                        if((JavaTemps(), !((dynamic_cast<const CollidableDestroyableDamageableLayer*>(JavaTemps().keep(allBinaryGameLayerManager->getLayerAt(index))) != nullptr))))
+                        
+                                    {
+                                    
+
+                        continue;
+                    
+
+                                    }
+                                
+(JavaTemps(), draggableGameLayer= javaFresh(javaCast<CollidableDestroyableDamageableLayer*>(JavaTemps().keep(allBinaryGameLayerManager->getLayerAt(index)))));
     
 
-                        if(this->gameLayerDraggedList->size() == 0)
+                        if((JavaTemps(), javaHere(this->gameLayerDraggedList)->size() == 0))
                         
                                     {
                                     
-                        if(draggableGameLayer->isDraggable)
+                        if((JavaTemps(), draggableGameLayer->isDraggable))
                         
                                     {
                                     
-                        if(this->rectangleCollisionUtil->isInside(draggableGameLayer->getXP(), draggableGameLayer->getYP(), draggableGameLayer->getX2(), draggableGameLayer->getY2(), ([](auto* receiver, auto&&... values) -> decltype(receiver->getX(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getX(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getX(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getX(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getX(values...); if (auto* widget = dynamic_cast<CustomGPoint*>(receiver)) return widget->CustomGPoint::getX(values...); return receiver->getX(values...); }(point)), ([](auto* receiver, auto&&... values) -> decltype(receiver->getY(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getY(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getY(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getY(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getY(values...); if (auto* widget = dynamic_cast<CustomGPoint*>(receiver)) return widget->CustomGPoint::getY(values...); return receiver->getY(values...); }(point))))
+                        if((JavaTemps(), javaHere(this->rectangleCollisionUtil)->isInside(JavaTemps().keep(draggableGameLayer->getXP()), JavaTemps().keep(draggableGameLayer->getYP()), JavaTemps().keep(draggableGameLayer->getX2()), JavaTemps().keep(draggableGameLayer->getY2()), JavaTemps().keep(point->getX()), JavaTemps().keep(point->getY()))))
                         
                                     {
-                                    draggableGameLayer->isDropped= false;
+                                    (JavaTemps(), draggableGameLayer->isDropped= false);
     
-draggableGameLayer->isDragged= true;
+(JavaTemps(), draggableGameLayer->isDragged= true);
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->add(values...)) { if (auto* widget = dynamic_cast<ImmutableBasicArrayList*>(receiver)) return widget->ImmutableBasicArrayList::add(values...); return receiver->add(values...); }(this->gameLayerDraggedList, draggableGameLayer));;
+(JavaTemps(), javaHere(this->gameLayerDraggedList)->add(javaRaw(draggableGameLayer)));
     
 
                                     }
@@ -294,10 +260,10 @@ draggableGameLayer->isDragged= true;
 
         try {
             
-    int32_t size = this->gameLayerDraggedList->size();;
+    int32_t size = (JavaTemps(), javaHere(this->gameLayerDraggedList)->size());;
     
 
-    CollidableDestroyableDamageableLayer* draggableGameLayer;;
+    JavaVar<CollidableDestroyableDamageableLayer*> draggableGameLayer;;
     
 
 
@@ -306,28 +272,28 @@ draggableGameLayer->isDragged= true;
                         for (
     int32_t index = 0;index < size; index++)
         {
-draggableGameLayer= dynamic_cast<CollidableDestroyableDamageableLayer*>(this->gameLayerDraggedList->get(index));
+(JavaTemps(), draggableGameLayer= javaFresh(javaCast<CollidableDestroyableDamageableLayer*>(JavaTemps().keep(javaHere(this->gameLayerDraggedList)->get(index)))));
     
-draggableGameLayer->isDragged= false;
+(JavaTemps(), draggableGameLayer->isDragged= false);
     
-draggableGameLayer->isDropped= true;
+(JavaTemps(), draggableGameLayer->isDropped= true);
     
 }
 
-this->gameLayerDraggedList->clear();
+(JavaTemps(), javaHere(this->gameLayerDraggedList)->clear());
     
 
                 //: 
-} catch(Exception& e) 
-            {
+} catch(Exception& e_javaThrown)
+            { const auto e_javaHeld = javaCaught(e_javaThrown); Exception& e = *e_javaHeld.get(); (void) e;
 
-    StringMaker* stringBuffer = new StringMaker();;
+    JavaFin<StringMaker*> stringBuffer = (JavaTemps(), javaFresh(JavaNew<StringMaker>().get()));;
     
-stringBuffer->append(this->commonStrings->EXCEPTION_LABEL);
+(JavaTemps(), stringBuffer->append(JavaTemps().keep(javaHere(this->commonStrings)->EXCEPTION_LABEL)));
     
-stringBuffer->append(StringUtil::getInstance()->toString(ev->getMotionGesture()));
+(JavaTemps(), stringBuffer->append(JavaTemps().keep(javaHere(JavaTemps().keep(StringUtil::getInstance()))->toString(JavaTemps().keep(javaHere(ev)->getMotionGesture())))));
     
-this->logUtil->put(JavaString::valueOf(stringBuffer), this, "release", &e);
+(JavaTemps(), javaHere(this->logUtil)->put(JavaTemps().keep(JavaString::valueOf(javaRaw(stringBuffer))), this, "release", &e));
     
 }
 
@@ -338,41 +304,53 @@ this->logUtil->put(JavaString::valueOf(stringBuffer), this, "release", &e);
 
         try {
             
-    MotionGestureInput* motionGestureInput = ev->getMotionGesture();;
+    JavaFin<MotionGestureInput*> motionGestureInput = (JavaTemps(), javaFresh(javaHere(ev)->getMotionGesture()));;
     
 
-                        if((dynamic_cast<const void*>(motionGestureInput) == dynamic_cast<const void*>(TouchMotionGestureFactory::getInstance()->PRESSED)))
+                        if((JavaTemps(), (dynamic_cast<const void*>(javaRaw(motionGestureInput)) == dynamic_cast<const void*>(JavaTemps().keep(javaHere(JavaTemps().keep(TouchMotionGestureFactory::getInstance()))->PRESSED)))))
                         
                                     {
-                                    this->onPressedMotionGestureEvent(ev);
+                                    (JavaTemps(), this->onPressedMotionGestureEvent(ev));
     
 
                                     }
                                 
                              else 
-                        if((dynamic_cast<const void*>(motionGestureInput) == dynamic_cast<const void*>(TouchMotionGestureFactory::getInstance()->RELEASED)))
+                        if((JavaTemps(), (dynamic_cast<const void*>(javaRaw(motionGestureInput)) == dynamic_cast<const void*>(JavaTemps().keep(javaHere(JavaTemps().keep(TouchMotionGestureFactory::getInstance()))->RELEASED)))))
                         
                                     {
-                                    this->released(ev);
+                                    (JavaTemps(), this->released(ev));
     
 
                                     }
                                 
 
                 //: 
-} catch(Exception& e) 
-            {
+} catch(Exception& e_javaThrown)
+            { const auto e_javaHeld = javaCaught(e_javaThrown); Exception& e = *e_javaHeld.get(); (void) e;
 
-    StringMaker* stringBuffer = new StringMaker();;
+    JavaFin<StringMaker*> stringBuffer = (JavaTemps(), javaFresh(JavaNew<StringMaker>().get()));;
     
-stringBuffer->append(this->commonStrings->EXCEPTION_LABEL);
+(JavaTemps(), stringBuffer->append(JavaTemps().keep(javaHere(this->commonStrings)->EXCEPTION_LABEL)));
     
-stringBuffer->append(StringUtil::getInstance()->toString(ev->getMotionGesture()));
+(JavaTemps(), stringBuffer->append(JavaTemps().keep(javaHere(JavaTemps().keep(StringUtil::getInstance()))->toString(JavaTemps().keep(javaHere(ev)->getMotionGesture())))));
     
-this->logUtil->put(JavaString::valueOf(stringBuffer), this, "onMotionGestureEvent", &e);
+(JavaTemps(), javaHere(this->logUtil)->put(JavaTemps().keep(JavaString::valueOf(javaRaw(stringBuffer))), this, "onMotionGestureEvent", &e));
     
 }
 
+}
+
+
+    auto GDGameMotionGestureListener::javaFields() -> void{
+(JavaTemps(), this->logUtil= javaFresh(LogUtil::getInstance()));
+    
+(JavaTemps(), this->commonStrings= javaFresh(CommonStrings::getInstance()));
+    
+(JavaTemps(), this->rectangleCollisionUtil= javaFresh(RectangleCollisionUtil::getInstance()));
+    
+(JavaTemps(), this->gameLayerDraggedList= javaFresh(JavaNew<BasicArrayListD>().get()));
+    
 }
 
 

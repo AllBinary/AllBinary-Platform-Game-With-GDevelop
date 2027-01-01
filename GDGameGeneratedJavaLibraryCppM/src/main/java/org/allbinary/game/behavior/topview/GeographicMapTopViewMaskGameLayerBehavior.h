@@ -82,59 +82,75 @@ class TopViewCharacterInterface;
         
 class GeographicMapTopViewMaskGameLayerBehavior: public GeographicMapTopViewLayerBehavior {
 
-    /*protected*/ public: LogUtil* logUtil;
+    public: using JavaTwoStep = void;
+    public: explicit GeographicMapTopViewMaskGameLayerBehavior(JavaBlank javaBlank);
+        
+    /*protected*/ public: /*final*/JavaFin<LogUtil*> logUtil = {};
 
-    private: GravityUtil* gravityUtil;
+    private: /*final*/JavaFin<GravityUtil*> gravityUtil = {};
 
-    private: MultiGeographicMapBehavior* geographicMapBehavior;
+    private: /*final*/JavaFin<MultiGeographicMapBehavior*> geographicMapBehavior = {};
 
-    public: BasicArrayList* unsafeGeographicMapCellPositionList;
+    public: /*final*/JavaFin<BasicArrayList*> unsafeGeographicMapCellPositionList = {};
 
-    public: BasicArrayList* unsafePossibleGeographicMapCellPositionList;
+    public: /*final*/JavaFin<BasicArrayList*> unsafePossibleGeographicMapCellPositionList = {};
 
-    private: bool autoStepBlocks= false;
+    private: /*final*/bool autoStepBlocks = {};
 
 public: GeographicMapTopViewMaskGameLayerBehavior(int32_t maxGravityActionIndex, bool autoStepBlocks, int32_t offsetY);
+public: void javaConstruct(int32_t maxGravityActionIndex, bool autoStepBlocks, int32_t offsetY);
 
                 //@Throws(Exception.constructor)
             
-    public: void gravity(VelocityProperties* velocityProperties, std::vector<BasicGeographicMap*> geographicMapInterfaceArray, std::vector<GeographicMapCellType*> geographicMapCellTypeArray, GeographicMapCellPosition* geographicMapCellPosition);
+    public: virtual void gravity(VelocityProperties* velocityProperties, JavaArray<BasicGeographicMap*> geographicMapInterfaceArray, JavaArray<GeographicMapCellType*> geographicMapCellTypeArray, GeographicMapCellPosition* geographicMapCellPosition);
+    public: //array parameters by reference: temporaries
 
                 //@Throws(Exception.constructor)
             
-    private: BasicArrayList* get(std::vector<BasicGeographicMap*> geographicMapInterfaceArray, BasicArrayList* geographicMapCellPositionList, AllBinaryLayer* layer, int32_t x, int32_t y);
+    private: BasicArrayList* get(JavaArray<BasicGeographicMap*> geographicMapInterfaceArray, BasicArrayList* geographicMapCellPositionList, AllBinaryLayer* layer, int32_t x, int32_t y);
+    private: //array parameters by reference: temporaries
 
                 //@Throws(Exception.constructor)
             
-    private: GeographicMapCellPosition* getLeftPosition(std::vector<BasicGeographicMap*> geographicMapInterfaceArray, AllBinaryLayer* layer);
+    private: GeographicMapCellPosition* getLeftPosition(JavaArray<BasicGeographicMap*> geographicMapInterfaceArray, AllBinaryLayer* layer);
+    private: //array parameters by reference: temporaries
 
                 //@Throws(Exception.constructor)
             
-    private: GeographicMapCellPosition* getRightPosition(std::vector<BasicGeographicMap*> geographicMapInterfaceArray, AllBinaryLayer* layer);
+    private: GeographicMapCellPosition* getRightPosition(JavaArray<BasicGeographicMap*> geographicMapInterfaceArray, AllBinaryLayer* layer);
+    private: //array parameters by reference: temporaries
 
                 //@Throws(Exception.constructor)
             
-    public: GeographicMapCellPosition* getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(std::vector<BasicGeographicMap*> geographicMapInterfaceArray, std::vector<GeographicMapCellType*> geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer, int32_t x, int32_t y);
+    public: virtual GeographicMapCellPosition* getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(JavaArray<BasicGeographicMap*> geographicMapInterfaceArray, JavaArray<GeographicMapCellType*> geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer, int32_t x, int32_t y);
+    public: //array parameters by reference: temporaries
 
                 //@Throws(Exception.constructor)
             
-    public: GeographicMapCellPosition* getGeographicMapCellPositionFromListIfNotSolidBlockOrOffMap(std::vector<BasicGeographicMap*> geographicMapInterfaceArray, std::vector<GeographicMapCellType*> geographicMapCellTypeArray, BasicArrayList* geographicMapCellPositionList, VelocityProperties* velocityProperties, AllBinaryLayer* layer);
+    public: virtual GeographicMapCellPosition* getGeographicMapCellPositionFromListIfNotSolidBlockOrOffMap(JavaArray<BasicGeographicMap*> geographicMapInterfaceArray, JavaArray<GeographicMapCellType*> geographicMapCellTypeArray, BasicArrayList* geographicMapCellPositionList, VelocityProperties* velocityProperties, AllBinaryLayer* layer);
+    public: //array parameters by reference: temporaries
 
                 //@Throws(Exception.constructor)
             
-    public: void moveAndLand(std::vector<BasicGeographicMap*> geographicMapInterfaceArray, std::vector<GeographicMapCellType*> geographicMapCellTypeArray, GeographicMapCellPosition* geographicMapCellPosition, VelocityProperties* velocityProperties, AllBinaryLayer* layer, int32_t x, int32_t y);
+    public: virtual void moveAndLand(JavaArray<BasicGeographicMap*> geographicMapInterfaceArray, JavaArray<GeographicMapCellType*> geographicMapCellTypeArray, GeographicMapCellPosition* geographicMapCellPosition, VelocityProperties* velocityProperties, AllBinaryLayer* layer, int32_t x, int32_t y);
+    public: //array parameters by reference: temporaries
 
                 //@Throws(Exception.constructor)
             
-    public: bool move(std::vector<BasicGeographicMap*> geographicMapInterfaceArray, std::vector<GeographicMapCellType*> geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer, int32_t x, int32_t y);
+    public: virtual bool move(JavaArray<BasicGeographicMap*> geographicMapInterfaceArray, JavaArray<GeographicMapCellType*> geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer, int32_t x, int32_t y);
+    public: //array parameters by reference: temporaries
 
                 //@Throws(Exception.constructor)
             
-    public: void left(std::vector<BasicGeographicMap*> geographicMapInterfaceArray, std::vector<GeographicMapCellType*> geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer);
+    public: virtual void left(JavaArray<BasicGeographicMap*> geographicMapInterfaceArray, JavaArray<GeographicMapCellType*> geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer);
+    public: //array parameters by reference: temporaries
 
                 //@Throws(Exception.constructor)
             
-    public: void right(std::vector<BasicGeographicMap*> geographicMapInterfaceArray, std::vector<GeographicMapCellType*> geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer);
+    public: virtual void right(JavaArray<BasicGeographicMap*> geographicMapInterfaceArray, JavaArray<GeographicMapCellType*> geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer);
+    public: //array parameters by reference: temporaries
+
+    private: void javaFields();
 
 
     public: using GeographicMapTopViewLayerBehavior::gravity;

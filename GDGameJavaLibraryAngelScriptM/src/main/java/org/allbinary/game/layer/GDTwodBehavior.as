@@ -43,7 +43,7 @@ class GDTwodBehavior : JObjectBase
     void updateRotation(GDGameLayer@ gameLayer, int64 timeDelta)
     {
         GDObject@ gdObject = gameLayer.gdObject;
-        float newPortion = (gdObject.rotationP * timeDelta / 1000.0f);
+        float newPortion = (gdObject.rotationP * float(timeDelta) / 1000.0f);
         this.rotationRemainder_GDTwodBehavior = this.rotationRemainder_GDTwodBehavior + newPortion;
         int16 angleAdjustment = int16(jdoubleToInt(this.rotationRemainder_GDTwodBehavior));
         if (int(angleAdjustment) != 0) {

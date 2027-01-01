@@ -30,61 +30,6 @@
         
         #include "org/allbinary/game/map/GDGeographicMap.h"
         
-#include <org/allbinary/game/layer/GDGameLayer.h>
-#include <org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h>
-#include <org/allbinary/game/map/GDGeographicMap.h>
-#include <org/allbinary/animation/compound/AutoCompoundRotationAnimation.h>
-#include <org/allbinary/animation/compound/CompoundRotationAnimation.h>
-#include <org/allbinary/animation/compound/SimultaneousCompoundRotationAnimation.h>
-#include <org/allbinary/animation/image/ImageBaseRotationAnimation.h>
-#include <org/allbinary/animation/image/ImageSegmentAnimation.h>
-#include <org/allbinary/animation/image/sprite/HackRotationSpriteIndexedAnimation.h>
-#include <org/allbinary/animation/special/TitleAnimation.h>
-#include <org/allbinary/animation/VectorBaseRotationAnimation.h>
-#include <org/allbinary/game/ag/ai/sequence/SequenceAI.h>
-#include <org/allbinary/game/layer/CollidableCompositeLayer.h>
-#include <org/allbinary/game/layer/PlacementAllBinaryJ2METiledLayer.h>
-#include <org/allbinary/animation/caption/CaptionIndexedAnimation.h>
-#include <org/allbinary/animation/compound/CompoundIndexedAnimation.h>
-#include <org/allbinary/animation/compound/ScrollBarAnimation.h>
-#include <org/allbinary/animation/compound/SimultaneousCompoundIndexedAnimation.h>
-#include <org/allbinary/animation/compound/SliderAnimation.h>
-#include <org/allbinary/animation/image/ImageAnimation.h>
-#include <org/allbinary/animation/image/ImageArrayAnimation.h>
-#include <org/allbinary/animation/image/sprite/SpriteIndexedAnimation.h>
-#include <org/allbinary/animation/image/TweenedImageAnimation.h>
-#include <org/allbinary/animation/RotationAnimation.h>
-#include <org/allbinary/animation/VectorAnimation.h>
-#include <org/allbinary/canvas/GameStatisticsFactory.h>
-#include <org/allbinary/game/ag/ai/DiveAndDirectionalTrackingAI.h>
-#include <org/allbinary/game/ag/ai/HorizontaRotationManeuverAI.h>
-#include <org/allbinary/game/combat/damage/AnimationDamageFloaters.h>
-#include <org/allbinary/game/combat/damage/PtsDamageFloaters.h>
-#include <org/allbinary/game/gd/resource/GDBombLaserretro003Sound.h>
-#include <org/allbinary/game/gd/resource/GDLaserretro004Sound.h>
-#include <org/allbinary/game/gd/resource/GDLowrandomSound.h>
-#include <org/allbinary/game/gd/resource/GDRetroExplosionShort07Sound.h>
-#include <org/allbinary/game/gd/resource/GDRetroExplosionShort08Sound.h>
-#include <org/allbinary/game/gd/resource/GDRetroExplosionShort10Sound.h>
-#include <org/allbinary/game/gd/resource/GDTwotone2Sound.h>
-#include <org/allbinary/game/layer/AllBinaryJ2METiledLayer.h>
-#include <org/allbinary/graphics/displayable/MyCanvas.h>
-#include <org/allbinary/util/ImmutableBasicArrayList.h>
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/game/input/event/DownGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/DownKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/UpKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/GameKey.h>
-#include <org/allbinary/game/input/J2MEGameKey.h>
-#include <org/allbinary/game/input/PCGameKey.h>
-#include <org/allbinary/game/score/RecordStoreHighScores.h>
-#include <org/allbinary/graphics/CellPosition.h>
-#include <org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingletonDebug.h>
-#include <org/allbinary/layer/AllBinaryLayer.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
-#include <org/allbinary/media/audio/PCClipWavPlayer.h>
-#include <org/allbinary/media/graphics/geography/map/BasicGeographicMap.h>
 
             #include <vector>
         
@@ -170,7 +115,7 @@
 #include <org/allbinary/util/BasicArrayListD.h>
 
       
-#include <org/mapeditor/core/Animation.h>
+#include <org/mapeditor/core/TiledAnimation.h>
 
       
 #include <org/mapeditor/core/Frame.h>
@@ -213,32 +158,41 @@
 #endif
 
 
-GDGeographicMap::GDGeographicMap(AllBinaryTiledLayerFactoryInterface* tiledLayerFactoryInterface, TileLayer* tileLayer, std::vector<int32_t> cellTypeIdToGeographicMapCellType, TiledMap* map, Image* tileSetImage, GeographicMapCellTypeFactory* geographicMapCellTypeFactory, BasicColor* foregroundColor, BasicColor* backgroundColor, BasicColor* debugColor, CustomMapGeneratorBaseFactory* customMapGeneratorBaseFactory) : RaceTrackGeographicMap(new RaceTrackInfo(SmallIntegerSingletonFactory::getInstance()->getAt(tileLayer->getId()), JavaString::valueOf(SmallIntegerSingletonFactory::getInstance()->getAt(tileLayer->getId())), new RaceTrackFrictionProperties(int32_t(0), int32_t(0)), foregroundColor, backgroundColor, int32_t(0), int32_t(0), int32_t(0)), new RaceTrackData(SmallIntegerSingletonFactory::getInstance()->getAt(int32_t(0)), map->getTileWidth(), map->getTileHeight(), map->getTileWidth() /4, map->getTileHeight() /4, cellTypeIdToGeographicMapCellType, tileLayer->getMapArray()), tiledLayerFactoryInterface, new SimpleGeographicMapCellPositionFactory(), new GeographicMapCellPositionBaseFactory(), geographicMapCellTypeFactory, customMapGeneratorBaseFactory){
+GDGeographicMap::GDGeographicMap(JavaBlank javaBlank) : RaceTrackGeographicMap(javaBlank) {
+            (void) javaBlank;
+        }
 
-                        //super/this constructor call is in the constructor initializer list.
-                        
+        
+GDGeographicMap::GDGeographicMap(AllBinaryTiledLayerFactoryInterface* tiledLayerFactoryInterface, TileLayer* tileLayer, JavaArray<int32_t> cellTypeIdToGeographicMapCellType, TiledMap* map, Image* tileSetImage, GeographicMapCellTypeFactory* geographicMapCellTypeFactory, BasicColor* foregroundColor, BasicColor* backgroundColor, BasicColor* debugColor, CustomMapGeneratorBaseFactory* customMapGeneratorBaseFactory) : GDGeographicMap(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct(tiledLayerFactoryInterface, tileLayer, cellTypeIdToGeographicMapCellType, map, tileSetImage, geographicMapCellTypeFactory, foregroundColor, backgroundColor, debugColor, customMapGeneratorBaseFactory));
+        }
+        
+auto GDGeographicMap::javaConstruct(AllBinaryTiledLayerFactoryInterface* tiledLayerFactoryInterface, TileLayer* tileLayer, JavaArray<int32_t> cellTypeIdToGeographicMapCellType, TiledMap* map, Image* tileSetImage, GeographicMapCellTypeFactory* geographicMapCellTypeFactory, BasicColor* foregroundColor, BasicColor* backgroundColor, BasicColor* debugColor, CustomMapGeneratorBaseFactory* customMapGeneratorBaseFactory) -> void
+            {
+        (JavaTemps(), JavaSuper<RaceTrackGeographicMap>{this, JavaTemps().keep(JavaNew<RaceTrackInfo>{JavaTemps().keep(javaHere(JavaTemps().keep(SmallIntegerSingletonFactory::getInstance()))->getAt(JavaTemps().keep(javaHere(tileLayer)->getId()))), JavaTemps().keep(JavaString::valueOf(JavaTemps().keep(javaHere(JavaTemps().keep(SmallIntegerSingletonFactory::getInstance()))->getAt(JavaTemps().keep(javaHere(tileLayer)->getId()))))), JavaTemps().keep(JavaNew<RaceTrackFrictionProperties>(javaOrdered(int32_t(0)), int32_t(0)).get()),javaOrdered( foregroundColor),javaOrdered( backgroundColor),javaOrdered( int32_t(0)),javaOrdered( int32_t(0)), int32_t(0)}.get()), JavaTemps().keep(JavaNew<RaceTrackData>(JavaTemps().keep(javaHere(JavaTemps().keep(SmallIntegerSingletonFactory::getInstance()))->getAt(int32_t(0))), JavaTemps().keep(javaHere(map)->getTileWidth()), JavaTemps().keep(javaHere(map)->getTileHeight()), JavaTemps().keep(javaHere(map)->getTileWidth() /4), JavaTemps().keep(javaHere(map)->getTileHeight() /4),javaOrdered( cellTypeIdToGeographicMapCellType), JavaTemps().keep(javaHere(tileLayer)->getMapArray())).get()),javaOrdered( tiledLayerFactoryInterface), JavaTemps().keep(JavaNew<SimpleGeographicMapCellPositionFactory>().get()), JavaTemps().keep(JavaNew<GeographicMapCellPositionBaseFactory>().get()), geographicMapCellTypeFactory, customMapGeneratorBaseFactory});
+
 
                             //For kotlin this is before the body of the constructor.
                     
 this->map= map;
     
 
-    BasicArrayList* tileList = new BasicArrayListD();;
+    JavaFin<BasicArrayList*> tileList = (JavaTemps(), javaFresh(JavaNew<BasicArrayListD>().get()));;
     
-this->createAnimationTiles(tileList);
+(JavaTemps(), this->createAnimationTiles(javaRaw(tileList)));
     
 
-    int32_t size = tileList->size();;
+    int32_t size = (JavaTemps(), javaHere(tileList)->size());;
     
-this->animationTileIndexArray= std::vector<int32_t>(size);
+(JavaTemps(), this->animationTileIndexArray= javaFresh(JavaArray<int32_t>(size)));
     
-this->startTimeFrameArray= std::vector<int64_t>(size);
+(JavaTemps(), this->startTimeFrameArray= javaFresh(JavaArray<int64_t>(size)));
     
-this->currentFrameArray= std::vector<int32_t>(size);
+(JavaTemps(), this->currentFrameArray= javaFresh(JavaArray<int32_t>(size)));
     
-this->animationArray= std::vector<Animation*>(size);
+(JavaTemps(), this->animationArray= javaFresh(JavaArray<TiledAnimation*>(size)));
     
-this->setAnimations(tileList);
+(JavaTemps(), this->setAnimations(javaRaw(tileList)));
     
 }
 
@@ -256,23 +210,23 @@ this->setAnimations(tileList);
 
     auto GDGeographicMap::createAnimationTiles(BasicArrayList* tileList) -> void{
 
-    BasicArrayList* tileSetList = this->map->getTileSets();;
+    JavaFin<BasicArrayList*> tileSetList = (JavaTemps(), javaFresh(javaHere(this->map)->getTileSets()));;
     
 
-    int32_t size = tileSetList->size();;
+    int32_t size = (JavaTemps(), tileSetList->size());;
     
 
                         if(size > 0)
                         
                                     {
                                     
-    TileSet* tileSet;;
+    JavaVar<TileSet*> tileSet;;
     
 
-    Tile* tile;;
+    JavaVar<Tile*> tile;;
     
 
-    Animation* animation;;
+    JavaVar<TiledAnimation*> animation;;
     
 
     int32_t tileCount= 0;;
@@ -284,9 +238,9 @@ this->setAnimations(tileList);
                         for (
     int32_t index = 0;index < size; index++)
         {
-tileSet= dynamic_cast<TileSet*>(tileSetList->get(index));
+(JavaTemps(), tileSet= javaFresh(javaCast<TileSet*>(JavaTemps().keep(tileSetList->get(index)))));
     
-tileCount= tileSet->getTilecount();
+(JavaTemps(), tileCount= tileSet->getTilecount());
     
 
 
@@ -295,15 +249,15 @@ tileCount= tileSet->getTilecount();
                         for (
     int32_t index2 = 0;index2 < tileCount; index2++)
         {
-tile= tileSet->getTile(index2);
+(JavaTemps(), tile= javaFresh(tileSet->getTile(index2)));
     
-animation= tile->getAnimation();
+(JavaTemps(), animation= javaFresh(tile->getAnimation()));
     
 
-                        if((dynamic_cast<const void*>(animation) != dynamic_cast<const void*>(Animation::NULL_ANIMATION)))
+                        if((JavaTemps(), (dynamic_cast<const void*>(javaRaw(animation)) != dynamic_cast<const void*>(javaRaw(TiledAnimation::NULL_ANIMATION)))))
                         
                                     {
-                                    ([](auto* receiver, auto&&... values) -> decltype(receiver->add(values...)) { if (auto* widget = dynamic_cast<ImmutableBasicArrayList*>(receiver)) return widget->ImmutableBasicArrayList::add(values...); return receiver->add(values...); }(tileList, tile));;
+                                    (JavaTemps(), javaHere(tileList)->add(javaRaw(tile)));
     
 
                                     }
@@ -320,13 +274,13 @@ animation= tile->getAnimation();
 
     auto GDGeographicMap::setAnimations(BasicArrayList* tileList) -> void{
 
-    Features* features = Features::getInstance();;
+    JavaFin<Features*> features = (JavaTemps(), javaFresh(Features::getInstance()));;
     
 
-    OpenGLFeatureFactory* openGLFeatureFactory = OpenGLFeatureFactory::getInstance();;
+    JavaFin<OpenGLFeatureFactory*> openGLFeatureFactory = (JavaTemps(), javaFresh(OpenGLFeatureFactory::getInstance()));;
     
 
-                        if(features->isFeature(openGLFeatureFactory->OPENGL_2D_AND_3D) || features->isFeature(openGLFeatureFactory->OPENGL_3D))
+                        if((JavaTemps(), features->isFeature(JavaTemps().keep(openGLFeatureFactory->OPENGL_2D_AND_3D)) || features->isFeature(JavaTemps().keep(openGLFeatureFactory->OPENGL_3D))))
                         
                                     {
                                     
@@ -340,7 +294,7 @@ animation= tile->getAnimation();
                                     }
                                 
 
-    int32_t size = tileList->size();;
+    int32_t size = (JavaTemps(), javaHere(tileList)->size());;
     
 
     int32_t animationTileIndex= 0;;
@@ -349,16 +303,16 @@ animation= tile->getAnimation();
     std::string CREATING_ANIMATION_TILE = "Creating AnimationTile: ";;
     
 
-    Tile* tile;;
+    JavaVar<Tile*> tile;;
     
 
-    Animation* animation;;
+    JavaVar<TiledAnimation*> animation;;
     
 
-    AllBinaryJ2METiledLayer* allBinaryJ2METiledLayer = dynamic_cast<AllBinaryJ2METiledLayer*>(this->getAllBinaryTiledLayer());;
+    JavaFin<AllBinaryJ2METiledLayer*> allBinaryJ2METiledLayer = (JavaTemps(), javaFresh(javaCast<AllBinaryJ2METiledLayer*>(JavaTemps().keep(this->getAllBinaryTiledLayer()))));;
     
 
-    TiledLayer* tiledLayer = allBinaryJ2METiledLayer->getTiledLayer();;
+    JavaFin<TiledLayer*> tiledLayer = (JavaTemps(), javaFresh(allBinaryJ2METiledLayer->getTiledLayer()));;
     
 
 
@@ -367,17 +321,17 @@ animation= tile->getAnimation();
                         for (
     int32_t index = 0;index < size; index++)
         {
-tile= dynamic_cast<Tile*>(tileList->get(index));
+(JavaTemps(), tile= javaFresh(javaCast<Tile*>(JavaTemps().keep(javaHere(tileList)->get(index)))));
     
-animationTileIndex= tiledLayer->createAnimatedTile(tile->getId());
+(JavaTemps(), animationTileIndex= tiledLayer->createAnimatedTile(JavaTemps().keep(tile->getId())));
     
-this->logUtil->putF(JavaString::valueOf(CREATING_ANIMATION_TILE) +JavaString::valueOf(animationTileIndex), this, this->commonStrings->PROCESS);
+(JavaTemps(), javaHere(this->logUtil)->putF(JavaTemps().keep(JavaString::valueOf(CREATING_ANIMATION_TILE) +JavaString::valueOf(animationTileIndex)), this, JavaTemps().keep(javaHere(this->commonStrings)->PROCESS)));
     
-this->animationArray[index]= animation= tile->getAnimation();
+(JavaTemps(), this->animationArray[index]= javaFresh(animation= tile->getAnimation()));
     
-this->animationTileIndexArray[index]= animationTileIndex;
+(JavaTemps(), this->animationTileIndexArray[index]= animationTileIndex);
     
-allBinaryJ2METiledLayer->updateCells((dynamic_cast<TileLayer*>(this->map->getLayer(int32_t(0))))->getMapArray(), (dynamic_cast<Frame*>(animation->getFrame()->get(int32_t(0))))->getTileid(), animationTileIndex);
+(JavaTemps(), allBinaryJ2METiledLayer->updateCells(JavaTemps().keep(javaHere(JavaTemps().keep((javaCast<TileLayer*>(JavaTemps().keep(javaHere(this->map)->getLayer(int32_t(0)))))))->getMapArray()), JavaTemps().keep(javaHere(JavaTemps().keep((javaCast<Frame*>(JavaTemps().keep(javaHere(JavaTemps().keep(animation->getFrame()))->get(int32_t(0)))))))->getTileid()), animationTileIndex));
     
 }
 
@@ -386,13 +340,13 @@ allBinaryJ2METiledLayer->updateCells((dynamic_cast<TileLayer*>(this->map->getLay
 
     auto GDGeographicMap::update() -> void{
 
-    Features* features = Features::getInstance();;
+    JavaFin<Features*> features = (JavaTemps(), javaFresh(Features::getInstance()));;
     
 
-    OpenGLFeatureFactory* openGLFeatureFactory = OpenGLFeatureFactory::getInstance();;
+    JavaFin<OpenGLFeatureFactory*> openGLFeatureFactory = (JavaTemps(), javaFresh(OpenGLFeatureFactory::getInstance()));;
     
 
-                        if(features->isFeature(openGLFeatureFactory->OPENGL_2D_AND_3D) || features->isFeature(openGLFeatureFactory->OPENGL_3D))
+                        if((JavaTemps(), features->isFeature(JavaTemps().keep(openGLFeatureFactory->OPENGL_2D_AND_3D)) || features->isFeature(JavaTemps().keep(openGLFeatureFactory->OPENGL_3D))))
                         
                                     {
                                     
@@ -406,19 +360,19 @@ allBinaryJ2METiledLayer->updateCells((dynamic_cast<TileLayer*>(this->map->getLay
                                     }
                                 
 
-    int64_t startTime = GameTickTimeDelayHelperFactory::getInstance()->startTime;;
+    int64_t startTime = (JavaTemps(), javaHere(JavaTemps().keep(GameTickTimeDelayHelperFactory::getInstance()))->startTime);;
     
 
-    int32_t size = static_cast<int32_t>(this->animationArray.size());;
+    int32_t size = (JavaTemps(), this->animationArray.javaLength());;
     
 
-    Animation* animation;;
+    JavaVar<TiledAnimation*> animation;;
     
 
-    Frame* frame;;
+    JavaVar<Frame*> frame;;
     
 
-    TiledLayer* tiledLayer = (dynamic_cast<AllBinaryJ2METiledLayer*>(this->getAllBinaryTiledLayer()))->getTiledLayer();;
+    JavaFin<TiledLayer*> tiledLayer = (JavaTemps(), javaFresh(javaHere(JavaTemps().keep((javaCast<AllBinaryJ2METiledLayer*>(JavaTemps().keep(this->getAllBinaryTiledLayer())))))->getTiledLayer()));;
     
 
 
@@ -427,29 +381,29 @@ allBinaryJ2METiledLayer->updateCells((dynamic_cast<TileLayer*>(this->map->getLay
                         for (
     int32_t index = 0;index < size; index++)
         {
-animation= dynamic_cast<Animation*>(this->animationArray[index]);
+(JavaTemps(), animation= javaFresh(javaCast<TiledAnimation*>(JavaTemps().keep(this->animationArray[index]))));
     
-frame= dynamic_cast<Frame*>(animation->getFrame()->get(this->currentFrameArray[index]));
-    
-
-                        if(startTime -this->startTimeFrameArray[index] > frame->getDuration())
-                        
-                                    {
-                                    this->startTimeFrameArray[index]= startTime;
-    
-tiledLayer->setAnimatedTile(this->animationTileIndexArray[index], frame->getTileid());
+(JavaTemps(), frame= javaFresh(javaCast<Frame*>(JavaTemps().keep(javaHere(JavaTemps().keep(animation->getFrame()))->get(JavaTemps().keep(this->currentFrameArray[index]))))));
     
 
-                        if(this->currentFrameArray[index] +1 < animation->getFrame()->size())
+                        if((JavaTemps(), startTime -this->startTimeFrameArray[index] > frame->getDuration()))
                         
                                     {
-                                    this->currentFrameArray[index]++;
+                                    (JavaTemps(), this->startTimeFrameArray[index]= startTime);
+    
+(JavaTemps(), tiledLayer->setAnimatedTile(JavaTemps().keep(this->animationTileIndexArray[index]), JavaTemps().keep(frame->getTileid())));
+    
+
+                        if((JavaTemps(), this->currentFrameArray[index] +1 < javaHere(JavaTemps().keep(animation->getFrame()))->size()))
+                        
+                                    {
+                                    (JavaTemps(), this->currentFrameArray[index]++);
     
 
                                     }
                                 
                         else {
-                            this->currentFrameArray[index]= 0;
+                            (JavaTemps(), this->currentFrameArray[index]= 0);
     
 
                         }
@@ -464,15 +418,15 @@ tiledLayer->setAnimatedTile(this->animationTileIndexArray[index], frame->getTile
 
     auto GDGeographicMap::reset() -> void{
 
-    AllBinaryTiledLayer* allBinaryTiledLayer = this->getAllBinaryTiledLayer();;
+    JavaFin<AllBinaryTiledLayer*> allBinaryTiledLayer = (JavaTemps(), javaFresh(this->getAllBinaryTiledLayer()));;
     
 
-    int32_t lastHeight = GameTickDisplayInfoSingleton::getInstance()->getLastHeight();;
+    int32_t lastHeight = (JavaTemps(), javaHere(JavaTemps().keep(GameTickDisplayInfoSingleton::getInstance()))->getLastHeight());;
     
 
-    int32_t y =  -lastHeight +allBinaryTiledLayer->getHeight();;
+    int32_t y =  (JavaTemps(), -lastHeight +allBinaryTiledLayer->getHeight());;
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->setPosition(values...)) { if (auto* widget = dynamic_cast<PlacementAllBinaryJ2METiledLayer*>(receiver)) return widget->PlacementAllBinaryJ2METiledLayer::setPosition(values...); if (auto* widget = dynamic_cast<AllBinaryJ2METiledLayer*>(receiver)) return widget->AllBinaryJ2METiledLayer::setPosition(values...); return receiver->setPosition(values...); }(allBinaryTiledLayer, int32_t(0),  -y, allBinaryTiledLayer->getZP()));;
+(JavaTemps(), allBinaryTiledLayer->setPosition(int32_t(0),  -y, JavaTemps().keep(allBinaryTiledLayer->getZP())));
     
 }
 
@@ -481,7 +435,7 @@ tiledLayer->setAnimatedTile(this->animationTileIndexArray[index], frame->getTile
             
     auto GDGeographicMap::getCellPositionAtXY(int32_t x, int32_t y) -> GeographicMapCellPosition*{
 
-    AllBinaryTiledLayer* allBinaryTiledLayer = this->getAllBinaryTiledLayer();;
+    JavaFin<AllBinaryTiledLayer*> allBinaryTiledLayer = (JavaTemps(), javaFresh(this->getAllBinaryTiledLayer()));;
     
 
 
@@ -489,13 +443,13 @@ tiledLayer->setAnimatedTile(this->animationTileIndexArray[index], frame->getTile
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return RaceTrackGeographicMap::getCellPositionAtXY(x +allBinaryTiledLayer->getXP(), y +allBinaryTiledLayer->getYP());;
+                        return JavaTemps().keep(RaceTrackGeographicMap::getCellPositionAtXY(JavaTemps().keep(x +allBinaryTiledLayer->getXP()), JavaTemps().keep(y +allBinaryTiledLayer->getYP())));;
 }
 
 
     auto GDGeographicMap::getCellPositionAtXYNoThrow(int32_t x, int32_t y) -> GeographicMapCellPosition*{
 
-    AllBinaryTiledLayer* allBinaryTiledLayer = this->getAllBinaryTiledLayer();;
+    JavaFin<AllBinaryTiledLayer*> allBinaryTiledLayer = (JavaTemps(), javaFresh(this->getAllBinaryTiledLayer()));;
     
 
 
@@ -503,7 +457,7 @@ tiledLayer->setAnimatedTile(this->animationTileIndexArray[index], frame->getTile
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return RaceTrackGeographicMap::getCellPositionAtXYNoThrow(x +allBinaryTiledLayer->getXP(), y +allBinaryTiledLayer->getYP());;
+                        return JavaTemps().keep(RaceTrackGeographicMap::getCellPositionAtXYNoThrow(JavaTemps().keep(x +allBinaryTiledLayer->getXP()), JavaTemps().keep(y +allBinaryTiledLayer->getYP())));;
 }
 
 

@@ -34,10 +34,13 @@ typedef struct BaseOffsetBehavior BaseOffsetBehavior;
 struct BaseOffsetBehavior {
     char unused;
 };
+extern const JavaRefs BaseOffsetBehavior_refs;
 
 
 BaseOffsetBehavior* BaseOffsetBehavior_new(void);
 void BaseOffsetBehavior_init(BaseOffsetBehavior* this);
+#define BaseOffsetBehavior_new0 BaseOffsetBehavior_new
+#define BaseOffsetBehavior_init0 BaseOffsetBehavior_init
 
 BaseOffsetBehavior* BaseOffsetBehavior_getInstance(void);
 

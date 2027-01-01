@@ -47,6 +47,7 @@ struct ScrollBarAnimation {
     int32_t value;
     bool hasFocus;
 };
+extern const JavaRefs ScrollBarAnimation_refs;
 
 
 ScrollBarAnimation* ScrollBarAnimation_new(IndexedAnimation** animationInterfaceArray, int32_t width, int32_t height, AnimationBehavior* animationBehavior);

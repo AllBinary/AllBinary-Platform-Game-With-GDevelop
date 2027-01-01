@@ -146,6 +146,7 @@
 #endif
 
 
+JAVA_REFS_OF(GDGeographicMap, &RaceTrackGeographicMap_refs, JAVA_FIELD_OFFSET(GDGeographicMap, map), JAVA_FIELD_OFFSET(GDGeographicMap, animationTileIndexArray), JAVA_FIELD_OFFSET(GDGeographicMap, startTimeFrameArray), JAVA_FIELD_OFFSET(GDGeographicMap, currentFrameArray), JAVA_FIELD_OFFSET(GDGeographicMap, animationArray), -1);
 
 
 
@@ -154,22 +155,24 @@
 
 
 
+
+
+static void GDGeographicMap_staticInitBody(void) {
+    RaceTrackGeographicMap_staticInit();
+}
 
 void GDGeographicMap_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.game.map.GDGeographicMap", GDGeographicMap_staticInitBody);
 }
 
 void GDGeographicMap_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("GDGeographicMap", "RaceTrackGeographicMap");
+    java_register_class_name("GDGeographicMap", "org.allbinary.game.map.GDGeographicMap");
     java_register_method("GDGeographicMap", "getMap", (void*) GDGeographicMap_getMap);
     java_register_method("GDGeographicMap", "getMap()", (void*) GDGeographicMap_getMap);
     java_register_method("GDGeographicMap", "getMap@1", (void*) GDGeographicMap_getMap);
@@ -191,6 +194,7 @@ void GDGeographicMap_register(void) {
     java_register_method("GDGeographicMap", "getCellPositionAtXYNoThrow", (void*) GDGeographicMap_getCellPositionAtXYNoThrow);
     java_register_method("GDGeographicMap", "getCellPositionAtXYNoThrow(int|int|)", (void*) GDGeographicMap_getCellPositionAtXYNoThrow);
     java_register_method("GDGeographicMap", "getCellPositionAtXYNoThrow@3", (void*) GDGeographicMap_getCellPositionAtXYNoThrow);
+    registered = true;
 }
 
 static void GDGeographicMap_initFields(GDGeographicMap* this) {
@@ -205,47 +209,47 @@ static void GDGeographicMap_initFields(GDGeographicMap* this) {
 void GDGeographicMap_init(GDGeographicMap* this, AllBinaryTiledLayerFactoryInterface* tiledLayerFactoryInterface, TileLayer* tileLayer, int32_t* cellTypeIdToGeographicMapCellType, TiledMap* map, Image* tileSetImage, GeographicMapCellTypeFactory* geographicMapCellTypeFactory, BasicColor* foregroundColor, BasicColor* backgroundColor, BasicColor* debugColor, CustomMapGeneratorBaseFactory* customMapGeneratorBaseFactory) {
     GDGeographicMap_register();
     GDGeographicMap_staticInit();
-        RaceTrackGeographicMap_init(&this->base, RaceTrackInfo_new(({ void* c23_receiver = (void*) (SmallIntegerSingletonFactory_getInstance()); ((typeof(&SmallIntegerSingletonFactory_getAt)) java_virtual_method(c23_receiver, "getAt", "getAt(int|)", (void*) &SmallIntegerSingletonFactory_getAt))(c23_receiver, ({ void* c23_receiver = (void*) (tileLayer); ((typeof(&LayerData_getId)) java_virtual_method(c23_receiver, "getId", "getId()", (void*) &LayerData_getId))(c23_receiver); })); }), java_string_of(({ void* c23_receiver = (void*) (SmallIntegerSingletonFactory_getInstance()); ((typeof(&SmallIntegerSingletonFactory_getAt)) java_virtual_method(c23_receiver, "getAt", "getAt(int|)", (void*) &SmallIntegerSingletonFactory_getAt))(c23_receiver, ({ void* c23_receiver = (void*) (tileLayer); ((typeof(&LayerData_getId)) java_virtual_method(c23_receiver, "getId", "getId()", (void*) &LayerData_getId))(c23_receiver); })); })), RaceTrackFrictionProperties_new(0, 0), foregroundColor, backgroundColor, 0, 0, 0), RaceTrackData_new(({ void* c23_receiver = (void*) (SmallIntegerSingletonFactory_getInstance()); ((typeof(&SmallIntegerSingletonFactory_getAt)) java_virtual_method(c23_receiver, "getAt", "getAt(int|)", (void*) &SmallIntegerSingletonFactory_getAt))(c23_receiver, 0); }), ({ void* c23_receiver = (void*) (map); ((typeof(&MapData_getTileWidth)) java_virtual_method(c23_receiver, "getTileWidth", "getTileWidth()", (void*) &MapData_getTileWidth))(c23_receiver); }), ({ void* c23_receiver = (void*) (map); ((typeof(&MapData_getTileHeight)) java_virtual_method(c23_receiver, "getTileHeight", "getTileHeight()", (void*) &MapData_getTileHeight))(c23_receiver); }), ({ void* c23_receiver = (void*) (map); ((typeof(&MapData_getTileWidth)) java_virtual_method(c23_receiver, "getTileWidth", "getTileWidth()", (void*) &MapData_getTileWidth))(c23_receiver); }) / 4, ({ void* c23_receiver = (void*) (map); ((typeof(&MapData_getTileHeight)) java_virtual_method(c23_receiver, "getTileHeight", "getTileHeight()", (void*) &MapData_getTileHeight))(c23_receiver); }) / 4, cellTypeIdToGeographicMapCellType, ({ void* c23_receiver = (void*) (tileLayer); ((typeof(&TileLayer_getMapArray)) java_virtual_method(c23_receiver, "getMapArray", "getMapArray()", (void*) &TileLayer_getMapArray))(c23_receiver); })), tiledLayerFactoryInterface, SimpleGeographicMapCellPositionFactory_new(), GeographicMapCellPositionBaseFactory_new(), geographicMapCellTypeFactory, customMapGeneratorBaseFactory);
+        J_S(({ auto jo1 = J_X(J_X(({ RaceTrackInfo_staticInit(); auto jo4 = J_X(J_X(({ auto jo6 = J_X(J_X(SmallIntegerSingletonFactory_getInstance())); ({ void* c23_receiver = (void*) (jo6); ((typeof(&SmallIntegerSingletonFactory_getAt)) java_virtual_method(c23_receiver, "getAt", "getAt(int|)", (void*) &SmallIntegerSingletonFactory_getAt))(c23_receiver, J_X(({ void* c23_receiver = (void*) (tileLayer); ((typeof(&LayerData_getId)) java_virtual_method(c23_receiver, "getId", "getId()", (void*) &LayerData_getId))(c23_receiver); }))); }); }))); auto jo5 = J_X(J_X(java_to_string(J_X(({ auto jo7 = J_X(J_X(SmallIntegerSingletonFactory_getInstance())); ({ void* c23_receiver = (void*) (jo7); ((typeof(&SmallIntegerSingletonFactory_getAt)) java_virtual_method(c23_receiver, "getAt", "getAt(int|)", (void*) &SmallIntegerSingletonFactory_getAt))(c23_receiver, J_X(({ void* c23_receiver = (void*) (tileLayer); ((typeof(&LayerData_getId)) java_virtual_method(c23_receiver, "getId", "getId()", (void*) &LayerData_getId))(c23_receiver); }))); }); }))))); RaceTrackInfo_new(jo4, jo5, J_X(RaceTrackFrictionProperties_new(0, 0)), foregroundColor, backgroundColor, 0, 0, 0); }))); auto jo2 = J_X(J_X(({ RaceTrackData_staticInit(); auto jo8 = J_X(J_X(({ void* c23_receiver = (void*) (J_X(SmallIntegerSingletonFactory_getInstance())); ((typeof(&SmallIntegerSingletonFactory_getAt)) java_virtual_method(c23_receiver, "getAt", "getAt(int|)", (void*) &SmallIntegerSingletonFactory_getAt))(c23_receiver, 0); }))); RaceTrackData_new(jo8, J_X(({ void* c23_receiver = (void*) (map); ((typeof(&MapData_getTileWidth)) java_virtual_method(c23_receiver, "getTileWidth", "getTileWidth()", (void*) &MapData_getTileWidth))(c23_receiver); })), J_X(({ void* c23_receiver = (void*) (map); ((typeof(&MapData_getTileHeight)) java_virtual_method(c23_receiver, "getTileHeight", "getTileHeight()", (void*) &MapData_getTileHeight))(c23_receiver); })), J_X(J_X(({ void* c23_receiver = (void*) (map); ((typeof(&MapData_getTileWidth)) java_virtual_method(c23_receiver, "getTileWidth", "getTileWidth()", (void*) &MapData_getTileWidth))(c23_receiver); })) / 4), J_X(J_X(({ void* c23_receiver = (void*) (map); ((typeof(&MapData_getTileHeight)) java_virtual_method(c23_receiver, "getTileHeight", "getTileHeight()", (void*) &MapData_getTileHeight))(c23_receiver); })) / 4), cellTypeIdToGeographicMapCellType, J_X(({ void* c23_receiver = (void*) (tileLayer); ((typeof(&TileLayer_getMapArray)) java_virtual_method(c23_receiver, "getMapArray", "getMapArray()", (void*) &TileLayer_getMapArray))(c23_receiver); }))); }))); auto jo3 = J_X(J_X(SimpleGeographicMapCellPositionFactory_new())); RaceTrackGeographicMap_init(&this->base, jo1, jo2, tiledLayerFactoryInterface, jo3, J_X(GeographicMapCellPositionBaseFactory_new()), geographicMapCellTypeFactory, customMapGeneratorBaseFactory); }));
         GDGeographicMap_initFields(this);
-        this->map = map;
-        BasicArrayList* tileList = BasicArrayListD_new();
-        ((typeof(&GDGeographicMap_createAnimationTiles)) java_virtual_method(this, "createAnimationTiles", "createAnimationTiles(BasicArrayList|)", (void*) &GDGeographicMap_createAnimationTiles))(this, tileList);
-        int32_t size = ({ void* c23_receiver = (void*) (tileList); ((typeof(&BasicArrayList_size)) java_virtual_method(c23_receiver, "size", "size()", (void*) &BasicArrayList_size))(c23_receiver); });
-        this->animationTileIndexArray = ((int32_t*) java_array_new(sizeof(int32_t), size));
-        this->startTimeFrameArray = ((int64_t*) java_array_new(sizeof(int64_t), size));
-        this->currentFrameArray = ((int32_t*) java_array_new(sizeof(int32_t), size));
-        this->animationArray = ((Animation**) java_array_new(sizeof(Animation*), size));
-        ((typeof(&GDGeographicMap_setAnimations)) java_virtual_method(this, "setAnimations", "setAnimations(BasicArrayList|)", (void*) &GDGeographicMap_setAnimations))(this, tileList);
+        J_S(J_SET(this->map, map));
+        J_VAR(BasicArrayList*, tileList, J_X(BasicArrayListD_new()));
+        J_S(((typeof(&GDGeographicMap_createAnimationTiles)) java_virtual_method(this, "createAnimationTiles", "createAnimationTiles(BasicArrayList|)", (void*) &GDGeographicMap_createAnimationTiles))(this, tileList));
+        int32_t size = J_X(J_X(({ void* c23_receiver = (void*) (tileList); ((typeof(&BasicArrayList_size)) java_virtual_method(c23_receiver, "size", "size()", (void*) &BasicArrayList_size))(c23_receiver); })));
+        J_S(J_SET(this->animationTileIndexArray, J_X(JAVA_ARRAY_NEW(int32_t, size))));
+        J_S(J_SET(this->startTimeFrameArray, J_X(JAVA_ARRAY_NEW(int64_t, size))));
+        J_S(J_SET(this->currentFrameArray, J_X(JAVA_ARRAY_NEW(int32_t, size))));
+        J_S(J_SET(this->animationArray, J_X(JAVA_ARRAY_NEW(Animation*, size))));
+        J_S(((typeof(&GDGeographicMap_setAnimations)) java_virtual_method(this, "setAnimations", "setAnimations(BasicArrayList|)", (void*) &GDGeographicMap_setAnimations))(this, tileList));
 }
 
 GDGeographicMap* GDGeographicMap_new(AllBinaryTiledLayerFactoryInterface* tiledLayerFactoryInterface, TileLayer* tileLayer, int32_t* cellTypeIdToGeographicMapCellType, TiledMap* map, Image* tileSetImage, GeographicMapCellTypeFactory* geographicMapCellTypeFactory, BasicColor* foregroundColor, BasicColor* backgroundColor, BasicColor* debugColor, CustomMapGeneratorBaseFactory* customMapGeneratorBaseFactory) {
-    GDGeographicMap* this = java_object_alloc(sizeof(GDGeographicMap), "GDGeographicMap");
+    GDGeographicMap* this = JAVA_NEW(GDGeographicMap);
     GDGeographicMap_init(this, tiledLayerFactoryInterface, tileLayer, cellTypeIdToGeographicMapCellType, map, tileSetImage, geographicMapCellTypeFactory, foregroundColor, backgroundColor, debugColor, customMapGeneratorBaseFactory);
     return this;
 }
 
 
 TiledMap* GDGeographicMap_getMap(GDGeographicMap* this) {
-        return this->map;
+        return J_X(J_F(this->map));
 }
 
 
 void GDGeographicMap_createAnimationTiles(GDGeographicMap* this, BasicArrayList* tileList) {
-        BasicArrayList* tileSetList = ({ void* c23_receiver = (void*) (this->map); ((typeof(&MapData_getTileSets)) java_virtual_method(c23_receiver, "getTileSets", "getTileSets()", (void*) &MapData_getTileSets))(c23_receiver); });
-        int32_t size = ({ void* c23_receiver = (void*) (tileSetList); ((typeof(&BasicArrayList_size)) java_virtual_method(c23_receiver, "size", "size()", (void*) &BasicArrayList_size))(c23_receiver); });
+        J_VAR(BasicArrayList*, tileSetList, J_X(({ void* c23_receiver = (void*) (J_F(this->map)); ((typeof(&MapData_getTileSets)) java_virtual_method(c23_receiver, "getTileSets", "getTileSets()", (void*) &MapData_getTileSets))(c23_receiver); })));
+        int32_t size = J_X(J_X(({ void* c23_receiver = (void*) (tileSetList); ((typeof(&BasicArrayList_size)) java_virtual_method(c23_receiver, "size", "size()", (void*) &BasicArrayList_size))(c23_receiver); })));
         if (size > 0) {
-            TileSet* tileSet = nullptr;
-            Tile* tile = nullptr;
-            Animation* animation = nullptr;
+            J_VAR0(TileSet*, tileSet);
+            J_VAR0(Tile*, tile);
+            J_VAR0(Animation*, animation);
             int32_t tileCount = 0;
             for (int32_t index = 0; index < size; index++) {
-                tileSet = ((TileSet*) ({ void* c23_receiver = (void*) (tileSetList); ((typeof(&BasicArrayList_get)) java_virtual_method(c23_receiver, "get", "get(int|)", (void*) &BasicArrayList_get))(c23_receiver, index); }));
-                tileCount = ({ void* c23_receiver = (void*) (tileSet); ((typeof(&TileSetData_getTilecount)) java_virtual_method(c23_receiver, "getTilecount", "getTilecount()", (void*) &TileSetData_getTilecount))(c23_receiver); });
+                J_S(J_SETV(tileSet, J_X(((TileSet*) J_X(({ void* c23_receiver = (void*) (tileSetList); ((typeof(&BasicArrayList_get)) java_virtual_method(c23_receiver, "get", "get(int|)", (void*) &BasicArrayList_get))(c23_receiver, index); }))))));
+                J_S(tileCount = J_X(({ void* c23_receiver = (void*) (tileSet); ((typeof(&TileSetData_getTilecount)) java_virtual_method(c23_receiver, "getTilecount", "getTilecount()", (void*) &TileSetData_getTilecount))(c23_receiver); })));
                 for (int32_t index2 = 0; index2 < tileCount; index2++) {
-                    tile = ({ void* c23_receiver = (void*) (tileSet); ((typeof(&TileSet_getTile)) java_virtual_method(c23_receiver, "getTile", "getTile(int|)", (void*) &TileSet_getTile))(c23_receiver, index2); });
-                    animation = ({ void* c23_receiver = (void*) (tile); ((typeof(&TileData_getAnimation)) java_virtual_method(c23_receiver, "getAnimation", "getAnimation()", (void*) &TileData_getAnimation))(c23_receiver); });
-                    if (animation != (Animation_staticInit(), Animation_NULL_ANIMATION)) {
-                        ({ void* c23_receiver = (void*) (tileList); ((typeof(&BasicArrayList_add)) java_virtual_method(c23_receiver, "add", "add(Any|)", (void*) &BasicArrayList_add))(c23_receiver, tile); });
+                    J_S(J_SETV(tile, J_X(({ void* c23_receiver = (void*) (tileSet); ((typeof(&TileSet_getTile)) java_virtual_method(c23_receiver, "getTile", "getTile(int|)", (void*) &TileSet_getTile))(c23_receiver, index2); }))));
+                    J_S(J_SETV(animation, J_X(({ void* c23_receiver = (void*) (tile); ((typeof(&TileData_getAnimation)) java_virtual_method(c23_receiver, "getAnimation", "getAnimation()", (void*) &TileData_getAnimation))(c23_receiver); }))));
+                    if (J_X(animation != J_LS(Animation_staticInit(), Animation_NULL_ANIMATION))) {
+                        J_S(({ void* c23_receiver = (void*) (tileList); ((typeof(&BasicArrayList_add)) java_virtual_method(c23_receiver, "add", "add(Any|)", (void*) &BasicArrayList_add))(c23_receiver, tile); }));
                     }
                 }
             }
@@ -254,51 +258,50 @@ void GDGeographicMap_createAnimationTiles(GDGeographicMap* this, BasicArrayList*
 
 
 void GDGeographicMap_setAnimations(GDGeographicMap* this, BasicArrayList* tileList) {
-        Features* features = Features_getInstance();
-        OpenGLFeatureFactory* openGLFeatureFactory = OpenGLFeatureFactory_getInstance();
-        if (({ void* c23_receiver = (void*) (features); ((typeof(&Features_isFeature)) java_virtual_method(c23_receiver, "isFeature", "isFeature(Feature|)", (void*) &Features_isFeature))(c23_receiver, openGLFeatureFactory->OPENGL_2D_AND_3D); }) || ({ void* c23_receiver = (void*) (features); ((typeof(&Features_isFeature)) java_virtual_method(c23_receiver, "isFeature", "isFeature(Feature|)", (void*) &Features_isFeature))(c23_receiver, openGLFeatureFactory->OPENGL_3D); })) {
+        J_VAR(Features*, features, J_X(Features_getInstance()));
+        J_VAR(OpenGLFeatureFactory*, openGLFeatureFactory, J_X(OpenGLFeatureFactory_getInstance()));
+        if (J_X(J_X(({ void* c23_receiver = (void*) (features); ((typeof(&Features_isFeature)) java_virtual_method(c23_receiver, "isFeature", "isFeature(Feature|)", (void*) &Features_isFeature))(c23_receiver, J_F(openGLFeatureFactory->OPENGL_2D_AND_3D)); })) || J_X(({ void* c23_receiver = (void*) (features); ((typeof(&Features_isFeature)) java_virtual_method(c23_receiver, "isFeature", "isFeature(Feature|)", (void*) &Features_isFeature))(c23_receiver, J_F(openGLFeatureFactory->OPENGL_3D)); })))) {
             return;
         }
-        int32_t size = ({ void* c23_receiver = (void*) (tileList); ((typeof(&BasicArrayList_size)) java_virtual_method(c23_receiver, "size", "size()", (void*) &BasicArrayList_size))(c23_receiver); });
+        int32_t size = J_X(J_X(({ void* c23_receiver = (void*) (tileList); ((typeof(&BasicArrayList_size)) java_virtual_method(c23_receiver, "size", "size()", (void*) &BasicArrayList_size))(c23_receiver); })));
         int32_t animationTileIndex = 0;
-        const char* CREATING_ANIMATION_TILE = "Creating AnimationTile: ";
-        Tile* tile = nullptr;
-        Animation* animation = nullptr;
-        AllBinaryJ2METiledLayer* allBinaryJ2METiledLayer = ((AllBinaryJ2METiledLayer*) ((typeof(&BaseRaceTrackGeographicMap_getAllBinaryTiledLayer)) java_virtual_method(this, "getAllBinaryTiledLayer", "getAllBinaryTiledLayer()", (void*) &BaseRaceTrackGeographicMap_getAllBinaryTiledLayer))((void*) this));
-        TiledLayer* tiledLayer = ({ void* c23_receiver = (void*) (allBinaryJ2METiledLayer); ((typeof(&AllBinaryJ2METiledLayer_getTiledLayer)) java_virtual_method(c23_receiver, "getTiledLayer", "getTiledLayer()", (void*) &AllBinaryJ2METiledLayer_getTiledLayer))(c23_receiver); });
+        J_VAR(const char*, CREATING_ANIMATION_TILE, "Creating AnimationTile: ");
+        J_VAR0(Tile*, tile);
+        J_VAR0(Animation*, animation);
+        J_VAR(AllBinaryJ2METiledLayer*, allBinaryJ2METiledLayer, J_X(((AllBinaryJ2METiledLayer*) J_X(((typeof(&BaseRaceTrackGeographicMap_getAllBinaryTiledLayer)) java_virtual_method(this, "getAllBinaryTiledLayer", "getAllBinaryTiledLayer()", (void*) &BaseRaceTrackGeographicMap_getAllBinaryTiledLayer))((void*) this)))));
+        J_VAR(TiledLayer*, tiledLayer, J_X(({ void* c23_receiver = (void*) (allBinaryJ2METiledLayer); ((typeof(&AllBinaryJ2METiledLayer_getTiledLayer)) java_virtual_method(c23_receiver, "getTiledLayer", "getTiledLayer()", (void*) &AllBinaryJ2METiledLayer_getTiledLayer))(c23_receiver); })));
         for (int32_t index = 0; index < size; index++) {
-            tile = ((Tile*) ({ void* c23_receiver = (void*) (tileList); ((typeof(&BasicArrayList_get)) java_virtual_method(c23_receiver, "get", "get(int|)", (void*) &BasicArrayList_get))(c23_receiver, index); }));
-            animationTileIndex = ({ void* c23_receiver = (void*) (tiledLayer); ((typeof(&TiledLayer_createAnimatedTile)) java_virtual_method(c23_receiver, "createAnimatedTile", "createAnimatedTile(int|)", (void*) &TiledLayer_createAnimatedTile))(c23_receiver, ({ void* c23_receiver = (void*) (tile); ((typeof(&TileData_getId)) java_virtual_method(c23_receiver, "getId", "getId()", (void*) &TileData_getId))(c23_receiver); })); });
-            ({ void* c23_receiver = (void*) (this->base.base.logUtil); ((typeof(&LogUtil_putF)) java_virtual_method(c23_receiver, "putF", "putF(String|Any|String|)", (void*) &LogUtil_putF))(c23_receiver, java_concat(CREATING_ANIMATION_TILE, java_string_of(animationTileIndex)), this, this->base.base.base.base.commonStrings->PROCESS); });
-            animation = ({ void* c23_receiver = (void*) (tile); ((typeof(&TileData_getAnimation)) java_virtual_method(c23_receiver, "getAnimation", "getAnimation()", (void*) &TileData_getAnimation))(c23_receiver); });
-            this->animationArray[index] = animation;
-            this->animationTileIndexArray[index] = animationTileIndex;
-            ({ void* c23_receiver = (void*) (allBinaryJ2METiledLayer); ((typeof(&AllBinaryTiledLayer_updateCells)) java_virtual_method(c23_receiver, "updateCells", "updateCells(int[][]|int|int|)", (void*) &AllBinaryTiledLayer_updateCells))(c23_receiver, ({ void* c23_receiver = (void*) ((((TileLayer*) ({ void* c23_receiver = (void*) (this->map); ((typeof(&TiledMap_getLayer)) java_virtual_method(c23_receiver, "getLayer", "getLayer(int|)", (void*) &TiledMap_getLayer))(c23_receiver, 0); })))); ((typeof(&TileLayer_getMapArray)) java_virtual_method(c23_receiver, "getMapArray", "getMapArray()", (void*) &TileLayer_getMapArray))(c23_receiver); }), ({ void* c23_receiver = (void*) ((((Frame*) ({ void* c23_receiver = (void*) (({ void* c23_receiver = (void*) (animation); ((typeof(&Animation_getFrame)) java_virtual_method(c23_receiver, "getFrame", "getFrame()", (void*) &Animation_getFrame))(c23_receiver); })); ((typeof(&BasicArrayList_get)) java_virtual_method(c23_receiver, "get", "get(int|)", (void*) &BasicArrayList_get))(c23_receiver, 0); })))); ((typeof(&Frame_getTileid)) java_virtual_method(c23_receiver, "getTileid", "getTileid()", (void*) &Frame_getTileid))(c23_receiver); }), animationTileIndex); });
+            J_S(J_SETV(tile, J_X(((Tile*) J_X(({ void* c23_receiver = (void*) (tileList); ((typeof(&BasicArrayList_get)) java_virtual_method(c23_receiver, "get", "get(int|)", (void*) &BasicArrayList_get))(c23_receiver, index); }))))));
+            J_S(animationTileIndex = J_X(({ void* c23_receiver = (void*) (tiledLayer); ((typeof(&TiledLayer_createAnimatedTile)) java_virtual_method(c23_receiver, "createAnimatedTile", "createAnimatedTile(int|)", (void*) &TiledLayer_createAnimatedTile))(c23_receiver, J_X(({ void* c23_receiver = (void*) (tile); ((typeof(&TileData_getId)) java_virtual_method(c23_receiver, "getId", "getId()", (void*) &TileData_getId))(c23_receiver); }))); })));
+            J_S(({ void* c23_receiver = (void*) (J_F(this->base.base.logUtil)); ((typeof(&LogUtil_putF)) java_virtual_method(c23_receiver, "putF", "putF(String|Any|String|)", (void*) &LogUtil_putF))(c23_receiver, J_X(java_concat(CREATING_ANIMATION_TILE, java_string_of(animationTileIndex))), this, J_L(J_F(this->base.base.base.base.commonStrings)->PROCESS)); }));
+            J_S(J_SET((*JAVA_AT(J_F(this->animationArray), index)), J_X((J_SETV(animation, J_X(({ void* c23_receiver = (void*) (tile); ((typeof(&TileData_getAnimation)) java_virtual_method(c23_receiver, "getAnimation", "getAnimation()", (void*) &TileData_getAnimation))(c23_receiver); })))))));
+            J_S(J_SET((*JAVA_AT(J_F(this->animationTileIndexArray), index)), animationTileIndex));
+            J_S(({ auto jo1 = J_X(J_X(({ void* c23_receiver = (void*) ((J_X(((TileLayer*) J_X(({ void* c23_receiver = (void*) (J_F(this->map)); ((typeof(&TiledMap_getLayer)) java_virtual_method(c23_receiver, "getLayer", "getLayer(int|)", (void*) &TiledMap_getLayer))(c23_receiver, 0); })))))); ((typeof(&TileLayer_getMapArray)) java_virtual_method(c23_receiver, "getMapArray", "getMapArray()", (void*) &TileLayer_getMapArray))(c23_receiver); }))); ({ void* c23_receiver = (void*) (allBinaryJ2METiledLayer); ((typeof(&AllBinaryTiledLayer_updateCells)) java_virtual_method(c23_receiver, "updateCells", "updateCells(int[][]|int|int|)", (void*) &AllBinaryTiledLayer_updateCells))(c23_receiver, jo1, J_X(({ void* c23_receiver = (void*) ((J_X(((Frame*) J_X(({ void* c23_receiver = (void*) (J_X(({ void* c23_receiver = (void*) (animation); ((typeof(&Animation_getFrame)) java_virtual_method(c23_receiver, "getFrame", "getFrame()", (void*) &Animation_getFrame))(c23_receiver); }))); ((typeof(&BasicArrayList_get)) java_virtual_method(c23_receiver, "get", "get(int|)", (void*) &BasicArrayList_get))(c23_receiver, 0); })))))); ((typeof(&Frame_getTileid)) java_virtual_method(c23_receiver, "getTileid", "getTileid()", (void*) &Frame_getTileid))(c23_receiver); })), animationTileIndex); }); }));
         }
 }
 
 
 void GDGeographicMap_update(GDGeographicMap* this) {
-        Features* features = Features_getInstance();
-        OpenGLFeatureFactory* openGLFeatureFactory = OpenGLFeatureFactory_getInstance();
-        if (({ void* c23_receiver = (void*) (features); ((typeof(&Features_isFeature)) java_virtual_method(c23_receiver, "isFeature", "isFeature(Feature|)", (void*) &Features_isFeature))(c23_receiver, openGLFeatureFactory->OPENGL_2D_AND_3D); }) || ({ void* c23_receiver = (void*) (features); ((typeof(&Features_isFeature)) java_virtual_method(c23_receiver, "isFeature", "isFeature(Feature|)", (void*) &Features_isFeature))(c23_receiver, openGLFeatureFactory->OPENGL_3D); })) {
+        J_VAR(Features*, features, J_X(Features_getInstance()));
+        J_VAR(OpenGLFeatureFactory*, openGLFeatureFactory, J_X(OpenGLFeatureFactory_getInstance()));
+        if (J_X(J_X(({ void* c23_receiver = (void*) (features); ((typeof(&Features_isFeature)) java_virtual_method(c23_receiver, "isFeature", "isFeature(Feature|)", (void*) &Features_isFeature))(c23_receiver, J_F(openGLFeatureFactory->OPENGL_2D_AND_3D)); })) || J_X(({ void* c23_receiver = (void*) (features); ((typeof(&Features_isFeature)) java_virtual_method(c23_receiver, "isFeature", "isFeature(Feature|)", (void*) &Features_isFeature))(c23_receiver, J_F(openGLFeatureFactory->OPENGL_3D)); })))) {
             return;
         }
-        int64_t startTime = GameTickTimeDelayHelperFactory_getInstance()->startTime;
-        int32_t size = java_array_length(this->animationArray);
-        Animation* animation = nullptr;
-        Frame* frame = nullptr;
-        TiledLayer* tiledLayer = ({ void* c23_receiver = (void*) ((((AllBinaryJ2METiledLayer*) ((typeof(&BaseRaceTrackGeographicMap_getAllBinaryTiledLayer)) java_virtual_method(this, "getAllBinaryTiledLayer", "getAllBinaryTiledLayer()", (void*) &BaseRaceTrackGeographicMap_getAllBinaryTiledLayer))((void*) this)))); ((typeof(&AllBinaryJ2METiledLayer_getTiledLayer)) java_virtual_method(c23_receiver, "getTiledLayer", "getTiledLayer()", (void*) &AllBinaryJ2METiledLayer_getTiledLayer))(c23_receiver); });
+        int64_t startTime = J_X(J_L(J_X(GameTickTimeDelayHelperFactory_getInstance())->startTime));
+        int32_t size = J_X(J_X(java_array_length(J_F(this->animationArray))));
+        J_VAR0(Animation*, animation);
+        J_VAR0(Frame*, frame);
+        J_VAR(TiledLayer*, tiledLayer, J_X(({ void* c23_receiver = (void*) ((J_X(((AllBinaryJ2METiledLayer*) J_X(((typeof(&BaseRaceTrackGeographicMap_getAllBinaryTiledLayer)) java_virtual_method(this, "getAllBinaryTiledLayer", "getAllBinaryTiledLayer()", (void*) &BaseRaceTrackGeographicMap_getAllBinaryTiledLayer))((void*) this)))))); ((typeof(&AllBinaryJ2METiledLayer_getTiledLayer)) java_virtual_method(c23_receiver, "getTiledLayer", "getTiledLayer()", (void*) &AllBinaryJ2METiledLayer_getTiledLayer))(c23_receiver); })));
         for (int32_t index = 0; index < size; index++) {
-            animation = ((Animation*) this->animationArray[index]);
-            frame = ((Frame*) ({ void* c23_receiver = (void*) (({ void* c23_receiver = (void*) (animation); ((typeof(&Animation_getFrame)) java_virtual_method(c23_receiver, "getFrame", "getFrame()", (void*) &Animation_getFrame))(c23_receiver); })); ((typeof(&BasicArrayList_get)) java_virtual_method(c23_receiver, "get", "get(int|)", (void*) &BasicArrayList_get))(c23_receiver, this->currentFrameArray[index]); }));
-            if (startTime - this->startTimeFrameArray[index] > ((int64_t) ({ void* c23_receiver = (void*) (frame); ((typeof(&Frame_getDuration)) java_virtual_method(c23_receiver, "getDuration", "getDuration()", (void*) &Frame_getDuration))(c23_receiver); }))) {
-                this->startTimeFrameArray[index] = startTime;
-                ({ void* c23_receiver = (void*) (tiledLayer); ((typeof(&TiledLayer_setAnimatedTile)) java_virtual_method(c23_receiver, "setAnimatedTile", "setAnimatedTile(int|int|)", (void*) &TiledLayer_setAnimatedTile))(c23_receiver, this->animationTileIndexArray[index], ({ void* c23_receiver = (void*) (frame); ((typeof(&Frame_getTileid)) java_virtual_method(c23_receiver, "getTileid", "getTileid()", (void*) &Frame_getTileid))(c23_receiver); })); });
-                if (this->currentFrameArray[index] + 1 < ({ void* c23_receiver = (void*) (({ void* c23_receiver = (void*) (animation); ((typeof(&Animation_getFrame)) java_virtual_method(c23_receiver, "getFrame", "getFrame()", (void*) &Animation_getFrame))(c23_receiver); })); ((typeof(&BasicArrayList_size)) java_virtual_method(c23_receiver, "size", "size()", (void*) &BasicArrayList_size))(c23_receiver); })) {
-                    this->currentFrameArray[index]++;
+            J_S(J_SETV(animation, J_X(((Animation*) J_L((*JAVA_AT(J_F(this->animationArray), index)))))));
+            J_S(J_SETV(frame, J_X(((Frame*) J_X(({ auto jo1 = J_X(J_X(({ void* c23_receiver = (void*) (animation); ((typeof(&Animation_getFrame)) java_virtual_method(c23_receiver, "getFrame", "getFrame()", (void*) &Animation_getFrame))(c23_receiver); }))); ({ void* c23_receiver = (void*) (jo1); ((typeof(&BasicArrayList_get)) java_virtual_method(c23_receiver, "get", "get(int|)", (void*) &BasicArrayList_get))(c23_receiver, J_L((*JAVA_AT(J_F(this->currentFrameArray), index)))); }); }))))));
+            if (J_X(({ auto jo2 = J_X(J_X(startTime - J_L((*JAVA_AT(J_F(this->startTimeFrameArray), index))))); (bool) (jo2 > ((int64_t) J_X(({ void* c23_receiver = (void*) (frame); ((typeof(&Frame_getDuration)) java_virtual_method(c23_receiver, "getDuration", "getDuration()", (void*) &Frame_getDuration))(c23_receiver); })))); }))) {
+                J_S(J_SET((*JAVA_AT(J_F(this->startTimeFrameArray), index)), startTime));
+                J_S(({ void* c23_receiver = (void*) (tiledLayer); ((typeof(&TiledLayer_setAnimatedTile)) java_virtual_method(c23_receiver, "setAnimatedTile", "setAnimatedTile(int|int|)", (void*) &TiledLayer_setAnimatedTile))(c23_receiver, J_L((*JAVA_AT(J_F(this->animationTileIndexArray), index))), J_X(({ void* c23_receiver = (void*) (frame); ((typeof(&Frame_getTileid)) java_virtual_method(c23_receiver, "getTileid", "getTileid()", (void*) &Frame_getTileid))(c23_receiver); }))); }));
+                if (J_X(({ auto jo3 = J_X(J_X(J_L((*JAVA_AT(J_F(this->currentFrameArray), index))) + 1)); (bool) (jo3 < J_X(({ void* c23_receiver = (void*) (J_X(({ void* c23_receiver = (void*) (animation); ((typeof(&Animation_getFrame)) java_virtual_method(c23_receiver, "getFrame", "getFrame()", (void*) &Animation_getFrame))(c23_receiver); }))); ((typeof(&BasicArrayList_size)) java_virtual_method(c23_receiver, "size", "size()", (void*) &BasicArrayList_size))(c23_receiver); }))); }))) {
+                    J_S((*JAVA_AT(J_F(this->currentFrameArray), index))++);
                 } else {
-                    this->currentFrameArray[index] = 0;
+                    J_S(J_SET((*JAVA_AT(J_F(this->currentFrameArray), index)), 0));
                 }
             }
         }
@@ -306,22 +309,22 @@ void GDGeographicMap_update(GDGeographicMap* this) {
 
 
 void GDGeographicMap_reset(GDGeographicMap* this) {
-        AllBinaryTiledLayer* allBinaryTiledLayer = ((typeof(&BaseRaceTrackGeographicMap_getAllBinaryTiledLayer)) java_virtual_method(this, "getAllBinaryTiledLayer", "getAllBinaryTiledLayer()", (void*) &BaseRaceTrackGeographicMap_getAllBinaryTiledLayer))((void*) this);
-        int32_t lastHeight = ({ void* c23_receiver = (void*) (GameTickDisplayInfoSingleton_getInstance()); ((typeof(&GameTickDisplayInfoSingleton_getLastHeight)) java_virtual_method(c23_receiver, "getLastHeight", "getLastHeight()", (void*) &GameTickDisplayInfoSingleton_getLastHeight))(c23_receiver); });
-        int32_t y = -lastHeight + ({ void* c23_receiver = (void*) (allBinaryTiledLayer); ((typeof(&Layer_getHeight)) java_virtual_method(c23_receiver, "getHeight", "getHeight()", (void*) &Layer_getHeight))(c23_receiver); });
-        ({ void* c23_receiver = (void*) (allBinaryTiledLayer); ((typeof(&Layer_setPosition)) java_virtual_method(c23_receiver, "setPosition", "setPosition(int|int|int|)", (void*) &Layer_setPosition))(c23_receiver, 0, -y, ({ void* c23_receiver = (void*) (allBinaryTiledLayer); ((typeof(&Layer_getZP)) java_virtual_method(c23_receiver, "getZP", "getZP()", (void*) &Layer_getZP))(c23_receiver); })); });
+        J_VAR(AllBinaryTiledLayer*, allBinaryTiledLayer, J_X(((typeof(&BaseRaceTrackGeographicMap_getAllBinaryTiledLayer)) java_virtual_method(this, "getAllBinaryTiledLayer", "getAllBinaryTiledLayer()", (void*) &BaseRaceTrackGeographicMap_getAllBinaryTiledLayer))((void*) this)));
+        int32_t lastHeight = J_X(J_X(({ void* c23_receiver = (void*) (J_X(GameTickDisplayInfoSingleton_getInstance())); ((typeof(&GameTickDisplayInfoSingleton_getLastHeight)) java_virtual_method(c23_receiver, "getLastHeight", "getLastHeight()", (void*) &GameTickDisplayInfoSingleton_getLastHeight))(c23_receiver); })));
+        int32_t y = J_X(J_X(-lastHeight + J_X(({ void* c23_receiver = (void*) (allBinaryTiledLayer); ((typeof(&Layer_getHeight)) java_virtual_method(c23_receiver, "getHeight", "getHeight()", (void*) &Layer_getHeight))(c23_receiver); }))));
+        J_S(({ void* c23_receiver = (void*) (allBinaryTiledLayer); ((typeof(&Layer_setPosition)) java_virtual_method(c23_receiver, "setPosition", "setPosition(int|int|int|)", (void*) &Layer_setPosition))(c23_receiver, 0, -y, J_X(({ void* c23_receiver = (void*) (allBinaryTiledLayer); ((typeof(&Layer_getZP)) java_virtual_method(c23_receiver, "getZP", "getZP()", (void*) &Layer_getZP))(c23_receiver); }))); }));
 }
 
 
 // throws Exception
 GeographicMapCellPosition* GDGeographicMap_getCellPositionAtXY(GDGeographicMap* this, int32_t x, int32_t y) {
-        AllBinaryTiledLayer* allBinaryTiledLayer = ((typeof(&BaseRaceTrackGeographicMap_getAllBinaryTiledLayer)) java_virtual_method(this, "getAllBinaryTiledLayer", "getAllBinaryTiledLayer()", (void*) &BaseRaceTrackGeographicMap_getAllBinaryTiledLayer))((void*) this);
-        return BasicGeographicMap_getCellPositionAtXY((void*) (&this->base), x + ({ void* c23_receiver = (void*) (allBinaryTiledLayer); ((typeof(&Layer_getXP)) java_virtual_method(c23_receiver, "getXP", "getXP()", (void*) &Layer_getXP))(c23_receiver); }), y + ({ void* c23_receiver = (void*) (allBinaryTiledLayer); ((typeof(&Layer_getYP)) java_virtual_method(c23_receiver, "getYP", "getYP()", (void*) &Layer_getYP))(c23_receiver); }));
+        J_VAR(AllBinaryTiledLayer*, allBinaryTiledLayer, J_X(((typeof(&BaseRaceTrackGeographicMap_getAllBinaryTiledLayer)) java_virtual_method(this, "getAllBinaryTiledLayer", "getAllBinaryTiledLayer()", (void*) &BaseRaceTrackGeographicMap_getAllBinaryTiledLayer))((void*) this)));
+        return J_X(J_X(({ auto jo1 = J_X(J_X(x + J_X(({ void* c23_receiver = (void*) (allBinaryTiledLayer); ((typeof(&Layer_getXP)) java_virtual_method(c23_receiver, "getXP", "getXP()", (void*) &Layer_getXP))(c23_receiver); })))); BasicGeographicMap_getCellPositionAtXY((void*) (&this->base), jo1, J_X(y + J_X(({ void* c23_receiver = (void*) (allBinaryTiledLayer); ((typeof(&Layer_getYP)) java_virtual_method(c23_receiver, "getYP", "getYP()", (void*) &Layer_getYP))(c23_receiver); })))); })));
 }
 
 
 GeographicMapCellPosition* GDGeographicMap_getCellPositionAtXYNoThrow(GDGeographicMap* this, int32_t x, int32_t y) {
-        AllBinaryTiledLayer* allBinaryTiledLayer = ((typeof(&BaseRaceTrackGeographicMap_getAllBinaryTiledLayer)) java_virtual_method(this, "getAllBinaryTiledLayer", "getAllBinaryTiledLayer()", (void*) &BaseRaceTrackGeographicMap_getAllBinaryTiledLayer))((void*) this);
-        return BasicGeographicMap_getCellPositionAtXYNoThrow((void*) (&this->base), x + ({ void* c23_receiver = (void*) (allBinaryTiledLayer); ((typeof(&Layer_getXP)) java_virtual_method(c23_receiver, "getXP", "getXP()", (void*) &Layer_getXP))(c23_receiver); }), y + ({ void* c23_receiver = (void*) (allBinaryTiledLayer); ((typeof(&Layer_getYP)) java_virtual_method(c23_receiver, "getYP", "getYP()", (void*) &Layer_getYP))(c23_receiver); }));
+        J_VAR(AllBinaryTiledLayer*, allBinaryTiledLayer, J_X(((typeof(&BaseRaceTrackGeographicMap_getAllBinaryTiledLayer)) java_virtual_method(this, "getAllBinaryTiledLayer", "getAllBinaryTiledLayer()", (void*) &BaseRaceTrackGeographicMap_getAllBinaryTiledLayer))((void*) this)));
+        return J_X(J_X(({ auto jo1 = J_X(J_X(x + J_X(({ void* c23_receiver = (void*) (allBinaryTiledLayer); ((typeof(&Layer_getXP)) java_virtual_method(c23_receiver, "getXP", "getXP()", (void*) &Layer_getXP))(c23_receiver); })))); BasicGeographicMap_getCellPositionAtXYNoThrow((void*) (&this->base), jo1, J_X(y + J_X(({ void* c23_receiver = (void*) (allBinaryTiledLayer); ((typeof(&Layer_getYP)) java_virtual_method(c23_receiver, "getYP", "getYP()", (void*) &Layer_getYP))(c23_receiver); })))); })));
 }
 

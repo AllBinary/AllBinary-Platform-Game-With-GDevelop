@@ -66,6 +66,20 @@ function newJSONPersistance(recordId)
 end
 
 
+function getRecordId(this::JSONPersistance, client::jOverloadType(:AbeClientInformationInterface))
+        return AllBinary.recordName(JSONPersistance, jSuperInvoke(AllBinary.getRecordId, BasicPersitance, this, client))
+end
+
+
+function recordName(::Type{JSONPersistance}, fullName)
+        if jLength(fullName) <= (32 % Int32)
+            return fullName
+        end
+        local suffix = AllBinary.toHexString(Integer, jHashCode(fullName))
+        return jstr(jstr(jSubstring(fullName, (0 % Int32), (31 % Int32) - jLength(suffix))) * jstr("_")) * jstr(suffix)
+end
+
+
 function loadAll(this::JSONPersistance, abeClientInformation::jOverloadType(:AbeClientInformationInterface))
         AllBinary.loadAll(this, abeClientInformation, (1 % Int32))
         nothing
@@ -91,13 +105,10 @@ function loadAll(this::JSONPersistance, abeClientInformation::jOverloadType(:Abe
             let
                 local index::Int32 = (0 % Int32)
                 while index < size
-                try
                 value = AllBinary.readUTF(inputStream)
                 AllBinary.putF(this.logUtil, value, this, this.persistanceStrings.LOAD_ALL)
                 AllBinary.add(this.valueList, value)
-                finally
                     index += Int32(1)
-                end
                 end
             end
             AllBinary.add(this.idList, AllBinary.getAt(smallIntegerSingletonFactory, id))
@@ -114,8 +125,20 @@ function save(this::JSONPersistance, abeClientInformation::jOverloadType(:AbeCli
         local outputStream = AllBinary.newDataOutputStream(byteArrayOutputStream)
         AllBinary.writeUTF(outputStream, (stringAsJSON))
         local savedGameBytes = jArrayLocal(Int8, AllBinary.toByteArray(byteArrayOutputStream))
-        AllBinary.addRecord(recordStore, savedGameBytes, (0 % Int32), jArrayLength(savedGameBytes))
-        AllBinary.closeRecordStore(recordStore)
+        try
+            local records = AllBinary.enumerateRecords(recordStore, staticGet_NULL_RECORD_FILTER(NullRecordFilter), staticGet_NULL_RECORD_COMPARATOR(NullRecordComparator), false)
+            try
+                if AllBinary.hasNextElement(records)
+                    AllBinary.setRecord(recordStore, AllBinary.nextRecordId(records), savedGameBytes, (0 % Int32), jArrayLength(savedGameBytes))
+                else
+                    AllBinary.addRecord(recordStore, savedGameBytes, (0 % Int32), jArrayLength(savedGameBytes))
+                end
+            finally
+                AllBinary.destroy(records)
+            end
+        finally
+            AllBinary.closeRecordStore(recordStore)
+        end
         nothing
 end
 

@@ -19,13 +19,6 @@
         
         #include "org/allbinary/gdevelop/json/GDLayer.h"
         
-#include <org/allbinary/canvas/GameStatisticsFactory.h>
-#include <org/allbinary/game/combat/damage/AnimationDamageFloaters.h>
-#include <org/allbinary/game/combat/damage/PtsDamageFloaters.h>
-#include <org/allbinary/util/ImmutableBasicArrayList.h>
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingletonDebug.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <cstdint>
             #include <memory>
@@ -83,24 +76,35 @@
 #endif
 
 
-GDLayer::GDLayer(JSONObject* jsonObject) : cameraList(new BasicArrayListD()), effectsList(new BasicArrayListD()){
+GDLayer::GDLayer(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
 
-    GDProjectStrings* gdProjectStrings = GDProjectStrings::getInstance();;
+        
+GDLayer::GDLayer(JSONObject* jsonObject) : GDLayer(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct(jsonObject));
+        }
+        
+auto GDLayer::javaConstruct(JSONObject* jsonObject) -> void
+            {
+        (JavaTemps(), this->javaFields());
+
+    JavaFin<GDProjectStrings*> gdProjectStrings = (JavaTemps(), javaFresh(GDProjectStrings::getInstance()));;
     
 
     std::string name;;
     
 
-                        if(jsonObject->has(gdProjectStrings->NAME))
+                        if((JavaTemps(), javaHere(jsonObject)->has(JavaTemps().keep(gdProjectStrings->NAME))))
                         
                                     {
-                                    name= jsonObject->getString(gdProjectStrings->NAME);
+                                    (JavaTemps(), name= javaHere(jsonObject)->getString(JavaTemps().keep(gdProjectStrings->NAME)));
     
 
                                     }
                                 
                         else {
-                            name= Integer.toHexString(this->hashCode());
+                            (JavaTemps(), name= Integer.toHexString(JavaTemps().keep(this->hashCode())));
     
 
                         }
@@ -111,10 +115,10 @@ this->name= name;
     bool isVisible;;
     
 
-                        if(jsonObject->has(gdProjectStrings->VISIBILITY))
+                        if((JavaTemps(), javaHere(jsonObject)->has(JavaTemps().keep(gdProjectStrings->VISIBILITY))))
                         
                                     {
-                                    isVisible= jsonObject->getBoolean(gdProjectStrings->VISIBILITY);
+                                    (JavaTemps(), isVisible= javaHere(jsonObject)->getBoolean(JavaTemps().keep(gdProjectStrings->VISIBILITY)));
     
 
                                     }
@@ -131,10 +135,10 @@ this->isVisible= isVisible;
     bool isLightingLayer;;
     
 
-                        if(jsonObject->has(gdProjectStrings->VISIBILITY))
+                        if((JavaTemps(), javaHere(jsonObject)->has(JavaTemps().keep(gdProjectStrings->IS_LIGHTING_LAYER))))
                         
                                     {
-                                    isLightingLayer= jsonObject->getBoolean(gdProjectStrings->IS_LIGHTING_LAYER);
+                                    (JavaTemps(), isLightingLayer= javaHere(jsonObject)->getBoolean(JavaTemps().keep(gdProjectStrings->IS_LIGHTING_LAYER)));
     
 
                                     }
@@ -151,10 +155,10 @@ this->isLightingLayer= isLightingLayer;
     bool followBaseLayerCamera;;
     
 
-                        if(jsonObject->has(gdProjectStrings->FOLLOW_BASE_LAYER_CAMERA))
+                        if((JavaTemps(), javaHere(jsonObject)->has(JavaTemps().keep(gdProjectStrings->FOLLOW_BASE_LAYER_CAMERA))))
                         
                                     {
-                                    followBaseLayerCamera= jsonObject->getBoolean(gdProjectStrings->FOLLOW_BASE_LAYER_CAMERA);
+                                    (JavaTemps(), followBaseLayerCamera= javaHere(jsonObject)->getBoolean(JavaTemps().keep(gdProjectStrings->FOLLOW_BASE_LAYER_CAMERA)));
     
 
                                     }
@@ -168,19 +172,19 @@ this->isLightingLayer= isLightingLayer;
 this->followBaseLayerCamera= followBaseLayerCamera;
     
 
-    BasicColor* ambientLightBasicColor;;
+    JavaVar<BasicColor*> ambientLightBasicColor;;
     
 
-                        if(jsonObject->has(gdProjectStrings->AMBIENT_LIGHT_COLOR_R))
+                        if((JavaTemps(), javaHere(jsonObject)->has(JavaTemps().keep(gdProjectStrings->AMBIENT_LIGHT_COLOR_R))))
                         
                                     {
-                                    ambientLightBasicColor= BasicColorFactory::getInstance()->createInstanceARGB(BasicColorUtil::getInstance()->ALPHA, jsonObject->getInt(gdProjectStrings->AMBIENT_LIGHT_COLOR_R), jsonObject->getInt(gdProjectStrings->AMBIENT_LIGHT_COLOR_G), jsonObject->getInt(gdProjectStrings->AMBIENT_LIGHT_COLOR_B), this->name);
+                                    (JavaTemps(), ambientLightBasicColor= javaFresh(javaHere(JavaTemps().keep(BasicColorFactory::getInstance()))->createInstanceARGB(JavaTemps().keep(javaHere(JavaTemps().keep(BasicColorUtil::getInstance()))->ALPHA), JavaTemps().keep(javaHere(jsonObject)->getInt(JavaTemps().keep(gdProjectStrings->AMBIENT_LIGHT_COLOR_R))), JavaTemps().keep(javaHere(jsonObject)->getInt(JavaTemps().keep(gdProjectStrings->AMBIENT_LIGHT_COLOR_G))), JavaTemps().keep(javaHere(jsonObject)->getInt(JavaTemps().keep(gdProjectStrings->AMBIENT_LIGHT_COLOR_B))), javaRaw(this->name))));
     
 
                                     }
                                 
                         else {
-                            ambientLightBasicColor= BasicColorFactory::getInstance()->BLACK;
+                            (JavaTemps(), ambientLightBasicColor= javaFresh(javaHere(JavaTemps().keep(BasicColorFactory::getInstance()))->BLACK));
     
 
                         }
@@ -188,17 +192,17 @@ this->followBaseLayerCamera= followBaseLayerCamera;
 this->ambientLightBasicColor= ambientLightBasicColor;
     
 
-                        if(jsonObject->has(gdProjectStrings->CAMERAS))
+                        if((JavaTemps(), javaHere(jsonObject)->has(JavaTemps().keep(gdProjectStrings->CAMERAS))))
                         
                                     {
                                     
-    JSONArray* camerasJSONArray = jsonObject->getJSONArray(gdProjectStrings->CAMERAS);;
+    JavaFin<JSONArray*> camerasJSONArray = (JavaTemps(), javaFresh(javaHere(jsonObject)->getJSONArray(JavaTemps().keep(gdProjectStrings->CAMERAS))));;
     
 
-    int32_t size = camerasJSONArray->length();;
+    int32_t size = (JavaTemps(), camerasJSONArray->length());;
     
 
-    JSONObject* nextJSONObject;;
+    JavaVar<JSONObject*> nextJSONObject;;
     
 
 
@@ -207,15 +211,23 @@ this->ambientLightBasicColor= ambientLightBasicColor;
                         for (
     int32_t index = 0;index < size; index++)
         {
-nextJSONObject= camerasJSONArray->getJSONObject(index);
+(JavaTemps(), nextJSONObject= javaFresh(camerasJSONArray->getJSONObject(index)));
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->add(values...)) { if (auto* widget = dynamic_cast<ImmutableBasicArrayList*>(receiver)) return widget->ImmutableBasicArrayList::add(values...); return receiver->add(values...); }(this->cameraList, new GDLayer(nextJSONObject)));;
+(JavaTemps(), javaHere(this->cameraList)->add(JavaTemps().keep(JavaNew<GDLayer>(javaRaw(nextJSONObject)).get())));
     
 }
 
 
                                     }
                                 
+}
+
+
+    auto GDLayer::javaFields() -> void{
+(JavaTemps(), this->cameraList= javaFresh(JavaNew<BasicArrayListD>().get()));
+    
+(JavaTemps(), this->effectsList= javaFresh(JavaNew<BasicArrayListD>().get()));
+    
 }
 
 

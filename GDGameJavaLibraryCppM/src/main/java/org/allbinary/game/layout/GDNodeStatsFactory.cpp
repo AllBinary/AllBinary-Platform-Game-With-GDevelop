@@ -27,15 +27,6 @@
         
         #include "org/allbinary/game/layout/GDNodeStatsFactory.h"
         
-#include <org/allbinary/game/canvas/GD0SpecialAnimation.h>
-#include <org/allbinary/game/canvas/GD1SpecialAnimation.h>
-#include <org/allbinary/game/map/GDGeographicMap.h>
-#include <org/allbinary/animation/image/ImageArraySpecialAnimation.h>
-#include <org/allbinary/animation/special/TitleAnimation.h>
-#include <org/allbinary/animation/IndexedAnimationBehavior.h>
-#include <org/allbinary/game/layout/GDNodeStatsFactory.h>
-#include <org/allbinary/logic/io/AbFileInputStream.h>
-#include <org/allbinary/media/graphics/geography/map/BasicGeographicMap.h>
 
             #include <cstdint>
             #include <memory>
@@ -83,34 +74,53 @@
 #endif
 
 
-GDNodeStatsFactory::GDNodeStatsFactory() : callCountGDNodeStats(new CallCountGDNodeStats()), callStackGDNodeStats(new CallStackGDNodeStats()) {
+GDNodeStatsFactory::GDNodeStatsFactory() : GDNodeStatsFactory(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
-        auto GDNodeStatsFactory::instance_owner() -> BaseGDNodeStats* { static std::unique_ptr<BaseGDNodeStats> value(new BaseGDNodeStats()); return value.get(); }
-BaseGDNodeStats* GDNodeStatsFactory::instance = nullptr;
+        
+auto GDNodeStatsFactory::javaConstruct() -> void {
+        (JavaTemps(), JavaSuper<BaseGDNodeStats>{this});
+        (JavaTemps(), this->javaFields());
+        }
+        
+GDNodeStatsFactory::GDNodeStatsFactory(JavaBlank javaBlank) : BaseGDNodeStats(javaBlank) {
+            (void) javaBlank;
+        }
 
-    auto GDNodeStatsFactory::getInstance() -> BaseGDNodeStats* { return instance_owner(); }
+        auto GDNodeStatsFactory::instance_owner() -> JavaVar<BaseGDNodeStats*>& { static JavaOnce<JavaVar<BaseGDNodeStats*>> value; return value.get([](JavaVar<BaseGDNodeStats*>& made) { made = (JavaTemps(), javaFresh(JavaNew<BaseGDNodeStats>().get())); }); }
+/*final*/JavaFin<BaseGDNodeStats*> GDNodeStatsFactory::instance = std::move(GDNodeStatsFactory::instance_owner());
+
+    auto GDNodeStatsFactory::getInstance() -> BaseGDNodeStats* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 
 
     auto GDNodeStatsFactory::reset() -> void{
-this->callCountGDNodeStats->reset();
+(JavaTemps(), javaHere(this->callCountGDNodeStats)->reset());
     
-this->callStackGDNodeStats->reset();
+(JavaTemps(), javaHere(this->callStackGDNodeStats)->reset());
     
 }
 
 
     auto GDNodeStatsFactory::push(int32_t index, int32_t name) -> void{
-this->callCountGDNodeStats->push(index, name);
+(JavaTemps(), javaHere(this->callCountGDNodeStats)->push(index, name));
     
-this->callStackGDNodeStats->push(index, name);
+(JavaTemps(), javaHere(this->callStackGDNodeStats)->push(index, name));
     
 }
 
 
     auto GDNodeStatsFactory::log(StringMaker* stringBuilder, Object* anyType) -> void{
-this->callCountGDNodeStats->log(stringBuilder);
+(JavaTemps(), javaHere(this->callCountGDNodeStats)->log(stringBuilder));
     
-this->callStackGDNodeStats->log(stringBuilder, anyType);
+(JavaTemps(), javaHere(this->callStackGDNodeStats)->log(stringBuilder, anyType));
+    
+}
+
+
+    auto GDNodeStatsFactory::javaFields() -> void{
+(JavaTemps(), this->callCountGDNodeStats= javaFresh(JavaNew<CallCountGDNodeStats>().get()));
+    
+(JavaTemps(), this->callStackGDNodeStats= javaFresh(JavaNew<CallStackGDNodeStats>().get()));
     
 }
 

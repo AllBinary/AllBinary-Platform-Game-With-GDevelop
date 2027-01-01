@@ -39,10 +39,13 @@ struct GDRGameInputProcessor {
     GameInputProcessor base;
     GameInputProcessor* releasedGameInputProcessor;
 };
+extern const JavaRefs GDRGameInputProcessor_refs;
 
 
 GDRGameInputProcessor* GDRGameInputProcessor_new(void);
 void GDRGameInputProcessor_init(GDRGameInputProcessor* this);
+#define GDRGameInputProcessor_new0 GDRGameInputProcessor_new
+#define GDRGameInputProcessor_init0 GDRGameInputProcessor_init
 
 void GDRGameInputProcessor_processReleasedEvent(GDRGameInputProcessor* this, AllBinaryLayerManager* allbinaryLayerManager, GameKeyEvent* gameKeyEvent);
 #ifndef GDRGameInputProcessor_getInstance

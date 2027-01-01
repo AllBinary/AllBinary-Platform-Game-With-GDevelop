@@ -149,7 +149,7 @@
                 return nearest_;
             } if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
-        if (this.selected < this.selection!.size() && candidates!.contains(jbox(this.selection!.get(this.selected)))) { if (JThrowable.pending !== null) return null;
+        if (this.selected < this.selection!.size() && candidates!.contains(this.selection!.get(this.selected))) { if (JThrowable.pending !== null) return null;
             return this.selection!.get(this.selected);
         } if (JThrowable.pending !== null) return null;
         const jiterable_2 = this.context;
@@ -633,8 +633,8 @@
             { JThrowable.raise(new JIllegalArgumentException().jinit_JIllegalArgumentException_1("Expected three HSL components")); return null; }
         } if (JThrowable.pending !== null) return null;
         let hue: f64 = (this.number(JString.substring2(arguments_, 0, first)) % 360.0 + 360.0) % 360.0; if (JThrowable.pending !== null) return null;
-        let saturation: f64 = JMath.max(0, JMath.min(100, this.number(JString.substring2(arguments_, first + 1, last)))) / 100; if (JThrowable.pending !== null) return null;
-        let lightness: f64 = JMath.max(0, JMath.min(100, this.number(JString.substring1(arguments_, last + 1)))) / 100; if (JThrowable.pending !== null) return null;
+        let saturation: f64 = JMath.max(0, JMath.min(100, this.number(JString.substring2(arguments_, first + 1, last)))) / 100.0; if (JThrowable.pending !== null) return null;
+        let lightness: f64 = JMath.max(0, JMath.min(100, this.number(JString.substring1(arguments_, last + 1)))) / 100.0; if (JThrowable.pending !== null) return null;
         return jstr(jstr(jstr(jstr(GDInstructionOperands.channel(hue, saturation, lightness, 0)) + jstr(";")) + jstr(GDInstructionOperands.channel(hue, saturation, lightness, 8))) + jstr(";")) + jstr(GDInstructionOperands.channel(hue, saturation, lightness, 4));
     }
     
@@ -840,6 +840,18 @@
                 case "FileSystem::PathDelimiter":
                 case "FileSystem::this.gdUtil.PathDelimiter":
                     return JString.valueOf1(FileSystem.PathDelimiter());
+                case "FileSystem.UserHomePath":
+                case "FileSystem::UserHomePath":
+                case "FileSystem::this.gdUtil.UserHomePath":
+                    return FileSystem.UserHomePath();
+                case "FileSystem.DirectoryName":
+                case "FileSystem::DirectoryName":
+                case "FileSystem::this.gdUtil.DirectoryName":
+                    return FileSystem.DirectoryName(this.text(arg));
+                case "FileSystem.ExtensionName":
+                case "FileSystem::ExtensionName":
+                case "FileSystem::this.gdUtil.ExtensionName":
+                    return FileSystem.ExtensionName(this.text(arg));
                 case "LastPressedKey":
                     return this.state!.lastPressedKey();
                 case "Toolbar::SelectedTool":
@@ -869,6 +881,18 @@
                         return "";
                     }
                     return JString.join2(this.text(JString.substring1(arg, comma + 1)), changetype<StaticArray<string | null> | null>(values));
+                case "StrReplaceAll":
+                case "StrReplaceOne":
+                    let last: i32 = GDInstructionOperands.operator(arg, ","); if (JThrowable.pending !== null) return null;
+                    let first: i32 = GDInstructionOperands.operator(JString.substring2(arg, 0, last), ","); if (JThrowable.pending !== null) return null;
+                    let whole: string | null = this.text(JString.substring2(arg, 0, first)); if (JThrowable.pending !== null) return null;
+                    let find: string | null = this.text(JString.substring2(arg, first + 1, last)); if (JThrowable.pending !== null) return null;
+                    let replacement: string | null = this.text(JString.substring1(arg, last + 1)); if (JThrowable.pending !== null) return null;
+                    if (JString.equals1(function_, "StrReplaceAll")) { if (JThrowable.pending !== null) return null;
+                        return JString.replace2(whole, find, replacement);
+                    } if (JThrowable.pending !== null) return null;
+                    let found: i32 = JString.indexOf1(whole, find); if (JThrowable.pending !== null) return null;
+                    return (found < 0 ? whole : jstr(jstr(JString.substring2(whole, 0, found)) + jstr(replacement)) + jstr(JString.substring1(whole, found + JString.length0(find))));
                 case "SubStr":
                     let end: i32 = GDInstructionOperands.operator(arg, ","); if (JThrowable.pending !== null) return null;
                     let split: i32 = GDInstructionOperands.operator(JString.substring2(arg, 0, end), ","); if (JThrowable.pending !== null) return null;
@@ -988,10 +1012,10 @@
             } if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         if (this.state!.eventNumbers!.containsKey(expression)) { if (JThrowable.pending !== null) return null;
-            return GDInstructionOperands.stringValue(jbox(this.state!.eventNumbers!.get(expression)));
+            return GDInstructionOperands.stringValue(this.state!.eventNumbers!.get(expression));
         } if (JThrowable.pending !== null) return null;
         if (this.arguments_!.containsKey(expression)) { if (JThrowable.pending !== null) return null;
-            return GDInstructionOperands.stringValue(jbox(this.arguments_!.get(expression)));
+            return GDInstructionOperands.stringValue(this.arguments_!.get(expression));
         } if (JThrowable.pending !== null) return null;
         let name: string | null = GDInstructionOperands.path(expression); if (JThrowable.pending !== null) return null;
         let separator: i32 = JString.indexOf1(expression, (<u16>0x2E)); if (JThrowable.pending !== null) return null;
@@ -1128,7 +1152,7 @@
             return 0.0;
         } if (JThrowable.pending !== null) return 0.0;
         if (JString.equals1(expression, "gameTickTimeDelayHelper.startTime") || JString.equals1(expression, "this.gameTickTimeDelayHelper.startTime")) { if (JThrowable.pending !== null) return 0.0;
-            return this.util!.globalsGameTickTimeDelayHelper!.startTime;
+            return (<f64>(this.util!.globalsGameTickTimeDelayHelper!.startTime));
         } if (JThrowable.pending !== null) return 0.0;
         do {
             { const jrv = JDouble.parseDouble(expression); if (JThrowable.pending !== null) break; return jrv; }
@@ -1209,7 +1233,7 @@
                             return (<f64>(-1));
                         }
                         let searched: string | null = this.text(JString.substring2(arg, 0, separator)); if (JThrowable.pending !== null) return 0.0;
-                        return JString.indexOf1(searched, this.text(JString.substring1(arg, separator + 1)));
+                        return (<f64>(JString.indexOf1(searched, this.text(JString.substring1(arg, separator + 1)))));
                     } if (JThrowable.pending !== null) return 0.0;
                 case "StrLength":
                     return (<f64>(JString.length0(jsnp(this.text(arg)))));
@@ -1555,7 +1579,7 @@
                     } if (JThrowable.pending !== null) return 0.0;
                 case "MusicChannelPlayingOffset":
                     let music: Channel | null = this.game!.musicChannels!.get(JMath.toInt(this.number(arg))); if (JThrowable.pending !== null) return 0.0;
-                    return (music == null ? 0 : music!.player!.getMediaTime() / 1000000.0);
+                    return (music == null ? 0 : (<f64>((<f64>(music!.player!.getMediaTime())))) / 1000000.0);
                 case "TimeFromStart":
                     return (<f64>((<f64>(this.state!.sceneTime())))) * 0.001;
                 case "TimeScale":
@@ -1838,7 +1862,7 @@
                             return (<f64>(this.variables!.count(layer!.gdObject, GDInstructionOperands.path(arg))));
                         } if (JThrowable.pending !== null) return 0.0;
                         if (JString.equals1(method, "Sprite")) { if (JThrowable.pending !== null) return 0.0;
-                            return jnp(layer!.getIndexedAnimationInterface()).getFrame();
+                            return jnp<IndexedAnimation | null>(layer!.getIndexedAnimationInterface()).getFrame();
                         } if (JThrowable.pending !== null) return 0.0;
                         if (JString.equals1(method, "XOffset")) { if (JThrowable.pending !== null) return 0.0;
                             return layer!.textureOffsetX;
@@ -1902,9 +1926,9 @@
                             } if (JThrowable.pending !== null) return 0.0;
                             let coordinate: i32 = this.state!.pointOffset(layer, point, (horizontal ? 0 : 1), (horizontal ? this.pointOffsetX : this.pointOffsetY)); if (JThrowable.pending !== null) return 0.0;
                             let scale: f32 = (horizontal ? layer!.gdObject!.scaleX : layer!.gdObject!.scaleY);
-                            let offset: i32 = JMath.round(JMath.abs(scale) * coordinate); if (JThrowable.pending !== null) return 0.0;
+                            let offset: i32 = JMath.roundf(JMath.abs(scale) * (<f32>(coordinate))); if (JThrowable.pending !== null) return 0.0;
                             let dimension: i32 = (horizontal ? layer!.gdObject!.width : layer!.gdObject!.height);
-                            return ((horizontal ? layer!.getXP() : layer!.getYP())) + ((scale < (<f32>0.0) ? dimension - offset : offset));
+                            return (<f64>(((horizontal ? layer!.getXP() : layer!.getYP())) + ((scale < (<f32>0.0) ? dimension - offset : offset))));
                         } if (JThrowable.pending !== null) return 0.0;
                         return this.expressionProperty(layer!.gdObject, method);
                     } if (JThrowable.pending !== null) return 0.0;

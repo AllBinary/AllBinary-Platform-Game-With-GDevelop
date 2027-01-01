@@ -50,10 +50,13 @@ struct GDGameNeededMultiTouchButtonsBuilder {
     BaseTouchInput base;
     LogUtil* logUtil;
 };
+extern const JavaRefs GDGameNeededMultiTouchButtonsBuilder_refs;
 
 
 GDGameNeededMultiTouchButtonsBuilder* GDGameNeededMultiTouchButtonsBuilder_new(void);
 void GDGameNeededMultiTouchButtonsBuilder_init(GDGameNeededMultiTouchButtonsBuilder* this);
+#define GDGameNeededMultiTouchButtonsBuilder_new0 GDGameNeededMultiTouchButtonsBuilder_new
+#define GDGameNeededMultiTouchButtonsBuilder_init0 GDGameNeededMultiTouchButtonsBuilder_init
 
 BasicArrayList* GDGameNeededMultiTouchButtonsBuilder_getList(GDGameNeededMultiTouchButtonsBuilder* this);
 #ifndef GDGameNeededMultiTouchButtonsBuilder_toString

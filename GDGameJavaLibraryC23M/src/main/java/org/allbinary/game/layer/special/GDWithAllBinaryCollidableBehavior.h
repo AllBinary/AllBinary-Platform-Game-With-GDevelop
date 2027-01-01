@@ -49,6 +49,7 @@ struct GDWithAllBinaryCollidableBehavior {
     GDConditionWithGroupActions* conditionWIthGroupActions;
     const char* IS_COLLISION;
 };
+extern const JavaRefs GDWithAllBinaryCollidableBehavior_refs;
 
 
 GDWithAllBinaryCollidableBehavior* GDWithAllBinaryCollidableBehavior_new(GDConditionWithGroupActions* collidableBehavior, bool collidable);

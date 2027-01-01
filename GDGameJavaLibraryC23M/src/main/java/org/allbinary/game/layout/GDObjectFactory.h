@@ -35,10 +35,13 @@ typedef struct GDObjectFactory GDObjectFactory;
 struct GDObjectFactory {
     char unused;
 };
+extern const JavaRefs GDObjectFactory_refs;
 
 
 GDObjectFactory* GDObjectFactory_new(void);
 void GDObjectFactory_init(GDObjectFactory* this);
+#define GDObjectFactory_new0 GDObjectFactory_new
+#define GDObjectFactory_init0 GDObjectFactory_init
 
 GDObject* GDObjectFactory_get(GDObjectFactory* this, int32_t width, int32_t height, const char* name);
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.

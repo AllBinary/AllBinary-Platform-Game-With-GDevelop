@@ -25,9 +25,12 @@ class GDBehaviorUtil : JObjectBase
     alias DraggableBehavior = org_allbinary_game_layer_behavior_DraggableBehavior.DraggableBehavior;
     alias PathFindingBehavior = org_allbinary_game_layer_behavior_PathFindingBehavior.PathFindingBehavior;
     alias GDBehavior = org_allbinary_game_layer_behavior_GDBehavior.GDBehavior;
-    int PATHFINDING_BEHAVIOR_INDEX = 0;
-    int DRAGGABLE_BEHAVIOR_INDEX = 1;
-    int MAX;
+    int PATHFINDING_BEHAVIOR_INDEX = 0; alias PATHFINDING_BEHAVIOR_INDEX_jfield = PATHFINDING_BEHAVIOR_INDEX;
+    int DRAGGABLE_BEHAVIOR_INDEX = 1; alias DRAGGABLE_BEHAVIOR_INDEX_jfield = DRAGGABLE_BEHAVIOR_INDEX;
+    int PHYSICS2_BEHAVIOR_INDEX = 2; alias PHYSICS2_BEHAVIOR_INDEX_jfield = PHYSICS2_BEHAVIOR_INDEX;
+    int TOPDOWNMOVEMENT_BEHAVIOR_INDEX; alias TOPDOWNMOVEMENT_BEHAVIOR_INDEX_jfield = TOPDOWNMOVEMENT_BEHAVIOR_INDEX;
+    int SPRITEPROJECTION_BEHAVIOR_INDEX; alias SPRITEPROJECTION_BEHAVIOR_INDEX_jfield = SPRITEPROJECTION_BEHAVIOR_INDEX;
+    int MAX; alias MAX_jfield = MAX;
     private static __gshared GDBehaviorUtil jcell_instance;
     private static ref GDBehaviorUtil instance() { jclinit(); return jcell_instance; }
 private static __gshared bool jclinitDone;
@@ -41,7 +44,9 @@ static synchronized void jclinit()
 // Java field initializers and instance initializer blocks run after the super constructor
 private void jfields_GDBehaviorUtil()
 {
-    this.MAX = this.DRAGGABLE_BEHAVIOR_INDEX + 1;
+    this.TOPDOWNMOVEMENT_BEHAVIOR_INDEX = this.PHYSICS2_BEHAVIOR_INDEX + 1;
+    this.SPRITEPROJECTION_BEHAVIOR_INDEX = this.TOPDOWNMOVEMENT_BEHAVIOR_INDEX + 1;
+    this.MAX = this.SPRITEPROJECTION_BEHAVIOR_INDEX + 1;
 }
 
 this()

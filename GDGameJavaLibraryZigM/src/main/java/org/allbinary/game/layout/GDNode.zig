@@ -14,7 +14,8 @@
 // package org.allbinary.game.layout
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -38,18 +39,20 @@ pub const GDNode = struct {
     const Self = @This();
     pub const java_name = "org.allbinary.game.layout.GDNode";
     pub const java_virtual = true;
-    jdynamic: ?Object = null,
+    jdynamic: ?Object = null, jrc: JavaRc.Rc = .{},
     logUtil: ?*LogUtil = null,
     commonStrings: ?*CommonStrings = null,
     nodeStatsFactory: ?*BaseGDNodeStats = null,
     currentRunnable: ?*Runnable = null,
+    matchedForElse: bool = false,
     name: i32 = 0,
 
     fn initFields(this: *Self) void {
-        this.logUtil = Inheritance.upcast(?*LogUtil, LogUtil.getInstance());
-        this.commonStrings = Inheritance.upcast(?*CommonStrings, CommonStrings.getInstance());
-        this.nodeStatsFactory = Inheritance.upcast(?*BaseGDNodeStats, GDNodeStatsFactory.getInstance());
-        this.currentRunnable = Inheritance.upcast(?*Runnable, NullRunnable.getInstance());
+        JavaRc.store(&this.logUtil, Inheritance.upcast(?*LogUtil, (Inheritance.jx(LogUtil.getInstance()) orelse return)));
+        JavaRc.store(&this.commonStrings, Inheritance.upcast(?*CommonStrings, (Inheritance.jx(CommonStrings.getInstance()) orelse return)));
+        JavaRc.store(&this.nodeStatsFactory, Inheritance.upcast(?*BaseGDNodeStats, (Inheritance.jx(GDNodeStatsFactory.getInstance()) orelse return)));
+        JavaRc.store(&this.currentRunnable, Inheritance.upcast(?*Runnable, (Inheritance.jx(NullRunnable.getInstance()) orelse return)));
+        
         
     }
     
@@ -58,15 +61,16 @@ pub const GDNode = struct {
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit1(name);
         return this;
     }
 
     pub fn jinit1(this: *Self, name: i32) void {
         _ = &this;
-        this.initFields();
+        this.initFields(); if (Inheritance.thrown()) return;
         this.name = name;
-        _ = Inheritance.call(this, "init", .{  });
+        _ = this.init();
     }
     
 
@@ -76,7 +80,7 @@ pub const GDNode = struct {
     
 
     pub fn reset(self: *Self) void {
-        self.currentRunnable = Inheritance.upcast(@TypeOf(self.currentRunnable), NullRunnable.getInstance());
+        JavaRc.store(&self.currentRunnable, Inheritance.upcast(@TypeOf(self.currentRunnable), (Inheritance.jx(NullRunnable.getInstance()) orelse return)));
     }
     
 
@@ -98,24 +102,25 @@ pub const GDNode = struct {
     
 
     pub fn processStats(self: *Self) void {
-        _ = Inheritance.call(self.nodeStatsFactory.?, "push", .{ 2, self.name });
+        _ = Inheritance.call((JavaRc.rd(self.nodeStatsFactory) orelse { Inheritance.raiseNull(); return; }), "push", .{ 2, self.name });
     }
     
 
     pub fn processStatsE(self: *Self) void {
-        _ = Inheritance.call(self.nodeStatsFactory.?, "push", .{ 3, self.name });
+        _ = Inheritance.call((JavaRc.rd(self.nodeStatsFactory) orelse { Inheritance.raiseNull(); return; }), "push", .{ 3, self.name });
     }
     
 
     // throws Exception
     pub fn processReleased(self: *Self) bool {
-        _ = Inheritance.call(self, "processReleasedStats", .{  });
+        const JReturn_8 = bool;
+        _ = (Inheritance.jx(self.processReleasedStats()) orelse return Inheritance.none(JReturn_8));
         return true;
     }
     
 
     pub fn processReleasedStats(self: *Self) void {
-        _ = Inheritance.call(self.nodeStatsFactory.?, "push", .{ 4, self.name });
+        _ = Inheritance.call((JavaRc.rd(self.nodeStatsFactory) orelse { Inheritance.raiseNull(); return; }), "push", .{ 4, self.name });
     }
     
 
@@ -172,7 +177,7 @@ pub const GDNode = struct {
 
     pub fn processMotionStats(self: *Self, motionGestureEvent: ?*MotionGestureEvent) void {
         _ = motionGestureEvent;
-        _ = Inheritance.call(self.nodeStatsFactory.?, "push", .{ 5, self.name });
+        _ = Inheritance.call((JavaRc.rd(self.nodeStatsFactory) orelse { Inheritance.raiseNull(); return; }), "push", .{ 5, self.name });
     }
     
 
@@ -187,7 +192,7 @@ pub const GDNode = struct {
     // throws Exception
     pub fn processIndexStats(self: *Self, index: i32) void {
         _ = index;
-        _ = Inheritance.call(self.nodeStatsFactory.?, "push", .{ 6, self.name });
+        _ = Inheritance.call((JavaRc.rd(self.nodeStatsFactory) orelse { Inheritance.raiseNull(); return; }), "push", .{ 6, self.name });
     }
     
 
@@ -207,15 +212,16 @@ pub const GDNode = struct {
 
     // throws Exception
     pub fn processEndStats(self: *Self) void {
-        _ = Inheritance.call(self.nodeStatsFactory.?, "push", .{ 7, self.name });
+        _ = Inheritance.call((JavaRc.rd(self.nodeStatsFactory) orelse { Inheritance.raiseNull(); return; }), "push", .{ 7, self.name });
     }
     
 
     // throws Exception
     pub fn processCreate(self: *Self) bool {
         _ = &self;
+        const JReturn_22 = bool;
         if (true) {
-            std.debug.panic("{any}", .{error.RuntimeException});
+            { Inheritance.throwObject((Inheritance.jx(RuntimeException.create()) orelse return Inheritance.none(JReturn_22))); return Inheritance.none(JReturn_22); }
         }
         return true;
     }
@@ -225,8 +231,9 @@ pub const GDNode = struct {
     pub fn processCreateWithGDObject(self: *Self, gdObject: ?*GDObject) bool {
         _ = gdObject;
         _ = &self;
+        const JReturn_23 = bool;
         if (true) {
-            std.debug.panic("{any}", .{error.RuntimeException});
+            { Inheritance.throwObject((Inheritance.jx(RuntimeException.create()) orelse return Inheritance.none(JReturn_23))); return Inheritance.none(JReturn_23); }
         }
         return true;
     }
@@ -238,8 +245,9 @@ pub const GDNode = struct {
         _ = createString;
         _ = createIndex;
         _ = &self;
+        const JReturn_24 = bool;
         if (true) {
-            std.debug.panic("{any}", .{error.RuntimeException});
+            { Inheritance.throwObject((Inheritance.jx(RuntimeException.create()) orelse return Inheritance.none(JReturn_24))); return Inheritance.none(JReturn_24); }
         }
         return true;
     }
@@ -249,8 +257,9 @@ pub const GDNode = struct {
     pub fn processCreateGD(self: *Self, gameLayerArray: []?*GDGameLayer) bool {
         _ = gameLayerArray;
         _ = &self;
+        const JReturn_25 = bool;
         if (true) {
-            std.debug.panic("{any}", .{error.RuntimeException});
+            { Inheritance.throwObject((Inheritance.jx(RuntimeException.create()) orelse return Inheritance.none(JReturn_25))); return Inheritance.none(JReturn_25); }
         }
         return true;
     }
@@ -258,26 +267,27 @@ pub const GDNode = struct {
 
     pub fn processCreateStats(self: *Self, gdObject: ?*GDObject) void {
         _ = gdObject;
-        _ = Inheritance.call(self.nodeStatsFactory.?, "push", .{ 10, self.name });
+        _ = Inheritance.call((JavaRc.rd(self.nodeStatsFactory) orelse { Inheritance.raiseNull(); return; }), "push", .{ 10, self.name });
     }
     
 
     pub fn processReleasedStats1(self: *Self, gdObject: ?*GDObject) void {
         _ = gdObject;
-        _ = Inheritance.call(self.nodeStatsFactory.?, "push", .{ 11, self.name });
+        _ = Inheritance.call((JavaRc.rd(self.nodeStatsFactory) orelse { Inheritance.raiseNull(); return; }), "push", .{ 11, self.name });
     }
     
 
     // throws Exception
     pub fn processGD(self: *Self, gameLayerArray: []?*GDGameLayer) bool {
-        _ = Inheritance.call(self, "processGDStats", .{ gameLayerArray });
+        const JReturn_28 = bool;
+        _ = (Inheritance.jx(self.processGDStats(gameLayerArray)) orelse return Inheritance.none(JReturn_28));
         return false;
     }
     
 
     pub fn processGDStats(self: *Self, gameLayerArray: []?*GDGameLayer) void {
         _ = gameLayerArray;
-        _ = Inheritance.call(self.nodeStatsFactory.?, "push", .{ 14, self.name });
+        _ = Inheritance.call((JavaRc.rd(self.nodeStatsFactory) orelse { Inheritance.raiseNull(); return; }), "push", .{ 14, self.name });
     }
     
 
@@ -286,7 +296,7 @@ pub const GDNode = struct {
         _ = x;
         _ = y;
         _ = &self;
-        std.debug.panic("{any}", .{error.RuntimeException});
+        { Inheritance.throwObject((Inheritance.jx(RuntimeException.create()) orelse return)); return; }
     }
     
 
@@ -295,14 +305,14 @@ pub const GDNode = struct {
         _ = x;
         _ = y;
         _ = &self;
-        std.debug.panic("{any}", .{error.RuntimeException});
+        { Inheritance.throwObject((Inheritance.jx(RuntimeException.create()) orelse return)); return; }
     }
     
 
     // throws Exception
     pub fn processSub(self: *Self) void {
         _ = &self;
-        std.debug.panic("{any}", .{error.RuntimeException});
+        { Inheritance.throwObject((Inheritance.jx(RuntimeException.create()) orelse return)); return; }
     }
     
 
@@ -311,7 +321,7 @@ pub const GDNode = struct {
         _ = motionGestureEvent;
         _ = lastMotionGestureInput;
         _ = &self;
-        std.debug.panic("{any}", .{error.RuntimeException});
+        { Inheritance.throwObject((Inheritance.jx(RuntimeException.create()) orelse return)); return; }
     }
     
 
@@ -319,25 +329,27 @@ pub const GDNode = struct {
     pub fn processArraySub(self: *Self, gameLayerArray: []?*GDGameLayer) void {
         _ = gameLayerArray;
         _ = &self;
-        std.debug.panic("{any}", .{error.RuntimeException});
+        { Inheritance.throwObject((Inheritance.jx(RuntimeException.create()) orelse return)); return; }
     }
     
 
     // throws Exception
     pub fn processC(self: *Self) bool {
         _ = &self;
-        std.debug.panic("{any}", .{error.RuntimeException});
+        const JReturn_35 = bool;
+        { Inheritance.throwObject((Inheritance.jx(RuntimeException.create()) orelse return Inheritance.none(JReturn_35))); return Inheritance.none(JReturn_35); }
     }
     
 
     pub fn getReturnValue(self: *Self) ?Object {
         _ = &self;
-        return Inheritance.upcast(?Object, Inheritance.upcast(?Object, Inheritance.fieldPointer(NullUtil.getInstance().?, "NULL_OBJECT").*));
+        const JReturn_36 = ?Object;
+        return Inheritance.upcast(?Object, Inheritance.upcast(?Object, JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(NullUtil.getInstance()) orelse return Inheritance.none(JReturn_36)) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_36); }), "NULL_OBJECT").*)));
     }
     
 
     pub fn getName(self: *Self) i64 {
-        return Inheritance.number(i64, self.name);
+        return @as(i64, self.name);
     }
 };
 

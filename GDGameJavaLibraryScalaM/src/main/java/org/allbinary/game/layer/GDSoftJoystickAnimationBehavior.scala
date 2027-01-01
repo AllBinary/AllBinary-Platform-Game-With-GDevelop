@@ -6,6 +6,7 @@ import _root_.org.allbinary.animation.Animation
 import _root_.org.allbinary.animation.AnimationInterfaceFactoryInterface
 import _root_.org.allbinary.animation.IndexedAnimation
 import _root_.org.allbinary.animation.compound.SimultaneousCompoundIndexedAnimation
+import _root_.org.allbinary.game.layout.GDConfig
 import _root_.org.allbinary.game.layout.GDObject
 import _root_.org.allbinary.graphics.GPoint
 import _root_.org.allbinary.graphics.PointFactory
@@ -25,6 +26,11 @@ class GDSoftJoystickAnimationBehavior extends GDAnimationBehaviorBase {
         val indexedAnimationArray : Array[IndexedAnimation] = super.init(gdObject, animationInterfaceFactoryInterfaceArray)
         val simultaneousCompoundIndexedAnimation : SimultaneousCompoundIndexedAnimation = indexedAnimationArray(0).asInstanceOf[SimultaneousCompoundIndexedAnimation]
         val animation : Animation = simultaneousCompoundIndexedAnimation.getAnimationInterfaceArray()(1)
+        if (GDConfig.getInstance().isFingerControls()) {
+            //The thumb is half as wide as the joystick and rests in the middle
+            animation.setDx(gdObject.width >> 2)
+            animation.setDy(gdObject.height >> 2)
+        }
         this.initialX = animation.getDx()
         this.initialY = animation.getDy()
         return indexedAnimationArray

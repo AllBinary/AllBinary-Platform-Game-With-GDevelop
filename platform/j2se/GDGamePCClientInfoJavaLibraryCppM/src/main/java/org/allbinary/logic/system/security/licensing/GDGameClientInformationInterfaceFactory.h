@@ -67,16 +67,19 @@ class ClientInformation;
         
 class GDGameClientInformationInterfaceFactory: public ClientInformationFactory {
 
-    private: static ClientInformationFactory* instance_owner();
-    private: static ClientInformationFactory* instance;
+    private: static /*final*/JavaFin<ClientInformationFactory*> instance;
 
     public: static ClientInformationFactory* getFactoryInstance();
 
 
             
     public: GDGameClientInformationInterfaceFactory();
+    public: void javaConstruct();
         
-    public: ClientInformation* getInstance();
+    public: using JavaTwoStep = void;
+    public: explicit GDGameClientInformationInterfaceFactory(JavaBlank javaBlank);
+        
+    public: virtual ClientInformation* getInstance();
 
 
 };

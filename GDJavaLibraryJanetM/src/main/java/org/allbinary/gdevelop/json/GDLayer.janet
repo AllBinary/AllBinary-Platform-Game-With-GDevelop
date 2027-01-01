@@ -43,7 +43,7 @@
             (set _isVisible false)))
         (set (this :f_isVisible) _isVisible)
         (var _isLightingLayer false)
-        (if (JR/invoke _jsonObject :jm_has (_gdProjectStrings :f_VISIBILITY))
+        (if (JR/invoke _jsonObject :jm_has (_gdProjectStrings :f_IS_LIGHTING_LAYER))
             (do
             (set _isLightingLayer (JR/invoke _jsonObject :jm_getBoolean (_gdProjectStrings :f_IS_LIGHTING_LAYER))))
             (do
@@ -70,7 +70,7 @@
             (var _nextJSONObject nil)
             (do
                 (var _index 0)
-                (while (< _index _size)
+                (while (< (let [jv _index] jv) _size)
                     (do
                 (set _nextJSONObject (JR/invoke _camerasJSONArray :jm_getJSONObject _index))
                 (JR/invoke (this :f_cameraList) :jm_add (jnew_1 _nextJSONObject)))

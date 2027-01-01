@@ -19,9 +19,10 @@ package allbinary
 // jclass GDObjectFactory extends Object
 GDObjectFactory__sinit: i64 = 0;
 GDObjectFactory__clinit :: proc() -> i64 {
-    if GDObjectFactory__sinit != 0 { return 0; }
+    if GDObjectFactory__sinit != 0 { return jr_classInitAgain(GDObjectFactory__sinit, "org.allbinary.game.layout.GDObjectFactory"); }
     GDObjectFactory__sinit = 1;
     Object__clinit();
+    if jexc != 0 { GDObjectFactory__sinit = 2; }
     return 0;
 }
 GDObjectFactory__initFields :: proc(this: i64) -> i64 {
@@ -33,7 +34,7 @@ GDObjectFactory__init_0 :: proc(this: i64) -> i64 {
     return GDObjectFactory__initFields(this);
 }
 GDObjectFactory__new_0 :: proc() -> i64 {
-    GDObjectFactory__clinit();
+    if GDObjectFactory__sinit != 1 { GDObjectFactory__clinit(); if jexc != 0 { return 0; } }
     this := jnew(jcid_GDObjectFactory, jsize_GDObjectFactory);
     GDObjectFactory__init_0(this);
     if jexc != 0 { return 0; }
@@ -43,7 +44,9 @@ GDObjectFactory__m_get_3 :: proc(this: i64, p_width: i64, p_height: i64, p_name:
     l_width: i64 = p_width;
     l_height: i64 = p_height;
     l_name: i64 = p_name;
+    jfm := jr_enter();
         jthrow(RuntimeException__new_0());
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
     return 0;
 }

@@ -41,10 +41,13 @@ struct CallCountGDNodeStats {
     int32_t SIZE;
     int64_t** totalCalls;
 };
+extern const JavaRefs CallCountGDNodeStats_refs;
 
 
 CallCountGDNodeStats* CallCountGDNodeStats_new(void);
 void CallCountGDNodeStats_init(CallCountGDNodeStats* this);
+#define CallCountGDNodeStats_new0 CallCountGDNodeStats_new
+#define CallCountGDNodeStats_init0 CallCountGDNodeStats_init
 
 void CallCountGDNodeStats_reset(CallCountGDNodeStats* this);
 

@@ -70,27 +70,33 @@ class CallStackGDNodeStats;
         
 class GDNodeStatsFactory: public BaseGDNodeStats {
 
-    private: static BaseGDNodeStats* instance_owner();
-    private: static BaseGDNodeStats* instance;
+    private: static JavaVar<BaseGDNodeStats*>& instance_owner();
+    private: static /*final*/JavaFin<BaseGDNodeStats*> instance;
 
     public: static BaseGDNodeStats* getInstance();
 
 
             
     public: GDNodeStatsFactory();
+    public: void javaConstruct();
         
-    private: CallCountGDNodeStats* callCountGDNodeStats;
+    public: using JavaTwoStep = void;
+    public: explicit GDNodeStatsFactory(JavaBlank javaBlank);
+        
+    private: /*final*/JavaFin<CallCountGDNodeStats*> callCountGDNodeStats = {};
 
-    private: CallStackGDNodeStats* callStackGDNodeStats;
+    private: /*final*/JavaFin<CallStackGDNodeStats*> callStackGDNodeStats = {};
 
-    public: void reset();
+    public: virtual void reset();
 
-    public: void push(int32_t index, int32_t name);
+    public: virtual void push(int32_t index, int32_t name);
 
-    public: void log(StringMaker* stringBuilder, Object* anyType);
-    public: void log(StringMaker* stringBuilder, const std::string& anyType) { return log(stringBuilder, JavaString::box(anyType)); }
-    public: template<typename BoxValue, typename std::enable_if<std::is_arithmetic<BoxValue>::value, int>::type = 0> void log(StringMaker* stringBuilder, BoxValue anyType) { return log(stringBuilder, JavaBoxes::toObject(anyType)); }
-    public: template<typename BoxElement> void log(StringMaker* stringBuilder, const std::vector<BoxElement>& anyType) { return log(stringBuilder, JavaBoxes::toObject(anyType)); }
+    public: virtual void log(StringMaker* stringBuilder, Object* anyType);
+    public: void log(StringMaker* stringBuilder, const std::string& anyType) { (JavaTemps(), log(stringBuilder, JavaTemps().keep(JavaString::box(anyType)))); }
+    public: template<typename BoxValue, typename std::enable_if<std::is_arithmetic<BoxValue>::value, int>::type = 0> void log(StringMaker* stringBuilder, BoxValue anyType) { (JavaTemps(), log(stringBuilder, JavaTemps().keep(JavaBoxes::toObject(anyType)))); }
+    public: template<typename BoxElement> void log(StringMaker* stringBuilder, JavaArray<BoxElement> anyType) { (JavaTemps(), log(stringBuilder, JavaTemps().keep(JavaBoxes::toObject(anyType)))); }
+
+    private: void javaFields();
 
 
 };

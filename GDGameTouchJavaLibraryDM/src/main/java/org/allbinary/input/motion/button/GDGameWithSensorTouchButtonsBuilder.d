@@ -53,7 +53,7 @@ class GDGameWithSensorTouchButtonsBuilder : org_allbinary_input_motion_button_Ba
     alias TouchButton = org_allbinary_input_motion_button_TouchButton.TouchButton;
     alias TouchButtonTurnRightResource = org_allbinary_input_motion_button_TouchButtonTurnRightResource.TouchButtonTurnRightResource;
     alias TouchButtonGenericActionResource = org_allbinary_input_motion_button_TouchButtonGenericActionResource.TouchButtonGenericActionResource;
-    LogUtil logUtil;
+    LogUtil logUtil; alias logUtil_jfield = logUtil;
 
 // Java field initializers and instance initializer blocks run after the super constructor
 private void jfields_GDGameWithSensorTouchButtonsBuilder()
@@ -70,7 +70,7 @@ this()
 
     override BasicArrayList getList()
     {
-        try {
+        try { try {
             this.logUtil.putF(this.commonStrings.START, this, this.commonStrings.CONSTRUCTOR);
             BasicArrayList list = new BasicArrayListD();
             TouchButtonLocationHelper touchButtonLocationHelper = new TouchButtonLocationHelper();
@@ -104,7 +104,7 @@ this()
             list.add(SPECIAL3);
             list.add(SPECIAL4);
             return list;
-        } catch (JException e) {
+        } catch (JRangeError jrange) { throw jindexException(jrange); } } catch (JException e) {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.GET_LIST, e);
             return BasicArrayListUtil.getInstance().getImmutableInstance();
         }

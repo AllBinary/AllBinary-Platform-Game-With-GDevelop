@@ -23,13 +23,15 @@ type GDAnimationBehaviorBase =
     static member instance with get() : GDAnimationBehaviorBase = (GDAnimationBehaviorBase.jclinit(); GDAnimationBehaviorBase.jcell_instance) and set (jvalue: GDAnimationBehaviorBase) = (GDAnimationBehaviorBase.jclinit(); GDAnimationBehaviorBase.jcell_instance <- jvalue)
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not GDAnimationBehaviorBase.jclinitDone then
-            GDAnimationBehaviorBase.jclinitDone <- true
-            GDAnimationBehaviorBase.jclinitBody()
+        if not GDAnimationBehaviorBase.jclinitDone then GDAnimationBehaviorBase.jclinitRun()
+    static member private jclinitRun() : unit =
+        GDAnimationBehaviorBase.jclinitDone <- true
+        try GDAnimationBehaviorBase.jclinitBody() with jex -> JR.clinitFailed(jex)
     static member private jclinitBody() : unit =
         GDAnimationBehaviorBase.jcell_instance <- (new GDAnimationBehaviorBase())
         ()
     new () as this =
+        GDAnimationBehaviorBase.jclinit()
         {  }
         then
             this.jfields_GDAnimationBehaviorBase()
@@ -38,6 +40,7 @@ type GDAnimationBehaviorBase =
         ()
     
     static member getInstance() : GDAnimationBehaviorBase =
+        GDAnimationBehaviorBase.jclinit()
         GDAnimationBehaviorBase.instance
     
     abstract init : gdObject: GDObject * animationInterfaceFactoryInterfaceArray: AnimationInterfaceFactoryInterface[] -> IndexedAnimation[]
@@ -60,6 +63,14 @@ type GDAnimationBehaviorBase =
     
     abstract setAnimationArray : rotationAnimationInterfaceArray: IndexedAnimation[] -> unit
     default this.setAnimationArray(rotationAnimationInterfaceArray: IndexedAnimation[]) : unit =
+        ()
+    
+    abstract hasFocus : unit -> bool
+    default this.hasFocus() : bool =
+        false
+    
+    abstract setFocus : focused: bool -> unit
+    default this.setFocus(focused: bool) : unit =
         ()
     
     abstract add : gameLayer: GDGameLayer -> unit

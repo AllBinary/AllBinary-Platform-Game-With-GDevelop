@@ -56,7 +56,7 @@ function initGDLayer(this::GDLayer, jsonObject::jOverloadType(:JSONObject))
         end
         this.isVisible = isVisible
         local isLightingLayer::Bool = false
-        if AllBinary.has(jsonObject, gdProjectStrings.VISIBILITY)
+        if AllBinary.has(jsonObject, gdProjectStrings.IS_LIGHTING_LAYER)
             isLightingLayer = AllBinary.getBoolean(jsonObject, gdProjectStrings.IS_LIGHTING_LAYER)
         else
             isLightingLayer = false
@@ -83,12 +83,9 @@ function initGDLayer(this::GDLayer, jsonObject::jOverloadType(:JSONObject))
             let
                 local index::Int32 = (0 % Int32)
                 while index < size
-                try
                 nextJSONObject = AllBinary.getJSONObject(camerasJSONArray, index)
                 AllBinary.add(this.cameraList, AllBinary.newGDLayer(nextJSONObject))
-                finally
                     index += Int32(1)
-                end
                 end
             end
         end

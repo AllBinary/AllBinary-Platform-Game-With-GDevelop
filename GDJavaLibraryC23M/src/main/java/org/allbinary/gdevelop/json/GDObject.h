@@ -41,6 +41,7 @@ struct GDObject {
     BasicArrayList* effectsList;
     BasicArrayList* behaviorContentList;
 };
+extern const JavaRefs GDObject_refs;
 
 
 GDObject* GDObject_new(const char* type, JSONObject* jsonObject);

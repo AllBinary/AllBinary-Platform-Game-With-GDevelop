@@ -37,12 +37,16 @@ typedef struct OpenGLFeatureFactory OpenGLFeatureFactory;
 
 typedef struct GDConfig GDConfig;
 struct GDConfig {
-    char unused;
+    bool fingerControls;
+    bool exactText;
 };
+extern const JavaRefs GDConfig_refs;
 
 
 GDConfig* GDConfig_new(void);
 void GDConfig_init(GDConfig* this);
+#define GDConfig_new0 GDConfig_new
+#define GDConfig_init0 GDConfig_init
 
 GDConfig* GDConfig_getInstance(void);
 
@@ -57,6 +61,14 @@ int32_t GDConfig_getScaleHack(GDConfig* this);
 float GDConfig_getFontScale(GDConfig* this, float fontSize);
 
 float GDConfig_getGameScale(GDConfig* this, float androidScale, float htmlScale, float j2seScale);
+
+void GDConfig_setFingerControls(GDConfig* this, bool fingerControls);
+
+bool GDConfig_isFingerControls(GDConfig* this);
+
+void GDConfig_setExactText(GDConfig* this, bool exactText);
+
+float GDConfig_getTextScale(GDConfig* this, float layoutScale);
 
 float GDConfig_getScaleThreed(GDConfig* this, float layoutScale);
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.

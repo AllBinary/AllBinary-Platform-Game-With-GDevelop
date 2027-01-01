@@ -49,7 +49,12 @@ class JSONObject;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #if !__has_include("org/allbinary/gdevelop/json/resource/GDBitmapFontResource.h") && __has_include("GDBitmapFontResource.h")
+        #if !__has_include("org/allbinary/gdevelop/json/resource/GDResource.h") && __has_include("GDResource.h")
+#include "GDResource.h"
+#else
+class GDResource;
+#endif
+#if !__has_include("org/allbinary/gdevelop/json/resource/GDBitmapFontResource.h") && __has_include("GDBitmapFontResource.h")
 #include "GDBitmapFontResource.h"
 #else
 class GDBitmapFontResource;
@@ -79,11 +84,6 @@ class GDAudioResource;
 #else
 class GDImageResource;
 #endif
-#if !__has_include("org/allbinary/gdevelop/json/resource/GDResource.h") && __has_include("GDResource.h")
-#include "GDResource.h"
-#else
-class GDResource;
-#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -93,38 +93,50 @@ class GDResourceFactory
             : public virtual Object
              {
 
-    private: static GDResourceFactory* instance_owner();
-    private: static GDResourceFactory* instance;
+    private: static JavaVar<GDResourceFactory*>& instance_owner();
+    private: static /*final*/JavaFin<GDResourceFactory*> instance;
 
     public: static GDResourceFactory* getInstance();
 
 
             
     public: GDResourceFactory();
+    public: void javaConstruct();
         
-    /*protected*/ public: LogUtil* logUtil;
+    public: using JavaTwoStep = void;
+    public: explicit GDResourceFactory(JavaBlank javaBlank);
+        
+    /*protected*/ public: /*final*/JavaFin<LogUtil*> logUtil = {};
 
-    public: const std::string KIND = "kind";
+    public: const /*final*/std::string KIND = "kind";
 
-    public: const std::string IMAGE = "image";
+    public: const /*final*/std::string IMAGE = "image";
 
-    public: const std::string AUDIO = "audio";
+    public: const /*final*/std::string AUDIO = "audio";
 
-    public: const std::string FONT = "font";
+    public: const /*final*/std::string ATLAS = "atlas";
 
-    public: const std::string VIDEO = "video";
+    public: const /*final*/std::string SPINE = "spine";
 
-    public: const std::string JSON = "json";
+    public: const /*final*/std::string MODEL_3D = "model3D";
 
-    public: const std::string BITMAP_FONT = "bitmapFont";
+    public: const /*final*/std::string FONT = "font";
 
-    public: const std::string TILE_MAP = "tilemap";
+    public: const /*final*/std::string VIDEO = "video";
 
-    public: const std::string TILE_SET = "tileset";
+    public: const /*final*/std::string JSON = "json";
 
-    public: std::string get(std::string kind);
+    public: const /*final*/std::string BITMAP_FONT = "bitmapFont";
 
-    public: GDResource* create(JSONObject* jsonObject);
+    public: const /*final*/std::string TILE_MAP = "tilemap";
+
+    public: const /*final*/std::string TILE_SET = "tileset";
+
+    public: virtual std::string get(std::string kind);
+
+    public: virtual GDResource* create(JSONObject* jsonObject);
+
+    private: void javaFields();
 
 };
 
@@ -146,6 +158,9 @@ class GDResourceFactory
 #if __has_include(<org/json/JSONObject.h>)
 #include <org/json/JSONObject.h>
 #endif
+#if __has_include("org/allbinary/gdevelop/json/resource/GDResource.h")
+#include "org/allbinary/gdevelop/json/resource/GDResource.h"
+#endif
 #if __has_include("org/allbinary/gdevelop/json/resource/GDBitmapFontResource.h")
 #include "org/allbinary/gdevelop/json/resource/GDBitmapFontResource.h"
 #endif
@@ -163,9 +178,6 @@ class GDResourceFactory
 #endif
 #if __has_include("org/allbinary/gdevelop/json/resource/GDImageResource.h")
 #include "org/allbinary/gdevelop/json/resource/GDImageResource.h"
-#endif
-#if __has_include("org/allbinary/gdevelop/json/resource/GDResource.h")
-#include "org/allbinary/gdevelop/json/resource/GDResource.h"
 #endif
 
         #endif

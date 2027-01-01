@@ -1,4 +1,4 @@
-{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules #-}
+{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules, BangPatterns #-}
 {-# LANGUAGE TypeOperators, FlexibleInstances, FlexibleContexts, DataKinds, TypeApplications, MultiParamTypeClasses, UndecidableInstances #-}
 {-# OPTIONS_GHC -fno-cse -fno-full-laziness #-}
 --
@@ -37,19 +37,37 @@ import qualified GHC.Float
 import qualified GDGameLayer -- same package or java.lang
 import qualified GL -- javax.microedition.khronos.opengles.GL
 import qualified Graphics -- javax.microedition.lcdui.Graphics
+import qualified AndroidUtil -- org.allbinary.AndroidUtil
+import qualified GDPathMotion -- org.allbinary.game.canvas.GDPathMotion
+import qualified GDTitleMenu -- org.allbinary.game.canvas.GDTitleMenu
+import qualified GDUpgradePicker -- org.allbinary.game.canvas.GDUpgradePicker
+import qualified GDGamepadTester -- org.allbinary.game.canvas.GDGamepadTester
+import qualified GDWeaponHud -- org.allbinary.game.canvas.GDWeaponHud
+import qualified GDCharacterSelector -- org.allbinary.game.canvas.GDCharacterSelector
+import qualified GDQuestUI -- org.allbinary.game.canvas.GDQuestUI
+import qualified GDGameOverDialog -- org.allbinary.game.canvas.GDGameOverDialog
+import qualified GDDialogueBox -- org.allbinary.game.canvas.GDDialogueBox
+import qualified GDFlashTransition -- org.allbinary.game.canvas.GDFlashTransition
+import qualified GDRecolorizer -- org.allbinary.game.canvas.GDRecolorizer
+import qualified GDSettingsDialog -- org.allbinary.game.canvas.GDSettingsDialog
+import qualified GDShopDialog -- org.allbinary.game.canvas.GDShopDialog
 import qualified NullGraphics -- javax.microedition.lcdui.NullGraphics
 import qualified Animation -- org.allbinary.animation.Animation
 import qualified AnimationInterfaceFactoryInterface -- org.allbinary.animation.AnimationInterfaceFactoryInterface
 import qualified BasicAnimationInterfaceFactoryInterface -- org.allbinary.animation.BasicAnimationInterfaceFactoryInterface
 import qualified IndexedAnimation -- org.allbinary.animation.IndexedAnimation
+import qualified IndexedAnimationBehavior -- org.allbinary.animation.IndexedAnimationBehavior
 import qualified NullIndexedAnimationFactory -- org.allbinary.animation.NullIndexedAnimationFactory
+import qualified NullRotationAnimationFactory -- org.allbinary.animation.NullRotationAnimationFactory
 import qualified RotationAnimation -- org.allbinary.animation.RotationAnimation
+import qualified CustomTextBoxIndexedAnimationFactory -- org.allbinary.animation.text.CustomTextBoxIndexedAnimationFactory
 import qualified TextChangeListener -- org.allbinary.animation.text.TextChangeListener
 import qualified Processor -- org.allbinary.canvas.Processor
 import qualified CombatBaseBehavior -- org.allbinary.game.combat.CombatBaseBehavior
 import qualified DamageableBaseBehavior -- org.allbinary.game.combat.damage.DamageableBaseBehavior
 import qualified GDDestroyableSimpleBehavior -- org.allbinary.game.combat.destroy.GDDestroyableSimpleBehavior
 import qualified GDObject -- org.allbinary.game.layout.GDObject
+import qualified GDVideoTimeline -- org.allbinary.game.layout.GDVideoTimeline
 import qualified Group -- org.allbinary.game.identification.Group
 import qualified MultiPlayerGameLayer -- org.allbinary.game.multiplayer.layer.MultiPlayerGameLayer
 import qualified RemoteInfo -- org.allbinary.game.multiplayer.layer.RemoteInfo
@@ -141,7 +159,7 @@ processt_super :: (JavaObjectClass this_) => this_ -> Int64 -> IO (())
 processt_super object_ a1 = (processt_impl (javaCast object_ :: MoveAndUpdateProcessor)) a1
 
 processt_impl :: MoveAndUpdateProcessor -> Int64 -> IO (())
-processt_impl this timeDelta = do
+processt_impl this !timeDelta = do
         Control.Monad.void (GDGameLayer.move ((jget (this).gameLayer)))
         Control.Monad.void (GDGameLayer.updateGDObject ((jget (this).gameLayer)) (timeDelta))
         pure ()

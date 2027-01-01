@@ -70,8 +70,12 @@ class GDObjectFactory
 
             
     public: GDObjectFactory();
+    public: void javaConstruct();
         
-    public: GDObject* get(int32_t width, int32_t height, std::string name);
+    public: using JavaTwoStep = void;
+    public: explicit GDObjectFactory(JavaBlank javaBlank);
+        
+    public: virtual GDObject* get(int32_t width, int32_t height, std::string name);
 
 };
 

@@ -30,6 +30,7 @@
     static jclinitRun(): void {
         GDFormInputProcessor.jclinitDone = true;
         GDFormInputProcessor.jclinit_instance(); if (JThrowable.pending !== null) return;
+        GDFormInputProcessor.jclinit_gdForm(); if (JThrowable.pending !== null) return;
     }
     @lazy static jv_instance: GDFormInputProcessor | null = null;
     static get instance(): GDFormInputProcessor | null {
@@ -42,6 +43,18 @@
     }
     static jclinit_instance(): void {
         GDFormInputProcessor.jv_instance = new GDFormInputProcessor().jinit_GDFormInputProcessor_0();
+    }
+    @lazy static jv_gdForm: GDForm | null = null;
+    static get gdForm(): GDForm | null {
+        GDFormInputProcessor.jclinit();
+        return GDFormInputProcessor.jv_gdForm;
+    }
+    static set gdForm(value: GDForm | null) {
+        GDFormInputProcessor.jclinit();
+        GDFormInputProcessor.jv_gdForm = value;
+    }
+    static jclinit_gdForm(): void {
+        GDFormInputProcessor.jv_gdForm = new GDForm().jinit_GDForm_0();
     }
 
     jinit_GDFormInputProcessor_0(): GDFormInputProcessor {

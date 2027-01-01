@@ -14,7 +14,7 @@ import 'package:allbinary/org/json/JSONObject.dart';
 import 'package:allbinary/org/allbinary/gdevelop/json/GDProjectStrings.dart';
 
 class GDEffect {
-    dynamic name;
+    late String name;
     late String effectType;
     late ABHashMap doubleParameterMap;
     late ABHashMap stringParameterMap;

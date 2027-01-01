@@ -25,7 +25,7 @@ class GDRGameInputProcessor : org_allbinary_game_input_GameInputProcessor.GameIn
     alias GameKeyEvent = org_allbinary_game_input_event_GameKeyEvent.GameKeyEvent;
     alias AllBinaryLayerManager = org_allbinary_layer_AllBinaryLayerManager.AllBinaryLayerManager;
     alias GameInputProcessor = org_allbinary_game_input_GameInputProcessor.GameInputProcessor;
-    GameInputProcessor releasedGameInputProcessor;
+    GameInputProcessor releasedGameInputProcessor; alias releasedGameInputProcessor_jfield = releasedGameInputProcessor;
 
 // Java field initializers and instance initializer blocks run after the super constructor
 private void jfields_GDRGameInputProcessor()

@@ -37,6 +37,7 @@ typedef struct GDGameStaticInitializer GDGameStaticInitializer;
 struct GDGameStaticInitializer {
     CommonGameInitialization base;
 };
+extern const JavaRefs GDGameStaticInitializer_refs;
 
 
 GDGameStaticInitializer* GDGameStaticInitializer_new(ResourceInitialization** resourceInitializationArray, int32_t portion);

@@ -36,10 +36,13 @@ struct GDStrings {
     const char* SCENE_NEW;
     const char* LONG_RUNNING_WHILE_LOOP;
 };
+extern const JavaRefs GDStrings_refs;
 
 
 GDStrings* GDStrings_new(void);
 void GDStrings_init(GDStrings* this);
+#define GDStrings_new0 GDStrings_new
+#define GDStrings_init0 GDStrings_init
 
 GDStrings* GDStrings_getInstance(void);
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.

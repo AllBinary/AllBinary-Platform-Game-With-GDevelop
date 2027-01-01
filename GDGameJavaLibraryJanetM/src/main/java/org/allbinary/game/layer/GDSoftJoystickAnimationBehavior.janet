@@ -15,6 +15,7 @@
 
 (import ../../../../allbinary_java :as JR)
 (def- jfile (dyn :current-file))
+(defn- GDConfig/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/game/layout/GDConfig" "jm_getInstance" args))
 (defn- PointFactory/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/graphics/PointFactory" "jm_getInstance" args))
 (defn- TouchMotionGestureFactory/jm_getInstance [& args] (JR/call jfile "../../../../org/allbinary/input/motion/gesture/TouchMotionGestureFactory" "jm_getInstance" args))
 (import ./GDAnimationBehaviorBase :as GDAnimationBehaviorBase)
@@ -38,6 +39,10 @@
         (var _indexedAnimationArray (JR/invokeFrom GDAnimationBehaviorBase/jproto this :jm_init _gdObject _animationInterfaceFactoryInterfaceArray))
         (var _simultaneousCompoundIndexedAnimation (_indexedAnimationArray 0))
         (var _animation ((JR/invoke _simultaneousCompoundIndexedAnimation :jm_getAnimationInterfaceArray) 1))
+        (if (JR/invoke (GDConfig/jm_getInstance) :jm_isFingerControls)
+            (do
+            (JR/invoke _animation :jm_setDx (brshift (_gdObject :f_width) 2))
+            (JR/invoke _animation :jm_setDy (brshift (_gdObject :f_height) 2))))
         (set (this :f_initialX) (JR/invoke _animation :jm_getDx))
         (set (this :f_initialY) (JR/invoke _animation :jm_getDy))
         _indexedAnimationArray))

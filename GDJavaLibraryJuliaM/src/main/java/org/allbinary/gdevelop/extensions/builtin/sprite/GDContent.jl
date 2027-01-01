@@ -49,11 +49,11 @@ function initGDContent(this::GDContent, jsonObject::jOverloadType(:JSONObject))
         this.layerIndex = AllBinary.getInt(jsonObject, projectStrings.LAYER_INDEX)
         local levelIndex::Int32 = (0 % Int32)
         if AllBinary.has(jsonObject, projectStrings.LEVEL_INDEX)
-            AllBinary.getInt(jsonObject, projectStrings.LEVEL_INDEX)
+            levelIndex = AllBinary.getInt(jsonObject, projectStrings.LEVEL_INDEX)
         end
         this.levelIndex = levelIndex
-        this.animationSpeedScale = AllBinary.getNumber(jsonObject, projectStrings.ANIMATION_SPEED_SCALE)
-        this.animationFps = AllBinary.getNumber(jsonObject, projectStrings.ANIMATION_FPS)
+        this.animationSpeedScale = AllBinary.valueOf(Double, AllBinary.getDouble(jsonObject, projectStrings.ANIMATION_SPEED_SCALE))
+        this.animationFps = AllBinary.valueOf(Double, AllBinary.getDouble(jsonObject, projectStrings.ANIMATION_FPS))
         nothing
 end
 

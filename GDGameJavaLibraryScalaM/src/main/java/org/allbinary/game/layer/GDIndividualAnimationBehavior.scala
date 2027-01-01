@@ -13,24 +13,50 @@ class GDIndividualAnimationBehavior extends GDAnimationBehaviorBase {
 
     override def animate(gdObject : GDObject, initIndexedAnimationInterfaceArray : Array[IndexedAnimation], timeDelta : Long) : Unit = {
         try {
+            if ((timeDelta <= 0) || (gdObject.timeScale == 0)) {
+                return
+            }
             val indexedAnimation : IndexedAnimation = initIndexedAnimationInterfaceArray(gdObject.animation)
-            //this.logUtil.putF(indexedAnimation.toString(), gdObject, "animate");
-            val indexedAnimationBehavior : IndexedAnimationBehavior = indexedAnimation.getAnimationBehavior().asInstanceOf[IndexedAnimationBehavior]
-            //animations/directions/loop
-            if ((indexedAnimationBehavior.loopTotal < 0) || !indexedAnimation.isLastFrame()) {
-                indexedAnimationBehavior.elapsedTime += timeDelta
-                //animations/directions/timeBetweenFrames
-                if (indexedAnimationBehavior.elapsedTime > (indexedAnimationBehavior.frameDelayTime / Math.abs(gdObject.timeScale))) {
-                    //indexedAnimationBehavior.elapsedTime - indexedAnimationBehavior.frameDelayTime;
-                    indexedAnimationBehavior.elapsedTime = 0
-                    if (gdObject.timeScale > 0) {
-                        indexedAnimation.nextFrame()
-                    } else {
-                        indexedAnimation.previousFrame()
+            // an out-of-range frame into the real image once loading finishes.
+            val expected : Int = gdObject.animationFrameCount()
+            if ((expected > 0) && (expected != indexedAnimation.getSize())) {
+                return
+            }
+            val timing : IndexedAnimationBehavior = indexedAnimation.getAnimationBehavior().asInstanceOf[IndexedAnimationBehavior]
+            val forward : Boolean = gdObject.timeScale > 0
+            val looping : Boolean = timing.loopTotal < 0
+            val delay : Long = timing.frameDelayTime
+            val scaledDelta : Long = Math.round(timeDelta * Math.abs(gdObject.timeScale.toDouble))
+            val elapsed : Long = Math.min(timing.elapsedTime, _root_.java.lang.Long.MAX_VALUE - scaledDelta) + scaledDelta
+            // A zero-delay animation advances once per update.
+            var steps : Long = (if (delay > 0) elapsed / delay else 1)
+            timing.elapsedTime = (if (delay > 0) elapsed % delay else 0)
+            val size : Int = indexedAnimation.getSize()
+            if (looping && (size > 0)) {
+                steps %= size
+            } else {
+                steps = Math.min(steps, Math.max(1, size))
+            }
+
+            {
+                scala.util.boundary { (break_N70898 : scala.util.boundary.Label[Unit]) ?=>
+                    while (steps > 0) {
+                        if ((!looping && forward) && indexedAnimation.isLastFrame()) {
+                            // AnimationEnded2 waits until the entire last frame has elapsed.
+                            timing.elapsedTime = delay
+                            scala.util.boundary.break()(using break_N70898)
+                        }
+                        if (forward) {
+                            indexedAnimation.nextFrame()
+                        } else {
+                            indexedAnimation.previousFrame()
+                        }
+                        steps -= 1
                     }
                 }
             }
         } catch {
+            case breakException: scala.util.boundary.Break[?] => throw breakException
             case e : Exception => {
                 val commonStrings : CommonStrings = CommonStrings.getInstance()
                 //logUtil.put(new StringMaker().append(this.getName()).append(" GDObject name: ").append(this.gdObject.name).toString(), this, "animate");
@@ -48,6 +74,14 @@ object GDIndividualAnimationBehavior {
     /**      * @return the instance      */
     def getInstance() : GDIndividualAnimationBehavior = {
         return GDIndividualAnimationBehavior.instance
+    }
+
+    def hasAnimationEnded(current : IndexedAnimation) : Boolean = {
+        if (!current.isLastFrame() || !(current.getAnimationBehavior().isInstanceOf[IndexedAnimationBehavior])) {
+            return false
+        }
+        val behavior : IndexedAnimationBehavior = current.getAnimationBehavior().asInstanceOf[IndexedAnimationBehavior]
+        return (behavior.loopTotal >= 0) && (behavior.elapsedTime >= behavior.frameDelayTime)
     }
 
 }

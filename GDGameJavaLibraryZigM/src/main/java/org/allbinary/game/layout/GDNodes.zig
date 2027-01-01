@@ -14,7 +14,8 @@
 // package org.allbinary.game.layout
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -30,17 +31,18 @@ pub const GDNodes = struct {
     const Self = @This();
     pub const java_name = "org.allbinary.game.layout.GDNodes";
     pub const java_virtual = true;
-    jdynamic: ?Object = null,
+    jdynamic: ?Object = null, jrc: JavaRc.Rc = .{},
     runnableList: ?*BasicArrayList = null,
 
     fn initFields(this: *Self) void {
-        this.runnableList = Inheritance.upcast(?*BasicArrayList, BasicArrayListD.create());
+        JavaRc.store(&this.runnableList, Inheritance.upcast(?*BasicArrayList, (Inheritance.jx(BasicArrayListD.create()) orelse return)));
     }
 
     pub fn create() *Self {
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit();
         return this;
     }
@@ -53,12 +55,13 @@ pub const GDNodes = struct {
 
     pub fn process(self: *Self) void {
         var gdNode: ?*GDNode = null;
-        const size2: i32 = Inheritance.call(self.runnableList.?, "size", .{  });
+        const size2: i32 = (Inheritance.jx((JavaRc.rd(self.runnableList) orelse { Inheritance.raiseNull(); return; }).size()) orelse return);
         {
             var index: i32 = 0;
-            while (index < size2) : (index += 1) {
-            gdNode = Inheritance.upcast(@TypeOf(gdNode), Inheritance.cast(?*GDNode, Inheritance.call(self.runnableList.?, "get", .{ index })));
-            _ = Inheritance.call(Inheritance.fieldPointer(gdNode.?, "currentRunnable").*.?, "run", .{  });
+            while ((index < size2)) : (index +%= 1) {
+            const jrcl_N65913 = JavaRc.enter(); defer JavaRc.leave(jrcl_N65913);
+            gdNode = JavaRc.hold(jrcl_N65913 - 1, Inheritance.upcast(@TypeOf(gdNode), (Inheritance.jx(Inheritance.cast(?*GDNode, (Inheritance.jx((JavaRc.rd(self.runnableList) orelse { Inheritance.raiseNull(); return; }).get(index)) orelse return))) orelse return)));
+            _ = (Inheritance.jx(Inheritance.call((JavaRc.rd(Inheritance.fieldPointer((gdNode orelse { Inheritance.raiseNull(); return; }), "currentRunnable").*) orelse { Inheritance.raiseNull(); return; }), "run", .{  })) orelse return);
             }
         }
     }
@@ -66,12 +69,13 @@ pub const GDNodes = struct {
 
     pub fn clear(self: *Self) void {
         var gdNode: ?*GDNode = null;
-        const size2: i32 = Inheritance.call(self.runnableList.?, "size", .{  });
+        const size2: i32 = (Inheritance.jx((JavaRc.rd(self.runnableList) orelse { Inheritance.raiseNull(); return; }).size()) orelse return);
         {
             var index: i32 = 0;
-            while (index < size2) : (index += 1) {
-            gdNode = Inheritance.upcast(@TypeOf(gdNode), Inheritance.cast(?*GDNode, Inheritance.call(self.runnableList.?, "get", .{ index })));
-            Inheritance.fieldPointer(gdNode.?, "currentRunnable").* = Inheritance.upcast(@TypeOf(Inheritance.fieldPointer(gdNode.?, "currentRunnable").*), NullRunnable.getInstance());
+            while ((index < size2)) : (index +%= 1) {
+            const jrcl_N66243 = JavaRc.enter(); defer JavaRc.leave(jrcl_N66243);
+            gdNode = JavaRc.hold(jrcl_N66243 - 1, Inheritance.upcast(@TypeOf(gdNode), (Inheritance.jx(Inheritance.cast(?*GDNode, (Inheritance.jx((JavaRc.rd(self.runnableList) orelse { Inheritance.raiseNull(); return; }).get(index)) orelse return))) orelse return)));
+            _ = value_N66335: { const value_N66335_jo = gdNode; const value_N66335_jv = Inheritance.upcast(@TypeOf(Inheritance.fieldPointer(value_N66335_jo.?, "currentRunnable").*), Inheritance.upcast(@TypeOf(Inheritance.fieldPointer((gdNode orelse { Inheritance.raiseNull(); return; }), "currentRunnable").*), (Inheritance.jx(NullRunnable.getInstance()) orelse return))); JavaRc.store(&Inheritance.fieldPointer((value_N66335_jo orelse { Inheritance.raiseNull(); return; }), "currentRunnable").*, value_N66335_jv); break :value_N66335 {}; };
             }
         }
     }

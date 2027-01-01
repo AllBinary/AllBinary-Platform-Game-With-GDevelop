@@ -27,37 +27,6 @@
         
         #include "org/allbinary/logic/io/file/FileSystem.h"
         
-#include <org/allbinary/game/layer/GDGameLayer.h>
-#include <org/allbinary/graphics/form/CommandCurrentSelectionForm.h>
-#include <org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h>
-#include <org/allbinary/graphics/form/ScrollSelectionForm.h>
-#include <org/allbinary/game/ag/ai/sequence/SequenceAI.h>
-#include <org/allbinary/game/layer/CollidableCompositeLayer.h>
-#include <org/allbinary/canvas/GameStatisticsFactory.h>
-#include <org/allbinary/game/ag/ai/DiveAndDirectionalTrackingAI.h>
-#include <org/allbinary/util/ImmutableBasicArrayList.h>
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/game/input/event/DownGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/DownKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/UpKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/GameKey.h>
-#include <org/allbinary/game/input/J2MEGameKey.h>
-#include <org/allbinary/game/input/PCGameKey.h>
-#include <org/allbinary/game/score/RecordStoreHighScores.h>
-#include <org/allbinary/layer/AllBinaryLayerManager.h>
-#include <org/allbinary/layer/LayerManagerLogging.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
-#include <string>
-#include <type_traits>
-#include <vector>
-template<class T, class A> static bool cppDesktopNull(const std::vector<T,A>& value) { return value.empty(); }
-template<class T> static bool cppDesktopNull(const T& value) {
-    if constexpr (std::is_same_v<T, std::string>) return value.empty();
-    else if constexpr (std::is_pointer_v<T>) return value == nullptr;
-    else return false;
-}
-
 
             #include <vector>
         
@@ -69,6 +38,9 @@ template<class T> static bool cppDesktopNull(const T& value) {
         
             #include "java/lang/Object.h"
         
+#include <org/allbinary/game/layout/GDScreenshot.h>
+
+      
 #include <org/allbinary/logic/communication/log/LogUtil.h>
 
       
@@ -120,8 +92,17 @@ template<class T> static bool cppDesktopNull(const T& value) {
 #endif
 
 
-FileSystem::FileSystem() {
+FileSystem::FileSystem() : FileSystem(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
+        
+auto FileSystem::javaConstruct() -> void {
+        }
+        
+FileSystem::FileSystem(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
+
         
     auto FileSystem::PathExists(std::string path) -> bool{
 
@@ -130,18 +111,18 @@ FileSystem::FileSystem() {
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return AbFileSystem::getInstance()->isDirectoryOrFile(path);;
+                        return JavaTemps().keep(javaHere(JavaTemps().keep(AbFileSystem::getInstance()))->isDirectoryOrFile(path));;
 }
 
 
     auto FileSystem::LoadStringFromFileSync(std::string path) -> std::string{
 
-    LogUtil* logUtil = LogUtil::getInstance();;
+    JavaFin<LogUtil*> logUtil = (JavaTemps(), javaFresh(LogUtil::getInstance()));;
     
 
-    CommonStrings* commonStrings = CommonStrings::getInstance();;
+    JavaFin<CommonStrings*> commonStrings = (JavaTemps(), javaFresh(CommonStrings::getInstance()));;
     
-logUtil->putF(path, commonStrings, commonStrings->PROCESS);
+(JavaTemps(), logUtil->putF(path, javaRaw(commonStrings), JavaTemps().keep(commonStrings->PROCESS)));
     
 
 
@@ -149,13 +130,13 @@ logUtil->putF(path, commonStrings, commonStrings->PROCESS);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return AbFileSystem::getInstance()->readAsString(path);;
+                        return JavaTemps().keep(javaHere(JavaTemps().keep(AbFileSystem::getInstance()))->readAsString(path));;
 }
 
 
     auto FileSystem::DirectoryName(std::string currentDirPath) -> std::string{
 
-    std::string name = AbPathData::getInstance()->removeNameFromPath(currentDirPath);;
+    std::string name = (JavaTemps(), javaHere(JavaTemps().keep(AbPathData::getInstance()))->removeNameFromPath(currentDirPath));;
     
 
 
@@ -167,27 +148,30 @@ logUtil->putF(path, commonStrings, commonStrings->PROCESS);
 }
 
 
-    auto FileSystem::ReadDirectory(std::string currentDirPath, std::vector<std::string>& fileList) -> std::vector<std::string>{
+    auto FileSystem::ReadDirectory(std::string currentDirPath, JavaArray<std::string> fileList_javaParameter) -> JavaArray<std::string>{
+
+    JavaArray<std::string> fileList = javaTake(fileList_javaParameter);;
+    
 
     int32_t PAGE_SIZE = 15;;
     
 
-    LogUtil* logUtil = LogUtil::getInstance();;
+    JavaFin<LogUtil*> logUtil = (JavaTemps(), javaFresh(LogUtil::getInstance()));;
     
 
-    CommonStrings* commonStrings = CommonStrings::getInstance();;
+    JavaFin<CommonStrings*> commonStrings = (JavaTemps(), javaFresh(CommonStrings::getInstance()));;
     
 
-    StringUtil* stringUtil = StringUtil::getInstance();;
+    JavaFin<StringUtil*> stringUtil = (JavaTemps(), javaFresh(StringUtil::getInstance()));;
     
 
-    std::string path = FileSystem::FixPath(currentDirPath);;
+    std::string path = (JavaTemps(), FileSystem::FixPath(currentDirPath));;
     
 
-    std::vector<std::string> realFilePathAsStringArray = AbFileSystem::getInstance()->getFilesAsStringArrayForPath(path);;
+    JavaArray<std::string> realFilePathAsStringArray = (JavaTemps(), javaHere(JavaTemps().keep(AbFileSystem::getInstance()))->getFilesAsStringArrayForPath(path));;
     
 
-                        if(realFilePathAsStringArray.empty())
+                        if((JavaTemps(), cppDesktopNull(realFilePathAsStringArray)))
                         
                                     {
                                     
@@ -196,22 +180,22 @@ logUtil->putF(path, commonStrings, commonStrings->PROCESS);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return std::vector<std::string>(PAGE_SIZE);
+                        return JavaTemps().keep(JavaArray<std::string>(PAGE_SIZE));
 
                                     }
                                 
 
-    int32_t totalPages = (static_cast<int32_t>(realFilePathAsStringArray.size()) /PAGE_SIZE) +1;;
+    int32_t totalPages = (JavaTemps(), (realFilePathAsStringArray.javaLength() /javaDivisor(PAGE_SIZE)) +1);;
     
-fileList= std::vector<std::string>(totalPages *PAGE_SIZE);
-    
-
-    int32_t size = static_cast<int32_t>(realFilePathAsStringArray.size());;
-    
-logUtil->putF(JavaString::valueOf((new StringMaker())->append("FileSystem::ReadDirectory - total files: ")->appendint(size)), currentDirPath, commonStrings->PROCESS);
+(JavaTemps(), fileList= JavaArray<std::string>(totalPages *PAGE_SIZE));
     
 
-    int32_t remainingPageSize = static_cast<int32_t>(fileList.size()) -static_cast<int32_t>(realFilePathAsStringArray.size());;
+    int32_t size = (JavaTemps(), realFilePathAsStringArray.javaLength());;
+    
+(JavaTemps(), logUtil->putF(JavaTemps().keep(JavaString::valueOf(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep((JavaNew<StringMaker>().get())))->append("FileSystem::ReadDirectory - total files: ")))->appendint(size)))), currentDirPath, JavaTemps().keep(commonStrings->PROCESS)));
+    
+
+    int32_t remainingPageSize = (JavaTemps(), fileList.javaLength() -realFilePathAsStringArray.javaLength());;
     
 
 
@@ -220,7 +204,7 @@ logUtil->putF(JavaString::valueOf((new StringMaker())->append("FileSystem::ReadD
                         for (
     int32_t index = size;index < remainingPageSize; index++)
         {
-fileList[index]= stringUtil->EMPTY_STRING;
+(JavaTemps(), fileList[index]= javaFresh(stringUtil->EMPTY_STRING));
     
 }
 
@@ -231,7 +215,7 @@ fileList[index]= stringUtil->EMPTY_STRING;
                         for (
     int32_t index = 0;index < size; index++)
         {
-fileList[index]= realFilePathAsStringArray[index];
+(JavaTemps(), fileList[index]= javaFresh(realFilePathAsStringArray[index]));
     
 }
 
@@ -247,7 +231,7 @@ fileList[index]= realFilePathAsStringArray[index];
 
     auto FileSystem::FixPath(std::string path) -> std::string{
 
-                        if(JavaString::endsWith(path, CommonSeps::getInstance()->COLON))
+                        if((JavaTemps(), JavaString::endsWith(path, JavaTemps().keep(javaHere(JavaTemps().keep(CommonSeps::getInstance()))->COLON))))
                         
                                     {
                                     
@@ -256,7 +240,7 @@ fileList[index]= realFilePathAsStringArray[index];
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return JavaString::valueOf(path) +JavaString::valueOf(FilePathData::getInstance()->SEPARATORCHAR);
+                        return JavaTemps().keep(JavaString::valueOf(path) +JavaString::valueOf(JavaTemps().keep(javaHere(JavaTemps().keep(FilePathData::getInstance()))->SEPARATORCHAR)));
 
                                     }
                                 
@@ -270,6 +254,17 @@ fileList[index]= realFilePathAsStringArray[index];
 }
 
 
+    auto FileSystem::DesktopPath() -> std::string{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(javaHere(JavaTemps().keep(GDScreenshot::getInstance()))->desktopPath());;
+}
+
+
     auto FileSystem::UserHomePath() -> std::string{
 
 
@@ -277,13 +272,13 @@ fileList[index]= realFilePathAsStringArray[index];
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return SystemProperties::getInstance()->getUserHomePath();;
+                        return JavaTemps().keep(javaHere(JavaTemps().keep(SystemProperties::getInstance()))->getUserHomePath());;
 }
 
 
     auto FileSystem::PathDelimiter() -> char{
 
-    char SEPARATOR = FilePathData::getInstance()->SEPARATORCHAR;;
+    char SEPARATOR = (JavaTemps(), javaHere(JavaTemps().keep(FilePathData::getInstance()))->SEPARATORCHAR);;
     
 
 
@@ -297,13 +292,13 @@ fileList[index]= realFilePathAsStringArray[index];
 
     auto FileSystem::ExtensionName(std::string fullPath) -> std::string{
 
-    AbPathData* pathData = AbPathData::getInstance();;
+    JavaFin<AbPathData*> pathData = (JavaTemps(), javaFresh(AbPathData::getInstance()));;
     
 
-    std::string name = pathData->getNameFromPath(fullPath);;
+    std::string name = (JavaTemps(), pathData->getNameFromPath(fullPath));;
     
 
-                        if(JavaString::startsWith(name, pathData->EXTENSION_SEP))
+                        if((JavaTemps(), JavaString::startsWith(name, JavaTemps().keep(pathData->EXTENSION_SEP))))
                         
                                     {
                                     
@@ -312,7 +307,7 @@ fileList[index]= realFilePathAsStringArray[index];
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return StringUtil::getInstance()->EMPTY_STRING;
+                        return JavaTemps().keep(javaHere(JavaTemps().keep(StringUtil::getInstance()))->EMPTY_STRING);
 
                                     }
                                 
@@ -323,14 +318,14 @@ fileList[index]= realFilePathAsStringArray[index];
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return pathData->getExtensionWithDot(name);;
+                        return JavaTemps().keep(pathData->getExtensionWithDot(name));;
 
                         }
                             
 }
 
 
-    auto FileSystem::main(std::vector<std::string> args) -> void{
+    auto FileSystem::main(JavaArray<std::string> args) -> void{
 }
 
 

@@ -91,7 +91,7 @@ class GDBehaviorMetadata : JObjectBase
     {
         string nameWithNamespace = StringBuilder().jinit_StringBuilder().append(this.getName()).append(GDPlatformExtension::getInstance().NAMESPACE_SEP).append(name).toString();
         GDInstructionMetadata@ instructionMetadata = GDInstructionMetadata().jinit_GDInstructionMetadata(this.extensionNamespace, nameWithNamespace, fullname, description, sentence, group, icon, smallicon);
-        this.nameToConditionInstructionMetadataMap_GDBehaviorMetadata.put(nameWithNamespace, instructionMetadata);
+        this.nameToConditionInstructionMetadataMap_GDBehaviorMetadata.put(jbox(nameWithNamespace), instructionMetadata);
         return instructionMetadata;
     }
     
@@ -100,7 +100,7 @@ class GDBehaviorMetadata : JObjectBase
     {
         string nameWithNamespace = StringBuilder().jinit_StringBuilder().append(this.getName()).append(GDPlatformExtension::getInstance().NAMESPACE_SEP).append(name).toString();
         GDInstructionMetadata@ instructionMetadata = GDInstructionMetadata().jinit_GDInstructionMetadata(this.extensionNamespace, nameWithNamespace, fullname, description, sentence, group, icon, smallicon);
-        this.nameToActionInstructionMetadataMap_GDBehaviorMetadata.put(nameWithNamespace, instructionMetadata);
+        this.nameToActionInstructionMetadataMap_GDBehaviorMetadata.put(jbox(nameWithNamespace), instructionMetadata);
         return instructionMetadata;
     }
     
@@ -108,7 +108,7 @@ class GDBehaviorMetadata : JObjectBase
     GDExpressionMetadata@ addExpression(string name, string fullname, string description, string group, string smallicon)
     {
         GDExpressionMetadata@ expressionMetadata = GDExpressionMetadata().jinit_GDExpressionMetadata(this.parameterFactory_GDBehaviorMetadata.NUMBER, this.extensionNamespace, name, fullname, description, group, smallicon);
-        this.nameToExpressionMetadataMap_GDBehaviorMetadata.put(name, expressionMetadata);
+        this.nameToExpressionMetadataMap_GDBehaviorMetadata.put(jbox(name), expressionMetadata);
         return expressionMetadata;
     }
     
@@ -116,7 +116,7 @@ class GDBehaviorMetadata : JObjectBase
     GDExpressionMetadata@ addStrExpression(string name, string fullname, string description, string group, string smallicon)
     {
         GDExpressionMetadata@ expressionMetadata = GDExpressionMetadata().jinit_GDExpressionMetadata(this.parameterFactory_GDBehaviorMetadata.STRING, this.extensionNamespace, name, fullname, description, group, smallicon);
-        this.nameToStrExpressionMetadataMap_GDBehaviorMetadata.put(name, expressionMetadata);
+        this.nameToStrExpressionMetadataMap_GDBehaviorMetadata.put(jbox(name), expressionMetadata);
         return expressionMetadata;
     }
     

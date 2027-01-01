@@ -1,4 +1,4 @@
-{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules #-}
+{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules, BangPatterns #-}
 {-# LANGUAGE TypeOperators, FlexibleInstances, FlexibleContexts, DataKinds, TypeApplications, MultiParamTypeClasses, UndecidableInstances #-}
 {-# OPTIONS_GHC -fno-cse -fno-full-laziness #-}
 -- 
@@ -121,29 +121,38 @@ init_2 this type_ jsonObject = do
         initFields_ this
         jset (this).jsonObject (jsonObject)
         gdProjectStrings <- (GDProjectStrings.getInstance)
-        jset (this).type_ (type_)
+        jset (this).type_ (jforceString (type_))
         assignedValue <- (JSONObject.getString jsonObject (jget (gdProjectStrings).nAME))
         jset (this).name (assignedValue)
         (JSONObject.has jsonObject (jget (gdProjectStrings).tAGS)) >>= \javaGuardValue_ -> if javaGuardValue_ then do
             assignedValue <- (JSONObject.getString jsonObject (jget (gdProjectStrings).tAGS))
             jset (this).tags (assignedValue)
         else do
-            jset (this).tags ((jget ((jio (StringUtil.getInstance))).eMPTY_STRING))
-        variableJSONArray <- (JSONObject.getJSONArray jsonObject (jget (gdProjectStrings).vARIABLES))
+            hoisted_N66218 <- (StringUtil.getInstance)
+            jset (this).tags ((jget (hoisted_N66218).eMPTY_STRING))
+        hoisted_N66323 <- (JSONObject.has jsonObject (jget (gdProjectStrings).vARIABLES))
+        variableJSONArray <- jpure ((if hoisted_N66323 then (jio (JSONObject.getJSONArray jsonObject (jget (gdProjectStrings).vARIABLES))) else (jio (JSONArray.new_))))
         size <- newIORef =<< (JSONArray.length variableJSONArray)
         forM_ [0 .. (jget size) - 1] $ \index -> javaIteration (pure ()) $ do
-            Control.Monad.void (BasicArrayList.add ((jget (this).variableList)) (jio (GDVariable.new_1 (jio (JSONArray.getJSONObject variableJSONArray index)))))
+            hoisted_N66505 <- (JSONArray.getJSONObject variableJSONArray index)
+            hoisted_N66492 <- (GDVariable.new_1 (hoisted_N66505))
+            Control.Monad.void (BasicArrayList.add ((jget (this).variableList)) (hoisted_N66492))
         (JSONObject.has jsonObject (jget (gdProjectStrings).eFFECTS)) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
             effectsJSONArray <- (JSONObject.getJSONArray jsonObject (jget (gdProjectStrings).eFFECTS))
             assignedValue <- (JSONArray.length effectsJSONArray)
             jset size (assignedValue)
             forM_ [0 .. (jget size) - 1] $ \index -> javaIteration (pure ()) $ do
-                Control.Monad.void (BasicArrayList.add ((jget (this).effectsList)) (jio (GDEffect.new_1 (jio (JSONArray.getJSONObject effectsJSONArray index)))))
-        behaviorsJSONArray <- (JSONObject.getJSONArray jsonObject (jget (gdProjectStrings).bEHAVIORS))
+                hoisted_N66792 <- (JSONArray.getJSONObject effectsJSONArray index)
+                hoisted_N66779 <- (GDEffect.new_1 (hoisted_N66792))
+                Control.Monad.void (BasicArrayList.add ((jget (this).effectsList)) (hoisted_N66779))
+        hoisted_N66914 <- (JSONObject.has jsonObject (jget (gdProjectStrings).bEHAVIORS))
+        behaviorsJSONArray <- jpure ((if hoisted_N66914 then (jio (JSONObject.getJSONArray jsonObject (jget (gdProjectStrings).bEHAVIORS))) else (jio (JSONArray.new_))))
         assignedValue <- (JSONArray.length behaviorsJSONArray)
         jset size (assignedValue)
         forM_ [0 .. (jget size) - 1] $ \index -> javaIteration (pure ()) $ do
-            Control.Monad.void (BasicArrayList.add ((jget (this).behaviorContentList)) (jio (GDBehavior.new_1 (jio (JSONArray.getJSONObject behaviorsJSONArray index)))))
+            hoisted_N67090 <- (JSONArray.getJSONObject behaviorsJSONArray index)
+            hoisted_N67077 <- (GDBehavior.new_1 (hoisted_N67090))
+            Control.Monad.void (BasicArrayList.add ((jget (this).behaviorContentList)) (hoisted_N67077))
         pure ()
 
 

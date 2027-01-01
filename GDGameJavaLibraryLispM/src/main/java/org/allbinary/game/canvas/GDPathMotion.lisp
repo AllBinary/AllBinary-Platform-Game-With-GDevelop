@@ -61,6 +61,55 @@
   (error (JR.newException "AbstractMethodError" "bake")))
 
 
+; No mesh provider: the cells are searched here. 
+(defclass GDPathMotion_GridNavigation (JObject)
+  ())
+
+(JR.registerInterfaces (quote GDPathMotion_GridNavigation) (quote (GDPathMotion_Navigation )))
+
+(defun GDPathMotion_GridNavigation.jnew_0 ()
+  (let ((this (make-instance 'GDPathMotion_GridNavigation)))
+    (JR.rememberOuter this)
+    (GDPathMotion_GridNavigation.jinit_0 this)
+    this))
+
+(defun GDPathMotion_GridNavigation.jinit_0 (this)
+  this)
+
+        
+(unless (fboundp 'jm_findPath_4) (defgeneric jm_findPath_4 (this p1 p2 p3 p4)))
+(defmethod jm_findPath_4 ((this GDPathMotion_GridNavigation) _startX _startY _endX _endY)
+  (declare (ignorable this _startX _startY _endX _endY))
+  (let ()
+    (block jreturn
+            (return-from jreturn (JR.tagArray "F" (JR.newArray 0.0f0 0))))))
+(JR.inheritStatics "GDPathMotion_GridNavigation" "GDPathMotion_Navigation")
+
+
+(defclass GDPathMotion_GridNavigationFactory (JObject)
+  ())
+
+(JR.registerInterfaces (quote GDPathMotion_GridNavigationFactory) (quote (GDPathMotion_NavigationFactory )))
+
+(defun GDPathMotion_GridNavigationFactory.jnew_0 ()
+  (let ((this (make-instance 'GDPathMotion_GridNavigationFactory)))
+    (JR.rememberOuter this)
+    (GDPathMotion_GridNavigationFactory.jinit_0 this)
+    this))
+
+(defun GDPathMotion_GridNavigationFactory.jinit_0 (this)
+  this)
+
+        
+(unless (fboundp 'jm_bake_3) (defgeneric jm_bake_3 (this p1 p2 p3)))
+(defmethod jm_bake_3 ((this GDPathMotion_GridNavigationFactory) _cells _columns _rows)
+  (declare (ignorable this _cells _columns _rows))
+  (let ()
+    (block jreturn
+            (return-from jreturn (GDPathMotion.jstatic_GRID)))))
+(JR.inheritStatics "GDPathMotion_GridNavigationFactory" "GDPathMotion_NavigationFactory")
+
+
 (defclass GDPathMotion_Obstacle (JObject)
   ((f_objects :initform nil)
    (f_cost :initform 0.0d0)))
@@ -164,19 +213,13 @@
 
 (defvar GDPathMotion.jcell_GRID :jnone)
 (defun GDPathMotion.jstatic_GRID ()
-  (when (eq GDPathMotion.jcell_GRID :jnone) (setf GDPathMotion.jcell_GRID (let ((janon (make-instance 'JAnonymous_org_allbinary_game_canvas_GDPathMotion_1))) (setf (slot-value janon 'jcallbacks) (vector (lambda (janonSelf _x _y _tx _ty) (declare (ignorable janonSelf _x _y _tx _ty)) (let ((this janonSelf)) (declare (ignorable this))
-  (let ()
-    (block jreturn
-            (return-from jreturn (JR.tagArray "F" (JR.newArray 0.0f0 0))))))))) (JR.superInit "GDPathMotion_Navigation" 0 janon ) janon)))
+  (when (eq GDPathMotion.jcell_GRID :jnone) (setf GDPathMotion.jcell_GRID (GDPathMotion_GridNavigation.jnew_0)))
   GDPathMotion.jcell_GRID)
 (defun (setf GDPathMotion.jstatic_GRID) (value) (setf GDPathMotion.jcell_GRID value))
 
 (defvar GDPathMotion.jcell_factory :jnone)
 (defun GDPathMotion.jstatic_factory ()
-  (when (eq GDPathMotion.jcell_factory :jnone) (setf GDPathMotion.jcell_factory (let ((janon (make-instance 'JAnonymous_org_allbinary_game_canvas_GDPathMotion_2))) (setf (slot-value janon 'jcallbacks) (vector (lambda (janonSelf _cells _columns _rows) (declare (ignorable janonSelf _cells _columns _rows)) (let ((this janonSelf)) (declare (ignorable this))
-  (let ()
-    (block jreturn
-            (return-from jreturn (GDPathMotion.jstatic_GRID)))))))) (JR.superInit "GDPathMotion_NavigationFactory" 0 janon ) janon)))
+  (when (eq GDPathMotion.jcell_factory :jnone) (setf GDPathMotion.jcell_factory (GDPathMotion_GridNavigationFactory.jnew_0)))
   GDPathMotion.jcell_factory)
 (defun (setf GDPathMotion.jstatic_factory) (value) (setf GDPathMotion.jcell_factory value))
 
@@ -222,7 +265,7 @@
   (declare (ignorable _route))
     (block jreturn
         (setf _route (jm_get_1 (JR.lexicalField this 'f_routes) _layer))
-        (return-from jreturn (and (and (not (null _route)) (> (slot-value _route 'f_speed) 0)) (<= (abs (IEEEremainder (- (slot-value _route 'f_heading) _angle) 360)) _tolerance))))))
+        (return-from jreturn (and (and (not (null _route)) (> (slot-value _route 'f_speed) 0)) (<= (abs (JR.IEEEremainder (- (slot-value _route 'f_heading) _angle) 360)) _tolerance))))))
 
     
 (unless (fboundp 'jm_speed_1) (defgeneric jm_speed_1 (this p1)))
@@ -377,7 +420,7 @@
             (return-from jreturn)))
         (setf _route (jm_get_1 (JR.lexicalField this 'f_routes) _layer))
         (setf _angle (- (slot-value _route 'f_heading) _directionOffset))
-        (setf _direction (floorMod (JR.i32 (JR.round (/ (* _angle (coerce _directions 'double-float)) 360.0d0))) _directions))
+        (setf _direction (JR.floorMod (JR.i32 (JR.round (/ (* _angle (coerce _directions 'double-float)) 360.0d0))) _directions))
         (setf _animation (jm_getAnimation_1 (slot-value _layer 'f_gdObject) (JR.concat _prefix (JR.str _direction))))
         (if (jm_setAnimation_1 (slot-value _layer 'f_gdObject) _animation)
             (progn
@@ -462,12 +505,12 @@
     (block jreturn
         (if (not (= (length (JR.lexicalField this 'f_navigationCells)) 0))
             (progn
-            (setf _col (floorDiv (JR.i32 (- _x (JR.lexicalField this 'f_originX))) (JR.lexicalField this 'f_cellWidth)))
-            (setf _row (floorDiv (JR.i32 (- _y (JR.lexicalField this 'f_originY))) (JR.lexicalField this 'f_cellHeight)))
+            (setf _col (JR.floorDiv (JR.i32 (- _x (JR.lexicalField this 'f_originX))) (JR.lexicalField this 'f_cellWidth)))
+            (setf _row (JR.floorDiv (JR.i32 (- _y (JR.lexicalField this 'f_originY))) (JR.lexicalField this 'f_cellHeight)))
             (if (or (or (or (< _col 0) (< _row 0)) (>= _col (JR.lexicalField this 'f_columns))) (>= _row (JR.lexicalField this 'f_rows)))
                 (progn
                 (return-from jreturn (coerce (JR.i32 (- 1)) 'double-float))))
-            (return-from jreturn (coerce (if (eq (JR.charAt (JR.lexicalField this 'f_navigationCells) (JR.i32 (+ (JR.i32 (* _row (JR.lexicalField this 'f_columns))) _col))) (char-code #\1)) (JR.i32 (- 1)) 1) 'double-float))))
+            (return-from jreturn (coerce (if (= (JR.charAt (JR.lexicalField this 'f_navigationCells) (JR.i32 (+ (JR.i32 (* _row (JR.lexicalField this 'f_columns))) _col))) (char-code #\1)) (JR.i32 (- 1)) 1) 'double-float))))
         (setf _rate 1.0d0)
         (let* ((jitems (JR.lexicalField this 'f_obstacles)) (jcursor (unless (vectorp jitems) (jm_iterator_0 jitems))) (joffset 0))
         (block jbreak (loop while (if jcursor (jm_hasNext_0 jcursor) (< joffset (length jitems))) do (let ((_set (if jcursor (jm_next_0 jcursor) (prog1 (aref jitems joffset) (incf joffset)))))
@@ -507,10 +550,10 @@
         (setf _halfHeight (if (or (jm_hasPathOrigin_0 _layer) (not (= (length (JR.lexicalField this 'f_navigationCells)) 0))) 0 (JR.idiv (slot-value _obj 'f_height) 2)))
         (setf _borderX (JR.i32 (+ _halfWidth _border)))
         (setf _borderY (JR.i32 (+ _halfHeight _border)))
-        (setf _sx (floorDiv (JR.i32 (- (JR.i32 (+ (jm_X_0 _obj) _halfWidth)) _offsetX)) _width))
-        (setf _sy (floorDiv (JR.i32 (- (JR.i32 (+ (jm_Y_0 _obj) _halfHeight)) _offsetY)) _height))
-        (setf _tx (floorDiv (JR.i32 (- (JR.i32 (+ (slot-value _route 'f_targetX) _halfWidth)) _offsetX)) _width))
-        (setf _ty (floorDiv (JR.i32 (- (JR.i32 (+ (slot-value _route 'f_targetY) _halfHeight)) _offsetY)) _height))
+        (setf _sx (JR.floorDiv (JR.i32 (- (JR.i32 (+ (jm_X_0 _obj) _halfWidth)) _offsetX)) _width))
+        (setf _sy (JR.floorDiv (JR.i32 (- (JR.i32 (+ (jm_Y_0 _obj) _halfHeight)) _offsetY)) _height))
+        (setf _tx (JR.floorDiv (JR.i32 (- (JR.i32 (+ (slot-value _route 'f_targetX) _halfWidth)) _offsetX)) _width))
+        (setf _ty (JR.floorDiv (JR.i32 (- (JR.i32 (+ (slot-value _route 'f_targetY) _halfHeight)) _offsetY)) _height))
         (if (and (or (/= _sx _tx) (/= _sy _ty)) (< (jm_cost_4 this (JR.i32 (+ (JR.i32 (+ _offsetX (JR.i32 (* _tx _width)))) (JR.idiv _width 2))) (JR.i32 (+ (JR.i32 (+ _offsetY (JR.i32 (* _ty _height)))) (JR.idiv _height 2))) _borderX _borderY) 0.0d0))
             (progn
             (return-from jreturn)))
@@ -596,7 +639,7 @@
         (if (or (not (jm_traversable_2 this _x _y)) (not (jm_traversable_2 this _tx _ty)))
             (progn
             (return-from jreturn)))
-        (setf _path (jm_findPath_4 (JR.lexicalField this 'f_provider) (+ (floorDiv (JR.i32 (- _x (JR.lexicalField this 'f_originX))) (JR.lexicalField this 'f_cellWidth)) 0.5f0) (+ (floorDiv (JR.i32 (- _y (JR.lexicalField this 'f_originY))) (JR.lexicalField this 'f_cellHeight)) 0.5f0) (+ (floorDiv (JR.i32 (- _tx (JR.lexicalField this 'f_originX))) (JR.lexicalField this 'f_cellWidth)) 0.5f0) (+ (floorDiv (JR.i32 (- _ty (JR.lexicalField this 'f_originY))) (JR.lexicalField this 'f_cellHeight)) 0.5f0)))
+        (setf _path (jm_findPath_4 (JR.lexicalField this 'f_provider) (+ (JR.floorDiv (JR.i32 (- _x (JR.lexicalField this 'f_originX))) (JR.lexicalField this 'f_cellWidth)) 0.5f0) (+ (JR.floorDiv (JR.i32 (- _y (JR.lexicalField this 'f_originY))) (JR.lexicalField this 'f_cellHeight)) 0.5f0) (+ (JR.floorDiv (JR.i32 (- _tx (JR.lexicalField this 'f_originX))) (JR.lexicalField this 'f_cellWidth)) 0.5f0) (+ (JR.floorDiv (JR.i32 (- _ty (JR.lexicalField this 'f_originY))) (JR.lexicalField this 'f_cellHeight)) 0.5f0)))
         (if (= (length _path) 0)
             (progn
             (return-from jreturn)))
@@ -641,7 +684,7 @@
                 (setf (slot-value _route 'f_heading) (JR.toDegrees (atan _dy _dx)))))
             (if (and _rotate (> _distance 0.0d0))
                 (progn
-                (setf _turn (IEEEremainder (JR.i32 (- (+ (slot-value _route 'f_heading) _offset) (slot-value _route 'f_angle))) 360))
+                (setf _turn (JR.IEEEremainder (JR.i32 (- (+ (slot-value _route 'f_heading) _offset) (slot-value _route 'f_angle))) 360))
                 (setf _limit (* _rotationSpeed _seconds))
                 (setf (slot-value _route 'f_angle) (JR.i32 (+ (slot-value _route 'f_angle) (max (- _limit) (min _turn _limit)))))
                 (jm_setAngle_2 _obj (JR.i16 (JR.round (slot-value _route 'f_angle))) _layer)))
@@ -666,10 +709,4 @@
 
 
 (JR.classPackage "GDPathMotion" "org.allbinary.game.canvas")
-
-(defclass JAnonymous_org_allbinary_game_canvas_GDPathMotion_1 (GDPathMotion_Navigation) ((jcallbacks :initform #())))
-(JR.defmethod jm_findPath_4 ((this JAnonymous_org_allbinary_game_canvas_GDPathMotion_1) _x _y _tx _ty) (funcall (aref (slot-value this 'jcallbacks) 0) this _x _y _tx _ty))
-
-(defclass JAnonymous_org_allbinary_game_canvas_GDPathMotion_2 (GDPathMotion_NavigationFactory) ((jcallbacks :initform #())))
-(JR.defmethod jm_bake_3 ((this JAnonymous_org_allbinary_game_canvas_GDPathMotion_2) _cells _columns _rows) (funcall (aref (slot-value this 'jcallbacks) 0) this _cells _columns _rows))
 

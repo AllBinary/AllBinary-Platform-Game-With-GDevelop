@@ -11,7 +11,6 @@
         <game.sources>${game.checkout}</game.sources>
         <desktop.build>${project.basedir}/target</desktop.build>
         <mydev>${game.checkout}/..</mydev>
-        <compatibility>${mydev}/workzig/j2me/GDGameDesktopCompatibilityZigM</compatibility>
         <integration>${mydev}/AllBinary-Platform-Integration/embedded/j2me/microemulator</integration>
         <app>${project.build.directory}/application</app>
         <java.swt>${game.checkout}/platformx/j2se/GDGameJ2SEWithSWTApplicationM</java.swt>
@@ -97,7 +96,6 @@
                                 <argument>-Dgame-sources=${game.sources}</argument>
                                 <argument>-Dresolved=${app}/resolved</argument>
                                 <argument>-Dmute-sources=${app}/muted</argument>
-                                <argument>-Dcompatibility=${compatibility}/src/main/java</argument>
                             </arguments>
                         </configuration>
                     </execution>

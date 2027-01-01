@@ -116,7 +116,10 @@
         (vreset! l_size (JR/invoke @l_allBinaryGameLayerManager :jm_getSize_0))
         (vreset! l_draggableGameLayer nil)
         (do (vreset! l_index 0)
-            (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
+            (JR/jfor false true (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
+            (if (not (JR/instance-of (JR/invoke @l_allBinaryGameLayerManager :jm_getLayerAt_1 @l_index) 'CollidableDestroyableDamageableLayer))
+                (do
+                (JR/jcontinue)))
             (vreset! l_draggableGameLayer (JR/invoke @l_allBinaryGameLayerManager :jm_getLayerAt_1 @l_index))
             (if (== (JR/invoke (JR/fget this :gameLayerDraggedList) :jm_size_0) 0)
                 (do

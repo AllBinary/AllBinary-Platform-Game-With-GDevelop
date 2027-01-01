@@ -63,13 +63,17 @@ class GraphicsFeatureFactory;
         
 class GDGameEarlyResourcesOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory: public GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory {
 
+    public: using JavaTwoStep = void;
+    public: explicit GDGameEarlyResourcesOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory(JavaBlank javaBlank);
+        
 public: GDGameEarlyResourcesOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory();
+public: void javaConstruct();
 
                 //@Throws(Exception.constructor)
             
-    public: void init(int32_t level);
+    public: virtual void init(int32_t level);
 
-    public: bool isFeature();
+    public: virtual bool isFeature();
 
 
 };

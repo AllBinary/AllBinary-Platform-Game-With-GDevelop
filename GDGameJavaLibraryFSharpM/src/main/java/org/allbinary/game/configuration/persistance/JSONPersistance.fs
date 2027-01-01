@@ -37,6 +37,21 @@ type JSONPersistance =
         then
             this.jfields_JSONPersistance()
     
+    override this.getRecordId(client: AbeClientInformationInterface) : string =
+        JSONPersistance.recordName(base.getRecordId(client))
+    
+    static member recordName(fullName: string) : string =
+        let mutable jflow = 0
+        let mutable jret : string = Unchecked.defaultof<string>
+        if JString.length(fullName) <= 32 then
+            jret <- fullName
+            jflow <- 1
+        if jflow = 0 then
+            let mutable suffix : string = Integer.toHexString(JString.hashCode(fullName))
+            jret <- JR.nn(JR.nn(JString.substring(fullName, 0, (31 - JString.length(suffix)))) + JR.nn("_")) + JR.nn(suffix)
+            jflow <- 1
+        jret
+    
     abstract loadAll : abeClientInformation: AbeClientInformationInterface -> unit
     default this.loadAll(abeClientInformation: AbeClientInformationInterface) : unit =
         this.loadAll(abeClientInformation, 1)
@@ -75,11 +90,19 @@ type JSONPersistance =
         let mutable recordStore : RecordStore = RecordStore.openRecordStore(this.getRecordId(abeClientInformation), true)
         let mutable byteArrayOutputStream : ByteArrayOutputStream = (new ByteArrayOutputStream())
         let mutable outputStream : DataOutputStream = (new DataOutputStream(byteArrayOutputStream))
-        ignore (outputStream.writeUTF((box (stringAsJSON) :?> string)))
+        outputStream.writeUTF((box (stringAsJSON) :?> string))
         let mutable savedGameBytes : sbyte[] = byteArrayOutputStream.toByteArray()
-        ignore (recordStore.addRecord(savedGameBytes, 0, savedGameBytes.Length))
-        recordStore.closeRecordStore()
-        ()
+        try
+            let mutable records : RecordEnumeration = recordStore.enumerateRecords(NullRecordFilter.NULL_RECORD_FILTER, NullRecordComparator.NULL_RECORD_COMPARATOR, false)
+            try
+                if records.hasNextElement() then
+                    recordStore.setRecord(records.nextRecordId(), savedGameBytes, 0, savedGameBytes.Length)
+                else
+                    ignore (recordStore.addRecord(savedGameBytes, 0, savedGameBytes.Length))
+            finally
+                records.destroy()
+        finally
+            recordStore.closeRecordStore()
     
     abstract getJSONAsString : unit -> string
     default this.getJSONAsString() : string =

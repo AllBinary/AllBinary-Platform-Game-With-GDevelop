@@ -60,12 +60,16 @@ class TempMovementBehavior
             : public virtual Object
              {
 
-    private: static TempMovementBehavior* NULL_TEMP_MOVEMENT_BEHAVIOR_owner();
-    public: static TempMovementBehavior* NULL_TEMP_MOVEMENT_BEHAVIOR;
+    private: static JavaVar<TempMovementBehavior*>& NULL_TEMP_MOVEMENT_BEHAVIOR_owner();
+    public: static /*final*/JavaFin<TempMovementBehavior*> NULL_TEMP_MOVEMENT_BEHAVIOR;
 
 
             
     public: TempMovementBehavior();
+    public: void javaConstruct();
+        
+    public: using JavaTwoStep = void;
+    public: explicit TempMovementBehavior(JavaBlank javaBlank);
         
 };
 

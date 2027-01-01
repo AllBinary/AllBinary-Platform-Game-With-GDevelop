@@ -62,11 +62,16 @@ class ResourceInitialization;
         
 class GDGameStaticInitializer: public CommonGameInitialization {
 
-public: GDGameStaticInitializer(std::vector<ResourceInitialization*> resourceInitializationArray, int32_t portion);
+    public: using JavaTwoStep = void;
+    public: explicit GDGameStaticInitializer(JavaBlank javaBlank);
+        
+public: GDGameStaticInitializer(JavaArray<ResourceInitialization*> resourceInitializationArray, int32_t portion);
+public: void javaConstruct(JavaArray<ResourceInitialization*> resourceInitializationArray, int32_t portion);
+    public: //array parameters by reference: temporaries
 
                 //@Throws(Exception.constructor)
             
-    public: void initGame();
+    public: virtual void initGame();
 
 
 };

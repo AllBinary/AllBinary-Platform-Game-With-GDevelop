@@ -66,21 +66,25 @@ class StdUtil;
         
 class GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory: public BaseResourceAnimationInterfaceFactoryInterfaceFactory {
 
-    public: static inline const std::string DEFAULT_EARLY_IMAGE_ANIMATIONS = "Early Image Animations";
+    public: static inline const /*final*/std::string DEFAULT_EARLY_IMAGE_ANIMATIONS = "Early Image Animations";
 
+    public: using JavaTwoStep = void;
+    public: explicit GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory(JavaBlank javaBlank);
+        
 public: GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory(std::string name);
+public: void javaConstruct(std::string name);
 
                 //@Throws(Exception.constructor)
             
-    public: void init(int32_t level);
+    public: virtual void init(int32_t level);
 
                 //@Throws(Exception.constructor)
             
-    /*protected*/ public: void initImageCache(ImageCache* imageCache, int32_t level);
+    /*protected*/ public: virtual void initImageCache(ImageCache* imageCache, int32_t level);
 
-    public: bool isFeature();
+    public: virtual bool isFeature();
 
-    public: bool isLoadingLevel(int32_t level);
+    public: virtual bool isLoadingLevel(int32_t level);
 
                 //@Throws(Exception.constructor)
             

@@ -14,7 +14,8 @@
 // package org.allbinary.game.init
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -31,6 +32,7 @@ pub const GDGameResourceInitialization = struct {
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit();
         return this;
     }
@@ -38,13 +40,14 @@ pub const GDGameResourceInitialization = struct {
     pub fn jinit(this: *Self) void {
         _ = &this;
         Inheritance.construct(&this.base, "create", .{});
+        if (Inheritance.thrown()) return;
         Inheritance.bindOverrides(this);
     }
     
 
     // throws Exception
     pub fn init(self: *Self) void {
-        _ = Inheritance.callSuper(&self.base, "init", .{  });
+        _ = self.base.base.init();
     }
 };
 

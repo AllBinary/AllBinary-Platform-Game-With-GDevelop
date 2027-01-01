@@ -27,9 +27,6 @@
         
         #include "org/allbinary/game/layer/GDTwodBehavior.h"
         
-#include <org/allbinary/graphics/form/CommandCurrentSelectionForm.h>
-#include <org/allbinary/game/layer/GDRotationBehavior.h>
-#include <org/allbinary/game/layer/GDSoftJoystickAnimationBehavior.h>
 
             #include <cstdint>
             #include <memory>
@@ -83,7 +80,17 @@
 #endif
 
 
-GDTwodBehavior::GDTwodBehavior(GDAnimationBehaviorBase* animationBehavior){
+GDTwodBehavior::GDTwodBehavior(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
+
+        
+GDTwodBehavior::GDTwodBehavior(GDAnimationBehaviorBase* animationBehavior) : GDTwodBehavior(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct(animationBehavior));
+        }
+        
+auto GDTwodBehavior::javaConstruct(GDAnimationBehaviorBase* animationBehavior) -> void
+            {
 this->animationBehavior= animationBehavior;
     
 }
@@ -98,29 +105,29 @@ this->animationBehavior= animationBehavior;
     auto GDTwodBehavior::reset(GDGameLayer* gameLayer, GDObject* gdObject) -> void{
 this->rotationRemainder= 0;
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->set(values...)) { if (auto* widget = dynamic_cast<GDRotationBehavior*>(receiver)) return widget->GDRotationBehavior::set(values...); if (auto* widget = dynamic_cast<GDSoftJoystickAnimationBehavior*>(receiver)) return widget->GDSoftJoystickAnimationBehavior::set(values...); return receiver->set(values...); }(this->animationBehavior, gameLayer, gdObject));;
+(JavaTemps(), javaHere(this->animationBehavior)->set(gameLayer, javaRaw(gdObject)));
     
 }
 
 
     auto GDTwodBehavior::updateRotation(GDGameLayer* gameLayer, int64_t timeDelta) -> void{
 
-    GDObject* gdObject = gameLayer->gdObject;;
+    JavaFin<GDObject*> gdObject = (JavaTemps(), javaFresh(javaHere(gameLayer)->gdObject));;
     
 
-    float newPortion = (gdObject->rotationP *timeDelta /1000);;
+    float newPortion = (JavaTemps(), (javaHere(gdObject)->rotationP *timeDelta /1000.0f));;
     
 this->rotationRemainder= this->rotationRemainder +newPortion;
     
 
-    int16_t angleAdjustment = static_cast<int16_t>(this->rotationRemainder);;
+    int16_t angleAdjustment = javaNumberCast<int16_t>(javaRaw(this->rotationRemainder));;
     
 
                         if(angleAdjustment != 0)
                         
                                     {
                                     
-    int32_t adjustedAngle2 = gdObject->angleP +angleAdjustment;;
+    int32_t adjustedAngle2 = (JavaTemps(), javaHere(gdObject)->angleP +angleAdjustment);;
     
 
         while(adjustedAngle2 > 359)
@@ -136,11 +143,11 @@ adjustedAngle2 += 360;
     
 }
 
-gdObject->setAngle(static_cast<int16_t>(adjustedAngle2));
+(JavaTemps(), javaHere(gdObject)->setAngle(javaNumberCast<int16_t>(adjustedAngle2)));
     
-gdObject->angleP= static_cast<int16_t>(adjustedAngle2);
+(JavaTemps(), javaHere(gdObject)->angleP= javaNumberCast<int16_t>(adjustedAngle2));
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->setRotation(values...)) { if (auto* widget = dynamic_cast<GDRotationBehavior*>(receiver)) return widget->GDRotationBehavior::setRotation(values...); return receiver->setRotation(values...); }(this->getAnimationBehavior(), gameLayer, angleAdjustment));;
+(JavaTemps(), javaHere(JavaTemps().keep(this->getAnimationBehavior()))->setRotation(gameLayer, angleAdjustment));
     
 this->rotationRemainder -= angleAdjustment;
     

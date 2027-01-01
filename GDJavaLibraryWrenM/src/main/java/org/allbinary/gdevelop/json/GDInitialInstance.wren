@@ -82,9 +82,9 @@ class GDInitialInstance is JObject {
         _zOrder = jsonObject.getInt(gdProjectStrings.Z_ORDER)
         _personalizedSize = jsonObject.getBoolean(gdProjectStrings.CUSTOM_SIZE)
         _layer = jsonObject.getString(gdProjectStrings.LAYER)
-        _width = jsonObject.getDouble(gdProjectStrings.WIDTH)
-        _height = jsonObject.getDouble(gdProjectStrings.HEIGHT)
-        _persistentUuid = jsonObject.getString(gdProjectStrings.PERSISTED_UUID)
+        _width = ((_personalizedSize || jsonObject.has(gdProjectStrings.WIDTH)) ? jsonObject.getDouble(gdProjectStrings.WIDTH) : 0)
+        _height = ((_personalizedSize || jsonObject.has(gdProjectStrings.HEIGHT)) ? jsonObject.getDouble(gdProjectStrings.HEIGHT) : 0)
+        _persistentUuid = (jsonObject.has(gdProjectStrings.PERSISTED_UUID) ? jsonObject.getString(gdProjectStrings.PERSISTED_UUID) : "")
         var numberPropertiesJSONArray = jsonObject.getJSONArray(gdProjectStrings.NUMBER_PROPERTIES)
         var size = JR.length(numberPropertiesJSONArray)
         var nextJSONObject = null

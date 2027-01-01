@@ -47,35 +47,35 @@ struct SoftJoystickInterface {
 void SoftJoystickInterface_staticInit(void);
 
 static inline void SoftJoystickInterface_setId(void* this, int32_t id) {
-    ((__typeof__(((SoftJoystickInterface*) nullptr)->setId)) java_method_of(this, "setId"))(this, id);
+    ((__typeof__(((SoftJoystickInterface*) nullptr)->setId)) java_method_call(this, "setId"))(this, id);
 }
 
 static inline int32_t SoftJoystickInterface_getId(void* this) {
-    return ((__typeof__(((SoftJoystickInterface*) nullptr)->getId)) java_method_of(this, "getId"))(this);
+    return ((__typeof__(((SoftJoystickInterface*) nullptr)->getId)) java_method_call(this, "getId"))(this);
 }
 
 static inline void SoftJoystickInterface_setPoint(void* this, GPoint* point) {
-    ((__typeof__(((SoftJoystickInterface*) nullptr)->setPoint)) java_method_of(this, "setPoint"))(this, point);
+    ((__typeof__(((SoftJoystickInterface*) nullptr)->setPoint)) java_method_call(this, "setPoint"))(this, point);
 }
 
 static inline GPoint* SoftJoystickInterface_getPoint(void* this) {
-    return ((__typeof__(((SoftJoystickInterface*) nullptr)->getPoint)) java_method_of(this, "getPoint"))(this);
+    return ((__typeof__(((SoftJoystickInterface*) nullptr)->getPoint)) java_method_call(this, "getPoint"))(this);
 }
 
 static inline void SoftJoystickInterface_setStickForceX(void* this, float stickForceX) {
-    ((__typeof__(((SoftJoystickInterface*) nullptr)->setStickForceX)) java_method_of(this, "setStickForceX"))(this, stickForceX);
+    ((__typeof__(((SoftJoystickInterface*) nullptr)->setStickForceX)) java_method_call(this, "setStickForceX"))(this, stickForceX);
 }
 
 static inline void SoftJoystickInterface_setStickForceY(void* this, float stickForceY) {
-    ((__typeof__(((SoftJoystickInterface*) nullptr)->setStickForceY)) java_method_of(this, "setStickForceY"))(this, stickForceY);
+    ((__typeof__(((SoftJoystickInterface*) nullptr)->setStickForceY)) java_method_call(this, "setStickForceY"))(this, stickForceY);
 }
 
 static inline float SoftJoystickInterface_StickForceX(void* this) {
-    return ((__typeof__(((SoftJoystickInterface*) nullptr)->StickForceX)) java_method_of(this, "StickForceX"))(this);
+    return ((__typeof__(((SoftJoystickInterface*) nullptr)->StickForceX)) java_method_call(this, "StickForceX"))(this);
 }
 
 static inline float SoftJoystickInterface_StickForceY(void* this) {
-    return ((__typeof__(((SoftJoystickInterface*) nullptr)->StickForceY)) java_method_of(this, "StickForceY"))(this);
+    return ((__typeof__(((SoftJoystickInterface*) nullptr)->StickForceY)) java_method_call(this, "StickForceY"))(this);
 }
 
 

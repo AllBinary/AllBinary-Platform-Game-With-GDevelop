@@ -39,6 +39,7 @@ typedef struct J2MEGDGameStaticInitializer J2MEGDGameStaticInitializer;
 struct J2MEGDGameStaticInitializer {
     GDGameStaticInitializer base;
 };
+extern const JavaRefs J2MEGDGameStaticInitializer_refs;
 
 
 J2MEGDGameStaticInitializer* J2MEGDGameStaticInitializer_new(ResourceInitialization** resourceInitializationArray, int32_t portion);

@@ -36,10 +36,13 @@ typedef struct GDGameSoundsFactory GDGameSoundsFactory;
 struct GDGameSoundsFactory {
     char unused;
 };
+extern const JavaRefs GDGameSoundsFactory_refs;
 
 
 GDGameSoundsFactory* GDGameSoundsFactory_new(void);
 void GDGameSoundsFactory_init(GDGameSoundsFactory* this);
+#define GDGameSoundsFactory_new0 GDGameSoundsFactory_new
+#define GDGameSoundsFactory_init0 GDGameSoundsFactory_init
 
 SoundsFactoryInterface* GDGameSoundsFactory_getInstance(void);
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.

@@ -33,10 +33,16 @@
 (defn jinitfields [this]
   (JR/fdefault this :PATHFINDING_BEHAVIOR_INDEX 0)
   (JR/fdefault this :DRAGGABLE_BEHAVIOR_INDEX 0)
+  (JR/fdefault this :PHYSICS2_BEHAVIOR_INDEX 0)
+  (JR/fdefault this :TOPDOWNMOVEMENT_BEHAVIOR_INDEX 0)
+  (JR/fdefault this :SPRITEPROJECTION_BEHAVIOR_INDEX 0)
   (JR/fdefault this :MAX 0)
     (JR/fset this :PATHFINDING_BEHAVIOR_INDEX 0)
     (JR/fset this :DRAGGABLE_BEHAVIOR_INDEX 1)
-    (JR/fset this :MAX (unchecked-int (unchecked-add (JR/fget this :DRAGGABLE_BEHAVIOR_INDEX) 1)))
+    (JR/fset this :PHYSICS2_BEHAVIOR_INDEX 2)
+    (JR/fset this :TOPDOWNMOVEMENT_BEHAVIOR_INDEX (unchecked-int (unchecked-add (JR/fget this :PHYSICS2_BEHAVIOR_INDEX) 1)))
+    (JR/fset this :SPRITEPROJECTION_BEHAVIOR_INDEX (unchecked-int (unchecked-add (JR/fget this :TOPDOWNMOVEMENT_BEHAVIOR_INDEX) 1)))
+    (JR/fset this :MAX (unchecked-int (unchecked-add (JR/fget this :SPRITEPROJECTION_BEHAVIOR_INDEX) 1)))
   this)
 
 (defn jinit_0 [this]

@@ -62,12 +62,12 @@ class GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory : org_allbinary_
             return;
         }
         int portion = 120;
-        string loadingString = this.toString() ~ " Loading: ";
+        string loadingString = jstr(this.toString()) ~ " Loading: ";
         int index = 0;
         ProgressCanvas progressCanvas = ProgressCanvasFactory.getInstance();
-        progressCanvas.addNormalPortion(portion, loadingString ~ jstr(index++));
+        progressCanvas.addNormalPortion(portion, jstr(loadingString) ~ jstr(index++));
         this.addRectangles();
-        progressCanvas.addNormalPortion(portion, loadingString ~ jstr(index++));
+        progressCanvas.addNormalPortion(portion, jstr(loadingString) ~ jstr(index++));
         super.init_(level);
     }
     

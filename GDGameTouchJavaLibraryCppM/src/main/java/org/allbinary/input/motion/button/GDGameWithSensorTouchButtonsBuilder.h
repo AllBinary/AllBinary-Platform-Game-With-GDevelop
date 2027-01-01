@@ -114,10 +114,16 @@ class GDGameWithSensorTouchButtonsBuilder: public BaseTouchInput {
 
             
     public: GDGameWithSensorTouchButtonsBuilder();
+    public: void javaConstruct();
         
-    /*protected*/ public: LogUtil* logUtil;
+    public: using JavaTwoStep = void;
+    public: explicit GDGameWithSensorTouchButtonsBuilder(JavaBlank javaBlank);
+        
+    /*protected*/ public: /*final*/JavaFin<LogUtil*> logUtil = {};
 
-    public: BasicArrayList* getList();
+    public: virtual BasicArrayList* getList();
+
+    private: void javaFields();
 
 
 };

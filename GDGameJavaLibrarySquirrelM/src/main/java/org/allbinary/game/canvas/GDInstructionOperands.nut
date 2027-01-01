@@ -541,7 +541,7 @@ class GDInstructionOperands extends ::JObject {
         if (::GDInstructionOperands.jclinitstate[0] != 3) jclinit(::GDInstructionOperands);
         if (jinstanceof(value, "Number")) {
             local number = value;
-            if ((number.doubleValue_0() == number.longValue_0())) {
+            if ((number.doubleValue_0() == (number.longValue_0()).tofloat())) {
                 return ::Long.toString_1(number.longValue_0());
             }
         }
@@ -810,6 +810,18 @@ class GDInstructionOperands extends ::JObject {
             case "FileSystem::PathDelimiter":
             case "FileSystem::this.gdUtil.PathDelimiter":
                     return ::String.valueOf_1(jcharstr(::FileSystem.PathDelimiter_0()));
+            case "FileSystem.UserHomePath":
+            case "FileSystem::UserHomePath":
+            case "FileSystem::this.gdUtil.UserHomePath":
+                    return ::FileSystem.UserHomePath_0();
+            case "FileSystem.DirectoryName":
+            case "FileSystem::DirectoryName":
+            case "FileSystem::this.gdUtil.DirectoryName":
+                    return ::FileSystem.DirectoryName_1(this.text_1(arg));
+            case "FileSystem.ExtensionName":
+            case "FileSystem::ExtensionName":
+            case "FileSystem::this.gdUtil.ExtensionName":
+                    return ::FileSystem.ExtensionName_1(this.text_1(arg));
             case "LastPressedKey":
                     return this.state.lastPressedKey_0();
             case "Toolbar::SelectedTool":
@@ -839,6 +851,18 @@ class GDInstructionOperands extends ::JObject {
                         return "";
                     }
                     return ::String.join_2(this.text_1(arg.substring_1(jint(comma + 1))), values);
+            case "StrReplaceAll":
+            case "StrReplaceOne":
+                    local last = ::GDInstructionOperands.operator_2(arg, ",");
+                    local first = ::GDInstructionOperands.operator_2(arg.substring_2(0, last), ",");
+                    local whole = this.text_1(arg.substring_2(0, first));
+                    local find = this.text_1(arg.substring_2(jint(first + 1), last));
+                    local replacement = this.text_1(arg.substring_1(jint(last + 1)));
+                    if (function_.equals_1("StrReplaceAll")) {
+                        return whole.replace_2(find, replacement);
+                    }
+                    local found = whole.indexOf_1(find);
+                    return ((found < 0) ? whole : ((whole.substring_2(0, found) + replacement) + whole.substring_1(jint(found + find.length_0()))));
             case "SubStr":
                     local end = ::GDInstructionOperands.operator_2(arg, ",");
                     local split = ::GDInstructionOperands.operator_2(arg.substring_2(0, end), ",");
@@ -1806,7 +1830,7 @@ class GDInstructionOperands extends ::JObject {
                             return (this.variables.count_2(layer.gdObject, ::GDInstructionOperands.path_1(arg))).tofloat();
                         }
                         if (method.equals_1("Sprite")) {
-                            return (layer.getIndexedAnimationInterface_0().getFrame_0()).tofloat();
+                            return layer.getIndexedAnimationInterface_0().getFrame_0();
                         }
                         if (method.equals_1("XOffset")) {
                             return layer.textureOffsetX;

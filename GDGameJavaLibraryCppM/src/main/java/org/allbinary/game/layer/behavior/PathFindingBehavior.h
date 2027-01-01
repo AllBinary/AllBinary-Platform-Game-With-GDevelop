@@ -64,18 +64,22 @@ class BasicArrayList;
         
 class PathFindingBehavior: public GDBehavior {
 
-    private: static PathFindingBehavior* instance_owner();
-    private: static PathFindingBehavior* instance;
+    private: static JavaVar<PathFindingBehavior*>& instance_owner();
+    private: static /*final*/JavaFin<PathFindingBehavior*> instance;
 
     public: static PathFindingBehavior* getInstance();
 
+    public: using JavaTwoStep = void;
+    public: explicit PathFindingBehavior(JavaBlank javaBlank);
+        
 private: PathFindingBehavior();
+public: void javaConstruct();
 
-    public: bool process(BasicArrayList* gameLayerList, int32_t index, Graphics* graphics);
+    public: virtual bool process(BasicArrayList* gameLayerList, int32_t index, Graphics* graphics);
 
                 //@Throws(Exception.constructor)
             
-    public: void setTarget(GDGameLayer* sourceGameLayer, GDGameLayer* targetGameLayer, int32_t x, int32_t y);
+    public: virtual void setTarget(GDGameLayer* sourceGameLayer, GDGameLayer* targetGameLayer, int32_t x, int32_t y);
 
 
 };

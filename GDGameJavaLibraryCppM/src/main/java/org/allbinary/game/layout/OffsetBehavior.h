@@ -59,16 +59,20 @@ class OffsetBehavior: public BaseOffsetBehavior {
 
     public: static OffsetBehavior* getInstance();
 
-    private: static OffsetBehavior* instance_owner();
-    private: static OffsetBehavior* instance;
+    private: static JavaVar<OffsetBehavior*>& instance_owner();
+    private: static /*final*/JavaFin<OffsetBehavior*> instance;
 
 
             
     public: OffsetBehavior();
+    public: void javaConstruct();
         
-    public: int32_t PointX(int32_t value);
+    public: using JavaTwoStep = void;
+    public: explicit OffsetBehavior(JavaBlank javaBlank);
+        
+    public: virtual int32_t PointX(int32_t value);
 
-    public: int32_t PointY(int32_t value);
+    public: virtual int32_t PointY(int32_t value);
 
 
 };

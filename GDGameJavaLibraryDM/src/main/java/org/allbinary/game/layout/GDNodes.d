@@ -27,7 +27,7 @@ class GDNodes : JObjectBase
     alias BasicArrayList = org_allbinary_util_BasicArrayList.BasicArrayList;
     alias BasicArrayListD = org_allbinary_util_BasicArrayListD.BasicArrayListD;
     alias GDNode = org_allbinary_game_layout_GDNode.GDNode;
-    BasicArrayList runnableList;
+    BasicArrayList runnableList; alias runnableList_jfield = runnableList;
 
 // Java field initializers and instance initializer blocks run after the super constructor
 private void jfields_GDNodes()

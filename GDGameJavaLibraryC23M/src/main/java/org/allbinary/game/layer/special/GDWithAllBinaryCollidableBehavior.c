@@ -18,28 +18,31 @@
 #endif
 
 
+JAVA_REFS_OF(GDWithAllBinaryCollidableBehavior, &CollidableBaseBehavior_refs, JAVA_FIELD_OFFSET(GDWithAllBinaryCollidableBehavior, conditionWIthGroupActions), JAVA_FIELD_OFFSET(GDWithAllBinaryCollidableBehavior, IS_COLLISION), -1);
 
 
 
 
 
 
+
+
+static void GDWithAllBinaryCollidableBehavior_staticInitBody(void) {
+    CollidableBaseBehavior_staticInit();
+}
 
 void GDWithAllBinaryCollidableBehavior_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.game.layer.special.GDWithAllBinaryCollidableBehavior", GDWithAllBinaryCollidableBehavior_staticInitBody);
 }
 
 void GDWithAllBinaryCollidableBehavior_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("GDWithAllBinaryCollidableBehavior", "CollidableBaseBehavior");
+    java_register_class_name("GDWithAllBinaryCollidableBehavior", "org.allbinary.game.layer.special.GDWithAllBinaryCollidableBehavior");
     java_register_method("GDWithAllBinaryCollidableBehavior", "isCollision", (void*) GDWithAllBinaryCollidableBehavior_isCollision);
     java_register_method("GDWithAllBinaryCollidableBehavior", "isCollision(CollidableCompositeLayer|CollidableCompositeLayer|)", (void*) GDWithAllBinaryCollidableBehavior_isCollision);
     java_register_method("GDWithAllBinaryCollidableBehavior", "isCollision@3", (void*) GDWithAllBinaryCollidableBehavior_isCollision);
@@ -55,35 +58,36 @@ void GDWithAllBinaryCollidableBehavior_register(void) {
     java_register_method("GDWithAllBinaryCollidableBehavior", "toString", (void*) GDWithAllBinaryCollidableBehavior_toString);
     java_register_method("GDWithAllBinaryCollidableBehavior", "toString(CollidableCompositeLayer|CollidableCompositeLayer|StringMaker|)", (void*) GDWithAllBinaryCollidableBehavior_toString);
     java_register_method("GDWithAllBinaryCollidableBehavior", "toString@4", (void*) GDWithAllBinaryCollidableBehavior_toString);
+    registered = true;
 }
 
 static void GDWithAllBinaryCollidableBehavior_initFields(GDWithAllBinaryCollidableBehavior* this) {
     
-    this->IS_COLLISION = "isCollision";
+    J_S(J_SET(this->IS_COLLISION, "isCollision"));
 }
 
 
 void GDWithAllBinaryCollidableBehavior_init(GDWithAllBinaryCollidableBehavior* this, GDConditionWithGroupActions* collidableBehavior, bool collidable) {
     GDWithAllBinaryCollidableBehavior_register();
     GDWithAllBinaryCollidableBehavior_staticInit();
-        CollidableBaseBehavior_init(&this->base, collidable);
+        J_S(CollidableBaseBehavior_init(&this->base, collidable));
         GDWithAllBinaryCollidableBehavior_initFields(this);
-        this->conditionWIthGroupActions = collidableBehavior;
+        J_S(J_SET(this->conditionWIthGroupActions, collidableBehavior));
 }
 
 GDWithAllBinaryCollidableBehavior* GDWithAllBinaryCollidableBehavior_new(GDConditionWithGroupActions* collidableBehavior, bool collidable) {
-    GDWithAllBinaryCollidableBehavior* this = java_object_alloc(sizeof(GDWithAllBinaryCollidableBehavior), "GDWithAllBinaryCollidableBehavior");
+    GDWithAllBinaryCollidableBehavior* this = JAVA_NEW(GDWithAllBinaryCollidableBehavior);
     GDWithAllBinaryCollidableBehavior_init(this, collidableBehavior, collidable);
     return this;
 }
 
 
 bool GDWithAllBinaryCollidableBehavior_isCollision(GDWithAllBinaryCollidableBehavior* this, CollidableCompositeLayer* ownerLayer, CollidableCompositeLayer* collisionLayer) {
-        GDWithAllBinaryCollidableBehavior* gdWithAllBinaryCollidableBehavior = (((GDWithAllBinaryCollidableBehavior*) ({ void* c23_receiver = (void*) (collisionLayer); ((typeof(&CollidableCompositeLayer_getCollidableInferface)) java_virtual_method(c23_receiver, "getCollidableInferface", "getCollidableInferface()", (void*) &CollidableCompositeLayer_getCollidableInferface))(c23_receiver); })));
-        if (({ void* c23_receiver = (void*) (gdWithAllBinaryCollidableBehavior->conditionWIthGroupActions->groupWithActionsList); ((typeof(&BasicArrayList_size)) java_virtual_method(c23_receiver, "size", "size()", (void*) &BasicArrayList_size))(c23_receiver); }) > 0) {
-            if (({ void* c23_receiver = (void*) (ownerLayer); ((typeof(&AllBinaryLayer_getGroupInterface)) java_virtual_method(c23_receiver, "getGroupInterface", "getGroupInterface()", (void*) &AllBinaryLayer_getGroupInterface))(c23_receiver); })[0] != ({ void* c23_receiver = (void*) (collisionLayer); ((typeof(&AllBinaryLayer_getGroupInterface)) java_virtual_method(c23_receiver, "getGroupInterface", "getGroupInterface()", (void*) &AllBinaryLayer_getGroupInterface))(c23_receiver); })[0]) {
+        J_VAR(GDWithAllBinaryCollidableBehavior*, gdWithAllBinaryCollidableBehavior, (J_X(((GDWithAllBinaryCollidableBehavior*) J_X(({ void* c23_receiver = (void*) (collisionLayer); ((typeof(&CollidableCompositeLayer_getCollidableInferface)) java_virtual_method(c23_receiver, "getCollidableInferface", "getCollidableInferface()", (void*) &CollidableCompositeLayer_getCollidableInferface))(c23_receiver); }))))));
+        if (J_X(J_X(({ void* c23_receiver = (void*) (J_L(J_F(gdWithAllBinaryCollidableBehavior->conditionWIthGroupActions)->groupWithActionsList)); ((typeof(&BasicArrayList_size)) java_virtual_method(c23_receiver, "size", "size()", (void*) &BasicArrayList_size))(c23_receiver); })) > 0)) {
+            if (J_X(({ auto jo1 = J_X(J_L((*JAVA_AT(J_X(({ void* c23_receiver = (void*) (ownerLayer); ((typeof(&AllBinaryLayer_getGroupInterface)) java_virtual_method(c23_receiver, "getGroupInterface", "getGroupInterface()", (void*) &AllBinaryLayer_getGroupInterface))(c23_receiver); })), 0)))); (bool) (jo1 != J_L((*JAVA_AT(J_X(({ void* c23_receiver = (void*) (collisionLayer); ((typeof(&AllBinaryLayer_getGroupInterface)) java_virtual_method(c23_receiver, "getGroupInterface", "getGroupInterface()", (void*) &AllBinaryLayer_getGroupInterface))(c23_receiver); })), 0)))); }))) {
                 if (ownerLayer != collisionLayer) {
-                    return CollidableBaseBehavior_isCollision((&this->base), ownerLayer, collisionLayer);
+                    return J_X(J_X(CollidableBaseBehavior_isCollision((&this->base), ownerLayer, collisionLayer)));
                 }
             }
         } else {
@@ -94,26 +98,26 @@ bool GDWithAllBinaryCollidableBehavior_isCollision(GDWithAllBinaryCollidableBeha
 
 // throws Exception
 void GDWithAllBinaryCollidableBehavior_collide(GDWithAllBinaryCollidableBehavior* this, CollidableCompositeLayer* ownerLayer, CollidableCompositeLayer* collisionLayer) {
-        if (({ void* c23_receiver = (void*) ((((CollidableDestroyableDamageableLayer*) collisionLayer))); ((typeof(&CollidableDestroyableDamageableLayer_isDestroyed)) java_virtual_method(c23_receiver, "isDestroyed", "isDestroyed()", (void*) &CollidableDestroyableDamageableLayer_isDestroyed))(c23_receiver); })) {
+        if (J_X(({ void* c23_receiver = (void*) ((((CollidableDestroyableDamageableLayer*) collisionLayer))); ((typeof(&CollidableDestroyableDamageableLayer_isDestroyed)) java_virtual_method(c23_receiver, "isDestroyed", "isDestroyed()", (void*) &CollidableDestroyableDamageableLayer_isDestroyed))(c23_receiver); }))) {
             return;
         }
-        if (({ void* c23_receiver = (void*) ((((CollidableDestroyableDamageableLayer*) ownerLayer))); ((typeof(&CollidableDestroyableDamageableLayer_isDestroyed)) java_virtual_method(c23_receiver, "isDestroyed", "isDestroyed()", (void*) &CollidableDestroyableDamageableLayer_isDestroyed))(c23_receiver); })) {
+        if (J_X(({ void* c23_receiver = (void*) ((((CollidableDestroyableDamageableLayer*) ownerLayer))); ((typeof(&CollidableDestroyableDamageableLayer_isDestroyed)) java_virtual_method(c23_receiver, "isDestroyed", "isDestroyed()", (void*) &CollidableDestroyableDamageableLayer_isDestroyed))(c23_receiver); }))) {
             return;
         }
-        if (({ void* c23_receiver = (void*) (this->conditionWIthGroupActions->groupWithActionsList); ((typeof(&BasicArrayList_size)) java_virtual_method(c23_receiver, "size", "size()", (void*) &BasicArrayList_size))(c23_receiver); }) > 0) {
-            Group** groupInterfaceArray = ({ void* c23_receiver = (void*) (collisionLayer); ((typeof(&AllBinaryLayer_getGroupInterface)) java_virtual_method(c23_receiver, "getGroupInterface", "getGroupInterface()", (void*) &AllBinaryLayer_getGroupInterface))(c23_receiver); });
-            int32_t size = java_array_length(groupInterfaceArray);
+        if (J_X(J_X(({ void* c23_receiver = (void*) (J_L(J_F(this->conditionWIthGroupActions)->groupWithActionsList)); ((typeof(&BasicArrayList_size)) java_virtual_method(c23_receiver, "size", "size()", (void*) &BasicArrayList_size))(c23_receiver); })) > 0)) {
+            J_VAR(Group**, groupInterfaceArray, J_X(({ void* c23_receiver = (void*) (collisionLayer); ((typeof(&AllBinaryLayer_getGroupInterface)) java_virtual_method(c23_receiver, "getGroupInterface", "getGroupInterface()", (void*) &AllBinaryLayer_getGroupInterface))(c23_receiver); })));
+            int32_t size = J_X(J_X(java_array_length(groupInterfaceArray)));
             int32_t indexOfGroup = 0;
-            GDNode* node = nullptr;
+            J_VAR0(GDNode*, node);
             for (int32_t index = 0; index < size; index++) {
-                indexOfGroup = ({ void* c23_receiver = (void*) (this->conditionWIthGroupActions->groupWithActionsList); ((typeof(&BasicArrayList_indexOf)) java_virtual_method(c23_receiver, "indexOf", "indexOf(Any|)", (void*) &BasicArrayList_indexOf))(c23_receiver, groupInterfaceArray[index]); });
+                J_S(indexOfGroup = J_X(({ void* c23_receiver = (void*) (J_L(J_F(this->conditionWIthGroupActions)->groupWithActionsList)); ((typeof(&BasicArrayList_indexOf)) java_virtual_method(c23_receiver, "indexOf", "indexOf(Any|)", (void*) &BasicArrayList_indexOf))(c23_receiver, J_F((*JAVA_AT(groupInterfaceArray, index)))); })));
                 if (indexOfGroup >= 0) {
-                    node = (((GDNode*) ({ void* c23_receiver = (void*) (this->conditionWIthGroupActions->actionForGroupsList); ((typeof(&BasicArrayList_get)) java_virtual_method(c23_receiver, "get", "get(int|)", (void*) &BasicArrayList_get))(c23_receiver, indexOfGroup); })));
-                    TempGameLayerUtil* tempGameLayerUtil = TempGameLayerUtil_getInstance();
-                    ({ void* c23_receiver = (void*) (tempGameLayerUtil); ((typeof(&TempGameLayerUtil_clear)) java_virtual_method(c23_receiver, "clear", "clear()", (void*) &TempGameLayerUtil_clear))(c23_receiver); });
-                    tempGameLayerUtil->gameLayerArray[0] = ownerLayer;
-                    tempGameLayerUtil->gameLayerArray[1] = collisionLayer;
-                    ({ void* c23_receiver = (void*) (tempGameLayerUtil); ((typeof(&TempGameLayerUtil_clear2)) java_virtual_method(c23_receiver, "clear2", "clear2()", (void*) &TempGameLayerUtil_clear2))(c23_receiver); });
+                    J_S(J_SETV(node, (J_X(((GDNode*) J_X(({ void* c23_receiver = (void*) (J_L(J_F(this->conditionWIthGroupActions)->actionForGroupsList)); ((typeof(&BasicArrayList_get)) java_virtual_method(c23_receiver, "get", "get(int|)", (void*) &BasicArrayList_get))(c23_receiver, indexOfGroup); })))))));
+                    J_VAR(TempGameLayerUtil*, tempGameLayerUtil, J_X(TempGameLayerUtil_getInstance()));
+                    J_S(({ void* c23_receiver = (void*) (tempGameLayerUtil); ((typeof(&TempGameLayerUtil_clear)) java_virtual_method(c23_receiver, "clear", "clear()", (void*) &TempGameLayerUtil_clear))(c23_receiver); }));
+                    J_S(J_SET((*JAVA_AT(J_F(tempGameLayerUtil->gameLayerArray), 0)), ownerLayer));
+                    J_S(J_SET((*JAVA_AT(J_F(tempGameLayerUtil->gameLayerArray), 1)), collisionLayer));
+                    J_S(({ void* c23_receiver = (void*) (tempGameLayerUtil); ((typeof(&TempGameLayerUtil_clear2)) java_virtual_method(c23_receiver, "clear2", "clear2()", (void*) &TempGameLayerUtil_clear2))(c23_receiver); }));
                 }
             }
         } else {
@@ -122,28 +126,28 @@ void GDWithAllBinaryCollidableBehavior_collide(GDWithAllBinaryCollidableBehavior
 
 
 bool GDWithAllBinaryCollidableBehavior_isCollisionInterface(GDWithAllBinaryCollidableBehavior* this, CollidableCompositeLayer* ownerLayer, CollidableInterfaceCompositeInterface* collidableInterfaceCompositeInterface) {
-        ForcedLogUtil_log("No Longer Used", this);
+        J_S(ForcedLogUtil_log("No Longer Used", this));
         return false;
 }
 
 
 // throws Exception
 void GDWithAllBinaryCollidableBehavior_collideInterface(GDWithAllBinaryCollidableBehavior* this, CollidableCompositeLayer* ownerLayer, CollidableInterfaceCompositeInterface* collidableInterfaceCompositeInterface) {
-        ForcedLogUtil_log("No Longer Used", this);
+        J_S(ForcedLogUtil_log("No Longer Used", this));
 }
 
 
 const char* GDWithAllBinaryCollidableBehavior_toString(GDWithAllBinaryCollidableBehavior* this, CollidableCompositeLayer* ownerLayer, CollidableCompositeLayer* collisionLayer, StringMaker* stringBuilder) {
-        StringUtil* stringUtil = StringUtil_getInstance();
-        int32_t size = java_array_length(({ void* c23_receiver = (void*) (ownerLayer); ((typeof(&AllBinaryLayer_getGroupInterface)) java_virtual_method(c23_receiver, "getGroupInterface", "getGroupInterface()", (void*) &AllBinaryLayer_getGroupInterface))(c23_receiver); }));
+        J_VAR(StringUtil*, stringUtil, J_X(StringUtil_getInstance()));
+        int32_t size = J_X(J_X(java_array_length(J_X(({ void* c23_receiver = (void*) (ownerLayer); ((typeof(&AllBinaryLayer_getGroupInterface)) java_virtual_method(c23_receiver, "getGroupInterface", "getGroupInterface()", (void*) &AllBinaryLayer_getGroupInterface))(c23_receiver); })))));
         for (int32_t index = 0; index < size; index++) {
-            ({ void* c23_receiver = (void*) (stringBuilder); ((typeof(&StringMaker_append)) java_virtual_method(c23_receiver, "append", "append(String|)", (void*) &StringMaker_append))(c23_receiver, ({ void* c23_receiver = (void*) (stringUtil); ((typeof(&StringUtil_toString)) java_virtual_method(c23_receiver, "toString", "toString(Any|)", (void*) &StringUtil_toString))(c23_receiver, ({ void* c23_receiver = (void*) (ownerLayer); ((typeof(&AllBinaryLayer_getGroupInterface)) java_virtual_method(c23_receiver, "getGroupInterface", "getGroupInterface()", (void*) &AllBinaryLayer_getGroupInterface))(c23_receiver); })[index]); })); });
+            J_S(({ void* c23_receiver = (void*) (stringBuilder); ((typeof(&StringMaker_append)) java_virtual_method(c23_receiver, "append", "append(String|)", (void*) &StringMaker_append))(c23_receiver, J_X(({ void* c23_receiver = (void*) (stringUtil); ((typeof(&StringUtil_toString)) java_virtual_method(c23_receiver, "toString", "toString(Any|)", (void*) &StringUtil_toString))(c23_receiver, J_L((*JAVA_AT(J_X(({ void* c23_receiver = (void*) (ownerLayer); ((typeof(&AllBinaryLayer_getGroupInterface)) java_virtual_method(c23_receiver, "getGroupInterface", "getGroupInterface()", (void*) &AllBinaryLayer_getGroupInterface))(c23_receiver); })), index)))); }))); }));
         }
-        ({ void* c23_receiver = (void*) (stringBuilder); ((typeof(&StringMaker_append)) java_virtual_method(c23_receiver, "append", "append(String|)", (void*) &StringMaker_append))(c23_receiver, " != "); });
-        size = java_array_length(({ void* c23_receiver = (void*) (collisionLayer); ((typeof(&AllBinaryLayer_getGroupInterface)) java_virtual_method(c23_receiver, "getGroupInterface", "getGroupInterface()", (void*) &AllBinaryLayer_getGroupInterface))(c23_receiver); }));
+        J_S(({ void* c23_receiver = (void*) (stringBuilder); ((typeof(&StringMaker_append)) java_virtual_method(c23_receiver, "append", "append(String|)", (void*) &StringMaker_append))(c23_receiver, " != "); }));
+        J_S(size = J_X(java_array_length(J_X(({ void* c23_receiver = (void*) (collisionLayer); ((typeof(&AllBinaryLayer_getGroupInterface)) java_virtual_method(c23_receiver, "getGroupInterface", "getGroupInterface()", (void*) &AllBinaryLayer_getGroupInterface))(c23_receiver); })))));
         for (int32_t index = 0; index < size; index++) {
-            ({ void* c23_receiver = (void*) (stringBuilder); ((typeof(&StringMaker_append)) java_virtual_method(c23_receiver, "append", "append(String|)", (void*) &StringMaker_append))(c23_receiver, ({ void* c23_receiver = (void*) (stringUtil); ((typeof(&StringUtil_toString)) java_virtual_method(c23_receiver, "toString", "toString(Any|)", (void*) &StringUtil_toString))(c23_receiver, ({ void* c23_receiver = (void*) (collisionLayer); ((typeof(&AllBinaryLayer_getGroupInterface)) java_virtual_method(c23_receiver, "getGroupInterface", "getGroupInterface()", (void*) &AllBinaryLayer_getGroupInterface))(c23_receiver); })[index]); })); });
+            J_S(({ void* c23_receiver = (void*) (stringBuilder); ((typeof(&StringMaker_append)) java_virtual_method(c23_receiver, "append", "append(String|)", (void*) &StringMaker_append))(c23_receiver, J_X(({ void* c23_receiver = (void*) (stringUtil); ((typeof(&StringUtil_toString)) java_virtual_method(c23_receiver, "toString", "toString(Any|)", (void*) &StringUtil_toString))(c23_receiver, J_L((*JAVA_AT(J_X(({ void* c23_receiver = (void*) (collisionLayer); ((typeof(&AllBinaryLayer_getGroupInterface)) java_virtual_method(c23_receiver, "getGroupInterface", "getGroupInterface()", (void*) &AllBinaryLayer_getGroupInterface))(c23_receiver); })), index)))); }))); }));
         }
-        return java_string_of(stringBuilder);
+        return J_X(J_X(java_to_string(stringBuilder)));
 }
 

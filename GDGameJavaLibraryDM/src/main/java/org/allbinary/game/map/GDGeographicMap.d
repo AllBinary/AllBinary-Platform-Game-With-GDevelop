@@ -78,11 +78,11 @@ class GDGeographicMap : org_allbinary_media_graphics_geography_map_racetrack_Rac
     alias TileLayer = org_mapeditor_core_TileLayer.TileLayer;
     alias TileSet = org_mapeditor_core_TileSet.TileSet;
     alias TiledMap = org_mapeditor_core_TiledMap.TiledMap;
-    private TiledMap map;
-    private int[] animationTileIndexArray;
-    private long[] startTimeFrameArray;
-    private int[] currentFrameArray;
-    private Animation[] animationArray;
+    private TiledMap map; alias map_jfield = map;
+    private int[] animationTileIndexArray; alias animationTileIndexArray_jfield = animationTileIndexArray;
+    private long[] startTimeFrameArray; alias startTimeFrameArray_jfield = startTimeFrameArray;
+    private int[] currentFrameArray; alias currentFrameArray_jfield = currentFrameArray;
+    private Animation[] animationArray; alias animationArray_jfield = animationArray;
     static if (__traits(hasMember, org_allbinary_media_graphics_geography_map_racetrack_RaceTrackGeographicMap.RaceTrackGeographicMap, "reset") && __traits(getOverloads, org_allbinary_media_graphics_geography_map_racetrack_RaceTrackGeographicMap.RaceTrackGeographicMap, "reset").length > 0) alias reset = org_allbinary_media_graphics_geography_map_racetrack_RaceTrackGeographicMap.RaceTrackGeographicMap.reset;
     static if (__traits(hasMember, org_allbinary_media_graphics_geography_map_racetrack_RaceTrackGeographicMap.RaceTrackGeographicMap, "getCellPositionAtXY") && __traits(getOverloads, org_allbinary_media_graphics_geography_map_racetrack_RaceTrackGeographicMap.RaceTrackGeographicMap, "getCellPositionAtXY").length > 0) alias getCellPositionAtXY = org_allbinary_media_graphics_geography_map_racetrack_RaceTrackGeographicMap.RaceTrackGeographicMap.getCellPositionAtXY;
     static if (__traits(hasMember, org_allbinary_media_graphics_geography_map_racetrack_RaceTrackGeographicMap.RaceTrackGeographicMap, "getCellPositionAtXYNoThrow") && __traits(getOverloads, org_allbinary_media_graphics_geography_map_racetrack_RaceTrackGeographicMap.RaceTrackGeographicMap, "getCellPositionAtXYNoThrow").length > 0) alias getCellPositionAtXYNoThrow = org_allbinary_media_graphics_geography_map_racetrack_RaceTrackGeographicMap.RaceTrackGeographicMap.getCellPositionAtXYNoThrow;
@@ -95,10 +95,10 @@ class GDGeographicMap : org_allbinary_media_graphics_geography_map_racetrack_Rac
         BasicArrayList tileList = new BasicArrayListD();
         this.createAnimationTiles(tileList);
         int size = tileList.size();
-        this.animationTileIndexArray = new int[](size);
-        this.startTimeFrameArray = new long[](size);
-        this.currentFrameArray = new int[](size);
-        this.animationArray = new Animation[](size);
+        this.animationTileIndexArray = jnewArray!(int[])(size);
+        this.startTimeFrameArray = jnewArray!(long[])(size);
+        this.currentFrameArray = jnewArray!(int[])(size);
+        this.animationArray = jnewArray!(Animation[])(size);
         this.setAnimations(tileList);
     }
     
@@ -150,9 +150,8 @@ class GDGeographicMap : org_allbinary_media_graphics_geography_map_racetrack_Rac
         for (int index = 0; index < size; index++) {
             tile = jcast!(Tile)(tileList.get(index));
             animationTileIndex = tiledLayer.createAnimatedTile(tile.getId());
-            this.logUtil.putF(CREATING_ANIMATION_TILE ~ jstr(animationTileIndex), this, this.commonStrings.PROCESS);
-            animation = tile.getAnimation();
-            this.animationArray[index] = animation;
+            this.logUtil.putF(jstr(CREATING_ANIMATION_TILE) ~ jstr(animationTileIndex), this, this.commonStrings.PROCESS);
+            this.animationArray[index] = (animation = tile.getAnimation());
             this.animationTileIndexArray[index] = animationTileIndex;
             allBinaryJ2METiledLayer.updateCells((jcast!(TileLayer)(this.map.getLayer(0))).getMapArray(), (jcast!(Frame)(animation.getFrame().get(0))).getTileid(), animationTileIndex);
         }

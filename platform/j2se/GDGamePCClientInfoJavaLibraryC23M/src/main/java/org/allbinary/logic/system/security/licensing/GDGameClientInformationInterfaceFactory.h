@@ -38,10 +38,13 @@ typedef struct GDGameClientInformationInterfaceFactory GDGameClientInformationIn
 struct GDGameClientInformationInterfaceFactory {
     ClientInformationFactory base;
 };
+extern const JavaRefs GDGameClientInformationInterfaceFactory_refs;
 
 
 GDGameClientInformationInterfaceFactory* GDGameClientInformationInterfaceFactory_new(void);
 void GDGameClientInformationInterfaceFactory_init(GDGameClientInformationInterfaceFactory* this);
+#define GDGameClientInformationInterfaceFactory_new0 GDGameClientInformationInterfaceFactory_new
+#define GDGameClientInformationInterfaceFactory_init0 GDGameClientInformationInterfaceFactory_init
 
 ClientInformationFactory* GDGameClientInformationInterfaceFactory_getFactoryInstance(void);
 

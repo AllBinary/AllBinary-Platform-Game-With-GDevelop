@@ -187,6 +187,7 @@
     parameters: StaticArray<string | null> | null = null;
     inverted: bool = false;
     channels: StaticArray<BasicArrayList | null> | null = null;
+    seenSubmissions: i32 = 0;
     creationBindings: JArrayList | null = null;
     orbitDefaults: Orbit | null = null;
     namedObjects: JHashMap | null = null;
@@ -265,6 +266,7 @@
     
     
     
+    this.seenSubmissions = 0;
     this.creationBindings = new JArrayList().jinit_JArrayList_0();
     this.orbitDefaults = GDInstruction.NO_ORBIT;
     this.namedObjects = new JHashMap().jinit_JHashMap_0();
@@ -352,6 +354,15 @@
         this.channels = channels;
         this.parameters = parameters;
         return this;
+    }
+    
+
+    isSubmitted(layer: GDGameLayer | null): bool {
+        if (JThrowable.pending !== null) return false;
+        let submissions: i32 = jnp<GDTextInputFocus | null>(GDTextInputFocus.getInstance()).submissions(layer); if (JThrowable.pending !== null) return false;
+        let submitted: bool = submissions > this.seenSubmissions;
+        this.seenSubmissions = submissions;
+        return submitted;
     }
     
 
@@ -762,6 +773,10 @@
                 return JString.substring2(encoded, 1, JString.length0(encoded) - 1);
             } if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
+        if ((JString.startsWith1(expression, "GlobalVarToJSON(") || JString.startsWith1(expression, "this.gdUtil.GlobalVarToJSON(")) && JString.endsWith1(expression, ")")) { if (JThrowable.pending !== null) return null;
+            let path: string | null = this.structurePath(JString.substring2(expression, JString.indexOf1(expression, (<u16>0x28)) + 1, JString.length0(expression) - 1)); if (JThrowable.pending !== null) return null;
+            return (this.variables!.has(this.game, path) ? GDInstructionOperands.stringValue(this.storageJson(this.variables!.get(this.game, path))) : "");
+        } if (JThrowable.pending !== null) return null;
         return this.text(expression);
     }
     
@@ -864,12 +879,12 @@
     storagePicked(client: Object | null, layers: StaticArray<GDGameLayer | null> | null): bool {
         if (JThrowable.pending !== null) return false;
         this.context = layers;
-        { let jrv_N104156: bool = false;do {
-            { jrv_N104156 = this.storage(changetype<AbeClientInformationInterface | null>(client)); if (JThrowable.pending === null) JThrowable.pending = JThrowable.RETURN_SIGNAL; break; }
+        { let jrv_N146854: bool = false;do {
+            { jrv_N146854 = this.storage(changetype<AbeClientInformationInterface | null>(client)); if (JThrowable.pending === null) JThrowable.pending = JThrowable.RETURN_SIGNAL; break; }
         } while (false);
-        { const jfin_N104159 = JThrowable.take();
-            this.context = GDInstruction.NO_PICK; if (JThrowable.pending === null) JThrowable.pending = jfin_N104159;
-        } if (JThrowable.pending === JThrowable.RETURN_SIGNAL) { JThrowable.pending = null; return jrv_N104156; } if (JThrowable.pending !== null) return false; }
+        { const jfin_N146857 = JThrowable.take();
+            this.context = GDInstruction.NO_PICK; if (JThrowable.pending === null) JThrowable.pending = jfin_N146857;
+        } if (JThrowable.pending === JThrowable.RETURN_SIGNAL) { JThrowable.pending = null; return jrv_N146854; } if (JThrowable.pending !== null) return false; }
         return false;
     }
     
@@ -982,7 +997,7 @@
                     continue;
                 } if (JThrowable.pending !== null) return null;
                 if (!JString.endsWith1(key, "JSONObject") && !JString.endsWith1(key, "JSONArray")) { if (JThrowable.pending !== null) return null;
-                    fields!.put(key, this.storageJson(jbox(field!.get(value)))); if (JThrowable.pending !== null) return null;
+                    fields!.put(key, this.storageJson(field!.get(value))); if (JThrowable.pending !== null) return null;
                 } if (JThrowable.pending !== null) return null;
             } if (JThrowable.pending !== null) return null;
             const jiterable_4 = this.variables!.structureKeys(value, new StaticArray<string | null>(0)); if (JThrowable.pending !== null) return null;
@@ -1054,7 +1069,7 @@
             const jiterator_5 = jiterable_5!.iterator()!;
             while (jiterator_5.hasNext()) {
                 let key: Object | null = changetype<Object | null>(jiterator_5.next());
-                result!.put(JObject.jtoString(key), GDInstruction.copyValue(jbox(values!.get(key)))); if (JThrowable.pending !== null) return null;
+                result!.put(JObject.jtoString(key), GDInstruction.copyValue(values!.get(key))); if (JThrowable.pending !== null) return null;
             } if (JThrowable.pending !== null) return null;
             return result;
         } if (JThrowable.pending !== null) return null;
@@ -1161,8 +1176,8 @@
         if (JString.equals1("ModPitchMusicChannel", this.type) || JString.equals1("SetSoundChannelPitch", this.type)) { if (JThrowable.pending !== null) return false;
             GDGlobals.applyPitch(channel!.player, this.adjusted_1(GDGlobals.pitch(channel))); if (JThrowable.pending !== null) return false;
         } else { if (JThrowable.pending !== null) return false; if (JString.startsWith1(this.type, "ModPlayingOffset")) { if (JThrowable.pending !== null) return false;
-            let position: f64 = this.adjusted_1(channel!.player!.getMediaTime() / 1000000.0); if (JThrowable.pending !== null) return false;
-            channel!.player!.setMediaTime((<i64>((JMath.max(0, position) * 1000000)))); if (JThrowable.pending !== null) return false;
+            let position: f64 = this.adjusted_1((<f64>((<f64>(channel!.player!.getMediaTime())))) / 1000000.0); if (JThrowable.pending !== null) return false;
+            channel!.player!.setMediaTime(JMath.toLong((JMath.max(0, position) * 1000000.0))); if (JThrowable.pending !== null) return false;
         } else { if (JThrowable.pending !== null) return false;
             let music: Channel | null = channel;
             let volume: f64 = JMath.max(0, JMath.min(100, this.adjusted_1((<f64>(music!.volume)) + music!.volumeFraction))); if (JThrowable.pending !== null) return false;
@@ -1174,6 +1189,12 @@
             music!.volumeFraction = volume - (<f64>(rounded));
         } } if (JThrowable.pending !== null) return false;
         return true;
+    }
+    
+
+    flag(current: bool): bool {
+        if (JThrowable.pending !== null) return false;
+        return (JString.equals1("Toggle", this.p(1)) ? !current : JBoolean.parseBoolean(this.p(1)));
     }
     
 
@@ -1223,7 +1244,7 @@
             let array: JSONArray | null = changetype<JSONArray | null>(item);
             let values: StaticArray<Object | null> | null = new StaticArray<Object | null>(array!.length()); if (JThrowable.pending !== null) return null;
             for (let i: i32 = 0; (i < array!.length()) && JThrowable.pending === null; i++) {
-                JArrays.put(values, i, this.jsonValue(jbox(array!.get(i)))); if (JThrowable.pending !== null) return null;
+                JArrays.put(values, i, this.jsonValue(array!.get(i))); if (JThrowable.pending !== null) return null;
             } if (JThrowable.pending !== null) return null;
             return values;
         } if (JThrowable.pending !== null) return null;
@@ -1266,7 +1287,7 @@
         let ratio: f64 = (speed > 0.0 ? speed : 0.05);
         let screenWidth: i32 = this.util!.SceneWindowWidth(); if (JThrowable.pending !== null) return false;
         let screenHeight: i32 = this.util!.SceneWindowHeight(); if (JThrowable.pending !== null) return false;
-        let targetZoom: f64 = JMath.min((maximum == 0.0 ? 1 : maximum), JMath.min(screenWidth / JMath.max(1, width), screenHeight / JMath.max(1, height))); if (JThrowable.pending !== null) return false;
+        let targetZoom: f64 = JMath.min((maximum == 0.0 ? 1 : maximum), JMath.min((<f64>(screenWidth)) / JMath.max(1, width), (<f64>(screenHeight)) / JMath.max(1, height))); if (JThrowable.pending !== null) return false;
         this.variables!.set(this.scene, "__FollowObjects.CameraWidth", jbox(width)); if (JThrowable.pending !== null) return false;
         this.variables!.set(this.scene, "__FollowObjects.CameraHeight", jbox(height)); if (JThrowable.pending !== null) return false;
         this.variables!.set(this.scene, "__FollowObjects.CameraZoom", jbox(targetZoom)); if (JThrowable.pending !== null) return false;
@@ -1316,8 +1337,8 @@
             if (this.state!.paths!.speed(actor) > 0.0 || this.state!.paths!.found(actor)) { if (JThrowable.pending !== null) return false;
                 continue;
             } if (JThrowable.pending !== null) return false;
-            let minimum: i32 = (<i32>(JMath.abs(this.n(3)))); if (JThrowable.pending !== null) return false;
-            let maximum: i32 = (<i32>(JMath.abs(this.n(4)))); if (JThrowable.pending !== null) return false;
+            let minimum: i32 = JMath.toInt(JMath.abs(this.n(3))); if (JThrowable.pending !== null) return false;
+            let maximum: i32 = JMath.toInt(JMath.abs(this.n(4))); if (JThrowable.pending !== null) return false;
             let distance: i32 = this.util!.RandomInRange((minimum == 0 ? 100 : minimum), (maximum == 0 ? 200 : maximum)); if (JThrowable.pending !== null) return false;
             let spread: i32 = JMath.toInt((180.0 * (1.0 - this.n(6)))); if (JThrowable.pending !== null) return false;
             let direction: f64 = JMath.toRadians(this.n(5) + (<f64>((<f64>(this.util!.RandomInRange(-spread, spread)))))); if (JThrowable.pending !== null) return false;
@@ -1933,7 +1954,7 @@
             } if (JThrowable.pending !== null) return false;
             let label: GDGameLayer | null = this.selection!.get(this.selection!.size() - 1); if (JThrowable.pending !== null) return false;
             { const jo = label; const jt = this.s(2); if (JThrowable.pending !== null) return false; jo!.floatingLabel = jt; }; if (JThrowable.pending !== null) return false;
-            this.state!.tweens!.start(label, "Notice", false, label!.getYP() - this.noticeDistance, "easeOutQuad", this.state!.sceneTime(), JMath.toLong((1000.0 * this.noticeSeconds)), true); if (JThrowable.pending !== null) return false;
+            this.state!.tweens!.start(label, "Notice", false, (<f64>((<f64>(label!.getYP())))) - this.noticeDistance, "easeOutQuad", this.state!.sceneTime(), JMath.toLong((1000.0 * this.noticeSeconds)), true); if (JThrowable.pending !== null) return false;
             return true;
         } if (JThrowable.pending !== null) return false;
         if (JString.startsWith1(this.type, "SettingsDialog::") || JString.startsWith1(this.type, "PauseMenu::PauseDialog::")) { if (JThrowable.pending !== null) return false;
@@ -2200,10 +2221,11 @@
                 this.state!.curves!.scale(this.s(1), this.n(2), this.n(3)); if (JThrowable.pending !== null) return false;
                 return true;
             case "SetSceneVariableAsBoolean":
-                let sceneFlag: bool = JBoolean.parseBoolean(this.p(1)); if (JThrowable.pending !== null) return false;
-                if (this.variables!.has(this.scene, name) && (this.variables!.get(this.scene, name) instanceof JNumber)) { if (JThrowable.pending !== null) return false;
+                let beforeFlag: Object | null = (this.variables!.has(this.scene, name) ? this.variables!.get(this.scene, name) : null); if (JThrowable.pending !== null) return false;
+                let sceneFlag: bool = this.flag(((beforeFlag instanceof JNumber) ? (changetype<JNumber | null>(beforeFlag))!.doubleValue() != (<f64>(0)) : JObject.jequals(true, beforeFlag))); if (JThrowable.pending !== null) return false;
+                if ((beforeFlag instanceof JNumber)) {
                     this.variables!.set(this.scene, name, jbox((sceneFlag ? 1 : 0))); if (JThrowable.pending !== null) return false;
-                } else { if (JThrowable.pending !== null) return false;
+                } else {
                     this.variables!.set(this.scene, name, jbox(sceneFlag)); if (JThrowable.pending !== null) return false;
                 } if (JThrowable.pending !== null) return false;
                 return true;
@@ -2280,7 +2302,7 @@
                     return false;
                 } if (JThrowable.pending !== null) return false;
                 let destination: string | null = this.structurePath(this.p(1)); if (JThrowable.pending !== null) return false;
-                this.variables!.set(this.owner(destination), destination, GDInstruction.copyValue(jbox(this.arguments_!.get(key)))); if (JThrowable.pending !== null) return false;
+                this.variables!.set(this.owner(destination), destination, GDInstruction.copyValue(this.arguments_!.get(key))); if (JThrowable.pending !== null) return false;
                 return true;
             case "SendAsyncRequest":
                 this.state!.request(this.s(0), this.s(1), this.s(2), this.s(3), this.p(4), this.p(5), new StaticArray<GDNode | null>(0)); if (JThrowable.pending !== null) return false;
@@ -2299,7 +2321,7 @@
                 let activeFlag: bool = ((globalFlag instanceof JNumber) ? (changetype<JNumber | null>(globalFlag))!.doubleValue() != (<f64>(0)) : JObject.jequals(true, globalFlag)); if (JThrowable.pending !== null) return false;
                 return this.inverted != (activeFlag == JBoolean.parseBoolean(this.p(1)));
             case "SetGlobalVariableAsBoolean":
-                this.variables!.set(this.game, name, JBoolean.parseBoolean(this.p(1))); if (JThrowable.pending !== null) return false;
+                this.variables!.set(this.game, name, jbox(JBoolean.parseBoolean(this.p(1)))); if (JThrowable.pending !== null) return false;
                 return true;
             case "GlobalVolume":
                 return this.inverted != this.matches(this.game!.masterVolume(), 1);
@@ -2359,7 +2381,7 @@
             case "SoundChannelPlayingOffset":
             case "MusicChannelPlayingOffset":
                 let playback: Channel | null = jnp(((JString.equals1("SoundChannelPlayingOffset", this.type) ? this.game!.soundChannels : this.game!.musicChannels))).get(JMath.toInt(this.n(1))); if (JThrowable.pending !== null) return false;
-                return this.inverted != this.matches((playback == null ? 0 : playback!.player!.getMediaTime() / 1000000.0), 2);
+                return this.inverted != this.matches((playback == null ? 0 : (<f64>((<f64>(playback!.player!.getMediaTime())))) / 1000000.0), 2);
             case "SoundChannelPitch":
                 return this.inverted != this.matches(GDGlobals.pitch(this.game!.soundChannels!.get(JMath.toInt(this.n(1)))), 2);
             case "StopSoundChannel":
@@ -2403,7 +2425,7 @@
             case "LayerVisible":
                 return this.inverted != this.state!.layerVisible(this.s(1));
             case "SetWindowTitle":
-                jnp(ABToGBUtil.getInstance()).abCanvas!.setTitle(this.s(1)); if (JThrowable.pending !== null) return false;
+                jnp<ABToGBUtil | null>(ABToGBUtil.getInstance()).abCanvas!.setTitle(this.s(1)); if (JThrowable.pending !== null) return false;
                 return true;
             case "SetAdaptGameResolutionAtRuntime":
                 this.util!.setAdaptResolution(JString.equals1("yes", this.p(1)) || JString.equals1("oui", this.p(1)) || JBoolean.parseBoolean(this.p(1)), (this.parameters!.length >= 4 ? JMath.toInt(this.n(2)) : 0), (this.parameters!.length >= 4 ? JMath.toInt(this.n(3)) : 0)); if (JThrowable.pending !== null) return false;
@@ -2646,7 +2668,7 @@
                 return this.inverted != this.state!.ended(JMath.toInt(this.n(1)));
             case "SystemInfo::HasTouchScreen":
                 let touchScreenFactory: TouchScreenFactory | null = TouchScreenFactory.getInstance(); if (JThrowable.pending !== null) return false;
-                return this.inverted != (touchScreenFactory!.isTouch() && (!jnp<GDConfig | null>(GDConfig.getInstance()).isFingerControls() || touchScreenFactory!.getTouchScreenType() != jnp(TouchScreenTypesFactory.getInstance()).NOTOUCH));
+                return this.inverted != (touchScreenFactory!.isTouch() && (!jnp<GDConfig | null>(GDConfig.getInstance()).isFingerControls() || touchScreenFactory!.getTouchScreenType() != jnp<TouchScreenTypesFactory | null>(TouchScreenTypesFactory.getInstance()).NOTOUCH));
             case "SystemInfo::IsPreview":
                 return this.inverted;
             case "AnyKeyReleased":
@@ -2685,7 +2707,7 @@
                         if (!this.state!.platforms!.grounded(player) || !JString.equals1(jsnp(this.p(animationIndex)), player!.gdObject!.getAnimationFromIndex(player!.gdObject!.animation))) { if (JThrowable.pending !== null) return false;
                             continue;
                         } if (JThrowable.pending !== null) return false;
-                        let frame: i32 = jnp(player!.getIndexedAnimationInterface()).getFrame(); if (JThrowable.pending !== null) return false;
+                        let frame: i32 = jnp<IndexedAnimation | null>(player!.getIndexedAnimationInterface()).getFrame(); if (JThrowable.pending !== null) return false;
                         for (let i: i32 = animationIndex + 1; i < end; i++) {
                             if (frame == JInteger.parseInt1(this.p(i))) { if (JThrowable.pending !== null) return false;
                                 return !this.inverted;
@@ -2952,10 +2974,10 @@
                 if (JString.contains1(name, ".")) { if (JThrowable.pending !== null) return false;
                     let booleanOwner: Object | null = this.owner(name); if (JThrowable.pending !== null) return false;
                     let current: bool = this.variables!.has(booleanOwner, name) && JObject.jequals(true, this.variables!.get(booleanOwner, name)); if (JThrowable.pending !== null) return false;
-                    this.variables!.set(booleanOwner, name, (JString.equals1("Toggle", this.p(1)) ? !current : JBoolean.parseBoolean(this.p(1)))); if (JThrowable.pending !== null) return false;
+                    this.variables!.set(booleanOwner, name, jbox(this.flag(current))); if (JThrowable.pending !== null) return false;
                     return true;
                 } if (JThrowable.pending !== null) return false;
-                this.state!.eventNumbers!.put(name, (JBoolean.parseBoolean(this.p(1)) ? 1.0 : 0.0)); if (JThrowable.pending !== null) return false;
+                this.state!.eventNumbers!.put(name, (this.flag(this.state!.eventNumbers!.getOrDefault(name, 0.0) != 0) ? 1.0 : 0.0)); if (JThrowable.pending !== null) return false;
                 return true;
             case "BooleanVariable":
                 if (JString.contains1(name, ".")) { if (JThrowable.pending !== null) return false;
@@ -3249,6 +3271,19 @@
                     let target: GDGameLayer | null = (this.createdOrbitTarget ? sprites!.get(sprites!.size() - 1) : this.sourceLayer(sprites)); if (JThrowable.pending !== null) return false;
                     return this.state!.renderStroke(this.sourceLayer(this.selection), target);
                 } if (JThrowable.pending !== null) return false;
+            case "AllBinaryProject::Show":
+                {
+                    this.collect(this.p(1), this.selection); if (JThrowable.pending !== null) return false;
+                    if (this.selection!.isEmpty()) { if (JThrowable.pending !== null) return false;
+                        return true;
+                    } if (JThrowable.pending !== null) return false;
+                    let canvas: GDGameLayer | null = this.pickedViewLayer(); if (JThrowable.pending !== null) return false;
+                    if (canvas!.renderView == GDRenderView.EMPTY) {
+                        { const jo = canvas; const jt = new GDRenderView().jinit_GDRenderView_0(); if (JThrowable.pending !== null) return false; jo!.renderView = jt; }; if (JThrowable.pending !== null) return false;
+                    } if (JThrowable.pending !== null) return false;
+                    canvas!.renderView!.showProject(this.s(2), JMath.toInt(this.n(3)), JMath.toInt(this.n(4))); if (JThrowable.pending !== null) return false;
+                    return true;
+                } if (JThrowable.pending !== null) return false;
             case "RenderToSprite::RenderScene":
                 {
                     this.collect(this.p(1), this.selection); if (JThrowable.pending !== null) return false;
@@ -3465,10 +3500,10 @@
                 return (<f64>(-1));
             } if (JThrowable.pending !== null) return 0.0;
             let stack: JArrayList | null = this.state!.stack(layer); if (JThrowable.pending !== null) return 0.0;
-            if (this.selected < this.selection!.size() && elements!.contains(jbox(this.selection!.get(this.selected)))) { if (JThrowable.pending !== null) return 0.0;
-                return stack!.indexOf1(jbox(this.selection!.get(this.selected)));
+            if (this.selected < this.selection!.size() && elements!.contains(this.selection!.get(this.selected))) { if (JThrowable.pending !== null) return 0.0;
+                return (<f64>(stack!.indexOf1(this.selection!.get(this.selected))));
             } if (JThrowable.pending !== null) return 0.0;
-            return stack!.indexOf1(this.sourceLayer(elements));
+            return (<f64>(stack!.indexOf1(this.sourceLayer(elements))));
         } if (JThrowable.pending !== null) return 0.0;
         if (JString.endsWith1(name, ".ObjectSpawner::SpawnerCapacity")) { if (JThrowable.pending !== null) return 0.0;
             return (<f64>(jnp(this.state!.spawner(layer)).capacity));
@@ -3602,7 +3637,7 @@
         if (JThrowable.pending !== null) return false;
         let surfaces: StaticArray<i32> | null = map!.tileSurfaces;
         for (let i: i32 = 0; i < surfaces!.length; i += 4) {
-            if (right > map!.getXP() + JArrays.get(surfaces, i) && bottom > map!.getYP() + JArrays.get(surfaces, i + 1) && left < map!.getXP() + (JArrays.get(surfaces, i + 2)) && top < map!.getYP() + (JArrays.get(surfaces, i + 3))) { if (JThrowable.pending !== null) return false;
+            if (right > (<f64>(map!.getXP() + JArrays.get(surfaces, i))) && bottom > (<f64>(map!.getYP() + JArrays.get(surfaces, i + 1))) && left < (<f64>(map!.getXP() + (JArrays.get(surfaces, i + 2)))) && top < (<f64>(map!.getYP() + (JArrays.get(surfaces, i + 3))))) { if (JThrowable.pending !== null) return false;
                 return true;
             } if (JThrowable.pending !== null) return false;
         } if (JThrowable.pending !== null) return false;
@@ -3634,7 +3669,7 @@
         let dy: f64 = (<f64>(moving!.CenterY() - surface!.CenterY())); if (JThrowable.pending !== null) return false;
         let c: f64 = JMath.abs(cos); if (JThrowable.pending !== null) return false;
         let s: f64 = JMath.abs(sin); if (JThrowable.pending !== null) return false;
-        if (2 * JMath.abs(dx) > (<f64>(moving!.width)) + c * (<f64>(surface!.width)) + s * (<f64>(surface!.height)) || 2 * JMath.abs(dy) > (<f64>(moving!.height)) + s * (<f64>(surface!.width)) + c * (<f64>(surface!.height))) { if (JThrowable.pending !== null) return false;
+        if (2.0 * JMath.abs(dx) > (<f64>(moving!.width)) + c * (<f64>(surface!.width)) + s * (<f64>(surface!.height)) || 2.0 * JMath.abs(dy) > (<f64>(moving!.height)) + s * (<f64>(surface!.width)) + c * (<f64>(surface!.height))) { if (JThrowable.pending !== null) return false;
             return false;
         } if (JThrowable.pending !== null) return false;
         let u: f64 = dx * cos + dy * sin;
@@ -3648,7 +3683,7 @@
             let sign: f64 = JMath.copySign(1.0, (along < across ? u : v)); if (JThrowable.pending !== null) return false;
             JArrays.put(contact, 0, sign * ((along < across ? cos : -sin))); if (JThrowable.pending !== null) return false;
             JArrays.put(contact, 1, sign * ((along < across ? sin : cos))); if (JThrowable.pending !== null) return false;
-            JArrays.put(contact, 2, JMath.min(along, across) + 1); if (JThrowable.pending !== null) return false;
+            JArrays.put(contact, 2, JMath.min(along, across) + 1.0); if (JThrowable.pending !== null) return false;
         } if (JThrowable.pending !== null) return false;
         return true;
     }
@@ -4043,7 +4078,7 @@
                 let links: BasicArrayList | null = source!.linkedGDGameLayerList;
                 for (let i: i32 = 0; (i < links!.size()) && JThrowable.pending === null; i++) {
                     let adjacent: GDGameLayer | null = changetype<GDGameLayer | null>(links!.get(i)); if (JThrowable.pending !== null) return false;
-                    if (remaining!.remove(adjacent) == null) { if (JThrowable.pending !== null) return false;
+                    if (remaining!.remove1(adjacent) == null) { if (JThrowable.pending !== null) return false;
                         continue;
                     } if (JThrowable.pending !== null) return false;
                     result!.include(adjacent); if (JThrowable.pending !== null) return false;
@@ -4156,10 +4191,10 @@
                 } if (JThrowable.pending !== null) return false;
                 let a: GDObject | null = source!.gdObject;
                 let b: GDObject | null = target!.gdObject;
-                let x: f64 = a!.X() - a!.boxOriginX * JMath.abs(a!.scaleX); if (JThrowable.pending !== null) return false;
-                let y: f64 = a!.Y() - a!.boxOriginY * JMath.abs(a!.scaleY); if (JThrowable.pending !== null) return false;
-                let u: f64 = b!.X() - b!.boxOriginX * JMath.abs(b!.scaleX); if (JThrowable.pending !== null) return false;
-                let v: f64 = b!.Y() - b!.boxOriginY * JMath.abs(b!.scaleY); if (JThrowable.pending !== null) return false;
+                let x: f64 = (<f64>((<f64>(a!.X())))) - a!.boxOriginX * (<f64>(JMath.abs(a!.scaleX))); if (JThrowable.pending !== null) return false;
+                let y: f64 = (<f64>((<f64>(a!.Y())))) - a!.boxOriginY * (<f64>(JMath.abs(a!.scaleY))); if (JThrowable.pending !== null) return false;
+                let u: f64 = (<f64>((<f64>(b!.X())))) - b!.boxOriginX * (<f64>(JMath.abs(b!.scaleX))); if (JThrowable.pending !== null) return false;
+                let v: f64 = (<f64>((<f64>(b!.Y())))) - b!.boxOriginY * (<f64>(JMath.abs(b!.scaleY))); if (JThrowable.pending !== null) return false;
                 if (x + (<f64>(a!.width)) <= u || x >= u + (<f64>(b!.width)) || y + (<f64>(a!.height)) <= v || y >= v + (<f64>(b!.height))) {
                     continue;
                 }
@@ -4574,7 +4609,7 @@
         if (JString.equals1(this.type, "PickedInstancesCount")) { if (JThrowable.pending !== null) return false;
             return this.inverted != this.matches(this.pickedCount(name, this.selection), 1);
         } if (JThrowable.pending !== null) return false;
-        let action: bool = (JString.startsWith1(this.type, "LevelSelector::LevelSelector::") && !JString.endsWith1(this.type, "::IsAnyLevelChosen")) || this.orbitDefaults != GDInstruction.NO_ORBIT || JString.equals1(this.type, "ObjectStack::ObjectStack::AddOnTop") || JString.equals1(this.type, "ObjectStack::ObjectStack::Remove") || JString.equals1(this.type, "ObjectStack::ObjectStack::Clear") || JString.startsWith1(this.type, "Recolorizer::") || JString.equals1(this.type, "PlayingCard::PlayingCard::SetCardId") || JString.equals1(this.type, "GamepadTester::GamepadTester::SetPlayerId") || JString.equals1(this.type, "CancellableDraggable::CancellableDraggable::CancelLastDragging") || JString.equals1(this.type, "CancellableDraggable::CancellableDraggable::CancelLastDraggingS") || JString.equals1(this.type, "Sticker::Sticker::Unstick") || JString.equals1(this.type, "ObjectStack::ObjectStack::MoveInto") || JString.equals1(this.type, "ObjectStack::ObjectStack::Shuffle") || JString.equals1(this.type, "ThreeDFlip::ThreeDFlip::Flip") || JString.equals1(this.type, "Territory::Territory::Initialize") || JString.equals1(this.type, "PathPainter::PathPainter::Abort") || JString.equals1(this.type, "PathPainter::PathPainter::Reset") || JString.equals1(this.type, "PathPainter::PathPainter::DrawPathOnField") || JString.equals1(this.type, "SpriteToggleSwitch::SpriteToggleSwitch::ToggleChecked") || (JString.startsWith1(this.type, "Turret::Turret::") && !JString.equals1(this.type, "Turret::Turret::IsMoving")) || JString.equals1(this.type, "ThreeDFlip::ThreeDFlip::FlipToSecond") || (JString.startsWith1(this.type, "Flash::Flash") && !JString.endsWith1(this.type, "::IsFlashing")) || JString.equals1(this.type, "ObjectSpawner::ObjectSpawner::SetSpawnerCapacity") || JString.startsWith1(this.type, "VideoAction::") || JString.equals1(this.type, "ObjectSpawner::ObjectSpawner::SetSpawnPeriod") || JString.equals1(this.type, "ObjectSpawner::ObjectSpawner::SpawnObject") || (JString.startsWith1(this.type, "MarchingSquares::MarchingSquaresBehavior::") && !JString.endsWith1(this.type, "::ContainsPoint") && !JString.endsWith1(this.type, "::CheckFieldValue") && !JString.endsWith1(this.type, "::CheckFillOutside")) || JString.startsWith1(this.type, "PrimitiveDrawing::") || (JString.startsWith1(this.type, "Physics2::Add") && JString.contains1(this.type, "Joint")) || JString.equals1(this.type, "Physics2::SetFixedRotation") || JString.equals1(this.type, "Physics2::SetDynamic") || JString.equals1(this.type, "Physics2::ApplyImpulse") || JString.equals1(this.type, "Physics2::ApplyForceTowardPosition") || JString.equals1(this.type, "Physics2::SetStatic") || JString.equals1(this.type, "Physics2::LinearVelocityX") || JString.equals1(this.type, "Physics2::LinearVelocityY") || JString.equals1(this.type, "Physics2::LinearVelocityAngle") || JString.equals1(this.type, "Physics2::LinearDamping") || JString.equals1(this.type, "Physics2::ApplyForce") || JString.equals1(this.type, "Physics2::ApplyImpulseTowardPosition") || JString.equals1(this.type, "Physics2::ApplyPolarImpulse") || JString.equals1(this.type, "Physics2::ApplyPolarForce") || JString.equals1(this.type, "Physics2::ApplyTorque") || JString.equals1(this.type, "ModVarObjet") || JString.equals1(this.type, "OpacityCapability::OpacityBehavior::SetValue") || JString.equals1(this.type, "Player::PlayerBehavior::PutBomb") || JString.equals1(this.type, "Player::PlayerBehavior::AllowToWalkOnBomb") || JString.equals1(this.type, "Player::PlayerBehavior::SeparateFromBomb") || JString.equals1(this.type, "PauseObjectTimer") || JString.equals1(this.type, "UnPauseObjectTimer") || JString.equals1(this.type, "RemoveObjectTimer") || JString.equals1(this.type, "Delete") || JString.equals1(this.type, "ResetObjectTimer") || JString.equals1(this.type, "SetNumberObjectVariable") || JString.equals1(this.type, "Tween::TweenBehavior::AddObjectPositionTween2") || JString.equals1(this.type, "Tween::TweenBehavior::AddObjectOpacityTween2") || JString.equals1(this.type, "Tween::AddObjectOpacityTween") || JString.equals1(this.type, "Tween::AddObjectScaleTween") || JString.equals1(this.type, "Tween::AddObjectAngleTween") || JString.equals1(this.type, "Tween::AddObjectPositionTween") || JString.equals1(this.type, "Tween::AddObjectPositionXTween") || JString.equals1(this.type, "Tween::AddObjectPositionYTween") || JString.equals1(this.type, "Tween::TweenBehavior::AddObjectPositionXTween2") || JString.equals1(this.type, "Tween::TweenBehavior::AddObjectPositionYTween2") || JString.equals1(this.type, "Tween::TweenBehavior::AddObjectScaleTween2") || JString.equals1(this.type, "SetCenter") || JString.equals1(this.type, "SetCenterX") || JString.equals1(this.type, "SetCenterY") || JString.equals1(this.type, "FlippableCapability::FlippableBehavior::FlipY") || JString.equals1(this.type, "FlippableCapability::FlippableBehavior::FlipX") || JString.equals1(this.type, "SpriteMultitouchJoystick::SpriteMultitouchJoystick::TeleportAndPress") || JString.equals1(this.type, "SpriteMultitouchJoystick::SpriteMultitouchJoystick::ActivateControl") || JString.equals1(this.type, "ActivateBehavior") || JString.startsWith1(this.type, "TopDownMovementBehavior::Simulate") || JString.equals1(this.type, "AdvancedJump::HorizontalDash::SimulateDashKey") || JString.equals1(this.type, "AdvancedJump::DiveDash::SimulateDiveKey") || JString.startsWith1(this.type, "HedgehogPlatformer::HedgehogCharacter::Simulate") || JString.equals1(this.type, "HedgehogPlatformer::HedgehogCharacterRolling::SimulateSpindashOrJumpKey") || JString.equals1(this.type, "PlatformBehavior::SimulateLeftKey") || JString.equals1(this.type, "PlatformBehavior::SimulateRightKey") || JString.equals1(this.type, "PlatformBehavior::SimulateJumpKey") || JString.equals1(this.type, "PlatformBehavior::SimulateUpKey") || JString.equals1(this.type, "PlatformBehavior::SimulateDownKey") || JString.equals1(this.type, "PlatformBehavior::SimulateLadderKey") || JString.equals1(this.type, "TextContainerCapability::TextContainerBehavior::SetValue") || JString.equals1(this.type, "TextInput::TextInputObject::SetText") || JString.equals1(this.type, "TextObject::String") || JString.equals1(this.type, "EnableEffect") || JString.equals1(this.type, "SetEffectStringParameter") || JString.equals1(this.type, "SetEffectDoubleParameter") || JString.equals1(this.type, "SnapToGrid::SnapObjectToVirtualGrid") || JString.equals1(this.type, "SetStringObjectVariable") || JString.equals1(this.type, "SetBooleanObjectVariable") || JString.equals1(this.type, "SetObjectVariableAsBoolean") || JString.equals1(this.type, "Sticker::Sticker::Stick") || JString.equals1(this.type, "ToggleObjectVariableAsBoolean") || JString.equals1(this.type, "PushStringToObjectVariable") || JString.equals1(this.type, "PushNumberToObjectVariable") || JString.equals1(this.type, "ObjectVariableRemoveAt") || JString.equals1(this.type, "PlatformBehavior::SetCanJump") || JString.equals1(this.type, "PlatformBehavior::JumpSpeed") || JString.equals1(this.type, "PlatformBehavior::SimulateControl") || JString.equals1(this.type, "PlatformBehavior::JumpSustainTime") || JString.equals1(this.type, "PlatformBehavior::Gravity") || JString.equals1(this.type, "PlatformBehavior::MaxFallingSpeed") || JString.equals1(this.type, "PlatformerTrajectory::PlatformerEvaluator::SetJumpHeight") || JString.equals1(this.type, "PlatformerTrajectory::PlatformerEvaluator::DrawJump") || JString.equals1(this.type, "SetX") || JString.equals1(this.type, "SetY") || JString.equals1(this.type, "Show") || JString.equals1(this.type, "Hide") || JString.equals1(this.type, "BehaviorRemapper::RemapForPlatformer::SetCustom") || JString.equals1(this.type, "PauseAnimation") || JString.equals1(this.type, "PlayAnimation") || JString.equals1(this.type, "AnimatableCapability::AnimatableBehavior::PauseAnimation") || JString.equals1(this.type, "AnimatableCapability::AnimatableBehavior::PlayAnimation") || JString.equals1(this.type, "BBText::SetWrappingWidth") || JString.equals1(this.type, "BBText::SetColor") || JString.equals1(this.type, "TextObject::Text::SetFontSize") || JString.equals1(this.type, "TextObject::Scale") || JString.equals1(this.type, "TextObject::WrappingWidth") || JString.equals1(this.type, "ResourceBar::ResourceBar::SetValue") || JString.equals1(this.type, "PanelSpriteContinuousBar::PanelSpriteContinuousBar::SetValue") || JString.equals1(this.type, "PanelSpriteContinuousBar::PanelSpriteContinuousBar::SetMaxValue") || JString.equals1(this.type, "Tween::StopTween") || JString.equals1(this.type, "Tween::TweenBehavior::AddObjectVariableTween3") || JString.equals1(this.type, "Tween::TweenBehavior::AddObjectOpacityTween3") || (JString.startsWith1(this.type, "AbilityBar::AbilityBar::") && !JString.endsWith1(this.type, "::WasTriggered")) || JString.equals1(this.type, "ScoreCounter::ScoreCounter::SetScore") || JString.equals1(this.type, "PanelSpriteButton::PanelSpriteButton::SetLabelText") || JString.equals1(this.type, "PanelSpriteButton::PanelSpriteButton::SetOpacity") || JString.equals1(this.type, "PanelSpriteButton::PanelSpriteButton::Activate") || JString.equals1(this.type, "TopDownMovementBehavior::MaxSpeed") || JString.equals1(this.type, "TopDownMovementBehavior::Deceleration") || JString.startsWith1(this.type, "TileMap::Set") || JString.equals1(this.type, "TopDownMovementBehavior::IgnoreDefaultControls") || JString.equals1(this.type, "ChangeLayer") || JString.equals1(this.type, "ChangeScaleWidth") || JString.equals1(this.type, "ChangeScaleHeight") || JString.equals1(this.type, "SetXY") || JString.equals1(this.type, "MettreXY") || JString.equals1(this.type, "MettreX") || JString.equals1(this.type, "MettreY") || JString.equals1(this.type, "Health::Health::Hit") || JString.equals1(this.type, "Health::Health::SetHealth") || JString.equals1(this.type, "MagneticEffect::MagneticEffect::Attraction") || JString.equals1(this.type, "MagneticEffect::MagneticEffect::StopAttraction") || (JString.startsWith1(this.type, "RectangleMovement::RectangleMovement::") && !JString.contains1(this.type, "::Is")) || JString.equals1(this.type, "CurvedMovement::SpeedPathMovement::SetPath") || JString.equals1(this.type, "CurvedMovement::SpeedPathMovement::SetPositionOnPath") || JString.equals1(this.type, "CurvedMovement::SpeedPathMovement::AccelarateAt") || JString.equals1(this.type, "AddForceVers") || JString.equals1(this.type, "AddForceTowardObject") || JString.equals1(this.type, "PutAroundPosition") || JString.equals1(this.type, "PutAroundObject") || JString.equals1(this.type, "AddForceAL") || JString.equals1(this.type, "AddForceXY") || JString.equals1(this.type, "ChangeScale") || JString.equals1(this.type, "ChangePlan") || JString.equals1(this.type, "SetZOrder") || JString.equals1(this.type, "AnimatableCapability::AnimatableBehavior::SetSpeedScale") || JString.equals1(this.type, "SpineObject::SpineObject::SetAnimation") || JString.equals1(this.type, "ChangeAnimationSpeedScale") || JString.equals1(this.type, "PlatformBehavior::MaxSpeed") || JString.equals1(this.type, "FlipX") || JString.equals1(this.type, "AnimatableCapability::AnimatableBehavior::SetName") || JString.startsWith1(this.type, "Bounce::Bounce::BounceOff") || JString.equals1(this.type, "SpriteToggleSwitch::SpriteToggleSwitch::SetChecked") || JString.equals1(this.type, "DraggablePhysics::DraggablePhysics::SetMaxForce") || JString.equals1(this.type, "DraggablePhysics::DraggablePhysics::SetMouseButton") || JString.equals1(this.type, "DraggablePhysics::DraggablePhysics::SetFrequency") || JString.equals1(this.type, "DraggablePhysics::DraggablePhysics::SetDamping") || JString.equals1(this.type, "DraggablePhysics::DraggablePhysics::ReleaseDrag") || JString.equals1(this.type, "PanelSpriteSlider::PanelSpriteSlider::SetValue") || JString.equals1(this.type, "PanelSpriteSlider::PanelSpriteSlider::Activate") || JString.equals1(this.type, "ScalableCapability::ScalableBehavior::SetX") || JString.equals1(this.type, "ScalableCapability::ScalableBehavior::SetY") || JString.equals1(this.type, "ResizableCapability::ResizableBehavior::SetWidth") || JString.equals1(this.type, "ResizableCapability::ResizableBehavior::SetHeight") || JString.equals1(this.type, "FaceForward::FaceForward::SetRotationSpeed") || JString.equals1(this.type, "Checkbox::Checkbox::SetChecked") || JString.equals1(this.type, "DraggableSliderControl::DraggableSliderControl::SetValue") || JString.equals1(this.type, "DraggableSliderControl::DraggableSliderControl::SetValueMax") || JString.equals1(this.type, "BitmapText::SetTint") || JString.equals1(this.type, "BitmapText::BitmapTextObject::SetText") || JString.equals1(this.type, "BitmapText::BitmapTextObject::SetOpacity") || JString.equals1(this.type, "ScalableCapability::ScalableBehavior::SetValue") || JString.equals1(this.type, "ChangeColor") || JString.equals1(this.type, "Opacity") || JString.equals1(this.type, "Rotate") || JString.equals1(this.type, "RotateTowardPosition") || JString.equals1(this.type, "TourneVersPos") || JString.equals1(this.type, "TourneVers") || JString.equals1(this.type, "MultitouchJoystick::MultitouchJoystick::ActivateJoystick") || JString.equals1(this.type, "RotateTowardAngle") || JString.equals1(this.type, "TiledUnitsBar::TiledUnitsBar::SetValue") || JString.equals1(this.type, "TiledSpriteObject::Width") || JString.equals1(this.type, "TiledSpriteObject::SetOpacity") || JString.equals1(this.type, "TiledSpriteObject::XOffset") || JString.equals1(this.type, "TiledSpriteObject::YOffset") || JString.equals1(this.type, "SeparateFromObjects") || JString.equals1(this.type, "AddForceTowardPosition") || JString.equals1(this.type, "PathfindingBehavior::MaxSpeed") || JString.equals1(this.type, "PathfindingBehavior::SetDestination") || JString.equals1(this.type, "NavMeshPathfinding::MoveTo") || JString.equals1(this.type, "CharacterMovement::ChooseAnimationDirection") || JString.equals1(this.type, "DrawPathfinding::DrawPathfinding::DrawPathfinding") || JString.equals1(this.type, "SetAngle") || JString.equals1(this.type, "ChangeDirection") || JString.equals1(this.type, "Arreter") || JString.equals1(this.type, "ClearForces") || JString.equals1(this.type, "ChangeSprite") || JString.equals1(this.type, "ChangeAnimation") || JString.equals1(this.type, "SetAnimationName") || JString.equals1(this.type, "AnimatableCapability::AnimatableBehavior::SetIndex"); if (JThrowable.pending !== null) return false;
+        let action: bool = (JString.startsWith1(this.type, "LevelSelector::LevelSelector::") && !JString.endsWith1(this.type, "::IsAnyLevelChosen")) || this.orbitDefaults != GDInstruction.NO_ORBIT || JString.equals1(this.type, "ObjectStack::ObjectStack::AddOnTop") || JString.equals1(this.type, "ObjectStack::ObjectStack::Remove") || JString.equals1(this.type, "ObjectStack::ObjectStack::Clear") || JString.startsWith1(this.type, "Recolorizer::") || JString.equals1(this.type, "PlayingCard::PlayingCard::SetCardId") || JString.equals1(this.type, "GamepadTester::GamepadTester::SetPlayerId") || JString.equals1(this.type, "CancellableDraggable::CancellableDraggable::CancelLastDragging") || JString.equals1(this.type, "CancellableDraggable::CancellableDraggable::CancelLastDraggingS") || JString.equals1(this.type, "Sticker::Sticker::Unstick") || JString.equals1(this.type, "ObjectStack::ObjectStack::MoveInto") || JString.equals1(this.type, "ObjectStack::ObjectStack::Shuffle") || JString.equals1(this.type, "ThreeDFlip::ThreeDFlip::Flip") || JString.equals1(this.type, "Territory::Territory::Initialize") || JString.equals1(this.type, "PathPainter::PathPainter::Abort") || JString.equals1(this.type, "PathPainter::PathPainter::Reset") || JString.equals1(this.type, "PathPainter::PathPainter::DrawPathOnField") || JString.equals1(this.type, "SpriteToggleSwitch::SpriteToggleSwitch::ToggleChecked") || (JString.startsWith1(this.type, "Turret::Turret::") && !JString.equals1(this.type, "Turret::Turret::IsMoving")) || JString.equals1(this.type, "ThreeDFlip::ThreeDFlip::FlipToSecond") || (JString.startsWith1(this.type, "Flash::Flash") && !JString.endsWith1(this.type, "::IsFlashing")) || JString.equals1(this.type, "ObjectSpawner::ObjectSpawner::SetSpawnerCapacity") || JString.startsWith1(this.type, "VideoAction::") || JString.equals1(this.type, "ObjectSpawner::ObjectSpawner::SetSpawnPeriod") || JString.equals1(this.type, "ObjectSpawner::ObjectSpawner::SpawnObject") || (JString.startsWith1(this.type, "MarchingSquares::MarchingSquaresBehavior::") && !JString.endsWith1(this.type, "::ContainsPoint") && !JString.endsWith1(this.type, "::CheckFieldValue") && !JString.endsWith1(this.type, "::CheckFillOutside")) || JString.startsWith1(this.type, "PrimitiveDrawing::") || (JString.startsWith1(this.type, "Physics2::Add") && JString.contains1(this.type, "Joint")) || JString.equals1(this.type, "Physics2::SetFixedRotation") || JString.equals1(this.type, "Physics2::SetDynamic") || JString.equals1(this.type, "Physics2::ApplyImpulse") || JString.equals1(this.type, "Physics2::ApplyForceTowardPosition") || JString.equals1(this.type, "Physics2::SetStatic") || JString.equals1(this.type, "Physics2::LinearVelocityX") || JString.equals1(this.type, "Physics2::LinearVelocityY") || JString.equals1(this.type, "Physics2::LinearVelocityAngle") || JString.equals1(this.type, "Physics2::LinearDamping") || JString.equals1(this.type, "Physics2::ApplyForce") || JString.equals1(this.type, "Physics2::ApplyImpulseTowardPosition") || JString.equals1(this.type, "Physics2::ApplyPolarImpulse") || JString.equals1(this.type, "Physics2::ApplyPolarForce") || JString.equals1(this.type, "Physics2::ApplyTorque") || JString.equals1(this.type, "ModVarObjet") || JString.equals1(this.type, "OpacityCapability::OpacityBehavior::SetValue") || JString.equals1(this.type, "Player::PlayerBehavior::PutBomb") || JString.equals1(this.type, "Player::PlayerBehavior::AllowToWalkOnBomb") || JString.equals1(this.type, "Player::PlayerBehavior::SeparateFromBomb") || JString.equals1(this.type, "PauseObjectTimer") || JString.equals1(this.type, "UnPauseObjectTimer") || JString.equals1(this.type, "RemoveObjectTimer") || JString.equals1(this.type, "Delete") || JString.equals1(this.type, "ResetObjectTimer") || JString.equals1(this.type, "SetNumberObjectVariable") || JString.equals1(this.type, "Tween::TweenBehavior::AddObjectPositionTween2") || JString.equals1(this.type, "Tween::TweenBehavior::AddObjectOpacityTween2") || JString.equals1(this.type, "Tween::AddObjectOpacityTween") || JString.equals1(this.type, "Tween::AddObjectScaleTween") || JString.equals1(this.type, "Tween::AddObjectAngleTween") || JString.equals1(this.type, "Tween::AddObjectPositionTween") || JString.equals1(this.type, "Tween::AddObjectPositionXTween") || JString.equals1(this.type, "Tween::AddObjectPositionYTween") || JString.equals1(this.type, "Tween::TweenBehavior::AddObjectPositionXTween2") || JString.equals1(this.type, "Tween::TweenBehavior::AddObjectPositionYTween2") || JString.equals1(this.type, "Tween::TweenBehavior::AddObjectScaleTween2") || JString.equals1(this.type, "SetCenter") || JString.equals1(this.type, "SetCenterX") || JString.equals1(this.type, "SetCenterY") || JString.equals1(this.type, "FlippableCapability::FlippableBehavior::FlipY") || JString.equals1(this.type, "FlippableCapability::FlippableBehavior::FlipX") || JString.equals1(this.type, "SpriteMultitouchJoystick::SpriteMultitouchJoystick::TeleportAndPress") || JString.equals1(this.type, "SpriteMultitouchJoystick::SpriteMultitouchJoystick::ActivateControl") || JString.equals1(this.type, "ActivateBehavior") || JString.startsWith1(this.type, "TopDownMovementBehavior::Simulate") || JString.equals1(this.type, "AdvancedJump::HorizontalDash::SimulateDashKey") || JString.equals1(this.type, "AdvancedJump::DiveDash::SimulateDiveKey") || JString.startsWith1(this.type, "HedgehogPlatformer::HedgehogCharacter::Simulate") || JString.equals1(this.type, "HedgehogPlatformer::HedgehogCharacterRolling::SimulateSpindashOrJumpKey") || JString.equals1(this.type, "PlatformBehavior::SimulateLeftKey") || JString.equals1(this.type, "PlatformBehavior::SimulateRightKey") || JString.equals1(this.type, "PlatformBehavior::SimulateJumpKey") || JString.equals1(this.type, "PlatformBehavior::SimulateUpKey") || JString.equals1(this.type, "PlatformBehavior::SimulateDownKey") || JString.equals1(this.type, "PlatformBehavior::SimulateLadderKey") || JString.equals1(this.type, "TextContainerCapability::TextContainerBehavior::SetValue") || JString.equals1(this.type, "TextInput::TextInputObject::SetText") || JString.equals1(this.type, "TextInput::TextInputObject::Focus") || JString.equals1(this.type, "TextObject::String") || JString.equals1(this.type, "EnableEffect") || JString.equals1(this.type, "SetEffectStringParameter") || JString.equals1(this.type, "SetEffectDoubleParameter") || JString.equals1(this.type, "SnapToGrid::SnapObjectToVirtualGrid") || JString.equals1(this.type, "SetStringObjectVariable") || JString.equals1(this.type, "SetBooleanObjectVariable") || JString.equals1(this.type, "SetObjectVariableAsBoolean") || JString.equals1(this.type, "Sticker::Sticker::Stick") || JString.equals1(this.type, "ToggleObjectVariableAsBoolean") || JString.equals1(this.type, "PushStringToObjectVariable") || JString.equals1(this.type, "PushNumberToObjectVariable") || JString.equals1(this.type, "ObjectVariableRemoveAt") || JString.equals1(this.type, "PlatformBehavior::SetCanJump") || JString.equals1(this.type, "PlatformBehavior::JumpSpeed") || JString.equals1(this.type, "PlatformBehavior::SimulateControl") || JString.equals1(this.type, "PlatformBehavior::JumpSustainTime") || JString.equals1(this.type, "PlatformBehavior::Gravity") || JString.equals1(this.type, "PlatformBehavior::MaxFallingSpeed") || JString.equals1(this.type, "PlatformerTrajectory::PlatformerEvaluator::SetJumpHeight") || JString.equals1(this.type, "PlatformerTrajectory::PlatformerEvaluator::DrawJump") || JString.equals1(this.type, "SetX") || JString.equals1(this.type, "SetY") || JString.equals1(this.type, "Show") || JString.equals1(this.type, "Hide") || JString.equals1(this.type, "BehaviorRemapper::RemapForPlatformer::SetCustom") || JString.equals1(this.type, "PauseAnimation") || JString.equals1(this.type, "PlayAnimation") || JString.equals1(this.type, "AnimatableCapability::AnimatableBehavior::PauseAnimation") || JString.equals1(this.type, "AnimatableCapability::AnimatableBehavior::PlayAnimation") || JString.equals1(this.type, "BBText::SetWrappingWidth") || JString.equals1(this.type, "BBText::SetColor") || JString.equals1(this.type, "TextObject::Text::SetFontSize") || JString.equals1(this.type, "TextObject::Scale") || JString.equals1(this.type, "TextObject::WrappingWidth") || JString.equals1(this.type, "ResourceBar::ResourceBar::SetValue") || JString.equals1(this.type, "PanelSpriteContinuousBar::PanelSpriteContinuousBar::SetValue") || JString.equals1(this.type, "PanelSpriteContinuousBar::PanelSpriteContinuousBar::SetMaxValue") || JString.equals1(this.type, "Tween::StopTween") || JString.equals1(this.type, "Tween::TweenBehavior::AddObjectVariableTween3") || JString.equals1(this.type, "Tween::TweenBehavior::AddObjectOpacityTween3") || (JString.startsWith1(this.type, "AbilityBar::AbilityBar::") && !JString.endsWith1(this.type, "::WasTriggered")) || JString.equals1(this.type, "ScoreCounter::ScoreCounter::SetScore") || JString.equals1(this.type, "PanelSpriteButton::PanelSpriteButton::SetLabelText") || JString.equals1(this.type, "PanelSpriteButton::PanelSpriteButton::SetOpacity") || JString.equals1(this.type, "PanelSpriteButton::PanelSpriteButton::Activate") || JString.equals1(this.type, "TopDownMovementBehavior::MaxSpeed") || JString.equals1(this.type, "TopDownMovementBehavior::Deceleration") || JString.startsWith1(this.type, "TileMap::Set") || JString.equals1(this.type, "TopDownMovementBehavior::IgnoreDefaultControls") || JString.equals1(this.type, "ChangeLayer") || JString.equals1(this.type, "ChangeScaleWidth") || JString.equals1(this.type, "ChangeScaleHeight") || JString.equals1(this.type, "SetXY") || JString.equals1(this.type, "MettreXY") || JString.equals1(this.type, "MettreX") || JString.equals1(this.type, "MettreY") || JString.equals1(this.type, "Health::Health::Hit") || JString.equals1(this.type, "Health::Health::SetHealth") || JString.equals1(this.type, "MagneticEffect::MagneticEffect::Attraction") || JString.equals1(this.type, "MagneticEffect::MagneticEffect::StopAttraction") || (JString.startsWith1(this.type, "RectangleMovement::RectangleMovement::") && !JString.contains1(this.type, "::Is")) || JString.equals1(this.type, "CurvedMovement::SpeedPathMovement::SetPath") || JString.equals1(this.type, "CurvedMovement::SpeedPathMovement::SetPositionOnPath") || JString.equals1(this.type, "CurvedMovement::SpeedPathMovement::AccelarateAt") || JString.equals1(this.type, "AddForceVers") || JString.equals1(this.type, "AddForceTowardObject") || JString.equals1(this.type, "PutAroundPosition") || JString.equals1(this.type, "PutAroundObject") || JString.equals1(this.type, "AddForceAL") || JString.equals1(this.type, "AddForceXY") || JString.equals1(this.type, "ChangeScale") || JString.equals1(this.type, "ChangePlan") || JString.equals1(this.type, "SetZOrder") || JString.equals1(this.type, "AnimatableCapability::AnimatableBehavior::SetSpeedScale") || JString.equals1(this.type, "SpineObject::SpineObject::SetAnimation") || JString.equals1(this.type, "ChangeAnimationSpeedScale") || JString.equals1(this.type, "PlatformBehavior::MaxSpeed") || JString.equals1(this.type, "FlipX") || JString.equals1(this.type, "AnimatableCapability::AnimatableBehavior::SetName") || JString.startsWith1(this.type, "Bounce::Bounce::BounceOff") || JString.equals1(this.type, "SpriteToggleSwitch::SpriteToggleSwitch::SetChecked") || JString.equals1(this.type, "DraggablePhysics::DraggablePhysics::SetMaxForce") || JString.equals1(this.type, "DraggablePhysics::DraggablePhysics::SetMouseButton") || JString.equals1(this.type, "DraggablePhysics::DraggablePhysics::SetFrequency") || JString.equals1(this.type, "DraggablePhysics::DraggablePhysics::SetDamping") || JString.equals1(this.type, "DraggablePhysics::DraggablePhysics::ReleaseDrag") || JString.equals1(this.type, "PanelSpriteSlider::PanelSpriteSlider::SetValue") || JString.equals1(this.type, "PanelSpriteSlider::PanelSpriteSlider::Activate") || JString.equals1(this.type, "ScalableCapability::ScalableBehavior::SetX") || JString.equals1(this.type, "ScalableCapability::ScalableBehavior::SetY") || JString.equals1(this.type, "ResizableCapability::ResizableBehavior::SetWidth") || JString.equals1(this.type, "ResizableCapability::ResizableBehavior::SetHeight") || JString.equals1(this.type, "FaceForward::FaceForward::SetRotationSpeed") || JString.equals1(this.type, "Checkbox::Checkbox::SetChecked") || JString.equals1(this.type, "DraggableSliderControl::DraggableSliderControl::SetValue") || JString.equals1(this.type, "DraggableSliderControl::DraggableSliderControl::SetValueMax") || JString.equals1(this.type, "BitmapText::SetTint") || JString.equals1(this.type, "BitmapText::BitmapTextObject::SetText") || JString.equals1(this.type, "BitmapText::BitmapTextObject::SetOpacity") || JString.equals1(this.type, "ScalableCapability::ScalableBehavior::SetValue") || JString.equals1(this.type, "ChangeColor") || JString.equals1(this.type, "Opacity") || JString.equals1(this.type, "Rotate") || JString.equals1(this.type, "RotateTowardPosition") || JString.equals1(this.type, "TourneVersPos") || JString.equals1(this.type, "TourneVers") || JString.equals1(this.type, "MultitouchJoystick::MultitouchJoystick::ActivateJoystick") || JString.equals1(this.type, "RotateTowardAngle") || JString.equals1(this.type, "TiledUnitsBar::TiledUnitsBar::SetValue") || JString.equals1(this.type, "TiledSpriteObject::Width") || JString.equals1(this.type, "TiledSpriteObject::SetOpacity") || JString.equals1(this.type, "TiledSpriteObject::XOffset") || JString.equals1(this.type, "TiledSpriteObject::YOffset") || JString.equals1(this.type, "SeparateFromObjects") || JString.equals1(this.type, "AddForceTowardPosition") || JString.equals1(this.type, "PathfindingBehavior::MaxSpeed") || JString.equals1(this.type, "PathfindingBehavior::SetDestination") || JString.equals1(this.type, "NavMeshPathfinding::MoveTo") || JString.equals1(this.type, "CharacterMovement::ChooseAnimationDirection") || JString.equals1(this.type, "DrawPathfinding::DrawPathfinding::DrawPathfinding") || JString.equals1(this.type, "SetAngle") || JString.equals1(this.type, "ChangeDirection") || JString.equals1(this.type, "Arreter") || JString.equals1(this.type, "ClearForces") || JString.equals1(this.type, "ChangeSprite") || JString.equals1(this.type, "ChangeAnimation") || JString.equals1(this.type, "SetAnimationName") || JString.equals1(this.type, "AnimatableCapability::AnimatableBehavior::SetIndex"); if (JThrowable.pending !== null) return false;
         let end: i32 = this.selection!.size(); if (JThrowable.pending !== null) return false;
         for (this.selected = 0; this.selected < end; this.selected++) {
             let layer: GDGameLayer | null = this.selection!.get(this.selected); if (JThrowable.pending !== null) return false;
@@ -4816,7 +4851,7 @@
             case "TopDownMovementBehavior::TopDownMovementBehavior::IsMovementAngleAround":
                 return this.state!.topDown!.movingAround(layer, this.n(2), this.n(3));
             case "TopDownMovementBehavior::IsMoving":
-                return this.state!.topDown!.moving(layer) || jnp(jnp(layer!.getVelocityProperties()).getVelocityXBasicDecimalP()).getUnscaled() != 0 || jnp(jnp(layer!.getVelocityProperties()).getVelocityYBasicDecimalP()).getUnscaled() != 0;
+                return this.state!.topDown!.moving(layer) || jnp(jnp<VelocityProperties | null>(layer!.getVelocityProperties()).getVelocityXBasicDecimalP()).getUnscaled() != (<i64>0) || jnp(jnp<VelocityProperties | null>(layer!.getVelocityProperties()).getVelocityYBasicDecimalP()).getUnscaled() != (<i64>0);
             case "Distance":
                 let distanceTargets: JArrayList | null = new JArrayList().jinit_JArrayList_0(); if (JThrowable.pending !== null) return false;
                 this.collect(this.p(1), distanceTargets); if (JThrowable.pending !== null) return false;
@@ -4840,7 +4875,7 @@
             case "TileMap::LayerIndex":
                 return this.matches(layer!.tiledScene!.index, 1);
             case "Sprite":
-                return this.matches(jnp(layer!.getIndexedAnimationInterface()).getFrame(), 1);
+                return this.matches(jnp<IndexedAnimation | null>(layer!.getIndexedAnimationInterface()).getFrame(), 1);
             case "PathfindingBehavior::PathfindingBehavior::MovementAngleIsAround":
                 return this.state!.paths!.movingAround(layer, this.n(2), this.n(3));
             case "PathfindingBehavior::Speed":
@@ -4934,6 +4969,8 @@
                 return (this.variables!.has(anyType, booleanPath) && JObject.jequals(true, this.variables!.get(anyType, booleanPath))) == JBoolean.parseBoolean(this.p(2));
             case "ObjectVariableAsBoolean":
                 return JObject.jequals(true, this.variables!.get(anyType, this.p(1))) == JBoolean.parseBoolean(this.p(2));
+            case "TextInput::TextInputObject::IsInputSubmitted":
+                return this.isSubmitted(layer);
             case "TextInput::TextInputObject::Focused":
                 return jnp<GDAnimationBehaviorBase | null>(jnp<GDTwodBehavior | null>(layer!.getDimensionalBehavior()).getAnimationBehavior()).hasFocus();
             case "CompareObjectText":
@@ -4969,7 +5006,7 @@
             case "Invisible":
                 return !layer!.isVisible();
             case "Arret":
-                return jnp(jnp(layer!.getVelocityProperties()).getVelocityXBasicDecimalP()).getUnscaled() == 0 && jnp(jnp(layer!.getVelocityProperties()).getVelocityYBasicDecimalP()).getUnscaled() == 0 && jnp(jnp(layer!.getVelocityProperties()).getVelocityZBasicDecimalP()).getUnscaled() == 0;
+                return jnp(jnp<VelocityProperties | null>(layer!.getVelocityProperties()).getVelocityXBasicDecimalP()).getUnscaled() == (<i64>0) && jnp(jnp<VelocityProperties | null>(layer!.getVelocityProperties()).getVelocityYBasicDecimalP()).getUnscaled() == (<i64>0) && jnp(jnp<VelocityProperties | null>(layer!.getVelocityProperties()).getVelocityZBasicDecimalP()).getUnscaled() == (<i64>0);
             case "Animation":
                 return this.matches(anyType!.animation, 1);
             case "PlatformBehavior::CanJump":
@@ -5022,7 +5059,7 @@
                 this.collect(this.p(2), colliders); if (JThrowable.pending !== null) return false;
                 return jnp(this.state!.physics()).touching_3_GDGameLayerArrayListboolean(layer, colliders, JString.equals1("Physics2::CollisionStarted", this.type));
             case "CollisionPoint":
-                return this.state!.platforms!.contains(layer, (<i32>(JMath.round(this.n(1) + this.originX * JMath.abs(anyType!.scaleX)))), (<i32>(JMath.round(this.n(2) + this.originY * JMath.abs(anyType!.scaleY)))));
+                return this.state!.platforms!.contains(layer, (<i32>(JMath.round(this.n(1) + this.originX * (<f64>(JMath.abs(anyType!.scaleX)))))), (<i32>(JMath.round(this.n(2) + this.originY * (<f64>(JMath.abs(anyType!.scaleY)))))));
             case "SpineObject::SpineObject::Animation":
                 return GDInstructionOperands.compare(anyType!.animationMixingDuration, this.p(1), (<f32>(this.n(2))));
             case "AnimatableCapability::AnimatableBehavior::Name":
@@ -5039,8 +5076,8 @@
                 return layer!.hasAnimationEnded();
             case "AngleOfDisplacement":
             case "IsTotalForceAngleAround":
-                let vx: f64 = jnp(jnp(layer!.getVelocityProperties()).getVelocityXBasicDecimalP()).getUnscaled(); if (JThrowable.pending !== null) return false;
-                let vy: f64 = jnp(jnp(layer!.getVelocityProperties()).getVelocityYBasicDecimalP()).getUnscaled(); if (JThrowable.pending !== null) return false;
+                let vx: f64 = (<f64>(jnp(jnp<VelocityProperties | null>(layer!.getVelocityProperties()).getVelocityXBasicDecimalP()).getUnscaled())); if (JThrowable.pending !== null) return false;
+                let vy: f64 = (<f64>(jnp(jnp<VelocityProperties | null>(layer!.getVelocityProperties()).getVelocityYBasicDecimalP()).getUnscaled())); if (JThrowable.pending !== null) return false;
                 let angle: f64 = (this.state!.eventForces!.speed(layer) > 0.0 ? this.state!.eventForces!.angle(layer) : JMath.toDegrees(JMath.atan2(vy, vx))); if (JThrowable.pending !== null) return false;
                 if (JString.equals1("AngleOfDisplacement", this.type)) { if (JThrowable.pending !== null) return false;
                     return JMath.abs(this.n(1) - ((angle < 0.0 ? angle + 360.0 : angle))) < this.n(2) / 2.0;
@@ -5108,7 +5145,7 @@
                 copies!.remove1(target); if (JThrowable.pending !== null) return false;
                 continue;
             } if (JThrowable.pending !== null) return false;
-            mirror!.setVisible(source!.isVisible() && y >= source!.getYP() + this.n(9)); if (JThrowable.pending !== null) return false;
+            mirror!.setVisible(source!.isVisible() && (<f64>(y)) >= (<f64>((<f64>(source!.getYP())))) + this.n(9)); if (JThrowable.pending !== null) return false;
             mirror!.reflect(source, x, y, JMath.toInt(this.n(4))); if (JThrowable.pending !== null) return false;
         } if (JThrowable.pending !== null) return false;
         return true;
@@ -5134,11 +5171,11 @@
                 let horizontal: bool = JArrays.get(shift, 0) != 0.0; if (JThrowable.pending !== null) return;
                 let sign: i32 = (((horizontal ? JArrays.get(shift, 0) : JArrays.get(shift, 1))) < 0.0 ? -1 : 1); if (JThrowable.pending !== null) return;
                 if (horizontal) {
-                    let value: i64 = jnp(jnp(layer!.getVelocityProperties()).getVelocityXBasicDecimalP()).getUnscaled(); if (JThrowable.pending !== null) return;
-                    jnp(jnp(layer!.getVelocityProperties()).getVelocityXBasicDecimalP()).setint(sign * (<i32>(JMath.abs(value)))); if (JThrowable.pending !== null) return;
+                    let value: i64 = jnp(jnp<VelocityProperties | null>(layer!.getVelocityProperties()).getVelocityXBasicDecimalP()).getUnscaled(); if (JThrowable.pending !== null) return;
+                    jnp(jnp<VelocityProperties | null>(layer!.getVelocityProperties()).getVelocityXBasicDecimalP()).setint(sign * (<i32>(JMath.abs(value)))); if (JThrowable.pending !== null) return;
                 } else {
-                    let value: i64 = jnp(jnp(layer!.getVelocityProperties()).getVelocityYBasicDecimalP()).getUnscaled(); if (JThrowable.pending !== null) return;
-                    jnp(jnp(layer!.getVelocityProperties()).getVelocityYBasicDecimalP()).setint(sign * (<i32>(JMath.abs(value)))); if (JThrowable.pending !== null) return;
+                    let value: i64 = jnp(jnp<VelocityProperties | null>(layer!.getVelocityProperties()).getVelocityYBasicDecimalP()).getUnscaled(); if (JThrowable.pending !== null) return;
+                    jnp(jnp<VelocityProperties | null>(layer!.getVelocityProperties()).getVelocityYBasicDecimalP()).setint(sign * (<i32>(JMath.abs(value)))); if (JThrowable.pending !== null) return;
                 } if (JThrowable.pending !== null) return;
                 this.state!.eventForces!.reflect(layer, horizontal, sign); if (JThrowable.pending !== null) return;
                 layer!.setPosition(layer!.getXP() + JMath.toInt(JArrays.get(shift, 0)), layer!.getYP() + JMath.toInt(JArrays.get(shift, 1)), layer!.getZP()); if (JThrowable.pending !== null) return;
@@ -5166,14 +5203,14 @@
             let y: i32 = layer!.getYP(); if (JThrowable.pending !== null) return;
             if (horizontal) {
                 let sign: i32 = (x + layer!.getX2() < obstacle!.getXP() + obstacle!.getX2() ? -1 : 1); if (JThrowable.pending !== null) return;
-                let value: i64 = jnp(jnp(layer!.getVelocityProperties()).getVelocityXBasicDecimalP()).getUnscaled(); if (JThrowable.pending !== null) return;
-                jnp(jnp(layer!.getVelocityProperties()).getVelocityXBasicDecimalP()).setint(sign * (<i32>(JMath.abs(value)))); if (JThrowable.pending !== null) return;
+                let value: i64 = jnp(jnp<VelocityProperties | null>(layer!.getVelocityProperties()).getVelocityXBasicDecimalP()).getUnscaled(); if (JThrowable.pending !== null) return;
+                jnp(jnp<VelocityProperties | null>(layer!.getVelocityProperties()).getVelocityXBasicDecimalP()).setint(sign * (<i32>(JMath.abs(value)))); if (JThrowable.pending !== null) return;
                 this.state!.eventForces!.reflect(layer, true, sign); if (JThrowable.pending !== null) return;
                 layer!.setPosition(x + sign * (dx + 1), y, layer!.getZP()); if (JThrowable.pending !== null) return;
             } else {
                 let sign: i32 = (y + layer!.getY2() < obstacle!.getYP() + obstacle!.getY2() ? -1 : 1); if (JThrowable.pending !== null) return;
-                let value: i64 = jnp(jnp(layer!.getVelocityProperties()).getVelocityYBasicDecimalP()).getUnscaled(); if (JThrowable.pending !== null) return;
-                jnp(jnp(layer!.getVelocityProperties()).getVelocityYBasicDecimalP()).setint(sign * (<i32>(JMath.abs(value)))); if (JThrowable.pending !== null) return;
+                let value: i64 = jnp(jnp<VelocityProperties | null>(layer!.getVelocityProperties()).getVelocityYBasicDecimalP()).getUnscaled(); if (JThrowable.pending !== null) return;
+                jnp(jnp<VelocityProperties | null>(layer!.getVelocityProperties()).getVelocityYBasicDecimalP()).setint(sign * (<i32>(JMath.abs(value)))); if (JThrowable.pending !== null) return;
                 this.state!.eventForces!.reflect(layer, false, sign); if (JThrowable.pending !== null) return;
                 layer!.setPosition(x, y + sign * (dy + 1), layer!.getZP()); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
@@ -5243,12 +5280,12 @@
                         let start: bool = surface!.width() == 0 && this.state!.pressNumber() > (<i64>0); if (JThrowable.pending !== null) return;
                         let priorX: f64 = (start ? x : this.n(1)); if (JThrowable.pending !== null) return;
                         let priorY: f64 = (start ? y : this.n(2)); if (JThrowable.pending !== null) return;
-                        surface!.stroke(priorX - layer!.getXP(), priorY - layer!.getYP(), x - layer!.getXP(), y - layer!.getYP(), this.n(5)); if (JThrowable.pending !== null) return;
+                        surface!.stroke(priorX - (<f64>((<f64>(layer!.getXP())))), priorY - (<f64>((<f64>(layer!.getYP())))), x - (<f64>((<f64>(layer!.getXP())))), y - (<f64>((<f64>(layer!.getYP())))), this.n(5)); if (JThrowable.pending !== null) return;
                         return;
                     } if (JThrowable.pending !== null) return;
                 case "PrimitiveDrawing::Circle":
-                    let centerX: f64 = this.n(1) - layer!.getXP(); if (JThrowable.pending !== null) return;
-                    let centerY: f64 = this.n(2) - layer!.getYP(); if (JThrowable.pending !== null) return;
+                    let centerX: f64 = this.n(1) - (<f64>((<f64>(layer!.getXP())))); if (JThrowable.pending !== null) return;
+                    let centerY: f64 = this.n(2) - (<f64>((<f64>(layer!.getYP())))); if (JThrowable.pending !== null) return;
                     surface!.stroke(centerX, centerY, centerX, centerY, 2.0 * this.n(3)); if (JThrowable.pending !== null) return;
                     return;
                 default:
@@ -5843,6 +5880,9 @@
             case "TextContainerCapability::TextContainerBehavior::SetValue":
                 layer!.setText_1_String(this.s(3)); if (JThrowable.pending !== null) return;
                 break;
+            case "TextInput::TextInputObject::Focus":
+                jnp<GDTextInputFocus | null>(GDTextInputFocus.getInstance()).focus(layer); if (JThrowable.pending !== null) return;
+                break;
             case "TextInput::TextInputObject::SetText":
             case "TextObject::String":
                 layer!.setText_1_String((JString.equals1("+", this.p(1)) ? jstr(layer!.Text()) + jstr(this.s(2)) : this.s(2))); if (JThrowable.pending !== null) return;
@@ -6346,7 +6386,7 @@
                     let speed: f64 = JMath.abs(this.n(3)); if (JThrowable.pending !== null) return;
                     let limit: f64 = (speed == 0.0 ? 180 : speed * this.util!.TimeDelta()); if (JThrowable.pending !== null) return;
                     let rotation: f64 = JMath.IEEEremainder(destination - layer!.gdObject!.Angle_0(), 360); if (JThrowable.pending !== null) return;
-                    let angle: f64 = layer!.gdObject!.Angle_0() + JMath.max(-limit, JMath.min(limit, rotation)); if (JThrowable.pending !== null) return;
+                    let angle: f64 = (<f64>((<f64>(layer!.gdObject!.Angle_0())))) + JMath.max(-limit, JMath.min(limit, rotation)); if (JThrowable.pending !== null) return;
                     layer!.gdObject!.setAngle_2((<i16>(JMath.round(angle))), layer); if (JThrowable.pending !== null) return;
                 } if (JThrowable.pending !== null) return;
                 break;
@@ -6555,7 +6595,7 @@
         if (first < 1 || last <= first) {
             { JThrowable.raise(new JNumberFormatException().jinit_JNumberFormatException_1(color)); return 0; }
         } if (JThrowable.pending !== null) return 0;
-        return jnp(BasicColorUtil.getInstance()).getARGB(255, JInteger.parseInt1(JString.trim0(jsnp(JString.substring2(color, 0, first)))), JInteger.parseInt1(JString.trim0(jsnp(JString.substring2(color, first + 1, last)))), JInteger.parseInt1(JString.trim0(jsnp(JString.substring1(color, last + 1)))));
+        return jnp<BasicColorUtil | null>(BasicColorUtil.getInstance()).getARGB(255, JInteger.parseInt1(JString.trim0(jsnp(JString.substring2(color, 0, first)))), JInteger.parseInt1(JString.trim0(jsnp(JString.substring2(color, first + 1, last)))), JInteger.parseInt1(JString.trim0(jsnp(JString.substring1(color, last + 1)))));
     }
     
 
@@ -6584,7 +6624,7 @@
             this.state!.originalColors!.put(layer, layer!.gdObject!.basicColor); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         effects!.put("/activeColor", effect); if (JThrowable.pending !== null) return;
-        { const jo = layer!.gdObject; const jt = jnp(SmallBasicColorCacheFactory.getInstance()).getAndOrCreate(argb); if (JThrowable.pending !== null) return; jo!.basicColor = jt; }; if (JThrowable.pending !== null) return;
+        { const jo = layer!.gdObject; const jt = jnp<SmallBasicColorCacheFactory | null>(SmallBasicColorCacheFactory.getInstance()).getAndOrCreate(argb); if (JThrowable.pending !== null) return; jo!.basicColor = jt; }; if (JThrowable.pending !== null) return;
         layer!.setBasicColor(layer!.gdObject!.basicColor); if (JThrowable.pending !== null) return;
     }
     
@@ -6878,8 +6918,8 @@
             let radians: f64 = JMath.toRadians((polar ? anyType!.Angle_0() : 0)); if (JThrowable.pending !== null) return false;
             let cos: f64 = JMath.cos(radians); if (JThrowable.pending !== null) return false;
             let sin: f64 = JMath.sin(radians); if (JThrowable.pending !== null) return false;
-            let ox: f64 = x + this.originX * JMath.abs(anyType!.scaleX) - anyType!.CenterX(); if (JThrowable.pending !== null) return false;
-            let oy: f64 = y + this.originY * JMath.abs(anyType!.scaleY) - anyType!.CenterY(); if (JThrowable.pending !== null) return false;
+            let ox: f64 = x + this.originX * (<f64>(JMath.abs(anyType!.scaleX))) - (<f64>((<f64>(anyType!.CenterX())))); if (JThrowable.pending !== null) return false;
+            let oy: f64 = y + this.originY * (<f64>(JMath.abs(anyType!.scaleY))) - (<f64>((<f64>(anyType!.CenterY())))); if (JThrowable.pending !== null) return false;
             let fraction: f64 = this.spriteHit(anyType, (<f64>((<f64>(anyType!.CenterX())))) + ox * cos + oy * sin, (<f64>((<f64>(anyType!.CenterY())))) + oy * cos - ox * sin, dx * cos + dy * sin, dy * cos - dx * sin, far); if (JThrowable.pending !== null) return false;
             if ((far ? fraction >= best : fraction <= best)) {
                 best = fraction;

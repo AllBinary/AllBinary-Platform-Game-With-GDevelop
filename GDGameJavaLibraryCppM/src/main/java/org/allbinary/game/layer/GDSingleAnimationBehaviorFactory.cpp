@@ -69,12 +69,22 @@
 #endif
 
 
-GDSingleAnimationBehaviorFactory::GDSingleAnimationBehaviorFactory() {
+GDSingleAnimationBehaviorFactory::GDSingleAnimationBehaviorFactory() : GDSingleAnimationBehaviorFactory(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
-        auto GDSingleAnimationBehaviorFactory::instance_owner() -> GDSingleAnimationBehaviorFactory* { static std::unique_ptr<GDSingleAnimationBehaviorFactory> value(new GDSingleAnimationBehaviorFactory()); return value.get(); }
-GDSingleAnimationBehaviorFactory* GDSingleAnimationBehaviorFactory::instance = nullptr;
+        
+auto GDSingleAnimationBehaviorFactory::javaConstruct() -> void {
+        (JavaTemps(), JavaSuper<GDAnimationBehaviorBaseFactory>{this});
+        }
+        
+GDSingleAnimationBehaviorFactory::GDSingleAnimationBehaviorFactory(JavaBlank javaBlank) : GDAnimationBehaviorBaseFactory(javaBlank) {
+            (void) javaBlank;
+        }
 
-    auto GDSingleAnimationBehaviorFactory::getInstance() -> GDAnimationBehaviorBaseFactory* { return instance_owner(); }
+        auto GDSingleAnimationBehaviorFactory::instance_owner() -> JavaVar<GDSingleAnimationBehaviorFactory*>& { static JavaOnce<JavaVar<GDSingleAnimationBehaviorFactory*>> value; return value.get([](JavaVar<GDSingleAnimationBehaviorFactory*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDSingleAnimationBehaviorFactory>().get())); }); }
+/*final*/JavaFin<GDSingleAnimationBehaviorFactory*> GDSingleAnimationBehaviorFactory::instance = std::move(GDSingleAnimationBehaviorFactory::instance_owner());
+
+    auto GDSingleAnimationBehaviorFactory::getInstance() -> GDAnimationBehaviorBaseFactory* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 
 
     auto GDSingleAnimationBehaviorFactory::create() -> GDAnimationBehaviorBase*{
@@ -84,7 +94,7 @@ GDSingleAnimationBehaviorFactory* GDSingleAnimationBehaviorFactory::instance = n
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new GDSingleAnimationBehavior();
+                        return JavaTemps().keep(JavaNew<GDSingleAnimationBehavior>().get());
 }
 
 

@@ -21,8 +21,8 @@
     
     
         (var _gdProjectStrings (GDProjectStrings/jm_getInstance))
-        (set (this :f_preloadAsSound) (JR/invoke _jsonObject :jm_getBoolean (_gdProjectStrings :f_PRELOAD_AS_SOUND)))
-        (set (this :f_preloadAsMusic) (JR/invoke _jsonObject :jm_getBoolean (_gdProjectStrings :f_PRELOAD_AS_MUSIC)))
+        (set (this :f_preloadAsSound) (and (JR/invoke _jsonObject :jm_has (_gdProjectStrings :f_PRELOAD_AS_SOUND)) (JR/invoke _jsonObject :jm_getBoolean (_gdProjectStrings :f_PRELOAD_AS_SOUND))))
+        (set (this :f_preloadAsMusic) (and (JR/invoke _jsonObject :jm_has (_gdProjectStrings :f_PRELOAD_AS_MUSIC)) (JR/invoke _jsonObject :jm_getBoolean (_gdProjectStrings :f_PRELOAD_AS_MUSIC))))
     this))
 
 (set jproto (table/setproto @{:java-type "GDAudioResource" :java-interfaces [] } GDResource/jproto))

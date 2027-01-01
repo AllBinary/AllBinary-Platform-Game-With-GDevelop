@@ -19,9 +19,10 @@ package allbinary
 // jclass NativeBareMain extends Object
 NativeBareMain__sinit: i64 = 0;
 NativeBareMain__clinit :: proc() -> i64 {
-    if NativeBareMain__sinit != 0 { return 0; }
+    if NativeBareMain__sinit != 0 { return jr_classInitAgain(NativeBareMain__sinit, "org.microemu.app.NativeBareMain"); }
     NativeBareMain__sinit = 1;
     Object__clinit();
+    if jexc != 0 { NativeBareMain__sinit = 2; }
     return 0;
 }
 NativeBareMain__initFields :: proc(this: i64) -> i64 {
@@ -33,16 +34,18 @@ NativeBareMain__init_0 :: proc(this: i64) -> i64 {
     return NativeBareMain__initFields(this);
 }
 NativeBareMain__new_0 :: proc() -> i64 {
-    NativeBareMain__clinit();
+    if NativeBareMain__sinit != 1 { NativeBareMain__clinit(); if jexc != 0 { return 0; } }
     this := jnew(jcid_NativeBareMain, jsize_NativeBareMain);
     NativeBareMain__init_0(this);
     if jexc != 0 { return 0; }
     return this;
 }
 NativeBareMain__s_main_1 :: proc(p_args: i64) -> i64 {
-    NativeBareMain__clinit();
+    if NativeBareMain__sinit != 1 { NativeBareMain__clinit(); if jexc != 0 { return 0; } }
     l_args: i64 = p_args;
+    jfm := jr_enter();
         BareMain__s_main2_7(l_args, jr_str("GDGameDesktopMIDlet"), jr_str("/gd_icon.ico"), 1280, 720, 0, 0);
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
     return 0;
 }

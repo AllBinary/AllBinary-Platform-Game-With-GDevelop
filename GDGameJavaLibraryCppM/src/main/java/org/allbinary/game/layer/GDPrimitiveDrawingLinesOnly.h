@@ -73,30 +73,36 @@ class GDPrimitiveDrawingLinesOnly: public Animation {
 
             
     public: GDPrimitiveDrawingLinesOnly();
+    public: void javaConstruct();
         
-    /*protected*/ public: LogUtil* logUtil;
+    public: using JavaTwoStep = void;
+    public: explicit GDPrimitiveDrawingLinesOnly(JavaBlank javaBlank);
+        
+    /*protected*/ public: /*final*/JavaFin<LogUtil*> logUtil = {};
 
-    private: PointFactory* pointFactory;
+    private: /*final*/JavaFin<PointFactory*> pointFactory = {};
 
-    private: AllBinaryLayer* NULL_ALLBINARY_LAYER;
+    private: /*final*/JavaFin<AllBinaryLayer*> NULL_ALLBINARY_LAYER = {};
 
-    private: Animation* colorAnimation;
+    private: /*final*/JavaFin<Animation*> colorAnimation = {};
 
-    private: LinePathAnimation* linePathAnimation;
+    private: /*final*/JavaFin<LinePathAnimation*> linePathAnimation = {};
 
-    private: BasicArrayList* pointList;
+    private: /*final*/JavaFin<BasicArrayList*> pointList = {};
 
-    public: void nextFrame();
+    public: virtual void nextFrame();
 
-    public: void clear();
+    public: virtual void clear();
 
-    public: void addFillColor(BasicColor* basicColor);
+    public: virtual void addFillColor(BasicColor* basicColor);
 
-    public: void addLineV2(int32_t x, int32_t y, int32_t x2, int32_t y2, int32_t thickness);
+    public: virtual void addLineV2(int32_t x, int32_t y, int32_t x2, int32_t y2, int32_t thickness);
 
-    public: void paintXY(Graphics* graphics, int32_t x, int32_t y);
+    public: virtual void paintXY(Graphics* graphics, int32_t x, int32_t y);
 
-    public: void paintThreedXYZ(Graphics* graphics, int32_t x, int32_t y, int32_t z);
+    public: virtual void paintThreedXYZ(Graphics* graphics, int32_t x, int32_t y, int32_t z);
+
+    private: void javaFields();
 
 
 };

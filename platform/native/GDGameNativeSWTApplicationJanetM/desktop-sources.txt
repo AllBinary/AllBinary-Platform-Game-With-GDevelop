@@ -1,4 +1,3 @@
-workjanet/j2me/GDGameDesktopCompatibilityJanetM/src/main/java
 GDGamesP/platform/j2se/GDGameJ2SEWithSWTJanetM/src/main/java
 GDGamesP/platform/j2se/GDGameJ2SEJavaLibraryJanetM/src/main/java
 GDGamesP/platform/j2se/GDGamePCClientInfoJavaLibraryJanetM/src/main/java
@@ -268,3 +267,7 @@ workingjanet/j2me/media/graphics/layer/AllBinaryTiledLayerJavaLibraryJanetM/src/
 workingjanet/j2me/media/graphics/GraphicsBasicImageJavaLibraryJanetM/src/main/java
 workjanet/j2me/media/graphics/animation/sprite/AllBinaryQuarterSpriteAnimationJavaLibraryJanetM/src/main/java
 workingjanet/j2me/input/platform/pc/GameInputSwtJavaLibraryJanetM/src/main/java
+working_thirdpartyjanet/physics/jbox2d/jbox2d-libraryJanet/src/main/java
+workjanet/j2me/media/graphics/effects/snow/SnowJavaLibraryJanetM/src/main/java
+workingjanet/j2me/media/graphics/ImageCacheJ2MEJavaLibraryJanetM/src/main/java
+workingjanet/j2me/ProgressJ2MEJavaLibraryJanetM/src/main/java

@@ -64,12 +64,18 @@ class GDRGameInputProcessor: public GameInputProcessor {
 
             
     public: GDRGameInputProcessor();
+    public: void javaConstruct();
         
-    public: GameInputProcessor* releasedGameInputProcessor;
+    public: using JavaTwoStep = void;
+    public: explicit GDRGameInputProcessor(JavaBlank javaBlank);
+        
+    public: JavaVar<GameInputProcessor*> releasedGameInputProcessor = {};
 
                 //@Throws(Exception.constructor)
             
-    public: void processReleasedEvent(AllBinaryLayerManager* allbinaryLayerManager, GameKeyEvent* gameKeyEvent);
+    public: virtual void processReleasedEvent(AllBinaryLayerManager* allbinaryLayerManager, GameKeyEvent* gameKeyEvent);
+
+    private: void javaFields();
 
 
 };

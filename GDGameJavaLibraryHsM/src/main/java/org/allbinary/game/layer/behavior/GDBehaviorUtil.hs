@@ -1,4 +1,4 @@
-{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules #-}
+{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules, BangPatterns #-}
 {-# LANGUAGE TypeOperators, FlexibleInstances, FlexibleContexts, DataKinds, TypeApplications, MultiParamTypeClasses, UndecidableInstances #-}
 {-# OPTIONS_GHC -fno-cse -fno-full-laziness #-}
 -- 
@@ -43,6 +43,9 @@ data GDBehaviorUtil = GDBehaviorUtil
     { header_ :: JavaHeader
     , pATHFINDING_BEHAVIOR_INDEX :: IORef (Int)
     , dRAGGABLE_BEHAVIOR_INDEX :: IORef (Int)
+    , pHYSICS2_BEHAVIOR_INDEX :: IORef (Int)
+    , tOPDOWNMOVEMENT_BEHAVIOR_INDEX :: IORef (Int)
+    , sPRITEPROJECTION_BEHAVIOR_INDEX :: IORef (Int)
     , mAX :: IORef (Int)
     }
 
@@ -66,6 +69,15 @@ instance (a ~ (Int)) => JavaFieldOf.JFieldOf "pATHFINDING_BEHAVIOR_INDEX" GDBeha
 instance (a ~ (Int)) => JavaFieldOf.JFieldOf "dRAGGABLE_BEHAVIOR_INDEX" GDBehaviorUtil a where
     jfieldOf object = object.dRAGGABLE_BEHAVIOR_INDEX
 
+instance (a ~ (Int)) => JavaFieldOf.JFieldOf "pHYSICS2_BEHAVIOR_INDEX" GDBehaviorUtil a where
+    jfieldOf object = object.pHYSICS2_BEHAVIOR_INDEX
+
+instance (a ~ (Int)) => JavaFieldOf.JFieldOf "tOPDOWNMOVEMENT_BEHAVIOR_INDEX" GDBehaviorUtil a where
+    jfieldOf object = object.tOPDOWNMOVEMENT_BEHAVIOR_INDEX
+
+instance (a ~ (Int)) => JavaFieldOf.JFieldOf "sPRITEPROJECTION_BEHAVIOR_INDEX" GDBehaviorUtil a where
+    jfieldOf object = object.sPRITEPROJECTION_BEHAVIOR_INDEX
+
 instance (a ~ (Int)) => JavaFieldOf.JFieldOf "mAX" GDBehaviorUtil a where
     jfieldOf object = object.mAX
 
@@ -84,8 +96,11 @@ newRecord_ = do
     header_ <- newJavaHeader
     pATHFINDING_BEHAVIOR_INDEX <- newIORef 0
     dRAGGABLE_BEHAVIOR_INDEX <- newIORef 0
+    pHYSICS2_BEHAVIOR_INDEX <- newIORef 0
+    tOPDOWNMOVEMENT_BEHAVIOR_INDEX <- newIORef 0
+    sPRITEPROJECTION_BEHAVIOR_INDEX <- newIORef 0
     mAX <- newIORef 0
-    let this = GDBehaviorUtil header_ pATHFINDING_BEHAVIOR_INDEX dRAGGABLE_BEHAVIOR_INDEX mAX
+    let this = GDBehaviorUtil header_ pATHFINDING_BEHAVIOR_INDEX dRAGGABLE_BEHAVIOR_INDEX pHYSICS2_BEHAVIOR_INDEX tOPDOWNMOVEMENT_BEHAVIOR_INDEX sPRITEPROJECTION_BEHAVIOR_INDEX mAX
     jregisterLevel header_ this
     jregisterMethod header_ "getInstance_1" (\() -> getInstance_j1_impl this)
     pure this
@@ -94,7 +109,10 @@ initFields_ :: GDBehaviorUtil -> IO ()
 initFields_ this = do
     jset this.pATHFINDING_BEHAVIOR_INDEX (0)
     jset this.dRAGGABLE_BEHAVIOR_INDEX (1)
-    jset this.mAX (((jget (this).dRAGGABLE_BEHAVIOR_INDEX) + 1))
+    jset this.pHYSICS2_BEHAVIOR_INDEX (2)
+    jset this.tOPDOWNMOVEMENT_BEHAVIOR_INDEX ((jint ((jget (this).pHYSICS2_BEHAVIOR_INDEX) + 1)))
+    jset this.sPRITEPROJECTION_BEHAVIOR_INDEX ((jint ((jget (this).tOPDOWNMOVEMENT_BEHAVIOR_INDEX) + 1)))
+    jset this.mAX ((jint ((jget (this).sPRITEPROJECTION_BEHAVIOR_INDEX) + 1)))
     pure ()
 
 new_ :: IO GDBehaviorUtil
@@ -120,7 +138,7 @@ getInstance_j1_super :: (JavaObjectClass this_) => this_ -> Int -> IO (GDBehavio
 getInstance_j1_super object_ a1 = (getInstance_j1_impl (javaCast object_ :: GDBehaviorUtil)) a1
 
 getInstance_j1_impl :: GDBehaviorUtil -> Int -> IO (GDBehavior.GDBehavior)
-getInstance_j1_impl this index = do
+getInstance_j1_impl this !index = do
     javaCatchReturn $ do
         if (index == (jget (this).pATHFINDING_BEHAVIOR_INDEX)) then do
             javaReturn =<< (fmap (\value_ -> javaCast value_ :: GDBehavior.GDBehavior) (PathFindingBehavior.getInstance))

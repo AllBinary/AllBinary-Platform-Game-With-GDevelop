@@ -65,9 +65,13 @@ class GDSceneGlobals;
         
 class GDSpecialAnimation: public SpecialAnimation {
 
+    public: using JavaTwoStep = void;
+    public: explicit GDSpecialAnimation(JavaBlank javaBlank);
+        
 public: GDSpecialAnimation();
+public: void javaConstruct();
 
-    public: GDSceneGlobals* getGlobals();
+    public: virtual GDSceneGlobals* getGlobals();
 
 
 };

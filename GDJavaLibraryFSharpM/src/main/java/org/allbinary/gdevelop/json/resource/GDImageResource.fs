@@ -27,7 +27,7 @@ type GDImageResource =
     member this.jctor1(kind: string, jsonObject: JSONObject) : unit =
         ()
         let mutable gdProjectStrings : GDProjectStrings = GDProjectStrings.getInstance()
-        this.smooth <- jsonObject.getBoolean(gdProjectStrings.SMOOTHED)
+        this.smooth <- jsonObject.optBoolean(gdProjectStrings.SMOOTHED, false)
         ()
 
 

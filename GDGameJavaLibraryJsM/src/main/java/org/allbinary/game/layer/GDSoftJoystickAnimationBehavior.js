@@ -11,6 +11,8 @@
         *
         *  Created By: Travis Berthelot
 */
+//not GWT import const SimultaneousCompoundIndexedAnimation
+import { GDConfig } from '../../../../org/allbinary/game/layout/GDConfig.js';
 //not GWT import const GPoint
 import { PointFactory } from '../../../../org/allbinary/graphics/PointFactory.js';
 //not GWT import const PointFactory
@@ -33,6 +35,10 @@ export class GDSoftJoystickAnimationBehavior extends GDAnimationBehaviorBase {
         ;
         let animation = simultaneousCompoundIndexedAnimation.getAnimationInterfaceArray()[1];
         ;
+        if (GDConfig.getInstance().isFingerControls()) {
+            animation.setDx(gdObject.width >> 2);
+            animation.setDy(gdObject.height >> 2);
+        }
         this.initialX = animation.getDx();
         this.initialY = animation.getDy();
         //if statement needs to be on the same line and ternary does not work the same way.
@@ -53,8 +59,8 @@ export class GDSoftJoystickAnimationBehavior extends GDAnimationBehaviorBase {
             animation.setDy(this.initialY);
         }
         else {
-            animation.setDx(point.getX() - gameLayer.getXP() - (gameLayer.getWidth() >> 2));
-            animation.setDy(point.getY() - gameLayer.getYP() - (gameLayer.getHeight() >> 2));
+            animation.setDx((point.getX() - gameLayer.getXP() - (gameLayer.getWidth() >> 2) | 0));
+            animation.setDy((point.getY() - gameLayer.getYP() - (gameLayer.getHeight() >> 2) | 0));
         }
     }
 }

@@ -27,18 +27,6 @@
         
         #include "org/allbinary/game/layer/behavior/DestroyOutsideBehavior.h"
         
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
-#include <string>
-#include <type_traits>
-#include <vector>
-template<class T, class A> static bool cppDesktopNull(const std::vector<T,A>& value) { return value.empty(); }
-template<class T> static bool cppDesktopNull(const T& value) {
-    if constexpr (std::is_same_v<T, std::string>) return value.empty();
-    else if constexpr (std::is_pointer_v<T>) return value == nullptr;
-    else return false;
-}
-
 
             #include <cstdint>
             #include <memory>
@@ -55,7 +43,7 @@ template<class T> static bool cppDesktopNull(const T& value) {
 #include <org/allbinary/game/layout/GDObject.h>
 
       
-#include <org/allbinary/graphics/displayable/GameTickDisplayInfoSingleton.h>
+#include <org/allbinary/game/layout/GDUtil.h>
 
       
 #include <org/allbinary/util/BasicArrayList.h>
@@ -86,15 +74,48 @@ template<class T> static bool cppDesktopNull(const T& value) {
 #endif
 
 
-DestroyOutsideBehavior::DestroyOutsideBehavior() : gameTickDisplayInfoSingleton(GameTickDisplayInfoSingleton::getInstance()) {
+DestroyOutsideBehavior::DestroyOutsideBehavior() : DestroyOutsideBehavior(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
+        
+auto DestroyOutsideBehavior::javaConstruct() -> void {
+        (JavaTemps(), JavaSuper<GDBehavior>{this});
+        (JavaTemps(), this->javaFields());
+        }
+        
+DestroyOutsideBehavior::DestroyOutsideBehavior(JavaBlank javaBlank) : GDBehavior(javaBlank) {
+            (void) javaBlank;
+        }
+
         
     auto DestroyOutsideBehavior::process(BasicArrayList* gameLayerList, int32_t index, Graphics* graphics) -> bool{
 
-    GDGameLayer* gameLayer = dynamic_cast<GDGameLayer*>(gameLayerList->get(index));;
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(this->process(gameLayerList, index, graphics, int32_t(0)));;
+}
+
+
+    auto DestroyOutsideBehavior::process(BasicArrayList* gameLayerList, int32_t index, Graphics* graphics, double border) -> bool{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep([&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(this->SceneWindowWidth())); return this->process(gameLayerList, index, graphics, border, std::move(javaOrdered1), JavaTemps().keep(this->SceneWindowHeight())); }());;
+}
+
+
+    auto DestroyOutsideBehavior::process(BasicArrayList* gameLayerList, int32_t index, Graphics* graphics, double border, int32_t sceneWidth, int32_t sceneHeight) -> bool{
+
+    JavaFin<GDGameLayer*> gameLayer = (JavaTemps(), javaFresh(javaCast<GDGameLayer*>(JavaTemps().keep(javaHere(gameLayerList)->get(index)))));;
     
 
-    GDObject* gdObject = gameLayer->gdObject;;
+    JavaFin<GDObject*> gdObject = (JavaTemps(), javaFresh(gameLayer->gdObject));;
     
 
                         if(gdObject == 
@@ -113,7 +134,7 @@ DestroyOutsideBehavior::DestroyOutsideBehavior() : gameTickDisplayInfoSingleton(
                                     }
                                 
 
-                        if(gdObject->xP > this->SceneWindowWidth() +gdObject->Width(graphics))
+                        if((JavaTemps(), [&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(gdObject->xP)); return javaOrdered1 > sceneWidth +gdObject->Width(graphics) +border; }()))
                         
                                     {
                                     
@@ -127,7 +148,7 @@ DestroyOutsideBehavior::DestroyOutsideBehavior() : gameTickDisplayInfoSingleton(
                                     }
                                 
 
-                        if(gdObject->yP > this->SceneWindowHeight() +gdObject->Width(graphics))
+                        if((JavaTemps(), [&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(gdObject->yP)); return javaOrdered1 > sceneHeight +gdObject->Height(graphics) +border; }()))
                         
                                     {
                                     
@@ -141,7 +162,7 @@ DestroyOutsideBehavior::DestroyOutsideBehavior() : gameTickDisplayInfoSingleton(
                                     }
                                 
 
-                        if(gdObject->yP <  -gdObject->Width(graphics))
+                        if((JavaTemps(), [&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(gdObject->yP)); return javaOrdered1 +gdObject->Height(graphics); }() <  -border))
                         
                                     {
                                     
@@ -155,7 +176,7 @@ DestroyOutsideBehavior::DestroyOutsideBehavior() : gameTickDisplayInfoSingleton(
                                     }
                                 
 
-                        if(gdObject->xP <  -gdObject->Height(graphics))
+                        if((JavaTemps(), [&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(gdObject->xP)); return javaOrdered1 +gdObject->Width(graphics); }() <  -border))
                         
                                     {
                                     
@@ -185,7 +206,7 @@ DestroyOutsideBehavior::DestroyOutsideBehavior() : gameTickDisplayInfoSingleton(
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->gameTickDisplayInfoSingleton->getLastWidth();;
+                        return JavaTemps().keep(javaHere(this->gdUtil)->SceneWindowWidth());;
 }
 
 
@@ -196,7 +217,13 @@ DestroyOutsideBehavior::DestroyOutsideBehavior() : gameTickDisplayInfoSingleton(
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->gameTickDisplayInfoSingleton->getLastHeight();;
+                        return JavaTemps().keep(javaHere(this->gdUtil)->SceneWindowHeight());;
+}
+
+
+    auto DestroyOutsideBehavior::javaFields() -> void{
+(JavaTemps(), this->gdUtil= javaFresh(GDUtil::getInstance()));
+    
 }
 
 

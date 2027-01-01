@@ -12,32 +12,36 @@
 #endif
 
 
+JAVA_REFS_OF(GDGameGameFeatures, nullptr, JAVA_FIELD_OFFSET(GDGameGameFeatures, GRAPHICS_OPTIONS), -1);
 
 
+
+
+static void GDGameGameFeatures_staticInitBody(void) {
+}
 
 void GDGameGameFeatures_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.game.configuration.GDGameGameFeatures", GDGameGameFeatures_staticInitBody);
 }
 
 void GDGameGameFeatures_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("GDGameGameFeatures", nullptr);
+    java_register_class_name("GDGameGameFeatures", "org.allbinary.game.configuration.GDGameGameFeatures");
+    java_register_interfaces("GDGameGameFeatures", " InitInterface ");
     java_register_method("GDGameGameFeatures", "<new>", (void*) GDGameGameFeatures_new);
     java_register_method("GDGameGameFeatures", "init", (void*) GDGameGameFeatures_initMethod);
     java_register_method("GDGameGameFeatures", "init()", (void*) GDGameGameFeatures_initMethod);
     java_register_method("GDGameGameFeatures", "init@1", (void*) GDGameGameFeatures_initMethod);
+    registered = true;
 }
 
 static void GDGameGameFeatures_initFields(GDGameGameFeatures* this) {
-    this->GRAPHICS_OPTIONS = "Graphics Options";
+    J_S(J_SET(this->GRAPHICS_OPTIONS, "Graphics Options"));
 }
 
 
@@ -48,23 +52,23 @@ void GDGameGameFeatures_init(GDGameGameFeatures* this) {
 }
 
 GDGameGameFeatures* GDGameGameFeatures_new(void) {
-    GDGameGameFeatures* this = java_object_alloc(sizeof(GDGameGameFeatures), "GDGameGameFeatures");
+    GDGameGameFeatures* this = JAVA_NEW(GDGameGameFeatures);
     GDGameGameFeatures_init(this);
     return this;
 }
 
 
 void GDGameGameFeatures_initMethod(GDGameGameFeatures* this) {
-        SensorFeatureFactory* sensorFeatureFactory = SensorFeatureFactory_getInstance();
-        GameFeatureFactory* gameFeatureFactory = GameFeatureFactory_getInstance();
-        GameConfigurationSingleton* gameConfigurationSingleton = GameConfigurationSingleton_getInstance();
-        GameConfigurationCentral* gameConfigurationCentral = GameConfigurationCentral_getInstance();
-        ({ void* c23_receiver = (void*) (gameConfigurationSingleton); ((typeof(&GameConfigurationSingleton_add)) java_virtual_method(c23_receiver, "add", "add(GameConfiguration|)", (void*) &GameConfigurationSingleton_add))(c23_receiver, gameConfigurationCentral->VIBRATION); });
-        ({ void* c23_receiver = (void*) (gameConfigurationSingleton); ((typeof(&GameConfigurationSingleton_add)) java_virtual_method(c23_receiver, "add", "add(GameConfiguration|)", (void*) &GameConfigurationSingleton_add))(c23_receiver, gameConfigurationCentral->ORIENTATION); });
-        ({ void* c23_receiver = (void*) (gameConfigurationSingleton); ((typeof(&GameConfigurationSingleton_add)) java_virtual_method(c23_receiver, "add", "add(GameConfiguration|)", (void*) &GameConfigurationSingleton_add))(c23_receiver, gameConfigurationCentral->SPEED); });
-        BasicArrayList* multipleList = BasicArrayListD_new();
-        ({ void* c23_receiver = (void*) (multipleList); ((typeof(&BasicArrayList_add)) java_virtual_method(c23_receiver, "add", "add(Any|)", (void*) &BasicArrayList_add))(c23_receiver, gameFeatureFactory->SOUND); });
-        ({ void* c23_receiver = (void*) (multipleList); ((typeof(&BasicArrayList_add)) java_virtual_method(c23_receiver, "add", "add(Any|)", (void*) &BasicArrayList_add))(c23_receiver, gameFeatureFactory->SCREEN_SHAKE); });
-        ({ void* c23_receiver = (void*) (GameFeatureChoiceGroups_getMultipleInstance()); ((typeof(&GameFeatureChoiceGroups_add)) java_virtual_method(c23_receiver, "add", "add(String|BasicArrayList|)", (void*) &GameFeatureChoiceGroups_add))(c23_receiver, this->GRAPHICS_OPTIONS, multipleList); });
+        J_VAR(SensorFeatureFactory*, sensorFeatureFactory, J_X(SensorFeatureFactory_getInstance()));
+        J_VAR(GameFeatureFactory*, gameFeatureFactory, J_X(GameFeatureFactory_getInstance()));
+        J_VAR(GameConfigurationSingleton*, gameConfigurationSingleton, J_X(GameConfigurationSingleton_getInstance()));
+        J_VAR(GameConfigurationCentral*, gameConfigurationCentral, J_X(GameConfigurationCentral_getInstance()));
+        J_S(({ void* c23_receiver = (void*) (gameConfigurationSingleton); ((typeof(&GameConfigurationSingleton_add)) java_virtual_method(c23_receiver, "add", "add(GameConfiguration|)", (void*) &GameConfigurationSingleton_add))(c23_receiver, J_F(gameConfigurationCentral->VIBRATION)); }));
+        J_S(({ void* c23_receiver = (void*) (gameConfigurationSingleton); ((typeof(&GameConfigurationSingleton_add)) java_virtual_method(c23_receiver, "add", "add(GameConfiguration|)", (void*) &GameConfigurationSingleton_add))(c23_receiver, J_F(gameConfigurationCentral->ORIENTATION)); }));
+        J_S(({ void* c23_receiver = (void*) (gameConfigurationSingleton); ((typeof(&GameConfigurationSingleton_add)) java_virtual_method(c23_receiver, "add", "add(GameConfiguration|)", (void*) &GameConfigurationSingleton_add))(c23_receiver, J_F(gameConfigurationCentral->SPEED)); }));
+        J_VAR(BasicArrayList*, multipleList, J_X(BasicArrayListD_new()));
+        J_S(({ void* c23_receiver = (void*) (multipleList); ((typeof(&BasicArrayList_add)) java_virtual_method(c23_receiver, "add", "add(Any|)", (void*) &BasicArrayList_add))(c23_receiver, J_F(gameFeatureFactory->SOUND)); }));
+        J_S(({ void* c23_receiver = (void*) (multipleList); ((typeof(&BasicArrayList_add)) java_virtual_method(c23_receiver, "add", "add(Any|)", (void*) &BasicArrayList_add))(c23_receiver, J_F(gameFeatureFactory->SCREEN_SHAKE)); }));
+        J_S(({ void* c23_receiver = (void*) (J_X(GameFeatureChoiceGroups_getMultipleInstance())); ((typeof(&GameFeatureChoiceGroups_add)) java_virtual_method(c23_receiver, "add", "add(String|BasicArrayList|)", (void*) &GameFeatureChoiceGroups_add))(c23_receiver, "Graphics Options", multipleList); }));
 }
 

@@ -27,8 +27,6 @@
         
         #include "org/allbinary/game/gd/input/GDGameGameInputMappingFactory.h"
         
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <vector>
         
@@ -65,34 +63,45 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-auto GDGameGameInputMappingFactory::SINGLETON_owner() -> GDGameGameInputMappingFactory* { static std::unique_ptr<GDGameGameInputMappingFactory> value(new GDGameGameInputMappingFactory()); return value.get(); }
-GDGameGameInputMappingFactory* GDGameGameInputMappingFactory::SINGLETON = nullptr;
 
-    auto GDGameGameInputMappingFactory::getInstance() -> GDGameGameInputMappingFactory* { return SINGLETON_owner(); }
+GDGameGameInputMappingFactory::GDGameGameInputMappingFactory(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
+
+        auto GDGameGameInputMappingFactory::SINGLETON_owner() -> JavaVar<GDGameGameInputMappingFactory*>& { static JavaOnce<JavaVar<GDGameGameInputMappingFactory*>> value; return value.get([](JavaVar<GDGameGameInputMappingFactory*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDGameGameInputMappingFactory>().get())); }); }
+/*final*/JavaFin<GDGameGameInputMappingFactory*> GDGameGameInputMappingFactory::SINGLETON = std::move(GDGameGameInputMappingFactory::SINGLETON_owner());
+
+    auto GDGameGameInputMappingFactory::getInstance() -> GDGameGameInputMappingFactory* { return JavaTemps().keep(SINGLETON != nullptr ? javaRaw(javaRaw(SINGLETON)) : javaRaw(JavaTemps().keep(SINGLETON_owner()))); }
 
 
-GDGameGameInputMappingFactory::GDGameGameInputMappingFactory() : gameInputMappingArray(std::vector<GameInputMapping*>(7)){
+GDGameGameInputMappingFactory::GDGameGameInputMappingFactory() : GDGameGameInputMappingFactory(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
+        }
+        
+auto GDGameGameInputMappingFactory::javaConstruct() -> void
+            {
+        (JavaTemps(), this->javaFields());
 
-    GameKeyFactory* gameKeyFactory = GameKeyFactory::getInstance();;
+    JavaFin<GameKeyFactory*> gameKeyFactory = (JavaTemps(), javaFresh(GameKeyFactory::getInstance()));;
     
-this->gameInputMappingArray[0]= new GameInputMapping("Fire", gameKeyFactory->KEY_NUM1);
+(JavaTemps(), this->gameInputMappingArray[0]= javaFresh(JavaNew<GameInputMapping>("Fire", JavaTemps().keep(gameKeyFactory->KEY_NUM1)).get()));
     
-this->gameInputMappingArray[1]= new GameInputMapping("Up", gameKeyFactory->UP);
+(JavaTemps(), this->gameInputMappingArray[1]= javaFresh(JavaNew<GameInputMapping>("Up", JavaTemps().keep(gameKeyFactory->UP)).get()));
     
-this->gameInputMappingArray[2]= new GameInputMapping("Left", gameKeyFactory->LEFT);
+(JavaTemps(), this->gameInputMappingArray[2]= javaFresh(JavaNew<GameInputMapping>("Left", JavaTemps().keep(gameKeyFactory->LEFT)).get()));
     
-this->gameInputMappingArray[3]= new GameInputMapping("Right", gameKeyFactory->RIGHT);
+(JavaTemps(), this->gameInputMappingArray[3]= javaFresh(JavaNew<GameInputMapping>("Right", JavaTemps().keep(gameKeyFactory->RIGHT)).get()));
     
-this->gameInputMappingArray[4]= new GameInputMapping("Down", gameKeyFactory->DOWN);
+(JavaTemps(), this->gameInputMappingArray[4]= javaFresh(JavaNew<GameInputMapping>("Down", JavaTemps().keep(gameKeyFactory->DOWN)).get()));
     
-this->gameInputMappingArray[5]= new GameInputMapping("Zoom Out", gameKeyFactory->KEY_NUM3);
+(JavaTemps(), this->gameInputMappingArray[5]= javaFresh(JavaNew<GameInputMapping>("Zoom Out", JavaTemps().keep(gameKeyFactory->KEY_NUM3)).get()));
     
-this->gameInputMappingArray[6]= new GameInputMapping("Zoom In", gameKeyFactory->KEY_NUM0);
+(JavaTemps(), this->gameInputMappingArray[6]= javaFresh(JavaNew<GameInputMapping>("Zoom In", JavaTemps().keep(gameKeyFactory->KEY_NUM0)).get()));
     
 }
 
 
-    auto GDGameGameInputMappingFactory::get() -> std::vector<GameInputMapping*>&{
+    auto GDGameGameInputMappingFactory::get() -> JavaArray<GameInputMapping*>{
 
 
 
@@ -100,6 +109,12 @@ this->gameInputMappingArray[6]= new GameInputMapping("Zoom In", gameKeyFactory->
                         
                         
                         return this->gameInputMappingArray;
+}
+
+
+    auto GDGameGameInputMappingFactory::javaFields() -> void{
+(JavaTemps(), this->gameInputMappingArray= javaFresh(JavaArray<GameInputMapping*>(7)));
+    
 }
 
 

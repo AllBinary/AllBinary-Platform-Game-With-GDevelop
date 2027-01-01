@@ -59,11 +59,17 @@ class LogUtil;
         
 class GDDestroyableSimpleBehavior: public DestroyableSimpleBehavior {
 
-    /*protected*/ public: LogUtil* logUtil;
+    public: using JavaTwoStep = void;
+    public: explicit GDDestroyableSimpleBehavior(JavaBlank javaBlank);
+        
+    /*protected*/ public: /*final*/JavaFin<LogUtil*> logUtil = {};
 
 public: GDDestroyableSimpleBehavior(CollidableCompositeLayer* ownerLayer);
+public: void javaConstruct(CollidableCompositeLayer* ownerLayer);
 
-    public: void setDestroyed(bool destroyed);
+    public: virtual void setDestroyed(bool destroyed);
+
+    private: void javaFields();
 
 
 };

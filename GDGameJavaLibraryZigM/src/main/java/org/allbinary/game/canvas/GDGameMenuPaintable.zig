@@ -14,7 +14,8 @@
 // package org.allbinary.game.canvas
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -35,13 +36,14 @@ pub const GDGameMenuPaintable = struct {
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit1(paintable);
         return this;
     }
 
     pub fn jinit1(this: *Self, paintable: ?*Paintable) void {
         _ = &this;
-        Inheritance.construct(&this.base, "create4", .{ Inheritance.callStatic(MainGameDemoStatePaintable, "create2", .{ OwnershipPaintable.getInstance(), paintable }), OwnershipPaintable.getInstance(), GDGameHelpPaintable.getInstance(), Inheritance.fieldPointer(BasicColorFactory.getInstance().?, "YELLOW").* });
+        Inheritance.construct(&this.base, "create4", .{ (Inheritance.jx(Inheritance.callStatic(MainGameDemoStatePaintable, "create2", .{ (Inheritance.jx(OwnershipPaintable.getInstance()) orelse return), paintable })) orelse return), (Inheritance.jx(OwnershipPaintable.getInstance()) orelse return), (Inheritance.jx(GDGameHelpPaintable.getInstance()) orelse return), JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(BasicColorFactory.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }), "YELLOW").*) }); if (Inheritance.thrown()) return;
         Inheritance.bindOverrides(this);
     }
 };

@@ -24,7 +24,10 @@ export class GDBehaviorUtil extends Object {
         super(...arguments);
         this.PATHFINDING_BEHAVIOR_INDEX = 0;
         this.DRAGGABLE_BEHAVIOR_INDEX = 1;
-        this.MAX = this.DRAGGABLE_BEHAVIOR_INDEX + 1;
+        this.PHYSICS2_BEHAVIOR_INDEX = 2;
+        this.TOPDOWNMOVEMENT_BEHAVIOR_INDEX = this.PHYSICS2_BEHAVIOR_INDEX + 1;
+        this.SPRITEPROJECTION_BEHAVIOR_INDEX = this.TOPDOWNMOVEMENT_BEHAVIOR_INDEX + 1 | 0;
+        this.MAX = this.SPRITEPROJECTION_BEHAVIOR_INDEX + 1 | 0;
     }
     static getInstance(...args) {
         if (args.length === 0)

@@ -23,9 +23,10 @@ package allbinary
 // jclass GDPrimitiveDrawingLinesOnlyAnimationFactory extends Object implements AnimationInterfaceFactoryInterface ProceduralAnimationInterfaceFactoryInterface
 GDPrimitiveDrawingLinesOnlyAnimationFactory__sinit: i64 = 0;
 GDPrimitiveDrawingLinesOnlyAnimationFactory__clinit :: proc() -> i64 {
-    if GDPrimitiveDrawingLinesOnlyAnimationFactory__sinit != 0 { return 0; }
+    if GDPrimitiveDrawingLinesOnlyAnimationFactory__sinit != 0 { return jr_classInitAgain(GDPrimitiveDrawingLinesOnlyAnimationFactory__sinit, "org.allbinary.game.layer.GDPrimitiveDrawingLinesOnlyAnimationFactory"); }
     GDPrimitiveDrawingLinesOnlyAnimationFactory__sinit = 1;
     Object__clinit();
+    if jexc != 0 { GDPrimitiveDrawingLinesOnlyAnimationFactory__sinit = 2; }
     return 0;
 }
 GDPrimitiveDrawingLinesOnlyAnimationFactory__initFields :: proc(this: i64) -> i64 {
@@ -37,7 +38,7 @@ GDPrimitiveDrawingLinesOnlyAnimationFactory__init_0 :: proc(this: i64) -> i64 {
     return GDPrimitiveDrawingLinesOnlyAnimationFactory__initFields(this);
 }
 GDPrimitiveDrawingLinesOnlyAnimationFactory__new_0 :: proc() -> i64 {
-    GDPrimitiveDrawingLinesOnlyAnimationFactory__clinit();
+    if GDPrimitiveDrawingLinesOnlyAnimationFactory__sinit != 1 { GDPrimitiveDrawingLinesOnlyAnimationFactory__clinit(); if jexc != 0 { return 0; } }
     this := jnew(jcid_GDPrimitiveDrawingLinesOnlyAnimationFactory, jsize_GDPrimitiveDrawingLinesOnlyAnimationFactory);
     GDPrimitiveDrawingLinesOnlyAnimationFactory__init_0(this);
     if jexc != 0 { return 0; }
@@ -45,12 +46,14 @@ GDPrimitiveDrawingLinesOnlyAnimationFactory__new_0 :: proc() -> i64 {
 }
 GDPrimitiveDrawingLinesOnlyAnimationFactory__m_getInstance_1 :: proc(this: i64, p_instanceId: i64) -> i64 {
     l_instanceId: i64 = p_instanceId;
-        { return GDPrimitiveDrawingLinesOnly__new_0(); }
+    jfm := jr_enter();
+        { return jr_ret(GDPrimitiveDrawingLinesOnly__new_0(), jfm); }
     return 0;
 }
 GDPrimitiveDrawingLinesOnlyAnimationFactory__m_getInstanceAnimation_1 :: proc(this: i64, p_animationInterface: i64) -> i64 {
     l_animationInterface: i64 = p_animationInterface;
-        { return GDPrimitiveDrawingLinesOnly__new_0(); }
+    jfm := jr_enter();
+        { return jr_ret(GDPrimitiveDrawingLinesOnly__new_0(), jfm); }
     return 0;
 }
 GDPrimitiveDrawingLinesOnlyAnimationFactory__m_setInitialScale_1 :: proc(this: i64, p_scaleProperties: i64) -> i64 {

@@ -44,6 +44,7 @@ struct GDGameGameFeatures {
     InitInterface InitInterface_interface;
     const char* GRAPHICS_OPTIONS;
 };
+extern const JavaRefs GDGameGameFeatures_refs;
 
 
 GDGameGameFeatures* GDGameGameFeatures_new(void);

@@ -55,7 +55,7 @@ type FileSystem =
             jret <- (Array.zeroCreate<string> (PAGE_SIZE))
             jflow <- 1
         if jflow = 0 then
-            let mutable totalPages : int = (realFilePathAsStringArray.Length / PAGE_SIZE) + 1
+            let mutable totalPages : int = (JR.idiv(realFilePathAsStringArray.Length, PAGE_SIZE)) + 1
             fileList <- (Array.zeroCreate<string> (totalPages * PAGE_SIZE))
             let mutable size : int = realFilePathAsStringArray.Length
             logUtil.putF((new StringMaker()).append("FileSystem::ReadDirectory - total files: ").appendint(size).ToString(), currentDirPath, commonStrings.PROCESS)
@@ -82,6 +82,9 @@ type FileSystem =
             jret <- path
             jflow <- 1
         jret
+    
+    static member DesktopPath() : string =
+        GDScreenshot.getInstance().desktopPath()
     
     static member UserHomePath() : string =
         SystemProperties.getInstance().getUserHomePath()

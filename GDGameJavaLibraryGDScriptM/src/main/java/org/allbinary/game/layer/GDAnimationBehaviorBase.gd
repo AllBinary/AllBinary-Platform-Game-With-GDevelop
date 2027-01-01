@@ -41,25 +41,46 @@ func init_2(gdObject, animationInterfaceFactoryInterfaceArray):
     var initIndexedAnimationInterfaceArray = J.jnewarray(size, null)
     if true:
         var index = 0
-        while (index < size):
+        while ((index < size)):
             while true:
-                initIndexedAnimationInterfaceArray[index] = animationInterfaceFactoryInterfaceArray[index].getInstance_1(J.d_hashCode_0(gdObject))
-                if JThrowable.any_pending and JThrowable.pending != null: break
+                var jrN109350 = animationInterfaceFactoryInterfaceArray[index]
+                var jcN109372 = J.d_hashCode_0(gdObject)
+                if jexc_pending[0] and JThrowable.pending != null: break
+                var jcN109343 = jrN109350.getInstance_1(jcN109372)
+                if jexc_pending[0] and JThrowable.pending != null: break
+                initIndexedAnimationInterfaceArray[index] = jcN109343
+                if jexc_pending[0] and JThrowable.pending != null: break
                 break
-            if JThrowable.any_pending and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
+            if jexc_pending[0] and JThrowable.pending != null and (J.jinstanceof(JThrowable.pending, "Exception")):
                 var e = JThrowable.take()
                 var commonStrings = CommonStrings.getInstance_0()
-                if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-                self.logUtil.put_4(J.d_toString_0(StringMaker.new().jinit_StringMaker_0().append_1(J.d_toString_0(animationInterfaceFactoryInterfaceArray[index])).append_1(" index: ").appendint_1(index)), self, commonStrings.CONSTRUCTOR, e)
-                if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-                self.logUtil.put_4(J.d_toString_0(gdObject), self, commonStrings.CONSTRUCTOR, e)
-                if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
-            if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+                if jexc_pending[0] and JThrowable.pending != null: return J.jnil()
+                var jcN109518 = StringMaker.new().jinit_StringMaker_0()
+                if jexc_pending[0] and JThrowable.pending != null: return J.jnil()
+                var jcN109532 = J.d_toString_0(animationInterfaceFactoryInterfaceArray[index])
+                if jexc_pending[0] and JThrowable.pending != null: return J.jnil()
+                var jcN109497 = jcN109518.append_1(jcN109532).append_1(" index: ").appendint_1(index)
+                if jexc_pending[0] and JThrowable.pending != null: return J.jnil()
+                var jcN109490 = J.d_toString_0(jcN109497)
+                if jexc_pending[0] and JThrowable.pending != null: return J.jnil()
+                self.logUtil.put_4(jcN109490, self, commonStrings.CONSTRUCTOR, e)
+                if jexc_pending[0] and JThrowable.pending != null: return J.jnil()
+                var jcN109636 = J.d_toString_0(gdObject)
+                if jexc_pending[0] and JThrowable.pending != null: return J.jnil()
+                self.logUtil.put_4(jcN109636, self, commonStrings.CONSTRUCTOR, e)
+                if jexc_pending[0] and JThrowable.pending != null: return J.jnil()
+            if jexc_pending[0] and JThrowable.pending != null: return J.jnil()
             index = J.jint(index + 1)
-    if JThrowable.any_pending and JThrowable.pending != null: return J.jnil()
+    if jexc_pending[0] and JThrowable.pending != null: return J.jnil()
     return initIndexedAnimationInterfaceArray
 
 func setAnimationArray_1(rotationAnimationInterfaceArray):
+    pass
+
+func hasFocus_0():
+    return false
+
+func setFocus_1(focused):
     pass
 
 func add_1(gameLayer):

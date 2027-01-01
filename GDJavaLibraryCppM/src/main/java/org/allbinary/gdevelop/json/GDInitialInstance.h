@@ -69,33 +69,39 @@ class GDInitialInstance
             : public virtual Object
              {
 
-    public: ABHashMap<std::string, double>* numberPropertiesMap;
+    public: using JavaTwoStep = void;
+    public: explicit GDInitialInstance(JavaBlank javaBlank);
+        
+    public: /*final*/JavaFin<ABHashMap<std::string, double>*> numberPropertiesMap = {};
 
-    public: ABHashMap<std::string, std::string>* stringPropertiesMap;
+    public: /*final*/JavaFin<ABHashMap<std::string, std::string>*> stringPropertiesMap = {};
 
-    public: std::string name = {};
+    public: /*final*/std::string name = {};
 
-    public: double x= 0.0;
+    public: /*final*/double x = {};
 
-    public: double y= 0.0;
+    public: /*final*/double y = {};
 
-    public: double angle= 0.0;
+    public: /*final*/double angle = {};
 
-    public: int32_t zOrder= 0;
+    public: /*final*/int32_t zOrder = {};
 
-    public: std::string layer = {};
+    public: /*final*/std::string layer = {};
 
-    public: bool personalizedSize= false;
+    public: /*final*/bool personalizedSize = {};
 
-    public: double width= 0.0;
+    public: /*final*/double width = {};
 
-    public: double height= 0.0;
+    public: /*final*/double height = {};
 
-    public: BasicArrayList* initialVariableList;
+    public: /*final*/JavaFin<BasicArrayList*> initialVariableList = {};
 
-    public: std::string persistentUuid = {};
+    public: /*final*/std::string persistentUuid = {};
 
 public: GDInitialInstance(JSONObject* jsonObject);
+public: void javaConstruct(JSONObject* jsonObject);
+
+    private: void javaFields();
 
 };
 

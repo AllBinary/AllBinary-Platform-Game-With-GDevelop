@@ -77,28 +77,31 @@
 #endif
 
 
+JAVA_REFS_OF(GDRotationBehavior, &GDAnimationBehaviorBase_refs, JAVA_FIELD_OFFSET(GDRotationBehavior, frameUtil), JAVA_FIELD_OFFSET(GDRotationBehavior, rotationAnimationInterfaceArrayP), -1);
 
 
 
 
 
 
+
+
+static void GDRotationBehavior_staticInitBody(void) {
+    GDAnimationBehaviorBase_staticInit();
+}
 
 void GDRotationBehavior_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.game.layer.GDRotationBehavior", GDRotationBehavior_staticInitBody);
 }
 
 void GDRotationBehavior_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("GDRotationBehavior", "GDAnimationBehaviorBase");
+    java_register_class_name("GDRotationBehavior", "org.allbinary.game.layer.GDRotationBehavior");
     java_register_method("GDRotationBehavior", "<new>", (void*) GDRotationBehavior_new);
     java_register_method("GDRotationBehavior", "init", (void*) GDRotationBehavior_initMethod);
     java_register_method("GDRotationBehavior", "init(GDObject|AnimationInterfaceFactoryInterface[]|)", (void*) GDRotationBehavior_initMethod);
@@ -118,11 +121,12 @@ void GDRotationBehavior_register(void) {
     java_register_method("GDRotationBehavior", "toString", (void*) GDRotationBehavior_toString);
     java_register_method("GDRotationBehavior", "toString(GDObject|StringMaker|)", (void*) GDRotationBehavior_toString);
     java_register_method("GDRotationBehavior", "toString@3", (void*) GDRotationBehavior_toString);
+    registered = true;
 }
 
 static void GDRotationBehavior_initFields(GDRotationBehavior* this) {
-    this->frameUtil = FrameUtil_getInstance();
-    this->rotationAnimationInterfaceArrayP = NullRotationAnimationFactory_getFactoryInstance()->NULL_ROTATION_ANIMATION_ARRAY;
+    J_S(J_SET(this->frameUtil, J_X(FrameUtil_getInstance())));
+    J_S(J_SET(this->rotationAnimationInterfaceArrayP, J_L(J_X(NullRotationAnimationFactory_getFactoryInstance())->NULL_ROTATION_ANIMATION_ARRAY)));
 }
 
 void GDRotationBehavior_init(GDRotationBehavior* this) {
@@ -133,62 +137,62 @@ void GDRotationBehavior_init(GDRotationBehavior* this) {
 }
 
 GDRotationBehavior* GDRotationBehavior_new(void) {
-    GDRotationBehavior* this = java_object_alloc(sizeof(GDRotationBehavior), "GDRotationBehavior");
+    GDRotationBehavior* this = JAVA_NEW(GDRotationBehavior);
     GDRotationBehavior_init(this);
     return this;
 }
 
 
 IndexedAnimation** GDRotationBehavior_initMethod(GDRotationBehavior* this, GDObject* gdObject, AnimationInterfaceFactoryInterface** animationInterfaceFactoryInterfaceArray) {
-        int32_t size = java_array_length(animationInterfaceFactoryInterfaceArray);
-        RotationAnimation** initIndexedAnimationInterfaceArray = ((RotationAnimation**) java_array_new(sizeof(RotationAnimation*), size));
+        int32_t size = J_X(J_X(java_array_length(animationInterfaceFactoryInterfaceArray)));
+        J_VAR(RotationAnimation**, initIndexedAnimationInterfaceArray, J_X(JAVA_ARRAY_NEW(RotationAnimation*, size)));
         for (int32_t index = 0; index < size; index++) {
-            JAVA_TRY_NAMED(c23_frame_N72616) {
-                initIndexedAnimationInterfaceArray[index] = ((RotationAnimation*) AnimationInterfaceFactoryInterface_getInstance(animationInterfaceFactoryInterfaceArray[index], 0));
-            } JAVA_CATCH(Exception, e) {
-                CommonStrings* commonStrings = CommonStrings_getInstance();
-                ({ void* c23_receiver = (void*) (this->base.logUtil); ((typeof(&LogUtil_put)) java_virtual_method(c23_receiver, "put", "put(String|Any|String|Any|)", (void*) &LogUtil_put))(c23_receiver, java_string_of(({ void* c23_receiver = (void*) (({ void* c23_receiver = (void*) (({ void* c23_receiver = (void*) (StringMaker_new()); ((typeof(&StringMaker_append)) java_virtual_method(c23_receiver, "append", "append(String|)", (void*) &StringMaker_append))(c23_receiver, java_string_of(animationInterfaceFactoryInterfaceArray[index])); })); ((typeof(&StringMaker_append)) java_virtual_method(c23_receiver, "append", "append(String|)", (void*) &StringMaker_append))(c23_receiver, " index: "); })); ((typeof(&StringMaker_appendint)) java_virtual_method(c23_receiver, "appendint", "appendint(int|)", (void*) &StringMaker_appendint))(c23_receiver, index); })), this, commonStrings->CONSTRUCTOR, e); });
-                ({ void* c23_receiver = (void*) (this->base.logUtil); ((typeof(&LogUtil_put)) java_virtual_method(c23_receiver, "put", "put(String|Any|String|Any|)", (void*) &LogUtil_put))(c23_receiver, java_string_of(gdObject), this, commonStrings->CONSTRUCTOR, e); });
-            } JAVA_END_TRY;
+            { JAVA_TRY_BEGIN(jtry1); if (setjmp(jtry1.jumpBuffer) == 0) {
+                J_S(J_SET((*JAVA_AT(initIndexedAnimationInterfaceArray, index)), J_X(((RotationAnimation*) J_X(AnimationInterfaceFactoryInterface_getInstance(J_F((*JAVA_AT(animationInterfaceFactoryInterfaceArray, index))), 0))))));
+            } else if (java_catches(&jtry1, "Exception")) { JAVA_CATCH_BEGIN(e, jtry1);
+                J_VAR(CommonStrings*, commonStrings, J_X(CommonStrings_getInstance()));
+                J_S(({ auto jo1 = J_X(J_F(this->base.logUtil)); ({ void* c23_receiver = (void*) (jo1); ((typeof(&LogUtil_put)) java_virtual_method(c23_receiver, "put", "put(String|Any|String|Any|)", (void*) &LogUtil_put))(c23_receiver, J_X(java_to_string(J_X(({ void* c23_receiver = (void*) (J_X(({ void* c23_receiver = (void*) (J_X(({ auto jo2 = J_X(J_X(StringMaker_new())); ({ void* c23_receiver = (void*) (jo2); ((typeof(&StringMaker_append)) java_virtual_method(c23_receiver, "append", "append(String|)", (void*) &StringMaker_append))(c23_receiver, J_X(java_to_string(J_F((*JAVA_AT(animationInterfaceFactoryInterfaceArray, index)))))); }); }))); ((typeof(&StringMaker_append)) java_virtual_method(c23_receiver, "append", "append(String|)", (void*) &StringMaker_append))(c23_receiver, " index: "); }))); ((typeof(&StringMaker_appendint)) java_virtual_method(c23_receiver, "appendint", "appendint(int|)", (void*) &StringMaker_appendint))(c23_receiver, index); })))), this, J_F(commonStrings->CONSTRUCTOR), e); }); }));
+                J_S(({ auto jo3 = J_X(J_F(this->base.logUtil)); ({ void* c23_receiver = (void*) (jo3); ((typeof(&LogUtil_put)) java_virtual_method(c23_receiver, "put", "put(String|Any|String|Any|)", (void*) &LogUtil_put))(c23_receiver, J_X(java_to_string(gdObject)), this, J_F(commonStrings->CONSTRUCTOR), e); }); }));
+            } else { java_throw_exception(jtry1.exception); } }
         }
-        this->rotationAnimationInterfaceArrayP = initIndexedAnimationInterfaceArray;
-        return initIndexedAnimationInterfaceArray;
+        J_S(J_SET(this->rotationAnimationInterfaceArrayP, initIndexedAnimationInterfaceArray));
+        return J_X(initIndexedAnimationInterfaceArray);
 }
 
 
 void (GDRotationBehavior_setAnimationArray)(GDRotationBehavior* this, IndexedAnimation** rotationAnimationInterfaceArray) {
-        this->rotationAnimationInterfaceArrayP = ((RotationAnimation**) rotationAnimationInterfaceArray);
+        J_S(J_SET(this->rotationAnimationInterfaceArrayP, ((RotationAnimation**) rotationAnimationInterfaceArray)));
 }
 
 
 RotationAnimation** GDRotationBehavior_getRotationAnimationInterfaceArray(GDRotationBehavior* this) {
-        return this->rotationAnimationInterfaceArrayP;
+        return J_X(J_F(this->rotationAnimationInterfaceArrayP));
 }
 
 
 // throws Exception
 void GDRotationBehavior_set(GDRotationBehavior* this, GDGameLayer* gameLayer, GDObject* gdObject) {
-        int32_t size = java_array_length(this->rotationAnimationInterfaceArrayP);
+        int32_t size = J_X(J_X(java_array_length(J_F(this->rotationAnimationInterfaceArrayP))));
         for (int32_t index = 0; index < size; index++) {
-            ({ void* c23_receiver = (void*) (this->rotationAnimationInterfaceArrayP[index]); ((typeof(&RotationAnimation_setFrame)) java_virtual_method(c23_receiver, "setFrame", "setFrame(int|)", (void*) &RotationAnimation_setFrame))(c23_receiver, ({ void* c23_receiver = (void*) (this->frameUtil); ((typeof(&FrameUtil_getFrameForAngle)) java_virtual_method(c23_receiver, "getFrameForAngle", "getFrameForAngle(short|int|)", (void*) &FrameUtil_getFrameForAngle))(c23_receiver, ((int16_t) 0), 1); })); });
+            J_S(({ auto jo1 = J_X(J_L((*JAVA_AT(J_F(this->rotationAnimationInterfaceArrayP), index)))); ({ void* c23_receiver = (void*) (jo1); ((typeof(&RotationAnimation_setFrame)) java_virtual_method(c23_receiver, "setFrame", "setFrame(int|)", (void*) &RotationAnimation_setFrame))(c23_receiver, J_X(({ void* c23_receiver = (void*) (J_F(this->frameUtil)); ((typeof(&FrameUtil_getFrameForAngle)) java_virtual_method(c23_receiver, "getFrameForAngle", "getFrameForAngle(short|int|)", (void*) &FrameUtil_getFrameForAngle))(c23_receiver, ((int16_t) 0), 1); }))); }); }));
         }
 }
 
 
 void GDRotationBehavior_setRotation(GDRotationBehavior* this, GDGameLayer* gameLayer, int16_t angleAdjustment) {
-        GDObject* gdObject = gameLayer->gdObject;
-        RotationAnimation* rotationAnimation = nullptr;
-        rotationAnimation = this->rotationAnimationInterfaceArrayP[gdObject->animation];
+        J_VAR(GDObject*, gdObject, J_F(gameLayer->gdObject));
+        J_VAR0(RotationAnimation*, rotationAnimation);
+        J_S(J_SETV(rotationAnimation, J_L((*JAVA_AT(J_F(this->rotationAnimationInterfaceArrayP), J_F(gdObject->animation))))));
         if (((int32_t) angleAdjustment) > 0) {
             int16_t value = angleAdjustment;
             while (((int32_t) value) > 0) {
-                ({ void* c23_receiver = (void*) (rotationAnimation); ((typeof(&RotationAnimation_nextRotation)) java_virtual_method(c23_receiver, "nextRotation", "nextRotation()", (void*) &RotationAnimation_nextRotation))(c23_receiver); });
+                J_S(({ void* c23_receiver = (void*) (rotationAnimation); ((typeof(&RotationAnimation_nextRotation)) java_virtual_method(c23_receiver, "nextRotation", "nextRotation()", (void*) &RotationAnimation_nextRotation))(c23_receiver); }));
                 value--;
             }
         } else {
             int16_t value = angleAdjustment;
             while (((int32_t) value) < 0) {
-                ({ void* c23_receiver = (void*) (rotationAnimation); ((typeof(&RotationAnimation_previousRotation)) java_virtual_method(c23_receiver, "previousRotation", "previousRotation()", (void*) &RotationAnimation_previousRotation))(c23_receiver); });
+                J_S(({ void* c23_receiver = (void*) (rotationAnimation); ((typeof(&RotationAnimation_previousRotation)) java_virtual_method(c23_receiver, "previousRotation", "previousRotation()", (void*) &RotationAnimation_previousRotation))(c23_receiver); }));
                 value++;
             }
         }
@@ -196,7 +200,7 @@ void GDRotationBehavior_setRotation(GDRotationBehavior* this, GDGameLayer* gameL
 
 
 void GDRotationBehavior_toString(GDRotationBehavior* this, GDObject* gdObject, StringMaker* stringBuffer) {
-        RotationAnimation* rotationAnimation = this->rotationAnimationInterfaceArrayP[gdObject->animation];
-        ({ void* c23_receiver = (void*) (({ void* c23_receiver = (void*) (stringBuffer); ((typeof(&StringMaker_append)) java_virtual_method(c23_receiver, "append", "append(String|)", (void*) &StringMaker_append))(c23_receiver, GraphicsStrings_getInstance()->ANGLE); })); ((typeof(&StringMaker_appendint)) java_virtual_method(c23_receiver, "appendint", "appendint(int|)", (void*) &StringMaker_appendint))(c23_receiver, ((int32_t) ({ void* c23_receiver = (void*) (({ void* c23_receiver = (void*) (rotationAnimation); ((typeof(&RotationAnimation_getAngleInfoP)) java_virtual_method(c23_receiver, "getAngleInfoP", "getAngleInfoP()", (void*) &RotationAnimation_getAngleInfoP))(c23_receiver); })); ((typeof(&AngleInfo_getAngle)) java_virtual_method(c23_receiver, "getAngle", "getAngle()", (void*) &AngleInfo_getAngle))(c23_receiver); }))); });
+        J_VAR(RotationAnimation*, rotationAnimation, J_L((*JAVA_AT(J_F(this->rotationAnimationInterfaceArrayP), J_F(gdObject->animation)))));
+        J_S(({ auto jo1 = J_X(J_X(({ void* c23_receiver = (void*) (stringBuffer); ((typeof(&StringMaker_append)) java_virtual_method(c23_receiver, "append", "append(String|)", (void*) &StringMaker_append))(c23_receiver, J_L(J_X(GraphicsStrings_getInstance())->ANGLE)); }))); ({ void* c23_receiver = (void*) (jo1); ((typeof(&StringMaker_appendint)) java_virtual_method(c23_receiver, "appendint", "appendint(int|)", (void*) &StringMaker_appendint))(c23_receiver, ((int32_t) J_X(({ void* c23_receiver = (void*) (J_X(({ void* c23_receiver = (void*) (rotationAnimation); ((typeof(&RotationAnimation_getAngleInfoP)) java_virtual_method(c23_receiver, "getAngleInfoP", "getAngleInfoP()", (void*) &RotationAnimation_getAngleInfoP))(c23_receiver); }))); ((typeof(&AngleInfo_getAngle)) java_virtual_method(c23_receiver, "getAngle", "getAngle()", (void*) &AngleInfo_getAngle))(c23_receiver); })))); }); }));
 }
 

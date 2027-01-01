@@ -128,10 +128,16 @@ class GDGameMultiTouchButtonsBuilder: public BaseTouchInput {
 
             
     public: GDGameMultiTouchButtonsBuilder();
+    public: void javaConstruct();
         
-    /*protected*/ public: LogUtil* logUtil;
+    public: using JavaTwoStep = void;
+    public: explicit GDGameMultiTouchButtonsBuilder(JavaBlank javaBlank);
+        
+    /*protected*/ public: /*final*/JavaFin<LogUtil*> logUtil = {};
 
-    public: BasicArrayList* getList();
+    public: virtual BasicArrayList* getList();
+
+    private: void javaFields();
 
 
 };

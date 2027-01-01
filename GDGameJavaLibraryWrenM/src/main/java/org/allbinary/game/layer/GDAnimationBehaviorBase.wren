@@ -69,10 +69,15 @@ class GDAnimationBehaviorBase is JObject {
                 initIndexedAnimationInterfaceArray[index] = animationInterfaceFactoryInterfaceArray[index].getInstance(JR.hashCode(gdObject))
             }.try()
             if (jerror0 != null) {
-                var e = JR.caught(jerror0)
+                var jcaught0 = JR.caught(jerror0)
+                if (JR.isA(jcaught0, "Exception")) {
+                    var e = jcaught0
                 var commonStrings = CommonStrings.getInstance()
                 _logUtil.put(JR.objectString(StringMaker.new().append(JR.objectString(animationInterfaceFactoryInterfaceArray[index])).append(" index: ").appendint(index)), this, commonStrings.CONSTRUCTOR, e)
                 _logUtil.put(JR.objectString(gdObject), this, commonStrings.CONSTRUCTOR, e)
+                } else {
+                    Fiber.abort(jcaught0)
+                }
             }
             }
         }
@@ -81,6 +86,15 @@ class GDAnimationBehaviorBase is JObject {
     
 
     setAnimationArray(rotationAnimationInterfaceArray) {
+    }
+    
+
+    hasFocus() {
+        return false
+    }
+    
+
+    setFocus(focused) {
     }
     
 

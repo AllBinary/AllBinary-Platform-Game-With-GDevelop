@@ -68,11 +68,15 @@ class GDGameGameFeatures
             : public virtual Object
             , public virtual InitInterface {
 
-    private: const std::string GRAPHICS_OPTIONS = "Graphics Options";
+    public: using JavaTwoStep = void;
+    public: explicit GDGameGameFeatures(JavaBlank javaBlank);
+        
+    private: const /*final*/std::string GRAPHICS_OPTIONS = "Graphics Options";
 
 public: GDGameGameFeatures();
+public: void javaConstruct();
 
-    public: void init();
+    public: virtual void init();
 
 };
 

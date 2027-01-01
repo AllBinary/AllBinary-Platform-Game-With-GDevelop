@@ -45,6 +45,7 @@ typedef struct NullGDGameLayerFactory NullGDGameLayerFactory;
 struct NullGDGameLayerFactory {
     GDGameLayerFactory base;
 };
+extern const JavaRefs NullGDGameLayerFactory_refs;
 
 extern NullGDGameLayerFactory* NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY;
 

@@ -77,22 +77,25 @@ function GDEventFactory:create(jsonObject)
         local gdProjectStrings = GDProjectStrings.getInstance()
         local eventTypeFactory = GDEventTypeFactory.getInstance()
         local type = jsonObject:getString(gdProjectStrings.TYPE)
+        if (("BuiltinCommonInstructions::JsCode") == type) then
+            return GDEvent.new(type, jsonObject)
+        end
         type = eventTypeFactory:get(type)
-        if type == eventTypeFactory.COMMENT then
+        if rawequal(type, eventTypeFactory.COMMENT) then
             return GDCommentEvent.new(type, jsonObject)
-        elseif type == eventTypeFactory.FOR_EACH then
+        elseif rawequal(type, eventTypeFactory.FOR_EACH) then
             return GDForEachEvent.new(type, jsonObject)
-        elseif type == eventTypeFactory.FOR_EACH_CHILD then
+        elseif rawequal(type, eventTypeFactory.FOR_EACH_CHILD) then
             return GDForEachChildVariableEvent.new(type, jsonObject)
-        elseif type == eventTypeFactory.GROUP then
+        elseif rawequal(type, eventTypeFactory.GROUP) then
             return GDGroupEvent.new(type, jsonObject)
-        elseif type == eventTypeFactory.LINK then
+        elseif rawequal(type, eventTypeFactory.LINK) then
             return GDLinkEvent.new(type, jsonObject)
-        elseif type == eventTypeFactory.REPEAT then
+        elseif rawequal(type, eventTypeFactory.REPEAT) then
             return GDRepeatEvent.new(type, jsonObject)
-        elseif type == eventTypeFactory.STANDARD then
+        elseif rawequal(type, eventTypeFactory.STANDARD) then
             return GDStandardEvent.new(type, jsonObject)
-        elseif type == eventTypeFactory.WHILE then
+        elseif rawequal(type, eventTypeFactory.WHILE) then
             return GDWhileEvent.new(type, jsonObject)
         end
         return GDEvent.NULL_GDEVENT

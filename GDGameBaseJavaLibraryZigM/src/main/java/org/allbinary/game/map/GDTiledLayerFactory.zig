@@ -14,7 +14,8 @@
 // package org.allbinary.game.map
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -36,7 +37,7 @@ pub const GDTiledLayerFactory = struct {
     pub const java_name = "org.allbinary.game.map.GDTiledLayerFactory";
     pub const java_virtual = true;
     pub const java_interfaces = .{ AllBinaryTiledLayerFactoryInterface };
-    jdynamic: ?Object = null,
+    jdynamic: ?Object = null, jrc: JavaRc.Rc = .{},
     tileLayer: ?*TileLayer = null,
     map: ?*TiledMap = null,
     tileSetImage: ?*Image = null,
@@ -45,11 +46,12 @@ pub const GDTiledLayerFactory = struct {
     // Implements AllBinaryTiledLayerFactoryInterface
 
     fn initFields(this: *Self) void {
+        _ = this;
         
         
         
         
-        this.useAsMiniAllBinaryTiledLayerLateInit = null;
+        
     }
     
 
@@ -57,6 +59,7 @@ pub const GDTiledLayerFactory = struct {
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit5(tileLayer, cellTypeIdToGeographicMapCellType, map, tileSetImage, debugColor);
         return this;
     }
@@ -65,10 +68,10 @@ pub const GDTiledLayerFactory = struct {
         _ = &this;
         _ = cellTypeIdToGeographicMapCellType;
         this.initFields();
-        this.tileLayer = tileLayer;
-        this.map = map;
-        this.tileSetImage = tileSetImage;
-        this.debugColor = debugColor;
+        JavaRc.store(&this.tileLayer, tileLayer);
+        JavaRc.store(&this.map, map);
+        JavaRc.store(&this.tileSetImage, tileSetImage);
+        JavaRc.store(&this.debugColor, debugColor);
     }
     
 
@@ -76,15 +79,16 @@ pub const GDTiledLayerFactory = struct {
     pub fn getInstance(self: *Self, raceTrackInfo: ?*RaceTrackInfo, raceTrackData: ?*RaceTrackData) ?*AllBinaryTiledLayer {
         _ = raceTrackInfo;
         _ = raceTrackData;
-        self.useAsMiniAllBinaryTiledLayerLateInit = Inheritance.upcast(@TypeOf(self.useAsMiniAllBinaryTiledLayerLateInit), Inheritance.callStatic(PlacementAllBinaryJ2METiledLayer, "create4", .{ Inheritance.call(SmallIntegerSingletonFactory.getInstance().?, "getAt", .{ -1 }), Inheritance.callStatic(TiledLayer, "create5", .{ Inheritance.call(self.map.?, "getWidth", .{  }), Inheritance.call(self.map.?, "getHeight", .{  }), self.tileSetImage, Inheritance.number(i32, (Inheritance.call(self.map.?, "getTileWidth", .{  }))), Inheritance.number(i32, (Inheritance.call(self.map.?, "getTileHeight", .{  }))) }), Inheritance.call(self.tileLayer.?, "getMapArray", .{  }), Inheritance.call(self.debugColor.?, "intValue", .{  }) }));
-        return Inheritance.upcast(?*AllBinaryTiledLayer, self.useAsMiniAllBinaryTiledLayerLateInit);
+        const JReturn_2 = ?*AllBinaryTiledLayer;
+        JavaRc.store(&self.useAsMiniAllBinaryTiledLayerLateInit, Inheritance.upcast(@TypeOf(self.useAsMiniAllBinaryTiledLayerLateInit), (Inheritance.jx(PlacementAllBinaryJ2METiledLayer.create4((Inheritance.jx(((Inheritance.jx(SmallIntegerSingletonFactory.getInstance()) orelse return Inheritance.none(JReturn_2)) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }).getAt(-1)) orelse return Inheritance.none(JReturn_2)), (Inheritance.jx(TiledLayer.create5((Inheritance.jx((JavaRc.rd(self.map) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }).base.getWidth()) orelse return Inheritance.none(JReturn_2)), (Inheritance.jx((JavaRc.rd(self.map) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }).base.getHeight()) orelse return Inheritance.none(JReturn_2)), JavaRc.rd(self.tileSetImage), ((Inheritance.jx((JavaRc.rd(self.map) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }).base.getTileWidth()) orelse return Inheritance.none(JReturn_2))), ((Inheritance.jx((JavaRc.rd(self.map) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }).base.getTileHeight()) orelse return Inheritance.none(JReturn_2))))) orelse return Inheritance.none(JReturn_2)), (Inheritance.jx((JavaRc.rd(self.tileLayer) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }).getMapArray()) orelse return Inheritance.none(JReturn_2)), (Inheritance.jx((JavaRc.rd(self.debugColor) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }).intValue()) orelse return Inheritance.none(JReturn_2)))) orelse return Inheritance.none(JReturn_2))));
+        return Inheritance.upcast(?*AllBinaryTiledLayer, JavaRc.rd(self.useAsMiniAllBinaryTiledLayerLateInit));
     }
     
 
     // throws Exception
     pub fn getMiniInstance(self: *Self, raceTrackData: ?*RaceTrackData) ?*AllBinaryTiledLayer {
         _ = raceTrackData;
-        return Inheritance.upcast(?*AllBinaryTiledLayer, self.useAsMiniAllBinaryTiledLayerLateInit);
+        return Inheritance.upcast(?*AllBinaryTiledLayer, JavaRc.rd(self.useAsMiniAllBinaryTiledLayerLateInit));
     }
 };
 

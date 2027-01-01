@@ -26,8 +26,8 @@ using jre.lang.JavaStringMethods;
         if (jstaticStarted) return;
         jstaticStarted = true;
         try {
-            jvalue_GRID = new GDPathMotion_Anon_GRID_1();
-            jvalue_factory = new GDPathMotion_Anon_factory_1();
+            jvalue_GRID = new GDPathMotion_GridNavigation();
+            jvalue_factory = new GDPathMotion_GridNavigationFactory();
             jvalue_EMPTY = new GDPathMotion();
         } catch (error : Dynamic) {
             jstaticFailure = error;
@@ -41,7 +41,7 @@ using jre.lang.JavaStringMethods;
     private static function get_GRID() : GDPathMotion_Navigation { ensureJavaStaticFields(); return jvalue_GRID; }
     private static var GRID(get, never) : GDPathMotion_Navigation
     #else
-    private static final GRID : GDPathMotion_Navigation = new GDPathMotion_Anon_GRID_1()
+    private static final GRID : GDPathMotion_Navigation = new GDPathMotion_GridNavigation()
     #end
     ;
     #if cpp
@@ -50,7 +50,7 @@ using jre.lang.JavaStringMethods;
     private static function set_factory(v : GDPathMotion_NavigationFactory) : GDPathMotion_NavigationFactory { ensureJavaStaticFields(); return jvalue_factory = v; }
     private static var factory(get, set) : GDPathMotion_NavigationFactory
     #else
-    private static var factory : GDPathMotion_NavigationFactory = new GDPathMotion_Anon_factory_1()
+    private static var factory : GDPathMotion_NavigationFactory = new GDPathMotion_GridNavigationFactory()
     #end
     ;
     private var provider : GDPathMotion_Navigation = GDPathMotion.GRID;
@@ -60,8 +60,8 @@ using jre.lang.JavaStringMethods;
 
     public function movingAround(layer : GDGameLayer, angle : Float, tolerance : Float) : Bool {
         final route : GDPathMotion_Route = this.routes.get(layer);
-        return route != null && route.speed > 0 && jre.lang.JavaMath.abs(jre.lang.JavaMath.IEEEremainder(jre.lang.JavaNumber.toFloat(route.heading) -angle, 360)
-            ) <= tolerance;
+        return route != null && route.speed > 0 && jre.lang.JavaNumber.promoted(jre.lang.JavaMath.abs(jre.lang.JavaMath.IEEEremainder(jre.lang.JavaNumber.toFloat(route.heading) -angle, 360)
+            ) <= tolerance);
     }
 
     public function speed(layer : GDGameLayer) : Float {
@@ -83,7 +83,7 @@ using jre.lang.JavaStringMethods;
         graphics.setColor(0x4a4a4a);
         var startX : Int = jre.lang.JavaNumber.toInt(x + jre.lang.JavaNumber.divide(layer.gdObject.width, 2));
         var startY : Int = jre.lang.JavaNumber.toInt(y + jre.lang.JavaNumber.divide(layer.gdObject.height, 2));
-        for (index in route.next...route.points.size()) {
+        for (index in route.next...Std.int(route.points.size())) {
             final node : haxe.ds.Vector<Int> = route.points.get(index);
             final nextX : Int = jre.lang.JavaNumber.toInt(x + node[0] - layer.gdObject.X() + jre.lang.JavaNumber.divide(layer.gdObject.width, 2));
             final nextY : Int = jre.lang.JavaNumber.toInt(y + node[1] - layer.gdObject.Y() + jre.lang.JavaNumber.divide(layer.gdObject.height, 2));
@@ -210,12 +210,12 @@ using jre.lang.JavaStringMethods;
     // throws Exception
     public function destination(layer : GDGameLayer, x : Int, y : Int) : Void {
         final previous : GDPathMotion_Route = this.routes.get(layer);
-        if (previous != null && previous.targetX == x && previous.targetY == y) {
+        if (previous != null && jre.lang.JavaNumber.promoted(previous.targetX == x) && jre.lang.JavaNumber.promoted(previous.targetY == y)) {
             previous.failedRefresh = false;
             return;
         }
         final route : GDPathMotion_Route = new GDPathMotion_Route(layer.gdObject, x, y);
-        if (previous != null && jre.lang.JavaMath.roundF(previous.x) == layer.gdObject.X() && jre.lang.JavaMath.roundF(previous.y) == layer.gdObject.Y()) {
+        if (previous != null && jre.lang.JavaNumber.promoted(jre.lang.JavaMath.roundF(previous.x) == layer.gdObject.X()) && jre.lang.JavaNumber.promoted(jre.lang.JavaMath.roundF(previous.y) == layer.gdObject.Y())) {
             route.x = previous.x;
             route.y = previous.y;
             route.speed = previous.speed;
@@ -226,7 +226,7 @@ using jre.lang.JavaStringMethods;
         final grid : haxe.ds.Vector<Int> = this.grids.get(layer);
         if (grid != null) {
             this.plan(route, layer, grid[0], grid[1], grid[2] != 0, grid[3], grid[4], grid[5]);
-            if (route.points.isEmpty() && previous != null && previous.next < previous.points.size() && jre.lang.JavaMath.roundF(previous.x) == layer.gdObject.X() && jre.lang.JavaMath.roundF(previous.y) == layer.gdObject.Y()) {
+            if (route.points.isEmpty() && previous != null && previous.next < previous.points.size() && jre.lang.JavaNumber.promoted(jre.lang.JavaMath.roundF(previous.x) == layer.gdObject.X()) && jre.lang.JavaNumber.promoted(jre.lang.JavaMath.roundF(previous.y) == layer.gdObject.Y())) {
                 previous.failedRefresh = true;
                 this.routes.put(layer, previous);
             }
@@ -254,9 +254,9 @@ using jre.lang.JavaStringMethods;
             return (this.navigationCells.charCodeAt(row * this.columns + col) == "1".code ? -1 : 1);
         }
         var rate : Float = 1.0;
-        for (jforeachN75112 in jre.lang.JavaIterable.of(this.obstaclesField)) {
-            var set : GDPathMotion_Obstacle = jforeachN75112;
-            for (i in 0...set.objects.size()) {
+        for (jforeachN75474 in jre.lang.JavaIterable.of(this.obstaclesField)) {
+            var set : GDPathMotion_Obstacle = jforeachN75474;
+            for (i in 0...Std.int(set.objects.size())) {
                 final obstacle : GDGameLayer = (cast set.objects.get(i) : GDGameLayer);
                 if (obstacle.isDestroyed()) {
                     continue;
@@ -338,8 +338,8 @@ using jre.lang.JavaStringMethods;
                     if (cost < 0.0 || (dx * dy != 0 && (this.cellCost(costs, next - dx, px - dx * width, py, borderX, borderY) < 0.0 || this.cellCost(costs, next - dy * cols, px, py - dy * height, borderX, borderY) < 0.0))) {
                         continue;
                     }
-                    final d : Float = distances[id] + jre.lang.JavaNumber.toFloat(jre.lang.JavaMath.hypot(dx * width, dy * height)
-            ) *cost;
+                    final d : Float = distances[id] + jre.lang.JavaNumber.promoted(jre.lang.JavaNumber.toFloat(jre.lang.JavaMath.hypot(dx * width, dy * height)
+            ) *cost);
                     if (distances[next] != 0.0 && distances[next] <= d) {
                         continue;
                     }
@@ -405,7 +405,7 @@ using jre.lang.JavaStringMethods;
         final seconds : Float = jre.lang.JavaNumber.toFloat(jre.lang.JavaNumber.toFloat(milliseconds)) *0.001;
         final limitSpeed : Float = jre.lang.JavaNumber.toFloat(this.speedLimits.getOrDefault(layer, speed));
         route.speed = (acceleration > 0.0 ? jre.lang.JavaMath.min(limitSpeed, route.speed + acceleration * seconds) : limitSpeed);
-        var remaining : Float = jre.lang.JavaNumber.toFloat(route.speed) *seconds;
+        var remaining : Float = jre.lang.JavaNumber.promoted(jre.lang.JavaNumber.toFloat(route.speed) *seconds);
         while (route.next < route.points.size() && remaining > 0.0) {
             final point : haxe.ds.Vector<Int> = route.points.get(route.next);
             final dx : Float = point[0] - route.x;
@@ -413,7 +413,7 @@ using jre.lang.JavaStringMethods;
             final distance : Float = jre.lang.JavaNumber.toFloat(jre.lang.JavaMath.hypot(dx, dy)
             );
             if (distance > 0.0) {
-                route.heading = ((Math.atan2(dy, dx)) * 180 / Math.PI);
+                route.heading = ((Math.atan2(jre.lang.JavaNumber.toFloat(dy), jre.lang.JavaNumber.toFloat(dx))) * 180 / Math.PI);
             }
             if (rotate && distance > 0.0) {
                 final turn : Float = jre.lang.JavaNumber.toFloat(jre.lang.JavaMath.IEEEremainder(route.heading + offset - route.angle, 360)
@@ -438,7 +438,7 @@ using jre.lang.JavaStringMethods;
             obj.setY_int(jre.lang.JavaNumber.toInt(jre.lang.JavaMath.roundF(route.y)));
             layer.updatePosition();
         }
-        if (route.next >= route.points.size()) {
+        if (jre.lang.JavaNumber.promoted(route.next >= route.points.size())) {
             this.routes.remove(layer);
         }
     }

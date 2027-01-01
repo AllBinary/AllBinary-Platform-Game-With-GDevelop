@@ -69,12 +69,29 @@
 #endif
 
 
-GDGameClientInformationInterfaceFactory::GDGameClientInformationInterfaceFactory() {
+GDGameClientInformationInterfaceFactory::GDGameClientInformationInterfaceFactory() : GDGameClientInformationInterfaceFactory(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
-        auto GDGameClientInformationInterfaceFactory::instance_owner() -> ClientInformationFactory* { static std::unique_ptr<ClientInformationFactory> value(new GDGameClientInformationInterfaceFactory()); return value.get(); }
-ClientInformationFactory* GDGameClientInformationInterfaceFactory::instance = GDGameClientInformationInterfaceFactory::instance_owner();
+        
+auto GDGameClientInformationInterfaceFactory::javaConstruct() -> void {
+        (JavaTemps(), JavaSuper<ClientInformationFactory>{this});
+        }
+        
+GDGameClientInformationInterfaceFactory::GDGameClientInformationInterfaceFactory(JavaBlank javaBlank) : ClientInformationFactory(javaBlank) {
+            (void) javaBlank;
+        }
 
-    auto GDGameClientInformationInterfaceFactory::getFactoryInstance() -> ClientInformationFactory* { return instance_owner(); }
+        decltype(GDGameClientInformationInterfaceFactory::instance) GDGameClientInformationInterfaceFactory::instance = (JavaTemps(), JavaNew<GDGameClientInformationInterfaceFactory>().get());
+
+    auto GDGameClientInformationInterfaceFactory::getFactoryInstance() -> ClientInformationFactory*{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return GDGameClientInformationInterfaceFactory::instance;
+}
 
 
     auto GDGameClientInformationInterfaceFactory::getInstance() -> ClientInformation*{

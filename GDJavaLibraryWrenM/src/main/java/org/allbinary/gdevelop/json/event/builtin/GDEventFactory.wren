@@ -45,6 +45,9 @@ class GDEventFactory is JObject {
         var gdProjectStrings = GDProjectStrings.getInstance()
         var eventTypeFactory = GDEventTypeFactory.getInstance()
         var type = jsonObject.getString(gdProjectStrings.TYPE)
+        if (JR.objectEquals("BuiltinCommonInstructions::JsCode", type)) {
+            return GDEvent.new(type, jsonObject)
+        }
         type = eventTypeFactory.get(type)
         if ((type == eventTypeFactory.COMMENT)) {
             return GDCommentEvent.new(type, jsonObject)

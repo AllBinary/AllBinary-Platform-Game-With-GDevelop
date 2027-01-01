@@ -523,8 +523,8 @@
     (block jreturn
         (setf _sx (abs (slot-value (JR.lexicalField this 'f_gdObject) 'f_scaleX)))
         (setf _sy (abs (slot-value (JR.lexicalField this 'f_gdObject) 'f_scaleY)))
-        (setf (JR.lexicalField this 'f_pathLeft) (* (- (coerce (min _x1 _x2) 'double-float) (JR.lexicalField this 'f_pathOriginX)) _sx))
-        (setf (JR.lexicalField this 'f_pathTop) (* (- (coerce (min _y1 _y2) 'double-float) (JR.lexicalField this 'f_pathOriginY)) _sy))
+        (setf (JR.lexicalField this 'f_pathLeft) (* (- (min _x1 _x2) (JR.lexicalField this 'f_pathOriginX)) _sx))
+        (setf (JR.lexicalField this 'f_pathTop) (* (- (min _y1 _y2) (JR.lexicalField this 'f_pathOriginY)) _sy))
         (setf (JR.lexicalField this 'f_pathRight) (* (- (max _x1 _x2) (JR.lexicalField this 'f_pathOriginX)) _sx))
         (setf (JR.lexicalField this 'f_pathBottom) (* (- (max _y1 _y2) (JR.lexicalField this 'f_pathOriginY)) _sy))
         (setf (JR.lexicalField this 'f_hasPathBox) t))))
@@ -1407,6 +1407,7 @@
 (unless (fboundp 'jm_paint_1) (defgeneric jm_paint_1 (this p1)))
 (defmethod jm_paint_1 ((this GDGameLayer) _graphics)
   (declare (ignorable this _graphics))
+  (when (and _graphics (next-method-p) (find-class 'Graphics nil) (not (typep _graphics 'Graphics))) (return-from jm_paint_1 (call-next-method)))
   (let ()
     (block jreturn
         (jm_paintView_4 this _graphics (JR.lexicalField this 'f_viewOriginX) (JR.lexicalField this 'f_viewOriginY) nil))))
@@ -1680,6 +1681,7 @@
 (unless (fboundp 'jm_paintDebug_1) (defgeneric jm_paintDebug_1 (this p1)))
 (defmethod jm_paintDebug_1 ((this GDGameLayer) _graphics)
   (declare (ignorable this _graphics))
+  (when (and _graphics (next-method-p) (find-class 'Graphics nil) (not (typep _graphics 'Graphics))) (return-from jm_paintDebug_1 (call-next-method)))
   (let ()
     (block jreturn
         (if (not (JR.lexicalField this 'f_sceneLayerVisible))

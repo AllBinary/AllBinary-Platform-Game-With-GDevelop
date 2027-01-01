@@ -24,19 +24,31 @@ package allbinary
 
 // jclass GDAnimationBehaviorBase extends Object
 // jfield GDAnimationBehaviorBase logUtil
+// jref GDAnimationBehaviorBase logUtil
 GDAnimationBehaviorBase__sinit: i64 = 0;
 GDAnimationBehaviorBase__sv_instance: i64 = 0;
-GDAnimationBehaviorBase__sget_instance :: proc() -> i64 { GDAnimationBehaviorBase__clinit(); return GDAnimationBehaviorBase__sv_instance; }
-GDAnimationBehaviorBase__sset_instance :: proc(v: i64) -> i64 { GDAnimationBehaviorBase__clinit(); GDAnimationBehaviorBase__sv_instance = v; return v; }
+GDAnimationBehaviorBase__sget_instance :: proc() -> i64 { if GDAnimationBehaviorBase__sinit != 1 { GDAnimationBehaviorBase__clinit(); if jexc != 0 { return 0; } } return jr_hold(GDAnimationBehaviorBase__sv_instance); }
+GDAnimationBehaviorBase__sset_instance :: proc(v: i64) -> i64 { if GDAnimationBehaviorBase__sinit != 1 { GDAnimationBehaviorBase__clinit(); if jexc != 0 { return 0; } } jr_sset(&GDAnimationBehaviorBase__sv_instance, v); return v; }
+GDAnimationBehaviorBase__sbody :: proc() -> i64 {
+    jfm := jr_enter();
+    jr_sset(&GDAnimationBehaviorBase__sv_instance, GDAnimationBehaviorBase__new_0());
+    jr_tpop(jfm);
+    if jexc != 0 { return 0; }
+    return 0;
+}
 GDAnimationBehaviorBase__clinit :: proc() -> i64 {
-    if GDAnimationBehaviorBase__sinit != 0 { return 0; }
+    if GDAnimationBehaviorBase__sinit != 0 { return jr_classInitAgain(GDAnimationBehaviorBase__sinit, "org.allbinary.game.layer.GDAnimationBehaviorBase"); }
     GDAnimationBehaviorBase__sinit = 1;
     Object__clinit();
-    GDAnimationBehaviorBase__sv_instance = GDAnimationBehaviorBase__new_0();
+    if jexc != 0 { GDAnimationBehaviorBase__sinit = 2; return 0; }
+    GDAnimationBehaviorBase__sbody();
+    if jexc != 0 { GDAnimationBehaviorBase__sinit = 2; jr_classInitFailed(); }
     return 0;
 }
 GDAnimationBehaviorBase__initFields :: proc(this: i64) -> i64 {
+    jfm := jr_enter();
     GDAnimationBehaviorBase__uset_logUtil(this, LogUtil__s_getInstance_0());
+    jr_tpop(jfm);
     if jexc != 0 { return 0; }
     return 0;
 }
@@ -46,56 +58,72 @@ GDAnimationBehaviorBase__init_0 :: proc(this: i64) -> i64 {
     return GDAnimationBehaviorBase__initFields(this);
 }
 GDAnimationBehaviorBase__new_0 :: proc() -> i64 {
-    GDAnimationBehaviorBase__clinit();
+    if GDAnimationBehaviorBase__sinit != 1 { GDAnimationBehaviorBase__clinit(); if jexc != 0 { return 0; } }
     this := jnew(jcid_GDAnimationBehaviorBase, jsize_GDAnimationBehaviorBase);
     GDAnimationBehaviorBase__init_0(this);
     if jexc != 0 { return 0; }
     return this;
 }
 GDAnimationBehaviorBase__s_getInstance_0 :: proc() -> i64 {
-    GDAnimationBehaviorBase__clinit();
-        { return GDAnimationBehaviorBase__sget_instance(); }
+    if GDAnimationBehaviorBase__sinit != 1 { GDAnimationBehaviorBase__clinit(); if jexc != 0 { return 0; } }
+    jfm := jr_enter();
+        { return jr_ret(GDAnimationBehaviorBase__sget_instance(), jfm); }
     return 0;
 }
 GDAnimationBehaviorBase__m_init_2 :: proc(this: i64, p_gdObject: i64, p_animationInterfaceFactoryInterfaceArray: i64) -> i64 {
     l_gdObject: i64 = p_gdObject;
     l_animationInterfaceFactoryInterfaceArray: i64 = p_animationInterfaceFactoryInterfaceArray;
+    jfm := jr_enter();
+    jbody: {
         l_size: i64 = jr_alen(l_animationInterfaceFactoryInterfaceArray);
-        l_initIndexedAnimationInterfaceArray: i64 = jr_newArray(l_size);
+        jr_tpop(jfm);
+        if jexc != 0 { return 0; }
+        l_initIndexedAnimationInterfaceArray: i64 = jr_own(jr_newArrayR(l_size)); defer jr_ldrop(&l_initIndexedAnimationInterfaceArray);
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
         if true {
-            l_index: i64 = 0;
-            jfirst_N66035 := true;
+            l_index: i64 = 0; jr_tpop(jfm);
+            jfirst_1 := true;
             for {
-                if !jfirst_N66035 {
-                    l_index = ji(l_index + 1);
+                if !jfirst_1 {
+                    l_index = ji(l_index + 1); jr_tpop(jfm);
                 }
-                jfirst_N66035 = false;
-                if !jt(jb(l_index < l_size)) { break; }
-            for {
-                jr_aset(l_initIndexedAnimationInterfaceArray, l_index, jm_getInstance_1(jr_aget(l_animationInterfaceFactoryInterfaceArray, l_index), jm_hashCode_0(l_gdObject)));
-                if jexc != 0 { break; }
-                break;
+                jfirst_1 = false;
+                if !jr_tv(jt(jb(l_index < l_size)), jfm) { break; }
+            jtry_2: {
+                jr_aset(l_initIndexedAnimationInterfaceArray, l_index, (jx(jm_getInstance_1((jx(jr_aget(l_animationInterfaceFactoryInterfaceArray, l_index)) or_break jtry_2), (jx(jm_hashCode_0(l_gdObject)) or_break jtry_2))) or_break jtry_2));
+                jr_tpop(jfm);
+                if jexc != 0 { break jtry_2; }
             }
             if jexc != 0 && (jr_catch(jcid_Exception)) {
-                l_e: i64 = jexc;
-                jexc = 0;
-                l_commonStrings: i64 = CommonStrings__s_getInstance_0();
-                if jexc != 0 { break; }
-                jm_put_4(GDAnimationBehaviorBase__uget_logUtil(this), jm_toString_0(jm_appendint_1(jm_append_1(jm_append_1(StringMaker__new_0(), jm_toString_0(jr_aget(l_animationInterfaceFactoryInterfaceArray, l_index))), jr_str(" index: ")), l_index)), this, jgetf_CONSTRUCTOR(l_commonStrings), l_e);
-                if jexc != 0 { break; }
-                jm_put_4(GDAnimationBehaviorBase__uget_logUtil(this), jm_toString_0(l_gdObject), this, jgetf_CONSTRUCTOR(l_commonStrings), l_e);
-                if jexc != 0 { break; }
+                l_e: i64 = jr_excTake(); defer jr_ldrop(&l_e); jr_tpop(jfm);
+                l_commonStrings: i64 = jr_own(CommonStrings__s_getInstance_0()); defer jr_ldrop(&l_commonStrings);
+                jr_tpop(jfm);
+                if jexc != 0 { return 0; }
+                jm_put_4(GDAnimationBehaviorBase__uget_logUtil(this), jm_toString_0((jx(jm_appendint_1((jx(jm_append_1((jx(jm_append_1(StringMaker__new_0(), (jx(jm_toString_0((jx(jr_aget(l_animationInterfaceFactoryInterfaceArray, l_index)) or_break jbody))) or_break jbody))) or_break jbody), jr_str(" index: "))) or_break jbody), l_index)) or_break jbody)), this, (jx(jgetf_CONSTRUCTOR(l_commonStrings)) or_break jbody), l_e);
+                jr_tpop(jfm);
+                if jexc != 0 { return 0; }
+                jm_put_4(GDAnimationBehaviorBase__uget_logUtil(this), jm_toString_0(l_gdObject), this, (jx(jgetf_CONSTRUCTOR(l_commonStrings)) or_break jbody), l_e);
+                jr_tpop(jfm);
+                if jexc != 0 { return 0; }
             }
-            if jexc != 0 { break; }
+            if jexc != 0 { return 0; }
             }
         }
-        if jexc != 0 { return 0; }
-        { return l_initIndexedAnimationInterfaceArray; }
+        { return jr_ret(l_initIndexedAnimationInterfaceArray, jfm); }
+    }
     return 0;
 }
 GDAnimationBehaviorBase__m_setAnimationArray_1 :: proc(this: i64, p_rotationAnimationInterfaceArray: i64) -> i64 {
     l_rotationAnimationInterfaceArray: i64 = p_rotationAnimationInterfaceArray;
+    return 0;
+}
+GDAnimationBehaviorBase__m_hasFocus_0 :: proc(this: i64) -> i64 {
+        { return 0; }
+    return 0;
+}
+GDAnimationBehaviorBase__m_setFocus_1 :: proc(this: i64, p_focused: i64) -> i64 {
+    l_focused: i64 = p_focused;
     return 0;
 }
 GDAnimationBehaviorBase__m_add_1 :: proc(this: i64, p_gameLayer: i64) -> i64 {

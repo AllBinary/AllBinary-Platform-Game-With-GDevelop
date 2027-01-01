@@ -15,12 +15,16 @@
 
 (import ../../../../../allbinary_java :as JR)
 (def- jfile (dyn :current-file))
+(defn- GDForm/jnew_0 [& args] (JR/call jfile "./GDForm" "jnew_0" args))
 
 # Java class GDFormInputProcessor
 (var jproto nil)
 (var jcell_instance :jnone)
 (var jstatic_instance nil)
 (var jsetstatic_instance nil)
+(var jcell_gdForm :jnone)
+(var jstatic_gdForm nil)
+(var jsetstatic_gdForm nil)
 (var jnew_0 nil)
 (var jm_getInstance nil)
 (var jm_append nil)
@@ -32,6 +36,11 @@
   (when (= jcell_instance :jnone) (set jcell_instance (jnew_0)))
   jcell_instance))
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
+
+(set jstatic_gdForm (fn jstatic_gdForm []
+  (when (= jcell_gdForm :jnone) (set jcell_gdForm (GDForm/jnew_0)))
+  jcell_gdForm))
+(set jsetstatic_gdForm (fn jsetstatic_gdForm [value] (set jcell_gdForm value)))
 
 (set jnew_0 (fn jnew_0 []
     (var this (JR/constructorTable @{:jclass "GDFormInputProcessor" :jname "org.allbinary.game.layer.form.GDFormInputProcessor"} jproto))

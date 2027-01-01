@@ -38,10 +38,13 @@ typedef struct GDRotationBehaviorFactory GDRotationBehaviorFactory;
 struct GDRotationBehaviorFactory {
     GDAnimationBehaviorBaseFactory base;
 };
+extern const JavaRefs GDRotationBehaviorFactory_refs;
 
 
 GDRotationBehaviorFactory* GDRotationBehaviorFactory_new(void);
 void GDRotationBehaviorFactory_init(GDRotationBehaviorFactory* this);
+#define GDRotationBehaviorFactory_new0 GDRotationBehaviorFactory_new
+#define GDRotationBehaviorFactory_init0 GDRotationBehaviorFactory_init
 
 GDAnimationBehaviorBaseFactory* GDRotationBehaviorFactory_getInstance(void);
 

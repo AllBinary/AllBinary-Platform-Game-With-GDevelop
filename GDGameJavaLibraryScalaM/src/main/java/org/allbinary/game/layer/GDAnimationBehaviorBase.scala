@@ -41,6 +41,14 @@ class GDAnimationBehaviorBase {
     def setAnimationArray(rotationAnimationInterfaceArray : Array[IndexedAnimation]) : Unit = {
     }
 
+    /** Form-backed behaviors override this for the currently focused item. */
+    def hasFocus() : Boolean = {
+        return false
+    }
+
+    def setFocus(focused : Boolean) : Unit = {
+    }
+
     def add(gameLayer : GDGameLayer) : Unit = {
     }
 

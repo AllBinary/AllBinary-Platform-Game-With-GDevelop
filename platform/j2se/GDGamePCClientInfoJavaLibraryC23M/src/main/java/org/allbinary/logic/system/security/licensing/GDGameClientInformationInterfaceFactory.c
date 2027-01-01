@@ -12,29 +12,33 @@
 
 
 static ClientInformationFactory* GDGameClientInformationInterfaceFactory_instance;
+JAVA_REFS_OF(GDGameClientInformationInterfaceFactory, &ClientInformationFactory_refs, -1);
 
 
+
+
+static void GDGameClientInformationInterfaceFactory_staticInitBody(void) {
+    ClientInformationFactory_staticInit();
+    J_S(J_SET(GDGameClientInformationInterfaceFactory_instance, J_X(GDGameClientInformationInterfaceFactory_new())));
+}
 
 void GDGameClientInformationInterfaceFactory_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
-    GDGameClientInformationInterfaceFactory_instance = GDGameClientInformationInterfaceFactory_new();
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.logic.system.security.licensing.GDGameClientInformationInterfaceFactory", GDGameClientInformationInterfaceFactory_staticInitBody);
 }
 
 void GDGameClientInformationInterfaceFactory_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("GDGameClientInformationInterfaceFactory", "ClientInformationFactory");
+    java_register_class_name("GDGameClientInformationInterfaceFactory", "org.allbinary.logic.system.security.licensing.GDGameClientInformationInterfaceFactory");
     java_register_method("GDGameClientInformationInterfaceFactory", "<new>", (void*) GDGameClientInformationInterfaceFactory_new);
     java_register_method("GDGameClientInformationInterfaceFactory", "getInstance", (void*) GDGameClientInformationInterfaceFactory_getInstance);
     java_register_method("GDGameClientInformationInterfaceFactory", "getInstance()", (void*) GDGameClientInformationInterfaceFactory_getInstance);
     java_register_method("GDGameClientInformationInterfaceFactory", "getInstance@1", (void*) GDGameClientInformationInterfaceFactory_getInstance);
+    registered = true;
 }
 
 void GDGameClientInformationInterfaceFactory_init(GDGameClientInformationInterfaceFactory* this) {
@@ -44,7 +48,7 @@ void GDGameClientInformationInterfaceFactory_init(GDGameClientInformationInterfa
 }
 
 GDGameClientInformationInterfaceFactory* GDGameClientInformationInterfaceFactory_new(void) {
-    GDGameClientInformationInterfaceFactory* this = java_object_alloc(sizeof(GDGameClientInformationInterfaceFactory), "GDGameClientInformationInterfaceFactory");
+    GDGameClientInformationInterfaceFactory* this = JAVA_NEW(GDGameClientInformationInterfaceFactory);
     GDGameClientInformationInterfaceFactory_init(this);
     return this;
 }
@@ -52,11 +56,11 @@ GDGameClientInformationInterfaceFactory* GDGameClientInformationInterfaceFactory
 
 ClientInformationFactory* GDGameClientInformationInterfaceFactory_getFactoryInstance(void) {
     GDGameClientInformationInterfaceFactory_staticInit();
-        return (GDGameClientInformationInterfaceFactory_staticInit(), GDGameClientInformationInterfaceFactory_instance);
+        return J_X(J_LS(GDGameClientInformationInterfaceFactory_staticInit(), GDGameClientInformationInterfaceFactory_instance));
 }
 
 
 ClientInformation* GDGameClientInformationInterfaceFactory_getInstance(GDGameClientInformationInterfaceFactory* this) {
-        return (GDGamePCClientInformation_staticInit(), GDGamePCClientInformation_instance);
+        return J_X(J_LS(GDGamePCClientInformation_staticInit(), GDGamePCClientInformation_instance));
 }
 

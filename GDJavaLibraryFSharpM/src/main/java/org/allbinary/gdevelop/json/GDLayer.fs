@@ -49,7 +49,7 @@ type GDLayer =
             isVisible <- false
         this.isVisible <- isVisible
         let mutable isLightingLayer : bool = false
-        if jsonObject.has(gdProjectStrings.VISIBILITY) then
+        if jsonObject.has(gdProjectStrings.IS_LIGHTING_LAYER) then
             isLightingLayer <- jsonObject.getBoolean(gdProjectStrings.IS_LIGHTING_LAYER)
         else
             isLightingLayer <- false

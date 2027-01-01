@@ -53,7 +53,7 @@ using jre.lang.JavaStringMethods;
     // throws Exception
     public function animate(state : GDInstructionState, center : GDGameLayer, factory : GDExtensionObjectList, seconds : Float) : Void {
         final children : ArrayList<GDGameLayer> = new ArrayList();
-        for (index in 0...factory.instances.size()) {
+        for (index in 0...Std.int(factory.instances.size())) {
             final child : GDGameLayer = (cast factory.instances.get(index) : GDGameLayer);
             if (!child.isDestroyed() && center.linkedGDGameLayerList.contains(child)) {
                 children.add(child);

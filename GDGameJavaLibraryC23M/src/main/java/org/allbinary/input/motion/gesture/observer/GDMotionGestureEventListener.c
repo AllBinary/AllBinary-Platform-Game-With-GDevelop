@@ -10,26 +10,29 @@
 
 
 GDMotionGestureEventListener* GDMotionGestureEventListener_NULL_GD_MOTION_GESTURE_EVENT_LISTENER;
+JAVA_REFS_OF(GDMotionGestureEventListener, nullptr, JAVA_FIELD_OFFSET(GDMotionGestureEventListener, initialized), -1);
 
 
 
+
+
+static void GDMotionGestureEventListener_staticInitBody(void) {
+    J_S(J_SET(GDMotionGestureEventListener_NULL_GD_MOTION_GESTURE_EVENT_LISTENER, J_X(GDMotionGestureEventListener_new())));
+}
 
 void GDMotionGestureEventListener_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
-    GDMotionGestureEventListener_NULL_GD_MOTION_GESTURE_EVENT_LISTENER = GDMotionGestureEventListener_new();
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.input.motion.gesture.observer.GDMotionGestureEventListener", GDMotionGestureEventListener_staticInitBody);
 }
 
 void GDMotionGestureEventListener_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("GDMotionGestureEventListener", nullptr);
+    java_register_class_name("GDMotionGestureEventListener", "org.allbinary.input.motion.gesture.observer.GDMotionGestureEventListener");
+    java_register_interfaces("GDMotionGestureEventListener", " BaseMotionGestureEventListener EventListenerInterface ");
     java_register_method("GDMotionGestureEventListener", "<new>", (void*) GDMotionGestureEventListener_new);
     java_register_method("GDMotionGestureEventListener", "onEvent", (void*) GDMotionGestureEventListener_onEvent);
     java_register_method("GDMotionGestureEventListener", "onEvent(AllBinaryEventObject|)", (void*) GDMotionGestureEventListener_onEvent);
@@ -40,10 +43,11 @@ void GDMotionGestureEventListener_register(void) {
     java_register_method("GDMotionGestureEventListener", "onScrolledMotionGestureEvent", (void*) GDMotionGestureEventListener_onScrolledMotionGestureEvent);
     java_register_method("GDMotionGestureEventListener", "onScrolledMotionGestureEvent(MotionGestureEvent|)", (void*) GDMotionGestureEventListener_onScrolledMotionGestureEvent);
     java_register_method("GDMotionGestureEventListener", "onScrolledMotionGestureEvent@2", (void*) GDMotionGestureEventListener_onScrolledMotionGestureEvent);
+    registered = true;
 }
 
 static void GDMotionGestureEventListener_initFields(GDMotionGestureEventListener* this) {
-    this->initialized = false;
+    J_S(J_SET(this->initialized, false));
 }
 
 void GDMotionGestureEventListener_init(GDMotionGestureEventListener* this) {
@@ -53,7 +57,7 @@ void GDMotionGestureEventListener_init(GDMotionGestureEventListener* this) {
 }
 
 GDMotionGestureEventListener* GDMotionGestureEventListener_new(void) {
-    GDMotionGestureEventListener* this = java_object_alloc(sizeof(GDMotionGestureEventListener), "GDMotionGestureEventListener");
+    GDMotionGestureEventListener* this = JAVA_NEW(GDMotionGestureEventListener);
     GDMotionGestureEventListener_init(this);
     return this;
 }

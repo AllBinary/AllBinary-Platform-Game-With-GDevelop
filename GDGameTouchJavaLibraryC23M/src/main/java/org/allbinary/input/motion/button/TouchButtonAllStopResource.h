@@ -34,11 +34,14 @@ typedef struct TouchButtonAllStopResource TouchButtonAllStopResource;
 struct TouchButtonAllStopResource {
     char unused;
 };
+extern const JavaRefs TouchButtonAllStopResource_refs;
 
 extern const char* TouchButtonAllStopResource_RESOURCE;
 
 TouchButtonAllStopResource* TouchButtonAllStopResource_new(void);
 void TouchButtonAllStopResource_init(TouchButtonAllStopResource* this);
+#define TouchButtonAllStopResource_new0 TouchButtonAllStopResource_new
+#define TouchButtonAllStopResource_init0 TouchButtonAllStopResource_init
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void TouchButtonAllStopResource_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

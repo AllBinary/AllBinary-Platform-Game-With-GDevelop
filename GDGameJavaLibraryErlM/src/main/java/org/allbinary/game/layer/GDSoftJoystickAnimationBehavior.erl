@@ -16,6 +16,7 @@
 % import org.allbinary.animation.AnimationInterfaceFactoryInterface
 % import org.allbinary.animation.IndexedAnimation
 % import org.allbinary.animation.compound.SimultaneousCompoundIndexedAnimation
+% import org.allbinary.game.layout.GDConfig
 % import org.allbinary.game.layout.GDObject
 % import org.allbinary.graphics.GPoint
 % import org.allbinary.graphics.PointFactory
@@ -24,16 +25,19 @@
 -module('GDSoftJoystickAnimationBehavior').
 -allbinary_package('org.allbinary.game.layer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_rc(1).
 -allbinary_super(['GDAnimationBehaviorBase']).
 
 '$handle_undefined_function'(Function, Arguments) ->
     apply('GDAnimationBehaviorBase', Function, Arguments).
 
 init_fields(This) ->
-    erlang:put({This, 'touchMotionGestureFactory_pGDSoftJoystickAnimationBehavior'}, 'TouchMotionGestureFactory':getInstance()),
+    allbinary_java:rput({This,'touchMotionGestureFactory_pGDSoftJoystickAnimationBehavior'}, 'TouchMotionGestureFactory':getInstance()),
     allbinary_java:init_field(This, 'initialX_pGDSoftJoystickAnimationBehavior', 0),
     allbinary_java:init_field(This, 'initialY_pGDSoftJoystickAnimationBehavior', 0),
     ok.
+
+'$fields'() -> ['touchMotionGestureFactory_pGDSoftJoystickAnimationBehavior', 'initialX_pGDSoftJoystickAnimationBehavior', 'initialY_pGDSoftJoystickAnimationBehavior'].
 
 new() ->
     allbinary_java:class_init(?MODULE),
@@ -48,13 +52,19 @@ new() ->
 
 
 init(This, GdObject, AnimationInterfaceFactoryInterfaceArray) when (is_tuple(AnimationInterfaceFactoryInterfaceArray) orelse AnimationInterfaceFactoryInterfaceArray =:= undefined) ->
-        erlang:put({local, ?MODULE, 'N65920', animationInterfaceFactoryInterfaceArray}, AnimationInterfaceFactoryInterfaceArray),
-        IndexedAnimationArray = begin erlang:erase({'$out_array', 'init', 2, 2}), erlang:put({'$out_array_taking', 'init', 2, 2}, true), OutArrayCall_N65946 = 'GDAnimationBehaviorBase':init(This, GdObject, erlang:get({local, ?MODULE, 'N65920', animationInterfaceFactoryInterfaceArray})), erlang:erase({'$out_array_taking', 'init', 2, 2}), case erlang:erase({'$out_array', 'init', 2, 2}) of undefined -> ok; OutArray_N65966 -> erlang:put({local, ?MODULE, 'N65920', animationInterfaceFactoryInterfaceArray}, OutArray_N65966), erlang:put({'$out_array', 'init', 2, 2}, OutArray_N65966) end, OutArrayCall_N65946 end,
-        SimultaneousCompoundIndexedAnimation = array:get(0, IndexedAnimationArray),
+        allbinary_java:took({local, ?MODULE, 'N65950', animationInterfaceFactoryInterfaceArray}, AnimationInterfaceFactoryInterfaceArray),
+        allbinary_java:took({local, ?MODULE, 'N65950', indexedAnimationArray}, begin erlang:erase({'$out_array', 'init', 2, 2}), erlang:put({'$out_array_taking', 'init', 2, 2}, true), OutArrayCall_N65976 = 'GDAnimationBehaviorBase':init(This, GdObject, allbinary_java:handout({local, ?MODULE, 'N65950', animationInterfaceFactoryInterfaceArray})), erlang:erase({'$out_array_taking', 'init', 2, 2}), case erlang:erase({'$out_array', 'init', 2, 2}) of undefined -> ok; OutArray_N65996 -> allbinary_java:out_array_back({local, ?MODULE, 'N65950', animationInterfaceFactoryInterfaceArray}, OutArray_N65996), erlang:put({'$out_array', 'init', 2, 2}, OutArray_N65996) end, OutArrayCall_N65976 end),
+        SimultaneousCompoundIndexedAnimation = array:get(0, erlang:get({local, ?MODULE, 'N65950', indexedAnimationArray})),
         Animation = array:get(1, (erlang:get({SimultaneousCompoundIndexedAnimation, '$class'})):getAnimationInterfaceArray(SimultaneousCompoundIndexedAnimation)),
+        case (fun(Target_N66150) -> (erlang:get({Target_N66150, '$class'})):isFingerControls(Target_N66150) end)('GDConfig':getInstance()) of
+            true ->
+            (erlang:get({Animation, '$class'})):setDx(Animation, (erlang:get({GdObject, width}) bsr 2)),
+            (erlang:get({Animation, '$class'})):setDy(Animation, (erlang:get({GdObject, height}) bsr 2));
+            false -> ok
+        end,
         erlang:put({This, 'initialX_pGDSoftJoystickAnimationBehavior'}, (erlang:get({Animation, '$class'})):getDx(Animation)),
         erlang:put({This, 'initialY_pGDSoftJoystickAnimationBehavior'}, (erlang:get({Animation, '$class'})):getDy(Animation)),
-        IndexedAnimationArray;
+        allbinary_java:handout({local, ?MODULE, 'N65950', indexedAnimationArray});
 init(This, Argument1, Argument2) ->
     'GDAnimationBehaviorBase':init(This, Argument1, Argument2).
 

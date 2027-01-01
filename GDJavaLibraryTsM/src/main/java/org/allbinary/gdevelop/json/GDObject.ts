@@ -104,7 +104,7 @@ this.name= jsonObject!.getString(gdProjectStrings!.NAME);
                         }
                             
 
-    let variableJSONArray: JSONArray = jsonObject!.getJSONArray(gdProjectStrings!.VARIABLES)!;;
+    let variableJSONArray: JSONArray = (jsonObject!.has(gdProjectStrings!.VARIABLES) ? jsonObject!.getJSONArray(gdProjectStrings!.VARIABLES) : new JSONArray());;
     
 
     let size: number = variableJSONArray!.length()!;;
@@ -144,7 +144,7 @@ this.effectsList!.add(new GDEffect(effectsJSONArray!.getJSONObject(index)));
                                     }
                                 
 
-    let behaviorsJSONArray: JSONArray = jsonObject!.getJSONArray(gdProjectStrings!.BEHAVIORS)!;;
+    let behaviorsJSONArray: JSONArray = (jsonObject!.has(gdProjectStrings!.BEHAVIORS) ? jsonObject!.getJSONArray(gdProjectStrings!.BEHAVIORS) : new JSONArray());;
     
 size= behaviorsJSONArray!.length();
     

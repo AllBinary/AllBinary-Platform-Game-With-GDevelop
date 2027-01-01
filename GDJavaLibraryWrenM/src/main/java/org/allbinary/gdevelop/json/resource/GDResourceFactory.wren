@@ -31,6 +31,12 @@ class GDResourceFactory is JObject {
   IMAGE=(value) { _IMAGE = value }
   AUDIO { _AUDIO }
   AUDIO=(value) { _AUDIO = value }
+  ATLAS { _ATLAS }
+  ATLAS=(value) { _ATLAS = value }
+  SPINE { _SPINE }
+  SPINE=(value) { _SPINE = value }
+  MODEL_3D { _MODEL_3D }
+  MODEL_3D=(value) { _MODEL_3D = value }
   FONT { _FONT }
   FONT=(value) { _FONT = value }
   VIDEO { _VIDEO }
@@ -49,6 +55,9 @@ class GDResourceFactory is JObject {
     _KIND = null
     _IMAGE = null
     _AUDIO = null
+    _ATLAS = null
+    _SPINE = null
+    _MODEL_3D = null
     _FONT = null
     _VIDEO = null
     _JSON = null
@@ -61,6 +70,9 @@ class GDResourceFactory is JObject {
         _KIND = "kind"
         _IMAGE = "image"
         _AUDIO = "audio"
+        _ATLAS = "atlas"
+        _SPINE = "spine"
+        _MODEL_3D = "model3D"
         _FONT = "font"
         _VIDEO = "video"
         _JSON = "json"
@@ -82,6 +94,15 @@ class GDResourceFactory is JObject {
     
 
     get(kind) {
+        if (JR.objectEquals(_ATLAS, kind)) {
+            return _ATLAS
+        }
+        if (JR.objectEquals(_SPINE, kind)) {
+            return _SPINE
+        }
+        if (JR.objectEquals(_MODEL_3D, kind)) {
+            return _MODEL_3D
+        }
         if ((JR.compareTo(kind, _IMAGE) == 0)) {
             return _IMAGE
         } else if ((JR.compareTo(kind, _AUDIO) == 0)) {
@@ -108,6 +129,9 @@ class GDResourceFactory is JObject {
 
     create(jsonObject) {
         var kind = this.get(jsonObject.getString(_KIND))
+        if ((((kind == _ATLAS) || (kind == _SPINE)) || (kind == _MODEL_3D))) {
+            return GDResource.new(kind, jsonObject)
+        }
         if ((kind == _IMAGE)) {
             return GDImageResource.new(kind, jsonObject)
         } else if ((kind == _AUDIO)) {
@@ -132,6 +156,7 @@ class GDResourceFactory is JObject {
 
 import "../../../../../org/allbinary/string/CommonStrings" for CommonStrings
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
+import "./GDResource" for GDResource
 import "./GDBitmapFontResource" for GDBitmapFontResource
 import "./GDJsonResource" for GDJsonResource
 import "./GDVideoResource" for GDVideoResource

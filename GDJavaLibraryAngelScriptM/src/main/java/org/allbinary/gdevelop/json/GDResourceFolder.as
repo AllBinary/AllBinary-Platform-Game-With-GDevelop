@@ -32,7 +32,7 @@ class GDResourceFolder : JObjectBase
         JSONObject@ nextJSONObject;
         for (int index = 0; index < size; index++) {
             @nextJSONObject = jsonArray.getJSONObject(index);
-            this.resourceList.add(nextJSONObject.getString(gdProjectStrings.NAME));
+            this.resourceList.add(jbox(nextJSONObject.getString(gdProjectStrings.NAME)));
         }
         CommonStrings@ commonStrings = CommonStrings::getInstance();
         this.logUtil.putF(GDResourceFolder::RESOURCES + jstr(this.resourceList.size()), this, commonStrings.CONSTRUCTOR);

@@ -60,16 +60,20 @@ class GDInitialVariables
             : public virtual Object
              {
 
-    private: static GDInitialVariables* instance_owner();
-    private: static GDInitialVariables* instance;
+    private: static JavaVar<GDInitialVariables*>& instance_owner();
+    private: static /*final*/JavaFin<GDInitialVariables*> instance;
 
     public: static GDInitialVariables* getInstance();
 
 
             
     public: GDInitialVariables();
+    public: void javaConstruct();
         
-    public: void reset();
+    public: using JavaTwoStep = void;
+    public: explicit GDInitialVariables(JavaBlank javaBlank);
+        
+    public: virtual void reset();
 
 };
 

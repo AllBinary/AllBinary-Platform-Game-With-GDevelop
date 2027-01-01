@@ -577,6 +577,7 @@ typedef struct GDStartIntermissionPaintable GDStartIntermissionPaintable;
 struct GDStartIntermissionPaintable {
     StartIntermissionPaintable base;
 };
+extern const JavaRefs GDStartIntermissionPaintable_refs;
 
 
 GDStartIntermissionPaintable* GDStartIntermissionPaintable_new(AllBinaryGameCanvas* combatGameCanvas);
@@ -616,6 +617,8 @@ void GDStartIntermissionPaintable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GDStartIntermissionPaintable_register(void);
 
+        
+JAVA_REFS_OF(GDGameGameCanvas, &AllBinaryGameCanvas_refs, JAVA_FIELD_OFFSET(GDGameGameCanvas, WAIT), JAVA_FIELD_OFFSET(GDGameGameCanvas, portion), JAVA_FIELD_OFFSET(GDGameGameCanvas, abeClientInformation), JAVA_FIELD_OFFSET(GDGameGameCanvas, gamePerformanceInitUpdatePaintable), JAVA_FIELD_OFFSET(GDGameGameCanvas, gyroOrientationSensor), JAVA_FIELD_OFFSET(GDGameGameCanvas, accelerometerOrientationSensor), JAVA_FIELD_OFFSET(GDGameGameCanvas, playerTimeDelayHelper), JAVA_FIELD_OFFSET(GDGameGameCanvas, primaryPlayerQueue), JAVA_FIELD_OFFSET(GDGameGameCanvas, secondaryPlayerQueue), JAVA_FIELD_OFFSET(GDGameGameCanvas, features), JAVA_FIELD_OFFSET(GDGameGameCanvas, soundGameFeature), -1);
 
 
 
@@ -626,22 +629,24 @@ void GDStartIntermissionPaintable_register(void);
 
 
 
+
+
+static void GDGameGameCanvas_staticInitBody(void) {
+    AllBinaryGameCanvas_staticInit();
+}
 
 void GDGameGameCanvas_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.game.canvas.GDGameGameCanvas", GDGameGameCanvas_staticInitBody);
 }
 
 void GDGameGameCanvas_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("GDGameGameCanvas", "AllBinaryGameCanvas");
+    java_register_class_name("GDGameGameCanvas", "org.allbinary.game.canvas.GDGameGameCanvas");
     java_register_method("GDGameGameCanvas", "initSpecialPaint", (void*) GDGameGameCanvas_initSpecialPaint);
     java_register_method("GDGameGameCanvas", "initSpecialPaint()", (void*) GDGameGameCanvas_initSpecialPaint);
     java_register_method("GDGameGameCanvas", "initSpecialPaint@1", (void*) GDGameGameCanvas_initSpecialPaint);
@@ -669,63 +674,64 @@ void GDGameGameCanvas_register(void) {
     java_register_method("GDGameGameCanvas", "processGame", (void*) GDGameGameCanvas_processGame);
     java_register_method("GDGameGameCanvas", "processGame()", (void*) GDGameGameCanvas_processGame);
     java_register_method("GDGameGameCanvas", "processGame@1", (void*) GDGameGameCanvas_processGame);
+    registered = true;
 }
 
 static void GDGameGameCanvas_initFields(GDGameGameCanvas* this) {
-    this->WAIT = ({ void* c23_receiver = (void*) (GameSpeed_getInstance()); ((typeof(&GameSpeed_getDelay)) java_virtual_method(c23_receiver, "getDelay", "getDelay()", (void*) &GameSpeed_getDelay))(c23_receiver); });
-    this->portion = 4;
+    J_S(J_SET(this->WAIT, J_X(({ void* c23_receiver = (void*) (J_X(GameSpeed_getInstance())); ((typeof(&GameSpeed_getDelay)) java_virtual_method(c23_receiver, "getDelay", "getDelay()", (void*) &GameSpeed_getDelay))(c23_receiver); }))));
+    J_S(J_SET(this->portion, 4));
     
-    this->gamePerformanceInitUpdatePaintable = GamePerformanceInitUpdatePaintable_new();
-    this->gyroOrientationSensor = GyroSensorFactory_getInstance();
-    this->accelerometerOrientationSensor = AccelerometerSensorFactory_getInstance();
-    this->playerTimeDelayHelper = TimeDelayHelper_new(2000);
-    this->primaryPlayerQueue = PrimaryPlayerQueueFactory_getInstance();
-    this->secondaryPlayerQueue = SecondaryPlayerQueueFactory_getInstance();
-    this->features = Features_getInstance();
-    this->soundGameFeature = GameFeatureFactory_getInstance()->SOUND;
+    J_S(J_SET(this->gamePerformanceInitUpdatePaintable, J_X(GamePerformanceInitUpdatePaintable_new())));
+    J_S(J_SET(this->gyroOrientationSensor, J_X(GyroSensorFactory_getInstance())));
+    J_S(J_SET(this->accelerometerOrientationSensor, J_X(AccelerometerSensorFactory_getInstance())));
+    J_S(J_SET(this->playerTimeDelayHelper, J_X(TimeDelayHelper_new(2000))));
+    J_S(J_SET(this->primaryPlayerQueue, J_X(PrimaryPlayerQueueFactory_getInstance())));
+    J_S(J_SET(this->secondaryPlayerQueue, J_X(SecondaryPlayerQueueFactory_getInstance())));
+    J_S(J_SET(this->features, J_X(Features_getInstance())));
+    J_S(J_SET(this->soundGameFeature, J_L(J_X(GameFeatureFactory_getInstance())->SOUND)));
 }
 
 
 void GDGameGameCanvas_init(GDGameGameCanvas* this, AbeClientInformationInterface* abeClientInformation, CommandListener* commandListener, AllBinaryGameLayerManager* allBinaryGameLayerManager) {
     GDGameGameCanvas_register();
     GDGameGameCanvas_staticInit();
-        AllBinaryGameCanvas_init(&this->base, commandListener, allBinaryGameLayerManager, BasicHighScoresFactory_new(abeClientInformation, GDGameSoftwareInfo_getInstance()), GDGameStaticInitializerFactory_new(), false);
+        J_S(({ auto jo1 = J_X(J_X(({ BasicHighScoresFactory_staticInit(); BasicHighScoresFactory_new(abeClientInformation, J_X(GDGameSoftwareInfo_getInstance())); }))); AllBinaryGameCanvas_init(&this->base, commandListener, allBinaryGameLayerManager, jo1, J_X(GDGameStaticInitializerFactory_new()), false); }));
         GDGameGameCanvas_initFields(this);
-        this->abeClientInformation = abeClientInformation;
+        J_S(J_SET(this->abeClientInformation, abeClientInformation));
 }
 
 GDGameGameCanvas* GDGameGameCanvas_new(AbeClientInformationInterface* abeClientInformation, CommandListener* commandListener, AllBinaryGameLayerManager* allBinaryGameLayerManager) {
-    GDGameGameCanvas* this = java_object_alloc(sizeof(GDGameGameCanvas), "GDGameGameCanvas");
+    GDGameGameCanvas* this = JAVA_NEW(GDGameGameCanvas);
     GDGameGameCanvas_init(this, abeClientInformation, commandListener, allBinaryGameLayerManager);
     return this;
 }
 
 
 void GDGameGameCanvas_initSpecialPaint(GDGameGameCanvas* this) {
-        AllBinaryGameCanvas_initSpecialPaint((&this->base));
+        J_S(AllBinaryGameCanvas_initSpecialPaint((&this->base)));
         /* Java local class GDStartIntermissionPaintable: at file scope */
-        ((typeof(&AllBinaryGameCanvas_setStartIntermissionPaintable)) java_virtual_method(this, "setStartIntermissionPaintable", "setStartIntermissionPaintable(InitUpdatePaintable|)", (void*) &AllBinaryGameCanvas_setStartIntermissionPaintable))((void*) this, GDStartIntermissionPaintable_new(this));
+        J_S(((typeof(&AllBinaryGameCanvas_setStartIntermissionPaintable)) java_virtual_method(this, "setStartIntermissionPaintable", "setStartIntermissionPaintable(InitUpdatePaintable|)", (void*) &AllBinaryGameCanvas_setStartIntermissionPaintable))((void*) this, J_X(GDStartIntermissionPaintable_new(this))));
 }
 
 
 // throws Exception
 void GDGameGameCanvas_mediaInit(GDGameGameCanvas* this) {
-        ({ void* c23_receiver = (void*) (this->base.base.base.logUtil); ((typeof(&LogUtil_putF)) java_virtual_method(c23_receiver, "putF", "putF(String|Any|String|)", (void*) &LogUtil_putF))(c23_receiver, this->base.base.base.commonStrings->START, this, "mediaInit"); });
-        AllBinaryMediaManager_initMethod(GDGameSoundsFactory_getInstance());
+        J_S(({ void* c23_receiver = (void*) (J_F(this->base.base.base.logUtil)); ((typeof(&LogUtil_putF)) java_virtual_method(c23_receiver, "putF", "putF(String|Any|String|)", (void*) &LogUtil_putF))(c23_receiver, J_L(J_F(this->base.base.base.commonStrings)->START), this, "mediaInit"); }));
+        J_S(AllBinaryMediaManager_initMethod(J_X(GDGameSoundsFactory_getInstance())));
 }
 
 
 // throws Exception
 void GDGameGameCanvas_updateTouch(GDGameGameCanvas* this) {
-        GameInfo* gameInfo = ({ void* c23_receiver = (void*) (this->base.gameLayerManager); ((typeof(&AllBinaryGameLayerManager_getGameInfo)) java_virtual_method(c23_receiver, "getGameInfo", "getGameInfo()", (void*) &AllBinaryGameLayerManager_getGameInfo))(c23_receiver); });
-        if (({ void* c23_receiver = (void*) (gameInfo); ((typeof(&GameInfo_getGameType)) java_virtual_method(c23_receiver, "getGameType", "getGameType()", (void*) &GameInfo_getGameType))(c23_receiver); }) != GameTypeFactory_getInstance()->BOT) {
-            BaseTouchInput* nextTouchInputFactory = GDGameTouchButtonsBuilder_getInstance(((typeof(&AllBinaryGameCanvas_getSensorGameUpdateProcessor)) java_virtual_method(this, "getSensorGameUpdateProcessor", "getSensorGameUpdateProcessor()", (void*) &AllBinaryGameCanvas_getSensorGameUpdateProcessor))((void*) this));
-            if (({ void* c23_receiver = (void*) (Features_getInstance()); ((typeof(&Features_isFeature)) java_virtual_method(c23_receiver, "isFeature", "isFeature(Feature|)", (void*) &Features_isFeature))(c23_receiver, TouchFeatureFactory_getInstance()->AUTO_HIDE_SHOW_SCREEN_BUTTONS); })) {
-                if (({ void* c23_receiver = (void*) (gameInfo); ((typeof(&GameInfo_getCurrentLevel)) java_virtual_method(c23_receiver, "getCurrentLevel", "getCurrentLevel()", (void*) &GameInfo_getCurrentLevel))(c23_receiver); }) - ((typeof(&AllBinaryGameCanvas_getStartLevel)) java_virtual_method(this, "getStartLevel", "getStartLevel()", (void*) &AllBinaryGameCanvas_getStartLevel))((void*) this) >= 1) {
-                    nextTouchInputFactory = GDGameNeededTouchButtonsBuilder_getInstance(((typeof(&AllBinaryGameCanvas_getSensorGameUpdateProcessor)) java_virtual_method(this, "getSensorGameUpdateProcessor", "getSensorGameUpdateProcessor()", (void*) &AllBinaryGameCanvas_getSensorGameUpdateProcessor))((void*) this));
+        J_VAR(GameInfo*, gameInfo, J_X(({ void* c23_receiver = (void*) (J_F(this->base.gameLayerManager)); ((typeof(&AllBinaryGameLayerManager_getGameInfo)) java_virtual_method(c23_receiver, "getGameInfo", "getGameInfo()", (void*) &AllBinaryGameLayerManager_getGameInfo))(c23_receiver); })));
+        if (J_X(J_X(({ void* c23_receiver = (void*) (gameInfo); ((typeof(&GameInfo_getGameType)) java_virtual_method(c23_receiver, "getGameType", "getGameType()", (void*) &GameInfo_getGameType))(c23_receiver); })) != J_L(J_X(GameTypeFactory_getInstance())->BOT))) {
+            J_VAR(BaseTouchInput*, nextTouchInputFactory, J_X(GDGameTouchButtonsBuilder_getInstance(J_X(((typeof(&AllBinaryGameCanvas_getSensorGameUpdateProcessor)) java_virtual_method(this, "getSensorGameUpdateProcessor", "getSensorGameUpdateProcessor()", (void*) &AllBinaryGameCanvas_getSensorGameUpdateProcessor))((void*) this)))));
+            if (J_X(({ auto jo1 = J_X(J_X(Features_getInstance())); ({ void* c23_receiver = (void*) (jo1); ((typeof(&Features_isFeature)) java_virtual_method(c23_receiver, "isFeature", "isFeature(Feature|)", (void*) &Features_isFeature))(c23_receiver, J_L(J_X(TouchFeatureFactory_getInstance())->AUTO_HIDE_SHOW_SCREEN_BUTTONS)); }); }))) {
+                if (J_X(J_X(J_X(({ void* c23_receiver = (void*) (gameInfo); ((typeof(&GameInfo_getCurrentLevel)) java_virtual_method(c23_receiver, "getCurrentLevel", "getCurrentLevel()", (void*) &GameInfo_getCurrentLevel))(c23_receiver); })) - J_X(((typeof(&AllBinaryGameCanvas_getStartLevel)) java_virtual_method(this, "getStartLevel", "getStartLevel()", (void*) &AllBinaryGameCanvas_getStartLevel))((void*) this))) >= 1)) {
+                    J_S(J_SETV(nextTouchInputFactory, J_X(GDGameNeededTouchButtonsBuilder_getInstance(J_X(((typeof(&AllBinaryGameCanvas_getSensorGameUpdateProcessor)) java_virtual_method(this, "getSensorGameUpdateProcessor", "getSensorGameUpdateProcessor()", (void*) &AllBinaryGameCanvas_getSensorGameUpdateProcessor))((void*) this))))));
                 }
             }
-            ((typeof(&AllBinaryGameCanvas_updateCurrentTouchInputFactory)) java_virtual_method(this, "updateCurrentTouchInputFactory", "updateCurrentTouchInputFactory(BaseTouchInput|)", (void*) &AllBinaryGameCanvas_updateCurrentTouchInputFactory))((void*) this, nextTouchInputFactory);
+            J_S(((typeof(&AllBinaryGameCanvas_updateCurrentTouchInputFactory)) java_virtual_method(this, "updateCurrentTouchInputFactory", "updateCurrentTouchInputFactory(BaseTouchInput|)", (void*) &AllBinaryGameCanvas_updateCurrentTouchInputFactory))((void*) this, nextTouchInputFactory));
         }
 }
 
@@ -733,168 +739,173 @@ void GDGameGameCanvas_updateTouch(GDGameGameCanvas* this) {
 // throws Exception
 // synchronized
 void GDGameGameCanvas_initConfigurable(GDGameGameCanvas* this, AbeClientInformationInterface* abeClientInformation) {
-        JAVA_TRY_NAMED(c23_frame_N85018) {
-            ProgressCanvas* progressCanvas = ProgressCanvasFactory_getInstance();
-            if (({ void* c23_receiver = (void*) (ChangedGameFeatureListener_getInstance()); ((typeof(&BaseChangedGameFeatureListener_isChanged)) java_virtual_method(c23_receiver, "isChanged", "isChanged()", (void*) &BaseChangedGameFeatureListener_isChanged))(c23_receiver); })) {
-                AllBinaryGameCanvas_initConfigurable((&this->base), abeClientInformation);
-                ({ void* c23_receiver = (void*) (progressCanvas); ((typeof(&ProgressCanvas_addNormalPortion)) java_virtual_method(c23_receiver, "addNormalPortion", "addNormalPortion(int|String|)", (void*) &ProgressCanvas_addNormalPortion))(c23_receiver, this->portion, "Group Manager"); });
-                ({ void* c23_receiver = (void*) (GroupLayerManagerListener_getInstance()); ((typeof(&GroupLayerManagerListener_initMethod)) java_virtual_method(c23_receiver, "init", "init(int|)", (void*) &GroupLayerManagerListener_initMethod))(c23_receiver, 3); });
-                AllBinaryVibration_initMethod();
-                ({ void* c23_receiver = (void*) (ChangedGameFeatureListener_getInstance()); ((typeof(&BaseChangedGameFeatureListener_setChanged)) java_virtual_method(c23_receiver, "setChanged", "setChanged(boolean|)", (void*) &BaseChangedGameFeatureListener_setChanged))(c23_receiver, false); });
-                if (!((typeof(&RunnableCanvas_isRunning)) java_virtual_method(this, "isRunning", "isRunning()", (void*) &RunnableCanvas_isRunning))((void*) this)) {
+    const void* c23_monitor __attribute__((cleanup(java_monitor_leave))) = this; java_monitor_enter(c23_monitor);
+        { JAVA_TRY_BEGIN(jtry1); if (setjmp(jtry1.jumpBuffer) == 0) {
+            J_VAR(ProgressCanvas*, progressCanvas, J_X(ProgressCanvasFactory_getInstance()));
+            if (J_X(({ void* c23_receiver = (void*) (J_X(ChangedGameFeatureListener_getInstance())); ((typeof(&BaseChangedGameFeatureListener_isChanged)) java_virtual_method(c23_receiver, "isChanged", "isChanged()", (void*) &BaseChangedGameFeatureListener_isChanged))(c23_receiver); }))) {
+                J_S(AllBinaryGameCanvas_initConfigurable((&this->base), abeClientInformation));
+                J_S(({ void* c23_receiver = (void*) (progressCanvas); ((typeof(&ProgressCanvas_addNormalPortion)) java_virtual_method(c23_receiver, "addNormalPortion", "addNormalPortion(int|String|)", (void*) &ProgressCanvas_addNormalPortion))(c23_receiver, 4, "Group Manager"); }));
+                J_S(({ void* c23_receiver = (void*) (J_X(GroupLayerManagerListener_getInstance())); ((typeof(&GroupLayerManagerListener_initMethod)) java_virtual_method(c23_receiver, "init", "init(int|)", (void*) &GroupLayerManagerListener_initMethod))(c23_receiver, 3); }));
+                J_S(AllBinaryVibration_initMethod());
+                J_S(({ void* c23_receiver = (void*) (J_X(ChangedGameFeatureListener_getInstance())); ((typeof(&BaseChangedGameFeatureListener_setChanged)) java_virtual_method(c23_receiver, "setChanged", "setChanged(boolean|)", (void*) &BaseChangedGameFeatureListener_setChanged))(c23_receiver, false); }));
+                if (J_X(!J_X(((typeof(&RunnableCanvas_isRunning)) java_virtual_method(this, "isRunning", "isRunning()", (void*) &RunnableCanvas_isRunning))((void*) this)))) {
                     return;
                 }
             } else {
-                ({ void* c23_receiver = (void*) (progressCanvas); ((typeof(&ProgressCanvas_addNormalPortion)) java_virtual_method(c23_receiver, "addNormalPortion", "addNormalPortion(int|String|)", (void*) &ProgressCanvas_addNormalPortion))(c23_receiver, 4, "Skipping Configurable"); });
+                J_S(({ void* c23_receiver = (void*) (progressCanvas); ((typeof(&ProgressCanvas_addNormalPortion)) java_virtual_method(c23_receiver, "addNormalPortion", "addNormalPortion(int|String|)", (void*) &ProgressCanvas_addNormalPortion))(c23_receiver, 4, "Skipping Configurable"); }));
             }
-        } JAVA_CATCH(Exception, e) {
-            ({ void* c23_receiver = (void*) (this->base.base.base.logUtil); ((typeof(&LogUtil_put)) java_virtual_method(c23_receiver, "put", "put(String|Any|String|Any|)", (void*) &LogUtil_put))(c23_receiver, this->base.base.base.commonStrings->EXCEPTION, this, "initConfigurable", e); });
-        } JAVA_END_TRY;
+        } else if (java_catches(&jtry1, "Exception")) { JAVA_CATCH_BEGIN(e, jtry1);
+            J_S(({ void* c23_receiver = (void*) (J_F(this->base.base.base.logUtil)); ((typeof(&LogUtil_put)) java_virtual_method(c23_receiver, "put", "put(String|Any|String|Any|)", (void*) &LogUtil_put))(c23_receiver, J_L(J_F(this->base.base.base.commonStrings)->EXCEPTION), this, "initConfigurable", e); }));
+        } else { java_throw_exception(jtry1.exception); } }
 }
 
 
 // throws Exception
 void GDGameGameCanvas_threadInit(GDGameGameCanvas* this) {
-        JAVA_TRY_NAMED(c23_frame_N85509) {
+        { JAVA_TRY_BEGIN(jtry2); if (setjmp(jtry2.jumpBuffer) == 0) {
             int32_t portion = 60;
-            AllBinaryGameCanvas_initApp((&this->base), this->abeClientInformation);
-            if (!((typeof(&RunnableCanvas_isRunning)) java_virtual_method(this, "isRunning", "isRunning()", (void*) &RunnableCanvas_isRunning))((void*) this)) {
+            J_S(AllBinaryGameCanvas_initApp((&this->base), J_F(this->abeClientInformation)));
+            if (J_X(!J_X(((typeof(&RunnableCanvas_isRunning)) java_virtual_method(this, "isRunning", "isRunning()", (void*) &RunnableCanvas_isRunning))((void*) this)))) {
                 return;
             }
-            if (!((typeof(&AllBinaryGameCanvas_isInitialized)) java_virtual_method(this, "isInitialized", "isInitialized()", (void*) &AllBinaryGameCanvas_isInitialized))((void*) this)) {
-                if (!((typeof(&RunnableCanvas_isRunning)) java_virtual_method(this, "isRunning", "isRunning()", (void*) &RunnableCanvas_isRunning))((void*) this)) {
+            if (J_X(!J_X(((typeof(&AllBinaryGameCanvas_isInitialized)) java_virtual_method(this, "isInitialized", "isInitialized()", (void*) &AllBinaryGameCanvas_isInitialized))((void*) this)))) {
+                if (J_X(!J_X(((typeof(&RunnableCanvas_isRunning)) java_virtual_method(this, "isRunning", "isRunning()", (void*) &RunnableCanvas_isRunning))((void*) this)))) {
                     return;
                 }
-                ProgressCanvas* progressCanvas = ProgressCanvasFactory_getInstance();
-                ({ void* c23_receiver = (void*) (progressCanvas); ((typeof(&ProgressCanvas_addNormalPortion)) java_virtual_method(c23_receiver, "addNormalPortion", "addNormalPortion(int|String|)", (void*) &ProgressCanvas_addNormalPortion))(c23_receiver, this->portion, "Main Processors"); });
-                ((typeof(&RunnableCanvas_setWait)) java_virtual_method(this, "setWait", "setWait(int|)", (void*) &RunnableCanvas_setWait))((void*) this, this->WAIT);
-                ((typeof(&AllBinaryGameCanvas_loadState)) java_virtual_method(this, "loadState", "loadState()", (void*) &AllBinaryGameCanvas_loadState))((void*) this);
-                BasicArrayList* list = BasicArrayListD_new();
-                Features* features = Features_getInstance();
-                GameFeatureFactory* gameFeatureFactory = GameFeatureFactory_getInstance();
-                if (({ void* c23_receiver = (void*) (features); ((typeof(&Features_isFeature)) java_virtual_method(c23_receiver, "isFeature", "isFeature(Feature|)", (void*) &Features_isFeature))(c23_receiver, gameFeatureFactory->ARTIFICIAL_INTELLEGENCE_PROCESSOR); })) {
-                    ({ void* c23_receiver = (void*) (list); ((typeof(&BasicArrayList_add)) java_virtual_method(c23_receiver, "add", "add(Any|)", (void*) &BasicArrayList_add))(c23_receiver, OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer_new()); });
+                J_VAR(ProgressCanvas*, progressCanvas, J_X(ProgressCanvasFactory_getInstance()));
+                J_S(({ void* c23_receiver = (void*) (progressCanvas); ((typeof(&ProgressCanvas_addNormalPortion)) java_virtual_method(c23_receiver, "addNormalPortion", "addNormalPortion(int|String|)", (void*) &ProgressCanvas_addNormalPortion))(c23_receiver, 4, "Main Processors"); }));
+                J_S(((typeof(&RunnableCanvas_setWait)) java_virtual_method(this, "setWait", "setWait(int|)", (void*) &RunnableCanvas_setWait))((void*) this, J_F(this->WAIT)));
+                J_S(((typeof(&AllBinaryGameCanvas_loadState)) java_virtual_method(this, "loadState", "loadState()", (void*) &AllBinaryGameCanvas_loadState))((void*) this));
+                J_VAR(BasicArrayList*, list, J_X(BasicArrayListD_new()));
+                J_VAR(Features*, features, J_X(Features_getInstance()));
+                J_VAR(GameFeatureFactory*, gameFeatureFactory, J_X(GameFeatureFactory_getInstance()));
+                if (J_X(({ void* c23_receiver = (void*) (features); ((typeof(&Features_isFeature)) java_virtual_method(c23_receiver, "isFeature", "isFeature(Feature|)", (void*) &Features_isFeature))(c23_receiver, J_F(gameFeatureFactory->ARTIFICIAL_INTELLEGENCE_PROCESSOR)); }))) {
+                    J_S(({ void* c23_receiver = (void*) (list); ((typeof(&BasicArrayList_add)) java_virtual_method(c23_receiver, "add", "add(Any|)", (void*) &BasicArrayList_add))(c23_receiver, J_X(OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer_new())); }));
                 }
-                if (({ void* c23_receiver = (void*) (features); ((typeof(&Features_isFeature)) java_virtual_method(c23_receiver, "isFeature", "isFeature(Feature|)", (void*) &Features_isFeature))(c23_receiver, gameFeatureFactory->GAME_INPUT_LAYER_PROCESSOR); })) {
-                    ({ void* c23_receiver = (void*) (list); ((typeof(&BasicArrayList_add)) java_virtual_method(c23_receiver, "add", "add(Any|)", (void*) &BasicArrayList_add))(c23_receiver, OptimizedGameInputLayerProcessorForCollidableLayer_new()); });
+                if (J_X(({ void* c23_receiver = (void*) (features); ((typeof(&Features_isFeature)) java_virtual_method(c23_receiver, "isFeature", "isFeature(Feature|)", (void*) &Features_isFeature))(c23_receiver, J_F(gameFeatureFactory->GAME_INPUT_LAYER_PROCESSOR)); }))) {
+                    J_S(({ void* c23_receiver = (void*) (list); ((typeof(&BasicArrayList_add)) java_virtual_method(c23_receiver, "add", "add(Any|)", (void*) &BasicArrayList_add))(c23_receiver, J_X(OptimizedGameInputLayerProcessorForCollidableLayer_new())); }));
                 }
-                if (({ void* c23_receiver = (void*) (features); ((typeof(&Features_isFeature)) java_virtual_method(c23_receiver, "isFeature", "isFeature(Feature|)", (void*) &Features_isFeature))(c23_receiver, gameFeatureFactory->COLLIDABLE_INTERFACE_LAYER_PROCESSOR); })) {
-                    ({ void* c23_receiver = (void*) (list); ((typeof(&BasicArrayList_add)) java_virtual_method(c23_receiver, "add", "add(Any|)", (void*) &BasicArrayList_add))(c23_receiver, OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer_new()); });
+                if (J_X(({ void* c23_receiver = (void*) (features); ((typeof(&Features_isFeature)) java_virtual_method(c23_receiver, "isFeature", "isFeature(Feature|)", (void*) &Features_isFeature))(c23_receiver, J_F(gameFeatureFactory->COLLIDABLE_INTERFACE_LAYER_PROCESSOR)); }))) {
+                    J_S(({ void* c23_receiver = (void*) (list); ((typeof(&BasicArrayList_add)) java_virtual_method(c23_receiver, "add", "add(Any|)", (void*) &BasicArrayList_add))(c23_receiver, J_X(OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer_new())); }));
                 }
-                if (({ void* c23_receiver = (void*) (features); ((typeof(&Features_isFeature)) java_virtual_method(c23_receiver, "isFeature", "isFeature(Feature|)", (void*) &Features_isFeature))(c23_receiver, gameFeatureFactory->TICKABLE_LAYER_PROCESSOR); })) {
-                    ({ void* c23_receiver = (void*) (list); ((typeof(&BasicArrayList_add)) java_virtual_method(c23_receiver, "add", "add(Any|)", (void*) &BasicArrayList_add))(c23_receiver, OptimizedTickableLayerProcessor_new()); });
+                if (J_X(({ void* c23_receiver = (void*) (features); ((typeof(&Features_isFeature)) java_virtual_method(c23_receiver, "isFeature", "isFeature(Feature|)", (void*) &Features_isFeature))(c23_receiver, J_F(gameFeatureFactory->TICKABLE_LAYER_PROCESSOR)); }))) {
+                    J_S(({ void* c23_receiver = (void*) (list); ((typeof(&BasicArrayList_add)) java_virtual_method(c23_receiver, "add", "add(Any|)", (void*) &BasicArrayList_add))(c23_receiver, J_X(OptimizedTickableLayerProcessor_new())); }));
                 }
-                ({ void* c23_receiver = (void*) (this->base.gameLayerManager); ((typeof(&AllBinaryGameLayerManager_setLayerProcessorList)) java_virtual_method(c23_receiver, "setLayerProcessorList", "setLayerProcessorList(BasicArrayList|)", (void*) &AllBinaryGameLayerManager_setLayerProcessorList))(c23_receiver, list); });
-                ({ void* c23_receiver = (void*) (progressCanvas); ((typeof(&ProgressCanvas_addNormalPortion)) java_virtual_method(c23_receiver, "addNormalPortion", "addNormalPortion(int|String|)", (void*) &ProgressCanvas_addNormalPortion))(c23_receiver, this->portion, "Initializing Game"); });
+                J_S(({ void* c23_receiver = (void*) (J_F(this->base.gameLayerManager)); ((typeof(&AllBinaryGameLayerManager_setLayerProcessorList)) java_virtual_method(c23_receiver, "setLayerProcessorList", "setLayerProcessorList(BasicArrayList|)", (void*) &AllBinaryGameLayerManager_setLayerProcessorList))(c23_receiver, list); }));
+                J_S(({ void* c23_receiver = (void*) (progressCanvas); ((typeof(&ProgressCanvas_addNormalPortion)) java_virtual_method(c23_receiver, "addNormalPortion", "addNormalPortion(int|String|)", (void*) &ProgressCanvas_addNormalPortion))(c23_receiver, 4, "Initializing Game"); }));
             }
-            ((typeof(&GDGameGameCanvas_buildGameInit)) java_virtual_method(this, "buildGameInit", "buildGameInit(boolean|)", (void*) &GDGameGameCanvas_buildGameInit))(this, false);
-        } JAVA_CATCH(Exception, e) {
-            ({ void* c23_receiver = (void*) (this->base.base.base.logUtil); ((typeof(&LogUtil_put)) java_virtual_method(c23_receiver, "put", "put(String|Any|String|Any|)", (void*) &LogUtil_put))(c23_receiver, this->base.base.base.commonStrings->EXCEPTION, this, "_init", e); });
-        } JAVA_END_TRY;
+            J_S(((typeof(&GDGameGameCanvas_buildGameInit)) java_virtual_method(this, "buildGameInit", "buildGameInit(boolean|)", (void*) &GDGameGameCanvas_buildGameInit))(this, false));
+        } else if (java_catches(&jtry2, "Exception")) { JAVA_CATCH_BEGIN(e, jtry2);
+            J_S(({ void* c23_receiver = (void*) (J_F(this->base.base.base.logUtil)); ((typeof(&LogUtil_put)) java_virtual_method(c23_receiver, "put", "put(String|Any|String|Any|)", (void*) &LogUtil_put))(c23_receiver, J_L(J_F(this->base.base.base.commonStrings)->EXCEPTION), this, "_init", e); }));
+        } else { java_throw_exception(jtry2.exception); } }
 }
 
 
 // throws Exception
 void GDGameGameCanvas_buildGameInit(GDGameGameCanvas* this, bool isProgress) {
-        ((typeof(&AllBinaryGameCanvas_loadResources)) java_virtual_method(this, "loadResources", "loadResources(int|)", (void*) &AllBinaryGameCanvas_loadResources))((void*) this, ({ void* c23_receiver = (void*) (({ void* c23_receiver = (void*) (this->base.gameLayerManager); ((typeof(&AllBinaryGameLayerManager_getGameInfo)) java_virtual_method(c23_receiver, "getGameInfo", "getGameInfo()", (void*) &AllBinaryGameLayerManager_getGameInfo))(c23_receiver); })); ((typeof(&GameInfo_getCurrentLevel)) java_virtual_method(c23_receiver, "getCurrentLevel", "getCurrentLevel()", (void*) &GameInfo_getCurrentLevel))(c23_receiver); }));
-        ProgressCanvas* progressCanvas = ProgressCanvasFactory_getInstance();
+        J_S(((typeof(&AllBinaryGameCanvas_loadResources)) java_virtual_method(this, "loadResources", "loadResources(int|)", (void*) &AllBinaryGameCanvas_loadResources))((void*) this, J_X(({ void* c23_receiver = (void*) (J_X(({ void* c23_receiver = (void*) (J_F(this->base.gameLayerManager)); ((typeof(&AllBinaryGameLayerManager_getGameInfo)) java_virtual_method(c23_receiver, "getGameInfo", "getGameInfo()", (void*) &AllBinaryGameLayerManager_getGameInfo))(c23_receiver); }))); ((typeof(&GameInfo_getCurrentLevel)) java_virtual_method(c23_receiver, "getCurrentLevel", "getCurrentLevel()", (void*) &GameInfo_getCurrentLevel))(c23_receiver); }))));
+        J_VAR(ProgressCanvas*, progressCanvas, J_X(ProgressCanvasFactory_getInstance()));
         int32_t portion = 30;
-        if (isProgress && ((typeof(&RunnableCanvas_isMainCanvas)) java_virtual_method(this, "isMainCanvas", "isMainCanvas()", (void*) &RunnableCanvas_isMainCanvas))((void*) this)) {
-            ({ void* c23_receiver = (void*) (progressCanvas); ((typeof(&ProgressCanvas_start)) java_virtual_method(c23_receiver, "start", "start()", (void*) &ProgressCanvas_start))(c23_receiver); });
-            CommandListener_commandAction(((typeof(&MyCanvas_getCustomCommandListener)) java_virtual_method(this, "getCustomCommandListener", "getCustomCommandListener()", (void*) &MyCanvas_getCustomCommandListener))((void*) this), MyCommandsFactory_getInstance()->SET_DISPLAYABLE, progressCanvas);
+        if (J_X(isProgress && J_X(((typeof(&RunnableCanvas_isMainCanvas)) java_virtual_method(this, "isMainCanvas", "isMainCanvas()", (void*) &RunnableCanvas_isMainCanvas))((void*) this)))) {
+            J_S(({ void* c23_receiver = (void*) (progressCanvas); ((typeof(&ProgressCanvas_start)) java_virtual_method(c23_receiver, "start", "start()", (void*) &ProgressCanvas_start))(c23_receiver); }));
+            J_S(({ auto jo1 = J_X(J_X(((typeof(&MyCanvas_getCustomCommandListener)) java_virtual_method(this, "getCustomCommandListener", "getCustomCommandListener()", (void*) &MyCanvas_getCustomCommandListener))((void*) this))); CommandListener_commandAction(jo1, J_L(J_X(MyCommandsFactory_getInstance())->SET_DISPLAYABLE), progressCanvas); }));
             portion = 4;
         }
-        ({ void* c23_receiver = (void*) (PrimaryPlayerQueueFactory_getInstance()); ((typeof(&PlayerQueue_clear)) java_virtual_method(c23_receiver, "clear", "clear()", (void*) &PlayerQueue_clear))(c23_receiver); });
-        ({ void* c23_receiver = (void*) (SecondaryPlayerQueueFactory_getInstance()); ((typeof(&PlayerQueue_clear)) java_virtual_method(c23_receiver, "clear", "clear()", (void*) &PlayerQueue_clear))(c23_receiver); });
-        ({ void* c23_receiver = (void*) (this->base.gameLayerManager); ((typeof(&AllBinaryLayerManager_cleanup)) java_virtual_method(c23_receiver, "cleanup", "cleanup()", (void*) &AllBinaryLayerManager_cleanup))(c23_receiver); });
-        if (!((typeof(&RunnableCanvas_isRunning)) java_virtual_method(this, "isRunning", "isRunning()", (void*) &RunnableCanvas_isRunning))((void*) this)) {
+        J_S(({ void* c23_receiver = (void*) (J_X(PrimaryPlayerQueueFactory_getInstance())); ((typeof(&PlayerQueue_clear)) java_virtual_method(c23_receiver, "clear", "clear()", (void*) &PlayerQueue_clear))(c23_receiver); }));
+        J_S(({ void* c23_receiver = (void*) (J_X(SecondaryPlayerQueueFactory_getInstance())); ((typeof(&PlayerQueue_clear)) java_virtual_method(c23_receiver, "clear", "clear()", (void*) &PlayerQueue_clear))(c23_receiver); }));
+        J_S(({ void* c23_receiver = (void*) (J_F(this->base.gameLayerManager)); ((typeof(&AllBinaryLayerManager_cleanup)) java_virtual_method(c23_receiver, "cleanup", "cleanup()", (void*) &AllBinaryLayerManager_cleanup))(c23_receiver); }));
+        if (J_X(!J_X(((typeof(&RunnableCanvas_isRunning)) java_virtual_method(this, "isRunning", "isRunning()", (void*) &RunnableCanvas_isRunning))((void*) this)))) {
             return;
         }
-        ({ void* c23_receiver = (void*) (progressCanvas); ((typeof(&ProgressCanvas_addNormalPortion)) java_virtual_method(c23_receiver, "addNormalPortion", "addNormalPortion(int|String|)", (void*) &ProgressCanvas_addNormalPortion))(c23_receiver, this->portion, "Building Game Level"); });
-        ({ void* c23_receiver = (void*) (progressCanvas); ((typeof(&ProgressCanvas_addNormalPortion)) java_virtual_method(c23_receiver, "addNormalPortion", "addNormalPortion(int|String|)", (void*) &ProgressCanvas_addNormalPortion))(c23_receiver, this->portion, "Set Background"); });
-        if (!((typeof(&RunnableCanvas_isRunning)) java_virtual_method(this, "isRunning", "isRunning()", (void*) &RunnableCanvas_isRunning))((void*) this)) {
+        J_S(({ void* c23_receiver = (void*) (progressCanvas); ((typeof(&ProgressCanvas_addNormalPortion)) java_virtual_method(c23_receiver, "addNormalPortion", "addNormalPortion(int|String|)", (void*) &ProgressCanvas_addNormalPortion))(c23_receiver, 4, "Building Game Level"); }));
+        J_S(({ void* c23_receiver = (void*) (progressCanvas); ((typeof(&ProgressCanvas_addNormalPortion)) java_virtual_method(c23_receiver, "addNormalPortion", "addNormalPortion(int|String|)", (void*) &ProgressCanvas_addNormalPortion))(c23_receiver, 4, "Set Background"); }));
+        if (J_X(!J_X(((typeof(&RunnableCanvas_isRunning)) java_virtual_method(this, "isRunning", "isRunning()", (void*) &RunnableCanvas_isRunning))((void*) this)))) {
             return;
         }
-        ({ void* c23_receiver = (void*) (this->base.gameLayerManager); ((typeof(&AllBinaryLayerManager_append)) java_virtual_method(c23_receiver, "append", "append(AllBinaryLayer|)", (void*) &AllBinaryLayerManager_append))(c23_receiver, PlayerGameInputGameLayer_new(0)); });
-        ({ void* c23_receiver = (void*) (progressCanvas); ((typeof(&ProgressCanvas_addNormalPortion)) java_virtual_method(c23_receiver, "addNormalPortion", "addNormalPortion(int|String|)", (void*) &ProgressCanvas_addNormalPortion))(c23_receiver, this->portion, "Ending Custom Build"); });
-        if (({ void* c23_receiver = (void*) (({ void* c23_receiver = (void*) (this->base.gameLayerManager); ((typeof(&AllBinaryGameLayerManager_getGameInfo)) java_virtual_method(c23_receiver, "getGameInfo", "getGameInfo()", (void*) &AllBinaryGameLayerManager_getGameInfo))(c23_receiver); })); ((typeof(&GameInfo_getGameType)) java_virtual_method(c23_receiver, "getGameType", "getGameType()", (void*) &GameInfo_getGameType))(c23_receiver); }) != GameTypeFactory_getInstance()->BOT) {
+        J_S(({ auto jo2 = J_X(J_F(this->base.gameLayerManager)); ({ void* c23_receiver = (void*) (jo2); ((typeof(&AllBinaryLayerManager_append)) java_virtual_method(c23_receiver, "append", "append(AllBinaryLayer|)", (void*) &AllBinaryLayerManager_append))(c23_receiver, J_X(PlayerGameInputGameLayer_new(0))); }); }));
+        J_S(({ void* c23_receiver = (void*) (progressCanvas); ((typeof(&ProgressCanvas_addNormalPortion)) java_virtual_method(c23_receiver, "addNormalPortion", "addNormalPortion(int|String|)", (void*) &ProgressCanvas_addNormalPortion))(c23_receiver, 4, "Ending Custom Build"); }));
+        if (J_X(J_X(({ void* c23_receiver = (void*) (J_X(({ void* c23_receiver = (void*) (J_F(this->base.gameLayerManager)); ((typeof(&AllBinaryGameLayerManager_getGameInfo)) java_virtual_method(c23_receiver, "getGameInfo", "getGameInfo()", (void*) &AllBinaryGameLayerManager_getGameInfo))(c23_receiver); }))); ((typeof(&GameInfo_getGameType)) java_virtual_method(c23_receiver, "getGameType", "getGameType()", (void*) &GameInfo_getGameType))(c23_receiver); })) != J_L(J_X(GameTypeFactory_getInstance())->BOT))) {
         }
-        AllBinaryGameCanvas_buildGame((&this->base), this->portion);
-        IntermissionInterface_setEnabled(((typeof(&AllBinaryGameCanvas_getStartIntermissionInterface)) java_virtual_method(this, "getStartIntermissionInterface", "getStartIntermissionInterface()", (void*) &AllBinaryGameCanvas_getStartIntermissionInterface))((void*) this), true);
-        IntermissionInterface_setEnabled(((typeof(&AllBinaryGameCanvas_getEndLevelIntermissionInterface)) java_virtual_method(this, "getEndLevelIntermissionInterface", "getEndLevelIntermissionInterface()", (void*) &AllBinaryGameCanvas_getEndLevelIntermissionInterface))((void*) this), false);
-        ((typeof(&GDGameGameCanvas_setGameState)) java_virtual_method(this, "setGameState", "setGameState(GameState|)", (void*) &GDGameGameCanvas_setGameState))(this, this->base.gameStateFactory->PLAYING_GAME_STATE);
+        J_S(AllBinaryGameCanvas_buildGame((&this->base), 4));
+        J_S(IntermissionInterface_setEnabled(J_X(((typeof(&AllBinaryGameCanvas_getStartIntermissionInterface)) java_virtual_method(this, "getStartIntermissionInterface", "getStartIntermissionInterface()", (void*) &AllBinaryGameCanvas_getStartIntermissionInterface))((void*) this)), true));
+        J_S(IntermissionInterface_setEnabled(J_X(((typeof(&AllBinaryGameCanvas_getEndLevelIntermissionInterface)) java_virtual_method(this, "getEndLevelIntermissionInterface", "getEndLevelIntermissionInterface()", (void*) &AllBinaryGameCanvas_getEndLevelIntermissionInterface))((void*) this)), false));
+        J_S(((typeof(&GDGameGameCanvas_setGameState)) java_virtual_method(this, "setGameState", "setGameState(GameState|)", (void*) &GDGameGameCanvas_setGameState))(this, J_L(J_F(this->base.gameStateFactory)->PLAYING_GAME_STATE)));
 }
 
 
 // throws Exception
 void GDGameGameCanvas_setGameState(GDGameGameCanvas* this, GameState* gameState) {
-        AllBinaryGameCanvas_setGameState((&this->base), gameState);
-        IntermissionFactory* intermissionFactory = IntermissionFactory_getInstance();
-        if (((typeof(&AllBinaryGameCanvas_getGameState)) java_virtual_method(this, "getGameState", "getGameState()", (void*) &AllBinaryGameCanvas_getGameState))((void*) this) == this->base.gameStateFactory->PLAYING_GAME_STATE) {
-            ((typeof(&AllBinaryGameCanvas_setMainStateProcessor)) java_virtual_method(this, "setMainStateProcessor", "setMainStateProcessor(Processor|)", (void*) &AllBinaryGameCanvas_setMainStateProcessor))((void*) this, ((typeof(&AllBinaryGameCanvas_getProcessGameProcessor)) java_virtual_method(this, "getProcessGameProcessor", "getProcessGameProcessor()", (void*) &AllBinaryGameCanvas_getProcessGameProcessor))((void*) this));
-        } else if (((typeof(&AllBinaryGameCanvas_getGameState)) java_virtual_method(this, "getGameState", "getGameState()", (void*) &AllBinaryGameCanvas_getGameState))((void*) this) == intermissionFactory->WAIT_LEVEL_INTERMISSION_GAME_STATE || ((typeof(&AllBinaryGameCanvas_getGameState)) java_virtual_method(this, "getGameState", "getGameState()", (void*) &AllBinaryGameCanvas_getGameState))((void*) this) == intermissionFactory->SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE || ((typeof(&AllBinaryGameCanvas_getGameState)) java_virtual_method(this, "getGameState", "getGameState()", (void*) &AllBinaryGameCanvas_getGameState))((void*) this) == intermissionFactory->SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE) {
+        J_S(AllBinaryGameCanvas_setGameState((&this->base), gameState));
+        J_VAR(IntermissionFactory*, intermissionFactory, J_X(IntermissionFactory_getInstance()));
+        if (J_X(J_X(((typeof(&AllBinaryGameCanvas_getGameState)) java_virtual_method(this, "getGameState", "getGameState()", (void*) &AllBinaryGameCanvas_getGameState))((void*) this)) == J_L(J_F(this->base.gameStateFactory)->PLAYING_GAME_STATE))) {
+            J_S(((typeof(&AllBinaryGameCanvas_setMainStateProcessor)) java_virtual_method(this, "setMainStateProcessor", "setMainStateProcessor(Processor|)", (void*) &AllBinaryGameCanvas_setMainStateProcessor))((void*) this, J_X(((typeof(&AllBinaryGameCanvas_getProcessGameProcessor)) java_virtual_method(this, "getProcessGameProcessor", "getProcessGameProcessor()", (void*) &AllBinaryGameCanvas_getProcessGameProcessor))((void*) this))));
+        } else if (J_X(J_X(J_X(J_X(((typeof(&AllBinaryGameCanvas_getGameState)) java_virtual_method(this, "getGameState", "getGameState()", (void*) &AllBinaryGameCanvas_getGameState))((void*) this)) == J_F(intermissionFactory->WAIT_LEVEL_INTERMISSION_GAME_STATE)) || J_X(J_X(((typeof(&AllBinaryGameCanvas_getGameState)) java_virtual_method(this, "getGameState", "getGameState()", (void*) &AllBinaryGameCanvas_getGameState))((void*) this)) == J_F(intermissionFactory->SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE))) || J_X(J_X(((typeof(&AllBinaryGameCanvas_getGameState)) java_virtual_method(this, "getGameState", "getGameState()", (void*) &AllBinaryGameCanvas_getGameState))((void*) this)) == J_F(intermissionFactory->SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE)))) {
         } else {
-            ((typeof(&AllBinaryGameCanvas_setMainStateProcessor)) java_virtual_method(this, "setMainStateProcessor", "setMainStateProcessor(Processor|)", (void*) &AllBinaryGameCanvas_setMainStateProcessor))((void*) this, ((typeof(&AllBinaryGameCanvas_getProcessGameProcessor)) java_virtual_method(this, "getProcessGameProcessor", "getProcessGameProcessor()", (void*) &AllBinaryGameCanvas_getProcessGameProcessor))((void*) this));
+            J_S(((typeof(&AllBinaryGameCanvas_setMainStateProcessor)) java_virtual_method(this, "setMainStateProcessor", "setMainStateProcessor(Processor|)", (void*) &AllBinaryGameCanvas_setMainStateProcessor))((void*) this, J_X(((typeof(&AllBinaryGameCanvas_getProcessGameProcessor)) java_virtual_method(this, "getProcessGameProcessor", "getProcessGameProcessor()", (void*) &AllBinaryGameCanvas_getProcessGameProcessor))((void*) this))));
         }
 }
 
 
 void GDGameGameCanvas_draw(GDGameGameCanvas* this, Graphics* graphics) {
-        ((typeof(&AllBinaryGameCanvas_clear)) java_virtual_method(this, "clear", "clear(Graphics|)", (void*) &AllBinaryGameCanvas_clear))((void*) this, graphics);
-        ({ void* c23_receiver = (void*) (this->base.basicSetColorUtil); ((typeof(&BasicColorSetUtil_setBasicColorP)) java_virtual_method(c23_receiver, "setBasicColorP", "setBasicColorP(Graphics|BasicColor|)", (void*) &BasicColorSetUtil_setBasicColorP))(c23_receiver, graphics, ({ void* c23_receiver = (void*) (this->base.gameLayerManager); ((typeof(&AllBinaryGameLayerManager_getForegroundBasicColor)) java_virtual_method(c23_receiver, "getForegroundBasicColor", "getForegroundBasicColor()", (void*) &AllBinaryGameLayerManager_getForegroundBasicColor))(c23_receiver); })); });
-        ({ void* c23_receiver = (void*) (this->base.gameLayerManager); ((typeof(&LayerManager_paint)) java_virtual_method(c23_receiver, "paint", "paint(Graphics|int|int|)", (void*) &LayerManager_paint))(c23_receiver, graphics, 0, 0); });
-        ({ void* c23_receiver = (void*) (this->base.nonBotPaintable); ((typeof(&Paintable_paint)) java_virtual_method(c23_receiver, "paint", "paint(Graphics|)", (void*) &Paintable_paint))(c23_receiver, graphics); });
-        ({ void* c23_receiver = (void*) (this->base.gameSpecificPaintable); ((typeof(&Paintable_paint)) java_virtual_method(c23_receiver, "paint", "paint(Graphics|)", (void*) &Paintable_paint))(c23_receiver, graphics); });
-        ({ void* c23_receiver = (void*) (this->gamePerformanceInitUpdatePaintable); ((typeof(&GamePerformanceInitUpdatePaintable_paint)) java_virtual_method(c23_receiver, "paint", "paint(Graphics|)", (void*) &GamePerformanceInitUpdatePaintable_paint))(c23_receiver, graphics); });
-        ({ void* c23_receiver = (void*) (this->base.touchPaintable); ((typeof(&Paintable_paint)) java_virtual_method(c23_receiver, "paint", "paint(Graphics|)", (void*) &Paintable_paint))(c23_receiver, graphics); });
-        ({ void* c23_receiver = (void*) (this->base.screenCapture); ((typeof(&ScreenCapture_saveFrame)) java_virtual_method(c23_receiver, "saveFrame", "saveFrame()", (void*) &ScreenCapture_saveFrame))(c23_receiver); });
-        int32_t halfHeight = ({ void* c23_receiver = (void*) (GameTickDisplayInfoSingleton_getInstance()); ((typeof(&GameTickDisplayInfoSingleton_getLastHalfHeight)) java_virtual_method(c23_receiver, "getLastHalfHeight", "getLastHalfHeight()", (void*) &GameTickDisplayInfoSingleton_getLastHalfHeight))(c23_receiver); });
-        ({ void* c23_receiver = (void*) (graphics); ((typeof(&Graphics_drawString)) java_virtual_method(c23_receiver, "drawString", "drawString(String|int|int|int|)", (void*) &Graphics_drawString))(c23_receiver, java_string_of(this->gyroOrientationSensor), 0, halfHeight + 30 + 60, 0); });
-        ({ void* c23_receiver = (void*) (graphics); ((typeof(&Graphics_drawString)) java_virtual_method(c23_receiver, "drawString", "drawString(String|int|int|int|)", (void*) &Graphics_drawString))(c23_receiver, java_string_of(this->accelerometerOrientationSensor), 0, halfHeight + 30 + 75, 0); });
-        ({ void* c23_receiver = (void*) (((typeof(&AllBinaryGameCanvas_getTouchPaintableP)) java_virtual_method(this, "getTouchPaintableP", "getTouchPaintableP()", (void*) &AllBinaryGameCanvas_getTouchPaintableP))((void*) this)); ((typeof(&Paintable_paint)) java_virtual_method(c23_receiver, "paint", "paint(Graphics|)", (void*) &Paintable_paint))(c23_receiver, graphics); });
+        J_S(((typeof(&AllBinaryGameCanvas_clear)) java_virtual_method(this, "clear", "clear(Graphics|)", (void*) &AllBinaryGameCanvas_clear))((void*) this, graphics));
+        J_S(({ auto jo1 = J_X(J_F(this->base.basicSetColorUtil)); ({ void* c23_receiver = (void*) (jo1); ((typeof(&BasicColorSetUtil_setBasicColorP)) java_virtual_method(c23_receiver, "setBasicColorP", "setBasicColorP(Graphics|BasicColor|)", (void*) &BasicColorSetUtil_setBasicColorP))(c23_receiver, graphics, J_X(({ void* c23_receiver = (void*) (J_F(this->base.gameLayerManager)); ((typeof(&AllBinaryGameLayerManager_getForegroundBasicColor)) java_virtual_method(c23_receiver, "getForegroundBasicColor", "getForegroundBasicColor()", (void*) &AllBinaryGameLayerManager_getForegroundBasicColor))(c23_receiver); }))); }); }));
+        J_S(({ void* c23_receiver = (void*) (J_F(this->base.gameLayerManager)); ((typeof(&LayerManager_paint)) java_virtual_method(c23_receiver, "paint", "paint(Graphics|int|int|)", (void*) &LayerManager_paint))(c23_receiver, graphics, 0, 0); }));
+        J_S(({ void* c23_receiver = (void*) (J_F(this->base.nonBotPaintable)); ((typeof(&Paintable_paint)) java_virtual_method(c23_receiver, "paint", "paint(Graphics|)", (void*) &Paintable_paint))(c23_receiver, graphics); }));
+        J_S(({ void* c23_receiver = (void*) (J_F(this->base.gameSpecificPaintable)); ((typeof(&Paintable_paint)) java_virtual_method(c23_receiver, "paint", "paint(Graphics|)", (void*) &Paintable_paint))(c23_receiver, graphics); }));
+        J_S(({ void* c23_receiver = (void*) (J_F(this->gamePerformanceInitUpdatePaintable)); ((typeof(&GamePerformanceInitUpdatePaintable_paint)) java_virtual_method(c23_receiver, "paint", "paint(Graphics|)", (void*) &GamePerformanceInitUpdatePaintable_paint))(c23_receiver, graphics); }));
+        J_S(({ void* c23_receiver = (void*) (J_F(this->base.touchPaintable)); ((typeof(&Paintable_paint)) java_virtual_method(c23_receiver, "paint", "paint(Graphics|)", (void*) &Paintable_paint))(c23_receiver, graphics); }));
+        J_S(({ void* c23_receiver = (void*) (J_F(this->base.screenCapture)); ((typeof(&ScreenCapture_saveFrame)) java_virtual_method(c23_receiver, "saveFrame", "saveFrame()", (void*) &ScreenCapture_saveFrame))(c23_receiver); }));
+        int32_t halfHeight = J_X(J_X(({ void* c23_receiver = (void*) (J_X(GameTickDisplayInfoSingleton_getInstance())); ((typeof(&GameTickDisplayInfoSingleton_getLastHalfHeight)) java_virtual_method(c23_receiver, "getLastHalfHeight", "getLastHalfHeight()", (void*) &GameTickDisplayInfoSingleton_getLastHalfHeight))(c23_receiver); })));
+        J_S(({ void* c23_receiver = (void*) (graphics); ((typeof(&Graphics_drawString)) java_virtual_method(c23_receiver, "drawString", "drawString(String|int|int|int|)", (void*) &Graphics_drawString))(c23_receiver, J_X(java_to_string(J_F(this->gyroOrientationSensor))), 0, halfHeight + 30 + 60, 0); }));
+        J_S(({ void* c23_receiver = (void*) (graphics); ((typeof(&Graphics_drawString)) java_virtual_method(c23_receiver, "drawString", "drawString(String|int|int|int|)", (void*) &Graphics_drawString))(c23_receiver, J_X(java_to_string(J_F(this->accelerometerOrientationSensor))), 0, halfHeight + 30 + 75, 0); }));
+        J_S(({ void* c23_receiver = (void*) (J_X(((typeof(&AllBinaryGameCanvas_getTouchPaintableP)) java_virtual_method(this, "getTouchPaintableP", "getTouchPaintableP()", (void*) &AllBinaryGameCanvas_getTouchPaintableP))((void*) this))); ((typeof(&Paintable_paint)) java_virtual_method(c23_receiver, "paint", "paint(Graphics|)", (void*) &Paintable_paint))(c23_receiver, graphics); }));
 }
 
 
 // throws Exception
 void GDGameGameCanvas_processGame(GDGameGameCanvas* this) {
-        if (({ void* c23_receiver = (void*) (this->playerTimeDelayHelper); ((typeof(&TimeDelayHelper_isTimeTNT)) java_virtual_method(c23_receiver, "isTimeTNT", "isTimeTNT()", (void*) &TimeDelayHelper_isTimeTNT))(c23_receiver); })) {
-            if (({ void* c23_receiver = (void*) (this->features); ((typeof(&Features_isFeature)) java_virtual_method(c23_receiver, "isFeature", "isFeature(Feature|)", (void*) &Features_isFeature))(c23_receiver, this->soundGameFeature); })) {
+        if (J_X(({ void* c23_receiver = (void*) (J_F(this->playerTimeDelayHelper)); ((typeof(&TimeDelayHelper_isTimeTNT)) java_virtual_method(c23_receiver, "isTimeTNT", "isTimeTNT()", (void*) &TimeDelayHelper_isTimeTNT))(c23_receiver); }))) {
+            if (J_X(({ void* c23_receiver = (void*) (J_F(this->features)); ((typeof(&Features_isFeature)) java_virtual_method(c23_receiver, "isFeature", "isFeature(Feature|)", (void*) &Features_isFeature))(c23_receiver, J_F(this->soundGameFeature)); }))) {
             }
         }
-        AllBinaryGameCanvas_processGame((&this->base));
-        ({ void* c23_receiver = (void*) (this->gamePerformanceInitUpdatePaintable); ((typeof(&GamePerformanceInitUpdatePaintable_update)) java_virtual_method(c23_receiver, "update", "update()", (void*) &GamePerformanceInitUpdatePaintable_update))(c23_receiver); });
+        J_S(AllBinaryGameCanvas_processGame((&this->base)));
+        J_S(({ void* c23_receiver = (void*) (J_F(this->gamePerformanceInitUpdatePaintable)); ((typeof(&GamePerformanceInitUpdatePaintable_update)) java_virtual_method(c23_receiver, "update", "update()", (void*) &GamePerformanceInitUpdatePaintable_update))(c23_receiver); }));
 }
 
+
+JAVA_REFS_OF(GDStartIntermissionPaintable, &StartIntermissionPaintable_refs, -1);
 
         
 
+static void GDStartIntermissionPaintable_staticInitBody(void) {
+    StartIntermissionPaintable_staticInit();
+}
+
 void GDStartIntermissionPaintable_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.game.canvas.GDGameGameCanvas$1GDStartIntermissionPaintable", GDStartIntermissionPaintable_staticInitBody);
 }
 
 void GDStartIntermissionPaintable_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("GDStartIntermissionPaintable", "StartIntermissionPaintable");
+    java_register_class_name("GDStartIntermissionPaintable", "org.allbinary.game.canvas.GDGameGameCanvas$1GDStartIntermissionPaintable");
+    registered = true;
 }
         
 
         void GDStartIntermissionPaintable_init(GDStartIntermissionPaintable* this, AllBinaryGameCanvas* combatGameCanvas) {
     GDStartIntermissionPaintable_register();
     GDStartIntermissionPaintable_staticInit();
-                StartIntermissionPaintable_init(&this->base, combatGameCanvas, ((const char**) java_array_from(sizeof(const char*), sizeof((const char*[]){ StringUtil_getInstance()->EMPTY_STRING }) / sizeof(const char*), (const char*[]){ StringUtil_getInstance()->EMPTY_STRING })), BasicColorFactory_getInstance()->RED, Font_getDefaultFont());
-                this->base.lineYOffsetArray = ((int32_t*) java_array_from(sizeof(int32_t), sizeof((int32_t[]){ 0 }) / sizeof(int32_t), (int32_t[]){ 0 }));
+                J_S(({ auto jo1 = J_X(J_X(((const char**) JAVA_ARRAY_FROM(const char*, 1, (const char*[]){ J_L(J_X(StringUtil_getInstance())->EMPTY_STRING) })))); auto jo2 = J_X(J_L(J_X(BasicColorFactory_getInstance())->RED)); StartIntermissionPaintable_init(&this->base, combatGameCanvas, jo1, jo2, J_X(Font_getDefaultFont())); }));
+                J_S(J_SET(this->base.lineYOffsetArray, J_X(((int32_t*) JAVA_ARRAY_FROM(int32_t, 1, (int32_t[]){ 0 })))));
         }
 
         GDStartIntermissionPaintable* GDStartIntermissionPaintable_new(AllBinaryGameCanvas* combatGameCanvas) {
-            GDStartIntermissionPaintable* this = java_object_alloc(sizeof(GDStartIntermissionPaintable), "GDStartIntermissionPaintable");
+            GDStartIntermissionPaintable* this = JAVA_NEW(GDStartIntermissionPaintable);
             GDStartIntermissionPaintable_init(this, combatGameCanvas);
             return this;
         }

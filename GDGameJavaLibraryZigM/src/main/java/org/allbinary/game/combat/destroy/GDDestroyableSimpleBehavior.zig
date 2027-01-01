@@ -14,7 +14,8 @@
 // package org.allbinary.game.combat.destroy
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -28,7 +29,7 @@ pub const GDDestroyableSimpleBehavior = struct {
     logUtil: ?*LogUtil = null,
 
     fn initFields(this: *Self) void {
-        this.logUtil = Inheritance.upcast(?*LogUtil, LogUtil.getInstance());
+        JavaRc.store(&this.logUtil, Inheritance.upcast(?*LogUtil, (Inheritance.jx(LogUtil.getInstance()) orelse return)));
     }
     
 
@@ -36,20 +37,21 @@ pub const GDDestroyableSimpleBehavior = struct {
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit1(ownerLayer);
         return this;
     }
 
     pub fn jinit1(this: *Self, ownerLayer: ?*CollidableCompositeLayer) void {
         _ = &this;
-        Inheritance.construct(&this.base, "create1", .{ ownerLayer });
-        this.initFields();
+        Inheritance.construct(&this.base, "create1", .{ ownerLayer }); if (Inheritance.thrown()) return;
+        this.initFields(); if (Inheritance.thrown()) return;
         Inheritance.bindOverrides(this);
     }
     
 
     pub fn setDestroyed(self: *Self, destroyed: bool) void {
-        _ = Inheritance.callSuper(&self.base, "setDestroyed", .{ destroyed });
+        _ = self.base.setDestroyed(destroyed);
     }
 };
 

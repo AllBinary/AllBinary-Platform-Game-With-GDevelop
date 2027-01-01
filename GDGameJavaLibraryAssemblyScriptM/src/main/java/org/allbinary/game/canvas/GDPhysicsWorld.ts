@@ -49,7 +49,7 @@
 
     jfields_GDPhysicsWorld(): void {
     this.pool = new GDPhysicsPool().jinit_GDPhysicsPool_0();
-    this.world = new World().jinit_World_2(new Vec2().jinit_Vec2_2(0, (<f32>9.8)), this.pool);
+    this.world = World.withPool(Vec2.of(0, (<f32>9.8)), this.pool);
     this.fixed = this.world!.createBody(new BodyDef().jinit_BodyDef_0());
     this.bodies = new IdentityHashMap().jinit_IdentityHashMap_0();
     this.contactQueries = new JArrayList().jinit_JArrayList_0();
@@ -92,7 +92,7 @@
 
     gravity(x: f64, y: f64): void {
         if (JThrowable.pending !== null) return;
-        this.world!.setGravity(new Vec2().jinit_Vec2_2((<f32>(x)), (<f32>(y)))); if (JThrowable.pending !== null) return;
+        this.world!.setGravity(Vec2.of((<f32>(x)), (<f32>(y)))); if (JThrowable.pending !== null) return;
         const jiterable_1 = this.bodies!.values(); if (JThrowable.pending !== null) return;
         const jiterator_1 = jiterable_1!.iterator()!;
         while (jiterator_1.hasNext()) {
@@ -129,7 +129,7 @@
         this.cameraTargets!.clear(); if (JThrowable.pending !== null) return;
         if (this.frame == 0) {
             this.scale = (scale > 0.0 ? (<f32>(scale)) : 100);
-            this.world!.setGravity(new Vec2().jinit_Vec2_2((<f32>(gravityX)), (<f32>(gravityY)))); if (JThrowable.pending !== null) return;
+            this.world!.setGravity(Vec2.of((<f32>(gravityX)), (<f32>(gravityY)))); if (JThrowable.pending !== null) return;
             this.world!.setAutoClearForces(false); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         this.frame++;
@@ -189,7 +189,7 @@
     anchor(anyType: string | null, point: string | null, x: f64, y: f64): void {
         if (JThrowable.pending !== null) return;
         if (this.frame == 1) {
-            jnp(this.templates!.get(anyType)).anchors!.put(point, new Vec2().jinit_Vec2_2((<f32>(x)), (<f32>(y)))); if (JThrowable.pending !== null) return;
+            jnp(this.templates!.get(anyType)).anchors!.put(point, Vec2.of((<f32>(x)), (<f32>(y)))); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
@@ -208,15 +208,15 @@
             return (<f64>((horizontal ? anyType!.CenterX() : anyType!.CenterY())));
         } if (JThrowable.pending !== null) return 0.0;
         let point: Vec2 | null = entry!.config!.anchors!.get(name); if (JThrowable.pending !== null) return 0.0;
-        let local: Vec2 | null = this.point(point!.x * JMath.abs(anyType!.scaleX) - (<f64>(anyType!.width)) * 0.5, point!.y * JMath.abs(anyType!.scaleY) - (<f64>(anyType!.height)) * 0.5); if (JThrowable.pending !== null) return 0.0;
+        let local: Vec2 | null = this.point((<f64>(point!.x * JMath.abs(anyType!.scaleX))) - (<f64>(anyType!.width)) * 0.5, (<f64>(point!.y * JMath.abs(anyType!.scaleY))) - (<f64>(anyType!.height)) * 0.5); if (JThrowable.pending !== null) return 0.0;
         let worldPoint: Vec2 | null = entry!.body!.getWorldPoint(local); if (JThrowable.pending !== null) return 0.0;
-        return this.scale * ((horizontal ? worldPoint!.x : worldPoint!.y));
+        return (<f64>(this.scale * ((horizontal ? worldPoint!.x : worldPoint!.y))));
     }
     
 
     point(x: f64, y: f64): Vec2 | null {
         if (JThrowable.pending !== null) return null;
-        return new Vec2().jinit_Vec2_2((<f32>((x / (<f64>(this.scale))))), (<f32>((y / (<f64>(this.scale))))));
+        return Vec2.of((<f32>((x / (<f64>(this.scale))))), (<f32>((y / (<f64>(this.scale))))));
     }
     
 
@@ -243,13 +243,13 @@
             let circle: CircleShape | null = new CircleShape().jinit_CircleShape_0(); if (JThrowable.pending !== null) return null;
             circle!.m_p!.set(this.point(config!.offsetX, config!.offsetY)); if (JThrowable.pending !== null) return null;
             let radius: f64 = (config!.width > 0 ? config!.width : (<f64>((anyType!.width + anyType!.height))) * 0.25);
-            { const jo = circle; const jt = (<f32>((JMath.max(0.1, radius) / this.scale))); if (JThrowable.pending !== null) return null; jo!.m_radius = jt; }; if (JThrowable.pending !== null) return null;
+            { const jo = circle; const jt = (<f32>((JMath.max(0.1, radius) / (<f64>(this.scale))))); if (JThrowable.pending !== null) return null; jo!.m_radius = jt; }; if (JThrowable.pending !== null) return null;
             config!.fixture!.shape = circle;
         } else {
             let rectangle: PolygonShape | null = new PolygonShape().jinit_PolygonShape_0(); if (JThrowable.pending !== null) return null;
             let w: f64 = (config!.width > 0 ? config!.width : anyType!.width);
             let h: f64 = (config!.height > 0 ? config!.height : anyType!.height);
-            rectangle!.setAsBox((<f32>((JMath.max(0.1, w) * 0.5 / this.scale))), (<f32>((JMath.max(0.1, h) * 0.5 / this.scale))), this.point(config!.offsetX, config!.offsetY), 0); if (JThrowable.pending !== null) return null;
+            rectangle!.setAsOrientedBox((<f32>((JMath.max(0.1, w) * 0.5 / (<f64>(this.scale))))), (<f32>((JMath.max(0.1, h) * 0.5 / (<f64>(this.scale))))), this.point(config!.offsetX, config!.offsetY), 0); if (JThrowable.pending !== null) return null;
             config!.fixture!.shape = rectangle;
         } if (JThrowable.pending !== null) return null;
         body!.createFixture(config!.fixture); if (JThrowable.pending !== null) return null;
@@ -293,7 +293,7 @@
         gear!.joint2 = second;
         { const jo = gear; const jt = first!.getBodyB(); if (JThrowable.pending !== null) return 0; jo!.bodyA = jt; }; if (JThrowable.pending !== null) return 0;
         { const jo = gear; const jt = second!.getBodyB(); if (JThrowable.pending !== null) return 0; jo!.bodyB = jt; }; if (JThrowable.pending !== null) return 0;
-        { const jo = gear; const jt = (JString.isEmpty0(jsnp(data!.p(4))) ? 1 : (<f32>(data!.n(4)))); if (JThrowable.pending !== null) return 0; jo!.ratio = jt; }; if (JThrowable.pending !== null) return 0;
+        { const jo = gear; const jt = (JString.length0(jsnp(data!.p(4))) == 0 ? 1 : (<f32>(data!.n(4)))); if (JThrowable.pending !== null) return 0; jo!.ratio = jt; }; if (JThrowable.pending !== null) return 0;
         { const jo = gear; const jt = GDPhysicsJoints.enabled(data!.p(5)); if (JThrowable.pending !== null) return 0; jo!.collideConnected = jt; }; if (JThrowable.pending !== null) return 0;
         return this.add(this.world!.createJoint(gear));
     }
@@ -313,7 +313,7 @@
 
     changeGravityY(data: GDInstruction | null): void {
         if (JThrowable.pending !== null) return;
-        this.gravity(jnp(this.world!.getGravity()).x, data!.speedValue(jnp(this.world!.getGravity()).y, 2)); if (JThrowable.pending !== null) return;
+        this.gravity(jnp<Vec2 | null>(this.world!.getGravity()).x, data!.speedValue(jnp<Vec2 | null>(this.world!.getGravity()).y, 2)); if (JThrowable.pending !== null) return;
     }
     
 
@@ -322,22 +322,25 @@
         let joint: Joint | null = changetype<Joint | null>(this.joints!.get(jbox(id))); if (JThrowable.pending !== null) return 0.0;
         if (this.drives!.containsKey(joint)) { if (JThrowable.pending !== null) return 0.0;
             let drive: Drive | null = changetype<Drive | null>(this.drives!.get(joint)); if (JThrowable.pending !== null) return 0.0;
-            switch (property) {
-                case "MotorJointOffsetX":
-                    return drive!.offset!.x * this.scale;
-                case "MotorJointOffsetY":
-                    return drive!.offset!.y * this.scale;
-                case "MotorJointAngularOffset":
-                    return JMath.toDegrees(drive!.angle);
-                case "MotorJointMaxForce":
-                    return drive!.force;
-                case "MotorJointMaxTorque":
-                    return drive!.torque;
-                case "MotorJointCorrectionFactor":
-                    return drive!.correction;
-                default:
-                    return 0.0;
+            if (JString.equals1("MotorJointOffsetX", property)) { if (JThrowable.pending !== null) return 0.0;
+                return drive!.offset!.x * this.scale;
             } if (JThrowable.pending !== null) return 0.0;
+            if (JString.equals1("MotorJointOffsetY", property)) { if (JThrowable.pending !== null) return 0.0;
+                return drive!.offset!.y * this.scale;
+            } if (JThrowable.pending !== null) return 0.0;
+            if (JString.equals1("MotorJointAngularOffset", property)) { if (JThrowable.pending !== null) return 0.0;
+                return JMath.toDegrees(drive!.angle);
+            } if (JThrowable.pending !== null) return 0.0;
+            if (JString.equals1("MotorJointMaxForce", property)) { if (JThrowable.pending !== null) return 0.0;
+                return drive!.force;
+            } if (JThrowable.pending !== null) return 0.0;
+            if (JString.equals1("MotorJointMaxTorque", property)) { if (JThrowable.pending !== null) return 0.0;
+                return drive!.torque;
+            } if (JThrowable.pending !== null) return 0.0;
+            if (JString.equals1("MotorJointCorrectionFactor", property)) { if (JThrowable.pending !== null) return 0.0;
+                return drive!.correction;
+            } if (JThrowable.pending !== null) return 0.0;
+            return 0.0;
         } if (JThrowable.pending !== null) return 0.0;
         return GDPhysicsJointSettings.read(this.joints, joint, property, this.scale, this.inverseStep);
     }
@@ -351,8 +354,8 @@
         } if (JThrowable.pending !== null) return;
         let joint: Joint | null = changetype<Joint | null>(this.joints!.get(jbox(id))); if (JThrowable.pending !== null) return;
         let property: string | null = JString.substring1(type, JString.length0("Physics2::")); if (JThrowable.pending !== null) return;
-        jnp(joint!.getBodyA()).setAwake(true); if (JThrowable.pending !== null) return;
-        jnp(joint!.getBodyB()).setAwake(true); if (JThrowable.pending !== null) return;
+        jnp<Body | null>(joint!.getBodyA()).setAwake(true); if (JThrowable.pending !== null) return;
+        jnp<Body | null>(joint!.getBodyB()).setAwake(true); if (JThrowable.pending !== null) return;
         if (JString.startsWith1(property, "Enable")) { if (JThrowable.pending !== null) return;
             let enabled: bool = GDPhysicsJoints.enabled(data!.p(3)); if (JThrowable.pending !== null) return;
             if ((joint instanceof RevoluteJoint)) {
@@ -385,7 +388,7 @@
         } else { if (JThrowable.pending !== null) return; if (this.drives!.containsKey(joint)) { if (JThrowable.pending !== null) return;
             let drive: Drive | null = changetype<Drive | null>(this.drives!.get(joint)); if (JThrowable.pending !== null) return;
             if (JString.equals1(property, "MotorJointOffset")) { if (JThrowable.pending !== null) return;
-                drive!.offset!.set((<f32>(data!.n(3))) / this.scale, (<f32>(data!.n(4))) / this.scale); if (JThrowable.pending !== null) return;
+                drive!.offset!.setXY((<f32>(data!.n(3))) / this.scale, (<f32>(data!.n(4))) / this.scale); if (JThrowable.pending !== null) return;
             } else { if (JThrowable.pending !== null) return;
                 let value: f32 = (<f32>(data!.speedValue(this.jointValue(property, id), 3))); if (JThrowable.pending !== null) return;
                 if (JString.equals1(property, "MotorJointMaxForce") && value >= (<f32>0.0)) { if (JThrowable.pending !== null) return;
@@ -408,7 +411,7 @@
         if (JThrowable.pending !== null) return 0;
         let id: i32 = ++this.sequence;
         this.joints!.put(jbox(id), joint); if (JThrowable.pending !== null) return 0;
-        jnp(joint!.getBodyB()).setAwake(true); if (JThrowable.pending !== null) return 0;
+        jnp<Body | null>(joint!.getBodyB()).setAwake(true); if (JThrowable.pending !== null) return 0;
         return id;
     }
     
@@ -438,7 +441,7 @@
         if (JThrowable.pending !== null) return;
         if (this.joints!.containsKey(jbox(id))) { if (JThrowable.pending !== null) return;
             let joint: Joint | null = changetype<Joint | null>(this.joints!.remove1(jbox(id))); if (JThrowable.pending !== null) return;
-            this.drives!.remove(joint); if (JThrowable.pending !== null) return;
+            this.drives!.remove1(joint); if (JThrowable.pending !== null) return;
             this.world!.destroyJoint(joint); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
@@ -509,7 +512,7 @@
         }
         let circle: CircleShape | null = new CircleShape().jinit_CircleShape_0(); if (JThrowable.pending !== null) return;
         circle!.m_p!.set(this.point(entry!.config!.offsetX, entry!.config!.offsetY)); if (JThrowable.pending !== null) return;
-        { const jo = circle; const jt = (<f32>((JMath.max(0.1, (<f64>(diameter)) * 0.5) / this.scale))); if (JThrowable.pending !== null) return; jo!.m_radius = jt; }; if (JThrowable.pending !== null) return;
+        { const jo = circle; const jt = (<f32>((JMath.max(0.1, (<f64>(diameter)) * 0.5) / (<f64>(this.scale))))); if (JThrowable.pending !== null) return; jo!.m_radius = jt; }; if (JThrowable.pending !== null) return;
         entry!.config!.fixture!.shape = circle;
         entry!.body!.destroyFixture(entry!.body!.getFixtureList()); if (JThrowable.pending !== null) return;
         entry!.body!.createFixture(entry!.config!.fixture); if (JThrowable.pending !== null) return;
@@ -520,7 +523,7 @@
     velocity_2(layer: GDGameLayer | null, velocityX: bool): f64 {
         if (JThrowable.pending !== null) return 0.0;
         let v: Vec2 | null = jnp(this.body(layer)).getLinearVelocity(); if (JThrowable.pending !== null) return 0.0;
-        return ((velocityX ? v!.x : v!.y)) * this.scale;
+        return (<f64>(((velocityX ? v!.x : v!.y)) * this.scale));
     }
     
 
@@ -534,7 +537,7 @@
 
     damping_1(layer: GDGameLayer | null): f64 {
         if (JThrowable.pending !== null) return 0.0;
-        return jnp(this.body(layer)).getLinearDamping();
+        return (<f64>(jnp(this.body(layer)).getLinearDamping()));
     }
     
 
@@ -599,7 +602,7 @@
         } if (JThrowable.pending !== null) return 0.0;
         let body: Body | null = this.body(layer); if (JThrowable.pending !== null) return 0.0;
         body!.setAwake(true); if (JThrowable.pending !== null) return 0.0;
-        return body!.getMass();
+        return (<f64>(body!.getMass()));
     }
     
 
@@ -609,27 +612,27 @@
             return (<f64>((horizontal ? layer!.gdObject!.CenterX() : layer!.gdObject!.CenterY())));
         } if (JThrowable.pending !== null) return 0.0;
         let center: Vec2 | null = jnp(this.body(layer)).getWorldCenter(); if (JThrowable.pending !== null) return 0.0;
-        return ((horizontal ? center!.x : center!.y)) * this.scale;
+        return (<f64>(((horizontal ? center!.x : center!.y)) * this.scale));
     }
     
 
     impulseToward(layer: GDGameLayer | null, magnitude: f64, x: f64, y: f64, px: f64, py: f64): void {
         if (JThrowable.pending !== null) return;
         let position: Vec2 | null = jnp(this.body(layer)).getPosition(); if (JThrowable.pending !== null) return;
-        let angle: f64 = JMath.atan2(y / (<f64>(this.scale)) - position!.y, x / (<f64>(this.scale)) - position!.x); if (JThrowable.pending !== null) return;
+        let angle: f64 = JMath.atan2(y / (<f64>(this.scale)) - (<f64>(position!.y)), x / (<f64>(this.scale)) - (<f64>(position!.x))); if (JThrowable.pending !== null) return;
         this.impulseAt(layer, magnitude * JMath.cos(angle), magnitude * JMath.sin(angle), px, py); if (JThrowable.pending !== null) return;
     }
     
 
     impulseAt(layer: GDGameLayer | null, x: f64, y: f64, px: f64, py: f64): void {
         if (JThrowable.pending !== null) return;
-        jnp(this.body(layer)).applyLinearImpulse(new Vec2().jinit_Vec2_2((<f32>(x)), (<f32>(y))), this.point(px, py)); if (JThrowable.pending !== null) return;
+        jnp(this.body(layer)).applyLinearImpulse(Vec2.of((<f32>(x)), (<f32>(y))), this.point(px, py)); if (JThrowable.pending !== null) return;
     }
     
 
     forceAt(layer: GDGameLayer | null, x: f64, y: f64, px: f64, py: f64): void {
         if (JThrowable.pending !== null) return;
-        jnp(this.body(layer)).applyForce(new Vec2().jinit_Vec2_2((<f32>(x)), (<f32>(y))), this.point(px, py)); if (JThrowable.pending !== null) return;
+        jnp(this.body(layer)).applyForce(Vec2.of((<f32>(x)), (<f32>(y))), this.point(px, py)); if (JThrowable.pending !== null) return;
     }
     
 
@@ -643,7 +646,7 @@
         if (JThrowable.pending !== null) return;
         let body: Body | null = jnp(this.attach(layer, layer!.gdObject!.name)).body; if (JThrowable.pending !== null) return;
         let direction: Vec2 | null = jnp(this.point(x, y)).sub(body!.getPosition()); if (JThrowable.pending !== null) return;
-        if (direction!.normalize() > 0) { if (JThrowable.pending !== null) return;
+        if (direction!.normalize() > (<f32>0.0)) { if (JThrowable.pending !== null) return;
             body!.applyForce(direction!.mulLocal((<f32>(strength))), this.point(px, py)); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
@@ -698,7 +701,7 @@
                 while ((joints!.hasNext()) && JThrowable.pending === null) {
                     let joint: Joint | null = changetype<Joint | null>(joints!.next()); if (JThrowable.pending !== null) return;
                     if (joint!.getBodyB() == entry!.body || joint!.getBodyA() == entry!.body) { if (JThrowable.pending !== null) return;
-                        this.drives!.remove(joint); if (JThrowable.pending !== null) return;
+                        this.drives!.remove1(joint); if (JThrowable.pending !== null) return;
                         joints!.remove(); if (JThrowable.pending !== null) return;
                     } if (JThrowable.pending !== null) return;
                 } if (JThrowable.pending !== null) return;
@@ -707,7 +710,7 @@
                 continue;
             } if (JThrowable.pending !== null) return;
             let config: Config | null = entry!.config;
-            if (!JString.isEmpty0(config!.activationName)) { if (JThrowable.pending !== null) return;
+            if (JString.length0(config!.activationName) > 0) { if (JThrowable.pending !== null) return;
                 let active: bool = state!.enabled(layer, config!.activationName); if (JThrowable.pending !== null) return;
                 if (entry!.body!.isActive() != active) { if (JThrowable.pending !== null) return;
                     if (active) {
@@ -753,7 +756,7 @@
             this.world!.clearForces(); if (JThrowable.pending !== null) return;
             return;
         } if (JThrowable.pending !== null) return;
-        let seconds: f32 = (<f32>((JMath.min(100, elapsed) * this.rate / 1000))); if (JThrowable.pending !== null) return;
+        let seconds: f32 = (<f32>(((<f64>((<f64>(JMath.min(100, elapsed))))) * this.rate / 1000.0))); if (JThrowable.pending !== null) return;
         const jiterable_3 = this.contactQueries;
         const jiterator_3 = jiterable_3!.iterator()!;
         while (jiterator_3.hasNext()) {
@@ -792,8 +795,8 @@
             } if (JThrowable.pending !== null) return;
             let anyType: GDObject | null = layer!.gdObject;
             let position: Vec2 | null = entry!.body!.getPosition(); if (JThrowable.pending !== null) return;
-            { const jo = entry; const jt = JMath.round(position!.x * this.scale - (<f32>(anyType!.width)) * (<f32>0.5)); if (JThrowable.pending !== null) return; jo!.x = jt; }; if (JThrowable.pending !== null) return;
-            { const jo = entry; const jt = JMath.round(position!.y * this.scale - (<f32>(anyType!.height)) * (<f32>0.5)); if (JThrowable.pending !== null) return; jo!.y = jt; }; if (JThrowable.pending !== null) return;
+            { const jo = entry; const jt = JMath.roundf(position!.x * this.scale - (<f32>(anyType!.width)) * (<f32>0.5)); if (JThrowable.pending !== null) return; jo!.x = jt; }; if (JThrowable.pending !== null) return;
+            { const jo = entry; const jt = JMath.roundf(position!.y * this.scale - (<f32>(anyType!.height)) * (<f32>0.5)); if (JThrowable.pending !== null) return; jo!.y = jt; }; if (JThrowable.pending !== null) return;
             { const jo = entry; const jt = (<i16>(JMath.round(JMath.toDegrees(entry!.body!.getAngle()) % 360.0))); if (JThrowable.pending !== null) return; jo!.angle = jt; }; if (JThrowable.pending !== null) return;
             layer!.setPosition(entry!.x, entry!.y, layer!.getZP()); if (JThrowable.pending !== null) return;
             if (entry!.angle != anyType!.Angle_0()) { if (JThrowable.pending !== null) return;
@@ -929,11 +932,11 @@ export class Config extends JObject {
             if (JThrowable.pending !== null) return this;
             super.jinit_JObject_0();
             this.jfields_Drive();
-            { const jt = new Vec2().jinit_Vec2_2((<f32>(data!.n(3))) / scale, (<f32>(data!.n(4))) / scale); if (JThrowable.pending !== null) return this; this.offset = jt; }; if (JThrowable.pending !== null) return this;
+            { const jt = Vec2.of((<f32>(data!.n(3))) / scale, (<f32>(data!.n(4))) / scale); if (JThrowable.pending !== null) return this; this.offset = jt; }; if (JThrowable.pending !== null) return this;
             { const jt = (<f32>(JMath.toRadians(data!.n(5)))); if (JThrowable.pending !== null) return this; this.angle = jt; }; if (JThrowable.pending !== null) return this;
             { const jt = (<f32>(JMath.max(0, data!.n(6)))); if (JThrowable.pending !== null) return this; this.force = jt; }; if (JThrowable.pending !== null) return this;
             { const jt = (<f32>(JMath.max(0, data!.n(7)))); if (JThrowable.pending !== null) return this; this.torque = jt; }; if (JThrowable.pending !== null) return this;
-            { const jt = (JString.isEmpty0(jsnp(data!.p(8))) ? (<f32>0.3) : (<f32>(JMath.max(0, JMath.min(1, data!.n(8)))))); if (JThrowable.pending !== null) return this; this.correction = jt; }; if (JThrowable.pending !== null) return this;
+            { const jt = (JString.length0(jsnp(data!.p(8))) == 0 ? (<f32>0.3) : (<f32>(JMath.max(0, JMath.min(1, data!.n(8)))))); if (JThrowable.pending !== null) return this; this.correction = jt; }; if (JThrowable.pending !== null) return this;
             return this;
         }
         
@@ -944,7 +947,7 @@ export class Config extends JObject {
             let b: Body | null = joint!.getBodyB(); if (JThrowable.pending !== null) return;
             let target: Vec2 | null = a!.getWorldPoint(this.offset); if (JThrowable.pending !== null) return;
             let error: Vec2 | null = target!.sub(b!.getPosition()); if (JThrowable.pending !== null) return;
-            let desired: Vec2 | null = jnp(jnp(error!.mulLocal(this.correction / dt)).addLocal(a!.getLinearVelocityFromWorldPoint(target))).subLocal(b!.getLinearVelocity()); if (JThrowable.pending !== null) return;
+            let desired: Vec2 | null = jnp<Vec2 | null>(jnp<Vec2 | null>(error!.mulLocal(this.correction / dt)).addLocal(a!.getLinearVelocityFromWorldPoint(target))).subLocal(b!.getLinearVelocity()); if (JThrowable.pending !== null) return;
             let speed: f32 = desired!.normalize(); if (JThrowable.pending !== null) return;
             let arm: f32 = Vec2.cross(target!.sub(a!.getWorldCenter()), desired); if (JThrowable.pending !== null) return;
             let inverse: f32 = a!.m_invMass + b!.m_invMass + arm * arm * a!.m_invI;
@@ -955,7 +958,7 @@ export class Config extends JObject {
             } if (JThrowable.pending !== null) return;
             let angularInverse: f32 = a!.m_invI + b!.m_invI;
             if (angularInverse > (<f32>0.0)) {
-                let delta: f32 = a!.getAngle() + this.angle - b!.getAngle(); if (JThrowable.pending !== null) return;
+                let delta: f32 = a!.getAngle() + (<f32>(this.angle)) - b!.getAngle(); if (JThrowable.pending !== null) return;
                 let required: f32 = (delta * this.correction / dt + a!.getAngularVelocity() - b!.getAngularVelocity()) / angularInverse; if (JThrowable.pending !== null) return;
                 let impulse: f32 = JMath.max(-this.torque * dt, JMath.min(this.torque * dt, required)); if (JThrowable.pending !== null) return;
                 b!.applyAngularImpulse(impulse); if (JThrowable.pending !== null) return;

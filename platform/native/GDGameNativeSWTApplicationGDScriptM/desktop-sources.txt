@@ -267,3 +267,4 @@ workinggdscript/j2me/media/graphics/GraphicsBasicImageJavaLibraryGDScriptM/src/m
 workgdscript/j2me/media/graphics/animation/sprite/AllBinaryQuarterSpriteAnimationJavaLibraryGDScriptM/src/main/java
 workinggdscript/j2me/input/platform/pc/GameInputSwtJavaLibraryGDScriptM/src/main/java
 workgdscript/j2me/J2SEForGDScriptLibraryGDScriptM/src/main/java
+working_thirdpartygdscript/physics/jbox2d/jbox2d-libraryGDScript/src/main/java

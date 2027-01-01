@@ -19,8 +19,6 @@
         
         #include "org/allbinary/gdevelop/json/GDIde.h"
         
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <cstdint>
             #include <memory>
@@ -67,54 +65,97 @@
 #endif
 
 
-GDIde::GDIde() : author(StringUtil::getInstance()->EMPTY_STRING), packageName(StringUtil::getInstance()->EMPTY_STRING), orientation(StringUtil::getInstance()->EMPTY_STRING), latestCompilationDirectory(StringUtil::getInstance()->EMPTY_STRING), platformSpecificAssets(JSONObject::NULL_JSONOBJECT), loadingScreen(JSONObject::NULL_JSONOBJECT), extensionProperties(JSONArray::NULL_JSONARRAY), currentPlatformName(StringUtil::getInstance()->EMPTY_STRING), platforms(JSONArray::NULL_JSONARRAY), objectsGroups(JSONArray::NULL_JSONARRAY), externalEvents(JSONArray::NULL_JSONARRAY), eventsFunctionsExtensions(JSONArray::NULL_JSONARRAY) {
+GDIde::GDIde() : GDIde(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
+        
+auto GDIde::javaConstruct() -> void {
+        (JavaTemps(), this->javaFields());
+        }
+        
+GDIde::GDIde(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
+
         
                 //@Throws(JSONException.constructor)
             
     auto GDIde::load(JSONObject* gameAsConfiguration) -> void{
 
-    GDProjectStrings* gdProjectStrings = GDProjectStrings::getInstance();;
+    JavaFin<GDProjectStrings*> gdProjectStrings = (JavaTemps(), javaFresh(GDProjectStrings::getInstance()));;
     
 
-    JSONObject* versionJSONObject = gameAsConfiguration->getJSONObject(gdProjectStrings->GD_VERSION);;
+    JavaFin<JSONObject*> versionJSONObject = (JavaTemps(), javaFresh(javaHere(gameAsConfiguration)->getJSONObject(JavaTemps().keep(gdProjectStrings->GD_VERSION))));;
     
-this->major= versionJSONObject->getInt(gdProjectStrings->MAJOR);
+(JavaTemps(), this->major= javaFresh(versionJSONObject->getInt(JavaTemps().keep(gdProjectStrings->MAJOR))));
     
-this->minor= versionJSONObject->getInt(gdProjectStrings->MINOR);
+(JavaTemps(), this->minor= javaFresh(versionJSONObject->getInt(JavaTemps().keep(gdProjectStrings->MINOR))));
     
-this->build= versionJSONObject->getInt(gdProjectStrings->BUILD);
+(JavaTemps(), this->build= javaFresh(versionJSONObject->getInt(JavaTemps().keep(gdProjectStrings->BUILD))));
     
-this->revision= versionJSONObject->getInt(gdProjectStrings->REVISION);
+(JavaTemps(), this->revision= javaFresh(versionJSONObject->getInt(JavaTemps().keep(gdProjectStrings->REVISION))));
     
 
-    JSONObject* propertiesJSONObject = gameAsConfiguration->getJSONObject(gdProjectStrings->PROPERTIES);;
+    JavaFin<JSONObject*> propertiesJSONObject = (JavaTemps(), javaFresh(javaHere(gameAsConfiguration)->getJSONObject(JavaTemps().keep(gdProjectStrings->PROPERTIES))));;
     
-this->author= propertiesJSONObject->getString(gdProjectStrings->AUTHOR);
+(JavaTemps(), this->author= javaFresh(propertiesJSONObject->getString(JavaTemps().keep(gdProjectStrings->AUTHOR))));
     
-this->packageName= propertiesJSONObject->getString(gdProjectStrings->PACKAGE_NAME);
+(JavaTemps(), this->packageName= javaFresh(propertiesJSONObject->getString(JavaTemps().keep(gdProjectStrings->PACKAGE_NAME))));
     
-this->orientation= propertiesJSONObject->getString(gdProjectStrings->ORIENTATION);
+(JavaTemps(), this->orientation= javaFresh(propertiesJSONObject->getString(JavaTemps().keep(gdProjectStrings->ORIENTATION))));
     
-this->folderProject= propertiesJSONObject->getBoolean(gdProjectStrings->FOLDER_PROJECT);
+(JavaTemps(), this->folderProject= javaFresh(propertiesJSONObject->getBoolean(JavaTemps().keep(gdProjectStrings->FOLDER_PROJECT))));
     
-this->latestCompilationDirectory= propertiesJSONObject->getString(gdProjectStrings->LATEST_COMPILATION_DIRECTORY);
+(JavaTemps(), this->latestCompilationDirectory= javaFresh(propertiesJSONObject->getString(JavaTemps().keep(gdProjectStrings->LATEST_COMPILATION_DIRECTORY))));
     
-this->platformSpecificAssets= propertiesJSONObject->getJSONObject(gdProjectStrings->PLATFORM_SPECIFIC_ASSETS);
+(JavaTemps(), this->platformSpecificAssets= javaFresh(propertiesJSONObject->getJSONObject(JavaTemps().keep(gdProjectStrings->PLATFORM_SPECIFIC_ASSETS))));
     
-this->loadingScreen= propertiesJSONObject->getJSONObject(gdProjectStrings->LOADING_SCREEN);
+(JavaTemps(), this->loadingScreen= javaFresh(propertiesJSONObject->getJSONObject(JavaTemps().keep(gdProjectStrings->LOADING_SCREEN))));
     
-this->extensionProperties= propertiesJSONObject->getJSONArray(gdProjectStrings->EXTENSION_PROPERTIES);
+(JavaTemps(), this->extensionProperties= javaFresh(propertiesJSONObject->has(JavaTemps().keep(gdProjectStrings->EXTENSION_PROPERTIES))
+                        ?
+                                propertiesJSONObject->getJSONArray(JavaTemps().keep(gdProjectStrings->EXTENSION_PROPERTIES))
+                                :
+
+                            javaRaw(JSONArray::NULL_JSONARRAY)));
     
-this->currentPlatformName= propertiesJSONObject->getString(gdProjectStrings->CURRENT_PLATFORM);
+(JavaTemps(), this->currentPlatformName= javaFresh(propertiesJSONObject->getString(JavaTemps().keep(gdProjectStrings->CURRENT_PLATFORM))));
     
-this->platforms= propertiesJSONObject->getJSONArray(gdProjectStrings->PLATFORMS);
+(JavaTemps(), this->platforms= javaFresh(propertiesJSONObject->getJSONArray(JavaTemps().keep(gdProjectStrings->PLATFORMS))));
     
-this->objectsGroups= gameAsConfiguration->getJSONArray(gdProjectStrings->OBJECT_GROUPS);
+(JavaTemps(), this->objectsGroups= javaFresh(javaHere(gameAsConfiguration)->getJSONArray(JavaTemps().keep(gdProjectStrings->OBJECT_GROUPS))));
     
-this->externalEvents= gameAsConfiguration->getJSONArray(gdProjectStrings->EXTERNAL_EVENTS);
+(JavaTemps(), this->externalEvents= javaFresh(javaHere(gameAsConfiguration)->getJSONArray(JavaTemps().keep(gdProjectStrings->EXTERNAL_EVENTS))));
     
-this->eventsFunctionsExtensions= gameAsConfiguration->getJSONArray(gdProjectStrings->EVENTS_FUNCTIONS_EXTENSIONS);
+(JavaTemps(), this->eventsFunctionsExtensions= javaFresh(javaHere(gameAsConfiguration)->getJSONArray(JavaTemps().keep(gdProjectStrings->EVENTS_FUNCTIONS_EXTENSIONS))));
+    
+}
+
+
+    auto GDIde::javaFields() -> void{
+(JavaTemps(), this->author= javaFresh(javaHere(JavaTemps().keep(StringUtil::getInstance()))->EMPTY_STRING));
+    
+(JavaTemps(), this->packageName= javaFresh(javaHere(JavaTemps().keep(StringUtil::getInstance()))->EMPTY_STRING));
+    
+(JavaTemps(), this->orientation= javaFresh(javaHere(JavaTemps().keep(StringUtil::getInstance()))->EMPTY_STRING));
+    
+(JavaTemps(), this->latestCompilationDirectory= javaFresh(javaHere(JavaTemps().keep(StringUtil::getInstance()))->EMPTY_STRING));
+    
+this->platformSpecificAssets= JSONObject::NULL_JSONOBJECT;
+    
+this->loadingScreen= JSONObject::NULL_JSONOBJECT;
+    
+this->extensionProperties= JSONArray::NULL_JSONARRAY;
+    
+(JavaTemps(), this->currentPlatformName= javaFresh(javaHere(JavaTemps().keep(StringUtil::getInstance()))->EMPTY_STRING));
+    
+this->platforms= JSONArray::NULL_JSONARRAY;
+    
+this->objectsGroups= JSONArray::NULL_JSONARRAY;
+    
+this->externalEvents= JSONArray::NULL_JSONARRAY;
+    
+this->eventsFunctionsExtensions= JSONArray::NULL_JSONARRAY;
     
 }
 

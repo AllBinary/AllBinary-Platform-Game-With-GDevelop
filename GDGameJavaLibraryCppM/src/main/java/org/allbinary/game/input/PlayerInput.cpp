@@ -27,38 +27,6 @@
         
         #include "org/allbinary/game/input/PlayerInput.h"
         
-#include <org/allbinary/game/score/displayable/HighScoreTextBox.h>
-#include <org/allbinary/game/ag/ai/scroller/TerrainPatrolAI.h>
-#include <org/allbinary/game/configuration/GameDifficultyOptions.h>
-#include <org/allbinary/game/configuration/LoadGameForm.h>
-#include <org/allbinary/game/displayable/canvas/GameInputMappingCanvas.h>
-#include <org/allbinary/game/score/HighScoresCanvasLevelChangeInputProcessor.h>
-#include <org/allbinary/input/motion/touch/action/ReleaseTouchInputToGameKeyEventAction.h>
-#include <org/allbinary/canvas/GameStatisticsFactory.h>
-#include <org/allbinary/game/ag/layer/hud/basic/PlayerGameNotificationHud.h>
-#include <org/allbinary/game/combat/damage/AnimationDamageFloaters.h>
-#include <org/allbinary/game/combat/damage/PtsDamageFloaters.h>
-#include <org/allbinary/game/displayable/canvas/CheatGameInputProcessor.h>
-#include <org/allbinary/game/displayable/canvas/GamePerformanceInitUpdatePaintable.h>
-#include <org/allbinary/game/displayable/canvas/OverlayPaintable.h>
-#include <org/allbinary/game/displayable/canvas/StartIntermissionPaintable.h>
-#include <org/allbinary/game/input/GameInputProcessorComposite.h>
-#include <org/allbinary/game/input/PlayerInput.h>
-#include <org/allbinary/logic/util/cache/KeylessBasicArrayListCache.h>
-#include <org/allbinary/util/ImmutableBasicArrayList.h>
-#include <org/allbinary/game/layer/special/GDCustomMaskCollidableBehavior.h>
-#include <org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingletonDebug.h>
-#include <org/allbinary/layer/LayerManagerLogging.h>
-#include <string>
-#include <type_traits>
-#include <vector>
-template<class T, class A> static bool cppDesktopNull(const std::vector<T,A>& value) { return value.empty(); }
-template<class T> static bool cppDesktopNull(const T& value) {
-    if constexpr (std::is_same_v<T, std::string>) return value.empty();
-    else if constexpr (std::is_pointer_v<T>) return value == nullptr;
-    else return false;
-}
-
 
             #include <cstdint>
             #include <memory>
@@ -117,10 +85,19 @@ template<class T> static bool cppDesktopNull(const T& value) {
 #endif
 
 
-PlayerInput::PlayerInput(BasicArrayList* keyEventList, BasicArrayList* removalKeyEventList, BasicArrayList* gameKeyEventList, BasicArrayList* removalGameKeyEventList, int32_t playerInputId) : PlayerGameInput(gameKeyEventList, removalGameKeyEventList, playerInputId){
+PlayerInput::PlayerInput(JavaBlank javaBlank) : PlayerGameInput(javaBlank) {
+            (void) javaBlank;
+        }
 
-                        //super/this constructor call is in the constructor initializer list.
-                        
+        
+PlayerInput::PlayerInput(BasicArrayList* keyEventList, BasicArrayList* removalKeyEventList, BasicArrayList* gameKeyEventList, BasicArrayList* removalGameKeyEventList, int32_t playerInputId) : PlayerInput(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct(keyEventList, removalKeyEventList, gameKeyEventList, removalGameKeyEventList, playerInputId));
+        }
+        
+auto PlayerInput::javaConstruct(BasicArrayList* keyEventList, BasicArrayList* removalKeyEventList, BasicArrayList* gameKeyEventList, BasicArrayList* removalGameKeyEventList, int32_t playerInputId) -> void
+            {
+        (JavaTemps(), JavaSuper<PlayerGameInput>{this, gameKeyEventList, removalGameKeyEventList, playerInputId});
+
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -130,15 +107,15 @@ this->removalKeyEventList= removalKeyEventList;
     
 }
 
-//@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.
+//@Synchronized
 
     auto PlayerInput::onDownKey(int32_t keyInteger) -> void{
 java::lang::Object::MonitorGuard methodMonitor(this);
 
-                        if(keyInteger > 0)
+                        if((JavaTemps(), JavaBoxes::value<int32_t>(keyInteger) > 0))
                         
                                     {
-                                    this->addKey(keyInteger);
+                                    (JavaTemps(), this->addKey(keyInteger));
     
 
                                     }
@@ -149,15 +126,15 @@ java::lang::Object::MonitorGuard methodMonitor(this);
                             
 }
 
-//@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.
+//@Synchronized
 
     auto PlayerInput::onUpKeyEvent(int32_t keyInteger) -> void{
 java::lang::Object::MonitorGuard methodMonitor(this);
 
-                        if(keyInteger > 0)
+                        if((JavaTemps(), JavaBoxes::value<int32_t>(keyInteger) > 0))
                         
                                     {
-                                    this->addKeyForRemoval(keyInteger);
+                                    (JavaTemps(), this->addKeyForRemoval(keyInteger));
     
 
                                     }
@@ -168,12 +145,12 @@ java::lang::Object::MonitorGuard methodMonitor(this);
                             
 }
 
-//@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.
+//@Synchronized
 
     auto PlayerInput::addKey(int32_t keyInteger) -> void{
 java::lang::Object::MonitorGuard methodMonitor(this);
 
-                        if(this->isRemoveDuplicateKeyPresses && this->keyEventList->contains(keyInteger))
+                        if((JavaTemps(), this->isRemoveDuplicateKeyPresses && javaHere(this->keyEventList)->contains(keyInteger)))
                         
                                     {
                                     
@@ -190,28 +167,28 @@ java::lang::Object::MonitorGuard methodMonitor(this);
                         if(true)
                         
                                     {
-                                    ([](auto* receiver, auto&&... values) -> decltype(receiver->add(values...)) { if (auto* widget = dynamic_cast<ImmutableBasicArrayList*>(receiver)) return widget->ImmutableBasicArrayList::add(values...); return receiver->add(values...); }(this->keyEventList, keyInteger));;
+                                    (JavaTemps(), javaHere(this->keyEventList)->add(keyInteger));
     
 
                                     }
                                 
                         else {
-                            this->logUtil->putF("Danger Passed Null KeyEvent", this, this->commonStrings->ADD);
+                            (JavaTemps(), javaHere(this->logUtil)->putF("Danger Passed Null KeyEvent", this, JavaTemps().keep(javaHere(this->commonStrings)->ADD)));
     
 
                         }
                             
 }
 
-//@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.
+//@Synchronized
 
     auto PlayerInput::addKeyForRemoval(int32_t keyInteger) -> void{
 java::lang::Object::MonitorGuard methodMonitor(this);
-([](auto* receiver, auto&&... values) -> decltype(receiver->add(values...)) { if (auto* widget = dynamic_cast<ImmutableBasicArrayList*>(receiver)) return widget->ImmutableBasicArrayList::add(values...); return receiver->add(values...); }(this->removalKeyEventList, keyInteger));;
+(JavaTemps(), javaHere(this->removalKeyEventList)->add(keyInteger));
     
 }
 
-//@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.
+//@Synchronized
 
     auto PlayerInput::isKeyForRemoval(int32_t keyInteger) -> bool{
 java::lang::Object::MonitorGuard methodMonitor(this);
@@ -221,55 +198,55 @@ java::lang::Object::MonitorGuard methodMonitor(this);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->removalKeyEventList->contains(keyInteger);;
+                        return JavaTemps().keep(javaHere(this->removalKeyEventList)->contains(keyInteger));;
 }
 
-//@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.
+//@Synchronized
 
     auto PlayerInput::clear() -> void{
 java::lang::Object::MonitorGuard methodMonitor(this);
-PlayerGameInput::clear();
+(JavaTemps(), PlayerGameInput::clear());
     
-this->keyEventList->clear();
+(JavaTemps(), javaHere(this->keyEventList)->clear());
     
 }
 
-//@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.
+//@Synchronized
 
     auto PlayerInput::removeNonAIInputGameKeyEvents() -> void{
 java::lang::Object::MonitorGuard methodMonitor(this);
-PlayerGameInput::removeNonAIInputGameKeyEvents();
+(JavaTemps(), PlayerGameInput::removeNonAIInputGameKeyEvents());
     
 
-    BasicArrayList* list = this->keyEventList;;
+    JavaFin<BasicArrayList*> list = this->keyEventList;;
     
 
 
 
         
                         for (
-    int32_t index = list->size();--index >= 0; )
+    int32_t index = (JavaTemps(), list->size());--index >= 0; )
         {
-list->removeAt(index);
+(JavaTemps(), list->removeAt(index));
     
 }
 
 }
 
-//@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.
+//@Synchronized
 
     auto PlayerInput::update() -> void{
 java::lang::Object::MonitorGuard methodMonitor(this);
-PlayerGameInput::update();
+(JavaTemps(), PlayerGameInput::update());
     
 
-    BasicArrayList* removeList = this->removalKeyEventList;;
+    JavaFin<BasicArrayList*> removeList = this->removalKeyEventList;;
     
 
-    BasicArrayList* list = this->keyEventList;;
+    JavaFin<BasicArrayList*> list = this->keyEventList;;
     
 
-    int32_t size = removeList->size();;
+    int32_t size = (JavaTemps(), removeList->size());;
     
 
 
@@ -279,20 +256,20 @@ PlayerGameInput::update();
     int32_t index = 0;index < size; index++)
         {
 
-    Object* anyType = removeList->objectArray[index];;
+    JavaFin<Object*> anyType = (JavaTemps(), javaFresh(removeList->objectArray[index]));;
     
 
 
 
         
                         for (
-    int32_t index2 = list->size();--index2 >= 0; )
+    int32_t index2 = (JavaTemps(), list->size());--index2 >= 0; )
         {
 
-                        if(list->objectArray[index2] == anyType)
+                        if((JavaTemps(), list->objectArray[index2] == anyType))
                         
                                     {
-                                    list->removeAt(index2);
+                                    (JavaTemps(), list->removeAt(index2));
     
 
                                     }
@@ -301,7 +278,7 @@ PlayerGameInput::update();
 
 }
 
-removeList->clear();
+(JavaTemps(), removeList->clear());
     
 }
 

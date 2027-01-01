@@ -19,13 +19,22 @@ package allbinary
 // jclass GDRotationBehaviorFactory extends GDAnimationBehaviorBaseFactory
 GDRotationBehaviorFactory__sinit: i64 = 0;
 GDRotationBehaviorFactory__sv_instance: i64 = 0;
-GDRotationBehaviorFactory__sget_instance :: proc() -> i64 { GDRotationBehaviorFactory__clinit(); return GDRotationBehaviorFactory__sv_instance; }
-GDRotationBehaviorFactory__sset_instance :: proc(v: i64) -> i64 { GDRotationBehaviorFactory__clinit(); GDRotationBehaviorFactory__sv_instance = v; return v; }
+GDRotationBehaviorFactory__sget_instance :: proc() -> i64 { if GDRotationBehaviorFactory__sinit != 1 { GDRotationBehaviorFactory__clinit(); if jexc != 0 { return 0; } } return jr_hold(GDRotationBehaviorFactory__sv_instance); }
+GDRotationBehaviorFactory__sset_instance :: proc(v: i64) -> i64 { if GDRotationBehaviorFactory__sinit != 1 { GDRotationBehaviorFactory__clinit(); if jexc != 0 { return 0; } } jr_sset(&GDRotationBehaviorFactory__sv_instance, v); return v; }
+GDRotationBehaviorFactory__sbody :: proc() -> i64 {
+    jfm := jr_enter();
+    jr_sset(&GDRotationBehaviorFactory__sv_instance, GDRotationBehaviorFactory__new_0());
+    jr_tpop(jfm);
+    if jexc != 0 { return 0; }
+    return 0;
+}
 GDRotationBehaviorFactory__clinit :: proc() -> i64 {
-    if GDRotationBehaviorFactory__sinit != 0 { return 0; }
+    if GDRotationBehaviorFactory__sinit != 0 { return jr_classInitAgain(GDRotationBehaviorFactory__sinit, "org.allbinary.game.layer.GDRotationBehaviorFactory"); }
     GDRotationBehaviorFactory__sinit = 1;
     GDAnimationBehaviorBaseFactory__clinit();
-    GDRotationBehaviorFactory__sv_instance = GDRotationBehaviorFactory__new_0();
+    if jexc != 0 { GDRotationBehaviorFactory__sinit = 2; return 0; }
+    GDRotationBehaviorFactory__sbody();
+    if jexc != 0 { GDRotationBehaviorFactory__sinit = 2; jr_classInitFailed(); }
     return 0;
 }
 GDRotationBehaviorFactory__initFields :: proc(this: i64) -> i64 {
@@ -37,19 +46,21 @@ GDRotationBehaviorFactory__init_0 :: proc(this: i64) -> i64 {
     return GDRotationBehaviorFactory__initFields(this);
 }
 GDRotationBehaviorFactory__new_0 :: proc() -> i64 {
-    GDRotationBehaviorFactory__clinit();
+    if GDRotationBehaviorFactory__sinit != 1 { GDRotationBehaviorFactory__clinit(); if jexc != 0 { return 0; } }
     this := jnew(jcid_GDRotationBehaviorFactory, jsize_GDRotationBehaviorFactory);
     GDRotationBehaviorFactory__init_0(this);
     if jexc != 0 { return 0; }
     return this;
 }
 GDRotationBehaviorFactory__s_getInstance_0 :: proc() -> i64 {
-    GDRotationBehaviorFactory__clinit();
-        { return GDRotationBehaviorFactory__sget_instance(); }
+    if GDRotationBehaviorFactory__sinit != 1 { GDRotationBehaviorFactory__clinit(); if jexc != 0 { return 0; } }
+    jfm := jr_enter();
+        { return jr_ret(GDRotationBehaviorFactory__sget_instance(), jfm); }
     return 0;
 }
 GDRotationBehaviorFactory__m_create_0 :: proc(this: i64) -> i64 {
-        { return GDRotationBehavior__new_0(); }
+    jfm := jr_enter();
+        { return jr_ret(GDRotationBehavior__new_0(), jfm); }
     return 0;
 }
 

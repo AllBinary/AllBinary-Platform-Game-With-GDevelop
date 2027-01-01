@@ -47,10 +47,11 @@ public class GDInitialInstance {
         this.@zOrder = jsonObject.getInt(gdProjectStrings.@Z_ORDER);
         this.@personalizedSize = jsonObject.getBoolean(gdProjectStrings.@CUSTOM_SIZE);
         this.@layer = jsonObject.getString(gdProjectStrings.@LAYER);
-        this.@width = jsonObject.getDouble(gdProjectStrings.@WIDTH);
-        this.@height = jsonObject.getDouble(gdProjectStrings.@HEIGHT);
+        // Instances that inherit their model size can omit both dimensions.
+        this.@width = this.personalizedSize || jsonObject.has(gdProjectStrings.@WIDTH) ? jsonObject.getDouble(gdProjectStrings.@WIDTH) : 0;
+        this.@height = this.personalizedSize || jsonObject.has(gdProjectStrings.@HEIGHT) ? jsonObject.getDouble(gdProjectStrings.@HEIGHT) : 0;
         //this.locked = jsonObject.getBoolean(gdProjectStrings.LOCKED);
-        this.@persistentUuid = jsonObject.getString(gdProjectStrings.@PERSISTED_UUID);
+        this.@persistentUuid = jsonObject.has(gdProjectStrings.@PERSISTED_UUID) ? jsonObject.getString(gdProjectStrings.@PERSISTED_UUID) : '';
         final JSONArray numberPropertiesJSONArray = jsonObject.getJSONArray(gdProjectStrings.@NUMBER_PROPERTIES);
         int size = numberPropertiesJSONArray.length();
         JSONObject nextJSONObject;

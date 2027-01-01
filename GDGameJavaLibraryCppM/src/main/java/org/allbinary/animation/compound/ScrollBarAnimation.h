@@ -65,57 +65,64 @@ class PrimitiveIntUtil;
         //Similar to Slider
 class ScrollBarAnimation: public IndexedAnimation {
 
-    private: std::vector<IndexedAnimation*> animationInterfaceArray;
+    public: using JavaTwoStep = void;
+    public: explicit ScrollBarAnimation(JavaBlank javaBlank);
+        
+    private: JavaArray<IndexedAnimation*> animationInterfaceArray = {};
 
-    private: int32_t width= 0;
+    private: /*final*/int32_t width = {};
 
-    private: int32_t height= 0;
+    private: /*final*/int32_t height = {};
 
-    private: int32_t dy= 0;
+    private: int32_t dy = {};
 
-    private: int32_t value= 0;
+    private: int32_t value = {};
 
-    /*protected*/ public: bool hasFocus= false;
+    /*protected*/ public: bool hasFocus = {};
 
-public: ScrollBarAnimation(std::vector<IndexedAnimation*> animationInterfaceArray, int32_t width, int32_t height, AnimationBehavior* animationBehavior);
+public: ScrollBarAnimation(JavaArray<IndexedAnimation*> animationInterfaceArray, int32_t width, int32_t height, AnimationBehavior* animationBehavior);
+public: void javaConstruct(JavaArray<IndexedAnimation*> animationInterfaceArray, int32_t width, int32_t height, AnimationBehavior* animationBehavior);
+    public: //array parameters by reference: temporaries
 
     private: int32_t dxhack();
 
-    public: void setFrame(int32_t frameIndex);
+    public: virtual void setFrame(int32_t frameIndex);
 
-    public: int32_t getFrame();
+    public: virtual int32_t getFrame();
 
-    public: int32_t getSize();
+    public: virtual int32_t getSize();
 
-    public: void previousFrame();
+    public: virtual void previousFrame();
 
-    public: void setSequence(std::vector<int32_t> sequence);
+    public: virtual void setSequence(JavaArray<int32_t> sequence);
+    public: //array parameters by reference: temporaries
 
-    public: std::vector<int32_t> getSequence();
+    public: JavaArray<int32_t> getSequence();
 
                 //@Throws(Exception.constructor)
             
-    public: void nextFrame();
+    public: virtual void nextFrame();
 
-    public: void paintXY(Graphics* graphics, int32_t x, int32_t y);
+    public: virtual void paintXY(Graphics* graphics, int32_t x, int32_t y);
 
-    public: void paintThreedXYZ(Graphics* graphics, int32_t x, int32_t y, int32_t z);
+    public: virtual void paintThreedXYZ(Graphics* graphics, int32_t x, int32_t y, int32_t z);
 
-    public: std::vector<IndexedAnimation*>& getAnimationInterfaceArray();
+    public: JavaArray<IndexedAnimation*> getAnimationInterfaceArray();
 
-    public: void setAnimationInterfaceArray(std::vector<IndexedAnimation*> animationInterfaceArray);
+    public: virtual void setAnimationInterfaceArray(JavaArray<IndexedAnimation*> animationInterfaceArray);
+    public: //array parameters by reference: temporaries
 
-    public: void setValue(int32_t value);
+    public: virtual void setValue(int32_t value);
 
-    public: void setValue2(int32_t thumbY);
+    public: virtual void setValue2(int32_t thumbY);
 
-    public: int32_t getThumbDy();
+    public: virtual int32_t getThumbDy();
 
-    public: int32_t getThumbHeight();
+    public: virtual int32_t getThumbHeight();
 
-    public: int32_t getValue();
+    public: virtual int32_t getValue();
 
-    public: void setFocus(bool hasFocus);
+    public: virtual void setFocus(bool hasFocus);
 
 
 };

@@ -25,6 +25,18 @@ import 'package:allbinary/org/allbinary/graphics/opengles/OpenGLFeatureFactory.d
 
 class GDConfig {
     static final GDConfig instance = GDConfig();
+    bool fingerControls = false;
+    bool exactText = false;
+
+    // Java field initializers run after the base constructor
+    void initFieldsGDConfig() {
+    this.fingerControls = false;
+    this.exactText = false;
+    }
+
+    GDConfig() {
+        this.initFieldsGDConfig();
+    }
     
 
     static GDConfig getInstance() {
@@ -87,6 +99,26 @@ class GDConfig {
                 return j2seScale;
             }
         }
+    }
+    
+
+    void setFingerControls(bool fingerControls) {
+        this.fingerControls = fingerControls;
+    }
+    
+
+    bool isFingerControls() {
+        return this.fingerControls;
+    }
+    
+
+    void setExactText(bool exactText) {
+        this.exactText = exactText;
+    }
+    
+
+    double getTextScale(double layoutScale) {
+        return (this.exactText ? 1.0 : this.getScaleThreed(layoutScale));
     }
     
 

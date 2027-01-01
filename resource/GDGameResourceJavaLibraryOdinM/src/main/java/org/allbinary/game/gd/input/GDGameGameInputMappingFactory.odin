@@ -20,58 +20,82 @@ package allbinary
 
 // jclass GDGameGameInputMappingFactory extends Object
 // jfield GDGameGameInputMappingFactory gameInputMappingArray
+// jref GDGameGameInputMappingFactory gameInputMappingArray
 GDGameGameInputMappingFactory__sinit: i64 = 0;
 GDGameGameInputMappingFactory__sv_SINGLETON: i64 = 0;
-GDGameGameInputMappingFactory__sget_SINGLETON :: proc() -> i64 { GDGameGameInputMappingFactory__clinit(); return GDGameGameInputMappingFactory__sv_SINGLETON; }
-GDGameGameInputMappingFactory__sset_SINGLETON :: proc(v: i64) -> i64 { GDGameGameInputMappingFactory__clinit(); GDGameGameInputMappingFactory__sv_SINGLETON = v; return v; }
-GDGameGameInputMappingFactory__clinit :: proc() -> i64 {
-    if GDGameGameInputMappingFactory__sinit != 0 { return 0; }
-    GDGameGameInputMappingFactory__sinit = 1;
-    Object__clinit();
-    GDGameGameInputMappingFactory__sv_SINGLETON = GDGameGameInputMappingFactory__new_0();
-    return 0;
-}
-GDGameGameInputMappingFactory__initFields :: proc(this: i64) -> i64 {
-    GDGameGameInputMappingFactory__uset_gameInputMappingArray(this, jr_newArray(7));
+GDGameGameInputMappingFactory__sget_SINGLETON :: proc() -> i64 { if GDGameGameInputMappingFactory__sinit != 1 { GDGameGameInputMappingFactory__clinit(); if jexc != 0 { return 0; } } return jr_hold(GDGameGameInputMappingFactory__sv_SINGLETON); }
+GDGameGameInputMappingFactory__sset_SINGLETON :: proc(v: i64) -> i64 { if GDGameGameInputMappingFactory__sinit != 1 { GDGameGameInputMappingFactory__clinit(); if jexc != 0 { return 0; } } jr_sset(&GDGameGameInputMappingFactory__sv_SINGLETON, v); return v; }
+GDGameGameInputMappingFactory__sbody :: proc() -> i64 {
+    jfm := jr_enter();
+    jr_sset(&GDGameGameInputMappingFactory__sv_SINGLETON, GDGameGameInputMappingFactory__new_0());
+    jr_tpop(jfm);
     if jexc != 0 { return 0; }
     return 0;
 }
+GDGameGameInputMappingFactory__clinit :: proc() -> i64 {
+    if GDGameGameInputMappingFactory__sinit != 0 { return jr_classInitAgain(GDGameGameInputMappingFactory__sinit, "org.allbinary.game.gd.input.GDGameGameInputMappingFactory"); }
+    GDGameGameInputMappingFactory__sinit = 1;
+    Object__clinit();
+    if jexc != 0 { GDGameGameInputMappingFactory__sinit = 2; return 0; }
+    GDGameGameInputMappingFactory__sbody();
+    if jexc != 0 { GDGameGameInputMappingFactory__sinit = 2; jr_classInitFailed(); }
+    return 0;
+}
+GDGameGameInputMappingFactory__initFields :: proc(this: i64) -> i64 {
+    jfm := jr_enter();
+    GDGameGameInputMappingFactory__uset_gameInputMappingArray(this, jr_newArrayR(7));
+    jr_tpop(jfm);
+    return 0;
+}
 GDGameGameInputMappingFactory__s_getInstance_0 :: proc() -> i64 {
-    GDGameGameInputMappingFactory__clinit();
-        { return GDGameGameInputMappingFactory__sget_SINGLETON(); }
+    if GDGameGameInputMappingFactory__sinit != 1 { GDGameGameInputMappingFactory__clinit(); if jexc != 0 { return 0; } }
+    jfm := jr_enter();
+        { return jr_ret(GDGameGameInputMappingFactory__sget_SINGLETON(), jfm); }
     return 0;
 }
 GDGameGameInputMappingFactory__init_0 :: proc(this: i64) -> i64 {
     Object__init_0(this);
     if jexc != 0 { return 0; }
     GDGameGameInputMappingFactory__initFields(this);
-        l_gameKeyFactory: i64 = GameKeyFactory__s_getInstance_0();
+    jfm := jr_enter();
+    jbody: {
+        l_gameKeyFactory: i64 = jr_own(GameKeyFactory__s_getInstance_0()); defer jr_ldrop(&l_gameKeyFactory);
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
-        jr_aset(GDGameGameInputMappingFactory__uget_gameInputMappingArray(this), 0, GameInputMapping__new_2(jr_str("Fire"), jgetf_KEY_NUM1(l_gameKeyFactory)));
+        jr_aset(GDGameGameInputMappingFactory__uget_gameInputMappingArray(this), 0, (jx(GameInputMapping__new_2(jr_str("Fire"), (jx(jgetf_KEY_NUM1(l_gameKeyFactory)) or_break jbody))) or_break jbody));
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
-        jr_aset(GDGameGameInputMappingFactory__uget_gameInputMappingArray(this), 1, GameInputMapping__new_2(jr_str("Up"), jgetf_UP(l_gameKeyFactory)));
+        jr_aset(GDGameGameInputMappingFactory__uget_gameInputMappingArray(this), 1, (jx(GameInputMapping__new_2(jr_str("Up"), (jx(jgetf_UP(l_gameKeyFactory)) or_break jbody))) or_break jbody));
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
-        jr_aset(GDGameGameInputMappingFactory__uget_gameInputMappingArray(this), 2, GameInputMapping__new_2(jr_str("Left"), jgetf_LEFT(l_gameKeyFactory)));
+        jr_aset(GDGameGameInputMappingFactory__uget_gameInputMappingArray(this), 2, (jx(GameInputMapping__new_2(jr_str("Left"), (jx(jgetf_LEFT(l_gameKeyFactory)) or_break jbody))) or_break jbody));
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
-        jr_aset(GDGameGameInputMappingFactory__uget_gameInputMappingArray(this), 3, GameInputMapping__new_2(jr_str("Right"), jgetf_RIGHT(l_gameKeyFactory)));
+        jr_aset(GDGameGameInputMappingFactory__uget_gameInputMappingArray(this), 3, (jx(GameInputMapping__new_2(jr_str("Right"), (jx(jgetf_RIGHT(l_gameKeyFactory)) or_break jbody))) or_break jbody));
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
-        jr_aset(GDGameGameInputMappingFactory__uget_gameInputMappingArray(this), 4, GameInputMapping__new_2(jr_str("Down"), jgetf_DOWN(l_gameKeyFactory)));
+        jr_aset(GDGameGameInputMappingFactory__uget_gameInputMappingArray(this), 4, (jx(GameInputMapping__new_2(jr_str("Down"), (jx(jgetf_DOWN(l_gameKeyFactory)) or_break jbody))) or_break jbody));
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
-        jr_aset(GDGameGameInputMappingFactory__uget_gameInputMappingArray(this), 5, GameInputMapping__new_2(jr_str("Zoom Out"), jgetf_KEY_NUM3(l_gameKeyFactory)));
+        jr_aset(GDGameGameInputMappingFactory__uget_gameInputMappingArray(this), 5, (jx(GameInputMapping__new_2(jr_str("Zoom Out"), (jx(jgetf_KEY_NUM3(l_gameKeyFactory)) or_break jbody))) or_break jbody));
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
-        jr_aset(GDGameGameInputMappingFactory__uget_gameInputMappingArray(this), 6, GameInputMapping__new_2(jr_str("Zoom In"), jgetf_KEY_NUM0(l_gameKeyFactory)));
+        jr_aset(GDGameGameInputMappingFactory__uget_gameInputMappingArray(this), 6, (jx(GameInputMapping__new_2(jr_str("Zoom In"), (jx(jgetf_KEY_NUM0(l_gameKeyFactory)) or_break jbody))) or_break jbody));
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
+    }
     return 0;
 }
 GDGameGameInputMappingFactory__new_0 :: proc() -> i64 {
-    GDGameGameInputMappingFactory__clinit();
+    if GDGameGameInputMappingFactory__sinit != 1 { GDGameGameInputMappingFactory__clinit(); if jexc != 0 { return 0; } }
     this := jnew(jcid_GDGameGameInputMappingFactory, jsize_GDGameGameInputMappingFactory);
     GDGameGameInputMappingFactory__init_0(this);
     if jexc != 0 { return 0; }
     return this;
 }
 GDGameGameInputMappingFactory__m_get_0 :: proc(this: i64) -> i64 {
-        { return GDGameGameInputMappingFactory__uget_gameInputMappingArray(this); }
+    jfm := jr_enter();
+        { return jr_ret(GDGameGameInputMappingFactory__uget_gameInputMappingArray(this), jfm); }
     return 0;
 }
 

@@ -46,6 +46,10 @@ class MusicService: public BaseMusicService {
 
             
     public: MusicService();
+    public: void javaConstruct();
+        
+    public: using JavaTwoStep = void;
+    public: explicit MusicService(JavaBlank javaBlank);
         
 
 };

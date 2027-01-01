@@ -29,8 +29,8 @@ class GDThreedBehavior : org_allbinary_game_layer_GDTwodBehavior.GDTwodBehavior
     alias GDTwodBehavior = org_allbinary_game_layer_GDTwodBehavior.GDTwodBehavior;
     alias GDAnimationBehaviorBase = org_allbinary_game_layer_GDAnimationBehaviorBase.GDAnimationBehaviorBase;
     alias GDGameLayer = org_allbinary_game_layer_GDGameLayer.GDGameLayer;
-    private RotationAnimation[] rotationAnimationInterfaceArray;
-    private float rotationRemainderZ = 0;
+    private RotationAnimation[] rotationAnimationInterfaceArray; alias rotationAnimationInterfaceArray_jfield = rotationAnimationInterfaceArray;
+    private float rotationRemainderZ = 0; alias rotationRemainderZ_jfield = rotationRemainderZ;
     static if (__traits(hasMember, org_allbinary_game_layer_GDTwodBehavior.GDTwodBehavior, "reset") && __traits(getOverloads, org_allbinary_game_layer_GDTwodBehavior.GDTwodBehavior, "reset").length > 0) alias reset = org_allbinary_game_layer_GDTwodBehavior.GDTwodBehavior.reset;
     static if (__traits(hasMember, org_allbinary_game_layer_GDTwodBehavior.GDTwodBehavior, "updateRotation") && __traits(getOverloads, org_allbinary_game_layer_GDTwodBehavior.GDTwodBehavior, "updateRotation").length > 0) alias updateRotation = org_allbinary_game_layer_GDTwodBehavior.GDTwodBehavior.updateRotation;
     
@@ -59,7 +59,7 @@ class GDThreedBehavior : org_allbinary_game_layer_GDTwodBehavior.GDTwodBehavior
         if (cast(int) (angleAdjustment) != 0) {
             gdObject.angleP = cast(short) ((gdObject.angleP + angleAdjustment));
             this.setRotationZ(gdObject, angleAdjustment);
-            this.rotationRemainderZ -= cast(float) (angleAdjustment);
+            this.rotationRemainderZ -= angleAdjustment;
         } else {
         }
     }

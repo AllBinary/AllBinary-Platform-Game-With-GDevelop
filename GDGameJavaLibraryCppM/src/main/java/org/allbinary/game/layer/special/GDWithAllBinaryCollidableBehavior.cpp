@@ -27,43 +27,6 @@
         
         #include "org/allbinary/game/layer/special/GDWithAllBinaryCollidableBehavior.h"
         
-#include <org/allbinary/game/layer/GDGameLayer.h>
-#include <org/allbinary/game/layer/pickup/PickupLayer.h>
-#include <org/allbinary/game/layer/weapon/WeaponLayer.h>
-#include <org/allbinary/graphics/form/CommandCurrentSelectionForm.h>
-#include <org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h>
-#include <org/allbinary/graphics/form/ScrollSelectionForm.h>
-#include <org/allbinary/game/ag/ai/sequence/SequenceAI.h>
-#include <org/allbinary/game/layer/CollidableCompositeLayer.h>
-#include <org/allbinary/canvas/GameStatisticsFactory.h>
-#include <org/allbinary/game/ag/ai/DiveAndDirectionalTrackingAI.h>
-#include <org/allbinary/game/ag/layer/hud/basic/PlayerGameNotificationHud.h>
-#include <org/allbinary/game/input/PlayerInput.h>
-#include <org/allbinary/game/layer/weapon/CollidableDamageWeaponBehavior.h>
-#include <org/allbinary/game/layer/weapon/CollidableWeaponBehavior.h>
-#include <org/allbinary/logic/util/cache/KeylessBasicArrayListCache.h>
-#include <org/allbinary/util/ImmutableBasicArrayList.h>
-#include <org/allbinary/game/collision/CollidableNeverCollideBehavior.h>
-#include <org/allbinary/game/collision/Collision2DProcessor.h>
-#include <org/allbinary/game/collision/CollisionThreedProcessor.h>
-#include <org/allbinary/game/combat/destroy/DestroyableSimpleBehavior.h>
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/game/input/event/DownGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/DownKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/UpKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/GameKey.h>
-#include <org/allbinary/game/input/J2MEGameKey.h>
-#include <org/allbinary/game/input/PCGameKey.h>
-#include <org/allbinary/game/layer/special/CollidableDestroyableDamageableBehavior.h>
-#include <org/allbinary/game/layer/special/GDCustomCollidableBehavior.h>
-#include <org/allbinary/game/layer/special/GDCustomMaskCollidableBehavior.h>
-#include <org/allbinary/game/layer/special/GDWithAllBinaryCollidableBehavior.h>
-#include <org/allbinary/game/layout/GDNodeStatsFactory.h>
-#include <org/allbinary/game/score/RecordStoreHighScores.h>
-#include <org/allbinary/layer/AllBinaryLayerManager.h>
-#include <org/allbinary/layer/LayerManagerLogging.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <vector>
         
@@ -137,10 +100,19 @@
 #endif
 
 
-GDWithAllBinaryCollidableBehavior::GDWithAllBinaryCollidableBehavior(GDConditionWithGroupActions* collidableBehavior, bool collidable) : CollidableBaseBehavior(collidable){
+GDWithAllBinaryCollidableBehavior::GDWithAllBinaryCollidableBehavior(JavaBlank javaBlank) : CollidableBaseBehavior(javaBlank) {
+            (void) javaBlank;
+        }
 
-                        //super/this constructor call is in the constructor initializer list.
-                        
+        
+GDWithAllBinaryCollidableBehavior::GDWithAllBinaryCollidableBehavior(GDConditionWithGroupActions* collidableBehavior, bool collidable) : GDWithAllBinaryCollidableBehavior(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct(collidableBehavior, collidable));
+        }
+        
+auto GDWithAllBinaryCollidableBehavior::javaConstruct(GDConditionWithGroupActions* collidableBehavior, bool collidable) -> void
+            {
+        (JavaTemps(), JavaSuper<CollidableBaseBehavior>{this, collidable});
+
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -151,14 +123,14 @@ this->conditionWIthGroupActions= collidableBehavior;
 
     auto GDWithAllBinaryCollidableBehavior::isCollision(CollidableCompositeLayer* ownerLayer, CollidableCompositeLayer* collisionLayer) -> bool{
 
-    GDWithAllBinaryCollidableBehavior* gdWithAllBinaryCollidableBehavior = (dynamic_cast<GDWithAllBinaryCollidableBehavior*>(collisionLayer->getCollidableInferface()));;
+    JavaFin<GDWithAllBinaryCollidableBehavior*> gdWithAllBinaryCollidableBehavior = (JavaTemps(), javaFresh((javaCast<GDWithAllBinaryCollidableBehavior*>(JavaTemps().keep(javaHere(collisionLayer)->getCollidableInferface())))));;
     
 
-                        if(gdWithAllBinaryCollidableBehavior->conditionWIthGroupActions->groupWithActionsList->size() > 0)
+                        if((JavaTemps(), javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(gdWithAllBinaryCollidableBehavior->conditionWIthGroupActions))->groupWithActionsList))->size() > 0))
                         
                                     {
                                     
-                        if(([](auto* receiver, auto&&... values) -> decltype(receiver->getGroupInterface(values...)) { if (auto* widget = dynamic_cast<CollidableDestroyableDamageableLayer*>(receiver)) return widget->CollidableDestroyableDamageableLayer::getGroupInterface(values...); return receiver->getGroupInterface(values...); }(ownerLayer))[0] != ([](auto* receiver, auto&&... values) -> decltype(receiver->getGroupInterface(values...)) { if (auto* widget = dynamic_cast<CollidableDestroyableDamageableLayer*>(receiver)) return widget->CollidableDestroyableDamageableLayer::getGroupInterface(values...); return receiver->getGroupInterface(values...); }(collisionLayer))[0])
+                        if((JavaTemps(), javaHere(ownerLayer)->getGroupInterface()[0] != javaHere(collisionLayer)->getGroupInterface()[0]))
                         
                                     {
                                     
@@ -171,7 +143,7 @@ this->conditionWIthGroupActions= collidableBehavior;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return CollidableBaseBehavior::isCollision(ownerLayer, collisionLayer);;
+                        return JavaTemps().keep(CollidableBaseBehavior::isCollision(ownerLayer, collisionLayer));;
 
                                     }
                                 
@@ -199,7 +171,7 @@ this->conditionWIthGroupActions= collidableBehavior;
             
     auto GDWithAllBinaryCollidableBehavior::collide(CollidableCompositeLayer* ownerLayer, CollidableCompositeLayer* collisionLayer) -> void{
 
-                        if(([](auto* receiver, auto&&... values) -> decltype(receiver->isDestroyed(values...)) { if (auto* widget = dynamic_cast<GDGameLayer*>(receiver)) return widget->GDGameLayer::isDestroyed(values...); if (auto* widget = dynamic_cast<PickupLayer*>(receiver)) return widget->PickupLayer::isDestroyed(values...); if (auto* widget = dynamic_cast<WeaponLayer*>(receiver)) return widget->WeaponLayer::isDestroyed(values...); return receiver->isDestroyed(values...); }((dynamic_cast<CollidableDestroyableDamageableLayer*>(collisionLayer)))))
+                        if((JavaTemps(), javaHere(JavaTemps().keep((javaCast<CollidableDestroyableDamageableLayer*>(javaRaw(collisionLayer)))))->isDestroyed()))
                         
                                     {
                                     
@@ -213,7 +185,7 @@ this->conditionWIthGroupActions= collidableBehavior;
                                     }
                                 
 
-                        if(([](auto* receiver, auto&&... values) -> decltype(receiver->isDestroyed(values...)) { if (auto* widget = dynamic_cast<GDGameLayer*>(receiver)) return widget->GDGameLayer::isDestroyed(values...); if (auto* widget = dynamic_cast<PickupLayer*>(receiver)) return widget->PickupLayer::isDestroyed(values...); if (auto* widget = dynamic_cast<WeaponLayer*>(receiver)) return widget->WeaponLayer::isDestroyed(values...); return receiver->isDestroyed(values...); }((dynamic_cast<CollidableDestroyableDamageableLayer*>(ownerLayer)))))
+                        if((JavaTemps(), javaHere(JavaTemps().keep((javaCast<CollidableDestroyableDamageableLayer*>(javaRaw(ownerLayer)))))->isDestroyed()))
                         
                                     {
                                     
@@ -227,20 +199,20 @@ this->conditionWIthGroupActions= collidableBehavior;
                                     }
                                 
 
-                        if(this->conditionWIthGroupActions->groupWithActionsList->size() > 0)
+                        if((JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->conditionWIthGroupActions)->groupWithActionsList))->size() > 0))
                         
                                     {
                                     
-    std::vector<Group*> groupInterfaceArray = ([](auto* receiver, auto&&... values) -> decltype(receiver->getGroupInterface(values...)) { if (auto* widget = dynamic_cast<CollidableDestroyableDamageableLayer*>(receiver)) return widget->CollidableDestroyableDamageableLayer::getGroupInterface(values...); return receiver->getGroupInterface(values...); }(collisionLayer));;
+    JavaArray<Group*> groupInterfaceArray = (JavaTemps(), javaHere(collisionLayer)->getGroupInterface());;
     
 
-    int32_t size = static_cast<int32_t>(groupInterfaceArray.size());;
+    int32_t size = (JavaTemps(), groupInterfaceArray.javaLength());;
     
 
     int32_t indexOfGroup= 0;;
     
 
-    GDNode* node;;
+    JavaVar<GDNode*> node;;
     
 
 
@@ -249,24 +221,24 @@ this->conditionWIthGroupActions= collidableBehavior;
                         for (
     int32_t index = 0;index < size; index++)
         {
-indexOfGroup= JavaString::indexOf(this->conditionWIthGroupActions->groupWithActionsList, groupInterfaceArray[index]);
+(JavaTemps(), indexOfGroup= JavaString::indexOf(JavaTemps().keep(javaHere(this->conditionWIthGroupActions)->groupWithActionsList), JavaTemps().keep(groupInterfaceArray[index])));
     
 
                         if(indexOfGroup >= 0)
                         
                                     {
-                                    node= (dynamic_cast<GDNode*>(this->conditionWIthGroupActions->actionForGroupsList->get(indexOfGroup)));
+                                    (JavaTemps(), node= javaFresh((javaCast<GDNode*>(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(this->conditionWIthGroupActions)->actionForGroupsList))->get(indexOfGroup))))));
     
 
-    TempGameLayerUtil* tempGameLayerUtil = TempGameLayerUtil::getInstance();;
+    JavaFin<TempGameLayerUtil*> tempGameLayerUtil = (JavaTemps(), javaFresh(TempGameLayerUtil::getInstance()));;
     
-tempGameLayerUtil->clear();
+(JavaTemps(), tempGameLayerUtil->clear());
     
-tempGameLayerUtil->gameLayerArray[0]= ownerLayer;
+(JavaTemps(), tempGameLayerUtil->gameLayerArray[0]= ownerLayer);
     
-tempGameLayerUtil->gameLayerArray[1]= collisionLayer;
+(JavaTemps(), tempGameLayerUtil->gameLayerArray[1]= collisionLayer);
     
-tempGameLayerUtil->clear2();
+(JavaTemps(), tempGameLayerUtil->clear2());
     
 
                                     }
@@ -284,7 +256,7 @@ tempGameLayerUtil->clear2();
 
 
     auto GDWithAllBinaryCollidableBehavior::isCollisionInterface(CollidableCompositeLayer* ownerLayer, CollidableInterfaceCompositeInterface* collidableInterfaceCompositeInterface) -> bool{
-ForcedLogUtil::log("No Longer Used", this);
+(JavaTemps(), ForcedLogUtil::log("No Longer Used", this));
     
 
 
@@ -299,17 +271,17 @@ ForcedLogUtil::log("No Longer Used", this);
                 //@Throws(Exception.constructor)
             
     auto GDWithAllBinaryCollidableBehavior::collideInterface(CollidableCompositeLayer* ownerLayer, CollidableInterfaceCompositeInterface* collidableInterfaceCompositeInterface) -> void{
-ForcedLogUtil::log("No Longer Used", this);
+(JavaTemps(), ForcedLogUtil::log("No Longer Used", this));
     
 }
 
 
     auto GDWithAllBinaryCollidableBehavior::toString(CollidableCompositeLayer* ownerLayer, CollidableCompositeLayer* collisionLayer, StringMaker* stringBuilder) -> std::string{
 
-    StringUtil* stringUtil = StringUtil::getInstance();;
+    JavaFin<StringUtil*> stringUtil = (JavaTemps(), javaFresh(StringUtil::getInstance()));;
     
 
-    int32_t size = ownerLayer->getGroupInterface().size();;
+    int32_t size = (JavaTemps(), javaHere(ownerLayer)->getGroupInterface().javaLength());;
     
 
 
@@ -318,13 +290,13 @@ ForcedLogUtil::log("No Longer Used", this);
                         for (
     int32_t index = 0;index < size; index++)
         {
-stringBuilder->append(stringUtil->toString(([](auto* receiver, auto&&... values) -> decltype(receiver->getGroupInterface(values...)) { if (auto* widget = dynamic_cast<CollidableDestroyableDamageableLayer*>(receiver)) return widget->CollidableDestroyableDamageableLayer::getGroupInterface(values...); return receiver->getGroupInterface(values...); }(ownerLayer))[index]));
+(JavaTemps(), javaHere(stringBuilder)->append(JavaTemps().keep(stringUtil->toString(javaTemps([&] { return javaHere(ownerLayer)->getGroupInterface()[index]; })))));
     
 }
 
-stringBuilder->append(" != ");
+(JavaTemps(), javaHere(stringBuilder)->append(" != "));
     
-size= collisionLayer->getGroupInterface().size();
+(JavaTemps(), size= javaHere(collisionLayer)->getGroupInterface().javaLength());
     
 
 
@@ -333,7 +305,7 @@ size= collisionLayer->getGroupInterface().size();
                         for (
     int32_t index = 0;index < size; index++)
         {
-stringBuilder->append(stringUtil->toString(([](auto* receiver, auto&&... values) -> decltype(receiver->getGroupInterface(values...)) { if (auto* widget = dynamic_cast<CollidableDestroyableDamageableLayer*>(receiver)) return widget->CollidableDestroyableDamageableLayer::getGroupInterface(values...); return receiver->getGroupInterface(values...); }(collisionLayer))[index]));
+(JavaTemps(), javaHere(stringBuilder)->append(JavaTemps().keep(stringUtil->toString(javaTemps([&] { return javaHere(collisionLayer)->getGroupInterface()[index]; })))));
     
 }
 
@@ -343,7 +315,7 @@ stringBuilder->append(stringUtil->toString(([](auto* receiver, auto&&... values)
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return JavaString::valueOf(stringBuilder);;
+                        return JavaTemps().keep(JavaString::valueOf(stringBuilder));;
 }
 
 

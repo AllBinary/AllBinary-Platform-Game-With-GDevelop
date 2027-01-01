@@ -35,10 +35,13 @@ typedef struct GDAnimationBehaviorBaseFactory GDAnimationBehaviorBaseFactory;
 struct GDAnimationBehaviorBaseFactory {
     char unused;
 };
+extern const JavaRefs GDAnimationBehaviorBaseFactory_refs;
 
 
 GDAnimationBehaviorBaseFactory* GDAnimationBehaviorBaseFactory_new(void);
 void GDAnimationBehaviorBaseFactory_init(GDAnimationBehaviorBaseFactory* this);
+#define GDAnimationBehaviorBaseFactory_new0 GDAnimationBehaviorBaseFactory_new
+#define GDAnimationBehaviorBaseFactory_init0 GDAnimationBehaviorBaseFactory_init
 
 GDAnimationBehaviorBaseFactory* GDAnimationBehaviorBaseFactory_getInstance(void);
 

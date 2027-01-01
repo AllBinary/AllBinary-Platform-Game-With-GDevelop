@@ -23,7 +23,7 @@ class GDPhysicsWorld extends ::JObject {
 
     function initFields_GDPhysicsWorld() {
         this.pool = ::GDPhysicsPool().jinit_GDPhysicsPool_0();
-        this.world = ::World().jinit_World_2(::Vec2().jinit_Vec2_2(0, jtofloat(9.8)), this.pool);
+        this.world = ::World.withPool_2(::Vec2.of_2(0, jtofloat(9.8)), this.pool);
         this.fixed = this.world.createBody_1(::BodyDef().jinit_BodyDef_0());
         this.bodies = ::IdentityHashMap().jinit_IdentityHashMap_0();
         this.contactQueries = ::ArrayList().jinit_ArrayList_0();
@@ -63,7 +63,7 @@ class GDPhysicsWorld extends ::JObject {
     
 
     function gravity_2(x, y) {
-        this.world.setGravity_1(::Vec2().jinit_Vec2_2(jtofloat(x), jtofloat(y)));
+        this.world.setGravity_1(::Vec2.of_2(jtofloat(x), jtofloat(y)));
         foreach (entry in ::jforeach(this.bodies.values_0())) {
             entry.body.setAwake_1(true);
         }
@@ -95,7 +95,7 @@ class GDPhysicsWorld extends ::JObject {
         this.cameraTargets.clear_0();
         if ((this.frame == 0)) {
             this.scale = ((scale > 0.0) ? jtofloat(scale) : 100);
-            this.world.setGravity_1(::Vec2().jinit_Vec2_2(jtofloat(gravityX), jtofloat(gravityY)));
+            this.world.setGravity_1(::Vec2.of_2(jtofloat(gravityX), jtofloat(gravityY)));
             this.world.setAutoClearForces_1(false);
         }
         this.frame += (this.frame != 2147483647 ? 1 : -4294967295);
@@ -152,7 +152,7 @@ class GDPhysicsWorld extends ::JObject {
 
     function anchor_4(anyType, point, x, y) {
         if ((this.frame == 1)) {
-            this.templates.get_1(anyType).anchors.put_2(point, ::Vec2().jinit_Vec2_2(jtofloat(x), jtofloat(y)));
+            this.templates.get_1(anyType).anchors.put_2(point, ::Vec2.of_2(jtofloat(x), jtofloat(y)));
         }
     }
     
@@ -171,12 +171,12 @@ class GDPhysicsWorld extends ::JObject {
         local point = entry.config.anchors.get_1(name);
         local local_ = this.point_2(((point.x * ::Math.abs_1(anyType.scaleX)) - ((anyType.width).tofloat() * 0.5)), ((point.y * ::Math.abs_1(anyType.scaleY)) - ((anyType.height).tofloat() * 0.5)));
         local worldPoint = entry.body.getWorldPoint_1(local_);
-        return (this.scale * ((horizontal ? worldPoint.x : worldPoint.y)));
+        return jtofloat(this.scale * ((horizontal ? worldPoint.x : worldPoint.y)));
     }
     
 
     function point_2(x, y) {
-        return ::Vec2().jinit_Vec2_2(jtofloat(((x / this.scale))), jtofloat(((y / this.scale))));
+        return ::Vec2.of_2(jtofloat(((x / this.scale))), jtofloat(((y / this.scale))));
     }
     
 
@@ -207,7 +207,7 @@ class GDPhysicsWorld extends ::JObject {
             local rectangle = ::PolygonShape().jinit_PolygonShape_0();
             local w = ((config.width > 0.0) ? config.width : anyType.width);
             local h = ((config.height > 0.0) ? config.height : anyType.height);
-            rectangle.setAsBox_4(jtofloat((((::Math.max_2(0.1, w) * 0.5) / this.scale))), jtofloat((((::Math.max_2(0.1, h) * 0.5) / this.scale))), this.point_2(config.offsetX, config.offsetY), 0);
+            rectangle.setAsOrientedBox_4(jtofloat((((::Math.max_2(0.1, w) * 0.5) / this.scale))), jtofloat((((::Math.max_2(0.1, h) * 0.5) / this.scale))), this.point_2(config.offsetX, config.offsetY), 0);
             config.fixture.shape = rectangle;
         }
         body.createFixture_1(config.fixture);
@@ -249,7 +249,7 @@ class GDPhysicsWorld extends ::JObject {
         gear.joint2 = second;
         gear.bodyA = first.getBodyB_0();
         gear.bodyB = second.getBodyB_0();
-        gear.ratio = (data.p_1(4).isEmpty_0() ? 1 : jtofloat(data.n_1(4)));
+        gear.ratio = ((data.p_1(4).length_0() == 0) ? 1 : jtofloat(data.n_1(4)));
         gear.collideConnected = ::GDPhysicsJoints.enabled_1(data.p_1(5));
         return this.add_1(this.world.createJoint_1(gear));
     }
@@ -274,22 +274,25 @@ class GDPhysicsWorld extends ::JObject {
         local joint = this.joints.get_1(id);
         if (this.drives.containsKey_1(joint)) {
             local drive = this.drives.get_1(joint);
-            switch (property) {
-            case "MotorJointOffsetX":
-                    return (drive.offset.x * this.scale);
-            case "MotorJointOffsetY":
-                    return (drive.offset.y * this.scale);
-            case "MotorJointAngularOffset":
-                    return ::Math.toDegrees_1(drive.angle);
-            case "MotorJointMaxForce":
-                    return drive.force;
-            case "MotorJointMaxTorque":
-                    return drive.torque;
-            case "MotorJointCorrectionFactor":
-                    return drive.correction;
-            default:
-                    return 0.0;
+            if ("MotorJointOffsetX".equals_1(property)) {
+                return jtofloat(drive.offset.x * this.scale);
             }
+            if ("MotorJointOffsetY".equals_1(property)) {
+                return jtofloat(drive.offset.y * this.scale);
+            }
+            if ("MotorJointAngularOffset".equals_1(property)) {
+                return ::Math.toDegrees_1(drive.angle);
+            }
+            if ("MotorJointMaxForce".equals_1(property)) {
+                return drive.force;
+            }
+            if ("MotorJointMaxTorque".equals_1(property)) {
+                return drive.torque;
+            }
+            if ("MotorJointCorrectionFactor".equals_1(property)) {
+                return drive.correction;
+            }
+            return 0.0;
         }
         return ::GDPhysicsJointSettings.read_5(this.joints, joint, property, this.scale, this.inverseStep);
     }
@@ -336,7 +339,7 @@ class GDPhysicsWorld extends ::JObject {
         } else if (this.drives.containsKey_1(joint)) {
             local drive = this.drives.get_1(joint);
             if (property.equals_1("MotorJointOffset")) {
-                drive.offset.set_2(jtofloat(jtofloat(data.n_1(3)) / this.scale), jtofloat(jtofloat(data.n_1(4)) / this.scale));
+                drive.offset.setXY_2(jtofloat(jtofloat(data.n_1(3)) / this.scale), jtofloat(jtofloat(data.n_1(4)) / this.scale));
             } else {
                 local value = jtofloat(data.speedValue_2(this.jointValue_2(property, id), 3));
                 if ((property.equals_1("MotorJointMaxForce") && (value >= 0.0))) {
@@ -459,7 +462,7 @@ class GDPhysicsWorld extends ::JObject {
 
     function velocity_2(layer, velocityX) {
         local v = this.body_1(layer).getLinearVelocity_0();
-        return (((velocityX ? v.x : v.y)) * this.scale);
+        return jtofloat(((velocityX ? v.x : v.y)) * this.scale);
     }
     
 
@@ -538,7 +541,7 @@ class GDPhysicsWorld extends ::JObject {
             return ((horizontal ? layer.gdObject.CenterX_0() : layer.gdObject.CenterY_0())).tofloat();
         }
         local center = this.body_1(layer).getWorldCenter_0();
-        return (((horizontal ? center.x : center.y)) * this.scale);
+        return jtofloat(((horizontal ? center.x : center.y)) * this.scale);
     }
     
 
@@ -550,12 +553,12 @@ class GDPhysicsWorld extends ::JObject {
     
 
     function impulseAt_5(layer, x, y, px, py) {
-        this.body_1(layer).applyLinearImpulse_2(::Vec2().jinit_Vec2_2(jtofloat(x), jtofloat(y)), this.point_2(px, py));
+        this.body_1(layer).applyLinearImpulse_2(::Vec2.of_2(jtofloat(x), jtofloat(y)), this.point_2(px, py));
     }
     
 
     function forceAt_5(layer, x, y, px, py) {
-        this.body_1(layer).applyForce_2(::Vec2().jinit_Vec2_2(jtofloat(x), jtofloat(y)), this.point_2(px, py));
+        this.body_1(layer).applyForce_2(::Vec2.of_2(jtofloat(x), jtofloat(y)), this.point_2(px, py));
     }
     
 
@@ -567,7 +570,7 @@ class GDPhysicsWorld extends ::JObject {
     function force_6(layer, strength, x, y, px, py) {
         local body = this.attach_2(layer, layer.gdObject.name).body;
         local direction = this.point_2(x, y).sub_1(body.getPosition_0());
-        if ((direction.normalize_0() > 0)) {
+        if ((direction.normalize_0() > 0.0)) {
             body.applyForce_2(direction.mulLocal_1(jtofloat(strength)), this.point_2(px, py));
         }
     }
@@ -633,7 +636,7 @@ class GDPhysicsWorld extends ::JObject {
                 continue;
             }
             local config = entry.config;
-            if (!config.activationName.isEmpty_0()) {
+            if ((config.activationName.length_0() > 0)) {
                 local active = state.enabled_2(layer, config.activationName);
                 if ((entry.body.isActive_0() != active)) {
                     if (active) {
@@ -706,8 +709,8 @@ class GDPhysicsWorld extends ::JObject {
             }
             local anyType = layer.gdObject;
             local position = entry.body.getPosition_0();
-            entry.x = ::Math.round_1(((position.x * this.scale) - jtofloat(jtofloat(anyType.width) * jtofloat(0.5))));
-            entry.y = ::Math.round_1(((position.y * this.scale) - jtofloat(jtofloat(anyType.height) * jtofloat(0.5))));
+            entry.x = ::Math.round_1(jtofloat(jtofloat(position.x * this.scale) - jtofloat(jtofloat(anyType.width) * jtofloat(0.5))));
+            entry.y = ::Math.round_1(jtofloat(jtofloat(position.y * this.scale) - jtofloat(jtofloat(anyType.height) * jtofloat(0.5))));
             entry.angle = jshort(::Math.round_1((::Math.toDegrees_1(entry.body.getAngle_0()) % 360.0)));
             layer.setPosition_3(entry.x, entry.y, layer.getZP_0());
             if ((entry.angle != anyType.Angle_0())) {
@@ -835,11 +838,11 @@ class GDPhysicsWorld_Drive extends ::JObject {
         function jinit_GDPhysicsWorld_Drive_2(data, scale) {
             base.jinit_JObject_0();
             this.initFields_GDPhysicsWorld_Drive();
-            this.offset = ::Vec2().jinit_Vec2_2(jtofloat(jtofloat(data.n_1(3)) / scale), jtofloat(jtofloat(data.n_1(4)) / scale));
+            this.offset = ::Vec2.of_2(jtofloat(jtofloat(data.n_1(3)) / scale), jtofloat(jtofloat(data.n_1(4)) / scale));
             this.angle = jtofloat(::Math.toRadians_1(data.n_1(5)));
             this.force = jtofloat(::Math.max_2(0, data.n_1(6)));
             this.torque = jtofloat(::Math.max_2(0, data.n_1(7)));
-            this.correction = (data.p_1(8).isEmpty_0() ? jtofloat(0.3) : jtofloat(::Math.max_2(0, ::Math.min_2(1, data.n_1(8)))));
+            this.correction = ((data.p_1(8).length_0() == 0) ? jtofloat(0.3) : jtofloat(::Math.max_2(0, ::Math.min_2(1, data.n_1(8)))));
             return this;
         }
         
@@ -852,16 +855,16 @@ class GDPhysicsWorld_Drive extends ::JObject {
             local desired = error.mulLocal_1(jtofloat(this.correction / dt)).addLocal_1(a.getLinearVelocityFromWorldPoint_1(target)).subLocal_1(b.getLinearVelocity_0());
             local speed = desired.normalize_0();
             local arm = ::Vec2.cross_2(target.sub_1(a.getWorldCenter_0()), desired);
-            local inverse = ((a.m_invMass + b.m_invMass) + (jtofloat(arm * arm) * a.m_invI));
+            local inverse = jtofloat(jtofloat(a.m_invMass + b.m_invMass) + jtofloat(jtofloat(arm * arm) * a.m_invI));
             if (((inverse > 0.0) && (speed > 0.0))) {
                 local impulse = desired.mulLocal_1(::Math.min_2((this.force * dt), jtofloat(speed / inverse)));
                 b.applyLinearImpulse_2(impulse, b.getWorldCenter_0());
                 a.applyLinearImpulse_2(impulse.negate_0(), target);
             }
-            local angularInverse = (a.m_invI + b.m_invI);
+            local angularInverse = jtofloat(a.m_invI + b.m_invI);
             if ((angularInverse > 0.0)) {
                 local delta = ((a.getAngle_0() + this.angle) - b.getAngle_0());
-                local required = ((((jtofloat(jtofloat(delta * this.correction) / dt) + a.getAngularVelocity_0()) - b.getAngularVelocity_0())) / angularInverse);
+                local required = jtofloat((jtofloat(jtofloat(jtofloat(jtofloat(delta * this.correction) / dt) + a.getAngularVelocity_0()) - b.getAngularVelocity_0())) / angularInverse);
                 local impulse = ::Math.max_2(jtofloat(-this.torque * dt), ::Math.min_2(jtofloat(this.torque * dt), required));
                 b.applyAngularImpulse_1(impulse);
                 a.applyAngularImpulse_1(-impulse);

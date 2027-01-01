@@ -69,12 +69,22 @@
 #endif
 
 
-GDRotationBehaviorFactory::GDRotationBehaviorFactory() {
+GDRotationBehaviorFactory::GDRotationBehaviorFactory() : GDRotationBehaviorFactory(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
-        auto GDRotationBehaviorFactory::instance_owner() -> GDRotationBehaviorFactory* { static std::unique_ptr<GDRotationBehaviorFactory> value(new GDRotationBehaviorFactory()); return value.get(); }
-GDRotationBehaviorFactory* GDRotationBehaviorFactory::instance = nullptr;
+        
+auto GDRotationBehaviorFactory::javaConstruct() -> void {
+        (JavaTemps(), JavaSuper<GDAnimationBehaviorBaseFactory>{this});
+        }
+        
+GDRotationBehaviorFactory::GDRotationBehaviorFactory(JavaBlank javaBlank) : GDAnimationBehaviorBaseFactory(javaBlank) {
+            (void) javaBlank;
+        }
 
-    auto GDRotationBehaviorFactory::getInstance() -> GDAnimationBehaviorBaseFactory* { return instance_owner(); }
+        auto GDRotationBehaviorFactory::instance_owner() -> JavaVar<GDRotationBehaviorFactory*>& { static JavaOnce<JavaVar<GDRotationBehaviorFactory*>> value; return value.get([](JavaVar<GDRotationBehaviorFactory*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDRotationBehaviorFactory>().get())); }); }
+/*final*/JavaFin<GDRotationBehaviorFactory*> GDRotationBehaviorFactory::instance = std::move(GDRotationBehaviorFactory::instance_owner());
+
+    auto GDRotationBehaviorFactory::getInstance() -> GDAnimationBehaviorBaseFactory* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 
 
     auto GDRotationBehaviorFactory::create() -> GDAnimationBehaviorBase*{
@@ -84,7 +94,7 @@ GDRotationBehaviorFactory* GDRotationBehaviorFactory::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new GDRotationBehavior();
+                        return JavaTemps().keep(JavaNew<GDRotationBehavior>().get());
 }
 
 

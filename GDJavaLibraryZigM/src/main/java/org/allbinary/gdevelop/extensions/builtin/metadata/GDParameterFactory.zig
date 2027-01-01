@@ -2,7 +2,8 @@
 // package org.allbinary.gdevelop.extensions.builtin.metadata
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -12,7 +13,7 @@ pub const GDParameterFactory = struct {
     const Self = @This();
     pub const java_name = "org.allbinary.gdevelop.extensions.builtin.metadata.GDParameterFactory";
     pub const java_virtual = true;
-    jdynamic: ?Object = null,
+    jdynamic: ?Object = null, jrc: JavaRc.Rc = .{},
     OBJECT: ?*String = null,
     OBJECT_PTR: ?*String = null,
     OBJECT_LIST: ?*String = null,
@@ -39,63 +40,68 @@ pub const GDParameterFactory = struct {
     OPERATOR: ?*String = null,
     TRUE_OR_FALSE: ?*String = null,
     YES_OR_NO: ?*String = null,
-    var instance: ?*GDParameterFactory = null;
+    pub var instance: ?*GDParameterFactory = null;
 
     // Static fields with runtime initializers: call staticInit once at startup
     pub fn staticInit() void {
-        instance = GDParameterFactory.create();
+        JavaRc.store(&instance, (Inheritance.jx(GDParameterFactory.create()) orelse return));
     }
 
     var jclinit_state: u8 = 0;
-    pub fn jclinit() void {
-        if (@atomicLoad(u8, &jclinit_state, .acquire) == 2) return;
+    pub fn jclinit() bool {
+        const jclinit_now = @atomicLoad(u8, &jclinit_state, .acquire);
+        if (jclinit_now == 2) return false;
+        if (jclinit_now == 3) return Inheritance.classInitFailed("org.allbinary.gdevelop.extensions.builtin.metadata.GDParameterFactory");
         Inheritance.classInitEnter();
         if (jclinit_state != 0) {
             Inheritance.classInitExit();
-            return;
+            return jclinit_state == 3 and Inheritance.classInitFailed("org.allbinary.gdevelop.extensions.builtin.metadata.GDParameterFactory");
         }
         jclinit_state = 1;
         defer {
-            @atomicStore(u8, &jclinit_state, 2, .release);
+            @atomicStore(u8, &jclinit_state, if (Inheritance.thrown()) 3 else 2, .release);
             Inheritance.classInitExit();
         }
         staticInit();
+        if (Inheritance.thrown()) return Inheritance.initializerFailed();
+        return false;
     }
 
     fn initFields(this: *Self) void {
-        this.OBJECT = String.literal("anyType");
-        this.OBJECT_PTR = String.literal("objectPtr");
-        this.OBJECT_LIST = String.literal("objectList");
-        this.OBJECT_LIST_WITHOUT_PICKING = String.literal("objectListWithoutPicking");
-        this.BEHAVIOR = String.literal("behavior");
-        this.NUMBER = String.literal("number");
-        this.EXPRESSION = String.literal("expression");
-        this.CAMERA = String.literal("camera");
-        this.FORCE_MULTIPLIER = String.literal("forceMultiplier");
-        this.STRING = String.literal("string");
-        this.LAYER = String.literal("layer");
-        this.COLOR = String.literal("color");
-        this.FILE = String.literal("file");
-        this.JOY_AXIS = String.literal("joyaxis");
-        this.STRING_WITH_SELECTOR = String.literal("stringWithSelector");
-        this.SCENE_NAME = String.literal("sceneName");
-        this.OBJECT_POINT_NAME = String.literal("objectPointName");
-        this.OBJECT_ANIMATION_NAME = String.literal("objectAnimationName");
-        this.VARIABLE = String.literal("variable");
-        this.OBJECT_VAR = String.literal("objectvar");
-        this.GLOBAL_VAR = String.literal("globalvar");
-        this.SCENE_VAR = String.literal("scenevar");
-        this.RELATIONAL_OPERATOR = String.literal("relationalOperator");
-        this.OPERATOR = String.literal("operator");
-        this.TRUE_OR_FALSE = String.literal("trueorfale");
-        this.YES_OR_NO = String.literal("yesorno");
+        JavaRc.store(&this.OBJECT, String.literal("anyType"));
+        JavaRc.store(&this.OBJECT_PTR, String.literal("objectPtr"));
+        JavaRc.store(&this.OBJECT_LIST, String.literal("objectList"));
+        JavaRc.store(&this.OBJECT_LIST_WITHOUT_PICKING, String.literal("objectListWithoutPicking"));
+        JavaRc.store(&this.BEHAVIOR, String.literal("behavior"));
+        JavaRc.store(&this.NUMBER, String.literal("number"));
+        JavaRc.store(&this.EXPRESSION, String.literal("expression"));
+        JavaRc.store(&this.CAMERA, String.literal("camera"));
+        JavaRc.store(&this.FORCE_MULTIPLIER, String.literal("forceMultiplier"));
+        JavaRc.store(&this.STRING, String.literal("string"));
+        JavaRc.store(&this.LAYER, String.literal("layer"));
+        JavaRc.store(&this.COLOR, String.literal("color"));
+        JavaRc.store(&this.FILE, String.literal("file"));
+        JavaRc.store(&this.JOY_AXIS, String.literal("joyaxis"));
+        JavaRc.store(&this.STRING_WITH_SELECTOR, String.literal("stringWithSelector"));
+        JavaRc.store(&this.SCENE_NAME, String.literal("sceneName"));
+        JavaRc.store(&this.OBJECT_POINT_NAME, String.literal("objectPointName"));
+        JavaRc.store(&this.OBJECT_ANIMATION_NAME, String.literal("objectAnimationName"));
+        JavaRc.store(&this.VARIABLE, String.literal("variable"));
+        JavaRc.store(&this.OBJECT_VAR, String.literal("objectvar"));
+        JavaRc.store(&this.GLOBAL_VAR, String.literal("globalvar"));
+        JavaRc.store(&this.SCENE_VAR, String.literal("scenevar"));
+        JavaRc.store(&this.RELATIONAL_OPERATOR, String.literal("relationalOperator"));
+        JavaRc.store(&this.OPERATOR, String.literal("operator"));
+        JavaRc.store(&this.TRUE_OR_FALSE, String.literal("trueorfale"));
+        JavaRc.store(&this.YES_OR_NO, String.literal("yesorno"));
     }
 
     pub fn create() *Self {
-        Self.jclinit();
+        if (Self.jclinit()) return Inheritance.none(*Self);
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit();
         return this;
     }
@@ -107,81 +113,82 @@ pub const GDParameterFactory = struct {
     
 
     pub fn getInstance() ?*GDParameterFactory {
-        Self.jclinit();
-        return Inheritance.upcast(?*GDParameterFactory, Inheritance.upcast(?*GDParameterFactory, GDParameterFactory.instance));
+        if (Self.jclinit()) return Inheritance.none(?*GDParameterFactory);
+        return Inheritance.upcast(?*GDParameterFactory, Inheritance.upcast(?*GDParameterFactory, JavaRc.rd(GDParameterFactory.instance)));
     }
     
 
     pub fn get(self: *Self, parameterType: ?*String) ?*String {
-        if (Inheritance.call(parameterType.?, "compareTo", .{ self.OBJECT }) == 0) {
-            return Inheritance.upcast(?*String, self.OBJECT);
-        } else if (Inheritance.call(parameterType.?, "compareTo", .{ self.OBJECT_PTR }) == 0) {
-            return Inheritance.upcast(?*String, self.OBJECT_PTR);
-        } else if (Inheritance.call(parameterType.?, "compareTo", .{ self.OBJECT_LIST }) == 0) {
-            return Inheritance.upcast(?*String, self.OBJECT_LIST);
-        } else if (Inheritance.call(parameterType.?, "compareTo", .{ self.OBJECT_LIST_WITHOUT_PICKING }) == 0) {
-            return Inheritance.upcast(?*String, self.OBJECT_LIST_WITHOUT_PICKING);
-        } else if (Inheritance.call(parameterType.?, "compareTo", .{ self.BEHAVIOR }) == 0) {
-            return Inheritance.upcast(?*String, self.BEHAVIOR);
-        } else if (Inheritance.call(parameterType.?, "compareTo", .{ self.NUMBER }) == 0) {
-            return Inheritance.upcast(?*String, self.NUMBER);
-        } else if (Inheritance.call(parameterType.?, "compareTo", .{ self.EXPRESSION }) == 0) {
-            return Inheritance.upcast(?*String, self.EXPRESSION);
-        } else if (Inheritance.call(parameterType.?, "compareTo", .{ self.CAMERA }) == 0) {
-            return Inheritance.upcast(?*String, self.CAMERA);
-        } else if (Inheritance.call(parameterType.?, "compareTo", .{ self.FORCE_MULTIPLIER }) == 0) {
-            return Inheritance.upcast(?*String, self.FORCE_MULTIPLIER);
-        } else if (Inheritance.call(parameterType.?, "compareTo", .{ self.STRING }) == 0) {
-            return Inheritance.upcast(?*String, self.STRING);
-        } else if (Inheritance.call(parameterType.?, "compareTo", .{ self.LAYER }) == 0) {
-            return Inheritance.upcast(?*String, self.LAYER);
-        } else if (Inheritance.call(parameterType.?, "compareTo", .{ self.COLOR }) == 0) {
-            return Inheritance.upcast(?*String, self.COLOR);
-        } else if (Inheritance.call(parameterType.?, "compareTo", .{ self.FILE }) == 0) {
-            return Inheritance.upcast(?*String, self.FILE);
-        } else if (Inheritance.call(parameterType.?, "compareTo", .{ self.JOY_AXIS }) == 0) {
-            return Inheritance.upcast(?*String, self.JOY_AXIS);
-        } else if (Inheritance.call(parameterType.?, "compareTo", .{ self.STRING_WITH_SELECTOR }) == 0) {
-            return Inheritance.upcast(?*String, self.STRING_WITH_SELECTOR);
-        } else if (Inheritance.call(parameterType.?, "compareTo", .{ self.SCENE_NAME }) == 0) {
-            return Inheritance.upcast(?*String, self.SCENE_NAME);
-        } else if (Inheritance.call(parameterType.?, "compareTo", .{ self.OBJECT_POINT_NAME }) == 0) {
-            return Inheritance.upcast(?*String, self.OBJECT_POINT_NAME);
-        } else if (Inheritance.call(parameterType.?, "compareTo", .{ self.OBJECT_ANIMATION_NAME }) == 0) {
-            return Inheritance.upcast(?*String, self.OBJECT_ANIMATION_NAME);
-        } else if (Inheritance.call(parameterType.?, "compareTo", .{ self.VARIABLE }) == 0) {
-            return Inheritance.upcast(?*String, self.VARIABLE);
-        } else if (Inheritance.call(parameterType.?, "compareTo", .{ self.OBJECT_VAR }) == 0) {
-            return Inheritance.upcast(?*String, self.OBJECT_VAR);
-        } else if (Inheritance.call(parameterType.?, "compareTo", .{ self.GLOBAL_VAR }) == 0) {
-            return Inheritance.upcast(?*String, self.GLOBAL_VAR);
-        } else if (Inheritance.call(parameterType.?, "compareTo", .{ self.SCENE_VAR }) == 0) {
-            return Inheritance.upcast(?*String, self.SCENE_VAR);
-        } else if (Inheritance.call(parameterType.?, "compareTo", .{ self.RELATIONAL_OPERATOR }) == 0) {
-            return Inheritance.upcast(?*String, self.RELATIONAL_OPERATOR);
+        const JReturn_2 = ?*String;
+        if (((Inheritance.jx(Inheritance.call((parameterType orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }), "compareTo", .{ JavaRc.rd(self.OBJECT) })) orelse return Inheritance.none(JReturn_2)) == @as(i32, 0))) {
+            return Inheritance.upcast(?*String, JavaRc.rd(self.OBJECT));
+        } else if (((Inheritance.jx(Inheritance.call((parameterType orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }), "compareTo", .{ JavaRc.rd(self.OBJECT_PTR) })) orelse return Inheritance.none(JReturn_2)) == @as(i32, 0))) {
+            return Inheritance.upcast(?*String, JavaRc.rd(self.OBJECT_PTR));
+        } else if (((Inheritance.jx(Inheritance.call((parameterType orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }), "compareTo", .{ JavaRc.rd(self.OBJECT_LIST) })) orelse return Inheritance.none(JReturn_2)) == @as(i32, 0))) {
+            return Inheritance.upcast(?*String, JavaRc.rd(self.OBJECT_LIST));
+        } else if (((Inheritance.jx(Inheritance.call((parameterType orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }), "compareTo", .{ JavaRc.rd(self.OBJECT_LIST_WITHOUT_PICKING) })) orelse return Inheritance.none(JReturn_2)) == @as(i32, 0))) {
+            return Inheritance.upcast(?*String, JavaRc.rd(self.OBJECT_LIST_WITHOUT_PICKING));
+        } else if (((Inheritance.jx(Inheritance.call((parameterType orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }), "compareTo", .{ JavaRc.rd(self.BEHAVIOR) })) orelse return Inheritance.none(JReturn_2)) == @as(i32, 0))) {
+            return Inheritance.upcast(?*String, JavaRc.rd(self.BEHAVIOR));
+        } else if (((Inheritance.jx(Inheritance.call((parameterType orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }), "compareTo", .{ JavaRc.rd(self.NUMBER) })) orelse return Inheritance.none(JReturn_2)) == @as(i32, 0))) {
+            return Inheritance.upcast(?*String, JavaRc.rd(self.NUMBER));
+        } else if (((Inheritance.jx(Inheritance.call((parameterType orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }), "compareTo", .{ JavaRc.rd(self.EXPRESSION) })) orelse return Inheritance.none(JReturn_2)) == @as(i32, 0))) {
+            return Inheritance.upcast(?*String, JavaRc.rd(self.EXPRESSION));
+        } else if (((Inheritance.jx(Inheritance.call((parameterType orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }), "compareTo", .{ JavaRc.rd(self.CAMERA) })) orelse return Inheritance.none(JReturn_2)) == @as(i32, 0))) {
+            return Inheritance.upcast(?*String, JavaRc.rd(self.CAMERA));
+        } else if (((Inheritance.jx(Inheritance.call((parameterType orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }), "compareTo", .{ JavaRc.rd(self.FORCE_MULTIPLIER) })) orelse return Inheritance.none(JReturn_2)) == @as(i32, 0))) {
+            return Inheritance.upcast(?*String, JavaRc.rd(self.FORCE_MULTIPLIER));
+        } else if (((Inheritance.jx(Inheritance.call((parameterType orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }), "compareTo", .{ JavaRc.rd(self.STRING) })) orelse return Inheritance.none(JReturn_2)) == @as(i32, 0))) {
+            return Inheritance.upcast(?*String, JavaRc.rd(self.STRING));
+        } else if (((Inheritance.jx(Inheritance.call((parameterType orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }), "compareTo", .{ JavaRc.rd(self.LAYER) })) orelse return Inheritance.none(JReturn_2)) == @as(i32, 0))) {
+            return Inheritance.upcast(?*String, JavaRc.rd(self.LAYER));
+        } else if (((Inheritance.jx(Inheritance.call((parameterType orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }), "compareTo", .{ JavaRc.rd(self.COLOR) })) orelse return Inheritance.none(JReturn_2)) == @as(i32, 0))) {
+            return Inheritance.upcast(?*String, JavaRc.rd(self.COLOR));
+        } else if (((Inheritance.jx(Inheritance.call((parameterType orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }), "compareTo", .{ JavaRc.rd(self.FILE) })) orelse return Inheritance.none(JReturn_2)) == @as(i32, 0))) {
+            return Inheritance.upcast(?*String, JavaRc.rd(self.FILE));
+        } else if (((Inheritance.jx(Inheritance.call((parameterType orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }), "compareTo", .{ JavaRc.rd(self.JOY_AXIS) })) orelse return Inheritance.none(JReturn_2)) == @as(i32, 0))) {
+            return Inheritance.upcast(?*String, JavaRc.rd(self.JOY_AXIS));
+        } else if (((Inheritance.jx(Inheritance.call((parameterType orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }), "compareTo", .{ JavaRc.rd(self.STRING_WITH_SELECTOR) })) orelse return Inheritance.none(JReturn_2)) == @as(i32, 0))) {
+            return Inheritance.upcast(?*String, JavaRc.rd(self.STRING_WITH_SELECTOR));
+        } else if (((Inheritance.jx(Inheritance.call((parameterType orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }), "compareTo", .{ JavaRc.rd(self.SCENE_NAME) })) orelse return Inheritance.none(JReturn_2)) == @as(i32, 0))) {
+            return Inheritance.upcast(?*String, JavaRc.rd(self.SCENE_NAME));
+        } else if (((Inheritance.jx(Inheritance.call((parameterType orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }), "compareTo", .{ JavaRc.rd(self.OBJECT_POINT_NAME) })) orelse return Inheritance.none(JReturn_2)) == @as(i32, 0))) {
+            return Inheritance.upcast(?*String, JavaRc.rd(self.OBJECT_POINT_NAME));
+        } else if (((Inheritance.jx(Inheritance.call((parameterType orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }), "compareTo", .{ JavaRc.rd(self.OBJECT_ANIMATION_NAME) })) orelse return Inheritance.none(JReturn_2)) == @as(i32, 0))) {
+            return Inheritance.upcast(?*String, JavaRc.rd(self.OBJECT_ANIMATION_NAME));
+        } else if (((Inheritance.jx(Inheritance.call((parameterType orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }), "compareTo", .{ JavaRc.rd(self.VARIABLE) })) orelse return Inheritance.none(JReturn_2)) == @as(i32, 0))) {
+            return Inheritance.upcast(?*String, JavaRc.rd(self.VARIABLE));
+        } else if (((Inheritance.jx(Inheritance.call((parameterType orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }), "compareTo", .{ JavaRc.rd(self.OBJECT_VAR) })) orelse return Inheritance.none(JReturn_2)) == @as(i32, 0))) {
+            return Inheritance.upcast(?*String, JavaRc.rd(self.OBJECT_VAR));
+        } else if (((Inheritance.jx(Inheritance.call((parameterType orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }), "compareTo", .{ JavaRc.rd(self.GLOBAL_VAR) })) orelse return Inheritance.none(JReturn_2)) == @as(i32, 0))) {
+            return Inheritance.upcast(?*String, JavaRc.rd(self.GLOBAL_VAR));
+        } else if (((Inheritance.jx(Inheritance.call((parameterType orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }), "compareTo", .{ JavaRc.rd(self.SCENE_VAR) })) orelse return Inheritance.none(JReturn_2)) == @as(i32, 0))) {
+            return Inheritance.upcast(?*String, JavaRc.rd(self.SCENE_VAR));
+        } else if (((Inheritance.jx(Inheritance.call((parameterType orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_2); }), "compareTo", .{ JavaRc.rd(self.RELATIONAL_OPERATOR) })) orelse return Inheritance.none(JReturn_2)) == @as(i32, 0))) {
+            return Inheritance.upcast(?*String, JavaRc.rd(self.RELATIONAL_OPERATOR));
         } else {
-            std.debug.panic("{any}", .{error.RuntimeException});
+            { Inheritance.throwObject((Inheritance.jx(RuntimeException.create()) orelse return Inheritance.none(JReturn_2))); return Inheritance.none(JReturn_2); }
         }
     }
     
 
     pub fn isObject(self: *Self, parameterType: ?*String) bool {
-        return Object.same(parameterType, self.OBJECT) or Object.same(parameterType, self.OBJECT_PTR) or Object.same(parameterType, self.OBJECT_LIST) or Object.same(parameterType, self.OBJECT_LIST_WITHOUT_PICKING);
+        return (((Object.same(parameterType, JavaRc.rd(self.OBJECT)) or Object.same(parameterType, JavaRc.rd(self.OBJECT_PTR))) or Object.same(parameterType, JavaRc.rd(self.OBJECT_LIST))) or Object.same(parameterType, JavaRc.rd(self.OBJECT_LIST_WITHOUT_PICKING)));
     }
     
 
     pub fn isBehavior(self: *Self, parameterType: ?*String) bool {
-        return Object.same(parameterType, self.BEHAVIOR);
+        return Object.same(parameterType, JavaRc.rd(self.BEHAVIOR));
     }
     
 
     pub fn isExpression(self: *Self, @"type": ?*String, parameterType: ?*String) bool {
-        if (Object.same(@"type", self.NUMBER)) {
-            return Object.same(parameterType, self.EXPRESSION) or Object.same(parameterType, self.CAMERA) or Object.same(parameterType, self.FORCE_MULTIPLIER);
+        if (Object.same(@"type", JavaRc.rd(self.NUMBER))) {
+            return ((Object.same(parameterType, JavaRc.rd(self.EXPRESSION)) or Object.same(parameterType, JavaRc.rd(self.CAMERA))) or Object.same(parameterType, JavaRc.rd(self.FORCE_MULTIPLIER)));
         } else if (Object.same(@"type", String.literal("string"))) {
-            return Object.same(parameterType, self.STRING) or Object.same(parameterType, self.LAYER) or Object.same(parameterType, self.COLOR) or Object.same(parameterType, self.FILE) or Object.same(parameterType, self.JOY_AXIS) or Object.same(parameterType, self.STRING_WITH_SELECTOR) or Object.same(parameterType, self.SCENE_NAME) or Object.same(parameterType, self.OBJECT_POINT_NAME) or Object.same(parameterType, self.OBJECT_ANIMATION_NAME);
-        } else if (Object.same(@"type", self.VARIABLE)) {
-            return Object.same(parameterType, self.OBJECT_VAR) or Object.same(parameterType, self.GLOBAL_VAR) or Object.same(parameterType, self.SCENE_VAR);
+            return ((((((((Object.same(parameterType, JavaRc.rd(self.STRING)) or Object.same(parameterType, JavaRc.rd(self.LAYER))) or Object.same(parameterType, JavaRc.rd(self.COLOR))) or Object.same(parameterType, JavaRc.rd(self.FILE))) or Object.same(parameterType, JavaRc.rd(self.JOY_AXIS))) or Object.same(parameterType, JavaRc.rd(self.STRING_WITH_SELECTOR))) or Object.same(parameterType, JavaRc.rd(self.SCENE_NAME))) or Object.same(parameterType, JavaRc.rd(self.OBJECT_POINT_NAME))) or Object.same(parameterType, JavaRc.rd(self.OBJECT_ANIMATION_NAME)));
+        } else if (Object.same(@"type", JavaRc.rd(self.VARIABLE))) {
+            return ((Object.same(parameterType, JavaRc.rd(self.OBJECT_VAR)) or Object.same(parameterType, JavaRc.rd(self.GLOBAL_VAR))) or Object.same(parameterType, JavaRc.rd(self.SCENE_VAR)));
         }
         return false;
     }

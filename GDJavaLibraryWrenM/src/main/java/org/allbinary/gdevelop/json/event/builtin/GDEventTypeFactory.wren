@@ -78,7 +78,7 @@ class GDEventTypeFactory is JObject {
             return _COMMENT
         } else if ((JR.compareTo(type, _FOR_EACH) == 0)) {
             return _FOR_EACH
-        } else if ((JR.compareTo(type, _FOR_EACH_CHILD) == 0)) {
+        } else if ((JR.objectEquals(_FOR_EACH_CHILD, type) || JR.objectEquals("BuiltinCommonInstructions::ForEachChildVariable", type))) {
             return _FOR_EACH_CHILD
         } else if ((JR.compareTo(type, _GROUP) == 0)) {
             return _GROUP

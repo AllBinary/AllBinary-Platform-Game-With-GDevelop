@@ -76,19 +76,27 @@ class Object;
         
 class SliderAnimationInterfaceFactory: public CompoundAnimationInterfaceFactory {
 
-    private: int32_t width= 0;
+    public: using JavaTwoStep = void;
+    public: explicit SliderAnimationInterfaceFactory(JavaBlank javaBlank);
+        
+    private: int32_t width = {};
 
-    private: int32_t height= 0;
+    private: int32_t height = {};
 
-    public: ScaleProperties* scaleProperties;
+    public: JavaVar<ScaleProperties*> scaleProperties = {};
 
-public: SliderAnimationInterfaceFactory(std::vector<AnimationInterfaceFactoryInterface*> basicAnimationInterfaceFactoryInterfaceArray, int32_t width, int32_t height, AnimationBehaviorFactory* animationBehaviorFactory);
+public: SliderAnimationInterfaceFactory(JavaArray<AnimationInterfaceFactoryInterface*> basicAnimationInterfaceFactoryInterfaceArray, int32_t width, int32_t height, AnimationBehaviorFactory* animationBehaviorFactory);
+public: void javaConstruct(JavaArray<AnimationInterfaceFactoryInterface*> basicAnimationInterfaceFactoryInterfaceArray, int32_t width, int32_t height, AnimationBehaviorFactory* animationBehaviorFactory);
+    public: //array parameters by reference: temporaries
 
-    /*protected*/ public: std::vector<Animation*> createArray(int32_t size);
+    /*protected*/ public: JavaArray<Animation*> createArray(int32_t size);
 
-    /*protected*/ public: Animation* createAnimation(std::vector<Animation*> animationInterfaceArray);
+    /*protected*/ public: virtual Animation* createAnimation(JavaArray<Animation*> animationInterfaceArray);
+    /*protected*/ public: //array parameters by reference: temporaries
 
-    public: void setInitialScale(ScaleProperties* scaleProperties);
+    public: virtual void setInitialScale(ScaleProperties* scaleProperties);
+
+    private: void javaFields();
 
 
 };

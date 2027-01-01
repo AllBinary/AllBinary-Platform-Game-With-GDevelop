@@ -140,7 +140,7 @@
             (progn
             (return-from jreturn 0.0d0)))
         (setf _speed (if (> _deceleration 0.0d0) (min _limit (sqrt (* (* 2.0d0 _deceleration) (abs _distance)))) _limit))
-        (return-from jreturn (copySign (min _speed (/ (abs _distance) _dt)) _distance)))))
+        (return-from jreturn (JR.copySign (min _speed (/ (abs _distance) _dt)) _distance)))))
 
     
 (unless (fboundp 'jm_animateDirection_4) (defgeneric jm_animateDirection_4 (this p1 p2 p3 p4)))
@@ -154,7 +154,7 @@
             (progn
             (return-from jreturn)))
         (setf _degrees (- (JR.toDegrees (atan (slot-value _body 'f_vy) (slot-value _body 'f_vx))) _offset))
-        (setf _heading (floorMod (JR.i32 (JR.round (/ (* _degrees (coerce _directions 'double-float)) 360.0d0))) _directions))
+        (setf _heading (JR.floorMod (JR.i32 (JR.round (/ (* _degrees (coerce _directions 'double-float)) 360.0d0))) _directions))
         (setf _animation (jm_getAnimation_1 (slot-value _layer 'f_gdObject) (JR.concat _prefix (JR.str _heading))))
         (if (jm_setAnimation_1 (slot-value _layer 'f_gdObject) _animation)
             (progn
@@ -252,7 +252,7 @@
             (return-from jreturn nil)))
         (setf _body (jm_motion_1 this _layer))
         (setf _delta (- (JR.toDegrees (atan (slot-value _body 'f_vy) (slot-value _body 'f_vx))) _center))
-        (return-from jreturn (<= (abs (IEEEremainder _delta 360.0d0)) _tolerance)))))
+        (return-from jreturn (<= (abs (JR.IEEEremainder _delta 360.0d0)) _tolerance)))))
 
     
 (unless (fboundp 'jm_moving_1) (defgeneric jm_moving_1 (this p1)))
@@ -500,7 +500,7 @@
         (setf (slot-value _body 'f_remainderY) (JR.i32 (- (slot-value _body 'f_remainderY) _dy)))
         (if _rotate
             (progn
-            (setf _diff (IEEEremainder (- (+ (JR.toDegrees (atan (slot-value _body 'f_vy) (slot-value _body 'f_vx))) _offset) (coerce (jm_Angle_0 (slot-value _layer 'f_gdObject)) 'double-float)) 360))
+            (setf _diff (JR.IEEEremainder (- (+ (JR.toDegrees (atan (slot-value _body 'f_vy) (slot-value _body 'f_vx))) _offset) (coerce (jm_Angle_0 (slot-value _layer 'f_gdObject)) 'double-float)) 360))
             (setf (slot-value _body 'f_remainderAngle) (JR.i32 (+ (slot-value _body 'f_remainderAngle) (max (* (- _turnRate) _dt) (min _diff (* _turnRate _dt))))))
             (setf _change (JR.i32 (slot-value _body 'f_remainderAngle)))
             (setf (slot-value _body 'f_remainderAngle) (JR.i32 (- (slot-value _body 'f_remainderAngle) _change)))

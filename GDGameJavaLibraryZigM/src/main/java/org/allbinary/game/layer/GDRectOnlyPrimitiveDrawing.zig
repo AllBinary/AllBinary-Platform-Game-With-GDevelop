@@ -14,7 +14,8 @@
 // package org.allbinary.game.layer
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -34,16 +35,17 @@ pub const GDRectOnlyPrimitiveDrawing = struct {
     y: i32 = 0,
 
     fn initFields(this: *Self) void {
-        this.logUtil = Inheritance.upcast(?*LogUtil, LogUtil.getInstance());
-        this.rectangleFilledAnimation = ARectangleFilledAnimation.create();
-        this.x = 0;
-        this.y = 0;
+        JavaRc.store(&this.logUtil, Inheritance.upcast(?*LogUtil, (Inheritance.jx(LogUtil.getInstance()) orelse return)));
+        JavaRc.store(&this.rectangleFilledAnimation, (Inheritance.jx(ARectangleFilledAnimation.create()) orelse return));
+        
+        
     }
 
     pub fn create() *Self {
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit();
         return this;
     }
@@ -62,22 +64,22 @@ pub const GDRectOnlyPrimitiveDrawing = struct {
     
 
     pub fn addFillColor(self: *Self, basicColor: ?*BasicColor) void {
-        _ = Inheritance.call(self.rectangleFilledAnimation.?, "setBasicColorP", .{ basicColor });
+        _ = (JavaRc.rd(self.rectangleFilledAnimation) orelse { Inheritance.raiseNull(); return; }).base.setBasicColorP(basicColor);
     }
     
 
     pub fn addFillRectangle(self: *Self, x: i32, y: i32, x2: i32, y2: i32) void {
-        Inheritance.fieldPointer(self.rectangleFilledAnimation.?, "x").* = Inheritance.upcast(@TypeOf(Inheritance.fieldPointer(self.rectangleFilledAnimation.?, "x").*), x);
-        Inheritance.fieldPointer(self.rectangleFilledAnimation.?, "y").* = Inheritance.upcast(@TypeOf(Inheritance.fieldPointer(self.rectangleFilledAnimation.?, "y").*), y);
-        _ = Inheritance.call(self.rectangleFilledAnimation.?, "setWidth", .{ x2 - x });
-        _ = Inheritance.call(self.rectangleFilledAnimation.?, "setHeight", .{ y2 - y });
+        Inheritance.fieldPointer((JavaRc.rd(self.rectangleFilledAnimation) orelse { Inheritance.raiseNull(); return; }), "x").* = x;
+        Inheritance.fieldPointer((JavaRc.rd(self.rectangleFilledAnimation) orelse { Inheritance.raiseNull(); return; }), "y").* = y;
+        _ = (Inheritance.jx((JavaRc.rd(self.rectangleFilledAnimation) orelse { Inheritance.raiseNull(); return; }).base.setWidth((x2 -% x))) orelse return);
+        _ = (JavaRc.rd(self.rectangleFilledAnimation) orelse { Inheritance.raiseNull(); return; }).base.setHeight((y2 -% y));
     }
     
 
     pub fn paintXY(self: *Self, graphics: ?*Graphics, x: i32, y: i32) void {
         _ = x;
         _ = y;
-        _ = Inheritance.call(self.rectangleFilledAnimation.?, "paintXY", .{ graphics, self.x, self.y });
+        _ = (JavaRc.rd(self.rectangleFilledAnimation) orelse { Inheritance.raiseNull(); return; }).paintXY(graphics, self.x, self.y);
     }
     
 

@@ -12,7 +12,13 @@ class GDBehaviorUtil {
 
     val DRAGGABLE_BEHAVIOR_INDEX : Int = 1
 
-    val MAX : Int = this.DRAGGABLE_BEHAVIOR_INDEX + 1
+    val PHYSICS2_BEHAVIOR_INDEX : Int = 2
+
+    val TOPDOWNMOVEMENT_BEHAVIOR_INDEX : Int = this.PHYSICS2_BEHAVIOR_INDEX + 1
+
+    val SPRITEPROJECTION_BEHAVIOR_INDEX : Int = this.TOPDOWNMOVEMENT_BEHAVIOR_INDEX + 1
+
+    val MAX : Int = this.SPRITEPROJECTION_BEHAVIOR_INDEX + 1
 
     def getInstance(index : Int) : GDBehavior = {
         if (index == this.PATHFINDING_BEHAVIOR_INDEX) {

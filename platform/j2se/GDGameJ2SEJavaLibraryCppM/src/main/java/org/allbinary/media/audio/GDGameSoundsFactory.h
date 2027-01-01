@@ -66,13 +66,17 @@ class GDGameSoundsFactory
             : public virtual Object
              {
 
-    private: static SoundsFactoryInterface* STATIC;
+    private: static JavaVar<SoundsFactoryInterface*> STATIC;
 
     public: static SoundsFactoryInterface* getInstance();
 
 
             
     public: GDGameSoundsFactory();
+    public: void javaConstruct();
+        
+    public: using JavaTwoStep = void;
+    public: explicit GDGameSoundsFactory(JavaBlank javaBlank);
         
 };
 

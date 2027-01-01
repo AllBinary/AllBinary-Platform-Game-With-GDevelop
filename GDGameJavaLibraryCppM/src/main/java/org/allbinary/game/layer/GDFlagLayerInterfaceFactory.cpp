@@ -18,9 +18,6 @@
         
         #include "org/allbinary/game/layer/GDFlagLayerInterfaceFactory.h"
         
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/game/layer/GDCustomGameLayerFactory.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <vector>
         
@@ -118,13 +115,24 @@
 #include "AllBinaryGameLayerManager.h"
 #endif
 
-auto GDFlagLayerInterfaceFactory::instance_owner() -> GDFlagLayerInterfaceFactory* { static std::unique_ptr<GDFlagLayerInterfaceFactory> value(new GDFlagLayerInterfaceFactory()); return value.get(); }
-GDFlagLayerInterfaceFactory* GDFlagLayerInterfaceFactory::instance = nullptr;
 
-    auto GDFlagLayerInterfaceFactory::getInstance() -> GDFlagLayerInterfaceFactory* { return instance_owner(); }
+GDFlagLayerInterfaceFactory::GDFlagLayerInterfaceFactory(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
+
+        auto GDFlagLayerInterfaceFactory::instance_owner() -> JavaVar<GDFlagLayerInterfaceFactory*>& { static JavaOnce<JavaVar<GDFlagLayerInterfaceFactory*>> value; return value.get([](JavaVar<GDFlagLayerInterfaceFactory*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDFlagLayerInterfaceFactory>().get())); }); }
+/*final*/JavaFin<GDFlagLayerInterfaceFactory*> GDFlagLayerInterfaceFactory::instance = std::move(GDFlagLayerInterfaceFactory::instance_owner());
+
+    auto GDFlagLayerInterfaceFactory::getInstance() -> GDFlagLayerInterfaceFactory* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 
 
-GDFlagLayerInterfaceFactory::GDFlagLayerInterfaceFactory() : logUtil(LogUtil::getInstance()){
+GDFlagLayerInterfaceFactory::GDFlagLayerInterfaceFactory() : GDFlagLayerInterfaceFactory(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
+        }
+        
+auto GDFlagLayerInterfaceFactory::javaConstruct() -> void
+            {
+        (JavaTemps(), this->javaFields());
 }
 
 
@@ -132,50 +140,45 @@ GDFlagLayerInterfaceFactory::GDFlagLayerInterfaceFactory() : logUtil(LogUtil::ge
             
     auto GDFlagLayerInterfaceFactory::getNextInstance(ABHashtable<Object*, Object*>* hashtable, int32_t x, int32_t y, int32_t z) -> AllBinaryLayer*{
 
-    BasicArrayList* gameLayerList = new BasicArrayListD();;
+    JavaFin<BasicArrayList*> gameLayerList = (JavaTemps(), javaFresh(JavaNew<BasicArrayListD>().get()));;
     
 
-    BasicArrayList* gameLayerDestroyedList = new BasicArrayListD();;
+    JavaFin<BasicArrayList*> gameLayerDestroyedList = (JavaTemps(), javaFresh(JavaNew<BasicArrayListD>().get()));;
     
 
-    BasicArrayList* behaviorList = new BasicArrayListD();;
+    JavaFin<BasicArrayList*> behaviorList = (JavaTemps(), javaFresh(JavaNew<BasicArrayListD>().get()));;
     
 
-    std::vector<Group*> groupInterface = 
-                                                        {
-                                                            
-                                                        };;
+    JavaArray<Group*> groupInterface = (JavaTemps(), JavaArray<Group*>(0));;
     
 
-    std::vector<AnimationInterfaceFactoryInterface*> animationInterfaceFactoryInterfaceArray = 
-                                                        {
-                                                            NullRotationAnimationFactory::getFactoryInstance()
-                                                        };;
+    JavaArray<AnimationInterfaceFactoryInterface*> animationInterfaceFactoryInterfaceArray = (JavaTemps(), JavaArray<AnimationInterfaceFactoryInterface*>{
+                                                            JavaTemps().keep(NullRotationAnimationFactory::getFactoryInstance())
+                                                        });;
     
 
-    std::vector<BasicAnimationInterfaceFactoryInterface*> proceduralAnimationInterfaceFactoryInterfaceArray = 
-                                                        {
-                                                            NullRotationAnimationFactory::getFactoryInstance()
-                                                        };;
+    JavaArray<BasicAnimationInterfaceFactoryInterface*> proceduralAnimationInterfaceFactoryInterfaceArray = (JavaTemps(), JavaArray<BasicAnimationInterfaceFactoryInterface*>{
+                                                            JavaTemps().keep(NullRotationAnimationFactory::getFactoryInstance())
+                                                        });;
     
 
-    Rectangle* layerInfo = RectangleFactory::cppStatic_SINGLETON();;
+    JavaFin<Rectangle*> layerInfo = RectangleFactory::SINGLETON;;
     
 
-    std::vector<std::vector<Rectangle*>> rectangleArrayOfArrays = RectangleFactory::ARRAY_OF_ARRAYS;;
+    JavaArray<JavaArray<Rectangle*>> rectangleArrayOfArrays = RectangleFactory::ARRAY_OF_ARRAYS;;
     
 
-    GDGameLayerFactory* gameLayerFactory = new GDGameLayerFactory(gameLayerList, gameLayerDestroyedList, groupInterface, behaviorList, animationInterfaceFactoryInterfaceArray, proceduralAnimationInterfaceFactoryInterfaceArray, layerInfo, rectangleArrayOfArrays, GDRotationBehaviorFactory::getInstance(), false);;
+    JavaFin<GDGameLayerFactory*> gameLayerFactory = (JavaTemps(), javaFresh(JavaNew<GDGameLayerFactory>(javaOrdered(javaRaw(gameLayerList)),javaOrdered( javaRaw(gameLayerDestroyedList)),javaOrdered( groupInterface),javaOrdered( javaRaw(behaviorList)),javaOrdered( animationInterfaceFactoryInterfaceArray),javaOrdered( proceduralAnimationInterfaceFactoryInterfaceArray),javaOrdered( javaRaw(layerInfo)),javaOrdered( rectangleArrayOfArrays), JavaTemps().keep(GDRotationBehaviorFactory::getInstance()), false).get()));;
     
 
-    GDObject* gdObject = new GDObject(int32_t(0), int32_t(0), GDFlagLayerInterfaceFactory::NAME, StringUtil::getInstance()->EMPTY_STRING);;
+    JavaFin<GDObject*> gdObject = (JavaTemps(), javaFresh(JavaNew<GDObject>(javaOrdered(int32_t(0)),javaOrdered( int32_t(0)),javaOrdered( javaRaw(GDFlagLayerInterfaceFactory::NAME)), JavaTemps().keep(javaHere(JavaTemps().keep(StringUtil::getInstance()))->EMPTY_STRING)).get()));;
     
-gdObject->set(StringUtil::getInstance()->EMPTY_STRING, x, y, z);
+(JavaTemps(), gdObject->set(JavaTemps().keep(javaHere(JavaTemps().keep(StringUtil::getInstance()))->EMPTY_STRING), x, y, z));
     
 
-    GDGameLayer* layer = ([](auto* receiver, auto&&... values) -> decltype(receiver->create(values...)) { if (auto* widget = dynamic_cast<GDCustomGameLayerFactory*>(receiver)) return widget->GDCustomGameLayerFactory::create(values...); return receiver->create(values...); }(gameLayerFactory,  -1, GDFlagLayerInterfaceFactory::NAME, gdObject, 0.0, 0.0, new GDConditionWithGroupActions()));;
+    JavaFin<GDGameLayer*> layer = (JavaTemps(), javaFresh(gameLayerFactory->create( -1, javaRaw(GDFlagLayerInterfaceFactory::NAME), javaRaw(gdObject), 0.0f, 0.0f, JavaTemps().keep(JavaNew<GDConditionWithGroupActions>().get()))));;
     
-layer->setAllBinaryGameLayerManager(dynamic_cast<AllBinaryGameLayerManager*>(hashtable->get(AllBinaryGameLayerManager::ID)));
+(JavaTemps(), layer->setAllBinaryGameLayerManager(JavaTemps().keep(javaCast<AllBinaryGameLayerManager*>(JavaTemps().keep(javaHere(hashtable)->get(javaRaw(AllBinaryGameLayerManager::ID)))))));
     
 
 
@@ -183,7 +186,15 @@ layer->setAllBinaryGameLayerManager(dynamic_cast<AllBinaryGameLayerManager*>(has
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return layer;
+                        return JavaTemps().keep(layer);
+}
+
+
+    auto GDFlagLayerInterfaceFactory::javaFields() -> void{
+(JavaTemps(), this->logUtil= javaFresh(LogUtil::getInstance()));
+    
+this->index= 0;
+    
 }
 
 

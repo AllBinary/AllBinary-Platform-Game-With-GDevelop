@@ -35,10 +35,13 @@ typedef struct BaseGDNodeStats BaseGDNodeStats;
 struct BaseGDNodeStats {
     char unused;
 };
+extern const JavaRefs BaseGDNodeStats_refs;
 
 
 BaseGDNodeStats* BaseGDNodeStats_new(void);
 void BaseGDNodeStats_init(BaseGDNodeStats* this);
+#define BaseGDNodeStats_new0 BaseGDNodeStats_new
+#define BaseGDNodeStats_init0 BaseGDNodeStats_init
 
 void BaseGDNodeStats_reset(BaseGDNodeStats* this);
 

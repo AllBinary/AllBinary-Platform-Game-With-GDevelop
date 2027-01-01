@@ -60,11 +60,15 @@ class TouchButtonAllStopResource
             : public virtual Object
              {
 
-    public: static inline const std::string RESOURCE = "/touch_button_all_stop_64_by_64.png";
+    public: static inline const /*final*/std::string RESOURCE = "/touch_button_all_stop_64_by_64.png";
 
 
             
     public: TouchButtonAllStopResource();
+    public: void javaConstruct();
+        
+    public: using JavaTwoStep = void;
+    public: explicit TouchButtonAllStopResource(JavaBlank javaBlank);
         
 };
 

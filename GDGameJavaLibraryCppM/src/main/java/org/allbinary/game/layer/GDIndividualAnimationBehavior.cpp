@@ -27,44 +27,6 @@
         
         #include "org/allbinary/game/layer/GDIndividualAnimationBehavior.h"
         
-#include <org/allbinary/animation/image/BottomToTopImageAnimation.h>
-#include <org/allbinary/animation/image/LeftToRightImageAnimation.h>
-#include <org/allbinary/animation/image/RightToLeftImageAnimation.h>
-#include <org/allbinary/animation/image/TopToBottomImageAnimation.h>
-#include <org/allbinary/animation/compound/AutoCompoundRotationAnimation.h>
-#include <org/allbinary/animation/compound/CompoundRotationAnimation.h>
-#include <org/allbinary/animation/compound/SimultaneousCompoundRotationAnimation.h>
-#include <org/allbinary/animation/image/ImageArraySpecialAnimation.h>
-#include <org/allbinary/animation/image/ImageSegmentAnimation.h>
-#include <org/allbinary/animation/special/TitleAnimation.h>
-#include <org/allbinary/animation/TimedVectorAnimation.h>
-#include <org/allbinary/animation/VectorBaseRotationAnimation.h>
-#include <org/allbinary/animation/caption/CaptionIndexedAnimation.h>
-#include <org/allbinary/animation/compound/CompoundIndexedAnimation.h>
-#include <org/allbinary/animation/compound/ScrollBarAnimation.h>
-#include <org/allbinary/animation/compound/SimultaneousCompoundIndexedAnimation.h>
-#include <org/allbinary/animation/compound/SliderAnimation.h>
-#include <org/allbinary/animation/image/ImageAnimation.h>
-#include <org/allbinary/animation/image/ImageArrayAnimation.h>
-#include <org/allbinary/animation/image/sprite/SpriteIndexedAnimation.h>
-#include <org/allbinary/animation/image/TweenedImageAnimation.h>
-#include <org/allbinary/animation/special/SpecialAnimation.h>
-#include <org/allbinary/animation/text/TextAnimation.h>
-#include <org/allbinary/animation/vector/ARectangleFilledAnimation.h>
-#include <org/allbinary/animation/vector/RectangleFilledAdjustedAnimation.h>
-#include <org/allbinary/animation/VectorAnimation.h>
-#include <org/allbinary/animation/caption/CaptionAnimation.h>
-#include <org/allbinary/animation/vector/CircleAnimation.h>
-#include <org/allbinary/animation/vector/CircleFilledAnimation.h>
-#include <org/allbinary/animation/vector/LineAnimation.h>
-#include <org/allbinary/animation/vector/RectangleAdjustedAnimation.h>
-#include <org/allbinary/animation/vector/RectangleAnimation.h>
-#include <org/allbinary/animation/vector/RectangleFilledAnimation.h>
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/game/layer/GDPrimitiveDrawing.h>
-#include <org/allbinary/game/layer/GDPrimitiveDrawingLinesOnly.h>
-#include <org/allbinary/game/layer/GDRectOnlyPrimitiveDrawing.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <vector>
         
@@ -77,6 +39,8 @@
             #include "java/lang/Exception.h"
         
             #include "java/lang/Math.h"
+        
+            #include "java/lang/Long.h"
         
 #include <org/allbinary/animation/IndexedAnimation.h>
 
@@ -115,64 +79,182 @@
 #endif
 
 
-GDIndividualAnimationBehavior::GDIndividualAnimationBehavior() {
+GDIndividualAnimationBehavior::GDIndividualAnimationBehavior() : GDIndividualAnimationBehavior(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
-        auto GDIndividualAnimationBehavior::instance_owner() -> GDIndividualAnimationBehavior* { static std::unique_ptr<GDIndividualAnimationBehavior> value(new GDIndividualAnimationBehavior()); return value.get(); }
-GDIndividualAnimationBehavior* GDIndividualAnimationBehavior::instance = nullptr;
+        
+auto GDIndividualAnimationBehavior::javaConstruct() -> void {
+        (JavaTemps(), JavaSuper<GDAnimationBehaviorBase>{this});
+        }
+        
+GDIndividualAnimationBehavior::GDIndividualAnimationBehavior(JavaBlank javaBlank) : GDAnimationBehaviorBase(javaBlank) {
+            (void) javaBlank;
+        }
 
-    auto GDIndividualAnimationBehavior::getInstance() -> GDIndividualAnimationBehavior* { return instance_owner(); }
+        auto GDIndividualAnimationBehavior::instance_owner() -> JavaVar<GDIndividualAnimationBehavior*>& { static JavaOnce<JavaVar<GDIndividualAnimationBehavior*>> value; return value.get([](JavaVar<GDIndividualAnimationBehavior*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDIndividualAnimationBehavior>().get())); }); }
+/*final*/JavaFin<GDIndividualAnimationBehavior*> GDIndividualAnimationBehavior::instance = std::move(GDIndividualAnimationBehavior::instance_owner());
+
+    auto GDIndividualAnimationBehavior::getInstance() -> GDIndividualAnimationBehavior* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 
 
-    auto GDIndividualAnimationBehavior::animate(GDObject* gdObject, std::vector<IndexedAnimation*> initIndexedAnimationInterfaceArray, int64_t timeDelta) -> void{
+    auto GDIndividualAnimationBehavior::hasAnimationEnded(IndexedAnimation* current) -> bool{
+
+                        if((JavaTemps(), !javaHere(current)->isLastFrame() || !((dynamic_cast<const IndexedAnimationBehavior*>(JavaTemps().keep(javaHere(current)->getAnimationBehavior())) != nullptr))))
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return false;
+
+                                    }
+                                
+
+    JavaFin<IndexedAnimationBehavior*> behavior = (JavaTemps(), javaFresh(javaCast<IndexedAnimationBehavior*>(JavaTemps().keep(javaHere(current)->getAnimationBehavior()))));;
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(behavior->loopTotal >= 0 && behavior->elapsedTime >= behavior->frameDelayTime);
+}
+
+
+    auto GDIndividualAnimationBehavior::animate(GDObject* gdObject, JavaArray<IndexedAnimation*> initIndexedAnimationInterfaceArray, int64_t timeDelta) -> void{
 
         try {
             
-    IndexedAnimation* indexedAnimation = initIndexedAnimationInterfaceArray[gdObject->animation];;
-    
-
-    IndexedAnimationBehavior* indexedAnimationBehavior = dynamic_cast<IndexedAnimationBehavior*>(indexedAnimation->getAnimationBehavior());;
-    
-
-                        if(indexedAnimationBehavior->loopTotal < 0 || !([](auto* receiver, auto&&... values) -> decltype(receiver->isLastFrame(values...)) { if (auto* widget = dynamic_cast<CaptionIndexedAnimation*>(receiver)) return widget->CaptionIndexedAnimation::isLastFrame(values...); if (auto* widget = dynamic_cast<SpriteIndexedAnimation*>(receiver)) return widget->SpriteIndexedAnimation::isLastFrame(values...); return receiver->isLastFrame(values...); }(indexedAnimation)))
+                        if((JavaTemps(), timeDelta <= 0 || javaHere(gdObject)->timeScale == 0))
                         
                                     {
-                                    indexedAnimationBehavior->elapsedTime += timeDelta;
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return ;
+
+                                    }
+                                
+
+    JavaFin<IndexedAnimation*> indexedAnimation = (JavaTemps(), javaFresh(initIndexedAnimationInterfaceArray[javaHere(gdObject)->animation]));;
     
 
-                        if(indexedAnimationBehavior->elapsedTime > (indexedAnimationBehavior->frameDelayTime /Math::abs(gdObject->timeScale)))
-                        
-                                    {
-                                    indexedAnimationBehavior->elapsedTime= 0;
+    int32_t expected = (JavaTemps(), javaHere(gdObject)->animationFrameCount());;
     
 
-                        if(gdObject->timeScale > 0)
+                        if((JavaTemps(), expected > 0 && expected != indexedAnimation->getSize()))
                         
                                     {
-                                    ([](auto* receiver, auto&&... values) -> decltype(receiver->nextFrame(values...)) { if (auto* widget = dynamic_cast<BottomToTopImageAnimation*>(receiver)) return widget->BottomToTopImageAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<LeftToRightImageAnimation*>(receiver)) return widget->LeftToRightImageAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<RightToLeftImageAnimation*>(receiver)) return widget->RightToLeftImageAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<TopToBottomImageAnimation*>(receiver)) return widget->TopToBottomImageAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<AutoCompoundRotationAnimation*>(receiver)) return widget->AutoCompoundRotationAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<CompoundRotationAnimation*>(receiver)) return widget->CompoundRotationAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<SimultaneousCompoundRotationAnimation*>(receiver)) return widget->SimultaneousCompoundRotationAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<ImageArraySpecialAnimation*>(receiver)) return widget->ImageArraySpecialAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<ImageSegmentAnimation*>(receiver)) return widget->ImageSegmentAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<TitleAnimation*>(receiver)) return widget->TitleAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<TimedVectorAnimation*>(receiver)) return widget->TimedVectorAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<VectorBaseRotationAnimation*>(receiver)) return widget->VectorBaseRotationAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<CaptionIndexedAnimation*>(receiver)) return widget->CaptionIndexedAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<CompoundIndexedAnimation*>(receiver)) return widget->CompoundIndexedAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<ScrollBarAnimation*>(receiver)) return widget->ScrollBarAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<SimultaneousCompoundIndexedAnimation*>(receiver)) return widget->SimultaneousCompoundIndexedAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<SliderAnimation*>(receiver)) return widget->SliderAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<ImageAnimation*>(receiver)) return widget->ImageAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<ImageArrayAnimation*>(receiver)) return widget->ImageArrayAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<SpriteIndexedAnimation*>(receiver)) return widget->SpriteIndexedAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<TweenedImageAnimation*>(receiver)) return widget->TweenedImageAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<SpecialAnimation*>(receiver)) return widget->SpecialAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<TextAnimation*>(receiver)) return widget->TextAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<VectorAnimation*>(receiver)) return widget->VectorAnimation::nextFrame(values...); return receiver->nextFrame(values...); }(indexedAnimation));;
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return ;
+
+                                    }
+                                
+
+    JavaFin<IndexedAnimationBehavior*> timing = (JavaTemps(), javaFresh(javaCast<IndexedAnimationBehavior*>(JavaTemps().keep(indexedAnimation->getAnimationBehavior()))));;
+    
+
+    bool forward = (JavaTemps(), javaHere(gdObject)->timeScale > 0);;
+    
+
+    bool looping = (JavaTemps(), timing->loopTotal < 0);;
+    
+
+    int64_t delay = (JavaTemps(), timing->frameDelayTime);;
+    
+
+    int64_t scaledDelta = (JavaTemps(), Math::round(JavaTemps().keep(timeDelta *Math::abs(JavaTemps().keep(static_cast<double>(JavaTemps().keep(javaHere(gdObject)->timeScale)))))));;
+    
+
+    int64_t elapsed = (JavaTemps(), Math::min(JavaTemps().keep(timing->elapsedTime), Long.MAX_VALUE -scaledDelta) +scaledDelta);;
+    
+
+    int64_t steps = (JavaTemps(), delay > 0
+                        ?
+                                elapsed /javaDivisor(delay)
+                                :
+
+                            1);;
+    
+(JavaTemps(), timing->elapsedTime= javaFresh(delay > 0
+                        ?
+                                elapsed % javaDivisor(delay)
+                                :
+
+                            0));
+    
+
+    int32_t size = (JavaTemps(), indexedAnimation->getSize());;
+    
+
+                        if(looping && size > 0)
+                        
+                                    {
+                                    (JavaTemps(), steps %= javaDivisor(size));
     
 
                                     }
                                 
                         else {
-                            ([](auto* receiver, auto&&... values) -> decltype(receiver->previousFrame(values...)) { if (auto* widget = dynamic_cast<BottomToTopImageAnimation*>(receiver)) return widget->BottomToTopImageAnimation::previousFrame(values...); if (auto* widget = dynamic_cast<LeftToRightImageAnimation*>(receiver)) return widget->LeftToRightImageAnimation::previousFrame(values...); if (auto* widget = dynamic_cast<RightToLeftImageAnimation*>(receiver)) return widget->RightToLeftImageAnimation::previousFrame(values...); if (auto* widget = dynamic_cast<TopToBottomImageAnimation*>(receiver)) return widget->TopToBottomImageAnimation::previousFrame(values...); if (auto* widget = dynamic_cast<AutoCompoundRotationAnimation*>(receiver)) return widget->AutoCompoundRotationAnimation::previousFrame(values...); if (auto* widget = dynamic_cast<CompoundRotationAnimation*>(receiver)) return widget->CompoundRotationAnimation::previousFrame(values...); if (auto* widget = dynamic_cast<SimultaneousCompoundRotationAnimation*>(receiver)) return widget->SimultaneousCompoundRotationAnimation::previousFrame(values...); if (auto* widget = dynamic_cast<ImageSegmentAnimation*>(receiver)) return widget->ImageSegmentAnimation::previousFrame(values...); if (auto* widget = dynamic_cast<TitleAnimation*>(receiver)) return widget->TitleAnimation::previousFrame(values...); if (auto* widget = dynamic_cast<VectorBaseRotationAnimation*>(receiver)) return widget->VectorBaseRotationAnimation::previousFrame(values...); if (auto* widget = dynamic_cast<CaptionIndexedAnimation*>(receiver)) return widget->CaptionIndexedAnimation::previousFrame(values...); if (auto* widget = dynamic_cast<CompoundIndexedAnimation*>(receiver)) return widget->CompoundIndexedAnimation::previousFrame(values...); if (auto* widget = dynamic_cast<ScrollBarAnimation*>(receiver)) return widget->ScrollBarAnimation::previousFrame(values...); if (auto* widget = dynamic_cast<SimultaneousCompoundIndexedAnimation*>(receiver)) return widget->SimultaneousCompoundIndexedAnimation::previousFrame(values...); if (auto* widget = dynamic_cast<SliderAnimation*>(receiver)) return widget->SliderAnimation::previousFrame(values...); if (auto* widget = dynamic_cast<ImageAnimation*>(receiver)) return widget->ImageAnimation::previousFrame(values...); if (auto* widget = dynamic_cast<ImageArrayAnimation*>(receiver)) return widget->ImageArrayAnimation::previousFrame(values...); if (auto* widget = dynamic_cast<SpriteIndexedAnimation*>(receiver)) return widget->SpriteIndexedAnimation::previousFrame(values...); if (auto* widget = dynamic_cast<TweenedImageAnimation*>(receiver)) return widget->TweenedImageAnimation::previousFrame(values...); if (auto* widget = dynamic_cast<VectorAnimation*>(receiver)) return widget->VectorAnimation::previousFrame(values...); return receiver->previousFrame(values...); }(indexedAnimation));;
+                            (JavaTemps(), steps= Math::min(steps, JavaTemps().keep(Math::max(1, size))));
     
 
                         }
                             
 
-                                    }
-                                
+        while(steps > 0)
+        {
+
+                        if((JavaTemps(), !looping && forward && indexedAnimation->isLastFrame()))
+                        
+                                    {
+                                    (JavaTemps(), timing->elapsedTime= delay);
+    
+break;
+
+                    
 
                                     }
                                 
+
+                        if(forward)
+                        
+                                    {
+                                    (JavaTemps(), indexedAnimation->nextFrame());
+    
+
+                                    }
+                                
+                        else {
+                            (JavaTemps(), indexedAnimation->previousFrame());
+    
+
+                        }
+                            
+steps--;
+    
+}
+
 
                 //: 
-} catch(Exception& e) 
-            {
+} catch(Exception& e_javaThrown)
+            { const auto e_javaHeld = javaCaught(e_javaThrown); Exception& e = *e_javaHeld.get(); (void) e;
 
-    CommonStrings* commonStrings = CommonStrings::getInstance();;
+    JavaFin<CommonStrings*> commonStrings = (JavaTemps(), javaFresh(CommonStrings::getInstance()));;
     
-this->logUtil->put(commonStrings->EXCEPTION, this, "animate", &e);
+(JavaTemps(), javaHere(this->logUtil)->put(JavaTemps().keep(commonStrings->EXCEPTION), this, "animate", &e));
     
 }
 

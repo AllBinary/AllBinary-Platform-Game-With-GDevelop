@@ -53,11 +53,16 @@ namespace GDFormInputProcessor
         if (jclinitDone) { return; }
         jclinitDone = true;
         @jcell_instance = GDFormInputProcessor().jinit_GDFormInputProcessor();
+        @jcell_gdForm = GDForm().jinit_GDForm();
     }
 
     GDFormInputProcessor@ jcell_instance;
     GDFormInputProcessor@ get_instance() property { jclinit(); return jcell_instance; }
     void set_instance(GDFormInputProcessor@ value) property { jclinit(); @jcell_instance = value; }
+
+    GDForm@ jcell_gdForm;
+    GDForm@ get_gdForm() property { jclinit(); return jcell_gdForm; }
+    void set_gdForm(GDForm@ value) property { jclinit(); @jcell_gdForm = value; }
     
 
     GDFormInputProcessor@ getInstance()

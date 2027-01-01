@@ -2,6 +2,7 @@
 
 ; jclass GDGameDesktopMIDlet extends GDGameMIDlet implements MidletJOGLInterface
 ; jfield GDGameDesktopMIDlet DEVICE_ID motionRecognizer dragged
+; jreflect GDGameDesktopMIDlet DEVICE_ID:18:int motionRecognizer:18:AllMotionRecognizer dragged:2:boolean
 ; jprim GDGameDesktopMIDlet DEVICE_ID dragged
 ; jfref GDGameDesktopMIDlet motionRecognizer:AllMotionRecognizer
 section .data
@@ -162,7 +163,7 @@ f_GDGameDesktopMIDlet__init_0: ; jsig I>I
     call f_jm_getInstance_0 ; jsig I>I
     add rsp, 8
     push rax
-    call f_GDGameSoftwareInfo__s_setTempClientInformation_1__hU ; jsig I>I
+    call f_GDGameSoftwareInfo__s_setTempClientInformation_1__hO ; jsig I>I
     add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -327,7 +328,7 @@ f_GDGameDesktopMIDlet__m_init_0: ; jsig I>I
     call f_GDGameDesktopMIDlet__uget_commonStrings ; jsig I>I
     add rsp, 8
     push rax
-    call f_jgetf_START ; jsig I>I
+    call f_jgetf_START__of_org_dallbinary_dstring_dCommonStrings ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+16]
@@ -335,10 +336,10 @@ f_GDGameDesktopMIDlet__m_init_0: ; jsig I>I
     call f_GDGameDesktopMIDlet__uget_commonStrings ; jsig I>I
     add rsp, 8
     push rax
-    call f_jgetf_INIT ; jsig I>I
+    call f_jgetf_INIT__of_org_dallbinary_dstring_dCommonStrings ; jsig I>I
     add rsp, 8
     push rax
-    call f_jm_putF_3__hUOU ; jsig IIII>I
+    call f_jm_putF_3__hSOS ; jsig IIII>I
     add rsp, 32
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -427,10 +428,10 @@ f_GDGameDesktopMIDlet__m_init_0: ; jsig I>I
 .L10:
     push qword [rbp-40]
     push qword [rbp-72]
-    call f_jgetf_ORIENTATION_SENSORS ; jsig I>I
+    call f_jgetf_ORIENTATION_SENSORS__of_org_dallbinary_dgame_dconfiguration_dfeature_dSensorFeatureFactory ; jsig I>I
     add rsp, 8
     push rax
-    call f_jm_removeDefault_1__hU ; jsig II>I
+    call f_jm_removeDefault_1__hO ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -441,10 +442,10 @@ f_GDGameDesktopMIDlet__m_init_0: ; jsig I>I
 .L11:
     push qword [rbp-40]
     push qword [rbp-72]
-    call f_jgetf_NO_ORIENTATION ; jsig I>I
+    call f_jgetf_NO_ORIENTATION__of_org_dallbinary_dgame_dconfiguration_dfeature_dSensorFeatureFactory ; jsig I>I
     add rsp, 8
     push rax
-    call f_jm_addDefault_1__hU ; jsig II>I
+    call f_jm_addDefault_1__hO ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -455,10 +456,10 @@ f_GDGameDesktopMIDlet__m_init_0: ; jsig I>I
 .L12:
     push qword [rbp-40]
     push qword [rbp-64]
-    call f_jgetf_IMAGE_GRAPHICS ; jsig I>I
+    call f_jgetf_IMAGE_GRAPHICS__of_org_dallbinary_dgame_dconfiguration_dfeature_dGraphicsFeatureFactory ; jsig I>I
     add rsp, 8
     push rax
-    call f_jm_addDefault_1__hU ; jsig II>I
+    call f_jm_addDefault_1__hO ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -469,10 +470,10 @@ f_GDGameDesktopMIDlet__m_init_0: ; jsig I>I
 .L13:
     push qword [rbp-40]
     push qword [rbp-64]
-    call f_jgetf_SPRITE_FULL_GRAPHICS ; jsig I>I
+    call f_jgetf_SPRITE_FULL_GRAPHICS__of_org_dallbinary_dgame_dconfiguration_dfeature_dGraphicsFeatureFactory ; jsig I>I
     add rsp, 8
     push rax
-    call f_jm_addDefault_1__hU ; jsig II>I
+    call f_jm_addDefault_1__hO ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -483,10 +484,10 @@ f_GDGameDesktopMIDlet__m_init_0: ; jsig I>I
 .L14:
     push qword [rbp-40]
     push qword [rbp-48]
-    call f_jgetf_HEALTH_BARS ; jsig I>I
+    call f_jgetf_HEALTH_BARS__of_org_dallbinary_dgame_dconfiguration_dfeature_dGameFeatureFactory ; jsig I>I
     add rsp, 8
     push rax
-    call f_jm_addDefault_1__hU ; jsig II>I
+    call f_jm_addDefault_1__hO ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -497,10 +498,10 @@ f_GDGameDesktopMIDlet__m_init_0: ; jsig I>I
 .L15:
     push qword [rbp-40]
     push qword [rbp-48]
-    call f_jgetf_DAMAGE_FLOATERS ; jsig I>I
+    call f_jgetf_DAMAGE_FLOATERS__of_org_dallbinary_dgame_dconfiguration_dfeature_dGameFeatureFactory ; jsig I>I
     add rsp, 8
     push rax
-    call f_jm_addDefault_1__hU ; jsig II>I
+    call f_jm_addDefault_1__hO ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -511,10 +512,10 @@ f_GDGameDesktopMIDlet__m_init_0: ; jsig I>I
 .L16:
     push qword [rbp-40]
     push qword [rbp-48]
-    call f_jgetf_DROPPED_ITEMS ; jsig I>I
+    call f_jgetf_DROPPED_ITEMS__of_org_dallbinary_dgame_dconfiguration_dfeature_dGameFeatureFactory ; jsig I>I
     add rsp, 8
     push rax
-    call f_jm_addDefault_1__hU ; jsig II>I
+    call f_jm_addDefault_1__hO ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -525,10 +526,10 @@ f_GDGameDesktopMIDlet__m_init_0: ; jsig I>I
 .L17:
     push qword [rbp-40]
     push qword [rbp-48]
-    call f_jgetf_SOUND ; jsig I>I
+    call f_jgetf_SOUND__of_org_dallbinary_dgame_dconfiguration_dfeature_dGameFeatureFactory ; jsig I>I
     add rsp, 8
     push rax
-    call f_jm_addDefault_1__hU ; jsig II>I
+    call f_jm_addDefault_1__hO ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -539,10 +540,10 @@ f_GDGameDesktopMIDlet__m_init_0: ; jsig I>I
 .L18:
     push qword [rbp-40]
     push qword [rbp-56]
-    call f_jgetf_MULTI_KEY_PRESS ; jsig I>I
+    call f_jgetf_MULTI_KEY_PRESS__of_org_dallbinary_dgame_dconfiguration_dfeature_dInputFeatureFactory ; jsig I>I
     add rsp, 8
     push rax
-    call f_jm_addDefault_1__hU ; jsig II>I
+    call f_jm_addDefault_1__hO ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -553,10 +554,10 @@ f_GDGameDesktopMIDlet__m_init_0: ; jsig I>I
 .L19:
     push qword [rbp-40]
     push qword [rbp-56]
-    call f_jgetf_REMOVE_DUPLICATE_KEY_PRESSES ; jsig I>I
+    call f_jgetf_REMOVE_DUPLICATE_KEY_PRESSES__of_org_dallbinary_dgame_dconfiguration_dfeature_dInputFeatureFactory ; jsig I>I
     add rsp, 8
     push rax
-    call f_jm_addDefault_1__hU ; jsig II>I
+    call f_jm_addDefault_1__hO ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -590,15 +591,15 @@ f_GDGameDesktopMIDlet__m_init_0: ; jsig I>I
     jmp .L2
 .L22:
     push qword [rbp-80]
-    call f_jgetf_VIBRATION ; jsig I>I
+    call f_jgetf_VIBRATION__of_org_dallbinary_dgame_dconfiguration_dGameConfigurationCentral ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-88]
     push 0
-    call f_jm_getAt_1__hI ; jsig II>I
+    call f_jm_getAt_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
-    call f_jm_setDefaultValue_1__hU ; jsig II>I
+    call f_jm_setDefaultValue_1__hO ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -608,7 +609,7 @@ f_GDGameDesktopMIDlet__m_init_0: ; jsig I>I
     jmp .L2
 .L23:
     push qword [rbp-80]
-    call f_jgetf_VIBRATION ; jsig I>I
+    call f_jgetf_VIBRATION__of_org_dallbinary_dgame_dconfiguration_dGameConfigurationCentral ; jsig I>I
     add rsp, 8
     push rax
     call f_jm_setDefault_0 ; jsig I>I
@@ -621,15 +622,15 @@ f_GDGameDesktopMIDlet__m_init_0: ; jsig I>I
     jmp .L2
 .L24:
     push qword [rbp-80]
-    call f_jgetf_SPEED_CHALLENGE_LEVEL ; jsig I>I
+    call f_jgetf_SPEED_CHALLENGE_LEVEL__of_org_dallbinary_dgame_dconfiguration_dGameConfigurationCentral ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-88]
     push 4
-    call f_jm_getAt_1__hI ; jsig II>I
+    call f_jm_getAt_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
-    call f_jm_setDefaultValue_1__hU ; jsig II>I
+    call f_jm_setDefaultValue_1__hO ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -639,7 +640,7 @@ f_GDGameDesktopMIDlet__m_init_0: ; jsig I>I
     jmp .L2
 .L25:
     push qword [rbp-80]
-    call f_jgetf_SPEED_CHALLENGE_LEVEL ; jsig I>I
+    call f_jgetf_SPEED_CHALLENGE_LEVEL__of_org_dallbinary_dgame_dconfiguration_dGameConfigurationCentral ; jsig I>I
     add rsp, 8
     push rax
     call f_jm_setDefault_0 ; jsig I>I
@@ -652,15 +653,15 @@ f_GDGameDesktopMIDlet__m_init_0: ; jsig I>I
     jmp .L2
 .L26:
     push qword [rbp-80]
-    call f_jgetf_SPEED ; jsig I>I
+    call f_jgetf_SPEED__of_org_dallbinary_dgame_dconfiguration_dGameConfigurationCentral ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-88]
     push 9
-    call f_jm_getAt_1__hI ; jsig II>I
+    call f_jm_getAt_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
-    call f_jm_setDefaultValue_1__hU ; jsig II>I
+    call f_jm_setDefaultValue_1__hO ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -670,7 +671,7 @@ f_GDGameDesktopMIDlet__m_init_0: ; jsig I>I
     jmp .L2
 .L27:
     push qword [rbp-80]
-    call f_jgetf_SPEED ; jsig I>I
+    call f_jgetf_SPEED__of_org_dallbinary_dgame_dconfiguration_dGameConfigurationCentral ; jsig I>I
     add rsp, 8
     push rax
     call f_jm_setDefault_0 ; jsig I>I
@@ -683,15 +684,15 @@ f_GDGameDesktopMIDlet__m_init_0: ; jsig I>I
     jmp .L2
 .L28:
     push qword [rbp-80]
-    call f_jgetf_PLAYER_INPUT_WAIT ; jsig I>I
+    call f_jgetf_PLAYER_INPUT_WAIT__of_org_dallbinary_dgame_dconfiguration_dGameConfigurationCentral ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-88]
     push 0
-    call f_jm_getAt_1__hI ; jsig II>I
+    call f_jm_getAt_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
-    call f_jm_setDefaultValue_1__hU ; jsig II>I
+    call f_jm_setDefaultValue_1__hO ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -701,7 +702,7 @@ f_GDGameDesktopMIDlet__m_init_0: ; jsig I>I
     jmp .L2
 .L29:
     push qword [rbp-80]
-    call f_jgetf_PLAYER_INPUT_WAIT ; jsig I>I
+    call f_jgetf_PLAYER_INPUT_WAIT__of_org_dallbinary_dgame_dconfiguration_dGameConfigurationCentral ; jsig I>I
     add rsp, 8
     push rax
     call f_jm_setDefault_0 ; jsig I>I
@@ -714,15 +715,15 @@ f_GDGameDesktopMIDlet__m_init_0: ; jsig I>I
     jmp .L2
 .L30:
     push qword [rbp-80]
-    call f_jgetf_SCALE ; jsig I>I
+    call f_jgetf_SCALE__of_org_dallbinary_dgame_dconfiguration_dGameConfigurationCentral ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-88]
     push 3
-    call f_jm_getAt_1__hI ; jsig II>I
+    call f_jm_getAt_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
-    call f_jm_setDefaultValue_1__hU ; jsig II>I
+    call f_jm_setDefaultValue_1__hO ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -732,7 +733,7 @@ f_GDGameDesktopMIDlet__m_init_0: ; jsig I>I
     jmp .L2
 .L31:
     push qword [rbp-80]
-    call f_jgetf_SCALE ; jsig I>I
+    call f_jgetf_SCALE__of_org_dallbinary_dgame_dconfiguration_dGameConfigurationCentral ; jsig I>I
     add rsp, 8
     push rax
     call f_jm_setDefault_0 ; jsig I>I
@@ -776,7 +777,7 @@ f_GDGameDesktopMIDlet__m_init_0: ; jsig I>I
     call f_GDGameDesktopMIDlet__uget_commonStrings ; jsig I>I
     add rsp, 8
     push rax
-    call f_jgetf_EXCEPTION ; jsig I>I
+    call f_jgetf_EXCEPTION__of_org_dallbinary_dstring_dCommonStrings ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+16]
@@ -784,11 +785,11 @@ f_GDGameDesktopMIDlet__m_init_0: ; jsig I>I
     call f_GDGameDesktopMIDlet__uget_commonStrings ; jsig I>I
     add rsp, 8
     push rax
-    call f_jgetf_CONSTRUCTOR ; jsig I>I
+    call f_jgetf_CONSTRUCTOR__of_org_dallbinary_dstring_dCommonStrings ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-24]
-    call f_jm_put_4__hUOUO ; jsig IIIII>I
+    call f_jm_put_4__hSOSO ; jsig IIIII>I
     add rsp, 40
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -895,7 +896,7 @@ f_GDGameDesktopMIDlet__m_stopAll_0: ; jsig I>I
     call f_GDGameDesktopMIDlet__uget_commonStrings ; jsig I>I
     add rsp, 8
     push rax
-    call f_jgetf_EXCEPTION ; jsig I>I
+    call f_jgetf_EXCEPTION__of_org_dallbinary_dstring_dCommonStrings ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+16]
@@ -903,7 +904,7 @@ f_GDGameDesktopMIDlet__m_stopAll_0: ; jsig I>I
     shr rax, 3
     push rax
     push qword [rbp-24]
-    call f_jm_put_4__hUOSO ; jsig IIIII>I
+    call f_jm_put_4__hSOSO ; jsig IIIII>I
     add rsp, 40
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -997,7 +998,7 @@ f_GDGameDesktopMIDlet__m_mousePressed_3__pIII: ; jsig IIII>I
     add rsp, 8
     push rax
     push qword [rbp-32]
-    call f_jm_processStartMotionEvent_4__hIIII ; jsig IIIII>I
+    call f_jm_processStartMotionEvent_4__hIIII__xint_int_int_int ; jsig IIIII>I
     add rsp, 40
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -1035,7 +1036,7 @@ f_GDGameDesktopMIDlet__m_mousePressed_3__pIII: ; jsig IIII>I
     call f_GDGameDesktopMIDlet__uget_commonStrings ; jsig I>I
     add rsp, 8
     push rax
-    call f_jgetf_EXCEPTION ; jsig I>I
+    call f_jgetf_EXCEPTION__of_org_dallbinary_dstring_dCommonStrings ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
@@ -1043,7 +1044,7 @@ f_GDGameDesktopMIDlet__m_mousePressed_3__pIII: ; jsig IIII>I
     shr rax, 3
     push rax
     push qword [rbp-48]
-    call f_jm_put_4__hUOSO ; jsig IIIII>I
+    call f_jm_put_4__hSOSO ; jsig IIIII>I
     add rsp, 40
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -1114,7 +1115,7 @@ f_GDGameDesktopMIDlet__m_mouseReleased_3__pIII: ; jsig IIII>I
     add rsp, 8
     push rax
     push qword [rbp-32]
-    call f_jm_processEndMotionEvent_4__hIIII ; jsig IIIII>I
+    call f_jm_processEndMotionEvent_4__hIIII__xint_int_int_int ; jsig IIIII>I
     add rsp, 40
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -1152,7 +1153,7 @@ f_GDGameDesktopMIDlet__m_mouseReleased_3__pIII: ; jsig IIII>I
     call f_GDGameDesktopMIDlet__uget_commonStrings ; jsig I>I
     add rsp, 8
     push rax
-    call f_jgetf_EXCEPTION ; jsig I>I
+    call f_jgetf_EXCEPTION__of_org_dallbinary_dstring_dCommonStrings ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
@@ -1160,7 +1161,7 @@ f_GDGameDesktopMIDlet__m_mouseReleased_3__pIII: ; jsig IIII>I
     shr rax, 3
     push rax
     push qword [rbp-48]
-    call f_jm_put_4__hUOSO ; jsig IIIII>I
+    call f_jm_put_4__hSOSO ; jsig IIIII>I
     add rsp, 40
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -1236,7 +1237,7 @@ f_GDGameDesktopMIDlet__m_mouseMoved_3__pIII: ; jsig IIII>I
     add rsp, 8
     push rax
     push qword [rbp-32]
-    call f_jm_processDraggedMotionEvent_4__hIIII ; jsig IIIII>I
+    call f_jm_processDraggedMotionEvent_4__hIIII__xint_int_int_int ; jsig IIIII>I
     add rsp, 40
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -1258,7 +1259,7 @@ f_GDGameDesktopMIDlet__m_mouseMoved_3__pIII: ; jsig IIII>I
     add rsp, 8
     push rax
     push qword [rbp-32]
-    call f_jm_processMovedMotionEvent_4__hIIII ; jsig IIIII>I
+    call f_jm_processMovedMotionEvent_4__hIIII__xint_int_int_int ; jsig IIIII>I
     add rsp, 40
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -1297,7 +1298,7 @@ f_GDGameDesktopMIDlet__m_mouseMoved_3__pIII: ; jsig IIII>I
     call f_GDGameDesktopMIDlet__uget_commonStrings ; jsig I>I
     add rsp, 8
     push rax
-    call f_jgetf_EXCEPTION ; jsig I>I
+    call f_jgetf_EXCEPTION__of_org_dallbinary_dstring_dCommonStrings ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
@@ -1305,7 +1306,7 @@ f_GDGameDesktopMIDlet__m_mouseMoved_3__pIII: ; jsig IIII>I
     shr rax, 3
     push rax
     push qword [rbp-48]
-    call f_jm_put_4__hUOSO ; jsig IIIII>I
+    call f_jm_put_4__hSOSO ; jsig IIIII>I
     add rsp, 40
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -1376,7 +1377,7 @@ f_GDGameDesktopMIDlet__m_mouseDragged_3__pIII: ; jsig IIII>I
     add rsp, 8
     push rax
     push qword [rbp-32]
-    call f_jm_processDraggedMotionEvent_4__hIIII ; jsig IIIII>I
+    call f_jm_processDraggedMotionEvent_4__hIIII__xint_int_int_int ; jsig IIIII>I
     add rsp, 40
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -1414,7 +1415,7 @@ f_GDGameDesktopMIDlet__m_mouseDragged_3__pIII: ; jsig IIII>I
     call f_GDGameDesktopMIDlet__uget_commonStrings ; jsig I>I
     add rsp, 8
     push rax
-    call f_jgetf_EXCEPTION ; jsig I>I
+    call f_jgetf_EXCEPTION__of_org_dallbinary_dstring_dCommonStrings ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
@@ -1422,7 +1423,7 @@ f_GDGameDesktopMIDlet__m_mouseDragged_3__pIII: ; jsig IIII>I
     shr rax, 3
     push rax
     push qword [rbp-48]
-    call f_jm_put_4__hUOSO ; jsig IIIII>I
+    call f_jm_put_4__hSOSO ; jsig IIIII>I
     add rsp, 40
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -1489,7 +1490,7 @@ f_GDGameDesktopMIDlet__m_mouseWheelMoved_3__pIII: ; jsig IIII>I
     add rsp, 8
     push rax
     push qword [rbp-32]
-    call f_jm_processScrolledMotionEvent_4__hIIII ; jsig IIIII>I
+    call f_jm_processScrolledMotionEvent_4__hIIII__xint_int_int_int ; jsig IIIII>I
     add rsp, 40
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -1527,7 +1528,7 @@ f_GDGameDesktopMIDlet__m_mouseWheelMoved_3__pIII: ; jsig IIII>I
     call f_GDGameDesktopMIDlet__uget_commonStrings ; jsig I>I
     add rsp, 8
     push rax
-    call f_jgetf_EXCEPTION ; jsig I>I
+    call f_jgetf_EXCEPTION__of_org_dallbinary_dstring_dCommonStrings ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
@@ -1535,7 +1536,7 @@ f_GDGameDesktopMIDlet__m_mouseWheelMoved_3__pIII: ; jsig IIII>I
     shr rax, 3
     push rax
     push qword [rbp-48]
-    call f_jm_put_4__hUOSO ; jsig IIIII>I
+    call f_jm_put_4__hSOSO ; jsig IIIII>I
     add rsp, 40
     push qword [rbp-8]
     call f_jr_st ; jsig I>I

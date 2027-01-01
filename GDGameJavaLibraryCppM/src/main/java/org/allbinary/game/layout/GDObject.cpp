@@ -27,36 +27,6 @@
         
         #include "org/allbinary/game/layout/GDObject.h"
         
-#include <org/allbinary/game/layer/GDGameLayer.h>
-#include <org/allbinary/graphics/form/CommandCurrentSelectionForm.h>
-#include <org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h>
-#include <org/allbinary/graphics/form/ScrollSelectionForm.h>
-#include <org/allbinary/game/ag/ai/sequence/SequenceAI.h>
-#include <org/allbinary/game/layer/CollidableCompositeLayer.h>
-#include <org/allbinary/game/view/StaticTileLayerIntoPositionViewPosition.h>
-#include <org/allbinary/game/view/TileLayerPositionIntoViewPosition.h>
-#include <org/allbinary/view/StaticViewPosition.h>
-#include <org/allbinary/canvas/GameStatisticsFactory.h>
-#include <org/allbinary/game/ag/ai/DiveAndDirectionalTrackingAI.h>
-#include <org/allbinary/util/ImmutableBasicArrayList.h>
-#include <org/allbinary/view/ViewPosition.h>
-#include <org/allbinary/game/ag/layer/hud/basic/health/HealthHudWidget.h>
-#include <org/allbinary/game/ag/layer/hud/basic/life/LivesHudWidget.h>
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/game/input/event/DownGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/DownKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/UpKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/GameKey.h>
-#include <org/allbinary/game/input/J2MEGameKey.h>
-#include <org/allbinary/game/input/PCGameKey.h>
-#include <org/allbinary/game/layout/OffsetBehavior.h>
-#include <org/allbinary/game/score/RecordStoreHighScores.h>
-#include <org/allbinary/graphics/CustomGPoint.h>
-#include <org/allbinary/layer/AllBinaryLayerManager.h>
-#include <org/allbinary/layer/LayerManagerLogging.h>
-#include <org/allbinary/layer/relationship/RelativeLayerRelationship.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <vector>
         
@@ -70,6 +40,14 @@
         
             #include "java/lang/RuntimeException.h"
         
+            #include "java/lang/IllegalArgumentException.h"
+        
+            #include "java/lang/System.h"
+        
+            #include "java/lang/Math.h"
+        
+            #include "java/lang/Double.h"
+        
 #include <javax/microedition/lcdui/Graphics.h>
 
       
@@ -80,6 +58,9 @@
 
       
 #include <org/allbinary/game/layer/GDGameLayer.h>
+
+      
+#include <org/allbinary/game/layer/GDWorldImage.h>
 
       
 #include <org/allbinary/game/layer/behavior/GDBehavior.h>
@@ -152,51 +133,123 @@
 #elif __has_include("BaseOffsetBehavior.h")
 #include "BaseOffsetBehavior.h"
 #endif
+#if __has_include("org/allbinary/game/layout/GDVideoTimeline.h")
+#include "org/allbinary/game/layout/GDVideoTimeline.h"
+#elif __has_include("GDVideoTimeline.h")
+#include "GDVideoTimeline.h"
+#endif
+#if __has_include("org/allbinary/game/layout/GDTurret.h")
+#include "org/allbinary/game/layout/GDTurret.h"
+#elif __has_include("GDTurret.h")
+#include "GDTurret.h"
+#endif
 #if __has_include("org/allbinary/game/layout/OffsetBehavior.h")
 #include "org/allbinary/game/layout/OffsetBehavior.h"
 #elif __has_include("OffsetBehavior.h")
 #include "OffsetBehavior.h"
-#endif
-#if __has_include("org/allbinary/game/layout/GDConfig.h")
-#include "org/allbinary/game/layout/GDConfig.h"
-#elif __has_include("GDConfig.h")
-#include "GDConfig.h"
 #endif
 #if __has_include("org/allbinary/game/layout/GDObjectStrings.h")
 #include "org/allbinary/game/layout/GDObjectStrings.h"
 #elif __has_include("GDObjectStrings.h")
 #include "GDObjectStrings.h"
 #endif
+#if __has_include("org/allbinary/game/layout/GDConfig.h")
+#include "org/allbinary/game/layout/GDConfig.h"
+#elif __has_include("GDConfig.h")
+#include "GDConfig.h"
+#endif
 
 
-GDObject::GDObject(int32_t width, int32_t height, std::string name, std::string type) : logUtil(LogUtil::getInstance()), noDecimalTrigTable(NoDecimalTrigTable::getInstance()), initialVariables(GDInitialVariables::getInstance()), behaviorArray(std::vector<GDBehavior*>(GDBehaviorUtil::getInstance()->MAX)), isBehaviorEnabledArray(std::vector<bool>(10)), hasBehaviorArray(std::vector<bool>(10)), basicColor(BasicColorFactory::getInstance()->NULL_COLOR), offsetX(GDConfig::getInstance()->getInverseScale()){
+GDObject::GDObject(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
+
+        decltype(GDObject::NO_SHARED_FRAME) GDObject::NO_SHARED_FRAME = (JavaTemps(), JavaArray<GDWorldImage*>(0));
+decltype(GDObject::NO_TURRETS) GDObject::NO_TURRETS = (JavaTemps(), JavaArray<GDTurret*>(0));
+
+    auto GDObject::configureTurret(std::string name, double minimum, double maximum, double speedMax, double acceleration, double deceleration, bool rotate) -> void{
+
+    JavaArray<GDTurret*> configured = (JavaTemps(), JavaArray<GDTurret*>(JavaTemps().keep(this->turrets.javaLength() +1)));;
+    
+(JavaTemps(), System.arraycopy(javaRaw(this->turrets), int32_t(0), configured, int32_t(0), JavaTemps().keep(this->turrets.javaLength())));
+    
+(JavaTemps(), configured[this->turrets.javaLength()]= javaFresh(JavaNew<GDTurret>(name, minimum, maximum, speedMax, acceleration, deceleration, rotate).get()));
+    
+this->turrets= configured;
+    
+}
+
+
+    auto GDObject::turret(std::string name) -> GDTurret*{
+
+                        for (JavaFin<GDTurret*> turret : javaRange([&] { return javaIterable(javaRaw(this->turrets)); }))
+                            {
+
+                        if((JavaTemps(), JavaObjects::equals(JavaTemps().keep(turret->name), name)))
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(turret);
+
+                                    }
+                                
+}
+
+throw (JavaTemps(), IllegalArgumentException(JavaTemps().keep(JavaString::valueOf("Unknown turret ") +JavaString::valueOf(name))));
+}
+
+
+    auto GDObject::configureClip(int32_t frames, int32_t strip, double rate, bool loop, double volume) -> void{
+(JavaTemps(), this->video= javaFresh(JavaNew<GDVideoTimeline>(frames, strip, rate, loop, volume).get()));
+    
+}
+
+
+GDObject::GDObject(int32_t width, int32_t height, std::string name, std::string type) : GDObject(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct(width, height, name, type));
+        }
+        
+auto GDObject::javaConstruct(int32_t width, int32_t height, std::string name, std::string type) -> void
+            {
+        (JavaTemps(), this->javaFields());
 this->name= name;
     
 this->type= type;
     
-this->updateSize(width, height);
+(JavaTemps(), this->updateSize(width, height));
     
 
-    Features* features = Features::getInstance();;
+    JavaFin<Features*> features = (JavaTemps(), javaFresh(Features::getInstance()));;
     
 
-    OpenGLFeatureFactory* openGLFeatureFactory = OpenGLFeatureFactory::getInstance();;
+    JavaFin<OpenGLFeatureFactory*> openGLFeatureFactory = (JavaTemps(), javaFresh(OpenGLFeatureFactory::getInstance()));;
     
 
-                        if(features->isFeature(openGLFeatureFactory->OPENGL_2D_AND_3D) || features->isFeature(openGLFeatureFactory->OPENGL_3D))
+                        if((JavaTemps(), features->isFeature(JavaTemps().keep(openGLFeatureFactory->OPENGL_2D_AND_3D)) || features->isFeature(JavaTemps().keep(openGLFeatureFactory->OPENGL_3D))))
                         
                                     {
-                                    this->offsetBehavior= BaseOffsetBehavior::getInstance();
+                                    (JavaTemps(), this->offsetBehavior= javaFresh(BaseOffsetBehavior::getInstance()));
     
 
                                     }
                                 
                         else {
-                            this->offsetBehavior= OffsetBehavior::getInstance();
+                            (JavaTemps(), this->offsetBehavior= javaFresh(OffsetBehavior::getInstance()));
     
 
                         }
                             
+}
+
+
+    auto GDObject::set(std::string unknown, double x, double y, int32_t zOrder) -> void{
+(JavaTemps(), this->set(unknown, javaNumberCast<int32_t>(x), javaNumberCast<int32_t>(y), zOrder));
+    
 }
 
 
@@ -205,7 +258,13 @@ this->xP= x;
     
 this->yP= y;
     
+this->remainderX= 0;
+    
+this->remainderY= 0;
+    
 this->zOrder= zOrder;
+    
+this->placementDepthBase= 0;
     
 }
 
@@ -215,7 +274,7 @@ this->initScaleX= scaleX;
     
 this->initScaleY= scaleY;
     
-this->updateSize(static_cast<int32_t>((this->width *scaleX)), static_cast<int32_t>((this->height *scaleY)));
+(JavaTemps(), this->updateSize(javaNumberCast<int32_t>((this->width *scaleX)), javaNumberCast<int32_t>((this->height *scaleY))));
     
 }
 
@@ -232,6 +291,81 @@ this->halfHeight= height /2;
 }
 
 
+    auto GDObject::hasEffect(std::string name) -> bool{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return false;
+}
+
+
+    auto GDObject::usesMultipleDirections() -> bool{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return false;
+}
+
+
+    auto GDObject::Direction() -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(this->directionOrAngle());;
+}
+
+
+    auto GDObject::Animation() -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return this->animation;
+}
+
+
+    auto GDObject::directionOrAngle() -> int32_t{
+
+    int32_t angle = (JavaTemps(), this->Angle());;
+    
+
+                        if((JavaTemps(), this->usesMultipleDirections()))
+                        
+                                    {
+                                    
+    int32_t normalized = (JavaTemps(), javaRemainder(((angle % 360) +360), 360));;
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(javaRemainder(((normalized +22) /45), 8));
+
+                                    }
+                                
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return angle;
+}
+
+
     auto GDObject::ForceAngle() -> int32_t{
 
 
@@ -243,6 +377,28 @@ this->halfHeight= height /2;
 }
 
 
+    auto GDObject::animationFrameCount() -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return 0;
+}
+
+
+    auto GDObject::setAnimationByIndex(int32_t index) -> bool{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(this->setAnimation(JavaTemps().keep(this->getAnimationFromIndex(index))));;
+}
+
+
     auto GDObject::getAnimationFromIndex(int32_t index) -> std::string{
 
 
@@ -250,16 +406,12 @@ this->halfHeight= height /2;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return StringUtil::getInstance()->EMPTY_STRING;
+                        return JavaTemps().keep(javaHere(JavaTemps().keep(StringUtil::getInstance()))->EMPTY_STRING);
 }
 
 
     auto GDObject::getAnimation(std::string animationName) -> std::string{
-
-
-
-                            throw RuntimeException();
-                    
+throw (JavaTemps(), RuntimeException());
 }
 
 
@@ -296,8 +448,21 @@ this->halfHeight= height /2;
 }
 
 
+    auto GDObject::addX(double change) -> void{
+this->remainderX += change;
+    
+
+    int32_t delta = (JavaTemps(), javaNumberCast<int32_t>(JavaTemps().keep(Math::round(javaRaw(this->remainderX)))));;
+    
+this->remainderX -= delta;
+    
+this->xP += delta;
+    
+}
+
+
     auto GDObject::setX(double x) -> void{
-this->setX(static_cast<int32_t>(x));
+(JavaTemps(), this->setX(javaNumberCast<int32_t>(x)));
     
 }
 
@@ -308,8 +473,21 @@ this->xP= x;
 }
 
 
+    auto GDObject::addY(double change) -> void{
+this->remainderY += change;
+    
+
+    int32_t delta = (JavaTemps(), javaNumberCast<int32_t>(JavaTemps().keep(Math::round(javaRaw(this->remainderY)))));;
+    
+this->remainderY -= delta;
+    
+this->yP += delta;
+    
+}
+
+
     auto GDObject::setY(double y) -> void{
-this->setY(static_cast<int32_t>(y));
+(JavaTemps(), this->setY(javaNumberCast<int32_t>(y)));
     
 }
 
@@ -339,6 +517,363 @@ this->yP= y;
                         
                         
                         return this->yP;
+}
+
+
+    auto GDObject::AngleToObject(GDObject* other) -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep([&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(javaHere(other)->CenterX())); return this->AngleToPosition(std::move(javaOrdered1), JavaTemps().keep(javaHere(other)->CenterY())); }());;
+}
+
+
+    auto GDObject::AngleToPosition(int32_t x, int32_t y) -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(javaNumberCast<int32_t>(JavaTemps().keep(Math::round(JavaTemps().keep(Math::toDegrees(JavaTemps().keep([&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(y -this->CenterY())); return Math::atan2(std::move(javaOrdered1), JavaTemps().keep(x -this->CenterX())); }())))))));
+}
+
+
+    auto GDObject::BoundingBoxLeft() -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(this->X());;
+}
+
+
+    auto GDObject::BoundingBoxBottom() -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(this->Y2());;
+}
+
+
+    auto GDObject::BoundingBoxTop() -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(this->Y());;
+}
+
+
+    auto GDObject::XFromAngleAndDistance(double degrees, double distance) -> double{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep([&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(this->CenterX())); return javaOrdered1 +distance *Math::cos(JavaTemps().keep(Math::toRadians(degrees))); }());
+}
+
+
+    auto GDObject::YFromAngleAndDistance(double degrees, double distance) -> double{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep([&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(this->CenterY())); return javaOrdered1 +distance *Math::sin(JavaTemps().keep(Math::toRadians(degrees))); }());
+}
+
+
+    auto GDObject::BoundingBoxCenterX() -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(this->CenterX());;
+}
+
+
+    auto GDObject::BoundingBoxCenterY() -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(this->CenterY());;
+}
+
+
+    auto GDObject::BoundingBoxRight() -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(this->X2());;
+}
+
+
+    auto GDObject::ScaleX() -> float{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return this->scaleX;
+}
+
+
+    auto GDObject::ScaleY() -> float{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return this->scaleY;
+}
+
+decltype(GDObject::NO_PARTS) GDObject::NO_PARTS = (JavaTemps(), JavaArray<JavaArray<double>>(0));
+decltype(GDObject::NO_ANIMATION_PARTS) GDObject::NO_ANIMATION_PARTS = (JavaTemps(), JavaArray<JavaArray<JavaArray<double>>>(0));
+
+    auto GDObject::collisionParts() -> JavaArray<JavaArray<double>>{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(this->animation >= 0 && this->animation < this->animationParts.javaLength()
+                        ?
+                                javaRaw(this->animationParts[this->animation])
+                                :
+
+                            javaRaw(this->centeredParts));;
+}
+
+
+    auto GDObject::intersectsCenteredParts(GDObject* box) -> bool{
+
+                        if(this->scaleX == 0 || this->scaleY == 0)
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return false;
+
+                                    }
+                                
+
+    double cx = (JavaTemps(), [&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(([&]() -> decltype(auto) { auto&& javaOrdered1_1 = javaOrdered(JavaTemps().keep([&]() -> decltype(auto) { auto&& javaOrdered2_1 = javaOrdered(JavaTemps().keep([&]() -> decltype(auto) { auto&& javaOrdered3_1 = javaOrdered(JavaTemps().keep(javaHere(box)->X())); return javaOrdered3_1 +javaHere(box)->width *0.5; }())); return javaOrdered2_1 -javaHere(box)->boxOriginX *Math::abs(JavaTemps().keep(javaHere(box)->scaleX)); }())); return javaOrdered1_1 -this->X(); }()))); return javaOrdered1 /javaDivisor(javaRaw(this->scaleX)); }());;
+    
+
+    double cy = (JavaTemps(), [&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(([&]() -> decltype(auto) { auto&& javaOrdered1_1 = javaOrdered(JavaTemps().keep([&]() -> decltype(auto) { auto&& javaOrdered2_1 = javaOrdered(JavaTemps().keep([&]() -> decltype(auto) { auto&& javaOrdered3_1 = javaOrdered(JavaTemps().keep(javaHere(box)->Y())); return javaOrdered3_1 +javaHere(box)->height *0.5; }())); return javaOrdered2_1 -javaHere(box)->boxOriginY *Math::abs(JavaTemps().keep(javaHere(box)->scaleY)); }())); return javaOrdered1_1 -this->Y(); }()))); return javaOrdered1 /javaDivisor(javaRaw(this->scaleY)); }());;
+    
+
+    double halfWidth = (JavaTemps(), Math::abs(JavaTemps().keep(javaHere(box)->width *0.5 /javaDivisor(javaRaw(this->scaleX)))));;
+    
+
+    double halfHeight = (JavaTemps(), Math::abs(JavaTemps().keep(javaHere(box)->height *0.5 /javaDivisor(javaRaw(this->scaleY)))));;
+    
+
+                        for (JavaArray<double> vertices : javaRange([&] { return javaIterable(JavaTemps().keep(this->collisionParts())); }))
+                            {
+
+    bool separated = false;;
+    
+
+
+
+        
+                        for (
+    int32_t edge =  -4;(JavaTemps(), edge < vertices.javaLength()); edge += 2)
+        {
+
+    int32_t next = (JavaTemps(), edge +2 == vertices.javaLength()
+                        ?
+                                0
+                                :
+
+                            edge +2);;
+    
+
+    double nx = (JavaTemps(), edge < 0
+                        ?
+                                (edge ==  -4
+                        ?
+                                1
+                                :
+
+                            0)
+                                :
+
+                            vertices[next +1] -vertices[edge +1]);;
+    
+
+    double ny = (JavaTemps(), edge < 0
+                        ?
+                                (edge ==  -2
+                        ?
+                                1
+                                :
+
+                            0)
+                                :
+
+                            vertices[edge] -vertices[next]);;
+    
+
+                        if(nx == 0 && ny == 0)
+                        
+                                    {
+                                    
+
+                        continue;
+                    
+
+                                    }
+                                
+
+    double radius = (JavaTemps(), halfWidth *Math::abs(nx) +halfHeight *Math::abs(ny));;
+    
+
+    double min = Double.POSITIVE_INFINITY;;
+    
+
+    double max = Double.NEGATIVE_INFINITY;;
+    
+
+
+
+        
+                        for (
+    int32_t point = 0;(JavaTemps(), point < vertices.javaLength()); point += 2)
+        {
+
+    double distance = (JavaTemps(), (vertices[point] -cx) *nx +(vertices[point +1] -cy) *ny);;
+    
+(JavaTemps(), min= Math::min(min, distance));
+    
+(JavaTemps(), max= Math::max(max, distance));
+    
+}
+
+
+                        if(min > radius || max <  -radius)
+                        
+                                    {
+                                    separated= true;
+    
+break;
+
+                    
+
+                                    }
+                                
+}
+
+
+                        if(!separated)
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return true;
+
+                                    }
+                                
+}
+
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return false;
+}
+
+
+    auto GDObject::rotateAboutOrigin(double originX, double originY) -> void{
+this->centerAtOrigin= true;
+    
+
+    double radians = (JavaTemps(), Math::toRadians(JavaTemps().keep(this->Angle())));;
+    
+
+    double cosine = (JavaTemps(), Math::cos(radians));;
+    
+
+    double sine = (JavaTemps(), Math::sin(radians));;
+    
+
+    double x = this->width *0.5 -originX;;
+    
+
+    double y = this->height *0.5 -originY;;
+    
+this->boxOriginX= this->width *0.5 -(x *cosine -y *sine);
+    
+this->boxOriginY= this->height *0.5 -(x *sine +y *cosine);
+    
+}
+
+
+    auto GDObject::CenterX() -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(this->centerAtOrigin
+                        ?
+                                this->X()
+                                :
+
+                            [&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep([&]() -> decltype(auto) { auto&& javaOrdered1_1 = javaOrdered(JavaTemps().keep(this->X())); return javaOrdered1_1 +this->width /2; }())); return javaOrdered1 -javaNumberCast<int32_t>((this->width *this->maskAnchorX)); }());;
+}
+
+
+    auto GDObject::CenterY() -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(this->centerAtOrigin
+                        ?
+                                this->Y()
+                                :
+
+                            [&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep([&]() -> decltype(auto) { auto&& javaOrdered1_1 = javaOrdered(JavaTemps().keep(this->Y())); return javaOrdered1_1 +this->height /2; }())); return javaOrdered1 -javaNumberCast<int32_t>((this->height *this->maskAnchorY)); }());;
 }
 
 
@@ -383,7 +918,7 @@ adjustedAngle += 360;
 }
 
 
-    int32_t x = static_cast<int32_t>((this->noDecimalTrigTable->cos(adjustedAngle) *(([](auto* receiver, auto&&... values) -> decltype(receiver->getX(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getX(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getX(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getX(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getX(values...); if (auto* widget = dynamic_cast<CustomGPoint*>(receiver)) return widget->CustomGPoint::getX(values...); return receiver->getX(values...); }(point)) -this->halfWidth -(this->halfWidth /2)))) /this->noDecimalTrigTable->SCALE;;
+    int32_t x = (JavaTemps(), javaNumberCast<int32_t>(JavaTemps().keep((javaHere(this->noDecimalTrigTable)->cos(adjustedAngle) *(javaHere(point)->getX() -this->halfWidth -(this->halfWidth /2))))) /javaDivisor(JavaTemps().keep(javaHere(this->noDecimalTrigTable)->SCALE)));;
     
 
 
@@ -391,7 +926,7 @@ adjustedAngle += 360;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return static_cast<int32_t>((this->xP +(x *this->offsetX) +([](auto* receiver, auto&&... values) -> decltype(receiver->PointX(values...)) { if (auto* widget = dynamic_cast<OffsetBehavior*>(receiver)) return widget->OffsetBehavior::PointX(values...); return receiver->PointX(values...); }(this->offsetBehavior, this->halfWidth))));
+                        return JavaTemps().keep(javaNumberCast<int32_t>(JavaTemps().keep(([&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(this->xP +(x *this->offsetX)); return javaOrdered1 +javaHere(this->offsetBehavior)->PointX(javaRaw(this->halfWidth)); }()))));
 }
 
 
@@ -414,11 +949,11 @@ adjustedAngle += 360;
 }
 
 
-                        if(([](auto* receiver, auto&&... values) -> decltype(receiver->getX(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getX(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getX(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getX(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getX(values...); if (auto* widget = dynamic_cast<CustomGPoint*>(receiver)) return widget->CustomGPoint::getX(values...); return receiver->getX(values...); }(point)) > this->halfWidth)
+                        if((JavaTemps(), javaHere(point)->getX() > this->halfWidth))
                         
                                     {
                                     
-    int32_t y = static_cast<int32_t>((this->noDecimalTrigTable->sin(adjustedAngle) *(([](auto* receiver, auto&&... values) -> decltype(receiver->getY(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getY(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getY(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getY(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getY(values...); if (auto* widget = dynamic_cast<CustomGPoint*>(receiver)) return widget->CustomGPoint::getY(values...); return receiver->getY(values...); }(point)) -(this->halfHeight /2)))) /this->noDecimalTrigTable->SCALE;;
+    int32_t y = (JavaTemps(), javaNumberCast<int32_t>(JavaTemps().keep((javaHere(this->noDecimalTrigTable)->sin(adjustedAngle) *(javaHere(point)->getY() -(this->halfHeight /2))))) /javaDivisor(JavaTemps().keep(javaHere(this->noDecimalTrigTable)->SCALE)));;
     
 
 
@@ -426,13 +961,13 @@ adjustedAngle += 360;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return static_cast<int32_t>((this->yP +(y *this->offsetY) +([](auto* receiver, auto&&... values) -> decltype(receiver->PointY(values...)) { if (auto* widget = dynamic_cast<OffsetBehavior*>(receiver)) return widget->OffsetBehavior::PointY(values...); return receiver->PointY(values...); }(this->offsetBehavior, this->halfHeight))));
+                        return JavaTemps().keep(javaNumberCast<int32_t>(JavaTemps().keep(([&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(this->yP +(y *this->offsetY)); return javaOrdered1 +javaHere(this->offsetBehavior)->PointY(javaRaw(this->halfHeight)); }()))));
 
                                     }
                                 
                         else {
                             
-    int32_t y = static_cast<int32_t>((this->noDecimalTrigTable->sin(adjustedAngle) * -(([](auto* receiver, auto&&... values) -> decltype(receiver->getY(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getY(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getY(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getY(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getY(values...); if (auto* widget = dynamic_cast<CustomGPoint*>(receiver)) return widget->CustomGPoint::getY(values...); return receiver->getY(values...); }(point)) -(this->halfHeight /2)))) /this->noDecimalTrigTable->SCALE;;
+    int32_t y = (JavaTemps(), javaNumberCast<int32_t>(JavaTemps().keep((javaHere(this->noDecimalTrigTable)->sin(adjustedAngle) * -(javaHere(point)->getY() -(this->halfHeight /2))))) /javaDivisor(JavaTemps().keep(javaHere(this->noDecimalTrigTable)->SCALE)));;
     
 
 
@@ -440,7 +975,7 @@ adjustedAngle += 360;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return static_cast<int32_t>((this->yP +(y *this->offsetY) +([](auto* receiver, auto&&... values) -> decltype(receiver->PointY(values...)) { if (auto* widget = dynamic_cast<OffsetBehavior*>(receiver)) return widget->OffsetBehavior::PointY(values...); return receiver->PointY(values...); }(this->offsetBehavior, this->halfHeight))));
+                        return JavaTemps().keep(javaNumberCast<int32_t>(JavaTemps().keep(([&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(this->yP +(y *this->offsetY)); return javaOrdered1 +javaHere(this->offsetBehavior)->PointY(javaRaw(this->halfHeight)); }()))));
 
                         }
                             
@@ -473,9 +1008,12 @@ adjustedAngle += 360;
     
 }
 
+
+    int16_t change = javaNumberCast<int16_t>((adjustedAngle -this->angleP));;
+    
 this->angleP= adjustedAngle;
     
-gameLayer->setRotation(adjustedAngle);
+(JavaTemps(), javaHere(gameLayer)->setRotation(change));
     
 }
 
@@ -524,25 +1062,25 @@ gameLayer->setRotation(adjustedAngle);
 }
 
 
-    auto GDObject::VariableChildCount(std::vector<int32_t> array) -> int32_t{
+    auto GDObject::VariableChildCount(JavaArray<int32_t> array) -> int32_t{
 
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return static_cast<int32_t>(array.size());
+                        return JavaTemps().keep(array.javaLength());
 }
 
 
-    auto GDObject::VariableChildCount(std::vector<std::string> array) -> int32_t{
+    auto GDObject::VariableChildCount(JavaArray<std::string> array) -> int32_t{
 
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return static_cast<int32_t>(array.size());
+                        return JavaTemps().keep(array.javaLength());
 }
 
 
@@ -568,25 +1106,25 @@ gameLayer->setRotation(adjustedAngle);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return dynamic_cast<GDBehavior*>(this->behaviorArray[index]);
+                        return JavaTemps().keep(javaCast<GDBehavior*>(JavaTemps().keep(this->behaviorArray[index])));
 }
 
 
     auto GDObject::toShortString() -> std::string{
 
-    CommonSeps* commonSeps = CommonSeps::getInstance();;
+    JavaFin<CommonSeps*> commonSeps = (JavaTemps(), javaFresh(CommonSeps::getInstance()));;
     
 
-    GDObjectStrings* gdObjectStrings = GDObjectStrings::getInstance();;
+    JavaFin<GDObjectStrings*> gdObjectStrings = (JavaTemps(), javaFresh(GDObjectStrings::getInstance()));;
     
 
-    PositionStrings* positionStrings = PositionStrings::getInstance();;
+    JavaFin<PositionStrings*> positionStrings = (JavaTemps(), javaFresh(PositionStrings::getInstance()));;
     
 
-    CommonLabels* commonLabels = CommonLabels::getInstance();;
+    JavaFin<CommonLabels*> commonLabels = (JavaTemps(), javaFresh(CommonLabels::getInstance()));;
     
 
-    StringMaker* stringBuilder = new StringMaker();;
+    JavaFin<StringMaker*> stringBuilder = (JavaTemps(), javaFresh(JavaNew<StringMaker>().get()));;
     
 
 
@@ -594,28 +1132,28 @@ gameLayer->setRotation(adjustedAngle);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return JavaString::valueOf(stringBuilder->append(gdObjectStrings->GDOBJECT)->append(CommonSeps::getInstance()->COLON)->append(this->name)->append(commonSeps->SPACE)->append(positionStrings->X_LABEL)->appendint(this->xP)->append(positionStrings->Y_LABEL)->appendint(this->yP)->append(commonLabels->WIDTH_LABEL)->appendint(this->width)->append(commonLabels->HEIGHT_LABEL)->appendint(this->height));;
+                        return JavaTemps().keep(JavaString::valueOf(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(stringBuilder->append(JavaTemps().keep(gdObjectStrings->GDOBJECT))))->append(JavaTemps().keep(javaHere(JavaTemps().keep(CommonSeps::getInstance()))->COLON))))->append(javaRaw(this->name))))->append(JavaTemps().keep(commonSeps->SPACE))))->append(JavaTemps().keep(positionStrings->X_LABEL))))->appendint(javaRaw(this->xP))))->append(JavaTemps().keep(positionStrings->Y_LABEL))))->appendint(javaRaw(this->yP))))->append(JavaTemps().keep(commonLabels->WIDTH_LABEL))))->appendint(javaRaw(this->width))))->append(JavaTemps().keep(commonLabels->HEIGHT_LABEL))))->appendint(javaRaw(this->height)))));;
 }
 
 
     auto GDObject::toString() -> std::string{
 
-    CommonSeps* commonSeps = CommonSeps::getInstance();;
+    JavaFin<CommonSeps*> commonSeps = (JavaTemps(), javaFresh(CommonSeps::getInstance()));;
     
 
-    GraphicsStrings* graphicsStrings = GraphicsStrings::getInstance();;
+    JavaFin<GraphicsStrings*> graphicsStrings = (JavaTemps(), javaFresh(GraphicsStrings::getInstance()));;
     
 
-    PositionStrings* positionStrings = PositionStrings::getInstance();;
+    JavaFin<PositionStrings*> positionStrings = (JavaTemps(), javaFresh(PositionStrings::getInstance()));;
     
 
-    CommonLabels* commonLabels = CommonLabels::getInstance();;
+    JavaFin<CommonLabels*> commonLabels = (JavaTemps(), javaFresh(CommonLabels::getInstance()));;
     
 
-    GDObjectStrings* gdObjectStrings = GDObjectStrings::getInstance();;
+    JavaFin<GDObjectStrings*> gdObjectStrings = (JavaTemps(), javaFresh(GDObjectStrings::getInstance()));;
     
 
-    StringMaker* stringBuilder = new StringMaker();;
+    JavaFin<StringMaker*> stringBuilder = (JavaTemps(), javaFresh(JavaNew<StringMaker>().get()));;
     
 
 
@@ -623,7 +1161,55 @@ gameLayer->setRotation(adjustedAngle);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return JavaString::valueOf(stringBuilder->append(gdObjectStrings->GDOBJECT)->append(CommonSeps::getInstance()->COLON)->append(this->name)->appendint(this->hashCode())->append(commonSeps->SPACE)->append(positionStrings->X_LABEL)->appendint(this->xP)->append(positionStrings->Y_LABEL)->appendint(this->yP)->append(commonSeps->SPACE)->append(positionStrings->Z_LABEL)->appendint(this->zOrder)->append(commonSeps->SPACE)->append(commonLabels->WIDTH_LABEL)->appendint(this->width)->append(commonSeps->SPACE)->append(commonLabels->HEIGHT_LABEL)->appendint(this->height)->append(commonSeps->SPACE)->append(commonLabels->WIDTH_LABEL)->appendint(this->halfWidth)->append(commonSeps->SPACE)->append(commonLabels->HEIGHT_LABEL)->appendint(this->halfHeight)->append(commonSeps->SPACE)->append(graphicsStrings->ANIMATION)->appendint(this->animation)->append(commonSeps->SPACE)->append(graphicsStrings->ANGLE)->append(commonSeps->COLON)->appendint(this->angleP)->append(commonSeps->SPACE)->append(graphicsStrings->MOVEMENT_ANGLE)->append(commonSeps->COLON)->appendint(this->movement_angle)->append(commonSeps->SPACE)->append(graphicsStrings->ROTATION)->append(commonSeps->COLON)->appendfloat(this->rotationP)->append(commonSeps->SPACE)->append(graphicsStrings->OPACITY)->append(commonSeps->COLON)->appendfloat(this->opacity));;
+                        return JavaTemps().keep(JavaString::valueOf(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(stringBuilder->append(JavaTemps().keep(gdObjectStrings->GDOBJECT))))->append(JavaTemps().keep(javaHere(JavaTemps().keep(CommonSeps::getInstance()))->COLON))))->append(javaRaw(this->name))))->appendint(JavaTemps().keep(this->hashCode()))))->append(JavaTemps().keep(commonSeps->SPACE))))->append(JavaTemps().keep(positionStrings->X_LABEL))))->appendint(javaRaw(this->xP))))->append(JavaTemps().keep(positionStrings->Y_LABEL))))->appendint(javaRaw(this->yP))))->append(JavaTemps().keep(commonSeps->SPACE))))->append(JavaTemps().keep(positionStrings->Z_LABEL))))->appendint(javaRaw(this->zOrder))))->append(JavaTemps().keep(commonSeps->SPACE))))->append(JavaTemps().keep(commonLabels->WIDTH_LABEL))))->appendint(javaRaw(this->width))))->append(JavaTemps().keep(commonSeps->SPACE))))->append(JavaTemps().keep(commonLabels->HEIGHT_LABEL))))->appendint(javaRaw(this->height))))->append(JavaTemps().keep(commonSeps->SPACE))))->append(JavaTemps().keep(commonLabels->WIDTH_LABEL))))->appendint(javaRaw(this->halfWidth))))->append(JavaTemps().keep(commonSeps->SPACE))))->append(JavaTemps().keep(commonLabels->HEIGHT_LABEL))))->appendint(javaRaw(this->halfHeight))))->append(JavaTemps().keep(commonSeps->SPACE))))->append(JavaTemps().keep(graphicsStrings->ANIMATION))))->appendint(javaRaw(this->animation))))->append(JavaTemps().keep(commonSeps->SPACE))))->append(JavaTemps().keep(graphicsStrings->ANGLE))))->append(JavaTemps().keep(commonSeps->COLON))))->appendint(javaRaw(this->angleP))))->append(JavaTemps().keep(commonSeps->SPACE))))->append(JavaTemps().keep(graphicsStrings->MOVEMENT_ANGLE))))->append(JavaTemps().keep(commonSeps->COLON))))->appendint(javaRaw(this->movement_angle))))->append(JavaTemps().keep(commonSeps->SPACE))))->append(JavaTemps().keep(graphicsStrings->ROTATION))))->append(JavaTemps().keep(commonSeps->COLON))))->appendfloat(javaRaw(this->rotationP))))->append(JavaTemps().keep(commonSeps->SPACE))))->append(JavaTemps().keep(graphicsStrings->OPACITY))))->append(JavaTemps().keep(commonSeps->COLON))))->appendfloat(javaRaw(this->opacity)))));;
+}
+
+
+    auto GDObject::javaFields() -> void{
+(JavaTemps(), this->logUtil= javaFresh(LogUtil::getInstance()));
+    
+(JavaTemps(), this->noDecimalTrigTable= javaFresh(NoDecimalTrigTable::getInstance()));
+    
+(JavaTemps(), this->initialVariables= javaFresh(GDInitialVariables::getInstance()));
+    
+(JavaTemps(), this->behaviorArray= javaFresh(JavaArray<GDBehavior*>(JavaTemps().keep(javaHere(JavaTemps().keep(GDBehaviorUtil::getInstance()))->MAX))));
+    
+(JavaTemps(), this->isBehaviorEnabledArray= javaFresh(JavaArray<bool>(10)));
+    
+(JavaTemps(), this->hasBehaviorArray= javaFresh(JavaArray<bool>(10)));
+    
+this->gdLayerName= "";
+    
+this->sharedFrame= GDObject::NO_SHARED_FRAME;
+    
+this->scaleX= 1.0f;
+    
+this->scaleY= 1.0f;
+    
+this->initScaleX= 1.0f;
+    
+this->initScaleY= 1.0f;
+    
+this->customScale= 1.0f;
+    
+this->video= GDVideoTimeline::EMPTY;
+    
+this->turrets= GDObject::NO_TURRETS;
+    
+this->timeScale= 1.0f;
+    
+this->opacity= 255;
+    
+(JavaTemps(), this->basicColor= javaFresh(javaHere(JavaTemps().keep(BasicColorFactory::getInstance()))->NULL_COLOR));
+    
+this->forceAngle= 0;
+    
+this->centeredParts= GDObject::NO_PARTS;
+    
+this->animationParts= GDObject::NO_ANIMATION_PARTS;
+    
+(JavaTemps(), this->offsetX= javaFresh(javaHere(JavaTemps().keep(GDConfig::getInstance()))->getInverseScale()));
+    
 }
 
 

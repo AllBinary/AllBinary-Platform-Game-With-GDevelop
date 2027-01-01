@@ -5,41 +5,50 @@ package org.allbinary.game.layer.behavior
 import _root_.javax.microedition.lcdui.Graphics
 import _root_.org.allbinary.game.layer.GDGameLayer
 import _root_.org.allbinary.game.layout.GDObject
-import _root_.org.allbinary.graphics.displayable.GameTickDisplayInfoSingleton
+import _root_.org.allbinary.game.layout.GDUtil
 import _root_.org.allbinary.util.BasicArrayList
 
 /**  *  * @author User  */
 class DestroyOutsideBehavior extends GDBehavior {
 
-    private val gameTickDisplayInfoSingleton : GameTickDisplayInfoSingleton = GameTickDisplayInfoSingleton.getInstance()
+    // Object positions are in scene coordinates even when the physical canvas is smaller.
+    private val gdUtil : GDUtil = GDUtil.getInstance()
 
     override def process(gameLayerList : BasicArrayList, index : Int, graphics : Graphics) : Boolean = {
+        return this.process(gameLayerList, index, graphics, 0)
+    }
+
+    def process(gameLayerList : BasicArrayList, index : Int, graphics : Graphics, border : Double) : Boolean = {
+        return this.process(gameLayerList, index, graphics, border, this.SceneWindowWidth(), this.SceneWindowHeight())
+    }
+
+    def process(gameLayerList : BasicArrayList, index : Int, graphics : Graphics, border : Double, sceneWidth : Int, sceneHeight : Int) : Boolean = {
         val gameLayer : GDGameLayer = gameLayerList.get(index).asInstanceOf[GDGameLayer]
         val gdObject : GDObject = gameLayer.gdObject
         if (gdObject == null) {
             return false
         }
-        if (gdObject.xP > (this.SceneWindowWidth() + gdObject.Width(graphics))) {
+        if (gdObject.xP > ((sceneWidth + gdObject.Width(graphics)) + border)) {
             return true
         }
-        if (gdObject.yP > (this.SceneWindowHeight() + gdObject.Width(graphics))) {
+        if (gdObject.yP > ((sceneHeight + gdObject.Height(graphics)) + border)) {
             return true
         }
-        if (gdObject.yP < -gdObject.Width(graphics)) {
+        if ((gdObject.yP + gdObject.Height(graphics)) < -border) {
             return true
         }
-        if (gdObject.xP < -gdObject.Height(graphics)) {
+        if ((gdObject.xP + gdObject.Width(graphics)) < -border) {
             return true
         }
         return false
     }
 
     def SceneWindowWidth() : Int = {
-        return this.gameTickDisplayInfoSingleton.getLastWidth()
+        return this.gdUtil.SceneWindowWidth()
     }
 
     def SceneWindowHeight() : Int = {
-        return this.gameTickDisplayInfoSingleton.getLastHeight()
+        return this.gdUtil.SceneWindowHeight()
     }
 
 }

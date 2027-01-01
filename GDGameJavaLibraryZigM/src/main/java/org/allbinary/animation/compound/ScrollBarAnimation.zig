@@ -14,7 +14,8 @@
 // package org.allbinary.animation.compound
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -39,12 +40,13 @@ pub const ScrollBarAnimation = struct {
     hasFocus: bool = false,
 
     fn initFields(this: *Self) void {
+        _ = this;
         
         
         
         
-        this.value = 0;
-        this.hasFocus = false;
+        
+        
     }
     
 
@@ -52,16 +54,17 @@ pub const ScrollBarAnimation = struct {
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit4(animationInterfaceArray, width, height, animationBehavior);
         return this;
     }
 
     pub fn jinit4(this: *Self, animationInterfaceArray: []?*IndexedAnimation, width: i32, height: i32, animationBehavior: ?*AnimationBehavior) void {
         _ = &this;
-        Inheritance.construct(&this.base, "create1", .{ animationBehavior });
+        Inheritance.construct(&this.base, "create1", .{ animationBehavior }); if (Inheritance.thrown()) return;
         this.initFields();
-        this.animationInterfaceArray = animationInterfaceArray;
-        this.dy = Inheritance.call(this.animationInterfaceArray[@intCast(3)].?, "getDy", .{  });
+        JavaRc.store(&this.animationInterfaceArray, animationInterfaceArray);
+        this.dy = (Inheritance.jx(Inheritance.call((JavaRc.rd((Inheritance.at(this.animationInterfaceArray, 3) orelse return).*) orelse { Inheritance.raiseNull(); return; }), "getDy", .{  })) orelse return);
         this.width = width;
         this.height = height;
         Inheritance.bindOverrides(this);
@@ -69,8 +72,9 @@ pub const ScrollBarAnimation = struct {
     
 
     pub fn dxhack(self: *Self) i32 {
-        if (J2MEUtil.isHTML()) {
-            return @divTrunc(self.height * 2, 3);
+        const JReturn_2 = i32;
+        if ((Inheritance.jx(J2MEUtil.isHTML()) orelse return Inheritance.none(JReturn_2))) {
+            return @divTrunc((self.height *% @as(i32, 2)), @as(i32, 3));
         } else {
             return self.height;
         }
@@ -79,29 +83,33 @@ pub const ScrollBarAnimation = struct {
 
     pub fn setFrame(self: *Self, frameIndex: i32) void {
         {
-            var index: i32 = @as(i32, @intCast(self.animationInterfaceArray.len));
-            while (value_N66345: { index -= 1; break :value_N66345 index; } >= 0) {
-            _ = Inheritance.call(self.animationInterfaceArray[@intCast(index)].?, "setFrame", .{ frameIndex });
+            var index: i32 = (Inheritance.arrayLength(self.animationInterfaceArray) orelse return);
+            while ((value_N66445: { index -%= 1; break :value_N66445 index; } >= @as(i32, 0))) {
+            const jrcl_N66366 = JavaRc.enter(); defer JavaRc.leave(jrcl_N66366);
+            _ = (Inheritance.jx(Inheritance.call((JavaRc.rd((Inheritance.at(self.animationInterfaceArray, index) orelse return).*) orelse { Inheritance.raiseNull(); return; }), "setFrame", .{ frameIndex })) orelse return);
             }
         }
     }
     
 
     pub fn getFrame(self: *Self) i32 {
-        return Inheritance.call(self.animationInterfaceArray[@intCast(0)].?, "getFrame", .{  });
+        const JReturn_5 = i32;
+        return Inheritance.call((JavaRc.rd((Inheritance.at(self.animationInterfaceArray, 0) orelse return Inheritance.none(JReturn_5)).*) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_5); }), "getFrame", .{  });
     }
     
 
     pub fn getSize(self: *Self) i32 {
-        return Inheritance.call(self.animationInterfaceArray[@intCast(0)].?, "getSize", .{  });
+        const JReturn_6 = i32;
+        return Inheritance.call((JavaRc.rd((Inheritance.at(self.animationInterfaceArray, 0) orelse return Inheritance.none(JReturn_6)).*) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_6); }), "getSize", .{  });
     }
     
 
     pub fn previousFrame(self: *Self) void {
         {
-            var index: i32 = @as(i32, @intCast(self.animationInterfaceArray.len));
-            while (value_N66649: { index -= 1; break :value_N66649 index; } >= 0) {
-            _ = Inheritance.call(self.animationInterfaceArray[@intCast(index)].?, "previousFrame", .{  });
+            var index: i32 = (Inheritance.arrayLength(self.animationInterfaceArray) orelse return);
+            while ((value_N66820: { index -%= 1; break :value_N66820 index; } >= @as(i32, 0))) {
+            const jrcl_N66754 = JavaRc.enter(); defer JavaRc.leave(jrcl_N66754);
+            _ = (Inheritance.jx(Inheritance.call((JavaRc.rd((Inheritance.at(self.animationInterfaceArray, index) orelse return).*) orelse { Inheritance.raiseNull(); return; }), "previousFrame", .{  })) orelse return);
             }
         }
     }
@@ -122,51 +130,54 @@ pub const ScrollBarAnimation = struct {
     // throws Exception
     pub fn nextFrame(self: *Self) void {
         {
-            var index: i32 = @as(i32, @intCast(self.animationInterfaceArray.len));
-            while (value_N66916: { index -= 1; break :value_N66916 index; } >= 0) {
-            _ = Inheritance.call(self.animationInterfaceArray[@intCast(index)].?, "nextFrame", .{  });
+            var index: i32 = (Inheritance.arrayLength(self.animationInterfaceArray) orelse return);
+            while ((value_N67134: { index -%= 1; break :value_N67134 index; } >= @as(i32, 0))) {
+            const jrcl_N67068 = JavaRc.enter(); defer JavaRc.leave(jrcl_N67068);
+            _ = (Inheritance.jx(Inheritance.call((JavaRc.rd((Inheritance.at(self.animationInterfaceArray, index) orelse return).*) orelse { Inheritance.raiseNull(); return; }), "nextFrame", .{  })) orelse return);
             }
         }
     }
     
 
     pub fn paintXY(self: *Self, graphics: ?*Graphics, x: i32, y: i32) void {
-        const size: i32 = @as(i32, @intCast(self.animationInterfaceArray.len));
+        const size: i32 = (Inheritance.arrayLength(self.animationInterfaceArray) orelse return);
         {
             var index: i32 = 0;
-            while (index < size) : (index += 1) {
-            _ = Inheritance.call(self.animationInterfaceArray[@intCast(index)].?, "paintXY", .{ graphics, x, y });
+            while ((index < size)) : (index +%= 1) {
+            const jrcl_N67310 = JavaRc.enter(); defer JavaRc.leave(jrcl_N67310);
+            _ = (Inheritance.jx(Inheritance.call((JavaRc.rd((Inheritance.at(self.animationInterfaceArray, index) orelse return).*) orelse { Inheritance.raiseNull(); return; }), "paintXY", .{ graphics, x, y })) orelse return);
             }
         }
     }
     
 
     pub fn paintThreedXYZ(self: *Self, graphics: ?*Graphics, x: i32, y: i32, z: i32) void {
-        const size: i32 = @as(i32, @intCast(self.animationInterfaceArray.len));
+        const size: i32 = (Inheritance.arrayLength(self.animationInterfaceArray) orelse return);
         {
             var index: i32 = 0;
-            while (index < size) : (index += 1) {
-            _ = Inheritance.call(self.animationInterfaceArray[@intCast(index)].?, "paintThreedXYZ", .{ graphics, x, y, z });
+            while ((index < size)) : (index +%= 1) {
+            const jrcl_N67638 = JavaRc.enter(); defer JavaRc.leave(jrcl_N67638);
+            _ = (Inheritance.jx(Inheritance.call((JavaRc.rd((Inheritance.at(self.animationInterfaceArray, index) orelse return).*) orelse { Inheritance.raiseNull(); return; }), "paintThreedXYZ", .{ graphics, x, y, z })) orelse return);
             }
         }
     }
     
 
     pub fn getAnimationInterfaceArray(self: *Self) []?*IndexedAnimation {
-        return self.animationInterfaceArray;
+        return JavaRc.rd(self.animationInterfaceArray);
     }
     
 
     pub fn setAnimationInterfaceArray(self: *Self, animationInterfaceArray: []?*IndexedAnimation) void {
-        self.animationInterfaceArray = animationInterfaceArray;
+        JavaRc.store(&self.animationInterfaceArray, animationInterfaceArray);
     }
     
 
     pub fn setValue(self: *Self, value: i32) void {
-        if (value >= 0 and value < 101) {
+        if (((value >= @as(i32, 0)) and (value < @as(i32, 101)))) {
             self.value = value;
-            const newDy: i32 = self.dy + (@divTrunc(value * self.height, 100));
-            _ = Inheritance.call(self.animationInterfaceArray[@intCast(3)].?, "setDy", .{ newDy });
+            const newDy: i32 = (self.dy +% (@divTrunc((value *% self.height), @as(i32, 100))));
+            _ = (Inheritance.jx(Inheritance.call((JavaRc.rd((Inheritance.at(self.animationInterfaceArray, 3) orelse return).*) orelse { Inheritance.raiseNull(); return; }), "setDy", .{ newDy })) orelse return);
         }
     }
     
@@ -174,27 +185,29 @@ pub const ScrollBarAnimation = struct {
     pub fn setValue2(self: *Self, thumbY: i32) void {
         var usedThumbX: i32 = thumbY;
         const maxY: i32 = self.height;
-        if (thumbY >= self.dy and thumbY < self.dy + self.height) {
-        } else if (thumbY < 0) {
+        if (((thumbY >= self.dy) and (thumbY < (self.dy +% self.height)))) {
+        } else if ((thumbY < @as(i32, 0))) {
             usedThumbX = 0;
-        } else if (thumbY > maxY) {
+        } else if ((thumbY > maxY)) {
             usedThumbX = maxY;
         }
-        var value: i32 = (@divTrunc(100 * usedThumbX, self.height));
-        if (value > 100) {
+        var value: i32 = ((Inheritance.quotient(i32, (@as(i32, 100) *% usedThumbX), self.height) orelse return));
+        if ((value > @as(i32, 100))) {
             value = 100;
         }
-        _ = Inheritance.call(self, "setValue", .{ value });
+        _ = self.setValue(value);
     }
     
 
     pub fn getThumbDy(self: *Self) i32 {
-        return Inheritance.call(self.animationInterfaceArray[@intCast(3)].?, "getDy", .{  });
+        const JReturn_21 = i32;
+        return Inheritance.call((JavaRc.rd((Inheritance.at(self.animationInterfaceArray, 3) orelse return Inheritance.none(JReturn_21)).*) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_21); }), "getDy", .{  });
     }
     
 
     pub fn getThumbHeight(self: *Self) i32 {
-        return Inheritance.call(self.animationInterfaceArray[@intCast(3)].?, "getHeight", .{  });
+        const JReturn_22 = i32;
+        return Inheritance.call((JavaRc.rd((Inheritance.at(self.animationInterfaceArray, 3) orelse return Inheritance.none(JReturn_22)).*) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_22); }), "getHeight", .{  });
     }
     
 

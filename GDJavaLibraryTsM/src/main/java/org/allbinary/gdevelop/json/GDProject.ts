@@ -163,11 +163,11 @@ this.verticalSyncActivatedByDefault= properties.getBoolean(gdProjectStrings!.VER
     
 this.scaleMode= properties.getString(gdProjectStrings!.SCALE_MODE);
     
-this.adaptGameResolutionAtRuntime= properties.getBoolean(gdProjectStrings!.ADAPT_GAME_RESOLUTION_AT_RUNTIME);
+this.adaptGameResolutionAtRuntime= properties.has(gdProjectStrings!.ADAPT_GAME_RESOLUTION_AT_RUNTIME) && properties.getBoolean(gdProjectStrings!.ADAPT_GAME_RESOLUTION_AT_RUNTIME);
     
 this.sizeOnStartupMode= properties.getString(gdProjectStrings!.SIZE_ON_STARTUP_MODE);
     
-this.projectUuid= properties.getString(gdProjectStrings!.PROJECT_UUID);
+this.projectUuid= (properties.has(gdProjectStrings!.PROJECT_UUID) ? properties.getString(gdProjectStrings!.PROJECT_UUID) : StringUtil.getInstance()!.EMPTY_STRING);
     
 
     let resourceJSONObject: JSONObject = gameAsConfiguration!.getJSONObject(gdProjectStrings!.RESOURCES)!;;

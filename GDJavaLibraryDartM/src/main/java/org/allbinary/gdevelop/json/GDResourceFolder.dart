@@ -20,7 +20,7 @@ import 'package:allbinary/org/allbinary/gdevelop/json/GDProjectStrings.dart';
 class GDResourceFolder {
     static const String RESOURCES = "Resources: ";
     late LogUtil logUtil;
-    dynamic name;
+    late String name;
     late BasicArrayList resourceList;
 
     // Java field initializers run after the base constructor
@@ -43,7 +43,7 @@ class GDResourceFolder {
             this.resourceList.add(nextJSONObject.getString(gdProjectStrings.NAME));
         }
         final CommonStrings commonStrings = CommonStrings.getInstance();
-        this.logUtil.putF(GDResourceFolder.RESOURCES + jstr(this.resourceList.size()), this, commonStrings.CONSTRUCTOR);
+        this.logUtil.putF(jstr(GDResourceFolder.RESOURCES) + jstr(this.resourceList.size()), this, commonStrings.CONSTRUCTOR);
     }
 }
 

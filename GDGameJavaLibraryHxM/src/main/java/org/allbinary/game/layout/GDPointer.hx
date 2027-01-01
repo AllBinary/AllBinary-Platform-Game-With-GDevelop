@@ -34,11 +34,19 @@ class GDPointer {
     ;
     private var visible : Bool = true;
     private var latestButtonField : Int = 1;
+    private var rightPressesField : Int = 0;
     public function watchButtons() : Void {
     }
 
     public function recordButton(button : Int) : Void {
+        if (button == 3) {
+            this.rightPressesField = this.rightPressesField + 1;
+        }
         this.latestButtonField = button;
+    }
+
+    public function rightPresses() : Int {
+        return this.rightPressesField;
     }
 
     public function latestButton() : Int {

@@ -41,16 +41,23 @@ typedef struct GDAnimationBehaviorBase GDAnimationBehaviorBase;
 struct GDAnimationBehaviorBase {
     LogUtil* logUtil;
 };
+extern const JavaRefs GDAnimationBehaviorBase_refs;
 
 
 GDAnimationBehaviorBase* GDAnimationBehaviorBase_new(void);
 void GDAnimationBehaviorBase_init(GDAnimationBehaviorBase* this);
+#define GDAnimationBehaviorBase_new0 GDAnimationBehaviorBase_new
+#define GDAnimationBehaviorBase_init0 GDAnimationBehaviorBase_init
 
 GDAnimationBehaviorBase* GDAnimationBehaviorBase_getInstance(void);
 
 IndexedAnimation** GDAnimationBehaviorBase_initMethod(GDAnimationBehaviorBase* this, GDObject* gdObject, AnimationInterfaceFactoryInterface** animationInterfaceFactoryInterfaceArray);
 
 void GDAnimationBehaviorBase_setAnimationArray(GDAnimationBehaviorBase* this, IndexedAnimation** rotationAnimationInterfaceArray);
+
+bool GDAnimationBehaviorBase_hasFocus(GDAnimationBehaviorBase* this);
+
+void GDAnimationBehaviorBase_setFocus(GDAnimationBehaviorBase* this, bool focused);
 
 void GDAnimationBehaviorBase_add(GDAnimationBehaviorBase* this, GDGameLayer* gameLayer);
 

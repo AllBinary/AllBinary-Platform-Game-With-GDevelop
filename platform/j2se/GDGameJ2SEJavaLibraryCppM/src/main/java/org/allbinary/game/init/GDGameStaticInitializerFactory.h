@@ -84,13 +84,17 @@ class GameInitializationInterface;
         
 class GDGameStaticInitializerFactory: public BasicBuildGameInitializerFactory {
 
-    private: static GameInitializationInterface* STATIC;
+    private: static JavaVar<GameInitializationInterface*> STATIC;
 
 
             
     public: GDGameStaticInitializerFactory();
+    public: void javaConstruct();
         
-    public: GameInitializationInterface* getInstance();
+    public: using JavaTwoStep = void;
+    public: explicit GDGameStaticInitializerFactory(JavaBlank javaBlank);
+        
+    public: virtual GameInitializationInterface* getInstance();
 
 
 };

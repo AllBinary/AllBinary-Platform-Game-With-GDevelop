@@ -213,14 +213,14 @@
   (let (_t)
   (declare (ignorable _t))
     (block jreturn
-            (if (or (not (eq (slot-value (JR.lexicalField this 'f_layer) 'f_gdObject) (JR.lexicalField this 'f_owner))) (JR.isDestroyed (JR.lexicalField this 'f_layer)))
+            (if (or (not (eq (slot-value (JR.lexicalField this 'f_layer) 'f_gdObject) (JR.lexicalField this 'f_owner))) (jm_isDestroyed_0 (JR.lexicalField this 'f_layer)))
                 (progn
                 (return-from jreturn t)))
             (setf _t (jm_progress_1 this _now))
             (jm_apply_1 this (GDPositionTweens.jm_eased_2 _t (JR.lexicalField this 'f_easing)))
             (if (and (>= _t 1.0d0) (JR.lexicalField this 'f_destroy))
                 (progn
-                (JR.setDestroyed (JR.lexicalField this 'f_layer) t)))
+                (jm_setDestroyed_1 (JR.lexicalField this 'f_layer) t)))
             (return-from jreturn (>= _t 1.0d0)))))
 
         
@@ -240,16 +240,16 @@
                 (progn
                 (setf (slot-value (JR.lexicalField this 'f_owner) 'f_scaleX) (coerce (+ (coerce (JR.lexicalField this 'f_initialScaleX) 'double-float) (* (JR.lexicalField this 'f_distance) _progress)) 'single-float))
                 (setf (slot-value (JR.lexicalField this 'f_owner) 'f_scaleY) (coerce (+ (coerce (JR.lexicalField this 'f_initialScaleY) 'double-float) (* (JR.lexicalField this 'f_otherDistance) _progress)) 'single-float))
-                (JR.updateGDObject (JR.lexicalField this 'f_layer) 0))
+                (jm_updateGDObject_1 (JR.lexicalField this 'f_layer) 0))
                 (if (JR.lexicalField this 'f_resizing)
                 (progn
                 (setf _dimension (max 0 (JR.i32 (+ (JR.lexicalField this 'f_initialSize) _amount))))
                 (jm_updateSize_2 (slot-value (JR.lexicalField this 'f_layer) 'f_gdObject) (if (JR.lexicalField this 'f_horizontal) _dimension (slot-value (slot-value (JR.lexicalField this 'f_layer) 'f_gdObject) 'f_width)) (if (JR.lexicalField this 'f_horizontal) (slot-value (slot-value (JR.lexicalField this 'f_layer) 'f_gdObject) 'f_height) _dimension))
-                (JR.updateSize (JR.lexicalField this 'f_layer)))
+                (jm_updateSize_0 (JR.lexicalField this 'f_layer)))
                 (if (JR.lexicalField this 'f_alpha)
                 (progn
                 (setf (slot-value (slot-value (JR.lexicalField this 'f_layer) 'f_gdObject) 'f_opacity) (coerce (+ (coerce (JR.lexicalField this 'f_initialOpacity) 'double-float) (* (JR.lexicalField this 'f_distance) _progress)) 'single-float))
-                (JR.updateGDObject (JR.lexicalField this 'f_layer) 0))
+                (jm_updateGDObject_1 (JR.lexicalField this 'f_layer) 0))
                 (if (JR.lexicalField this 'f_angular)
                 (progn
                 (if (/= _delta 0)
@@ -257,8 +257,8 @@
                     (jm_setAngle_2 (slot-value (JR.lexicalField this 'f_layer) 'f_gdObject) (JR.i16 (JR.i32 (+ (JR.lexicalField this 'f_initialAngle) _amount))) (JR.lexicalField this 'f_layer)))))
                 (if (or (/= _delta 0) (/= _otherDelta 0))
                 (progn
-                (JR.setPosition (JR.lexicalField this 'f_layer) (JR.i32 (+ (JR.getXP (JR.lexicalField this 'f_layer)) (if (JR.lexicalField this 'f_horizontal) _delta _otherDelta))) (JR.i32 (+ (JR.getYP (JR.lexicalField this 'f_layer)) (if (JR.lexicalField this 'f_horizontal) _otherDelta _delta))) (JR.getZP (JR.lexicalField this 'f_layer)))
-                (JR.updateGDObject (JR.lexicalField this 'f_layer) 0))))))))))
+                (jm_setPosition_3 (JR.lexicalField this 'f_layer) (JR.i32 (+ (jm_getXP_0 (JR.lexicalField this 'f_layer)) (if (JR.lexicalField this 'f_horizontal) _delta _otherDelta))) (JR.i32 (+ (jm_getYP_0 (JR.lexicalField this 'f_layer)) (if (JR.lexicalField this 'f_horizontal) _otherDelta _delta))) (jm_getZP_0 (JR.lexicalField this 'f_layer)))
+                (jm_updateGDObject_1 (JR.lexicalField this 'f_layer) 0))))))))))
 
 
 (defclass GDPositionTweens_VariableTransition (GDPositionTweens_Transition)

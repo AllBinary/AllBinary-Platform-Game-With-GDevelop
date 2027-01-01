@@ -24,6 +24,7 @@ typedef struct JSONObject JSONObject;
 #pragma push_macro("C23_STRUCT_ONLY")
 #undef C23_STRUCT_ONLY
 #define C23_STRUCT_ONLY 1
+#include "java/lang/Double.h"
 #include "java/lang/Number.h"
 #pragma pop_macro("C23_STRUCT_ONLY")
 
@@ -39,6 +40,7 @@ struct GDContent {
     Number* animationFps;
     BasicArrayList* directionList;
 };
+extern const JavaRefs GDContent_refs;
 
 
 GDContent* GDContent_new(JSONObject* jsonObject);
@@ -57,6 +59,7 @@ void GDContent_register(void);
 #ifndef ORG_ALLBINARY_GDEVELOP_EXTENSIONS_BUILTIN_SPRITE_GDCONTENT_H_AFTER_STRUCT
 #define ORG_ALLBINARY_GDEVELOP_EXTENSIONS_BUILTIN_SPRITE_GDCONTENT_H_AFTER_STRUCT
 
+#include "java/lang/Double.h"
 #include "java/lang/Number.h"
 
 #if __has_include("org/allbinary/util/BasicArrayList.h")

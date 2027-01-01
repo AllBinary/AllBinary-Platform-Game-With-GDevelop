@@ -50,9 +50,9 @@ type GDInitialInstance =
         this.zOrder <- jsonObject.getInt(gdProjectStrings.Z_ORDER)
         this.personalizedSize <- jsonObject.getBoolean(gdProjectStrings.CUSTOM_SIZE)
         this.layer <- jsonObject.getString(gdProjectStrings.LAYER)
-        this.width <- jsonObject.getDouble(gdProjectStrings.WIDTH)
-        this.height <- jsonObject.getDouble(gdProjectStrings.HEIGHT)
-        this.persistentUuid <- jsonObject.getString(gdProjectStrings.PERSISTED_UUID)
+        this.width <- (if this.personalizedSize || jsonObject.has(gdProjectStrings.WIDTH) then jsonObject.getDouble(gdProjectStrings.WIDTH) else float (0))
+        this.height <- (if this.personalizedSize || jsonObject.has(gdProjectStrings.HEIGHT) then jsonObject.getDouble(gdProjectStrings.HEIGHT) else float (0))
+        this.persistentUuid <- (if jsonObject.has(gdProjectStrings.PERSISTED_UUID) then jsonObject.getString(gdProjectStrings.PERSISTED_UUID) else "")
         let mutable numberPropertiesJSONArray : JSONArray = jsonObject.getJSONArray(gdProjectStrings.NUMBER_PROPERTIES)
         let mutable size : int = numberPropertiesJSONArray.length()
         let mutable nextJSONObject : JSONObject = null

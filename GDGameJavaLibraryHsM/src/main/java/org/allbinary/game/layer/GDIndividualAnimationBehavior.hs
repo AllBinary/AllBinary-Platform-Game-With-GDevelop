@@ -1,4 +1,4 @@
-{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules #-}
+{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules, BangPatterns #-}
 {-# LANGUAGE TypeOperators, FlexibleInstances, FlexibleContexts, DataKinds, TypeApplications, MultiParamTypeClasses, UndecidableInstances #-}
 {-# OPTIONS_GHC -fno-cse -fno-full-laziness #-}
 -- 
@@ -17,7 +17,7 @@
 -- package org.allbinary.game.layer
 module GDIndividualAnimationBehavior (module GDIndividualAnimationBehavior, module GDAnimationBehaviorBase) where
 
-import GDAnimationBehaviorBase hiding (new_, init_, newRecord_, initFields_, header_, base, staticInit_, staticInitBody_, staticInitDone_, instanceInit_, registerInterface_, fromHeader_, instance_, new_1, new_2, new_3, new_4, new_5, new_6, new_7, new_8, new_9, init_1, init_2, init_3, init_4, init_5, init_6, init_7, init_8, init_9, new_10, new_11, new_12, new_13, new_14, new_15, init_10, init_11, init_12, init_13, init_14, init_15, new_16, new_17, new_18, new_19, new_20, init_16, init_17, init_18, init_19, init_20, getInstance, getInstance_super, getInstance_impl, animate, animate_super, animate_impl, instance_)
+import GDAnimationBehaviorBase hiding (new_, init_, newRecord_, initFields_, header_, base, staticInit_, staticInitBody_, staticInitDone_, instanceInit_, registerInterface_, fromHeader_, instance_, new_1, new_2, new_3, new_4, new_5, new_6, new_7, new_8, new_9, init_1, init_2, init_3, init_4, init_5, init_6, init_7, init_8, init_9, new_10, new_11, new_12, new_13, new_14, new_15, init_10, init_11, init_12, init_13, init_14, init_15, new_16, new_17, new_18, new_19, new_20, init_16, init_17, init_18, init_19, init_20, getInstance, getInstance_super, getInstance_impl, hasAnimationEnded, hasAnimationEnded_super, hasAnimationEnded_impl, animate, animate_super, animate_impl, instance_)
 import AllBinaryJava
 import qualified JavaFieldOf
 import Data.IORef
@@ -99,6 +99,16 @@ getInstance = do
         jpure (GDIndividualAnimationBehavior.instance_)
 
 
+hasAnimationEnded :: IndexedAnimation.IndexedAnimation -> IO (Bool)
+hasAnimationEnded current = do
+    javaCatchReturn $ do
+        when ((Prelude.not (jio (IndexedAnimation.isLastFrame current))) || (Prelude.not ((javaInstanceOf (jio (IndexedAnimation.getAnimationBehavior current)) "IndexedAnimationBehavior")))) $ do
+            javaReturn (False :: Bool)
+        hoisted_N65922 <- (IndexedAnimation.getAnimationBehavior current)
+        behavior <- jpure ((javaCast hoisted_N65922 :: IndexedAnimationBehavior.IndexedAnimationBehavior))
+        jpure ((((jget (behavior).loopTotal) >= 0) && ((jget (behavior).elapsedTime) >= (jget (behavior).frameDelayTime))))
+
+
 animate :: (JavaObjectClass this_) => this_ -> GDObject.GDObject -> JavaArray (IndexedAnimation.IndexedAnimation) -> Int64 -> IO (())
 animate object_ a1 a2 a3 = jmethod object_ "animate" (\() -> (animate_impl (javaCast object_ :: GDIndividualAnimationBehavior))) () a1 a2 a3
 
@@ -106,21 +116,41 @@ animate_super :: (JavaObjectClass this_) => this_ -> GDObject.GDObject -> JavaAr
 animate_super object_ a1 a2 a3 = (animate_impl (javaCast object_ :: GDIndividualAnimationBehavior)) a1 a2 a3
 
 animate_impl :: GDIndividualAnimationBehavior -> GDObject.GDObject -> JavaArray (IndexedAnimation.IndexedAnimation) -> Int64 -> IO (())
-animate_impl this gdObject initIndexedAnimationInterfaceArray timeDelta = do
+animate_impl this gdObject initIndexedAnimationInterfaceArray !timeDelta = do
+    javaCatchReturn $ do
         Control.Exception.handle (\(e :: JavaException) -> do
             commonStrings <- (CommonStrings.getInstance)
             Control.Monad.void (LogUtil.put ((jget (this).base.logUtil)) (jget (commonStrings).eXCEPTION) this "animate" e)
             ) $ do
+            when ((timeDelta <= 0) || ((jget (gdObject).timeScale) == 0.0)) $ do
+                javaReturn (())
             indexedAnimation <- jpure ((jindex initIndexedAnimationInterfaceArray ((jget (gdObject).animation))))
-            indexedAnimationBehavior <- jpure ((javaCast (jio (IndexedAnimation.getAnimationBehavior indexedAnimation)) :: IndexedAnimationBehavior.IndexedAnimationBehavior))
-            when (((jget (indexedAnimationBehavior).loopTotal) < 0) || (Prelude.not (jio (IndexedAnimation.isLastFrame indexedAnimation)))) $ do
-                jset (indexedAnimationBehavior).elapsedTime (((jget (indexedAnimationBehavior).elapsedTime) + timeDelta))
-                readIORef (indexedAnimationBehavior).elapsedTime >>= \javaGuardValue_ -> when ((Prelude.fromIntegral javaGuardValue_) > (((Prelude.fromIntegral (jget (indexedAnimationBehavior).frameDelayTime)) / (Prelude.abs (jget (gdObject).timeScale))))) $ do
-                    jset (indexedAnimationBehavior).elapsedTime (0)
-                    readIORef (gdObject).timeScale >>= \javaGuardValue_ -> if (javaGuardValue_ > 0.0) then do
-                        Control.Monad.void (IndexedAnimation.nextFrame indexedAnimation)
-                    else do
-                        Control.Monad.void (IndexedAnimation.previousFrame indexedAnimation)
-        pure ()
+            expected <- (GDObject.animationFrameCount gdObject)
+            when ((expected > 0) && (expected /= (jio (IndexedAnimation.getSize indexedAnimation)))) $ do
+                javaReturn (())
+            hoisted_N66354 <- (IndexedAnimation.getAnimationBehavior indexedAnimation)
+            timing <- jpure ((javaCast hoisted_N66354 :: IndexedAnimationBehavior.IndexedAnimationBehavior))
+            forward <- jpure (((jget (gdObject).timeScale) > 0.0))
+            looping <- jpure (((jget (timing).loopTotal) < 0))
+            delay <- jpure ((jget (timing).frameDelayTime))
+            scaledDelta <- jpure ((jroundd ((Prelude.fromIntegral timeDelta) * (Prelude.abs (jf2d (jget (gdObject).timeScale))))))
+            elapsed <- jpure (((jmin (jget (timing).elapsedTime) ((Prelude.maxBound :: Int64) - scaledDelta)) + scaledDelta))
+            steps <- newIORef =<< jpure ((if (delay > 0) then (jldiv elapsed delay) else 1) :: Int64)
+            jset (timing).elapsedTime ((if (delay > 0) then (jlrem elapsed delay) else 0))
+            size <- (IndexedAnimation.getSize indexedAnimation)
+            if (looping && (size > 0)) then do
+                jset steps ((jlrem (jget steps) (Prelude.fromIntegral size)))
+            else do
+                jset steps ((jmin (jget steps) (Prelude.fromIntegral (jmax (1) (size)))))
+            Control.Exception.handle (\JavaBreak -> pure ()) $ fix $ \loop -> pure () >>= \() -> readIORef steps >>= \javaGuardValue_ -> when (javaGuardValue_ > 0) $ javaIteration (loop) $ do
+                when (((Prelude.not looping) && forward) && (jio (IndexedAnimation.isLastFrame indexedAnimation))) $ do
+                    jset (timing).elapsedTime (delay)
+                    throwIO JavaBreak
+                if forward then do
+                    Control.Monad.void (IndexedAnimation.nextFrame indexedAnimation)
+                else do
+                    Control.Monad.void (IndexedAnimation.previousFrame indexedAnimation)
+                jset steps ((jget steps) - 1)
+    pure ()
 
 

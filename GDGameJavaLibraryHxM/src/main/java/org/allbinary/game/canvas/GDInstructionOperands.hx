@@ -464,7 +464,7 @@ using jre.lang.JavaStringMethods;
         return this.owner(expression);
     }
 
-    private static function stringValue(value : Any) : String {
+    public static function stringValue(value : Any) : String {
         if (jre.lang.JavaObject.isNumber(value)) {
             final number : Dynamic = (cast value : Dynamic);
             if (jre.lang.JavaNumber.promoted(jre.lang.JavaNumber.toFloat(number) == jre.lang.JavaNumber.toInt64(number))) {
@@ -722,74 +722,87 @@ using jre.lang.JavaStringMethods;
             if (StringTools.contains(function_, ".Swipe::") && StringTools.endsWith(function_, "Average8Direction")) {
                 return this.state.objectSwipe.average(true);
             }
-            { final jswitch_N90053 = function_; var jcase_N90053 : Int = 1000000;
-                if (jcase_N90053 == 1000000 && (jswitch_N90053 == "")) jcase_N90053 = 0;
-                if (jcase_N90053 == 1000000 && (jswitch_N90053 == "FileSystem.DesktopPath" || jswitch_N90053 == "FileSystem::DesktopPath" || jswitch_N90053 == "FileSystem::this.gdUtil.DesktopPath")) jcase_N90053 = 1;
-                if (jcase_N90053 == 1000000 && (jswitch_N90053 == "FileSystem.DocumentsPath" || jswitch_N90053 == "FileSystem::DocumentsPath" || jswitch_N90053 == "FileSystem::this.gdUtil.DocumentsPath")) jcase_N90053 = 2;
-                if (jcase_N90053 == 1000000 && (jswitch_N90053 == "FileSystem.PathDelimiter" || jswitch_N90053 == "FileSystem::PathDelimiter" || jswitch_N90053 == "FileSystem::this.gdUtil.PathDelimiter")) jcase_N90053 = 3;
-                if (jcase_N90053 == 1000000 && (jswitch_N90053 == "LastPressedKey")) jcase_N90053 = 4;
-                if (jcase_N90053 == 1000000 && (jswitch_N90053 == "Toolbar::SelectedTool" || jswitch_N90053 == "Toolbar::this.gdUtil.SelectedTool")) jcase_N90053 = 5;
-                if (jcase_N90053 == 1000000 && (jswitch_N90053 == "NewLine")) jcase_N90053 = 6;
-                if (jcase_N90053 == 1000000 && (jswitch_N90053 == "GetArgumentAsString")) jcase_N90053 = 7;
-                if (jcase_N90053 == 1000000 && (jswitch_N90053 == "VariableString")) jcase_N90053 = 8;
-                if (jcase_N90053 == 1000000 && (jswitch_N90053 == "GlobalVariableString")) jcase_N90053 = 9;
-                if (jcase_N90053 == 1000000 && (jswitch_N90053 == "Choose::RandomString" || jswitch_N90053 == "Choose::this.gdUtil.RandomString")) jcase_N90053 = 10;
-                if (jcase_N90053 == 1000000 && (jswitch_N90053 == "ArrayTools::Join" || jswitch_N90053 == "ArrayTools::this.gdUtil.Join")) jcase_N90053 = 11;
-                if (jcase_N90053 == 1000000 && (jswitch_N90053 == "SubStr")) jcase_N90053 = 12;
-                if (jcase_N90053 == 1000000 && (jswitch_N90053 == "VoiceRecognition::RetrieveStatus" || jswitch_N90053 == "VoiceRecognition::this.gdUtil.RetrieveStatus")) jcase_N90053 = 13;
-                if (jcase_N90053 == 1000000 && (jswitch_N90053 == "VoiceRecognition::RetrieveError" || jswitch_N90053 == "VoiceRecognition::this.gdUtil.RetrieveError")) jcase_N90053 = 14;
-                if (jcase_N90053 == 1000000 && (jswitch_N90053 == "VoiceRecognition::RetrievetResultText" || jswitch_N90053 == "VoiceRecognition::this.gdUtil.RetrievetResultText")) jcase_N90053 = 15;
-                if (jcase_N90053 == 1000000 && (jswitch_N90053 == "Gamepads::this.gdUtil.GamepadType")) jcase_N90053 = 16;
-                if (jcase_N90053 == 1000000 && (jswitch_N90053 == "Gamepads::this.gdUtil.LastButtonString")) jcase_N90053 = 17;
-                if (jcase_N90053 == 1000000 && (jswitch_N90053 == "CommonUtils::this.gdUtil.ToLocaleString")) jcase_N90053 = 18;
-                if (jcase_N90053 == 1000000 && (jswitch_N90053 == "TimeFormatter::ClipTime" || jswitch_N90053 == "TimeFormatter::this.gdUtil.ClipTime")) jcase_N90053 = 19;
-                if (jcase_N90053 == 1000000 && (jswitch_N90053 == "TimeFormatter::this.gdUtil.SecondsToHHMMSS000")) jcase_N90053 = 20;
-                if (jcase_N90053 == 1000000 && (jswitch_N90053 == "PlayerAuthentication::this.gdUtil.Username")) jcase_N90053 = 21;
-                if (jcase_N90053 == 1000000 && (jswitch_N90053 == "SwipeGesture::Layer" || jswitch_N90053 == "SwipeGesture::this.gdUtil.Layer")) jcase_N90053 = 22;
-                if (jcase_N90053 == 1000000 && (jswitch_N90053 == "LargeNumberToString" || jswitch_N90053 == "ToString")) jcase_N90053 = 23;
-                if (jcase_N90053 == 1000000 && (jswitch_N90053 == "PlayingCard::Color" || jswitch_N90053 == "PlayingCard::this.gdUtil.Color")) jcase_N90053 = 24;
-                if (jcase_N90053 == 1000000 && (jswitch_N90053 == "ColorConversion::HslToRgb" || jswitch_N90053 == "ColorConversion::this.gdUtil.HslToRgb")) jcase_N90053 = 25;
-                if (jcase_N90053 == 1000000 && (jswitch_N90053 == "ColorConversion::RgbMean" || jswitch_N90053 == "ColorConversion::this.gdUtil.RgbMean")) jcase_N90053 = 26;
-                if (jcase_N90053 == 1000000) jcase_N90053 = 27;
+            { final jswitch_N90049 = function_; var jcase_N90049 : Int = 1000000;
+                if (jcase_N90049 == 1000000 && (jswitch_N90049 == "")) jcase_N90049 = 0;
+                if (jcase_N90049 == 1000000 && (jswitch_N90049 == "FileSystem.DesktopPath" || jswitch_N90049 == "FileSystem::DesktopPath" || jswitch_N90049 == "FileSystem::this.gdUtil.DesktopPath")) jcase_N90049 = 1;
+                if (jcase_N90049 == 1000000 && (jswitch_N90049 == "FileSystem.DocumentsPath" || jswitch_N90049 == "FileSystem::DocumentsPath" || jswitch_N90049 == "FileSystem::this.gdUtil.DocumentsPath")) jcase_N90049 = 2;
+                if (jcase_N90049 == 1000000 && (jswitch_N90049 == "FileSystem.PathDelimiter" || jswitch_N90049 == "FileSystem::PathDelimiter" || jswitch_N90049 == "FileSystem::this.gdUtil.PathDelimiter")) jcase_N90049 = 3;
+                if (jcase_N90049 == 1000000 && (jswitch_N90049 == "FileSystem.UserHomePath" || jswitch_N90049 == "FileSystem::UserHomePath" || jswitch_N90049 == "FileSystem::this.gdUtil.UserHomePath")) jcase_N90049 = 4;
+                if (jcase_N90049 == 1000000 && (jswitch_N90049 == "FileSystem.DirectoryName" || jswitch_N90049 == "FileSystem::DirectoryName" || jswitch_N90049 == "FileSystem::this.gdUtil.DirectoryName")) jcase_N90049 = 5;
+                if (jcase_N90049 == 1000000 && (jswitch_N90049 == "FileSystem.ExtensionName" || jswitch_N90049 == "FileSystem::ExtensionName" || jswitch_N90049 == "FileSystem::this.gdUtil.ExtensionName")) jcase_N90049 = 6;
+                if (jcase_N90049 == 1000000 && (jswitch_N90049 == "LastPressedKey")) jcase_N90049 = 7;
+                if (jcase_N90049 == 1000000 && (jswitch_N90049 == "Toolbar::SelectedTool" || jswitch_N90049 == "Toolbar::this.gdUtil.SelectedTool")) jcase_N90049 = 8;
+                if (jcase_N90049 == 1000000 && (jswitch_N90049 == "NewLine")) jcase_N90049 = 9;
+                if (jcase_N90049 == 1000000 && (jswitch_N90049 == "GetArgumentAsString")) jcase_N90049 = 10;
+                if (jcase_N90049 == 1000000 && (jswitch_N90049 == "VariableString")) jcase_N90049 = 11;
+                if (jcase_N90049 == 1000000 && (jswitch_N90049 == "GlobalVariableString")) jcase_N90049 = 12;
+                if (jcase_N90049 == 1000000 && (jswitch_N90049 == "Choose::RandomString" || jswitch_N90049 == "Choose::this.gdUtil.RandomString")) jcase_N90049 = 13;
+                if (jcase_N90049 == 1000000 && (jswitch_N90049 == "ArrayTools::Join" || jswitch_N90049 == "ArrayTools::this.gdUtil.Join")) jcase_N90049 = 14;
+                if (jcase_N90049 == 1000000 && (jswitch_N90049 == "StrReplaceAll" || jswitch_N90049 == "StrReplaceOne")) jcase_N90049 = 15;
+                if (jcase_N90049 == 1000000 && (jswitch_N90049 == "SubStr")) jcase_N90049 = 16;
+                if (jcase_N90049 == 1000000 && (jswitch_N90049 == "VoiceRecognition::RetrieveStatus" || jswitch_N90049 == "VoiceRecognition::this.gdUtil.RetrieveStatus")) jcase_N90049 = 17;
+                if (jcase_N90049 == 1000000 && (jswitch_N90049 == "VoiceRecognition::RetrieveError" || jswitch_N90049 == "VoiceRecognition::this.gdUtil.RetrieveError")) jcase_N90049 = 18;
+                if (jcase_N90049 == 1000000 && (jswitch_N90049 == "VoiceRecognition::RetrievetResultText" || jswitch_N90049 == "VoiceRecognition::this.gdUtil.RetrievetResultText")) jcase_N90049 = 19;
+                if (jcase_N90049 == 1000000 && (jswitch_N90049 == "Gamepads::this.gdUtil.GamepadType")) jcase_N90049 = 20;
+                if (jcase_N90049 == 1000000 && (jswitch_N90049 == "Gamepads::this.gdUtil.LastButtonString")) jcase_N90049 = 21;
+                if (jcase_N90049 == 1000000 && (jswitch_N90049 == "CommonUtils::this.gdUtil.ToLocaleString")) jcase_N90049 = 22;
+                if (jcase_N90049 == 1000000 && (jswitch_N90049 == "TimeFormatter::ClipTime" || jswitch_N90049 == "TimeFormatter::this.gdUtil.ClipTime")) jcase_N90049 = 23;
+                if (jcase_N90049 == 1000000 && (jswitch_N90049 == "TimeFormatter::this.gdUtil.SecondsToHHMMSS000")) jcase_N90049 = 24;
+                if (jcase_N90049 == 1000000 && (jswitch_N90049 == "PlayerAuthentication::this.gdUtil.Username")) jcase_N90049 = 25;
+                if (jcase_N90049 == 1000000 && (jswitch_N90049 == "SwipeGesture::Layer" || jswitch_N90049 == "SwipeGesture::this.gdUtil.Layer")) jcase_N90049 = 26;
+                if (jcase_N90049 == 1000000 && (jswitch_N90049 == "LargeNumberToString" || jswitch_N90049 == "ToString")) jcase_N90049 = 27;
+                if (jcase_N90049 == 1000000 && (jswitch_N90049 == "PlayingCard::Color" || jswitch_N90049 == "PlayingCard::this.gdUtil.Color")) jcase_N90049 = 28;
+                if (jcase_N90049 == 1000000 && (jswitch_N90049 == "ColorConversion::HslToRgb" || jswitch_N90049 == "ColorConversion::this.gdUtil.HslToRgb")) jcase_N90049 = 29;
+                if (jcase_N90049 == 1000000 && (jswitch_N90049 == "ColorConversion::RgbMean" || jswitch_N90049 == "ColorConversion::this.gdUtil.RgbMean")) jcase_N90049 = 30;
+                if (jcase_N90049 == 1000000) jcase_N90049 = 31;
                 do {
-                    if (jcase_N90053 <= 0) {
+                    if (jcase_N90049 <= 0) {
                     return this.text(arg);
                     }
-                    if (jcase_N90053 <= 1) {
+                    if (jcase_N90049 <= 1) {
                     return GDDirectories.getInstance().desktopPath();
                     }
-                    if (jcase_N90053 <= 2) {
+                    if (jcase_N90049 <= 2) {
                     return GDDirectories.getInstance().documentsPath();
                     }
-                    if (jcase_N90053 <= 3) {
+                    if (jcase_N90049 <= 3) {
                     return Std.string(FileSystem.PathDelimiter());
                     }
-                    if (jcase_N90053 <= 4) {
+                    if (jcase_N90049 <= 4) {
+                    return FileSystem.UserHomePath();
+                    }
+                    if (jcase_N90049 <= 5) {
+                    return FileSystem.DirectoryName(this.text(arg));
+                    }
+                    if (jcase_N90049 <= 6) {
+                    return FileSystem.ExtensionName(this.text(arg));
+                    }
+                    if (jcase_N90049 <= 7) {
                     return this.state.lastPressedKey();
                     }
-                    if (jcase_N90053 <= 5) {
+                    if (jcase_N90049 <= 8) {
                     return this.state.selectedTool;
                     }
-                    if (jcase_N90053 <= 6) {
+                    if (jcase_N90049 <= 9) {
                     return "\n";
                     }
-                    if (jcase_N90053 <= 7) {
+                    if (jcase_N90049 <= 10) {
                     return GDInstructionOperands.stringValue(this.arguments.getOrDefault(GDInstructionOperands.unquote(arg), ""));
                     }
-                    if (jcase_N90053 <= 8) {
+                    if (jcase_N90049 <= 11) {
                     return this.variableText(this.scope(arg), (StringTools.contains(arg, "[") ? this.structurePath(arg) : GDInstructionOperands.path(arg)));
                     }
-                    if (jcase_N90053 <= 9) {
+                    if (jcase_N90049 <= 12) {
                     final globalTextPath : String = (StringTools.contains(arg, "][") || StringTools.contains(arg, ".") ? this.structurePath(arg) : GDInstructionOperands.path(arg));
                     if (this.game.implicitStructureStrings.containsKey(globalTextPath)) {
                         return this.game.implicitStructureStrings.get(globalTextPath);
                     }
                     return this.variableText(this.game, globalTextPath);
                     }
-                    if (jcase_N90053 <= 10) {
+                    if (jcase_N90049 <= 13) {
                     return this.choose(arg);
                     }
-                    if (jcase_N90053 <= 11) {
+                    if (jcase_N90049 <= 14) {
                     final comma : Int = GDInstructionOperands.operator_(arg, ",");
                     final source : String = StringTools.trim(arg.substring(0, comma));
                     final values : Any = this.variables.get(this.scope(source), GDInstructionOperands.path(source));
@@ -799,7 +812,19 @@ using jre.lang.JavaStringMethods;
                     return jre.lang.JavaString.join(this.text(arg.substring(comma + 1)), (cast values : haxe.ds.Vector<String>))
             ;
                     }
-                    if (jcase_N90053 <= 12) {
+                    if (jcase_N90049 <= 15) {
+                    final last : Int = GDInstructionOperands.operator_(arg, ",");
+                    final first : Int = GDInstructionOperands.operator_(arg.substring(0, last), ",");
+                    final whole : String = this.text(arg.substring(0, first));
+                    final find : String = this.text(arg.substring(first + 1, last));
+                    final replacement : String = this.text(arg.substring(last + 1));
+                    if ((function_ == "StrReplaceAll")) {
+                        return StringTools.replace(whole, jre.lang.JavaString.text(find), jre.lang.JavaString.text(replacement));
+                    }
+                    final found : Int = whole.indexOf(find);
+                    return (found < 0 ? whole : whole.substring(0, found) + replacement + whole.substring(found + find.length));
+                    }
+                    if (jcase_N90049 <= 16) {
                     final end : Int = GDInstructionOperands.operator_(arg, ",");
                     final split : Int = GDInstructionOperands.operator_(arg.substring(0, end), ",");
                     final original : String = this.text(arg.substring(0, split));
@@ -807,56 +832,56 @@ using jre.lang.JavaStringMethods;
                     final length : Int = jre.lang.JavaMath.imax(0, jre.lang.JavaMath.d2i(this.number(arg.substring(end + 1))));
                     return original.substring(begin, begin + jre.lang.JavaMath.imin(length, original.length - begin));
                     }
-                    if (jcase_N90053 <= 13) {
+                    if (jcase_N90049 <= 17) {
                     return this.state.voiceRecognition.status();
                     }
-                    if (jcase_N90053 <= 14) {
+                    if (jcase_N90049 <= 18) {
                     return this.state.voiceRecognition.error();
                     }
-                    if (jcase_N90053 <= 15) {
+                    if (jcase_N90049 <= 19) {
                     return this.state.voiceRecognition.result();
                     }
-                    if (jcase_N90053 <= 16) {
+                    if (jcase_N90049 <= 20) {
                     return this.state.gamepadType(jre.lang.JavaMath.d2i(this.number(arg)));
                     }
-                    if (jcase_N90053 <= 17) {
+                    if (jcase_N90049 <= 21) {
                     final layoutComma : Int = GDInstructionOperands.operator_(arg, ",");
                     return this.state.lastGamepadButton(jre.lang.JavaMath.d2i(this.number(arg.substring(0, layoutComma))), this.text(arg.substring(layoutComma + 1)));
                     }
-                    if (jcase_N90053 <= 18) {
+                    if (jcase_N90049 <= 22) {
                     return jre.text.NumberFormat.getNumberInstance().format(this.number(arg));
                     }
-                    if (jcase_N90053 <= 19) {
+                    if (jcase_N90049 <= 23) {
                     {
                         final seconds : haxe.Int64 = jre.lang.JavaMath.max(haxe.Int64.ofInt(0), jre.lang.JavaMath.roundD(this.number(arg)));
                         final partial : String = this.digits(seconds / 60 % 60, 2) + ":" + this.digits(seconds % 60, 2);
                         return (seconds < 3600 ? partial : this.digits(seconds / 3600, 2) + ":" + partial);
                     }
                     }
-                    if (jcase_N90053 <= 20) {
+                    if (jcase_N90049 <= 24) {
                     final millis : haxe.Int64 = jre.lang.JavaMath.floorModLong(jre.lang.JavaMath.d2l((this.number(arg) * 1000.0)), haxe.Int64.ofInt(86400000));
                     final clock : String = this.digits(millis / 3600000, 2) + ":" + this.digits(millis / 60000 % 60, 2) + ":" + this.digits(millis / 1000 % 60, 2) + "." + this.digits(millis % 1000, 3);
                     return (millis < 3600000 ? clock.substring(3) : clock);
                     }
-                    if (jcase_N90053 <= 21) {
+                    if (jcase_N90049 <= 25) {
                     return "";
                     }
-                    if (jcase_N90053 <= 22) {
+                    if (jcase_N90049 <= 26) {
                     return this.state.swipe.layer;
                     }
-                    if (jcase_N90053 <= 23) {
+                    if (jcase_N90049 <= 27) {
                     return GDInstructionOperands.stringValue(this.number(arg));
                     }
-                    if (jcase_N90053 <= 24) {
+                    if (jcase_N90049 <= 28) {
                     return GDInstructionOperands.cardColor(this.number(arg));
                     }
-                    if (jcase_N90053 <= 25) {
+                    if (jcase_N90049 <= 29) {
                     return this.hslToRgb(arg);
                     }
-                    if (jcase_N90053 <= 26) {
+                    if (jcase_N90049 <= 30) {
                     return this.rgbMean(arg);
                     }
-                    if (jcase_N90053 <= 27) {
+                    if (jcase_N90049 <= 31) {
                     if (StringTools.endsWith(function_, ".VariableString") && this.selected < this.selection.size()) {
                         final anyType : GDObject = this.selection.get(this.selected).gdObject;
                         if ((function_ == jre.lang.JavaField.text(anyType.name) + ".VariableString")) {
@@ -1025,8 +1050,8 @@ using jre.lang.JavaStringMethods;
         this.collect(StringTools.trim(group), layers);
         var min : Float = jre.lang.JavaNumber.toFloat(Math.POSITIVE_INFINITY);
         var max : Float = jre.lang.JavaNumber.toFloat(Math.NEGATIVE_INFINITY);
-        for (jforeachN100171 in jre.lang.JavaIterable.of(layers)) {
-            var layer : GDGameLayer = jforeachN100171;
+        for (jforeachN101092 in jre.lang.JavaIterable.of(layers)) {
+            var layer : GDGameLayer = jforeachN101092;
             if (layer.isDestroyed()) {
                 continue;
             }
@@ -1096,116 +1121,116 @@ using jre.lang.JavaStringMethods;
             if (StringTools.startsWith(function_, "SwipeGesture::")) {
                 return jre.lang.JavaNumber.toFloat(this.state.swipe.value(function_, this.state.sceneTime()));
             }
-            { final jswitch_N102697 = function_; var jcase_N102697 : Int = 1000000;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "Gamepads::GamepadCount" || jswitch_N102697 == "Gamepads::this.gdUtil.GamepadCount")) jcase_N102697 = 0;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "SpriteMultitouchJoystick::StickAngle" || jswitch_N102697 == "SpriteMultitouchJoystick::this.gdUtil.StickAngle" || jswitch_N102697 == "SpriteMultitouchJoystick::StickForce" || jswitch_N102697 == "SpriteMultitouchJoystick::this.gdUtil.StickForce")) jcase_N102697 = 1;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "Gamepads::StickAngle" || jswitch_N102697 == "Gamepads::this.gdUtil.StickAngle" || jswitch_N102697 == "Gamepads::StickForce" || jswitch_N102697 == "Gamepads::this.gdUtil.StickForce")) jcase_N102697 = 2;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "Gamepads::LastButtonID" || jswitch_N102697 == "Gamepads::this.gdUtil.LastButtonID")) jcase_N102697 = 3;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "Gamepads::AxisValue" || jswitch_N102697 == "Gamepads::this.gdUtil.AxisValue")) jcase_N102697 = 4;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "SettingsDialog::NumberValue" || jswitch_N102697 == "SettingsDialog::this.gdUtil.NumberValue")) jcase_N102697 = 5;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "StrFind")) jcase_N102697 = 6;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "StrLength")) jcase_N102697 = 7;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "DistanceBetweenPositions")) jcase_N102697 = 8;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "DeviceSensors::OrientationAlpha" || jswitch_N102697 == "DeviceSensors::this.gdUtil.OrientationAlpha")) jcase_N102697 = 9;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "DeviceSensors::OrientationBeta" || jswitch_N102697 == "DeviceSensors::this.gdUtil.OrientationBeta")) jcase_N102697 = 10;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "DeviceSensors::OrientationGamma" || jswitch_N102697 == "DeviceSensors::this.gdUtil.OrientationGamma")) jcase_N102697 = 11;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "SaveState::TimeSinceLastSave" || jswitch_N102697 == "SaveState::this.gdUtil.TimeSinceLastSave")) jcase_N102697 = 12;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "SaveState::TimeSinceLastLoad" || jswitch_N102697 == "SaveState::this.gdUtil.TimeSinceLastLoad")) jcase_N102697 = 13;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "ToRad")) jcase_N102697 = 14;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "ToDeg")) jcase_N102697 = 15;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "cos")) jcase_N102697 = 16;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "sign")) jcase_N102697 = 17;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "sin")) jcase_N102697 = 18;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "atan2")) jcase_N102697 = 19;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "AngleBetweenPositions")) jcase_N102697 = 20;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "FindCenterOfObjects::CenterOfObjectsX" || jswitch_N102697 == "FindCenterOfObjects::this.gdUtil.CenterOfObjectsX" || jswitch_N102697 == "FindCenterOfObjects::CenterOfObjectsY" || jswitch_N102697 == "FindCenterOfObjects::this.gdUtil.CenterOfObjectsY")) jcase_N102697 = 21;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "DungeonGenerator::RoomID" || jswitch_N102697 == "DungeonGenerator::this.gdUtil.RoomID" || jswitch_N102697 == "DungeonGenerator::NeighborCount" || jswitch_N102697 == "DungeonGenerator::this.gdUtil.NeighborCount")) jcase_N102697 = 22;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "MinesweeperFunctions::NeighborCount" || jswitch_N102697 == "MinesweeperFunctions::this.gdUtil.NeighborCount")) jcase_N102697 = 23;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "Count")) jcase_N102697 = 24;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "" || jswitch_N102697 == "Variable" || jswitch_N102697 == "VariableNumber")) jcase_N102697 = 25;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "GlobalVariable")) jcase_N102697 = 26;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "GetArgumentAsNumber")) jcase_N102697 = 27;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "SceneWindowWidth" || jswitch_N102697 == "CameraWidth")) jcase_N102697 = 28;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "ScreenHeight" || jswitch_N102697 == "SceneWindowHeight" || jswitch_N102697 == "CameraHeight")) jcase_N102697 = 29;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "MouseX" || jswitch_N102697 == "CursorX")) jcase_N102697 = 30;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "MouseY" || jswitch_N102697 == "CursorY")) jcase_N102697 = 31;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "min" || jswitch_N102697 == "max")) jcase_N102697 = 32;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "lerp")) jcase_N102697 = 33;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "clamp")) jcase_N102697 = 34;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "PinchGesture::CurrentCenterX" || jswitch_N102697 == "PinchGesture::this.gdUtil.CurrentCenterX")) jcase_N102697 = 35;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "PinchGesture::CurrentCenterY" || jswitch_N102697 == "PinchGesture::this.gdUtil.CurrentCenterY")) jcase_N102697 = 36;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "StartedTouchOrMouseCount" || jswitch_N102697 == "StartedTouchCount")) jcase_N102697 = 37;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "StartedTouchOrMouseId" || jswitch_N102697 == "StartedTouchId")) jcase_N102697 = 38;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "TouchX" || jswitch_N102697 == "TouchY")) jcase_N102697 = 39;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "ToNumber")) jcase_N102697 = 40;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "sqrt")) jcase_N102697 = 41;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "mod")) jcase_N102697 = 42;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "pow")) jcase_N102697 = 43;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "floor")) jcase_N102697 = 44;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "ReadPixels::this.gdUtil.ReadPixelRed" || jswitch_N102697 == "ReadPixels::this.gdUtil.ReadPixelGreen" || jswitch_N102697 == "ReadPixels::this.gdUtil.ReadPixelBlue" || jswitch_N102697 == "ReadPixels::this.gdUtil.ReadPixelAlpha" || jswitch_N102697 == "ReadPixels::ReadPixelRed" || jswitch_N102697 == "ReadPixels::ReadPixelGreen" || jswitch_N102697 == "ReadPixels::ReadPixelBlue" || jswitch_N102697 == "ReadPixels::ReadPixelAlpha")) jcase_N102697 = 45;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "roundTo")) jcase_N102697 = 46;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "round")) jcase_N102697 = 47;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "ceil")) jcase_N102697 = 48;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "ValuesOfMultipleObjects::AbsoluteCenterOfObjectsX" || jswitch_N102697 == "ValuesOfMultipleObjects::AbsoluteCenterOfObjectsY" || jswitch_N102697 == "ValuesOfMultipleObjects::this.gdUtil.AbsoluteCenterOfObjectsX" || jswitch_N102697 == "ValuesOfMultipleObjects::this.gdUtil.AbsoluteCenterOfObjectsY")) jcase_N102697 = 49;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "PlayingCard::Value" || jswitch_N102697 == "PlayingCard::this.gdUtil.Value" || jswitch_N102697 == "PlayingCard::SuiteId" || jswitch_N102697 == "PlayingCard::this.gdUtil.SuiteId")) jcase_N102697 = 50;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "PlayingCard::Count" || jswitch_N102697 == "PlayingCard::this.gdUtil.Count")) jcase_N102697 = 51;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "RectangleMovement::DistanceToClosestEdge" || jswitch_N102697 == "RectangleMovement::this.gdUtil.DistanceToClosestEdge")) jcase_N102697 = 52;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "PlayingCard::MaxValue" || jswitch_N102697 == "PlayingCard::this.gdUtil.MaxValue")) jcase_N102697 = 53;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "CurvedMovement::PathEndX" || jswitch_N102697 == "CurvedMovement::PathEndY" || jswitch_N102697 == "CurvedMovement::this.gdUtil.PathEndX" || jswitch_N102697 == "CurvedMovement::this.gdUtil.PathEndY")) jcase_N102697 = 54;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "XFromAngleAndDistance" || jswitch_N102697 == "YFromAngleAndDistance")) jcase_N102697 = 55;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "Choose::RandomNumber" || jswitch_N102697 == "Choose::this.gdUtil.RandomNumber")) jcase_N102697 = 56;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "RandomWithStep")) jcase_N102697 = 57;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "Noise::Seed" || jswitch_N102697 == "Noise::this.gdUtil.Seed")) jcase_N102697 = 58;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "Noise::Simplex2" || jswitch_N102697 == "Noise::this.gdUtil.Simplex2")) jcase_N102697 = 59;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "Noise::Noise2d" || jswitch_N102697 == "Noise::this.gdUtil.Noise2d")) jcase_N102697 = 60;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "ExtendedMath::Map" || jswitch_N102697 == "ExtendedMath::this.gdUtil.Map")) jcase_N102697 = 61;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "RandomFloat")) jcase_N102697 = 62;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "RandomFloatInRange")) jcase_N102697 = 63;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "RandomInRange")) jcase_N102697 = 64;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "Random")) jcase_N102697 = 65;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "DialogueTree::OptionsCount" || jswitch_N102697 == "DialogueTree::this.gdUtil.OptionsCount")) jcase_N102697 = 66;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "AngleDifference")) jcase_N102697 = 67;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "exp")) jcase_N102697 = 68;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "abs")) jcase_N102697 = 69;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "MousePointerLock::MovementX" || jswitch_N102697 == "MousePointerLock::this.gdUtil.MovementX" || jswitch_N102697 == "MousePointerLock::MovementY" || jswitch_N102697 == "MousePointerLock::this.gdUtil.MovementY")) jcase_N102697 = 70;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "MousePointerLock::TouchSpeedFactor" || jswitch_N102697 == "MousePointerLock::this.gdUtil.TouchSpeedFactor")) jcase_N102697 = 71;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "MousePointerLock::TouchX" || jswitch_N102697 == "MousePointerLock::this.gdUtil.TouchX" || jswitch_N102697 == "MousePointerLock::TouchY" || jswitch_N102697 == "MousePointerLock::this.gdUtil.TouchY")) jcase_N102697 = 72;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "WithThreeJS::this.gdUtil.CameraAngle")) jcase_N102697 = 73;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "TimerElapsedTime")) jcase_N102697 = 74;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "Raycaster3D::IntersectionX" || jswitch_N102697 == "Raycaster3D::this.gdUtil.IntersectionX")) jcase_N102697 = 75;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "Raycaster3D::IntersectionY" || jswitch_N102697 == "Raycaster3D::this.gdUtil.IntersectionY")) jcase_N102697 = 76;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "ColorConversion::Hue" || jswitch_N102697 == "ColorConversion::this.gdUtil.Hue")) jcase_N102697 = 77;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "ColorConversion::Saturation" || jswitch_N102697 == "ColorConversion::this.gdUtil.Saturation")) jcase_N102697 = 78;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "ColorConversion::Lightness" || jswitch_N102697 == "ColorConversion::this.gdUtil.Lightness")) jcase_N102697 = 79;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "LinkTools::CostSum" || jswitch_N102697 == "LinkTools::this.gdUtil.CostSum")) jcase_N102697 = 80;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "FPS::FPS" || jswitch_N102697 == "FPS::PreciseFPS")) jcase_N102697 = 81;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "TimeDelta")) jcase_N102697 = 82;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "SoundChannelVolume" || jswitch_N102697 == "MusicChannelVolume")) jcase_N102697 = 83;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "MusicChannelPlayingOffset")) jcase_N102697 = 84;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "TimeFromStart")) jcase_N102697 = 85;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "TimeScale")) jcase_N102697 = 86;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "LayerTimeScale")) jcase_N102697 = 87;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "Time")) jcase_N102697 = 88;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "CameraZoom")) jcase_N102697 = 89;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "CameraX" || jswitch_N102697 == "CameraCenterX")) jcase_N102697 = 90;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "CameraY" || jswitch_N102697 == "CameraCenterY")) jcase_N102697 = 91;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "CameraRotation" || jswitch_N102697 == "VueRotation" || jswitch_N102697 == "CameraAngle")) jcase_N102697 = 92;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "CameraBorderLeft")) jcase_N102697 = 93;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "CameraBorderTop")) jcase_N102697 = 94;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "CameraBorderRight")) jcase_N102697 = 95;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "CameraBorderBottom")) jcase_N102697 = 96;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "ArrayTools::IndexOf" || jswitch_N102697 == "ArrayTools::this.gdUtil.IndexOf")) jcase_N102697 = 97;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "Inventory::Count" || jswitch_N102697 == "Inventories::ItemCount" || jswitch_N102697 == "Inventories::this.gdUtil.ItemCount" || jswitch_N102697 == "Inventories::ItemCapacity" || jswitch_N102697 == "Inventories::this.gdUtil.ItemCapacity")) jcase_N102697 = 98;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "SceneInstancesCount")) jcase_N102697 = 99;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "PickedInstancesCount")) jcase_N102697 = 100;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "VariableChildCount")) jcase_N102697 = 101;
-                if (jcase_N102697 == 1000000 && (jswitch_N102697 == "GlobalVariableChildCount")) jcase_N102697 = 102;
-                if (jcase_N102697 == 1000000) jcase_N102697 = 103;
+            { final jswitch_N103618 = function_; var jcase_N103618 : Int = 1000000;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "Gamepads::GamepadCount" || jswitch_N103618 == "Gamepads::this.gdUtil.GamepadCount")) jcase_N103618 = 0;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "SpriteMultitouchJoystick::StickAngle" || jswitch_N103618 == "SpriteMultitouchJoystick::this.gdUtil.StickAngle" || jswitch_N103618 == "SpriteMultitouchJoystick::StickForce" || jswitch_N103618 == "SpriteMultitouchJoystick::this.gdUtil.StickForce")) jcase_N103618 = 1;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "Gamepads::StickAngle" || jswitch_N103618 == "Gamepads::this.gdUtil.StickAngle" || jswitch_N103618 == "Gamepads::StickForce" || jswitch_N103618 == "Gamepads::this.gdUtil.StickForce")) jcase_N103618 = 2;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "Gamepads::LastButtonID" || jswitch_N103618 == "Gamepads::this.gdUtil.LastButtonID")) jcase_N103618 = 3;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "Gamepads::AxisValue" || jswitch_N103618 == "Gamepads::this.gdUtil.AxisValue")) jcase_N103618 = 4;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "SettingsDialog::NumberValue" || jswitch_N103618 == "SettingsDialog::this.gdUtil.NumberValue")) jcase_N103618 = 5;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "StrFind")) jcase_N103618 = 6;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "StrLength")) jcase_N103618 = 7;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "DistanceBetweenPositions")) jcase_N103618 = 8;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "DeviceSensors::OrientationAlpha" || jswitch_N103618 == "DeviceSensors::this.gdUtil.OrientationAlpha")) jcase_N103618 = 9;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "DeviceSensors::OrientationBeta" || jswitch_N103618 == "DeviceSensors::this.gdUtil.OrientationBeta")) jcase_N103618 = 10;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "DeviceSensors::OrientationGamma" || jswitch_N103618 == "DeviceSensors::this.gdUtil.OrientationGamma")) jcase_N103618 = 11;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "SaveState::TimeSinceLastSave" || jswitch_N103618 == "SaveState::this.gdUtil.TimeSinceLastSave")) jcase_N103618 = 12;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "SaveState::TimeSinceLastLoad" || jswitch_N103618 == "SaveState::this.gdUtil.TimeSinceLastLoad")) jcase_N103618 = 13;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "ToRad")) jcase_N103618 = 14;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "ToDeg")) jcase_N103618 = 15;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "cos")) jcase_N103618 = 16;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "sign")) jcase_N103618 = 17;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "sin")) jcase_N103618 = 18;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "atan2")) jcase_N103618 = 19;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "AngleBetweenPositions")) jcase_N103618 = 20;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "FindCenterOfObjects::CenterOfObjectsX" || jswitch_N103618 == "FindCenterOfObjects::this.gdUtil.CenterOfObjectsX" || jswitch_N103618 == "FindCenterOfObjects::CenterOfObjectsY" || jswitch_N103618 == "FindCenterOfObjects::this.gdUtil.CenterOfObjectsY")) jcase_N103618 = 21;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "DungeonGenerator::RoomID" || jswitch_N103618 == "DungeonGenerator::this.gdUtil.RoomID" || jswitch_N103618 == "DungeonGenerator::NeighborCount" || jswitch_N103618 == "DungeonGenerator::this.gdUtil.NeighborCount")) jcase_N103618 = 22;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "MinesweeperFunctions::NeighborCount" || jswitch_N103618 == "MinesweeperFunctions::this.gdUtil.NeighborCount")) jcase_N103618 = 23;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "Count")) jcase_N103618 = 24;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "" || jswitch_N103618 == "Variable" || jswitch_N103618 == "VariableNumber")) jcase_N103618 = 25;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "GlobalVariable")) jcase_N103618 = 26;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "GetArgumentAsNumber")) jcase_N103618 = 27;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "SceneWindowWidth" || jswitch_N103618 == "CameraWidth")) jcase_N103618 = 28;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "ScreenHeight" || jswitch_N103618 == "SceneWindowHeight" || jswitch_N103618 == "CameraHeight")) jcase_N103618 = 29;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "MouseX" || jswitch_N103618 == "CursorX")) jcase_N103618 = 30;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "MouseY" || jswitch_N103618 == "CursorY")) jcase_N103618 = 31;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "min" || jswitch_N103618 == "max")) jcase_N103618 = 32;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "lerp")) jcase_N103618 = 33;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "clamp")) jcase_N103618 = 34;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "PinchGesture::CurrentCenterX" || jswitch_N103618 == "PinchGesture::this.gdUtil.CurrentCenterX")) jcase_N103618 = 35;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "PinchGesture::CurrentCenterY" || jswitch_N103618 == "PinchGesture::this.gdUtil.CurrentCenterY")) jcase_N103618 = 36;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "StartedTouchOrMouseCount" || jswitch_N103618 == "StartedTouchCount")) jcase_N103618 = 37;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "StartedTouchOrMouseId" || jswitch_N103618 == "StartedTouchId")) jcase_N103618 = 38;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "TouchX" || jswitch_N103618 == "TouchY")) jcase_N103618 = 39;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "ToNumber")) jcase_N103618 = 40;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "sqrt")) jcase_N103618 = 41;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "mod")) jcase_N103618 = 42;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "pow")) jcase_N103618 = 43;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "floor")) jcase_N103618 = 44;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "ReadPixels::this.gdUtil.ReadPixelRed" || jswitch_N103618 == "ReadPixels::this.gdUtil.ReadPixelGreen" || jswitch_N103618 == "ReadPixels::this.gdUtil.ReadPixelBlue" || jswitch_N103618 == "ReadPixels::this.gdUtil.ReadPixelAlpha" || jswitch_N103618 == "ReadPixels::ReadPixelRed" || jswitch_N103618 == "ReadPixels::ReadPixelGreen" || jswitch_N103618 == "ReadPixels::ReadPixelBlue" || jswitch_N103618 == "ReadPixels::ReadPixelAlpha")) jcase_N103618 = 45;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "roundTo")) jcase_N103618 = 46;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "round")) jcase_N103618 = 47;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "ceil")) jcase_N103618 = 48;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "ValuesOfMultipleObjects::AbsoluteCenterOfObjectsX" || jswitch_N103618 == "ValuesOfMultipleObjects::AbsoluteCenterOfObjectsY" || jswitch_N103618 == "ValuesOfMultipleObjects::this.gdUtil.AbsoluteCenterOfObjectsX" || jswitch_N103618 == "ValuesOfMultipleObjects::this.gdUtil.AbsoluteCenterOfObjectsY")) jcase_N103618 = 49;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "PlayingCard::Value" || jswitch_N103618 == "PlayingCard::this.gdUtil.Value" || jswitch_N103618 == "PlayingCard::SuiteId" || jswitch_N103618 == "PlayingCard::this.gdUtil.SuiteId")) jcase_N103618 = 50;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "PlayingCard::Count" || jswitch_N103618 == "PlayingCard::this.gdUtil.Count")) jcase_N103618 = 51;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "RectangleMovement::DistanceToClosestEdge" || jswitch_N103618 == "RectangleMovement::this.gdUtil.DistanceToClosestEdge")) jcase_N103618 = 52;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "PlayingCard::MaxValue" || jswitch_N103618 == "PlayingCard::this.gdUtil.MaxValue")) jcase_N103618 = 53;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "CurvedMovement::PathEndX" || jswitch_N103618 == "CurvedMovement::PathEndY" || jswitch_N103618 == "CurvedMovement::this.gdUtil.PathEndX" || jswitch_N103618 == "CurvedMovement::this.gdUtil.PathEndY")) jcase_N103618 = 54;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "XFromAngleAndDistance" || jswitch_N103618 == "YFromAngleAndDistance")) jcase_N103618 = 55;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "Choose::RandomNumber" || jswitch_N103618 == "Choose::this.gdUtil.RandomNumber")) jcase_N103618 = 56;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "RandomWithStep")) jcase_N103618 = 57;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "Noise::Seed" || jswitch_N103618 == "Noise::this.gdUtil.Seed")) jcase_N103618 = 58;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "Noise::Simplex2" || jswitch_N103618 == "Noise::this.gdUtil.Simplex2")) jcase_N103618 = 59;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "Noise::Noise2d" || jswitch_N103618 == "Noise::this.gdUtil.Noise2d")) jcase_N103618 = 60;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "ExtendedMath::Map" || jswitch_N103618 == "ExtendedMath::this.gdUtil.Map")) jcase_N103618 = 61;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "RandomFloat")) jcase_N103618 = 62;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "RandomFloatInRange")) jcase_N103618 = 63;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "RandomInRange")) jcase_N103618 = 64;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "Random")) jcase_N103618 = 65;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "DialogueTree::OptionsCount" || jswitch_N103618 == "DialogueTree::this.gdUtil.OptionsCount")) jcase_N103618 = 66;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "AngleDifference")) jcase_N103618 = 67;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "exp")) jcase_N103618 = 68;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "abs")) jcase_N103618 = 69;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "MousePointerLock::MovementX" || jswitch_N103618 == "MousePointerLock::this.gdUtil.MovementX" || jswitch_N103618 == "MousePointerLock::MovementY" || jswitch_N103618 == "MousePointerLock::this.gdUtil.MovementY")) jcase_N103618 = 70;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "MousePointerLock::TouchSpeedFactor" || jswitch_N103618 == "MousePointerLock::this.gdUtil.TouchSpeedFactor")) jcase_N103618 = 71;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "MousePointerLock::TouchX" || jswitch_N103618 == "MousePointerLock::this.gdUtil.TouchX" || jswitch_N103618 == "MousePointerLock::TouchY" || jswitch_N103618 == "MousePointerLock::this.gdUtil.TouchY")) jcase_N103618 = 72;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "WithThreeJS::this.gdUtil.CameraAngle")) jcase_N103618 = 73;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "TimerElapsedTime")) jcase_N103618 = 74;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "Raycaster3D::IntersectionX" || jswitch_N103618 == "Raycaster3D::this.gdUtil.IntersectionX")) jcase_N103618 = 75;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "Raycaster3D::IntersectionY" || jswitch_N103618 == "Raycaster3D::this.gdUtil.IntersectionY")) jcase_N103618 = 76;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "ColorConversion::Hue" || jswitch_N103618 == "ColorConversion::this.gdUtil.Hue")) jcase_N103618 = 77;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "ColorConversion::Saturation" || jswitch_N103618 == "ColorConversion::this.gdUtil.Saturation")) jcase_N103618 = 78;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "ColorConversion::Lightness" || jswitch_N103618 == "ColorConversion::this.gdUtil.Lightness")) jcase_N103618 = 79;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "LinkTools::CostSum" || jswitch_N103618 == "LinkTools::this.gdUtil.CostSum")) jcase_N103618 = 80;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "FPS::FPS" || jswitch_N103618 == "FPS::PreciseFPS")) jcase_N103618 = 81;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "TimeDelta")) jcase_N103618 = 82;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "SoundChannelVolume" || jswitch_N103618 == "MusicChannelVolume")) jcase_N103618 = 83;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "MusicChannelPlayingOffset")) jcase_N103618 = 84;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "TimeFromStart")) jcase_N103618 = 85;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "TimeScale")) jcase_N103618 = 86;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "LayerTimeScale")) jcase_N103618 = 87;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "Time")) jcase_N103618 = 88;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "CameraZoom")) jcase_N103618 = 89;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "CameraX" || jswitch_N103618 == "CameraCenterX")) jcase_N103618 = 90;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "CameraY" || jswitch_N103618 == "CameraCenterY")) jcase_N103618 = 91;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "CameraRotation" || jswitch_N103618 == "VueRotation" || jswitch_N103618 == "CameraAngle")) jcase_N103618 = 92;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "CameraBorderLeft")) jcase_N103618 = 93;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "CameraBorderTop")) jcase_N103618 = 94;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "CameraBorderRight")) jcase_N103618 = 95;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "CameraBorderBottom")) jcase_N103618 = 96;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "ArrayTools::IndexOf" || jswitch_N103618 == "ArrayTools::this.gdUtil.IndexOf")) jcase_N103618 = 97;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "Inventory::Count" || jswitch_N103618 == "Inventories::ItemCount" || jswitch_N103618 == "Inventories::this.gdUtil.ItemCount" || jswitch_N103618 == "Inventories::ItemCapacity" || jswitch_N103618 == "Inventories::this.gdUtil.ItemCapacity")) jcase_N103618 = 98;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "SceneInstancesCount")) jcase_N103618 = 99;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "PickedInstancesCount")) jcase_N103618 = 100;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "VariableChildCount")) jcase_N103618 = 101;
+                if (jcase_N103618 == 1000000 && (jswitch_N103618 == "GlobalVariableChildCount")) jcase_N103618 = 102;
+                if (jcase_N103618 == 1000000) jcase_N103618 = 103;
                 do {
-                    if (jcase_N102697 <= 0) {
+                    if (jcase_N103618 <= 0) {
                     return jre.lang.JavaNumber.toFloat(this.state.gamepadCount());
                     }
-                    if (jcase_N102697 <= 1) {
+                    if (jcase_N103618 <= 1) {
                     {
                         final separator : Int = GDInstructionOperands.operator_(arg, ",");
                         if (separator < 0) {
@@ -1214,26 +1239,26 @@ using jre.lang.JavaStringMethods;
                         return jre.lang.JavaNumber.toFloat(this.state.touchStick(jre.lang.JavaMath.d2i(this.number(arg.substring(0, separator))), this.text(arg.substring(separator + 1)), StringTools.endsWith(function_, "StickAngle")));
                     }
                     }
-                    if (jcase_N102697 <= 2) {
+                    if (jcase_N103618 <= 2) {
                     {
                         final stickComma : Int = GDInstructionOperands.operator_(arg, ",");
                         return jre.lang.JavaNumber.toFloat(this.state.stick(jre.lang.JavaMath.d2i(this.number(arg.substring(0, stickComma))), this.text(arg.substring(stickComma + 1)), StringTools.endsWith(function_, "StickAngle")));
                     }
                     }
-                    if (jcase_N102697 <= 3) {
+                    if (jcase_N103618 <= 3) {
                     return jre.lang.JavaNumber.toFloat(this.state.lastButtonId(jre.lang.JavaMath.d2i(this.number(arg))));
                     }
-                    if (jcase_N102697 <= 4) {
+                    if (jcase_N103618 <= 4) {
                     {
                         final lastComma : Int = GDInstructionOperands.operator_(arg, ",");
                         final firstComma : Int = GDInstructionOperands.operator_(arg.substring(0, lastComma), ",");
                         return jre.lang.JavaNumber.toFloat(this.state.axisValue(jre.lang.JavaMath.d2i(this.number(arg.substring(0, firstComma))), this.text(arg.substring(firstComma + 1, lastComma)), this.text(arg.substring(lastComma + 1))));
                     }
                     }
-                    if (jcase_N102697 <= 5) {
+                    if (jcase_N103618 <= 5) {
                     return jre.lang.JavaNumber.toFloat(this.state.dialogs.number(this.text(arg)));
                     }
-                    if (jcase_N102697 <= 6) {
+                    if (jcase_N103618 <= 6) {
                     {
                         final separator : Int = GDInstructionOperands.operator_(arg, ",");
                         if (separator < 0) {
@@ -1243,58 +1268,58 @@ using jre.lang.JavaStringMethods;
                         return jre.lang.JavaNumber.toFloat(searched.indexOf(this.text(arg.substring(separator + 1))));
                     }
                     }
-                    if (jcase_N102697 <= 7) {
+                    if (jcase_N103618 <= 7) {
                     return jre.lang.JavaString.length(this.text(arg));
                     }
-                    if (jcase_N102697 <= 8) {
+                    if (jcase_N103618 <= 8) {
                     return this.betweenPositions(arg, true);
                     }
-                    if (jcase_N102697 <= 9) {
+                    if (jcase_N103618 <= 9) {
                     return jre.lang.JavaNumber.toFloat(this.state.orientationAlpha());
                     }
-                    if (jcase_N102697 <= 10) {
+                    if (jcase_N103618 <= 10) {
                     return jre.lang.JavaNumber.toFloat(this.state.orientationBeta());
                     }
-                    if (jcase_N102697 <= 11) {
+                    if (jcase_N103618 <= 11) {
                     return jre.lang.JavaNumber.toFloat(this.state.orientationGamma());
                     }
-                    if (jcase_N102697 <= 12) {
+                    if (jcase_N103618 <= 12) {
                     return jre.lang.JavaNumber.toFloat(this.state.saves.elapsed(true, this.state.sceneTime()));
                     }
-                    if (jcase_N102697 <= 13) {
+                    if (jcase_N103618 <= 13) {
                     return jre.lang.JavaNumber.toFloat(this.state.saves.elapsed(false, this.state.sceneTime()));
                     }
-                    if (jcase_N102697 <= 14) {
+                    if (jcase_N103618 <= 14) {
                     return ((this.number(arg)) * Math.PI / 180);
                     }
-                    if (jcase_N102697 <= 15) {
+                    if (jcase_N103618 <= 15) {
                     return ((this.number(arg)) * 180 / Math.PI);
                     }
-                    if (jcase_N102697 <= 16) {
+                    if (jcase_N103618 <= 16) {
                     return Math.cos(this.number(arg));
                     }
-                    if (jcase_N102697 <= 17) {
+                    if (jcase_N103618 <= 17) {
                     return jre.lang.JavaNumber.toFloat(jre.lang.JavaMath.signum(this.number(arg))
             );
                     }
-                    if (jcase_N102697 <= 18) {
+                    if (jcase_N103618 <= 18) {
                     return Math.sin(this.number(arg));
                     }
-                    if (jcase_N102697 <= 19) {
+                    if (jcase_N103618 <= 19) {
                     final axes : Int = GDInstructionOperands.operator_(arg, ",");
                     return Math.atan2(jre.lang.JavaNumber.toFloat(this.number(arg.substring(0, axes))), jre.lang.JavaNumber.toFloat(this.number(arg.substring(axes + 1))));
                     }
-                    if (jcase_N102697 <= 20) {
+                    if (jcase_N103618 <= 20) {
                     return this.betweenPositions(arg, false);
                     }
-                    if (jcase_N102697 <= 21) {
+                    if (jcase_N103618 <= 21) {
                     {
                         this.collect(GDInstructionOperands.path(arg), this.other);
                         final horizontal : Bool = StringTools.endsWith(function_, "X");
                         var min : Int = Integer.MAX_VALUE;
                         var max : Int = Integer.MIN_VALUE;
-                        for (jforeachN105378 in jre.lang.JavaIterable.of(this.other)) {
-                            var item : GDGameLayer = jforeachN105378;
+                        for (jforeachN106299 in jre.lang.JavaIterable.of(this.other)) {
+                            var item : GDGameLayer = jforeachN106299;
                             if (!item.isDestroyed()) {
                                 min = jre.lang.JavaMath.min(min, (horizontal ? item.getXP() : item.getYP()));
                                 max = jre.lang.JavaMath.max(max, (horizontal ? item.getX2() : item.getY2()));
@@ -1306,78 +1331,78 @@ using jre.lang.JavaStringMethods;
                         return (max + min) / 2.0;
                     }
                     }
-                    if (jcase_N102697 <= 22) {
+                    if (jcase_N103618 <= 22) {
                     this.collect(GDInstructionOperands.path(arg), this.other);
                     return (this.other.isEmpty() ? 0 : this.numericVariable(this.sourceLayer(this.other).gdObject, (StringTools.endsWith(function_, "RoomID") ? "__DungeonGenerator.RoomID" : "__DungeonGenerator.Neighbors")));
                     }
-                    if (jcase_N102697 <= 23) {
+                    if (jcase_N103618 <= 23) {
                     this.collect(GDInstructionOperands.path(arg), this.other);
                     return (this.other.isEmpty() ? 0 : this.numericVariable(this.sourceLayer(this.other).gdObject, GDInstructionOperands.GRID_NEIGHBORS));
                     }
-                    if (jcase_N102697 <= 24) {
+                    if (jcase_N103618 <= 24) {
                     return this.countInstances(GDInstructionOperands.path(arg), true);
                     }
-                    if (jcase_N102697 <= 25) {
+                    if (jcase_N103618 <= 25) {
                     if (StringTools.contains(arg, "][") || StringTools.contains(arg, "].") || StringTools.contains(arg, ".VariableString(") || StringTools.contains(arg, "[\"")) {
                         return this.numericVariable(this.scope(arg), this.structurePath(arg));
                     }
                     return this.number(arg);
                     }
-                    if (jcase_N102697 <= 26) {
+                    if (jcase_N103618 <= 26) {
                     return this.numericVariable(this.game, GDInstructionOperands.path(arg));
                     }
-                    if (jcase_N102697 <= 27) {
+                    if (jcase_N103618 <= 27) {
                     {
                         final argument : String = StringTools.trim(Std.string(this.arguments.getOrDefault(GDInstructionOperands.unquote(arg), 0)));
                         return ((argument.length == 0) ? 0.0 : Std.parseFloat(argument));
                     }
                     }
-                    if (jcase_N102697 <= 28) {
+                    if (jcase_N103618 <= 28) {
                     return jre.lang.JavaNumber.toFloat(this.util.SceneWindowWidth());
                     }
-                    if (jcase_N102697 <= 29) {
+                    if (jcase_N103618 <= 29) {
                     return jre.lang.JavaNumber.toFloat(this.util.SceneWindowHeight());
                     }
-                    if (jcase_N102697 <= 30) {
+                    if (jcase_N103618 <= 30) {
                     final centerX : Float = jre.lang.JavaNumber.toFloat(this.util.SceneWindowWidth()) /2.0;
                     final mouseLayerX : String = this.cameraLayer(arg);
                     return this.state.projectedOrigin(mouseLayerX, true) + centerX + (jre.lang.JavaNumber.toFloat(this.util.MouseX()) -centerX)/ jre.lang.JavaNumber.toFloat(this.state.cameraZoom(mouseLayerX));
                     }
-                    if (jcase_N102697 <= 31) {
+                    if (jcase_N103618 <= 31) {
                     final centerY : Float = jre.lang.JavaNumber.toFloat(this.util.SceneWindowHeight()) /2.0;
                     final mouseLayerY : String = this.cameraLayer(arg);
                     return this.state.projectedOrigin(mouseLayerY, false) + centerY + (jre.lang.JavaNumber.toFloat(this.util.MouseY()) -centerY)/ jre.lang.JavaNumber.toFloat(this.state.cameraZoom(mouseLayerY));
                     }
-                    if (jcase_N102697 <= 32) {
+                    if (jcase_N103618 <= 32) {
                     final divider : Int = GDInstructionOperands.operator_(arg, ",");
                     final lhs : Float = this.number(arg.substring(0, divider));
                     final rhs : Float = this.number(arg.substring(divider + 1));
                     return (("min" == function_) ? jre.lang.JavaMath.dmin(lhs, rhs) : jre.lang.JavaMath.dmax(lhs, rhs));
                     }
-                    if (jcase_N102697 <= 33) {
+                    if (jcase_N103618 <= 33) {
                     final weight : Int = GDInstructionOperands.operator_(arg, ",");
                     final boundary : Int = GDInstructionOperands.operator_(arg.substring(0, weight), ",");
                     final from : Float = this.number(arg.substring(0, boundary));
                     return from + (this.number(arg.substring(boundary + 1, weight)) - from) * this.number(arg.substring(weight + 1));
                     }
-                    if (jcase_N102697 <= 34) {
+                    if (jcase_N103618 <= 34) {
                     final last : Int = GDInstructionOperands.operator_(arg, ",");
                     final first : Int = GDInstructionOperands.operator_(arg.substring(0, last), ",");
                     return jre.lang.JavaMath.dmax(this.number(arg.substring(first + 1, last)), jre.lang.JavaMath.dmin(this.number(arg.substring(last + 1)), this.number(arg.substring(0, first))));
                     }
-                    if (jcase_N102697 <= 35) {
+                    if (jcase_N103618 <= 35) {
                     return jre.lang.JavaNumber.toFloat(this.state.pinchCenter(true, this.text(arg)));
                     }
-                    if (jcase_N102697 <= 36) {
+                    if (jcase_N103618 <= 36) {
                     return jre.lang.JavaNumber.toFloat(this.state.pinchCenter(false, this.text(arg)));
                     }
-                    if (jcase_N102697 <= 37) {
+                    if (jcase_N103618 <= 37) {
                     return jre.lang.JavaNumber.toFloat(this.state.startedTouches());
                     }
-                    if (jcase_N102697 <= 38) {
+                    if (jcase_N103618 <= 38) {
                     return jre.lang.JavaNumber.toFloat(this.state.startedId(jre.lang.JavaMath.d2i(this.number(arg))));
                     }
-                    if (jcase_N102697 <= 39) {
+                    if (jcase_N103618 <= 39) {
                     var idExpression : String = arg;
                     var touchSeparator : Int = GDInstructionOperands.operator_(idExpression, ",");
                     while (touchSeparator >= 0) {
@@ -1387,55 +1412,55 @@ using jre.lang.JavaStringMethods;
                     final touchId : Int = jre.lang.JavaMath.d2i(this.number(idExpression));
                     return jre.lang.JavaNumber.toFloat(this.state.touchCoordinate(touchId, ("TouchX" == function_)));
                     }
-                    if (jcase_N102697 <= 40) {
+                    if (jcase_N103618 <= 40) {
                     try {
                         return jre.lang.JavaNumber.toFloat(Std.parseFloat(this.text(arg)));
                     } catch (invalid : NumberFormatException) {
                         return 0.0;
                     }
                     }
-                    if (jcase_N102697 <= 41) {
+                    if (jcase_N103618 <= 41) {
                     return Math.sqrt(this.number(arg));
                     }
-                    if (jcase_N102697 <= 42) {
+                    if (jcase_N103618 <= 42) {
                     final moduloComma : Int = GDInstructionOperands.operator_(arg, ",");
                     final divisor : Float = this.number(arg.substring(moduloComma + 1));
                     return (divisor == 0.0 ? 0 : this.number(arg.substring(0, moduloComma)) % divisor);
                     }
-                    if (jcase_N102697 <= 43) {
+                    if (jcase_N103618 <= 43) {
                     final powerComma : Int = GDInstructionOperands.operator_(arg, ",");
                     return Math.pow(this.number(arg.substring(0, powerComma)), this.number(arg.substring(powerComma + 1)));
                     }
-                    if (jcase_N102697 <= 44) {
+                    if (jcase_N103618 <= 44) {
                     return Math.ffloor(this.number(arg));
                     }
-                    if (jcase_N102697 <= 45) {
+                    if (jcase_N103618 <= 45) {
                     final pixelComma : Int = GDInstructionOperands.operator_(arg, ",");
                     final px : Int = jre.lang.JavaMath.d2i(this.number(arg.substring(0, pixelComma)));
                     final py : Int = jre.lang.JavaMath.d2i(this.number(arg.substring(pixelComma + 1)));
                     return jre.lang.JavaNumber.toFloat(this.state.channel(function_, px, py));
                     }
-                    if (jcase_N102697 <= 46) {
+                    if (jcase_N103618 <= 46) {
                     final roundSeparator : Int = GDInstructionOperands.operator_(arg, ",");
                     final precision : Float = Math.pow(10, this.number(arg.substring(roundSeparator + 1)));
                     return Math.ffloor(this.number(arg.substring(0, roundSeparator)) * precision + 0.5) / precision;
                     }
-                    if (jcase_N102697 <= 47) {
+                    if (jcase_N103618 <= 47) {
                     return Math.ffloor(this.number(arg) + 0.5);
                     }
-                    if (jcase_N102697 <= 48) {
+                    if (jcase_N103618 <= 48) {
                     return Math.fceil(this.number(arg));
                     }
-                    if (jcase_N102697 <= 49) {
+                    if (jcase_N103618 <= 49) {
                     return this.groupCenter(arg, StringTools.endsWith(function_, "X"));
                     }
-                    if (jcase_N102697 <= 50) {
+                    if (jcase_N103618 <= 50) {
                     return jre.lang.JavaNumber.toFloat(GDInstructionOperands.cardNumber(this.number(arg), StringTools.replace(function_.substring(function_.lastIndexOf("::") + 2), "this.gdUtil.", "")));
                     }
-                    if (jcase_N102697 <= 51) {
+                    if (jcase_N103618 <= 51) {
                     return jre.lang.JavaNumber.promoted(GDInstructionOperands.RANKS_PER_SUIT * GDInstructionOperands.SUITS);
                     }
-                    if (jcase_N102697 <= 52) {
+                    if (jcase_N103618 <= 52) {
                     {
                         final edgeSeparator : Int = GDInstructionOperands.operator_(arg, ",");
                         if (edgeSeparator < 0) {
@@ -1453,13 +1478,13 @@ using jre.lang.JavaStringMethods;
                         return jre.lang.JavaNumber.toFloat(GDInstructionOperands.distanceToClosestEdge(center, this.sourceLayer(this.other)));
                     }
                     }
-                    if (jcase_N102697 <= 53) {
+                    if (jcase_N103618 <= 53) {
                     return GDInstructionOperands.RANKS_PER_SUIT - 1;
                     }
-                    if (jcase_N102697 <= 54) {
+                    if (jcase_N103618 <= 54) {
                     return jre.lang.JavaNumber.toFloat(this.state.curves.endpoint(this.text(arg), StringTools.endsWith(function_, "X")));
                     }
-                    if (jcase_N102697 <= 55) {
+                    if (jcase_N103618 <= 55) {
                     {
                         final splitAt : Int = GDInstructionOperands.operator_(arg, ",");
                         if (splitAt < 0) {
@@ -1470,24 +1495,24 @@ using jre.lang.JavaStringMethods;
                         return distance * ((StringTools.startsWith(function_, "X") ? Math.cos(radians) : Math.sin(radians)));
                     }
                     }
-                    if (jcase_N102697 <= 56) {
+                    if (jcase_N103618 <= 56) {
                     return jre.lang.JavaNumber.toFloat(GDInstructionOperands.parseChoice(this.choose(arg)));
                     }
-                    if (jcase_N102697 <= 57) {
+                    if (jcase_N103618 <= 57) {
                     final stepSeparator : Int = GDInstructionOperands.operator_(arg, ",");
                     final limitSeparator : Int = GDInstructionOperands.operator_(arg.substring(0, stepSeparator), ",");
                     return jre.lang.JavaNumber.toFloat(this.util.RandomWithStep_int_int_int(jre.lang.JavaMath.d2i(this.number(arg.substring(0, limitSeparator))), jre.lang.JavaMath.d2i(this.number(arg.substring(limitSeparator + 1, stepSeparator))), jre.lang.JavaMath.d2i(this.number(arg.substring(stepSeparator + 1)))));
                     }
-                    if (jcase_N102697 <= 58) {
+                    if (jcase_N103618 <= 58) {
                     return jre.lang.JavaNumber.toFloat(this.state.noise.seed());
                     }
-                    if (jcase_N102697 <= 59) {
+                    if (jcase_N103618 <= 59) {
                     {
                         final noiseSeparator : Int = GDInstructionOperands.operator_(arg, ",");
                         return jre.lang.JavaNumber.toFloat(this.state.noise2d("", this.number(arg.substring(0, noiseSeparator)), this.number(arg.substring(noiseSeparator + 1))));
                     }
                     }
-                    if (jcase_N102697 <= 60) {
+                    if (jcase_N103618 <= 60) {
                     {
                         final noiseSecondComma : Int = GDInstructionOperands.operator_(arg, ",");
                         final noiseFirstComma : Int = GDInstructionOperands.operator_(arg.substring(0, noiseSecondComma), ",");
@@ -1495,7 +1520,7 @@ using jre.lang.JavaStringMethods;
                         return jre.lang.JavaNumber.toFloat(this.state.noise2d(generator, this.number(arg.substring(noiseFirstComma + 1, noiseSecondComma)), this.number(arg.substring(noiseSecondComma + 1))));
                     }
                     }
-                    if (jcase_N102697 <= 61) {
+                    if (jcase_N103618 <= 61) {
                     {
                         final numbers : haxe.ds.Vector<Float> = haxe.ds.Vector.fromArrayCopy([for (index in 0...5) 0.0]);
                         var end : Int = arg.length;
@@ -1514,45 +1539,45 @@ using jre.lang.JavaStringMethods;
                         return numbers[3] + (numbers[0] - numbers[1]) * (numbers[4] - numbers[3]) / (numbers[2] - numbers[1]);
                     }
                     }
-                    if (jcase_N102697 <= 62) {
+                    if (jcase_N103618 <= 62) {
                     return jre.lang.JavaNumber.toFloat(this.util.RandomFloat(this.number(arg)));
                     }
-                    if (jcase_N102697 <= 63) {
+                    if (jcase_N103618 <= 63) {
                     final floatComma : Int = GDInstructionOperands.operator_(arg, ",");
                     return jre.lang.JavaNumber.toFloat(this.util.RandomFloatInRange_double_double(this.number(arg.substring(0, floatComma)), this.number(arg.substring(floatComma + 1))));
                     }
-                    if (jcase_N102697 <= 64) {
+                    if (jcase_N103618 <= 64) {
                     final comma : Int = GDInstructionOperands.operator_(arg, ",");
                     return jre.lang.JavaNumber.toFloat(this.util.RandomInRange(jre.lang.JavaMath.d2i(this.number(arg.substring(0, comma))), jre.lang.JavaMath.d2i(this.number(arg.substring(comma + 1)))));
                     }
-                    if (jcase_N102697 <= 65) {
+                    if (jcase_N103618 <= 65) {
                     return jre.lang.JavaNumber.toFloat(this.util.Random_int(jre.lang.JavaMath.d2i(this.number(arg))));
                     }
-                    if (jcase_N102697 <= 66) {
+                    if (jcase_N103618 <= 66) {
                     return jre.lang.JavaNumber.toFloat(this.state.dialogue.optionCount());
                     }
-                    if (jcase_N102697 <= 67) {
+                    if (jcase_N103618 <= 67) {
                     final angleSeparator : Int = GDInstructionOperands.operator_(arg, ",");
                     return jre.lang.JavaNumber.toFloat(jre.lang.JavaMath.IEEEremainder(this.number(arg.substring(0, angleSeparator)) - this.number(arg.substring(angleSeparator + 1)), 360.0)
             );
                     }
-                    if (jcase_N102697 <= 68) {
+                    if (jcase_N103618 <= 68) {
                     return Math.exp(this.number(arg));
                     }
-                    if (jcase_N102697 <= 69) {
+                    if (jcase_N103618 <= 69) {
                     return jre.lang.JavaMath.dabs(this.number(arg));
                     }
-                    if (jcase_N102697 <= 70) {
+                    if (jcase_N103618 <= 70) {
                     this.state.relativePointer.hover(this.util.MouseX(), this.util.MouseY());
                     return (StringTools.endsWith(function_, "MovementX") ? this.state.relativePointer.dx : this.state.relativePointer.dy);
                     }
-                    if (jcase_N102697 <= 71) {
+                    if (jcase_N103618 <= 71) {
                     return jre.lang.JavaNumber.toFloat(this.state.relativePointer.touchSpeed);
                     }
-                    if (jcase_N102697 <= 72) {
+                    if (jcase_N103618 <= 72) {
                     return jre.lang.JavaNumber.toFloat(this.state.touchCoordinate(jre.lang.JavaMath.d2i(this.number(arg)), StringTools.endsWith(function_, "TouchX")));
                     }
-                    if (jcase_N102697 <= 73) {
+                    if (jcase_N103618 <= 73) {
                     final axis : String = this.text(arg);
                     if (("X" == axis)) {
                         return -jre.lang.JavaMath.IEEEremainder(this.state.cameraPitch, 360)
@@ -1564,84 +1589,84 @@ using jre.lang.JavaStringMethods;
                     }
                     throw new UnsupportedOperationException("Camera axis " + axis);
                     }
-                    if (jcase_N102697 <= 74) {
+                    if (jcase_N103618 <= 74) {
                     return jre.lang.JavaNumber.toFloat(this.state.timerSeconds(this.text(arg)));
                     }
-                    if (jcase_N102697 <= 75) {
+                    if (jcase_N103618 <= 75) {
                     return jre.lang.JavaNumber.toFloat(this.state.intersectionX);
                     }
-                    if (jcase_N102697 <= 76) {
+                    if (jcase_N103618 <= 76) {
                     return jre.lang.JavaNumber.toFloat(this.state.intersectionY);
                     }
-                    if (jcase_N102697 <= 77) {
+                    if (jcase_N103618 <= 77) {
                     return jre.lang.JavaNumber.promoted(new GDRecolorizer_Hsl(GDInstruction.tintColor(this.text(arg))).hue * 360);
                     }
-                    if (jcase_N102697 <= 78) {
+                    if (jcase_N103618 <= 78) {
                     return jre.lang.JavaNumber.promoted(new GDRecolorizer_Hsl(GDInstruction.tintColor(this.text(arg))).saturation * 100);
                     }
-                    if (jcase_N102697 <= 79) {
+                    if (jcase_N103618 <= 79) {
                     return jre.lang.JavaNumber.promoted(new GDRecolorizer_Hsl(GDInstruction.tintColor(this.text(arg))).lightness * 100);
                     }
-                    if (jcase_N102697 <= 80) {
+                    if (jcase_N103618 <= 80) {
                     this.collect(StringTools.trim(arg), this.other);
                     if (this.other.isEmpty()) {
                         return 0.0;
                     }
                     return this.numericVariable(this.sourceLayer(this.other).gdObject, GDLinkedGrid.DISTANCE);
                     }
-                    if (jcase_N102697 <= 81) {
+                    if (jcase_N103618 <= 81) {
                     return jre.lang.JavaNumber.toFloat(this.state.frameRate());
                     }
-                    if (jcase_N102697 <= 82) {
+                    if (jcase_N103618 <= 82) {
                     return jre.lang.JavaNumber.toFloat(this.util.TimeDelta());
                     }
-                    if (jcase_N102697 <= 83) {
+                    if (jcase_N103618 <= 83) {
                     {
                         final volumeChannel : GDGlobals_Channel = ((("SoundChannelVolume" == function_) ? this.game.soundChannels : this.game.musicChannels)).get(jre.lang.JavaMath.d2i(this.number(arg)));
                         return (volumeChannel == null ? 0 : volumeChannel.volume + volumeChannel.volumeFraction);
                     }
                     }
-                    if (jcase_N102697 <= 84) {
+                    if (jcase_N103618 <= 84) {
                     final music : GDGlobals_Channel = this.game.musicChannels.get(jre.lang.JavaMath.d2i(this.number(arg)));
                     return (music == null ? 0 : jre.lang.JavaNumber.toFloat(music.player.getMediaTime()) /1000000.0);
                     }
-                    if (jcase_N102697 <= 85) {
+                    if (jcase_N103618 <= 85) {
                     return jre.lang.JavaNumber.promoted(jre.lang.JavaNumber.toFloat(this.state.sceneTime()) *0.001);
                     }
-                    if (jcase_N102697 <= 86) {
+                    if (jcase_N103618 <= 86) {
                     return jre.lang.JavaNumber.toFloat(this.state.timeScale);
                     }
-                    if (jcase_N102697 <= 87) {
+                    if (jcase_N103618 <= 87) {
                     return jre.lang.JavaNumber.toFloat(this.state.layerTimeScale.getOrDefault(this.text(arg), 1.0));
                     }
-                    if (jcase_N102697 <= 88) {
+                    if (jcase_N103618 <= 88) {
                     return jre.lang.JavaNumber.toFloat(this.util.Time(this.text(arg)));
                     }
-                    if (jcase_N102697 <= 89) {
+                    if (jcase_N103618 <= 89) {
                     return jre.lang.JavaNumber.toFloat(this.state.cameraZoom(this.cameraLayer(arg)));
                     }
-                    if (jcase_N102697 <= 90) {
+                    if (jcase_N103618 <= 90) {
                     return this.state.cameraLeft(this.cameraLayer(arg)) + jre.lang.JavaNumber.toFloat(this.util.SceneWindowWidth()) /2.0;
                     }
-                    if (jcase_N102697 <= 91) {
+                    if (jcase_N103618 <= 91) {
                     return this.state.cameraTop(this.cameraLayer(arg)) + jre.lang.JavaNumber.toFloat(this.util.SceneWindowHeight()) /2.0;
                     }
-                    if (jcase_N102697 <= 92) {
+                    if (jcase_N103618 <= 92) {
                     return jre.lang.JavaNumber.toFloat(this.state.cameraAngles.getOrDefault(this.cameraLayer(arg), 0.0));
                     }
-                    if (jcase_N102697 <= 93) {
+                    if (jcase_N103618 <= 93) {
                     return jre.lang.JavaNumber.toFloat(this.state.cameraLeft(this.cameraLayer(arg)));
                     }
-                    if (jcase_N102697 <= 94) {
+                    if (jcase_N103618 <= 94) {
                     return jre.lang.JavaNumber.toFloat(this.state.cameraTop(this.cameraLayer(arg)));
                     }
-                    if (jcase_N102697 <= 95) {
+                    if (jcase_N103618 <= 95) {
                     return this.state.cameraLeft(this.cameraLayer(arg)) + this.util.SceneWindowWidth();
                     }
-                    if (jcase_N102697 <= 96) {
+                    if (jcase_N103618 <= 96) {
                     return this.state.cameraTop(this.cameraLayer(arg)) + this.util.SceneWindowHeight();
                     }
-                    if (jcase_N102697 <= 97) {
+                    if (jcase_N103618 <= 97) {
                     final splitAt : Int = GDInstructionOperands.operator_(arg, ",");
                     if (splitAt < 0) {
                         return -1;
@@ -1652,8 +1677,8 @@ using jre.lang.JavaStringMethods;
                         return -1;
                     }
                     final sought : Float = this.number(arg.substring(splitAt + 1));
-                    for (at in 0...jre.lang.reflect.JavaArray.getLength(items)
-            ) {
+                    for (at in 0...Std.int(jre.lang.reflect.JavaArray.getLength(items)
+            )) {
                         final item : Any = jre.lang.reflect.JavaArray.get(items, at)
             ;
                         if (jre.lang.JavaObject.isNumber(item) && jre.lang.JavaNumber.promoted(jre.lang.JavaObject.doubleValue(((cast item : Dynamic))) == sought)) {
@@ -1662,7 +1687,7 @@ using jre.lang.JavaStringMethods;
                     }
                     return -1;
                     }
-                    if (jcase_N102697 <= 98) {
+                    if (jcase_N103618 <= 98) {
                     final separator : Int = GDInstructionOperands.operator_(arg, ",");
                     if (separator < 0) {
                         return 0.0;
@@ -1674,19 +1699,19 @@ using jre.lang.JavaStringMethods;
                     }
                     return this.numericVariable(this.scene, "Inventories." + inventoryName + "." + itemName + ((StringTools.endsWith(function_, "ItemCapacity") ? ".Capacity" : ".Count")));
                     }
-                    if (jcase_N102697 <= 99) {
+                    if (jcase_N103618 <= 99) {
                     return this.countInstances(GDInstructionOperands.path(arg), false);
                     }
-                    if (jcase_N102697 <= 100) {
+                    if (jcase_N103618 <= 100) {
                     return this.countInstances(GDInstructionOperands.path(arg), true);
                     }
-                    if (jcase_N102697 <= 101) {
+                    if (jcase_N103618 <= 101) {
                     return jre.lang.JavaNumber.toFloat(this.variables.count(this.scope(arg), (StringTools.contains(arg, "][") ? this.structurePath(arg) : GDInstructionOperands.path(arg))));
                     }
-                    if (jcase_N102697 <= 102) {
+                    if (jcase_N103618 <= 102) {
                     return jre.lang.JavaNumber.toFloat(this.variables.count(this.game, GDInstructionOperands.path(arg)));
                     }
-                    if (jcase_N102697 <= 103) {
+                    if (jcase_N103618 <= 103) {
                     final dot : Int = function_.indexOf(String.fromCharCode(".".code));
                     if (dot > 0) {
                         final name : String = function_.substring(0, dot);

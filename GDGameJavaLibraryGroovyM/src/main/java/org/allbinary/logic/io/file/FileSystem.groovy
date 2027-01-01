@@ -2,6 +2,7 @@
 /* Generated Code Do Not Modify */
 package org.allbinary.logic.io.file;
 
+import org.allbinary.game.layout.GDScreenshot;
 import org.allbinary.logic.communication.log.LogUtil;
 import org.allbinary.logic.io.path.AbPathData;
 import org.allbinary.logic.string.StringMaker;
@@ -63,6 +64,10 @@ public class FileSystem {
             return path + FilePathData.getInstance().@SEPARATORCHAR;
         }
         return path;
+    }
+
+    public static String DesktopPath() {
+        return GDScreenshot.getInstance().desktopPath();
     }
 
     public static String UserHomePath() {

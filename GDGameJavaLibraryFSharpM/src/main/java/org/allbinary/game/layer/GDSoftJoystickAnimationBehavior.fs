@@ -41,6 +41,9 @@ type GDSoftJoystickAnimationBehavior =
         let mutable indexedAnimationArray : IndexedAnimation[] = base.init(gdObject, animationInterfaceFactoryInterfaceArray)
         let mutable simultaneousCompoundIndexedAnimation : SimultaneousCompoundIndexedAnimation = (box (indexedAnimationArray.[0]) :?> SimultaneousCompoundIndexedAnimation)
         let mutable animation : Animation = simultaneousCompoundIndexedAnimation.getAnimationInterfaceArray().[1]
+        if GDConfig.getInstance().isFingerControls() then
+            animation.setDx((gdObject.width_jfield >>> 2))
+            animation.setDy((gdObject.height_jfield >>> 2))
         this.initialX <- animation.getDx()
         this.initialY <- animation.getDy()
         indexedAnimationArray

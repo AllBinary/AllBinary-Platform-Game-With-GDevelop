@@ -37,12 +37,18 @@ typedef struct GDBehaviorUtil GDBehaviorUtil;
 struct GDBehaviorUtil {
     int32_t PATHFINDING_BEHAVIOR_INDEX;
     int32_t DRAGGABLE_BEHAVIOR_INDEX;
+    int32_t PHYSICS2_BEHAVIOR_INDEX;
+    int32_t TOPDOWNMOVEMENT_BEHAVIOR_INDEX;
+    int32_t SPRITEPROJECTION_BEHAVIOR_INDEX;
     int32_t MAX;
 };
+extern const JavaRefs GDBehaviorUtil_refs;
 
 
 GDBehaviorUtil* GDBehaviorUtil_new(void);
 void GDBehaviorUtil_init(GDBehaviorUtil* this);
+#define GDBehaviorUtil_new0 GDBehaviorUtil_new
+#define GDBehaviorUtil_init0 GDBehaviorUtil_init
 
 GDBehaviorUtil* GDBehaviorUtil_getInstance0(void);
 

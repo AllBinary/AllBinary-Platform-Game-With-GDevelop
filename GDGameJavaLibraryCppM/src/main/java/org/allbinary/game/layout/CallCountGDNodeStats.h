@@ -69,20 +69,26 @@ class CallCountGDNodeStats
 
             
     public: CallCountGDNodeStats();
+    public: void javaConstruct();
         
-    /*protected*/ public: LogUtil* logUtil;
+    public: using JavaTwoStep = void;
+    public: explicit CallCountGDNodeStats(JavaBlank javaBlank);
+        
+    /*protected*/ public: /*final*/JavaFin<LogUtil*> logUtil = {};
 
-    private: const std::string TOTAL_CALLS = "total calls: ";
+    private: const /*final*/std::string TOTAL_CALLS = "total calls: ";
 
-    private: const int32_t SIZE = 16;
+    private: const /*final*/int32_t SIZE = 16;
 
-    private: std::vector<std::vector<int64_t>> totalCalls;
+    private: /*final*/JavaFin<JavaArray<JavaArray<int64_t>>> totalCalls = {};
 
-    public: void reset();
+    public: virtual void reset();
 
-    public: void push(int32_t index, int32_t name);
+    public: virtual void push(int32_t index, int32_t name);
 
-    public: void log(StringMaker* stringBuilder);
+    public: virtual void log(StringMaker* stringBuilder);
+
+    private: void javaFields();
 
 };
 

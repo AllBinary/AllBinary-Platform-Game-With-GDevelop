@@ -6,25 +6,29 @@
 
 
 static TempMapMovementBehavior* TempMapMovementBehavior_instance;
+JAVA_REFS_OF(TempMapMovementBehavior, &TempMovementBehavior_refs, -1);
 
+
+
+static void TempMapMovementBehavior_staticInitBody(void) {
+    TempMovementBehavior_staticInit();
+    J_S(J_SET(TempMapMovementBehavior_instance, J_X(TempMapMovementBehavior_new())));
+}
 
 void TempMapMovementBehavior_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
-    TempMapMovementBehavior_instance = TempMapMovementBehavior_new();
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.game.layer.special.TempMapMovementBehavior", TempMapMovementBehavior_staticInitBody);
 }
 
 void TempMapMovementBehavior_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("TempMapMovementBehavior", "TempMovementBehavior");
+    java_register_class_name("TempMapMovementBehavior", "org.allbinary.game.layer.special.TempMapMovementBehavior");
     java_register_method("TempMapMovementBehavior", "<new>", (void*) TempMapMovementBehavior_new);
+    registered = true;
 }
 
 void TempMapMovementBehavior_init(TempMapMovementBehavior* this) {
@@ -34,7 +38,7 @@ void TempMapMovementBehavior_init(TempMapMovementBehavior* this) {
 }
 
 TempMapMovementBehavior* TempMapMovementBehavior_new(void) {
-    TempMapMovementBehavior* this = java_object_alloc(sizeof(TempMapMovementBehavior), "TempMapMovementBehavior");
+    TempMapMovementBehavior* this = JAVA_NEW(TempMapMovementBehavior);
     TempMapMovementBehavior_init(this);
     return this;
 }
@@ -42,6 +46,6 @@ TempMapMovementBehavior* TempMapMovementBehavior_new(void) {
 
 TempMapMovementBehavior* TempMapMovementBehavior_getInstance(void) {
     TempMapMovementBehavior_staticInit();
-        return (TempMapMovementBehavior_staticInit(), TempMapMovementBehavior_instance);
+        return J_X(J_LS(TempMapMovementBehavior_staticInit(), TempMapMovementBehavior_instance));
 }
 

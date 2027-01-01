@@ -14,7 +14,8 @@
 // package org.allbinary.game.input
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -29,13 +30,14 @@ pub const GDRGameInputProcessor = struct {
     releasedGameInputProcessor: ?*GameInputProcessor = null,
 
     fn initFields(this: *Self) void {
-        this.releasedGameInputProcessor = Inheritance.upcast(?*GameInputProcessor, GameInputProcessor.getInstance());
+        JavaRc.store(&this.releasedGameInputProcessor, Inheritance.upcast(?*GameInputProcessor, (Inheritance.jx(GameInputProcessor.getInstance()) orelse return)));
     }
 
     pub fn create() *Self {
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit();
         return this;
     }

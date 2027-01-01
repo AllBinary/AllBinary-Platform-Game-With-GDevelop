@@ -21,6 +21,8 @@ import "./GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory" for GDGameI
 class GDGameOpenGLESImageBasedAnimationInterfa65aceFactory is GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory {
   javaClassName { "org.allbinary.animation.image.GDGameOpenGLESImageBasedAnimationInterfa65aceFactory" }
 
+  static DEFAULT_IMAGE_ANIMATIONS { GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory.DEFAULT_IMAGE_ANIMATIONS }
+  static DEFAULT_IMAGE_ANIMATIONS=(v) { GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory.DEFAULT_IMAGE_ANIMATIONS = v }
 
   initZeroes_GDGameOpenGLESImageBasedAnimationInterfa65aceFactory() {
   }

@@ -41,10 +41,13 @@ struct GDNodeStatsFactory {
     CallCountGDNodeStats* callCountGDNodeStats;
     CallStackGDNodeStats* callStackGDNodeStats;
 };
+extern const JavaRefs GDNodeStatsFactory_refs;
 
 
 GDNodeStatsFactory* GDNodeStatsFactory_new(void);
 void GDNodeStatsFactory_init(GDNodeStatsFactory* this);
+#define GDNodeStatsFactory_new0 GDNodeStatsFactory_new
+#define GDNodeStatsFactory_init0 GDNodeStatsFactory_init
 
 BaseGDNodeStats* GDNodeStatsFactory_getInstance(void);
 

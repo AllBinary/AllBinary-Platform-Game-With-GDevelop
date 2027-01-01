@@ -38,10 +38,13 @@ typedef struct GDIndividualAnimationBehaviorFactory GDIndividualAnimationBehavio
 struct GDIndividualAnimationBehaviorFactory {
     GDAnimationBehaviorBaseFactory base;
 };
+extern const JavaRefs GDIndividualAnimationBehaviorFactory_refs;
 
 
 GDIndividualAnimationBehaviorFactory* GDIndividualAnimationBehaviorFactory_new(void);
 void GDIndividualAnimationBehaviorFactory_init(GDIndividualAnimationBehaviorFactory* this);
+#define GDIndividualAnimationBehaviorFactory_new0 GDIndividualAnimationBehaviorFactory_new
+#define GDIndividualAnimationBehaviorFactory_init0 GDIndividualAnimationBehaviorFactory_init
 
 GDAnimationBehaviorBaseFactory* GDIndividualAnimationBehaviorFactory_getInstance(void);
 

@@ -13,26 +13,29 @@
 #endif
 
 
+JAVA_REFS_OF(SliderAnimationInterfaceFactory, &CompoundAnimationInterfaceFactory_refs, JAVA_FIELD_OFFSET(SliderAnimationInterfaceFactory, width), JAVA_FIELD_OFFSET(SliderAnimationInterfaceFactory, height), JAVA_FIELD_OFFSET(SliderAnimationInterfaceFactory, scaleProperties), -1);
 
 
 
 
+
+
+static void SliderAnimationInterfaceFactory_staticInitBody(void) {
+    CompoundAnimationInterfaceFactory_staticInit();
+}
 
 void SliderAnimationInterfaceFactory_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.animation.compound.SliderAnimationInterfaceFactory", SliderAnimationInterfaceFactory_staticInitBody);
 }
 
 void SliderAnimationInterfaceFactory_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("SliderAnimationInterfaceFactory", "CompoundAnimationInterfaceFactory");
+    java_register_class_name("SliderAnimationInterfaceFactory", "org.allbinary.animation.compound.SliderAnimationInterfaceFactory");
     java_register_method("SliderAnimationInterfaceFactory", "createArray", (void*) SliderAnimationInterfaceFactory_createArray);
     java_register_method("SliderAnimationInterfaceFactory", "createArray(int|)", (void*) SliderAnimationInterfaceFactory_createArray);
     java_register_method("SliderAnimationInterfaceFactory", "createArray@2", (void*) SliderAnimationInterfaceFactory_createArray);
@@ -42,42 +45,43 @@ void SliderAnimationInterfaceFactory_register(void) {
     java_register_method("SliderAnimationInterfaceFactory", "setInitialScale", (void*) SliderAnimationInterfaceFactory_setInitialScale);
     java_register_method("SliderAnimationInterfaceFactory", "setInitialScale(ScaleProperties|)", (void*) SliderAnimationInterfaceFactory_setInitialScale);
     java_register_method("SliderAnimationInterfaceFactory", "setInitialScale@2", (void*) SliderAnimationInterfaceFactory_setInitialScale);
+    registered = true;
 }
 
 static void SliderAnimationInterfaceFactory_initFields(SliderAnimationInterfaceFactory* this) {
     
     
-    this->scaleProperties = (ScaleProperties_staticInit(), ScaleProperties_instance);
+    J_S(J_SET(this->scaleProperties, J_LS(ScaleProperties_staticInit(), ScaleProperties_instance)));
 }
 
 
 void SliderAnimationInterfaceFactory_init(SliderAnimationInterfaceFactory* this, AnimationInterfaceFactoryInterface** basicAnimationInterfaceFactoryInterfaceArray, int32_t width, int32_t height, AnimationBehaviorFactory* animationBehaviorFactory) {
     SliderAnimationInterfaceFactory_register();
     SliderAnimationInterfaceFactory_staticInit();
-        CompoundAnimationInterfaceFactory_init(&this->base, basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory);
+        J_S(CompoundAnimationInterfaceFactory_init(&this->base, basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory));
         SliderAnimationInterfaceFactory_initFields(this);
-        this->width = width;
-        this->height = height;
+        J_S(J_SET(this->width, width));
+        J_S(J_SET(this->height, height));
 }
 
 SliderAnimationInterfaceFactory* SliderAnimationInterfaceFactory_new(AnimationInterfaceFactoryInterface** basicAnimationInterfaceFactoryInterfaceArray, int32_t width, int32_t height, AnimationBehaviorFactory* animationBehaviorFactory) {
-    SliderAnimationInterfaceFactory* this = java_object_alloc(sizeof(SliderAnimationInterfaceFactory), "SliderAnimationInterfaceFactory");
+    SliderAnimationInterfaceFactory* this = JAVA_NEW(SliderAnimationInterfaceFactory);
     SliderAnimationInterfaceFactory_init(this, basicAnimationInterfaceFactoryInterfaceArray, width, height, animationBehaviorFactory);
     return this;
 }
 
 
 Animation** SliderAnimationInterfaceFactory_createArray(SliderAnimationInterfaceFactory* this, int32_t size) {
-        return ((IndexedAnimation**) java_array_new(sizeof(IndexedAnimation*), size));
+        return J_X(J_X(JAVA_ARRAY_NEW(IndexedAnimation*, size)));
 }
 
 
 Animation* (SliderAnimationInterfaceFactory_createAnimation)(SliderAnimationInterfaceFactory* this, Animation** animationInterfaceArray) {
-        return SliderAnimation_new(((IndexedAnimation**) animationInterfaceArray), this->scaleProperties->scaleWidth, this->scaleProperties->scaleHeight, ({ void* c23_receiver = (void*) (this->base.animationBehaviorFactory); ((typeof(&AnimationBehaviorFactory_getOrCreateInstance)) java_virtual_method(c23_receiver, "getOrCreateInstance", "getOrCreateInstance()", (void*) &AnimationBehaviorFactory_getOrCreateInstance))(c23_receiver); }));
+        return J_X(J_X(({ SliderAnimation_staticInit(); auto jo1 = J_X(J_L(J_F(this->scaleProperties)->scaleWidth)); auto jo2 = J_X(J_L(J_F(this->scaleProperties)->scaleHeight)); SliderAnimation_new(((IndexedAnimation**) animationInterfaceArray), jo1, jo2, J_X(({ void* c23_receiver = (void*) (J_F(this->base.animationBehaviorFactory)); ((typeof(&AnimationBehaviorFactory_getOrCreateInstance)) java_virtual_method(c23_receiver, "getOrCreateInstance", "getOrCreateInstance()", (void*) &AnimationBehaviorFactory_getOrCreateInstance))(c23_receiver); }))); })));
 }
 
 
 void SliderAnimationInterfaceFactory_setInitialScale(SliderAnimationInterfaceFactory* this, ScaleProperties* scaleProperties) {
-        this->scaleProperties = scaleProperties;
+        J_S(J_SET(this->scaleProperties, scaleProperties));
 }
 

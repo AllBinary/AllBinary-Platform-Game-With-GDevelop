@@ -13,26 +13,29 @@
 #endif
 
 
+JAVA_REFS_OF(GDThreedBehavior, &GDTwodBehavior_refs, JAVA_FIELD_OFFSET(GDThreedBehavior, rotationAnimationInterfaceArray), JAVA_FIELD_OFFSET(GDThreedBehavior, rotationRemainderZ), -1);
 
 
 
 
+
+
+static void GDThreedBehavior_staticInitBody(void) {
+    GDTwodBehavior_staticInit();
+}
 
 void GDThreedBehavior_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.game.layer.GDThreedBehavior", GDThreedBehavior_staticInitBody);
 }
 
 void GDThreedBehavior_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("GDThreedBehavior", "GDTwodBehavior");
+    java_register_class_name("GDThreedBehavior", "org.allbinary.game.layer.GDThreedBehavior");
     java_register_method("GDThreedBehavior", "reset", (void*) GDThreedBehavior_reset);
     java_register_method("GDThreedBehavior", "reset(GDGameLayer|GDObject|)", (void*) GDThreedBehavior_reset);
     java_register_method("GDThreedBehavior", "reset@3", (void*) GDThreedBehavior_reset);
@@ -42,6 +45,7 @@ void GDThreedBehavior_register(void) {
     java_register_method("GDThreedBehavior", "setRotationZ", (void*) GDThreedBehavior_setRotationZ);
     java_register_method("GDThreedBehavior", "setRotationZ(GDObject|short|)", (void*) GDThreedBehavior_setRotationZ);
     java_register_method("GDThreedBehavior", "setRotationZ@3", (void*) GDThreedBehavior_setRotationZ);
+    registered = true;
 }
 
 static void GDThreedBehavior_initFields(GDThreedBehavior* this) {
@@ -53,13 +57,13 @@ static void GDThreedBehavior_initFields(GDThreedBehavior* this) {
 void GDThreedBehavior_init(GDThreedBehavior* this, GDAnimationBehaviorBase* animationBehavior, RotationAnimation** rotationAnimationInterfaceArray) {
     GDThreedBehavior_register();
     GDThreedBehavior_staticInit();
-        GDTwodBehavior_init(&this->base, animationBehavior);
+        J_S(GDTwodBehavior_init(&this->base, animationBehavior));
         GDThreedBehavior_initFields(this);
-        this->rotationAnimationInterfaceArray = rotationAnimationInterfaceArray;
+        J_S(J_SET(this->rotationAnimationInterfaceArray, rotationAnimationInterfaceArray));
 }
 
 GDThreedBehavior* GDThreedBehavior_new(GDAnimationBehaviorBase* animationBehavior, RotationAnimation** rotationAnimationInterfaceArray) {
-    GDThreedBehavior* this = java_object_alloc(sizeof(GDThreedBehavior), "GDThreedBehavior");
+    GDThreedBehavior* this = JAVA_NEW(GDThreedBehavior);
     GDThreedBehavior_init(this, animationBehavior, rotationAnimationInterfaceArray);
     return this;
 }
@@ -67,38 +71,38 @@ GDThreedBehavior* GDThreedBehavior_new(GDAnimationBehaviorBase* animationBehavio
 
 // throws Exception
 void GDThreedBehavior_reset(GDThreedBehavior* this, GDGameLayer* gameLayer, GDObject* gdObject) {
-        GDTwodBehavior_reset((&this->base), gameLayer, gdObject);
-        this->rotationRemainderZ = 0.0f;
+        J_S(GDTwodBehavior_reset((&this->base), gameLayer, gdObject));
+        J_S(J_SET(this->rotationRemainderZ, 0.0f));
 }
 
 
 void GDThreedBehavior_updateRotation(GDThreedBehavior* this, GDGameLayer* gameLayer, int64_t timeDelta) {
-        GDTwodBehavior_updateRotation((&this->base), gameLayer, timeDelta);
-        GDObject* gdObject = gameLayer->gdObject;
-        float newPortion = (gdObject->rotationZP * ((float) timeDelta) / 1000.0f);
-        this->rotationRemainderZ = this->rotationRemainderZ + newPortion;
-        int16_t angleAdjustment = ((int16_t) this->rotationRemainderZ);
+        J_S(GDTwodBehavior_updateRotation((&this->base), gameLayer, timeDelta));
+        J_VAR(GDObject*, gdObject, J_F(gameLayer->gdObject));
+        float newPortion = J_X((J_X(J_X(J_F(gdObject->rotationZP) * ((float) timeDelta)) / 1000.0f)));
+        J_S(J_SET(this->rotationRemainderZ, J_X(J_F(this->rotationRemainderZ) + newPortion)));
+        int16_t angleAdjustment = J_X(J_X((int16_t) java_double_to_int32(J_F(this->rotationRemainderZ))));
         if (((int32_t) angleAdjustment) != 0) {
-            gdObject->angleP = ((int16_t) (gdObject->angleP + angleAdjustment));
-            ((typeof(&GDThreedBehavior_setRotationZ)) java_virtual_method(this, "setRotationZ", "setRotationZ(GDObject|short|)", (void*) &GDThreedBehavior_setRotationZ))(this, gdObject, angleAdjustment);
-            this->rotationRemainderZ -= ((float) angleAdjustment);
+            J_S(J_SET(gdObject->angleP, J_X(((int16_t) (J_X(J_F(gdObject->angleP) + angleAdjustment))))));
+            J_S(((typeof(&GDThreedBehavior_setRotationZ)) java_virtual_method(this, "setRotationZ", "setRotationZ(GDObject|short|)", (void*) &GDThreedBehavior_setRotationZ))(this, gdObject, angleAdjustment));
+            this->rotationRemainderZ -= angleAdjustment;
         } else {
         }
 }
 
 
 void GDThreedBehavior_setRotationZ(GDThreedBehavior* this, GDObject* gdObject, int16_t angleAdjustment) {
-        RotationAnimation* rotationAnimation = this->rotationAnimationInterfaceArray[gdObject->animation];
+        J_VAR(RotationAnimation*, rotationAnimation, J_L((*JAVA_AT(J_F(this->rotationAnimationInterfaceArray), J_F(gdObject->animation)))));
         if (((int32_t) angleAdjustment) > 0) {
             int16_t value = angleAdjustment;
             while (((int32_t) value) > 0) {
-                ({ void* c23_receiver = (void*) (rotationAnimation); ((typeof(&RotationAnimation_nextRotationZ)) java_virtual_method(c23_receiver, "nextRotationZ", "nextRotationZ()", (void*) &RotationAnimation_nextRotationZ))(c23_receiver); });
+                J_S(({ void* c23_receiver = (void*) (rotationAnimation); ((typeof(&RotationAnimation_nextRotationZ)) java_virtual_method(c23_receiver, "nextRotationZ", "nextRotationZ()", (void*) &RotationAnimation_nextRotationZ))(c23_receiver); }));
                 value--;
             }
         } else {
             int16_t value = angleAdjustment;
             while (((int32_t) value) < 0) {
-                ({ void* c23_receiver = (void*) (rotationAnimation); ((typeof(&RotationAnimation_previousRotationZ)) java_virtual_method(c23_receiver, "previousRotationZ", "previousRotationZ()", (void*) &RotationAnimation_previousRotationZ))(c23_receiver); });
+                J_S(({ void* c23_receiver = (void*) (rotationAnimation); ((typeof(&RotationAnimation_previousRotationZ)) java_virtual_method(c23_receiver, "previousRotationZ", "previousRotationZ()", (void*) &RotationAnimation_previousRotationZ))(c23_receiver); }));
                 value++;
             }
         }

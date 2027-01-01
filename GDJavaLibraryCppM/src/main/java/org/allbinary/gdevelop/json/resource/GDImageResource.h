@@ -51,9 +51,13 @@ class JSONObject;
         
 class GDImageResource: public GDResource {
 
-    public: bool smooth= false;
+    public: using JavaTwoStep = void;
+    public: explicit GDImageResource(JavaBlank javaBlank);
+        
+    public: /*final*/bool smooth = {};
 
 public: GDImageResource(std::string kind, JSONObject* jsonObject);
+public: void javaConstruct(std::string kind, JSONObject* jsonObject);
 
 
 };

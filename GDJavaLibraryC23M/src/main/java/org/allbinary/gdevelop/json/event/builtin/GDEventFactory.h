@@ -38,10 +38,13 @@ typedef struct GDEventFactory GDEventFactory;
 struct GDEventFactory {
     char unused;
 };
+extern const JavaRefs GDEventFactory_refs;
 
 
 GDEventFactory* GDEventFactory_new(void);
 void GDEventFactory_init(GDEventFactory* this);
+#define GDEventFactory_new0 GDEventFactory_new
+#define GDEventFactory_init0 GDEventFactory_init
 
 GDEventFactory* GDEventFactory_getInstance(void);
 

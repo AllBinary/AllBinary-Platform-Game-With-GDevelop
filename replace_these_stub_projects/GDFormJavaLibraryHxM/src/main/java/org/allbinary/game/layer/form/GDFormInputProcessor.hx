@@ -30,6 +30,7 @@ class GDFormInputProcessor {
         jstaticStarted = true;
         try {
             jvalue_instance = new GDFormInputProcessor();
+            jvalue_gdForm = new GDForm();
         } catch (error : Dynamic) {
             jstaticFailure = error;
             throw error;
@@ -43,6 +44,14 @@ class GDFormInputProcessor {
     private static var instance(get, never) : GDFormInputProcessor
     #else
     private static final instance : GDFormInputProcessor = new GDFormInputProcessor()
+    #end
+    ;
+    #if cpp
+    private static var jvalue_gdForm : GDForm;
+    private static function get_gdForm() : GDForm { ensureJavaStaticFields(); return jvalue_gdForm; }
+    public static var gdForm(get, never) : GDForm
+    #else
+    public static final gdForm : GDForm = new GDForm()
     #end
     ;
     public static function getInstance() : GDFormInputProcessor {

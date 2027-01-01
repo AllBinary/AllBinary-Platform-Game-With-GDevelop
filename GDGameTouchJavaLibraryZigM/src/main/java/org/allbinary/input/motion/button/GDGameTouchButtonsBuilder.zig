@@ -14,7 +14,8 @@
 // package org.allbinary.input.motion.button
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -27,12 +28,13 @@ pub const GDGameTouchButtonsBuilder = struct {
     const Self = @This();
     pub const java_name = "org.allbinary.input.motion.button.GDGameTouchButtonsBuilder";
     pub const java_virtual = true;
-    jdynamic: ?Object = null,
+    jdynamic: ?Object = null, jrc: JavaRc.Rc = .{},
 
     pub fn create() *Self {
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit();
         return this;
     }
@@ -43,9 +45,10 @@ pub const GDGameTouchButtonsBuilder = struct {
     
 
     pub fn getInstance(sensorGameUpdateProcessor: ?*SensorGameUpdateProcessor) ?*BaseTouchInput {
-        if (Inheritance.call(sensorGameUpdateProcessor.?, "isAnySensor", .{  })) {
+        const JReturn_1 = ?*BaseTouchInput;
+        if ((Inheritance.jx((sensorGameUpdateProcessor orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_1); }).isAnySensor()) orelse return Inheritance.none(JReturn_1))) {
             return Inheritance.upcast(?*BaseTouchInput, GDGameWithSensorTouchButtonsBuilder.create());
-        } else if (Inheritance.call(TouchScreenFactory.getInstance().?, "isMultiTouch", .{  })) {
+        } else if ((Inheritance.jx(((Inheritance.jx(TouchScreenFactory.getInstance()) orelse return Inheritance.none(JReturn_1)) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_1); }).isMultiTouch()) orelse return Inheritance.none(JReturn_1))) {
             return Inheritance.upcast(?*BaseTouchInput, GDGameMultiTouchButtonsBuilder.create());
         } else {
             return Inheritance.upcast(?*BaseTouchInput, GDGameMultiTouchButtonsBuilder.create());

@@ -68,7 +68,11 @@ class GDGameHelpPaintable;
         
 class GDGameMenuPaintable: public GameScrollMenuPaintable {
 
+    public: using JavaTwoStep = void;
+    public: explicit GDGameMenuPaintable(JavaBlank javaBlank);
+        
 public: GDGameMenuPaintable(Paintable* paintable);
+public: void javaConstruct(Paintable* paintable);
 
 
 };

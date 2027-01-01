@@ -218,3 +218,4 @@ workingassemblyscript/j2me/games/strategy/rts/RTSGameJavaLibraryAssemblyScriptM/
 workingassemblyscript/j2me/media/graphics/geography/map/RaceTrackGeographicMapLibraryAssemblyScriptM/src/main/java
 workingassemblyscript/j2me/media/graphics/animation/image/AllBinaryJ2SEImageAnimationRotationJavaLibraryAssemblyScriptM/src/main/java
 GDGamesP/resource/GDGameOpenGLESImageAnimationInterfaceResourceFactoryJavaLibraryAssemblyScriptM/src/main/java
+working_thirdpartyassemblyscript/physics/jbox2d/jbox2d-libraryAssemblyScript/src/main/java

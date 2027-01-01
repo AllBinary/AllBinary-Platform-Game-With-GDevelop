@@ -20,6 +20,10 @@ public class GDEventFactory {
         final GDProjectStrings gdProjectStrings = GDProjectStrings.getInstance();
         final GDEventTypeFactory eventTypeFactory = GDEventTypeFactory.getInstance();
         String type = jsonObject.getString(gdProjectStrings.@TYPE);
+        // events separately and Scene3D reads its literal camera settings.
+        if ('BuiltinCommonInstructions::JsCode'.equals(type)) {
+            return new GDEvent(type, jsonObject);
+        }
         type = eventTypeFactory.get(type);
         if (type === eventTypeFactory.@COMMENT) {
             return new GDCommentEvent(type, jsonObject);

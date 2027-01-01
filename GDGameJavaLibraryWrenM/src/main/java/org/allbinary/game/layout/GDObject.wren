@@ -15,11 +15,55 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.layout
 
-import "../../../../allbinary_java" for JObject, JException, JR, RuntimeException
+import "../../../../allbinary_java" for JObject, JException, JR, RuntimeException, IllegalArgumentException
 
 class GDObject is JObject {
   javaClassName { "org.allbinary.game.layout.GDObject" }
 
+    static NO_SHARED_FRAME {
+    if (__NO_SHARED_FRAME_set == null) {
+      __NO_SHARED_FRAME_set = true
+      __NO_SHARED_FRAME = List.filled(0, null)
+    }
+    return __NO_SHARED_FRAME
+  }
+  static NO_SHARED_FRAME=(value) {
+    __NO_SHARED_FRAME_set = true
+    __NO_SHARED_FRAME = value
+  }
+    static NO_TURRETS {
+    if (__NO_TURRETS_set == null) {
+      __NO_TURRETS_set = true
+      __NO_TURRETS = List.filled(0, null)
+    }
+    return __NO_TURRETS
+  }
+  static NO_TURRETS=(value) {
+    __NO_TURRETS_set = true
+    __NO_TURRETS = value
+  }
+    static NO_PARTS {
+    if (__NO_PARTS_set == null) {
+      __NO_PARTS_set = true
+      __NO_PARTS = List.filled(0, null)
+    }
+    return __NO_PARTS
+  }
+  static NO_PARTS=(value) {
+    __NO_PARTS_set = true
+    __NO_PARTS = value
+  }
+    static NO_ANIMATION_PARTS {
+    if (__NO_ANIMATION_PARTS_set == null) {
+      __NO_ANIMATION_PARTS_set = true
+      __NO_ANIMATION_PARTS = List.filled(0, null)
+    }
+    return __NO_ANIMATION_PARTS
+  }
+  static NO_ANIMATION_PARTS=(value) {
+    __NO_ANIMATION_PARTS_set = true
+    __NO_ANIMATION_PARTS = value
+  }
   logUtil { _logUtil }
   logUtil=(value) { _logUtil = value }
   noDecimalTrigTable { _noDecimalTrigTable }
@@ -44,6 +88,12 @@ class GDObject is JObject {
   yP=(value) { _yP = value }
   zOrder { _zOrder }
   zOrder=(value) { _zOrder = value }
+  placementDepthBase { _placementDepthBase }
+  placementDepthBase=(value) { _placementDepthBase = value }
+  gdLayerName { _gdLayerName }
+  gdLayerName=(value) { _gdLayerName = value }
+  sharedFrame { _sharedFrame }
+  sharedFrame=(value) { _sharedFrame = value }
   rotationP { _rotationP }
   rotationP=(value) { _rotationP = value }
   rotationZP { _rotationZP }
@@ -62,10 +112,20 @@ class GDObject is JObject {
   initScaleY=(value) { _initScaleY = value }
   customScale { _customScale }
   customScale=(value) { _customScale = value }
+  maskAnchorX { _maskAnchorX }
+  maskAnchorX=(value) { _maskAnchorX = value }
+  maskAnchorY { _maskAnchorY }
+  maskAnchorY=(value) { _maskAnchorY = value }
   animation { _animation }
   animation=(value) { _animation = value }
+  video { _video }
+  video=(value) { _video = value }
+  turrets { _turrets }
+  turrets=(value) { _turrets = value }
   timeScale { _timeScale }
   timeScale=(value) { _timeScale = value }
+  animationMixingDuration { _animationMixingDuration }
+  animationMixingDuration=(value) { _animationMixingDuration = value }
   opacity { _opacity }
   opacity=(value) { _opacity = value }
   basicColor { _basicColor }
@@ -86,6 +146,22 @@ class GDObject is JObject {
   updateSinceSetAngle=(value) { _updateSinceSetAngle = value }
   forceAngle { _forceAngle }
   forceAngle=(value) { _forceAngle = value }
+  remainderX { _remainderX }
+  remainderX=(value) { _remainderX = value }
+  remainderY { _remainderY }
+  remainderY=(value) { _remainderY = value }
+  centeredParts { _centeredParts }
+  centeredParts=(value) { _centeredParts = value }
+  animationParts { _animationParts }
+  animationParts=(value) { _animationParts = value }
+  orbitSurface { _orbitSurface }
+  orbitSurface=(value) { _orbitSurface = value }
+  boxOriginX { _boxOriginX }
+  boxOriginX=(value) { _boxOriginX = value }
+  boxOriginY { _boxOriginY }
+  boxOriginY=(value) { _boxOriginY = value }
+  centerAtOrigin { _centerAtOrigin }
+  centerAtOrigin=(value) { _centerAtOrigin = value }
   offsetX { _offsetX }
   offsetX=(value) { _offsetX = value }
   offsetY { _offsetY }
@@ -104,6 +180,9 @@ class GDObject is JObject {
     _xP = 0
     _yP = 0
     _zOrder = 0
+    _placementDepthBase = 0
+    _gdLayerName = null
+    _sharedFrame = null
     _rotationP = 0.0
     _rotationZP = 0.0
     _angleP = 0
@@ -113,8 +192,13 @@ class GDObject is JObject {
     _initScaleX = 0.0
     _initScaleY = 0.0
     _customScale = 0.0
+    _maskAnchorX = 0.0
+    _maskAnchorY = 0.0
     _animation = 0
+    _video = null
+    _turrets = null
     _timeScale = 0.0
+    _animationMixingDuration = 0.0
     _opacity = 0.0
     _basicColor = null
     _widthAtInitialScale = 0
@@ -125,6 +209,14 @@ class GDObject is JObject {
     _halfHeight = 0
     _updateSinceSetAngle = false
     _forceAngle = 0
+    _remainderX = 0.0
+    _remainderY = 0.0
+    _centeredParts = null
+    _animationParts = null
+    _orbitSurface = false
+    _boxOriginX = 0.0
+    _boxOriginY = 0.0
+    _centerAtOrigin = false
     _offsetX = 0.0
     _offsetY = 0.0
   }
@@ -142,6 +234,9 @@ class GDObject is JObject {
         
         
         
+        _gdLayerName = ""
+        _sharedFrame = GDObject.NO_SHARED_FRAME
+        
         
         
         
@@ -151,7 +246,12 @@ class GDObject is JObject {
         _initScaleY = 1.0
         _customScale = 1.0
         
+        
+        
+        _video = GDVideoTimeline.EMPTY
+        _turrets = GDObject.NO_TURRETS
         _timeScale = 1.0
+        
         _opacity = 255
         _basicColor = BasicColorFactory.getInstance().NULL_COLOR
         
@@ -162,9 +262,40 @@ class GDObject is JObject {
         
         
         _forceAngle = 0
+        
+        
+        _centeredParts = GDObject.NO_PARTS
+        _animationParts = GDObject.NO_ANIMATION_PARTS
+        
+        
+        
+        
         _offsetX = GDConfig.getInstance().getInverseScale()
         _offsetY = 1.00
   }
+    
+
+    configureTurret(name, minimum, maximum, speedMax, acceleration, deceleration, rotate) {
+        var configured = List.filled(JR.i32(_turrets.count + 1), null)
+        JR.arraycopy(_turrets, 0, configured, 0, _turrets.count)
+        configured[_turrets.count] = GDTurret.new(name, minimum, maximum, speedMax, acceleration, deceleration, rotate)
+        _turrets = configured
+    }
+    
+
+    turret(name) {
+        for (turret in JR.iterable(_turrets)) {
+            if (JR.objectEquals(turret.name, name)) {
+                return turret
+            }
+        }
+        Fiber.abort(JR.exception("IllegalArgumentException", "Unknown turret " + JR.str(name)))
+    }
+    
+
+    configureClip(frames, strip, rate, loop, volume) {
+        _video = GDVideoTimeline.new(frames, strip, rate, loop, volume)
+    }
     
     construct new(width, height, name, type) {
     initZeroes_GDObject()
@@ -183,17 +314,30 @@ class GDObject is JObject {
     }
     
 
-    set(unknown, x, y, zOrder) {
+    set(jp1, jp2, jp3, jp4) {
+        if (((jp1 == null || jp1 is String)) && (jp2 is Num && jp2.isInteger) && (jp3 is Num && jp3.isInteger) && (jp4 is Num)) return this.set_jo2(jp1, jp2, jp3, jp4)
+        return this.set_jo1(jp1, jp2, jp3, jp4)
+    }
+
+    set_jo1(unknown, x, y, zOrder) {
+        this.set(unknown, JR.d2i(x), JR.d2i(y), zOrder)
+    }
+    
+
+    set_jo2(unknown, x, y, zOrder) {
         _xP = x
         _yP = y
+        _remainderX = 0
+        _remainderY = 0
         _zOrder = zOrder
+        _placementDepthBase = 0
     }
     
 
     updateScale(scaleX, scaleY) {
         _initScaleX = scaleX
         _initScaleY = scaleY
-        this.updateSize(JR.i32(JR.d2i(((_width * scaleX)))), JR.i32(JR.d2i(((_height * scaleY)))))
+        this.updateSize(JR.d2i(((_width * scaleX))), JR.d2i(((_height * scaleY))))
     }
     
 
@@ -205,8 +349,48 @@ class GDObject is JObject {
     }
     
 
+    hasEffect(name) {
+        return false
+    }
+    
+
+    usesMultipleDirections() {
+        return false
+    }
+    
+
+    Direction() {
+        return this.directionOrAngle()
+    }
+    
+
+    Animation() {
+        return _animation
+    }
+    
+
+    directionOrAngle() {
+        var angle = JR.i32(this.Angle())
+        if (this.usesMultipleDirections()) {
+            var normalized = JR.irem((JR.i32((JR.irem(angle, 360)) + 360)), 360)
+            return JR.irem((JR.idiv((JR.i32(normalized + 22)), 45)), 8)
+        }
+        return angle
+    }
+    
+
     ForceAngle() {
         return _forceAngle
+    }
+    
+
+    animationFrameCount() {
+        return 0
+    }
+    
+
+    setAnimationByIndex(index) {
+        return this.setAnimation(this.getAnimationFromIndex(index))
     }
     
 
@@ -216,7 +400,7 @@ class GDObject is JObject {
     
 
     getAnimation(animationName) {
-        Fiber.abort(JR.exception("RuntimeException", ""))
+        Fiber.abort(JR.exception("RuntimeException", null))
     }
     
 
@@ -235,13 +419,21 @@ class GDObject is JObject {
     }
     
 
+    addX(change) {
+        _remainderX = (_remainderX + change)
+        var delta = JR.i32(JR.round(_remainderX))
+        _remainderX = (_remainderX - delta)
+        _xP = JR.i32(_xP + delta)
+    }
+    
+
     setX(jp1) {
-        if ((jp1 is Num)) return this.setX_jo1(jp1)
-        return this.setX_jo2(jp1)
+        if ((jp1 is Num && jp1.isInteger)) return this.setX_jo2(jp1)
+        return this.setX_jo1(jp1)
     }
 
     setX_jo1(x) {
-        this.setX(JR.i32(JR.d2i(x)))
+        this.setX(JR.d2i(x))
     }
     
 
@@ -250,13 +442,21 @@ class GDObject is JObject {
     }
     
 
+    addY(change) {
+        _remainderY = (_remainderY + change)
+        var delta = JR.i32(JR.round(_remainderY))
+        _remainderY = (_remainderY - delta)
+        _yP = JR.i32(_yP + delta)
+    }
+    
+
     setY(jp1) {
-        if ((jp1 is Num)) return this.setY_jo1(jp1)
-        return this.setY_jo2(jp1)
+        if ((jp1 is Num && jp1.isInteger)) return this.setY_jo2(jp1)
+        return this.setY_jo1(jp1)
     }
 
     setY_jo1(y) {
-        this.setY(JR.i32(JR.d2i(y)))
+        this.setY(JR.d2i(y))
     }
     
 
@@ -272,6 +472,149 @@ class GDObject is JObject {
 
     Y() {
         return _yP
+    }
+    
+
+    AngleToObject(other) {
+        return this.AngleToPosition(other.CenterX(), other.CenterY())
+    }
+    
+
+    AngleToPosition(x, y) {
+        return JR.i32(JR.round((((JR.i32(y - this.CenterY())).atan(JR.i32(x - this.CenterX()))) * 180 / Num.pi)))
+    }
+    
+
+    BoundingBoxLeft() {
+        return this.X()
+    }
+    
+
+    BoundingBoxBottom() {
+        return this.Y2()
+    }
+    
+
+    BoundingBoxTop() {
+        return this.Y()
+    }
+    
+
+    XFromAngleAndDistance(degrees, distance) {
+        return (this.CenterX() + (distance * (((degrees) * Num.pi / 180)).cos))
+    }
+    
+
+    YFromAngleAndDistance(degrees, distance) {
+        return (this.CenterY() + (distance * (((degrees) * Num.pi / 180)).sin))
+    }
+    
+
+    BoundingBoxCenterX() {
+        return this.CenterX()
+    }
+    
+
+    BoundingBoxCenterY() {
+        return this.CenterY()
+    }
+    
+
+    BoundingBoxRight() {
+        return this.X2()
+    }
+    
+
+    ScaleX() {
+        return _scaleX
+    }
+    
+
+    ScaleY() {
+        return _scaleY
+    }
+    
+
+    collisionParts() {
+        return (((_animation >= 0) && (_animation < _animationParts.count)) ? _animationParts[_animation] : _centeredParts)
+    }
+    
+
+    intersectsCenteredParts(box) {
+        if (((_scaleX == 0) || (_scaleY == 0))) {
+            return false
+        }
+        var cx = (((((box.X() + (box.width * 0.5)) - (box.boxOriginX * (box.scaleX).abs)) - this.X())) / _scaleX)
+        var cy = (((((box.Y() + (box.height * 0.5)) - (box.boxOriginY * (box.scaleY).abs)) - this.Y())) / _scaleY)
+        var halfWidth = (((box.width * 0.5) / _scaleX)).abs
+        var halfHeight = (((box.height * 0.5) / _scaleY)).abs
+        for (vertices in JR.iterable(this.collisionParts())) {
+            var separated = false
+            if (true) {
+                var edge = -4
+                var jfirst = true
+                while (true) {
+                    if (!jfirst) {
+                        edge = JR.i32(edge + 2)
+                    }
+                    jfirst = false
+                    if (!((edge < vertices.count))) break
+                var next = ((JR.i32(edge + 2) == vertices.count) ? 0 : JR.i32(edge + 2))
+                var nx = ((edge < 0) ? (((edge == -4) ? 1 : 0)) : (vertices[JR.i32(next + 1)] - vertices[JR.i32(edge + 1)]))
+                var ny = ((edge < 0) ? (((edge == -2) ? 1 : 0)) : (vertices[edge] - vertices[next]))
+                if (((nx == 0) && (ny == 0))) {
+                    continue
+                }
+                var radius = ((halfWidth * (nx).abs) + (halfHeight * (ny).abs))
+                var min = Double.POSITIVE_INFINITY
+                var max = Double.NEGATIVE_INFINITY
+                if (true) {
+                    var point = 0
+                    var jfirst = true
+                    while (true) {
+                        if (!jfirst) {
+                            point = JR.i32(point + 2)
+                        }
+                        jfirst = false
+                        if (!((point < vertices.count))) break
+                    var distance = ((((vertices[point] - cx)) * nx) + (((vertices[JR.i32(point + 1)] - cy)) * ny))
+                    min = JR.dmin(min, distance)
+                    max = JR.dmax(max, distance)
+                    }
+                }
+                if (((min > radius) || (max < -radius))) {
+                    separated = true
+                    break
+                }
+                }
+            }
+            if (!separated) {
+                return true
+            }
+        }
+        return false
+    }
+    
+
+    rotateAboutOrigin(originX, originY) {
+        _centerAtOrigin = true
+        var radians = ((this.Angle()) * Num.pi / 180)
+        var cosine = (radians).cos
+        var sine = (radians).sin
+        var x = ((_width * 0.5) - originX)
+        var y = ((_height * 0.5) - originY)
+        _boxOriginX = ((_width * 0.5) - (((x * cosine) - (y * sine))))
+        _boxOriginY = ((_height * 0.5) - (((x * sine) + (y * cosine))))
+    }
+    
+
+    CenterX() {
+        return (_centerAtOrigin ? this.X() : JR.i32(JR.i32(this.X() + JR.idiv(_width, 2)) - JR.d2i(((_width * _maskAnchorX)))))
+    }
+    
+
+    CenterY() {
+        return (_centerAtOrigin ? this.Y() : JR.i32(JR.i32(this.Y() + JR.idiv(_height, 2)) - JR.d2i(((_height * _maskAnchorY)))))
     }
     
 
@@ -293,8 +636,8 @@ class GDObject is JObject {
         while ((adjustedAngle < 0)) {
             adjustedAngle = JR.i32(adjustedAngle + 360)
         }
-        var x = JR.idiv(JR.i32(((_noDecimalTrigTable.cos(adjustedAngle) * (((point.getX() - _halfWidth) - (JR.idiv(_halfWidth, 2))))))), _noDecimalTrigTable.SCALE)
-        return JR.i32((((_xP + ((x * _offsetX))) + _offsetBehavior.PointX(_halfWidth))))
+        var x = JR.idiv(JR.i32((JR.lmul(_noDecimalTrigTable.cos(adjustedAngle), (JR.i32(JR.i32(point.getX() - _halfWidth) - (JR.idiv(_halfWidth, 2))))))), _noDecimalTrigTable.SCALE)
+        return JR.d2i((((_xP + ((x * _offsetX))) + _offsetBehavior.PointX(_halfWidth))))
     }
     
 
@@ -307,11 +650,11 @@ class GDObject is JObject {
             adjustedAngle = JR.i32(adjustedAngle + 360)
         }
         if ((point.getX() > _halfWidth)) {
-            var y = JR.idiv(JR.i32(((_noDecimalTrigTable.sin(adjustedAngle) * ((point.getY() - (JR.idiv(_halfHeight, 2))))))), _noDecimalTrigTable.SCALE)
-            return JR.i32((((_yP + ((y * _offsetY))) + _offsetBehavior.PointY(_halfHeight))))
+            var y = JR.idiv(JR.i32((JR.lmul(_noDecimalTrigTable.sin(adjustedAngle), (JR.i32(point.getY() - (JR.idiv(_halfHeight, 2))))))), _noDecimalTrigTable.SCALE)
+            return JR.d2i((((_yP + ((y * _offsetY))) + _offsetBehavior.PointY(_halfHeight))))
         } else {
-            var y = JR.idiv(JR.i32(((_noDecimalTrigTable.sin(adjustedAngle) * -((point.getY() - (JR.idiv(_halfHeight, 2))))))), _noDecimalTrigTable.SCALE)
-            return JR.i32((((_yP + ((y * _offsetY))) + _offsetBehavior.PointY(_halfHeight))))
+            var y = JR.idiv(JR.i32((JR.lmul(_noDecimalTrigTable.sin(adjustedAngle), JR.i32(-(JR.i32(point.getY() - (JR.idiv(_halfHeight, 2)))))))), _noDecimalTrigTable.SCALE)
+            return JR.d2i((((_yP + ((y * _offsetY))) + _offsetBehavior.PointY(_halfHeight))))
         }
     }
     
@@ -330,8 +673,9 @@ class GDObject is JObject {
         while ((JR.i32(adjustedAngle) < 0)) {
             adjustedAngle = JR.i16(JR.i32(adjustedAngle + 360))
         }
+        var change = JR.i16((JR.i32(adjustedAngle - _angleP)))
         _angleP = adjustedAngle
-        gameLayer.setRotation(adjustedAngle)
+        gameLayer.setRotation(change)
     }
     
 
@@ -346,7 +690,7 @@ class GDObject is JObject {
     
 
     Variable(jp1) {
-        if ((jp1 is Num)) return this.Variable_jo1(jp1)
+        if ((jp1 is Num && jp1.isInteger)) return this.Variable_jo1(jp1)
         return this.Variable_jo2(jp1)
     }
 
@@ -422,8 +766,11 @@ import "../../../../org/allbinary/logic/string/StringUtil" for StringUtil
 import "../../../../org/allbinary/math/NoDecimalTrigTable" for NoDecimalTrigTable
 import "../../../../org/allbinary/math/PositionStrings" for PositionStrings
 import "../../../../org/allbinary/string/CommonLabels" for CommonLabels
+import "../../../../java/lang/Double" for Double
 import "./GDInitialVariables" for GDInitialVariables
 import "./BaseOffsetBehavior" for BaseOffsetBehavior
+import "./GDVideoTimeline" for GDVideoTimeline
+import "./GDTurret" for GDTurret
 import "./OffsetBehavior" for OffsetBehavior
 import "./GDConfig" for GDConfig
 import "./GDObjectStrings" for GDObjectStrings

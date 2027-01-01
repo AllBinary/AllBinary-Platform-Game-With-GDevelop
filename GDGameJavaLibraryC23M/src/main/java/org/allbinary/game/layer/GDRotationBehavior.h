@@ -48,10 +48,13 @@ struct GDRotationBehavior {
     FrameUtil* frameUtil;
     RotationAnimation** rotationAnimationInterfaceArrayP;
 };
+extern const JavaRefs GDRotationBehavior_refs;
 
 
 GDRotationBehavior* GDRotationBehavior_new(void);
 void GDRotationBehavior_init(GDRotationBehavior* this);
+#define GDRotationBehavior_new0 GDRotationBehavior_new
+#define GDRotationBehavior_init0 GDRotationBehavior_init
 
 IndexedAnimation** GDRotationBehavior_initMethod(GDRotationBehavior* this, GDObject* gdObject, AnimationInterfaceFactoryInterface** animationInterfaceFactoryInterfaceArray);
 
@@ -67,6 +70,12 @@ void GDRotationBehavior_toString(GDRotationBehavior* this, GDObject* gdObject, S
 #define GDRotationBehavior_setAnimationArray(java_this, a1) _Generic((a1), IndexedAnimation**: (GDRotationBehavior_setAnimationArray)((java_this), _Generic((a1), IndexedAnimation**: (a1), default: (IndexedAnimation**) 0)), default: GDAnimationBehaviorBase_setAnimationArray((void*) (java_this), _Generic((a1), IndexedAnimation**: 0, default: (a1))))
 #ifndef GDRotationBehavior_getInstance
 #define GDRotationBehavior_getInstance GDAnimationBehaviorBase_getInstance
+#endif
+#ifndef GDRotationBehavior_hasFocus
+#define GDRotationBehavior_hasFocus GDAnimationBehaviorBase_hasFocus
+#endif
+#ifndef GDRotationBehavior_setFocus
+#define GDRotationBehavior_setFocus GDAnimationBehaviorBase_setFocus
 #endif
 #ifndef GDRotationBehavior_add
 #define GDRotationBehavior_add GDAnimationBehaviorBase_add

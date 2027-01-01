@@ -33,6 +33,7 @@ javaDesktopSelf any
 
     Visible bool
     LatestButtonField int
+    RightPressesField int
 }
 
 // The Java class GDPointer has subclasses so its variables are this interface
@@ -40,6 +41,7 @@ type IGDPointer interface {
     GDPointer_() *GDPointer
     WatchButtons()
     RecordButton(button int)
+    RightPresses() int
     LatestButton() int
     SetVisible(show bool)
     UpdateCursor(show bool)
@@ -54,6 +56,7 @@ var GDPointer_Instance IGDPointer
 func (this *GDPointer) initFields() {
     this.Visible = true
     this.LatestButtonField = 1
+    
 }
 
 func NewGDPointer() *GDPointer {
@@ -75,7 +78,15 @@ func (this *GDPointer) WatchButtons() {
 
 
 func (this *GDPointer) RecordButton(button int) {
+        if button == 3 {
+            this.RightPressesField = this.RightPressesField + 1
+        }
         this.LatestButtonField = button
+}
+
+
+func (this *GDPointer) RightPresses() int {
+        return this.RightPressesField
 }
 
 

@@ -25,7 +25,7 @@ local java_lazy, java_real = JR.java_lazy, JR.java_real
 local Graphics = java_lazy("javax.microedition.lcdui.Graphics")
 local GDGameLayer = java_lazy("org.allbinary.game.layer.GDGameLayer")
 local GDObject = java_lazy("org.allbinary.game.layout.GDObject")
-local GameTickDisplayInfoSingleton = java_lazy("org.allbinary.graphics.displayable.GameTickDisplayInfoSingleton")
+local GDUtil = java_lazy("org.allbinary.game.layout.GDUtil")
 local BasicArrayList = java_lazy("org.allbinary.util.BasicArrayList")
 local GDBehavior = require("org.allbinary.game.layer.behavior.GDBehavior")
 
@@ -169,7 +169,7 @@ DestroyOutsideBehavior.javaClassName = "org.allbinary.game.layer.behavior.Destro
 setmetatable(DestroyOutsideBehavior, {__index = GDBehavior})
 
 function DestroyOutsideBehavior:_init_fields()
-    self.gameTickDisplayInfoSingleton_pDestroyOutsideBehavior = GameTickDisplayInfoSingleton.getInstance()
+    self.gdUtil_pDestroyOutsideBehavior = GDUtil.getInstance()
 end
 
 function DestroyOutsideBehavior._jinit(self)
@@ -183,37 +183,56 @@ function DestroyOutsideBehavior.new()
 end
 
 
-function DestroyOutsideBehavior:process(gameLayerList, index, graphics)
+function DestroyOutsideBehavior:process_j3(gameLayerList, index, graphics)
+        return self:process(gameLayerList, index, graphics, 0)
+end
+
+
+function DestroyOutsideBehavior:process_j4(gameLayerList, index, graphics, border)
+        return self:process(gameLayerList, index, graphics, border, self:SceneWindowWidth(), self:SceneWindowHeight())
+end
+
+
+function DestroyOutsideBehavior:process_j6(gameLayerList, index, graphics, border, sceneWidth, sceneHeight)
         local gameLayer = gameLayerList:get(index)
         local gdObject = gameLayer.gdObject
         if gdObject == nil then
             return false
         end
-        if gdObject.xP > JR.add(self:SceneWindowWidth(), gdObject:Width(graphics)) then
+        if (gdObject.xP + 0.0) > ((((sceneWidth + gdObject:Width(graphics)) + 2147483648) % 4294967296 - 2147483648) + 0.0) + border then
             return true
         end
-        if gdObject.yP > JR.add(self:SceneWindowHeight(), gdObject:Width(graphics)) then
+        if (gdObject.yP + 0.0) > ((((sceneHeight + gdObject:Height(graphics)) + 2147483648) % 4294967296 - 2147483648) + 0.0) + border then
             return true
         end
-        if gdObject.yP < -gdObject:Width(graphics) then
+        if ((((gdObject.yP + gdObject:Height(graphics)) + 2147483648) % 4294967296 - 2147483648) + 0.0) < -(border) then
             return true
         end
-        if gdObject.xP < -gdObject:Height(graphics) then
+        if ((((gdObject.xP + gdObject:Width(graphics)) + 2147483648) % 4294967296 - 2147483648) + 0.0) < -(border) then
             return true
         end
         return false
 end
-java_overload(DestroyOutsideBehavior, "process", 3, function(java_a1, java_a2, java_a3) return true and (java_a1 == nil or java_is(java_a1, "BasicArrayList")) and type(java_a2) == "number" and (java_a3 == nil or java_is(java_a3, "Graphics")) end, "ClassOrInterfaceType:BasicArrayList,INT:,ClassOrInterfaceType:Graphics")
+function DestroyOutsideBehavior:process(...)
+    local count = select("#", ...)
+    if count == 3 then return self:process_j3(...) end
+    if count == 4 then return self:process_j4(...) end
+    if count == 6 then return self:process_j6(...) end
+    local parent = getmetatable(DestroyOutsideBehavior).__index
+    if parent.process then return parent.process(self, ...) end
+    error("No method process takes " .. count .. " arguments")
+end
+DestroyOutsideBehavior.process__jdispatcher = DestroyOutsideBehavior.process
 
 
 function DestroyOutsideBehavior:SceneWindowWidth()
-        return self.gameTickDisplayInfoSingleton_pDestroyOutsideBehavior:getLastWidth()
+        return self.gdUtil_pDestroyOutsideBehavior:SceneWindowWidth()
 end
 java_overload(DestroyOutsideBehavior, "SceneWindowWidth", 0, nil, "")
 
 
 function DestroyOutsideBehavior:SceneWindowHeight()
-        return self.gameTickDisplayInfoSingleton_pDestroyOutsideBehavior:getLastHeight()
+        return self.gdUtil_pDestroyOutsideBehavior:SceneWindowHeight()
 end
 java_overload(DestroyOutsideBehavior, "SceneWindowHeight", 0, nil, "")
 

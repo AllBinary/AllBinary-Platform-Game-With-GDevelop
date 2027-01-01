@@ -14,7 +14,8 @@
 // package org.allbinary.game.layer
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -38,39 +39,44 @@ pub const NullGDGameLayerFactory = struct {
 
     // Static fields with runtime initializers: call staticInit once at startup
     pub fn staticInit() void {
-        NULL_GD_GAME_LAYER_FACTORY = NullGDGameLayerFactory.create();
+        JavaRc.store(&NULL_GD_GAME_LAYER_FACTORY, (Inheritance.jx(NullGDGameLayerFactory.create()) orelse return));
     }
 
     var jclinit_state: u8 = 0;
-    pub fn jclinit() void {
-        if (@atomicLoad(u8, &jclinit_state, .acquire) == 2) return;
+    pub fn jclinit() bool {
+        const jclinit_now = @atomicLoad(u8, &jclinit_state, .acquire);
+        if (jclinit_now == 2) return false;
+        if (jclinit_now == 3) return Inheritance.classInitFailed("org.allbinary.game.layer.NullGDGameLayerFactory");
         Inheritance.classInitEnter();
         if (jclinit_state != 0) {
             Inheritance.classInitExit();
-            return;
+            return jclinit_state == 3 and Inheritance.classInitFailed("org.allbinary.game.layer.NullGDGameLayerFactory");
         }
         jclinit_state = 1;
         defer {
-            @atomicStore(u8, &jclinit_state, 2, .release);
+            @atomicStore(u8, &jclinit_state, if (Inheritance.thrown()) 3 else 2, .release);
             Inheritance.classInitExit();
         }
-        Inheritance.clinit(GDGameLayerFactory);
+        if (Inheritance.initialize(GDGameLayerFactory)) return true;
         staticInit();
+        if (Inheritance.thrown()) return Inheritance.initializerFailed();
+        return false;
     }
     
 
     pub fn create() *Self {
-        Self.jclinit();
+        if (Self.jclinit()) return Inheritance.none(*Self);
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit();
         return this;
     }
 
     pub fn jinit(this: *Self) void {
         _ = &this;
-        Inheritance.construct(&this.base, "create10", .{ Inheritance.call(BasicArrayListUtil.getInstance().?, "getImmutableInstance", .{  }), Inheritance.call(BasicArrayListUtil.getInstance().?, "getImmutableInstance", .{  }), Inheritance.fieldPointer(GroupFactory.getInstance().?, "NULL_GROUP_ARRAY").*, Inheritance.call(BasicArrayListUtil.getInstance().?, "getImmutableInstance", .{  }), (allocator.dupe(?*AnimationInterfaceFactoryInterface, &[_]?*AnimationInterfaceFactoryInterface{ Inheritance.upcast(?*AnimationInterfaceFactoryInterface, NullRotationAnimationFactory.getFactoryInstance()) }) catch unreachable), (allocator.dupe(?*BasicAnimationInterfaceFactoryInterface, &[_]?*BasicAnimationInterfaceFactoryInterface{ Inheritance.upcast(?*BasicAnimationInterfaceFactoryInterface, NullRotationAnimationFactory.getFactoryInstance()) }) catch unreachable), (jclinit_N66025: { Inheritance.clinit(RectangleFactory); break :jclinit_N66025 Inheritance.Declaring(RectangleFactory, "SINGLETON").SINGLETON; }), (jclinit_N66041: { Inheritance.clinit(RectangleFactory); break :jclinit_N66041 Inheritance.Declaring(RectangleFactory, "ARRAY_OF_ARRAYS").ARRAY_OF_ARRAYS; }), GDRotationBehaviorFactory.getInstance(), false });
+        Inheritance.construct(&this.base, "create10", .{ (Inheritance.jx(((Inheritance.jx(BasicArrayListUtil.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }).getImmutableInstance()) orelse return), (Inheritance.jx(((Inheritance.jx(BasicArrayListUtil.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }).getImmutableInstance()) orelse return), JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(GroupFactory.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }), "NULL_GROUP_ARRAY").*), (Inheritance.jx(((Inheritance.jx(BasicArrayListUtil.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }).getImmutableInstance()) orelse return), Inheritance.arrayDupe(?*AnimationInterfaceFactoryInterface, &[_]?*AnimationInterfaceFactoryInterface{ Inheritance.upcast(?*AnimationInterfaceFactoryInterface, (Inheritance.jx(NullRotationAnimationFactory.getFactoryInstance()) orelse return)) }), Inheritance.arrayDupe(?*BasicAnimationInterfaceFactoryInterface, &[_]?*BasicAnimationInterfaceFactoryInterface{ Inheritance.upcast(?*BasicAnimationInterfaceFactoryInterface, (Inheritance.jx(NullRotationAnimationFactory.getFactoryInstance()) orelse return)) }), JavaRc.rd((jclinit_N66114: { if (Inheritance.initialize(RectangleFactory)) return; break :jclinit_N66114 Inheritance.Declaring(RectangleFactory, "SINGLETON").SINGLETON; })), JavaRc.rd((jclinit_N66133: { if (Inheritance.initialize(RectangleFactory)) return; break :jclinit_N66133 Inheritance.Declaring(RectangleFactory, "ARRAY_OF_ARRAYS").ARRAY_OF_ARRAYS; })), (Inheritance.jx(GDRotationBehaviorFactory.getInstance()) orelse return), false }); if (Inheritance.thrown()) return;
         Inheritance.bindOverrides(this);
     }
     
@@ -78,7 +84,8 @@ pub const NullGDGameLayerFactory = struct {
     pub fn create_Method(self: *Self, gdObject: ?*GDObject) ?*GDGameLayer {
         _ = gdObject;
         _ = &self;
-        std.debug.panic("{any}", .{error.RuntimeException});
+        const JReturn_2 = ?*GDGameLayer;
+        { Inheritance.throwObject((Inheritance.jx(RuntimeException.create()) orelse return Inheritance.none(JReturn_2))); return Inheritance.none(JReturn_2); }
     }
 };
 

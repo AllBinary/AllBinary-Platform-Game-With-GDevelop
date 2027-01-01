@@ -46,6 +46,10 @@
         (vreset! l_indexedAnimationArray (JR/invoke-super 'GDAnimationBehaviorBase this :jm_init_2 l_gdObject l_animationInterfaceFactoryInterfaceArray))
         (vreset! l_simultaneousCompoundIndexedAnimation (JR/aget* @l_indexedAnimationArray 0))
         (vreset! l_animation (JR/aget* (JR/invoke @l_simultaneousCompoundIndexedAnimation :jm_getAnimationInterfaceArray_0) 1))
+        (if (JR/invoke (JR/scall 'GDConfig :jm_getInstance_0) :jm_isFingerControls_0)
+            (do
+            (JR/invoke @l_animation :jm_setDx_1 (JR/ishr (JR/fget l_gdObject :width) 2))
+            (JR/invoke @l_animation :jm_setDy_1 (JR/ishr (JR/fget l_gdObject :height) 2))))
         (JR/fset this :initialX (JR/invoke @l_animation :jm_getDx_0))
         (JR/fset this :initialY (JR/invoke @l_animation :jm_getDy_0))
         @l_indexedAnimationArray))
@@ -63,8 +67,8 @@
             (JR/invoke @l_animation :jm_setDx_1 (JR/fget this :initialX))
             (JR/invoke @l_animation :jm_setDy_1 (JR/fget this :initialY)))
             (do
-            (JR/invoke @l_animation :jm_setDx_1 (- (- (JR/invoke @l_point :jm_getX_0) (JR/invoke l_gameLayer :jm_getXP_0)) (JR/ishr (JR/invoke l_gameLayer :jm_getWidth_0) 2)))
-            (JR/invoke @l_animation :jm_setDy_1 (- (- (JR/invoke @l_point :jm_getY_0) (JR/invoke l_gameLayer :jm_getYP_0)) (JR/ishr (JR/invoke l_gameLayer :jm_getHeight_0) 2)))))))
+            (JR/invoke @l_animation :jm_setDx_1 (unchecked-int (unchecked-subtract (unchecked-int (unchecked-subtract (JR/invoke @l_point :jm_getX_0) (JR/invoke l_gameLayer :jm_getXP_0))) (JR/ishr (JR/invoke l_gameLayer :jm_getWidth_0) 2))))
+            (JR/invoke @l_animation :jm_setDy_1 (unchecked-int (unchecked-subtract (unchecked-int (unchecked-subtract (JR/invoke @l_point :jm_getY_0) (JR/invoke l_gameLayer :jm_getYP_0))) (JR/ishr (JR/invoke l_gameLayer :jm_getHeight_0) 2))))))))
 (JR/signature 'GDSoftJoystickAnimationBehavior :jm_set_2 "Lorg/allbinary/game/layer/GDGameLayer;Lorg/allbinary/game/layout/GDObject;" 'jm_set_2)
 
 

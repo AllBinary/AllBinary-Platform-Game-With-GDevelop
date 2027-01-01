@@ -6,6 +6,7 @@ import javax.microedition.lcdui.Graphics;
 import org.allbinary.AndroidUtil;
 import org.allbinary.game.configuration.feature.Features;
 import org.allbinary.game.layer.GDGameLayer;
+import org.allbinary.game.layer.GDWorldImage;
 import org.allbinary.game.layer.behavior.GDBehavior;
 import org.allbinary.game.layer.behavior.GDBehaviorUtil;
 import org.allbinary.graphics.GPoint;
@@ -51,6 +52,14 @@ public class GDObject {
 
     public int zOrder;
 
+    public int placementDepthBase;
+
+    public String gdLayerName = '';
+
+    public static final GDWorldImage[] NO_SHARED_FRAME = new GDWorldImage[0];
+
+    public GDWorldImage[] sharedFrame = GDObject.NO_SHARED_FRAME;
+
     public float rotationP;
 
     public float rotationZP;
@@ -69,9 +78,41 @@ public class GDObject {
 
     public float customScale = 1.0f;
 
+    public double maskAnchorX;
+
+    public double maskAnchorY;
+
     public int animation;
 
+    public GDVideoTimeline video = GDVideoTimeline.EMPTY;
+
+    private static final GDTurret[] NO_TURRETS = new GDTurret[0];
+
+    private GDTurret[] turrets = GDObject.NO_TURRETS;
+
+    public void configureTurret(final String name, final double minimum, final double maximum, final double speedMax, final double acceleration, final double deceleration, final boolean rotate) {
+        final GDTurret[] configured = new GDTurret[this.turrets.length + 1];
+        System.arraycopy(this.turrets, 0, configured, 0, this.turrets.length);
+        configured[this.turrets.length] = new GDTurret(name, minimum, maximum, speedMax, acceleration, deceleration, rotate);
+        this.@turrets = configured;
+    }
+
+    public GDTurret turret(final String name) {
+        for (final GDTurret turret : this.turrets) {
+            if (turret.@name.equals(name)) {
+                return turret;
+            }
+        }
+        throw new IllegalArgumentException('Unknown turret ' + name);
+    }
+
+    public void configureClip(final int frames, final int strip, final double rate, final boolean loop, final double volume) {
+        this.@video = new GDVideoTimeline(frames, strip, rate, loop, volume);
+    }
+
     public float timeScale = 1.0f;
+
+    public float animationMixingDuration;
 
     public float opacity = 255;
 
@@ -107,10 +148,17 @@ public class GDObject {
         }
     }
 
+    public void set(final String unknown, final double x, final double y, final int zOrder) {
+        this.set(unknown, ((int) x), ((int) y), zOrder);
+    }
+
     public void set(final String unknown, final int x, final int y, final int zOrder) {
         this.@xP = x;
         this.@yP = y;
+        this.@remainderX = 0;
+        this.@remainderY = 0;
         this.@zOrder = zOrder;
+        this.@placementDepthBase = 0;
     }
 
     public void updateScale(final float scaleX, final float scaleY) {
@@ -126,8 +174,41 @@ public class GDObject {
         this.@halfHeight = Math.divideExact(height, 2);
     }
 
+    public boolean hasEffect(final String name) {
+        return false;
+    }
+
+    public boolean usesMultipleDirections() {
+        return false;
+    }
+
+    public int Direction() {
+        return this.directionOrAngle();
+    }
+
+    public int Animation() {
+        return this.animation;
+    }
+
+    public int directionOrAngle() {
+        final int angle = this.Angle();
+        if (this.usesMultipleDirections()) {
+            final int normalized = ((angle % 360) + 360) % 360;
+            return (Math.divideExact((normalized + 22), 45)) % 8;
+        }
+        return angle;
+    }
+
     public int ForceAngle() {
         return this.forceAngle;
+    }
+
+    public int animationFrameCount() {
+        return 0;
+    }
+
+    public boolean setAnimationByIndex(final int index) {
+        return this.setAnimation(this.getAnimationFromIndex(index));
     }
 
     public String getAnimationFromIndex(final int index) {
@@ -152,6 +233,15 @@ public class GDObject {
         return this.height;
     }
 
+    private double remainderX;
+
+    public void addX(final double change) {
+        this.@remainderX += change;
+        final int delta = ((int) Math.round(this.remainderX));
+        this.@remainderX -= delta;
+        this.@xP += delta;
+    }
+
     public void setX(final double x) {
         this.setX(((int) x));
     }
@@ -160,6 +250,15 @@ public class GDObject {
     public void setX(final int x) {
         //        } else {
         this.@xP = x;
+    }
+
+    private double remainderY;
+
+    public void addY(final double change) {
+        this.@remainderY += change;
+        final int delta = ((int) Math.round(this.remainderY));
+        this.@remainderY -= delta;
+        this.@yP += delta;
     }
 
     public void setY(final double y) {
@@ -177,6 +276,132 @@ public class GDObject {
 
     public int Y() {
         return this.yP;
+    }
+
+    public int AngleToObject(final GDObject other) {
+        return this.AngleToPosition(other.CenterX(), other.CenterY());
+    }
+
+    public int AngleToPosition(final int x, final int y) {
+        return ((int) Math.round(Math.toDegrees(Math.atan2(y - this.CenterY(), x - this.CenterX()))));
+    }
+
+    public int BoundingBoxLeft() {
+        return this.X();
+    }
+
+    public int BoundingBoxBottom() {
+        return this.Y2();
+    }
+
+    public int BoundingBoxTop() {
+        return this.Y();
+    }
+
+    public double XFromAngleAndDistance(final double degrees, final double distance) {
+        return this.CenterX() + distance * Math.cos(Math.toRadians(degrees));
+    }
+
+    public double YFromAngleAndDistance(final double degrees, final double distance) {
+        return this.CenterY() + distance * Math.sin(Math.toRadians(degrees));
+    }
+
+    public int BoundingBoxCenterX() {
+        return this.CenterX();
+    }
+
+    public int BoundingBoxCenterY() {
+        return this.CenterY();
+    }
+
+    public int BoundingBoxRight() {
+        return this.X2();
+    }
+
+    public float ScaleX() {
+        return this.scaleX;
+    }
+
+    public float ScaleY() {
+        return this.scaleY;
+    }
+
+    private static final double[][] NO_PARTS = new double[0][];
+
+    public double[][] centeredParts = GDObject.NO_PARTS;
+
+    private static final double[][][] NO_ANIMATION_PARTS = new double[0][][];
+
+    public double[][][] animationParts = GDObject.NO_ANIMATION_PARTS;
+
+    public boolean orbitSurface;
+
+    public double boxOriginX;
+
+    public double boxOriginY;
+
+    public double[][] collisionParts() {
+        return this.animation >= 0 && this.animation < this.animationParts.length ? this.animationParts[this.animation] : this.centeredParts;
+    }
+
+    // Test each convex part against the box axes and every edge normal in unscaled sprite space.
+    public boolean intersectsCenteredParts(final GDObject box) {
+        if (this.scaleX == 0 || this.scaleY == 0) {
+            return false;
+        }
+        final double cx = (box.X() + box.@width * 0.5d - box.@boxOriginX * Math.abs(box.@scaleX) - this.X()) / this.scaleX;
+        final double cy = (box.Y() + box.@height * 0.5d - box.@boxOriginY * Math.abs(box.@scaleY) - this.Y()) / this.scaleY;
+        final double halfWidth = Math.abs(box.@width * 0.5d / this.scaleX);
+        final double halfHeight = Math.abs(box.@height * 0.5d / this.scaleY);
+        for (final double[] vertices : this.collisionParts()) {
+            boolean separated = false;
+            for (int edge = -4; edge < vertices.length; edge += 2) {
+                final int next = edge + 2 == vertices.length ? 0 : edge + 2;
+                final double nx = edge < 0 ? (edge == -4 ? 1 : 0) : vertices[next + 1] - vertices[edge + 1];
+                final double ny = edge < 0 ? (edge == -2 ? 1 : 0) : vertices[edge] - vertices[next];
+                if (nx == 0 && ny == 0) {
+                    continue;
+                }
+                final double radius = halfWidth * Math.abs(nx) + halfHeight * Math.abs(ny);
+                double min = Double.POSITIVE_INFINITY;
+                double max = Double.NEGATIVE_INFINITY;
+                for (int point = 0; point < vertices.length; point += 2) {
+                    final double distance = (vertices[point] - cx) * nx + (vertices[point + 1] - cy) * ny;
+                    min = Math.min(min, distance);
+                    max = Math.max(max, distance);
+                }
+                if (min > radius || max < -radius) {
+                    separated = true;
+                    break;
+                }
+            }
+            if (!separated) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean centerAtOrigin;
+
+    // turns. GDWorldImage rotates about the middle, so offset its destination.
+    public void rotateAboutOrigin(final double originX, final double originY) {
+        this.@centerAtOrigin = true;
+        final double radians = Math.toRadians(this.Angle());
+        final double cosine = Math.cos(radians);
+        final double sine = Math.sin(radians);
+        final double x = this.width * 0.5d - originX;
+        final double y = this.height * 0.5d - originY;
+        this.@boxOriginX = this.width * 0.5d - (x * cosine - y * sine);
+        this.@boxOriginY = this.height * 0.5d - (x * sine + y * cosine);
+    }
+
+    public int CenterX() {
+        return this.centerAtOrigin ? this.X() : this.X() + Math.divideExact(this.width, 2) - ((int) (this.width * this.maskAnchorX));
+    }
+
+    public int CenterY() {
+        return this.centerAtOrigin ? this.Y() : this.Y() + Math.divideExact(this.height, 2) - ((int) (this.height * this.maskAnchorY));
     }
 
     public int X2() {
@@ -237,10 +462,11 @@ public class GDObject {
         while (adjustedAngle < 0) {
             adjustedAngle = ((short) (adjustedAngle + 360));
         }
-        //this.setAngle(adjustedAngle);
+        // The animation advances by a relative rotation, even when the event sets an absolute heading.
+        final short change = ((short) (adjustedAngle - this.angleP));
         this.@angleP = adjustedAngle;
         //        if (gameLayer != CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER) {
-        gameLayer.setRotation(adjustedAngle);
+        gameLayer.setRotation(change);
     }
 
     public short Angle(final GDGameLayer gameLayer) {

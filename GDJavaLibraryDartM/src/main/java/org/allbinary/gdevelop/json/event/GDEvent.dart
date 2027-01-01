@@ -23,7 +23,7 @@ class GDEvent {
     }
     
 
-    GDEvent(String type, JSONObject jsonObject) {
+    GDEvent(String type, dynamic jsonObject) {
         this.initFieldsGDEvent();
         final GDProjectStrings gdProjectStrings = GDProjectStrings.getInstance();
         this.type = type;

@@ -47,10 +47,13 @@ struct GDIde {
     JSONArray* externalEvents;
     JSONArray* eventsFunctionsExtensions;
 };
+extern const JavaRefs GDIde_refs;
 
 
 GDIde* GDIde_new(void);
 void GDIde_init(GDIde* this);
+#define GDIde_new0 GDIde_new
+#define GDIde_init0 GDIde_init
 
 void GDIde_load(GDIde* this, JSONObject* gameAsConfiguration);
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.

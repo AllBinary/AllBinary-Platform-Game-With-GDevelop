@@ -11,29 +11,33 @@
 
 
 static ScalableProcessor* ScalableProcessor_instance;
+JAVA_REFS_OF(ScalableProcessor, &ScalableBaseProcessor_refs, -1);
 
 
+
+
+static void ScalableProcessor_staticInitBody(void) {
+    ScalableBaseProcessor_staticInit();
+    J_S(J_SET(ScalableProcessor_instance, J_X(ScalableProcessor_new())));
+}
 
 void ScalableProcessor_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
-    ScalableProcessor_instance = ScalableProcessor_new();
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.game.layer.ScalableProcessor", ScalableProcessor_staticInitBody);
 }
 
 void ScalableProcessor_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("ScalableProcessor", "ScalableBaseProcessor");
+    java_register_class_name("ScalableProcessor", "org.allbinary.game.layer.ScalableProcessor");
     java_register_method("ScalableProcessor", "<new>", (void*) ScalableProcessor_new);
     java_register_method("ScalableProcessor", "process", (void*) ScalableProcessor_process);
     java_register_method("ScalableProcessor", "process(GDGameLayer|IndexedAnimation|)", (void*) ScalableProcessor_process);
     java_register_method("ScalableProcessor", "process@3", (void*) ScalableProcessor_process);
+    registered = true;
 }
 
 void ScalableProcessor_init(ScalableProcessor* this) {
@@ -43,7 +47,7 @@ void ScalableProcessor_init(ScalableProcessor* this) {
 }
 
 ScalableProcessor* ScalableProcessor_new(void) {
-    ScalableProcessor* this = java_object_alloc(sizeof(ScalableProcessor), "ScalableProcessor");
+    ScalableProcessor* this = JAVA_NEW(ScalableProcessor);
     ScalableProcessor_init(this);
     return this;
 }
@@ -51,12 +55,12 @@ ScalableProcessor* ScalableProcessor_new(void) {
 
 ScalableProcessor* ScalableProcessor_getInstance(void) {
     ScalableProcessor_staticInit();
-        return (ScalableProcessor_staticInit(), ScalableProcessor_instance);
+        return J_X(J_LS(ScalableProcessor_staticInit(), ScalableProcessor_instance));
 }
 
 
 void ScalableProcessor_process(ScalableProcessor* this, GDGameLayer* gameLayer, IndexedAnimation* initIndexedAnimationInterface) {
-        GDObject* gdObject = gameLayer->gdObject;
-        ({ void* c23_receiver = (void*) (initIndexedAnimationInterface); ((typeof(&Animation_setScale)) java_virtual_method(c23_receiver, "setScale", "setScale(float|float|)", (void*) &Animation_setScale))(c23_receiver, gdObject->scaleX, gdObject->scaleY); });
+        J_VAR(GDObject*, gdObject, J_F(gameLayer->gdObject));
+        J_S(({ void* c23_receiver = (void*) (initIndexedAnimationInterface); ((typeof(&Animation_setScale)) java_virtual_method(c23_receiver, "setScale", "setScale(float|float|)", (void*) &Animation_setScale))(c23_receiver, J_F(gdObject->scaleX), J_F(gdObject->scaleY)); }));
 }
 

@@ -100,56 +100,62 @@ class GDProject
 
             
     public: GDProject();
+    public: void javaConstruct();
         
-    /*protected*/ public: LogUtil* logUtil;
+    public: using JavaTwoStep = void;
+    public: explicit GDProject(JavaBlank javaBlank);
+        
+    /*protected*/ public: /*final*/JavaFin<LogUtil*> logUtil = {};
 
-    private: const std::string LOAD = "load";
+    private: const /*final*/std::string LOAD = "load";
 
-    private: const std::string OBJECTS = "GDObjects: ";
+    private: const /*final*/std::string OBJECTS = "GDObjects: ";
 
-    private: const std::string VARIABLES = "GDVariables: ";
+    private: const /*final*/std::string VARIABLES = "GDVariables: ";
 
-    private: const std::string LAYOUTS = "GDLayouts: ";
+    private: const /*final*/std::string LAYOUTS = "GDLayouts: ";
 
-    private: const std::string EXTERNAL_LAYOUT = "GDExternalLayouts: ";
+    private: const /*final*/std::string EXTERNAL_LAYOUT = "GDExternalLayouts: ";
 
-    public: GDIde* gdIde;
+    public: /*final*/JavaFin<GDIde*> gdIde = {};
 
-    public: std::string packageName;
+    public: std::string packageName = {};
 
-    public: std::string name;
+    public: std::string name = {};
 
-    public: std::string version;
+    public: std::string version = {};
 
-    public: Rectangle* gameResolutionSize;
+    public: JavaVar<Rectangle*> gameResolutionSize = {};
 
-    public: int32_t maxFPS= 0;
+    public: int32_t maxFPS = {};
 
-    public: int32_t minFPS= 0;
+    public: int32_t minFPS = {};
 
-    public: bool verticalSyncActivatedByDefault= false;
+    public: bool verticalSyncActivatedByDefault = {};
 
-    public: std::string scaleMode;
+    public: std::string scaleMode = {};
 
-    public: bool adaptGameResolutionAtRuntime= false;
+    public: bool adaptGameResolutionAtRuntime = {};
 
-    public: std::string sizeOnStartupMode;
+    public: std::string sizeOnStartupMode = {};
 
-    public: std::string projectUuid;
+    public: std::string projectUuid = {};
 
-    public: GDResourcesManager* resourcesManager;
+    public: JavaVar<GDResourcesManager*> resourcesManager = {};
 
-    public: BasicArrayList* objectList;
+    public: /*final*/JavaFin<BasicArrayList*> objectList = {};
 
-    public: BasicArrayList* variableList;
+    public: /*final*/JavaFin<BasicArrayList*> variableList = {};
 
-    public: BasicArrayList* layoutList;
+    public: /*final*/JavaFin<BasicArrayList*> layoutList = {};
 
-    public: BasicArrayList* externalLayoutList;
+    public: /*final*/JavaFin<BasicArrayList*> externalLayoutList = {};
 
                 //@Throws(JSONException.constructor)
             
-    public: void load(JSONObject* gameAsConfiguration);
+    public: virtual void load(JSONObject* gameAsConfiguration);
+
+    private: void javaFields();
 
 };
 

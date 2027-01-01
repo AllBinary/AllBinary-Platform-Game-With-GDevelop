@@ -13,6 +13,8 @@
 */
 /* Generated Code Do Not Modify */
 import { Object } from '../../../../../java/lang/Object.js';
+import { GDScreenshot } from '../../../../../org/allbinary/game/layout/GDScreenshot.js';
+//not GWT import const GDScreenshot
 //not plain js import { LogUtil } 
 const LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
 //not plain js import { AbPathData } 
@@ -45,7 +47,7 @@ export class FileSystem extends Object {
         ;
         logUtil.putF(path, commonStrings, commonStrings.PROCESS);
         //if statement needs to be on the same line and ternary does not work the same way.
-        return AbFileSystem.getInstance().readAsString(path);
+        return AbFileSystem.getInstance().readAsString$overload1(path);
         ;
     }
     static DirectoryName(currentDirPath) {
@@ -70,11 +72,11 @@ export class FileSystem extends Object {
         if (realFilePathAsStringArray ==
             null) {
             //if statement needs to be on the same line and ternary does not work the same way.
-            return new Array(PAGE_SIZE);
+            return new Array(PAGE_SIZE).fill(null);
         }
-        let totalPages = (globalThis.Math.trunc(realFilePathAsStringArray.length / PAGE_SIZE)) + 1;
+        let totalPages = ((realFilePathAsStringArray.length / PAGE_SIZE | 0)) + 1;
         ;
-        fileList = new Array(totalPages * PAGE_SIZE);
+        fileList = new Array((totalPages * PAGE_SIZE | 0)).fill(null);
         let size = realFilePathAsStringArray.length;
         ;
         logUtil.putF(new StringMaker().append("FileSystem::ReadDirectory - total files: ").appendint(size).toString(), currentDirPath, commonStrings.PROCESS);
@@ -96,6 +98,11 @@ export class FileSystem extends Object {
         }
         //if statement needs to be on the same line and ternary does not work the same way.
         return path;
+    }
+    static DesktopPath() {
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return GDScreenshot.getInstance().desktopPath();
+        ;
     }
     static UserHomePath() {
         //if statement needs to be on the same line and ternary does not work the same way.

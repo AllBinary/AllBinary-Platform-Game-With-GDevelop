@@ -25,7 +25,7 @@ class GDDestroyableSimpleBehavior : org_allbinary_game_combat_destroy_Destroyabl
     alias CollidableCompositeLayer = org_allbinary_game_layer_CollidableCompositeLayer.CollidableCompositeLayer;
     alias LogUtil = org_allbinary_logic_communication_log_LogUtil.LogUtil;
     alias DestroyableSimpleBehavior = org_allbinary_game_combat_destroy_DestroyableSimpleBehavior.DestroyableSimpleBehavior;
-    LogUtil logUtil;
+    LogUtil logUtil; alias logUtil_jfield = logUtil;
 
 // Java field initializers and instance initializer blocks run after the super constructor
 private void jfields_GDDestroyableSimpleBehavior()

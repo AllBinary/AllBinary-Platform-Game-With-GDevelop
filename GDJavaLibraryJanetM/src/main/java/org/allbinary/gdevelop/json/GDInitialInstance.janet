@@ -41,9 +41,9 @@
         (set (this :f_zOrder) (JR/invoke _jsonObject :jm_getInt (_gdProjectStrings :f_Z_ORDER)))
         (set (this :f_personalizedSize) (JR/invoke _jsonObject :jm_getBoolean (_gdProjectStrings :f_CUSTOM_SIZE)))
         (set (this :f_layer) (JR/invoke _jsonObject :jm_getString (_gdProjectStrings :f_LAYER)))
-        (set (this :f_width) (JR/invoke _jsonObject :jm_getDouble (_gdProjectStrings :f_WIDTH)))
-        (set (this :f_height) (JR/invoke _jsonObject :jm_getDouble (_gdProjectStrings :f_HEIGHT)))
-        (set (this :f_persistentUuid) (JR/invoke _jsonObject :jm_getString (_gdProjectStrings :f_PERSISTED_UUID)))
+        (set (this :f_width) (if (or (this :f_personalizedSize) (JR/invoke _jsonObject :jm_has (_gdProjectStrings :f_WIDTH))) (JR/invoke _jsonObject :jm_getDouble (_gdProjectStrings :f_WIDTH)) 0))
+        (set (this :f_height) (if (or (this :f_personalizedSize) (JR/invoke _jsonObject :jm_has (_gdProjectStrings :f_HEIGHT))) (JR/invoke _jsonObject :jm_getDouble (_gdProjectStrings :f_HEIGHT)) 0))
+        (set (this :f_persistentUuid) (if (JR/invoke _jsonObject :jm_has (_gdProjectStrings :f_PERSISTED_UUID)) (JR/invoke _jsonObject :jm_getString (_gdProjectStrings :f_PERSISTED_UUID)) ""))
         (var _numberPropertiesJSONArray (JR/invoke _jsonObject :jm_getJSONArray (_gdProjectStrings :f_NUMBER_PROPERTIES)))
         (var _size (JR/invoke _numberPropertiesJSONArray :jm_length))
         (var _nextJSONObject nil)
@@ -51,7 +51,7 @@
         (var _valueAsDouble nil)
         (do
             (var _index 0)
-            (while (< _index _size)
+            (while (< (let [jv _index] jv) _size)
                 (do
             (set _nextJSONObject (JR/invoke _numberPropertiesJSONArray :jm_getJSONObject _index))
             (set _name (JR/invoke _nextJSONObject :jm_getString (_gdProjectStrings :f_NAME)))
@@ -63,7 +63,7 @@
         (var _value nil)
         (do
             (var _index 0)
-            (while (< _index _size)
+            (while (< (let [jv _index] jv) _size)
                 (do
             (set _nextJSONObject (JR/invoke _stringPropertiesJSONArray :jm_getJSONObject _index))
             (set _name (JR/invoke _nextJSONObject :jm_getString (_gdProjectStrings :f_NAME)))
@@ -74,7 +74,7 @@
         (set _size (JR/invoke _variableJSONArray :jm_length))
         (do
             (var _index 0)
-            (while (< _index _size)
+            (while (< (let [jv _index] jv) _size)
                 (do
             (JR/invoke (this :f_initialVariableList) :jm_add (GDVariable/jnew_1 (JR/invoke _variableJSONArray :jm_getJSONObject _index))))
                 (do (set _index (JR/i32 (+ _index 1))))))

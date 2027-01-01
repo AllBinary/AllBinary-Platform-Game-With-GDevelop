@@ -1,4 +1,4 @@
-{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules #-}
+{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules, BangPatterns #-}
 {-# LANGUAGE TypeOperators, FlexibleInstances, FlexibleContexts, DataKinds, TypeApplications, MultiParamTypeClasses, UndecidableInstances #-}
 {-# OPTIONS_GHC -fno-cse -fno-full-laziness #-}
 -- 
@@ -33,13 +33,16 @@ import Numeric (showHex)
 import System.IO
 import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
-import qualified GDSpecialAnimation -- same package or java.lang
 import qualified GDSceneGlobals -- same package or java.lang
+import qualified PhysicalKey -- same package or java.lang
+import qualified GDSpecialAnimation -- same package or java.lang
+import qualified GDInstructionState -- same package or java.lang
 import qualified GameInputProcessor -- same package or java.lang
-import qualified LayerManager -- same package or java.lang
-import qualified IndexedAnimation -- same package or java.lang
-import qualified GameInput -- same package or java.lang
+import qualified WeakHashMap -- java.util.WeakHashMap
+import qualified ConcurrentLinkedQueue -- java.util.concurrent.ConcurrentLinkedQueue
+import qualified Canvas -- javax.microedition.lcdui.Canvas
 import qualified Animation -- org.allbinary.animation.Animation
+import qualified GDRGameInputProcessor -- org.allbinary.game.input.GDRGameInputProcessor
 import qualified SpecialAnimation -- org.allbinary.animation.special.SpecialAnimation
 import qualified GameInputStrings -- org.allbinary.game.input.GameInputStrings
 import qualified PlayerGameInput -- org.allbinary.game.input.PlayerGameInput
@@ -57,6 +60,11 @@ data GDGameInputProcessor = GDGameInputProcessor
     { header_ :: JavaHeader
     , logUtil :: IORef (LogUtil.LogUtil)
     , gameInputStrings :: IORef (GameInputStrings.GameInputStrings)
+    , heldLetters :: IORef (JavaArray (Bool))
+    , currentLetters :: IORef (ConcurrentLinkedQueue.ConcurrentLinkedQueue)
+    , digitEvents :: IORef (JavaArray (GameKeyEvent.GameKeyEvent))
+    , physicalSpace :: IORef (GameKeyEvent.GameKeyEvent)
+    , physicalControl :: IORef (GameKeyEvent.GameKeyEvent)
     , gameKeyEventList :: IORef (BasicArrayList.BasicArrayList)
     , removalGameKeyEventList :: IORef (BasicArrayList.BasicArrayList)
     , keyEventList :: IORef (BasicArrayList.BasicArrayList)
@@ -84,6 +92,21 @@ instance (a ~ (LogUtil.LogUtil)) => JavaFieldOf.JFieldOf "logUtil" GDGameInputPr
 instance (a ~ (GameInputStrings.GameInputStrings)) => JavaFieldOf.JFieldOf "gameInputStrings" GDGameInputProcessor a where
     jfieldOf object = object.gameInputStrings
 
+instance (a ~ (JavaArray (Bool))) => JavaFieldOf.JFieldOf "heldLetters" GDGameInputProcessor a where
+    jfieldOf object = object.heldLetters
+
+instance (a ~ (ConcurrentLinkedQueue.ConcurrentLinkedQueue)) => JavaFieldOf.JFieldOf "currentLetters" GDGameInputProcessor a where
+    jfieldOf object = object.currentLetters
+
+instance (a ~ (JavaArray (GameKeyEvent.GameKeyEvent))) => JavaFieldOf.JFieldOf "digitEvents" GDGameInputProcessor a where
+    jfieldOf object = object.digitEvents
+
+instance (a ~ (GameKeyEvent.GameKeyEvent)) => JavaFieldOf.JFieldOf "physicalSpace" GDGameInputProcessor a where
+    jfieldOf object = object.physicalSpace
+
+instance (a ~ (GameKeyEvent.GameKeyEvent)) => JavaFieldOf.JFieldOf "physicalControl" GDGameInputProcessor a where
+    jfieldOf object = object.physicalControl
+
 instance (a ~ (BasicArrayList.BasicArrayList)) => JavaFieldOf.JFieldOf "gameKeyEventList" GDGameInputProcessor a where
     jfieldOf object = object.gameKeyEventList
 
@@ -99,6 +122,38 @@ instance (a ~ (BasicArrayList.BasicArrayList)) => JavaFieldOf.JFieldOf "removalK
 instance (a ~ (PlayerGameInput.PlayerGameInput)) => JavaFieldOf.JFieldOf "playerGameInput" GDGameInputProcessor a where
     jfieldOf object = object.playerGameInput
 
+lETTER_SCENES :: WeakHashMap.WeakHashMap
+{-# NOINLINE lETTER_SCENES #-}
+lETTER_SCENES = unsafePerformIO ((WeakHashMap.new_))
+
+nO_LETTERS :: ConcurrentLinkedQueue.ConcurrentLinkedQueue
+{-# NOINLINE nO_LETTERS #-}
+nO_LETTERS = unsafePerformIO ((ConcurrentLinkedQueue.new_))
+
+activeLetters :: IORef (ConcurrentLinkedQueue.ConcurrentLinkedQueue)
+{-# NOINLINE activeLetters #-}
+activeLetters = unsafePerformIO (newIORef (GDGameInputProcessor.nO_LETTERS))
+
+boundLetters :: IORef (Int)
+{-# NOINLINE boundLetters #-}
+boundLetters = unsafePerformIO (newIORef (0))
+
+sPACE :: PhysicalKey.PhysicalKey
+{-# NOINLINE sPACE #-}
+sPACE = unsafePerformIO ((PhysicalKey.new_1 32))
+
+cONTROL :: PhysicalKey.PhysicalKey
+{-# NOINLINE cONTROL #-}
+cONTROL = unsafePerformIO ((PhysicalKey.new_1 17))
+
+rETURN :: PhysicalKey.PhysicalKey
+{-# NOINLINE rETURN #-}
+rETURN = unsafePerformIO ((PhysicalKey.new_1 (Canvas.kEY_NUM0)))
+
+dIGITS :: JavaArray (PhysicalKey.PhysicalKey)
+{-# NOINLINE dIGITS #-}
+dIGITS = unsafePerformIO ((GDGameInputProcessor.createDigitKeys))
+
 toString :: (JavaObjectClass this_) => this_ -> IO (String)
 toString object_ = jmethod object_ "toString" (\() -> jobjectToString object_) ()
 
@@ -110,13 +165,20 @@ newRecord_ = do
     header_ <- newJavaHeader
     logUtil <- newIORef javaNull
     gameInputStrings <- newIORef javaNull
+    heldLetters <- newIORef javaNull
+    currentLetters <- newIORef javaNull
+    digitEvents <- newIORef javaNull
+    physicalSpace <- newIORef javaNull
+    physicalControl <- newIORef javaNull
     gameKeyEventList <- newIORef javaNull
     removalGameKeyEventList <- newIORef javaNull
     keyEventList <- newIORef javaNull
     removalKeyEventList <- newIORef javaNull
     playerGameInput <- newIORef javaNull
-    let this = GDGameInputProcessor header_ logUtil gameInputStrings gameKeyEventList removalGameKeyEventList keyEventList removalKeyEventList playerGameInput
+    let this = GDGameInputProcessor header_ logUtil gameInputStrings heldLetters currentLetters digitEvents physicalSpace physicalControl gameKeyEventList removalGameKeyEventList keyEventList removalKeyEventList playerGameInput
     jregisterLevel header_ this
+    jregisterMethod header_ "processLetters" (\() -> processLetters_impl this)
+    jregisterMethod header_ "createDigitEvents" (\() -> createDigitEvents_impl this)
     jregisterMethod header_ "process" (\() -> process_impl this)
     jregisterMethod header_ "processInput" (\() -> processInput_impl this)
     jregisterMethod header_ "getPlayerGameInput" (\() -> getPlayerGameInput_impl this)
@@ -127,6 +189,11 @@ initFields_ :: GDGameInputProcessor -> IO ()
 initFields_ this = do
     jset this.logUtil =<< (LogUtil.getInstance)
     jset this.gameInputStrings =<< (GameInputStrings.getInstance)
+    jset this.heldLetters ((jnewArray (26) False :: JavaArray (Bool)))
+    jset this.currentLetters (GDGameInputProcessor.nO_LETTERS)
+    jset this.digitEvents =<< (GDGameInputProcessor.createDigitEvents this)
+    jset this.physicalSpace =<< (GameKeyEvent.createEvent this 0 (jget (GDGameInputProcessor.sPACE).code))
+    jset this.physicalControl =<< (GameKeyEvent.createEvent this 0 (jget (GDGameInputProcessor.cONTROL).code))
     jset this.gameKeyEventList =<< (fmap (\value_ -> javaCast value_ :: BasicArrayList.BasicArrayList) (BasicArrayListD.new_))
     jset this.removalGameKeyEventList =<< (fmap (\value_ -> javaCast value_ :: BasicArrayList.BasicArrayList) (BasicArrayListD.new_))
     jset this.keyEventList =<< (fmap (\value_ -> javaCast value_ :: BasicArrayList.BasicArrayList) (BasicArrayListD.new_))
@@ -145,6 +212,132 @@ init_ this = do
     initFields_ this
 
 
+enqueueBoundLetter :: Int -> Bool -> IO (Bool)
+enqueueBoundLetter !letter !down = do
+    javaCatchReturn $ do
+        when (((letter < (Prelude.fromIntegral (Prelude.fromEnum ('A' :: Char)))) || (letter > (Prelude.fromIntegral (Prelude.fromEnum ('Z' :: Char))))) || ((((jget GDGameInputProcessor.boundLetters) Data.Bits..&. ((jishl 1 ((jint (letter - (Prelude.fromIntegral (Prelude.fromEnum ('A' :: Char)))))))))) == 0)) $ do
+            javaReturn (False :: Bool)
+        (GDGameInputProcessor.enqueueLetter letter down)
+
+
+registerLetterInput :: GDSceneGlobals.GDSceneGlobals -> IO (())
+registerLetterInput scene = do
+        do -- synchronized
+            (WeakHashMap.containsKey GDGameInputProcessor.lETTER_SCENES scene) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
+                hoisted_N66689 <- (ConcurrentLinkedQueue.new_)
+                Control.Monad.void (WeakHashMap.put GDGameInputProcessor.lETTER_SCENES scene (hoisted_N66689))
+        pure ()
+
+
+enqueueLetter :: Int -> Bool -> IO (Bool)
+enqueueLetter !letter !down = do
+    javaCatchReturn $ do
+        events <- jpure ((jget GDGameInputProcessor.activeLetters))
+        when (((events == GDGameInputProcessor.nO_LETTERS) || (letter < (Prelude.fromIntegral (Prelude.fromEnum ('A' :: Char))))) || (letter > (Prelude.fromIntegral (Prelude.fromEnum ('Z' :: Char))))) $ do
+            javaReturn (False :: Bool)
+        Control.Monad.void (ConcurrentLinkedQueue.offer events (if down then letter else (jint (Prelude.negate letter))))
+        jpure (True)
+
+
+-- throws Exception
+processLetters :: (JavaObjectClass this_) => this_ -> GDSceneGlobals.GDSceneGlobals -> AllBinaryLayerManager.AllBinaryLayerManager -> IO (())
+processLetters object_ a1 a2 = jmethod object_ "processLetters" (\() -> (processLetters_impl (javaCast object_ :: GDGameInputProcessor))) () a1 a2
+
+processLetters_super :: (JavaObjectClass this_) => this_ -> GDSceneGlobals.GDSceneGlobals -> AllBinaryLayerManager.AllBinaryLayerManager -> IO (())
+processLetters_super object_ a1 a2 = (processLetters_impl (javaCast object_ :: GDGameInputProcessor)) a1 a2
+
+processLetters_impl :: GDGameInputProcessor -> GDSceneGlobals.GDSceneGlobals -> AllBinaryLayerManager.AllBinaryLayerManager -> IO (())
+processLetters_impl this globals manager = do
+    javaCatchReturn $ do
+        events <- newIORef =<< jpure (javaNull)
+        polled <- (GDInstructionState.polledLetterMask ((jget (globals).instructions)))
+        do -- synchronized
+            when ((polled /= 0) && (Prelude.not (jio (WeakHashMap.containsKey GDGameInputProcessor.lETTER_SCENES globals)))) $ do
+                Control.Monad.void (GDGameInputProcessor.registerLetterInput globals)
+            (WeakHashMap.containsKey GDGameInputProcessor.lETTER_SCENES globals) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
+                key <- newIORef =<< jpure ((Prelude.fromIntegral (Prelude.fromEnum ('a' :: Char))) :: Int)
+                Control.Exception.handle (\JavaBreak -> pure ()) $ fix $ \loop -> pure () >>= \() -> when (((jget key) <= 'z') && ((jget key) < (jlength (jget (globals).inputProcessorArray)))) $ javaIteration (do { jset key (jint ((jget key) + 1)); loop }) $ do
+                    when (javaInstanceOf (jindex ((jget (globals).inputProcessorArray)) ((jget key))) "GDRGameInputProcessor") $ do
+                        Control.Monad.void (GDGameInputProcessor.registerLetterInput globals)
+                        throwIO JavaBreak
+            assignedValue <- (WeakHashMap.getOrDefault GDGameInputProcessor.lETTER_SCENES globals (GDGameInputProcessor.nO_LETTERS))
+            jset events (assignedValue)
+        readIORef (this).currentLetters >>= \javaGuardValue_ -> when (javaGuardValue_ /= (jget events)) $ do
+            forM_ [0 .. (jlength (jget (this).heldLetters)) - 1] $ \i -> javaIteration (pure ()) $ do
+                jsetIndex ((jget (this).heldLetters)) (i) (False)
+            jset (this).currentLetters ((jget events))
+        jset GDGameInputProcessor.activeLetters ((jget events))
+        readIORef events >>= \javaGuardValue_ -> when (javaGuardValue_ == GDGameInputProcessor.nO_LETTERS) $ do
+            jset GDGameInputProcessor.boundLetters (0)
+            javaReturn (())
+        edge <- (ConcurrentLinkedQueue.poll ((jget events)))
+        when (edge /= javaNull) $ do
+            letter <- jpure ((Prelude.abs edge))
+            Control.Monad.void (GDInstructionState.key ((jget (globals).instructions)) letter (edge > 0))
+            jsetIndex ((jget (this).heldLetters)) ((jint (letter - (Prelude.fromIntegral (Prelude.fromEnum ('A' :: Char)))))) ((edge > 0))
+        bindings <- newIORef =<< jpure (polled :: Int)
+        forM_ [0 .. (jlength (jget (this).heldLetters)) - 1] $ \i -> javaIteration (pure ()) $ do
+            code <- jpure ((jint ((Prelude.fromIntegral (Prelude.fromEnum ('a' :: Char))) + i)))
+            when ((code >= (jlength (jget (globals).inputProcessorArray))) || (Prelude.not ((javaInstanceOf (jindex ((jget (globals).inputProcessorArray)) (code)) "GDRGameInputProcessor")))) $ do
+                throwIO JavaContinue
+            jset bindings (((jget bindings) Data.Bits..|. (jishl 1 i)))
+            released <- jpure (((edge /= javaNull) && (edge == (jint (Prelude.negate ((jint ((Prelude.fromIntegral (Prelude.fromEnum ('A' :: Char))) + i))))))))
+            when ((Prelude.not (jindex ((jget (this).heldLetters)) (i))) && (Prelude.not released)) $ do
+                throwIO JavaContinue
+            key <- newIORef =<< (GameKeyEvent.createEvent this 0 code)
+            if released then do
+                Control.Monad.void (GameInputProcessor.processReleasedEvent ((jindex ((jget (globals).inputProcessorArray)) (code))) manager (jget key))
+            else do
+                Control.Monad.void (GameInputProcessor.processEvent ((jindex ((jget (globals).inputProcessorArray)) (code))) manager (jget key))
+        jset GDGameInputProcessor.boundLetters ((jget bindings))
+    pure ()
+
+
+createDigitKeys :: IO (JavaArray (PhysicalKey.PhysicalKey))
+createDigitKeys = do
+        keys <- jpure ((jnewArray (10) javaNull))
+        jsetIndex keys (0) (GDGameInputProcessor.rETURN)
+        forM_ [1 .. (jlength keys) - 1] $ \digit -> javaIteration (pure ()) $ do
+            assignedValue <- (PhysicalKey.new_1 (Canvas.kEY_NUM0 + digit))
+            jsetIndex keys (digit) (assignedValue)
+        jpure (keys)
+
+
+createDigitEvents :: (JavaObjectClass this_) => this_ -> IO (JavaArray (GameKeyEvent.GameKeyEvent))
+createDigitEvents object_ = jmethod object_ "createDigitEvents" (\() -> (createDigitEvents_impl (javaCast object_ :: GDGameInputProcessor))) ()
+
+createDigitEvents_super :: (JavaObjectClass this_) => this_ -> IO (JavaArray (GameKeyEvent.GameKeyEvent))
+createDigitEvents_super object_ = (createDigitEvents_impl (javaCast object_ :: GDGameInputProcessor))
+
+createDigitEvents_impl :: GDGameInputProcessor -> IO (JavaArray (GameKeyEvent.GameKeyEvent))
+createDigitEvents_impl this = do
+        events <- jpure ((jnewArray ((jlength GDGameInputProcessor.dIGITS)) javaNull))
+        forM_ [0 .. (jlength events) - 1] $ \digit -> javaIteration (pure ()) $ do
+            assignedValue <- (GameKeyEvent.createEvent this 0 (jget ((jindex GDGameInputProcessor.dIGITS (digit))).code))
+            jsetIndex events (digit) (assignedValue)
+        jpure (events)
+
+
+enqueueDigit :: Int -> Bool -> IO (Bool)
+enqueueDigit !digit !down = do
+        (PhysicalKey.enqueue ((jindex GDGameInputProcessor.dIGITS (digit))) down)
+
+
+enqueueControl :: Bool -> IO (Bool)
+enqueueControl !down = do
+        (PhysicalKey.enqueue GDGameInputProcessor.cONTROL down)
+
+
+enqueueSpace :: Bool -> IO (Bool)
+enqueueSpace !down = do
+        (PhysicalKey.enqueue GDGameInputProcessor.sPACE down)
+
+
+enqueueReturn :: Bool -> IO (Bool)
+enqueueReturn !down = do
+        (PhysicalKey.enqueue GDGameInputProcessor.rETURN down)
+
+
 -- throws Exception
 process :: (JavaObjectClass this_) => this_ -> AllBinaryLayerManager.AllBinaryLayerManager -> Animation.Animation -> IO (())
 process object_ a1 a2 = jmethod object_ "process" (\() -> (process_impl (javaCast object_ :: GDGameInputProcessor))) () a1 a2
@@ -155,30 +348,50 @@ process_super object_ a1 a2 = (process_impl (javaCast object_ :: GDGameInputProc
 process_impl :: GDGameInputProcessor -> AllBinaryLayerManager.AllBinaryLayerManager -> Animation.Animation -> IO (())
 process_impl this allbinaryLayerManager specialAnimation = do
     javaCatchReturn $ do
-        when ((jtoObject specialAnimation) == (jtoObject (jio (SpecialAnimation.getInstance)))) $ do
+        when (specialAnimation == (jio (SpecialAnimation.getInstance))) $ do
             javaReturn (())
         globals <- (GDSpecialAnimation.getGlobals (((javaCast specialAnimation :: GDSpecialAnimation.GDSpecialAnimation))))
+        Control.Monad.void (GDGameInputProcessor.processLetters this globals allbinaryLayerManager)
+        Control.Monad.void (PhysicalKey.process GDGameInputProcessor.sPACE globals allbinaryLayerManager (jget (this).physicalSpace))
+        Control.Monad.void (PhysicalKey.process GDGameInputProcessor.cONTROL globals allbinaryLayerManager (jget (this).physicalControl))
+        forM_ [0 .. (jlength GDGameInputProcessor.dIGITS) - 1] $ \digit -> javaIteration (pure ()) $ do
+            Control.Monad.void (PhysicalKey.process ((jindex GDGameInputProcessor.dIGITS (digit))) globals allbinaryLayerManager (jindex ((jget (this).digitEvents)) (digit)))
         gameKeyEvent <- newIORef =<< jpure (javaNull)
         size <- (BasicArrayList.size ((jget (this).gameKeyEventList)))
         forM_ [0 .. size - 1] $ \index -> javaIteration (pure ()) $ do
-            jset gameKeyEvent ((javaCast (jio (BasicArrayList.get ((jget (this).gameKeyEventList)) index)) :: GameKeyEvent.GameKeyEvent))
-            Control.Monad.void (GameInputProcessor.processEvent ((jindex ((jget (globals).inputProcessorArray)) ((jio (GameKeyEvent.getKey ((jget gameKeyEvent))))))) allbinaryLayerManager (jget gameKeyEvent))
+            hoisted_N72473 <- (BasicArrayList.get ((jget (this).gameKeyEventList)) index)
+            jset gameKeyEvent ((javaCast hoisted_N72473 :: GameKeyEvent.GameKeyEvent))
+            hoisted_N72542 <- (GameKeyEvent.getKey ((jget gameKeyEvent)))
+            Control.Monad.void (GDInstructionState.key ((jget (globals).instructions)) (hoisted_N72542) True)
+            hoisted_N72598 <- jpure ((jget (globals).inputProcessorArray))
+            hoisted_N72582 <- (GameKeyEvent.getKey ((jget gameKeyEvent)))
+            Control.Monad.void (GameInputProcessor.processEvent ((jindex hoisted_N72598 (hoisted_N72582))) allbinaryLayerManager (jget gameKeyEvent))
         size2 <- (BasicArrayList.size ((jget (this).removalGameKeyEventList)))
         forM_ [0 .. size2 - 1] $ \index -> javaIteration (pure ()) $ do
-            jset gameKeyEvent ((javaCast (jio (BasicArrayList.get ((jget (this).removalGameKeyEventList)) index)) :: GameKeyEvent.GameKeyEvent))
-            Control.Monad.void (GameInputProcessor.processReleasedEvent ((jindex ((jget (globals).inputProcessorArray)) ((jio (GameKeyEvent.getKey ((jget gameKeyEvent))))))) allbinaryLayerManager (jget gameKeyEvent))
+            hoisted_N72781 <- (BasicArrayList.get ((jget (this).removalGameKeyEventList)) index)
+            jset gameKeyEvent ((javaCast hoisted_N72781 :: GameKeyEvent.GameKeyEvent))
+            hoisted_N72850 <- (GameKeyEvent.getKey ((jget gameKeyEvent)))
+            Control.Monad.void (GDInstructionState.key ((jget (globals).instructions)) (hoisted_N72850) False)
+            hoisted_N72906 <- jpure ((jget (globals).inputProcessorArray))
+            hoisted_N72890 <- (GameKeyEvent.getKey ((jget gameKeyEvent)))
+            Control.Monad.void (GameInputProcessor.processReleasedEvent ((jindex hoisted_N72906 (hoisted_N72890))) allbinaryLayerManager (jget gameKeyEvent))
         keyAsInteger <- newIORef =<< jpure (javaNull)
         size3 <- (BasicArrayList.size ((jget (this).keyEventList)))
         when (size3 > 0) $ do
-            jset keyAsInteger ((javaCast (jio (BasicArrayList.get ((jget (this).keyEventList)) 0)) :: Int))
+            hoisted_N73133 <- (BasicArrayList.get ((jget (this).keyEventList)) 0)
+            jset keyAsInteger ((javaCast hoisted_N73133 :: Int))
             Control.Monad.void (GameInputProcessor.process ((jindex ((jget (globals).anyKeyProcessorArray)) (0))) allbinaryLayerManager (jget keyAsInteger))
         forM_ [0 .. size3 - 1] $ \index -> javaIteration (pure ()) $ do
-            jset keyAsInteger ((javaCast (jio (BasicArrayList.get ((jget (this).keyEventList)) index)) :: Int))
-            Control.Monad.void (GameInputProcessor.process ((jindex ((jget (globals).unmappedInputProcessorArray)) ((jget keyAsInteger)))) allbinaryLayerManager (jget keyAsInteger))
+            hoisted_N73254 <- (BasicArrayList.get ((jget (this).keyEventList)) index)
+            jset keyAsInteger ((javaCast hoisted_N73254 :: Int))
+            hoisted_N73324 <- jpure ((jget (globals).unmappedInputProcessorArray))
+            Control.Monad.void (GameInputProcessor.process ((jindex hoisted_N73324 ((jget keyAsInteger)))) allbinaryLayerManager (jget keyAsInteger))
         size4 <- (BasicArrayList.size ((jget (this).removalKeyEventList)))
         forM_ [0 .. size4 - 1] $ \index -> javaIteration (pure ()) $ do
-            jset keyAsInteger ((javaCast (jio (BasicArrayList.get ((jget (this).removalKeyEventList)) index)) :: Int))
-            Control.Monad.void (GameInputProcessor.processReleased ((jindex ((jget (globals).unmappedInputProcessorArray)) ((jget keyAsInteger)))) allbinaryLayerManager (jget keyAsInteger))
+            hoisted_N73511 <- (BasicArrayList.get ((jget (this).removalKeyEventList)) index)
+            jset keyAsInteger ((javaCast hoisted_N73511 :: Int))
+            hoisted_N73581 <- jpure ((jget (globals).unmappedInputProcessorArray))
+            Control.Monad.void (GameInputProcessor.processReleased ((jindex hoisted_N73581 ((jget keyAsInteger)))) allbinaryLayerManager (jget keyAsInteger))
         Control.Monad.void (GDGameInputProcessor.processInput this allbinaryLayerManager)
     pure ()
 
@@ -221,4 +434,5 @@ getGameKeyEventList_impl :: GDGameInputProcessor -> IO (BasicArrayList.BasicArra
 getGameKeyEventList_impl this = do
         jpure ((jget (this).gameKeyEventList))
 
+-- Java nested class PhysicalKey: move it to its own module PhysicalKey
 

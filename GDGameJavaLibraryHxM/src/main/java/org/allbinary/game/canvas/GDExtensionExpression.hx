@@ -85,7 +85,7 @@ using jre.lang.JavaStringMethods;
         final layers : ArrayList<GDGameLayer> = new ArrayList();
         frame.context = picks;
         frame.collect(params[0], layers);
-        for (i in 0...layers.size()) {
+        for (i in 0...Std.int(layers.size())) {
             final layer : GDGameLayer = layers.get(i);
             if (index >= 0 && i != index) {
                 continue;
@@ -143,7 +143,7 @@ using jre.lang.JavaStringMethods;
     public function initializeBehavior(layers : BasicArrayList, behavior : String, defaults : haxe.ds.Vector<haxe.ds.Vector<String>>) : Void {
         final variables : GDInstructionVariables = GDSceneGlobals.current().instructions.variables;
         final initialized : String = "__behavior." + behavior + ".__initialized";
-        for (i in 0...layers.size()) {
+        for (i in 0...Std.int(layers.size())) {
             final layer : GDGameLayer = (cast layers.get(i) : GDGameLayer);
             if (variables.has(layer.gdObject, initialized)) {
                 continue;
@@ -155,7 +155,7 @@ using jre.lang.JavaStringMethods;
     }
 
     public function stepBehavior(layers : BasicArrayList, behavior : String, defaults : haxe.ds.Vector<haxe.ds.Vector<String>>) : Void {
-        for (i in 0...layers.size()) {
+        for (i in 0...Std.int(layers.size())) {
             final layer : GDGameLayer = (cast layers.get(i) : GDGameLayer);
             if (!GDSceneGlobals.current().instructions.enabled(layer, behavior)) {
                 continue;

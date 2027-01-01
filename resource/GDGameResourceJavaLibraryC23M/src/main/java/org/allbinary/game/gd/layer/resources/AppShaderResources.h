@@ -37,10 +37,13 @@ struct AppShaderResources {
     const char** VERTEX_ARRAY;
     const char** FRAGMENT_ARRAY;
 };
+extern const JavaRefs AppShaderResources_refs;
 
 
 AppShaderResources* AppShaderResources_new(void);
 void AppShaderResources_init(AppShaderResources* this);
+#define AppShaderResources_new0 AppShaderResources_new
+#define AppShaderResources_init0 AppShaderResources_init
 
 AppShaderResources* AppShaderResources_getInstance(void);
 

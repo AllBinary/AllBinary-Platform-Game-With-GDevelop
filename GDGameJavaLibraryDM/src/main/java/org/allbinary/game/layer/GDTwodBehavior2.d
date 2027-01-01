@@ -23,7 +23,7 @@ class GDTwodBehavior2 : org_allbinary_game_layer_GDTwodBehavior.GDTwodBehavior
 {
     alias GDTwodBehavior = org_allbinary_game_layer_GDTwodBehavior.GDTwodBehavior;
     alias GDAnimationBehaviorBase = org_allbinary_game_layer_GDAnimationBehaviorBase.GDAnimationBehaviorBase;
-    private float rotationRemainder = 0;
+    private float rotationRemainder = 0; alias rotationRemainder_jfield = rotationRemainder;
     
 
     this(GDAnimationBehaviorBase animationBehavior)

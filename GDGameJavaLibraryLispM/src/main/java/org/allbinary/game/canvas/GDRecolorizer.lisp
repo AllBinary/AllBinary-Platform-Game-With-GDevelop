@@ -212,7 +212,7 @@
   (declare (ignorable _frames _source _image _width _height _pixels _mapped))
     (block jreturn
         (setf _frames (aref (JR.lexicalField this 'f_sources) (max 0 (min _animation (JR.i32 (- (length (JR.lexicalField this 'f_sources)) 1))))))
-        (setf _source (aref _frames (floorMod _frame (length _frames))))
+        (setf _source (aref _frames (JR.floorMod _frame (length _frames))))
         (if (not (jm_containsKey_1 (JR.lexicalField this 'f_rendered) _source))
             (progn
             (setf _image (jm_getSource_0 _source))

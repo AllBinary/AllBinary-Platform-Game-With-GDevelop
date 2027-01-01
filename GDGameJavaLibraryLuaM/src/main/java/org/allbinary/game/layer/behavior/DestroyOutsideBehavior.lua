@@ -32,7 +32,7 @@ end
 local Graphics = java_lazy("javax.microedition.lcdui.Graphics")
 local GDGameLayer = java_lazy("org.allbinary.game.layer.GDGameLayer")
 local GDObject = java_lazy("org.allbinary.game.layout.GDObject")
-local GameTickDisplayInfoSingleton = java_lazy("org.allbinary.graphics.displayable.GameTickDisplayInfoSingleton")
+local GDUtil = java_lazy("org.allbinary.game.layout.GDUtil")
 local BasicArrayList = java_lazy("org.allbinary.util.BasicArrayList")
 local GDBehavior = require("org.allbinary.game.layer.behavior.GDBehavior")
 
@@ -143,14 +143,34 @@ local function java_overload(class, name, count, test, signature)
     class[name .. "__jdispatcher"] = dispatcher
 end
 
+local java_fmod = math.fmod
+local function java_div_zero()
+    error(require("java.lang.ArithmeticException").new("/ by zero"), 0)
+end
+
 local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
+    if b == 0 then java_div_zero() end
+    local q = a // b
+    if q < 0 and q * b ~= a then q = q + 1 end
+    if q == 0x80000000 then return -0x80000000 end
+    return q | 0
+end
+
+local function java_ldiv(a, b)
+    if b == 0 then java_div_zero() end
+    local q = a // b
+    if q < 0 and q * b ~= a then q = q + 1 end
+    return q | 0
+end
+
+local function java_irem(a, b)
+    if b == 0 then java_div_zero() end
+    return java_fmod(a, b)
 end
 
 local function java_div(a, b)
     if math.type(a) == "integer" and math.type(b) == "integer" then
+        if b == 0 then java_div_zero() end
         local q = a // b
         if q < 0 and q * b ~= a then q = q + 1 end
         return q
@@ -158,15 +178,40 @@ local function java_div(a, b)
     return a / b
 end
 
+local function java_rem(a, b)
+    if b == 0 and math.type(a) == "integer" and math.type(b) == "integer" then java_div_zero() end
+    return java_fmod(a, b)
+end
+
+local function java_lsar(a, n)
+    n = n & 63
+    if n == 63 then if a < 0 then return -1 end return 0 end
+    return a // (1 << n)
+end
+
 local function java_int(value)
+    if math.type(value) == "integer" then return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000 end
     -- a char (1 character string) whose type the converter did not know: (byte) name.charAt(i)
     if type(value) == "string" then
         local ok, code = pcall(utf8.codepoint, value)
         if ok and code ~= nil then return code end
         return string.byte(value) or 0
     end
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
+    if value ~= value then return 0 end
+    if value >= 2147483647 then return 2147483647 end
+    if value <= -2147483648 then return -2147483648 end
+    if value < 0 then return (-((-value) // 1)) | 0 end
+    return (value // 1) | 0
+end
+
+local function java_long(value)
+    if math.type(value) == "integer" then return value end
+    if type(value) == "string" then return java_int(value) end
+    if value ~= value then return 0 end
+    if value >= 9.2233720368547758e18 then return math.maxinteger end
+    if value <= -9.2233720368547758e18 then return math.mininteger end
+    if value < 0 then return (-((-value) // 1)) | 0 end
+    return (value // 1) | 0
 end
 
 -- class table DestroyOutsideBehavior is declared before the requires
@@ -176,7 +221,7 @@ DestroyOutsideBehavior.javaClassName = "org.allbinary.game.layer.behavior.Destro
 setmetatable(DestroyOutsideBehavior, {__index = GDBehavior})
 
 function DestroyOutsideBehavior:_init_fields()
-    self.gameTickDisplayInfoSingleton_pDestroyOutsideBehavior = GameTickDisplayInfoSingleton.getInstance()
+    self.gdUtil_pDestroyOutsideBehavior = GDUtil.getInstance()
 end
 
 function DestroyOutsideBehavior._jinit(self)
@@ -190,37 +235,58 @@ function DestroyOutsideBehavior.new()
 end
 
 
-function DestroyOutsideBehavior:process(gameLayerList, index, graphics)
+function DestroyOutsideBehavior:process_j3(gameLayerList, index, graphics)
+        return self:process(gameLayerList, index, graphics, 0)
+end
+
+
+function DestroyOutsideBehavior:process_j4(gameLayerList, index, graphics, border)
+        border = border + 0.0
+        return self:process(gameLayerList, index, graphics, border, self:SceneWindowWidth(), self:SceneWindowHeight())
+end
+
+
+function DestroyOutsideBehavior:process_j6(gameLayerList, index, graphics, border, sceneWidth, sceneHeight)
+        border = border + 0.0
         local gameLayer = gameLayerList:get(index)
         local gdObject = gameLayer.gdObject
         if rawequal(gdObject, nil) then
             return false
         end
-        if gdObject.xP > self:SceneWindowWidth() + gdObject:Width(graphics) then
+        if (gdObject.xP + 0.0) > ((((sceneWidth + gdObject:Width(graphics)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000) + 0.0) + border then
             return true
         end
-        if gdObject.yP > self:SceneWindowHeight() + gdObject:Width(graphics) then
+        if (gdObject.yP + 0.0) > ((((sceneHeight + gdObject:Height(graphics)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000) + 0.0) + border then
             return true
         end
-        if gdObject.yP < -(gdObject:Width(graphics)) then
+        if ((((gdObject.yP + gdObject:Height(graphics)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000) + 0.0) < -(border) then
             return true
         end
-        if gdObject.xP < -(gdObject:Height(graphics)) then
+        if ((((gdObject.xP + gdObject:Width(graphics)) + 0x80000000 & 0xFFFFFFFF) - 0x80000000) + 0.0) < -(border) then
             return true
         end
         return false
 end
-java_overload(DestroyOutsideBehavior, "process", 3, function(java_a1, java_a2, java_a3) return true and (java_a1 == nil or java_is(java_a1, "BasicArrayList")) and type(java_a2) == "number" and (java_a3 == nil or java_is(java_a3, "Graphics")) end, "ClassOrInterfaceType:BasicArrayList,INT:,ClassOrInterfaceType:Graphics")
+function DestroyOutsideBehavior:process(...)
+    local count = select("#", ...)
+    if count == 3 then return self:process_j3(...) end
+    if count == 4 then return self:process_j4(...) end
+    if count == 6 then return self:process_j6(...) end
+    local parent = getmetatable(DestroyOutsideBehavior).__index
+    if parent.process then return parent.process(self, ...) end
+    error("No method process takes " .. count .. " arguments")
+end
+DestroyOutsideBehavior.process__jdispatcher = DestroyOutsideBehavior.process
 
 
 function DestroyOutsideBehavior:SceneWindowWidth()
-        return self.gameTickDisplayInfoSingleton_pDestroyOutsideBehavior:getLastWidth()
+        return self.gdUtil_pDestroyOutsideBehavior:SceneWindowWidth()
 end
 java_overload(DestroyOutsideBehavior, "SceneWindowWidth", 0, nil, "")
 
 
 function DestroyOutsideBehavior:SceneWindowHeight()
-        return self.gameTickDisplayInfoSingleton_pDestroyOutsideBehavior:getLastHeight()
+        return self.gdUtil_pDestroyOutsideBehavior:SceneWindowHeight()
 end
 java_overload(DestroyOutsideBehavior, "SceneWindowHeight", 0, nil, "")
 

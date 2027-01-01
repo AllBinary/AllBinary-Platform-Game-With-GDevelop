@@ -49,6 +49,7 @@ struct StartRunnable {
     DemoGameMidlet* demoGameMidlet;
     DemoGameMidletEvent* startDemoGameMidletEvent;
 };
+extern const JavaRefs StartRunnable_refs;
 
 
 StartRunnable* StartRunnable_new(DemoGameMidlet* demoGameMidlet);

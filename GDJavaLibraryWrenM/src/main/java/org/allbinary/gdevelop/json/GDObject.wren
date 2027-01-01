@@ -59,7 +59,7 @@ class GDObject is JObject {
         } else {
             _tags = StringUtil.getInstance().EMPTY_STRING
         }
-        var variableJSONArray = jsonObject.getJSONArray(gdProjectStrings.VARIABLES)
+        var variableJSONArray = (jsonObject.has(gdProjectStrings.VARIABLES) ? jsonObject.getJSONArray(gdProjectStrings.VARIABLES) : JSONArray.new())
         var size = JR.length(variableJSONArray)
         if (true) {
             var index = 0
@@ -89,7 +89,7 @@ class GDObject is JObject {
                 }
             }
         }
-        var behaviorsJSONArray = jsonObject.getJSONArray(gdProjectStrings.BEHAVIORS)
+        var behaviorsJSONArray = (jsonObject.has(gdProjectStrings.BEHAVIORS) ? jsonObject.getJSONArray(gdProjectStrings.BEHAVIORS) : JSONArray.new())
         size = JR.length(behaviorsJSONArray)
         if (true) {
             var index = 0
@@ -108,6 +108,7 @@ class GDObject is JObject {
 
 import "../../../../org/allbinary/logic/string/StringUtil" for StringUtil
 import "../../../../org/allbinary/util/BasicArrayListD" for BasicArrayListD
+import "../../../../org/json/JSONArray" for JSONArray
 import "./GDProjectStrings" for GDProjectStrings
 import "./GDVariable" for GDVariable
 import "./GDEffect" for GDEffect

@@ -13,99 +13,6 @@
         
         #include "org/allbinary/game/layer/waypoint/GDWaypointBehavior2.h"
         
-#include <org/allbinary/game/canvas/GDGamePhase1Canvas.h>
-#include <org/allbinary/game/canvas/GDGameTitleCanvas.h>
-#include <org/allbinary/game/layer/GDGameLayer.h>
-#include <org/allbinary/game/layer/pickup/PickupLayer.h>
-#include <org/allbinary/game/layer/weapon/WeaponLayer.h>
-#include <org/allbinary/graphics/form/CommandCurrentSelectionForm.h>
-#include <org/allbinary/game/displayable/canvas/NullGameCanvas.h>
-#include <org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h>
-#include <org/allbinary/game/displayable/canvas/DemoCanvas.h>
-#include <org/allbinary/game/displayable/canvas/StartCanvas.h>
-#include <org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h>
-#include <org/allbinary/graphics/form/ScrollSelectionForm.h>
-#include <org/allbinary/animation/compound/AutoCompoundRotationAnimation.h>
-#include <org/allbinary/animation/compound/CompoundRotationAnimation.h>
-#include <org/allbinary/animation/compound/SimultaneousCompoundRotationAnimation.h>
-#include <org/allbinary/animation/image/ImageSegmentAnimation.h>
-#include <org/allbinary/animation/image/sprite/HackRotationSpriteIndexedAnimation.h>
-#include <org/allbinary/animation/special/TitleAnimation.h>
-#include <org/allbinary/animation/VectorBaseRotationAnimation.h>
-#include <org/allbinary/game/ag/ai/sequence/SequenceAI.h>
-#include <org/allbinary/game/layer/CollidableCompositeLayer.h>
-#include <org/allbinary/game/layer/GDGameLayerManager.h>
-#include <org/allbinary/game/view/StaticTileLayerIntoPositionViewPosition.h>
-#include <org/allbinary/game/view/TileLayerPositionIntoViewPosition.h>
-#include <org/allbinary/view/StaticViewPosition.h>
-#include <org/allbinary/animation/caption/CaptionAnimationHelper.h>
-#include <org/allbinary/animation/caption/CaptionIndexedAnimation.h>
-#include <org/allbinary/animation/compound/CompoundIndexedAnimation.h>
-#include <org/allbinary/animation/compound/ScrollBarAnimation.h>
-#include <org/allbinary/animation/compound/SimultaneousCompoundIndexedAnimation.h>
-#include <org/allbinary/animation/compound/SliderAnimation.h>
-#include <org/allbinary/animation/image/ImageAnimation.h>
-#include <org/allbinary/animation/image/ImageArrayAnimation.h>
-#include <org/allbinary/animation/image/sprite/SpriteIndexedAnimation.h>
-#include <org/allbinary/animation/image/TweenedImageAnimation.h>
-#include <org/allbinary/animation/RotationAnimation.h>
-#include <org/allbinary/animation/VectorAnimation.h>
-#include <org/allbinary/canvas/GameStatisticsFactory.h>
-#include <org/allbinary/game/ag/ai/DiveAndDirectionalTrackingAI.h>
-#include <org/allbinary/game/ag/layer/hud/basic/PlayerGameNotificationHud.h>
-#include <org/allbinary/game/combat/damage/AnimationDamageFloaters.h>
-#include <org/allbinary/game/combat/damage/PtsDamageFloaters.h>
-#include <org/allbinary/game/input/PlayerInput.h>
-#include <org/allbinary/game/layer/waypoint/GDWaypointBehavior2.h>
-#include <org/allbinary/logic/util/cache/KeylessBasicArrayListCache.h>
-#include <org/allbinary/util/ImmutableBasicArrayList.h>
-#include <org/allbinary/view/ViewPosition.h>
-#include <org/allbinary/android/input/motion/event/AnalogControllerConfigurationEventHandler.h>
-#include <org/allbinary/game/ag/ai/LastKeyAIVisitor.h>
-#include <org/allbinary/game/ag/ai/ThrustAIVisitor.h>
-#include <org/allbinary/game/combat/destroy/DestroyableSimpleBehavior.h>
-#include <org/allbinary/game/combat/destroy/event/DestroyedEventHandler.h>
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/game/input/CompleteMotionGestureInputEventHandler.h>
-#include <org/allbinary/game/input/event/DownGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/DownKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/PressGameKeyEventHandler.h>
-#include <org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/UpKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/GameKey.h>
-#include <org/allbinary/game/input/J2MEGameKey.h>
-#include <org/allbinary/game/input/PCGameKey.h>
-#include <org/allbinary/game/layer/waypoint/GDWaypointBehavior.h>
-#include <org/allbinary/game/score/RecordStoreHighScores.h>
-#include <org/allbinary/game/terrain/TerrainEventHandler.h>
-#include <org/allbinary/graphics/CustomGPoint.h>
-#include <org/allbinary/graphics/form/item/LimitCommandsVisitor.h>
-#include <org/allbinary/graphics/form/item/validation/AllCommandsVisitor.h>
-#include <org/allbinary/graphics/form/item/validation/TextItemNumberVisitor.h>
-#include <org/allbinary/graphics/form/item/validation/TextItemUserIdentifierVisitor.h>
-#include <org/allbinary/graphics/form/item/validation/TextItemVisitor.h>
-#include <org/allbinary/input/motion/button/BasicNeededTouchButtonsBuilder.h>
-#include <org/allbinary/input/motion/button/BasicTouchButtonsBuilder.h>
-#include <org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingletonDebug.h>
-#include <org/allbinary/input/motion/button/GDGameMultiTouchButtonsBuilder.h>
-#include <org/allbinary/input/motion/button/GDGameNeededMultiTouchButtonsBuilder.h>
-#include <org/allbinary/input/motion/button/GDGameNeededWithSensorTouchButtonsBuilder.h>
-#include <org/allbinary/input/motion/button/GDGameWithSensorTouchButtonsBuilder.h>
-#include <org/allbinary/input/motion/button/NoButtonsBuilder.h>
-#include <org/allbinary/layer/AllBinaryLayer.h>
-#include <org/allbinary/layer/AllBinaryLayerManager.h>
-#include <org/allbinary/layer/event/LayerManagerEventHandler.h>
-#include <org/allbinary/layer/LayerManagerLogging.h>
-#include <org/allbinary/layer/relationship/RelativeLayerRelationship.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
-#include <org/allbinary/media/graphics/geography/map/BasicGeographicMap.h>
-#include <org/allbinary/media/graphics/geography/map/drop/AnyRandomDropCellPositionGenerator.h>
-#include <org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEventHandler.h>
-#include <org/allbinary/thread/NullABRunnable.h>
-#include <org/allbinary/thread/PathFindingThreadPool.h>
-#include <org/allbinary/time/NoTimeDelayHelper.h>
-#include <org/allbinary/view/event/ViewPositionEventHandler.h>
-#include <org/microemu/util/RecordStoreImpl.h>
 
             #include <cstdint>
             #include <memory>
@@ -238,37 +145,47 @@
 //#include "org/allbinary/game/layer/waypoint/BuildingSteeringVisitor.h"
 
 
-GDWaypointBehavior2::GDWaypointBehavior2(PathFindingLayerInterface* ownerAdvancedRTSGameLayer, CollidableDestroyableDamageableLayer* fakeWaypoint) : GDWaypointBehavior(ownerAdvancedRTSGameLayer, fakeWaypoint), unitWaypointStrings(UnitWaypointStrings::getInstance()), layerDistanceUtil(LayerDistanceUtil::getInstance()), pathFindingThreadPool(PathFindingThreadPool::getInstance()), nextUnvisitedPathGeographicMapCellPositionP(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION), afterNextUnvisitedPathGeographicMapCellPosition(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION), targetWithoutCachedPathLayerInterface(CollidableDestroyableDamageableLayer::getNullInstance()), buildingSteeringVisitor(javaConstructInner([&]() { return new BuildingSteeringVisitor(); }, this)){
+GDWaypointBehavior2::GDWaypointBehavior2(JavaBlank javaBlank) : GDWaypointBehavior(javaBlank) {
+            (void) javaBlank;
+        }
 
-                        //super/this constructor call is in the constructor initializer list.
-                        
+        
+GDWaypointBehavior2::GDWaypointBehavior2(PathFindingLayerInterface* ownerAdvancedRTSGameLayer, CollidableDestroyableDamageableLayer* fakeWaypoint) : GDWaypointBehavior2(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct(ownerAdvancedRTSGameLayer, fakeWaypoint));
+        }
+        
+auto GDWaypointBehavior2::javaConstruct(PathFindingLayerInterface* ownerAdvancedRTSGameLayer, CollidableDestroyableDamageableLayer* fakeWaypoint) -> void
+            {
+        (JavaTemps(), JavaSuper<GDWaypointBehavior>{this, ownerAdvancedRTSGameLayer, fakeWaypoint});
+        (JavaTemps(), this->javaFields());
+
 
                             //For kotlin this is before the body of the constructor.
                     
-this->progressTimeDelayHelper= new TimeDelayHelper(5000);
+(JavaTemps(), this->progressTimeDelayHelper= javaFresh(JavaNew<TimeDelayHelper>(5000).get()));
     
-this->wanderPathsList= new BasicArrayListD();
+(JavaTemps(), this->wanderPathsList= javaFresh(JavaNew<BasicArrayListD>().get()));
     
-this->waypointPathRunnable= new WaypointPathRunnable();
+(JavaTemps(), this->waypointPathRunnable= javaFresh(JavaNew<WaypointPathRunnable>().get()));
     
 }
 
 
     auto GDWaypointBehavior2::initRange(int32_t weaponRange) -> void{
-GDWaypointBehavior::initRange(weaponRange);
+(JavaTemps(), GDWaypointBehavior::initRange(weaponRange));
     
 this->closeRange= weaponRange;
     
 this->sensorRange= weaponRange *4;
     
-this->associatedAdvancedRTSGameLayer->getWaypoint2LogHelper()->initRange(this->associatedAdvancedRTSGameLayer, this->closeRange, this->sensorRange);
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->associatedAdvancedRTSGameLayer)->getWaypoint2LogHelper()))->initRange(javaRaw(this->associatedAdvancedRTSGameLayer), javaRaw(this->closeRange), javaRaw(this->sensorRange)));
     
 }
 
 
     auto GDWaypointBehavior2::isRunning() -> bool{
 
-                        if(this->waypointPathRunnable->isRunning())
+                        if((JavaTemps(), javaHere(this->waypointPathRunnable)->isRunning()))
                         
                                     {
                                     
@@ -313,29 +230,29 @@ this->associatedAdvancedRTSGameLayer->getWaypoint2LogHelper()->initRange(this->a
                                     }
                                 
 
-                        if((dynamic_cast<const void*>(this->currentTargetLayerInterfaceP) != dynamic_cast<const void*>(CollidableDestroyableDamageableLayer::getNullInstance())) && this->getCurrentGeographicMapCellHistory()->getTotalVisited() > this->getCurrentGeographicMapCellHistory()->getTotalNotVisited())
+                        if((JavaTemps(), (dynamic_cast<const void*>(javaRaw(this->currentTargetLayerInterfaceP)) != dynamic_cast<const void*>(JavaTemps().keep(CollidableDestroyableDamageableLayer::getNullInstance()))) && javaHere(JavaTemps().keep(this->getCurrentGeographicMapCellHistory()))->getTotalVisited() > javaHere(JavaTemps().keep(this->getCurrentGeographicMapCellHistory()))->getTotalNotVisited()))
                         
                                     {
-                                    this->updatePathOnTargetMove(this->unitWaypointStrings->VISITED_MOST_OF_THE_PATH);
+                                    (JavaTemps(), this->updatePathOnTargetMove(JavaTemps().keep(javaHere(this->unitWaypointStrings)->VISITED_MOST_OF_THE_PATH)));
     
 
                                     }
                                 
 
-                        if(this->waypointPathRunnable->isRunning())
+                        if((JavaTemps(), javaHere(this->waypointPathRunnable)->isRunning()))
                         
                                     {
                                     
                         if(this->waypointPathsListP != GDWaypointBehavior2::runningWaypointPathList)
                         
                                     {
-                                    this->waypointPathRunnable->setRunning(false);
+                                    (JavaTemps(), javaHere(this->waypointPathRunnable)->setRunning(false));
     
 
                         if(this->waitingOnTargetPath)
                         
                                     {
-                                    this->setTargetPath();
+                                    (JavaTemps(), this->setTargetPath());
     
 
                                     }
@@ -344,17 +261,13 @@ this->associatedAdvancedRTSGameLayer->getWaypoint2LogHelper()->initRange(this->a
                         if(this->waitingOnWaypointPath)
                         
                                     {
-                                    this->setWaypointPath(this->waypointPathRunnable->getTargetLayer());
+                                    (JavaTemps(), this->setWaypointPath(JavaTemps().keep(javaHere(this->waypointPathRunnable)->getTargetLayer())));
     
 
                                     }
                                 
                         else {
-                            
-
-
-                            throw Exception("Should not happen");
-                    
+                            throw (JavaTemps(), Exception("Should not happen"));
 
                         }
                             
@@ -362,7 +275,7 @@ this->associatedAdvancedRTSGameLayer->getWaypoint2LogHelper()->initRange(this->a
                                     }
                                 
                         else {
-                            this->updatePathOnTargetMove(this->unitWaypointStrings->RETURNING_AS_WAYPOINT_PATH_LIST);
+                            (JavaTemps(), this->updatePathOnTargetMove(JavaTemps().keep(javaHere(this->unitWaypointStrings)->RETURNING_AS_WAYPOINT_PATH_LIST)));
     
 
 
@@ -377,33 +290,13 @@ this->associatedAdvancedRTSGameLayer->getWaypoint2LogHelper()->initRange(this->a
 
                                     }
                                 
-this->processTargetList();
+(JavaTemps(), this->processTargetList());
     
 
-                        if(!this->waypointPathRunnable->isRunning())
+                        if((JavaTemps(), !javaHere(this->waypointPathRunnable)->isRunning()))
                         
                                     {
-                                    this->processWaypoint();
-    
-
-                                    }
-                                
-                        else {
-                            
-
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        
-                        
-                        return ;
-
-                        }
-                            
-
-                        if(!this->waypointPathRunnable->isRunning())
-                        
-                                    {
-                                    this->processTargeting();
+                                    (JavaTemps(), this->processWaypoint());
     
 
                                     }
@@ -420,10 +313,30 @@ this->processTargetList();
                         }
                             
 
-                        if(!this->waypointPathRunnable->isRunning())
+                        if((JavaTemps(), !javaHere(this->waypointPathRunnable)->isRunning()))
                         
                                     {
-                                    this->teleportIfNoProgress();
+                                    (JavaTemps(), this->processTargeting());
+    
+
+                                    }
+                                
+                        else {
+                            
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return ;
+
+                        }
+                            
+
+                        if((JavaTemps(), !javaHere(this->waypointPathRunnable)->isRunning()))
+                        
+                                    {
+                                    (JavaTemps(), this->teleportIfNoProgress());
     
 
                                     }
@@ -446,19 +359,19 @@ this->processTargetList();
             
     auto GDWaypointBehavior2::onEnemyMovement(PathFindingLayerInterface* layerInterface) -> void{
 
-    int32_t anotherTargetDistance = this->layerDistanceUtil->getDistance(dynamic_cast<CollidableDestroyableDamageableLayer*>(this->associatedAdvancedRTSGameLayer), dynamic_cast<CollidableDestroyableDamageableLayer*>(layerInterface));;
+    int32_t anotherTargetDistance = (JavaTemps(), javaHere(this->layerDistanceUtil)->getDistance(JavaTemps().keep(javaCast<CollidableDestroyableDamageableLayer*>(javaRaw(this->associatedAdvancedRTSGameLayer))), JavaTemps().keep(javaCast<CollidableDestroyableDamageableLayer*>(javaRaw(layerInterface)))));;
     
 
                         if(layerInterface == this->currentTargetLayerInterfaceP)
                         
                                     {
-                                    this->setCurrentTargetDistance(anotherTargetDistance);
+                                    (JavaTemps(), this->setCurrentTargetDistance(anotherTargetDistance));
     
 
                                     }
                                 
                         else {
-                            this->processPossibleTarget(layerInterface, anotherTargetDistance);
+                            (JavaTemps(), this->processPossibleTarget(javaRaw(layerInterface), anotherTargetDistance));
     
 
                         }
@@ -470,31 +383,31 @@ this->processTargetList();
             
     auto GDWaypointBehavior2::processPossibleTarget(PathFindingLayerInterface* layerInterface, int32_t anotherTargetDistance) -> void{
 
-    bool isShorterThanCurrentTargetDistance = this->getCurrentTargetDistance() > anotherTargetDistance;;
+    bool isShorterThanCurrentTargetDistance = (JavaTemps(), this->getCurrentTargetDistance() > anotherTargetDistance);;
     
 
-    bool isCurrentTargetDestroyed = (dynamic_cast<const void*>(this->currentTargetLayerInterfaceP) != dynamic_cast<const void*>(CollidableDestroyableDamageableLayer::getNullInstance())) && ([](auto* receiver, auto&&... values) -> decltype(receiver->isDestroyed(values...)) { if (auto* widget = dynamic_cast<GDGameLayer*>(receiver)) return widget->GDGameLayer::isDestroyed(values...); if (auto* widget = dynamic_cast<PickupLayer*>(receiver)) return widget->PickupLayer::isDestroyed(values...); if (auto* widget = dynamic_cast<WeaponLayer*>(receiver)) return widget->WeaponLayer::isDestroyed(values...); return receiver->isDestroyed(values...); }(this->currentTargetLayerInterfaceP));;
+    bool isCurrentTargetDestroyed = (JavaTemps(), (dynamic_cast<const void*>(javaRaw(this->currentTargetLayerInterfaceP)) != dynamic_cast<const void*>(JavaTemps().keep(CollidableDestroyableDamageableLayer::getNullInstance()))) && javaHere(this->currentTargetLayerInterfaceP)->isDestroyed());;
     
-this->associatedAdvancedRTSGameLayer->getWaypoint2LogHelper()->processPossibleTarget(this->associatedAdvancedRTSGameLayer, this, layerInterface, anotherTargetDistance, isShorterThanCurrentTargetDistance, isCurrentTargetDestroyed);
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->associatedAdvancedRTSGameLayer)->getWaypoint2LogHelper()))->processPossibleTarget(javaRaw(this->associatedAdvancedRTSGameLayer), this, javaRaw(layerInterface), anotherTargetDistance, isShorterThanCurrentTargetDistance, isCurrentTargetDestroyed));
     
 
-                        if(this->isWaypointListEmptyOrOnlyTargets() && this->isInSensorRange(dynamic_cast<CollidableDestroyableDamageableLayer*>(layerInterface), anotherTargetDistance) && (isShorterThanCurrentTargetDistance || isCurrentTargetDestroyed))
+                        if((JavaTemps(), this->isWaypointListEmptyOrOnlyTargets() && this->isInSensorRange(JavaTemps().keep(javaCast<CollidableDestroyableDamageableLayer*>(javaRaw(layerInterface))), anotherTargetDistance) && (isShorterThanCurrentTargetDistance || isCurrentTargetDestroyed)))
                         
                                     {
-                                    this->associatedAdvancedRTSGameLayer->getWaypoint2LogHelper()->processSetTarget(this->associatedAdvancedRTSGameLayer, this, layerInterface, anotherTargetDistance);
+                                    (JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->associatedAdvancedRTSGameLayer)->getWaypoint2LogHelper()))->processSetTarget(javaRaw(this->associatedAdvancedRTSGameLayer), this, javaRaw(layerInterface), anotherTargetDistance));
     
-this->setTargetWithDistance(layerInterface, anotherTargetDistance);
+(JavaTemps(), this->setTargetWithDistance(javaRaw(layerInterface), anotherTargetDistance));
     
 
                                     }
                                 
                              else 
-                        if(this->isCloseRange(dynamic_cast<CollidableDestroyableDamageableLayer*>(layerInterface), anotherTargetDistance) && (isShorterThanCurrentTargetDistance || isCurrentTargetDestroyed))
+                        if((JavaTemps(), this->isCloseRange(JavaTemps().keep(javaCast<CollidableDestroyableDamageableLayer*>(javaRaw(layerInterface))), anotherTargetDistance) && (isShorterThanCurrentTargetDistance || isCurrentTargetDestroyed)))
                         
                                     {
-                                    this->associatedAdvancedRTSGameLayer->getWaypoint2LogHelper()->processPossibleTargetCloser(this->associatedAdvancedRTSGameLayer, this, layerInterface, anotherTargetDistance);
+                                    (JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->associatedAdvancedRTSGameLayer)->getWaypoint2LogHelper()))->processPossibleTargetCloser(javaRaw(this->associatedAdvancedRTSGameLayer), this, javaRaw(layerInterface), anotherTargetDistance));
     
-this->setTargetWithDistance(layerInterface, anotherTargetDistance);
+(JavaTemps(), this->setTargetWithDistance(javaRaw(layerInterface), anotherTargetDistance));
     
 
                                     }
@@ -506,26 +419,26 @@ this->setTargetWithDistance(layerInterface, anotherTargetDistance);
             
     auto GDWaypointBehavior2::teleportIfNoProgress() -> void{
 
-                        if(this->isTrackingWaypoint())
+                        if((JavaTemps(), this->isTrackingWaypoint()))
                         
                                     {
                                     
-                        if(([](auto* receiver, auto&&... values) -> decltype(receiver->isTimeTNT(values...)) { if (auto* widget = dynamic_cast<NoTimeDelayHelper*>(receiver)) return widget->NoTimeDelayHelper::isTimeTNT(values...); return receiver->isTimeTNT(values...); }(this->progressTimeDelayHelper)) && this->nextUnvisitedPathGeographicMapCellPositionP != SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)
+                        if((JavaTemps(), javaHere(this->progressTimeDelayHelper)->isTimeTNT() && this->nextUnvisitedPathGeographicMapCellPositionP != SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION))
                         
                                     {
-                                    this->associatedAdvancedRTSGameLayer->teleportTo(this->nextUnvisitedPathGeographicMapCellPositionP);
+                                    (JavaTemps(), javaHere(this->associatedAdvancedRTSGameLayer)->teleportTo(javaRaw(this->nextUnvisitedPathGeographicMapCellPositionP)));
     
 
                                     }
                                 
 
-                        if(([](auto* receiver, auto&&... values) -> decltype(receiver->isTimeTNT(values...)) { if (auto* widget = dynamic_cast<NoTimeDelayHelper*>(receiver)) return widget->NoTimeDelayHelper::isTimeTNT(values...); return receiver->isTimeTNT(values...); }(this->getCompleteTimeDelayHelper())))
+                        if((JavaTemps(), javaHere(JavaTemps().keep(this->getCompleteTimeDelayHelper()))->isTimeTNT()))
                         
                                     {
                                     
-    GeographicMapCellPosition* geographicMapCellPosition = dynamic_cast<GeographicMapCellPosition*>(this->currentGeographicMapCellHistoryP->getTracked()->get(this->currentGeographicMapCellHistoryP->getSize() -1));;
+    JavaFin<GeographicMapCellPosition*> geographicMapCellPosition = (JavaTemps(), javaFresh(javaCast<GeographicMapCellPosition*>(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(this->currentGeographicMapCellHistoryP)->getTracked()))->get(JavaTemps().keep(javaHere(this->currentGeographicMapCellHistoryP)->getSize() -1))))));;
     
-this->associatedAdvancedRTSGameLayer->teleportTo(geographicMapCellPosition);
+(JavaTemps(), javaHere(this->associatedAdvancedRTSGameLayer)->teleportTo(javaRaw(geographicMapCellPosition)));
     
 
                                     }
@@ -540,17 +453,17 @@ this->associatedAdvancedRTSGameLayer->teleportTo(geographicMapCellPosition);
             
     auto GDWaypointBehavior2::updatePathOnTargetMove(std::string reason) -> void{
 
-    CollidableDestroyableDamageableLayer* currentTargetLayerInterface = this->currentTargetLayerInterfaceP;;
+    JavaFin<CollidableDestroyableDamageableLayer*> currentTargetLayerInterface = this->currentTargetLayerInterfaceP;;
     
 
-                        if((dynamic_cast<const void*>(currentTargetLayerInterface) != dynamic_cast<const void*>(CollidableDestroyableDamageableLayer::getNullInstance())))
+                        if((JavaTemps(), (dynamic_cast<const void*>(javaRaw(currentTargetLayerInterface)) != dynamic_cast<const void*>(JavaTemps().keep(CollidableDestroyableDamageableLayer::getNullInstance())))))
                         
                                     {
                                     
-    GeographicMapCellPosition* geographicMapCellPosition = (dynamic_cast<PathFindingLayerInterface*>(currentTargetLayerInterface))->getCurrentGeographicMapCellPosition();;
+    JavaFin<GeographicMapCellPosition*> geographicMapCellPosition = (JavaTemps(), javaFresh(javaHere(JavaTemps().keep((javaCast<PathFindingLayerInterface*>(javaRaw(currentTargetLayerInterface)))))->getCurrentGeographicMapCellPosition()));;
     
 
-                        if((dynamic_cast<const void*>(geographicMapCellPosition) == dynamic_cast<const void*>(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
+                        if((JavaTemps(), (dynamic_cast<const void*>(javaRaw(geographicMapCellPosition)) == dynamic_cast<const void*>(javaRaw(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)))))
                         
                                     {
                                     
@@ -567,11 +480,11 @@ this->associatedAdvancedRTSGameLayer->teleportTo(geographicMapCellPosition);
                         if(this->currentTargetGeographicMapCellPosition != geographicMapCellPosition)
                         
                                     {
-                                    this->associatedAdvancedRTSGameLayer->getWaypoint2LogHelper()->targetMovedSoRetarget(this->associatedAdvancedRTSGameLayer);
+                                    (JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->associatedAdvancedRTSGameLayer)->getWaypoint2LogHelper()))->targetMovedSoRetarget(javaRaw(this->associatedAdvancedRTSGameLayer)));
     
-this->setWaypointPathsList(GDWaypointBehavior::DEFAULT);
+(JavaTemps(), this->setWaypointPathsList(javaRaw(GDWaypointBehavior::DEFAULT)));
     
-this->setTarget(dynamic_cast<PathFindingLayerInterface*>(currentTargetLayerInterface));
+(JavaTemps(), this->setTarget(JavaTemps().keep(javaCast<PathFindingLayerInterface*>(javaRaw(currentTargetLayerInterface)))));
     
 
                                     }
@@ -584,11 +497,7 @@ this->setTarget(dynamic_cast<PathFindingLayerInterface*>(currentTargetLayerInter
                                     }
                                 
                         else {
-                            
-
-
-                            throw RuntimeException();
-                    
+                            throw (JavaTemps(), RuntimeException());
 
                         }
                             
@@ -599,9 +508,9 @@ this->setTarget(dynamic_cast<PathFindingLayerInterface*>(currentTargetLayerInter
             
     auto GDWaypointBehavior2::setTarget(PathFindingLayerInterface* layerInterface) -> void{
 
-    int32_t anotherTargetDistance = this->layerDistanceUtil->getDistance(dynamic_cast<AllBinaryLayer*>(this->associatedAdvancedRTSGameLayer), dynamic_cast<AllBinaryLayer*>(layerInterface));;
+    int32_t anotherTargetDistance = (JavaTemps(), javaHere(this->layerDistanceUtil)->getDistance(JavaTemps().keep(javaCast<AllBinaryLayer*>(javaRaw(this->associatedAdvancedRTSGameLayer))), JavaTemps().keep(javaCast<AllBinaryLayer*>(javaRaw(layerInterface)))));;
     
-this->setTargetWithDistance(layerInterface, anotherTargetDistance);
+(JavaTemps(), this->setTargetWithDistance(javaRaw(layerInterface), anotherTargetDistance));
     
 }
 
@@ -609,29 +518,29 @@ this->setTargetWithDistance(layerInterface, anotherTargetDistance);
                 //@Throws(Exception.constructor)
             
     auto GDWaypointBehavior2::setTargetWithDistance(PathFindingLayerInterface* layerInterface, int32_t anotherTargetDistance) -> void{
-this->associatedAdvancedRTSGameLayer->getWaypoint2LogHelper()->setTarget(this->associatedAdvancedRTSGameLayer, this, layerInterface, anotherTargetDistance);
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->associatedAdvancedRTSGameLayer)->getWaypoint2LogHelper()))->setTarget(javaRaw(this->associatedAdvancedRTSGameLayer), this, javaRaw(layerInterface), anotherTargetDistance));
     
-this->associatedAdvancedRTSGameLayer->getCaptionAnimationHelper()->update(this->unitWaypointStrings->TARGET, BasicColorFactory::getInstance()->GREEN);
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->associatedAdvancedRTSGameLayer)->getCaptionAnimationHelper()))->update(JavaTemps().keep(javaHere(this->unitWaypointStrings)->TARGET), JavaTemps().keep(javaHere(JavaTemps().keep(BasicColorFactory::getInstance()))->GREEN)));
     
-this->associatedAdvancedRTSGameLayer->setLoad(int32_t(0));
+(JavaTemps(), javaHere(this->associatedAdvancedRTSGameLayer)->setLoad(int32_t(0)));
     
-this->setCurrentTargetDistance(anotherTargetDistance);
+(JavaTemps(), this->setCurrentTargetDistance(anotherTargetDistance));
     
-this->setCurrentTargetLayerInterface(dynamic_cast<CollidableDestroyableDamageableLayer*>(layerInterface));
+(JavaTemps(), this->setCurrentTargetLayerInterface(JavaTemps().keep(javaCast<CollidableDestroyableDamageableLayer*>(javaRaw(layerInterface)))));
     
-this->setTrackingWaypoint(false);
+(JavaTemps(), this->setTrackingWaypoint(false));
     
-this->targetListP->clear();
+(JavaTemps(), javaHere(this->targetListP)->clear());
     
 
-                        if(!this->isCloseRange(dynamic_cast<CollidableDestroyableDamageableLayer*>(layerInterface), anotherTargetDistance) && this->canInsertWaypoint(int32_t(0), this->currentTargetLayerInterfaceP))
+                        if((JavaTemps(), !this->isCloseRange(JavaTemps().keep(javaCast<CollidableDestroyableDamageableLayer*>(javaRaw(layerInterface))), anotherTargetDistance) && this->canInsertWaypoint(int32_t(0), javaRaw(this->currentTargetLayerInterfaceP))))
                         
                                     {
                                     
-    GeographicMapCellPosition* geographicMapCellPosition = this->associatedAdvancedRTSGameLayer->getCurrentGeographicMapCellPosition();;
+    JavaFin<GeographicMapCellPosition*> geographicMapCellPosition = (JavaTemps(), javaFresh(javaHere(this->associatedAdvancedRTSGameLayer)->getCurrentGeographicMapCellPosition()));;
     
 
-                        if((dynamic_cast<const void*>(geographicMapCellPosition) == dynamic_cast<const void*>(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
+                        if((JavaTemps(), (dynamic_cast<const void*>(javaRaw(geographicMapCellPosition)) == dynamic_cast<const void*>(javaRaw(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)))))
                         
                                     {
                                     
@@ -645,18 +554,18 @@ this->targetListP->clear();
                                     }
                                 
 
-    PathFindingLayerInterface* pathFindingLayerInterface = (dynamic_cast<PathFindingLayerInterface*>(this->currentTargetLayerInterfaceP));;
+    JavaFin<PathFindingLayerInterface*> pathFindingLayerInterface = (JavaTemps(), javaFresh((javaCast<PathFindingLayerInterface*>(javaRaw(this->currentTargetLayerInterfaceP)))));;
     
 
-    WaypointBase* waypoint = pathFindingLayerInterface->getWaypointBehavior()->getWaypoint();;
+    JavaFin<WaypointBase*> waypoint = (JavaTemps(), javaFresh(javaHere(JavaTemps().keep(pathFindingLayerInterface->getWaypointBehavior()))->getWaypoint()));;
     
 
-    BasicArrayList* list = waypoint->getPathsListFromCacheOnly(geographicMapCellPosition);;
+    JavaFin<BasicArrayList*> list = (JavaTemps(), javaFresh(waypoint->getPathsListFromCacheOnly(javaRaw(geographicMapCellPosition))));;
     
-this->setWaypointPathsList(list);
+(JavaTemps(), this->setWaypointPathsList(javaRaw(list)));
     
 
-                        if((dynamic_cast<const void*>(this->waypointPathsListP) == dynamic_cast<const void*>(BasicArrayListUtil::getInstance()->getImmutableInstance())))
+                        if((JavaTemps(), (dynamic_cast<const void*>(javaRaw(this->waypointPathsListP)) == dynamic_cast<const void*>(JavaTemps().keep(javaHere(JavaTemps().keep(BasicArrayListUtil::getInstance()))->getImmutableInstance())))))
                         
                                     {
                                     this->targetWithoutCachedPathLayerInterface= this->currentTargetLayerInterfaceP;
@@ -665,10 +574,10 @@ this->setWaypointPathsList(list);
                                     }
                                 
                              else 
-                        if(this->waypointPathsListP->size() != 0)
+                        if((JavaTemps(), javaHere(this->waypointPathsListP)->size() != 0))
                         
                                     {
-                                    this->setTargetPath();
+                                    (JavaTemps(), this->setTargetPath());
     
 
                                     }
@@ -683,18 +592,18 @@ this->setWaypointPathsList(list);
             
     auto GDWaypointBehavior2::setTargetPath() -> void{
 
-                        if((dynamic_cast<const void*>(this->currentTargetLayerInterfaceP) != dynamic_cast<const void*>(CollidableDestroyableDamageableLayer::getNullInstance())))
+                        if((JavaTemps(), (dynamic_cast<const void*>(javaRaw(this->currentTargetLayerInterfaceP)) != dynamic_cast<const void*>(JavaTemps().keep(CollidableDestroyableDamageableLayer::getNullInstance())))))
                         
                                     {
                                     
-                        if(([](auto* receiver, auto&&... values) -> decltype(receiver->isDestroyed(values...)) { if (auto* widget = dynamic_cast<GDGameLayer*>(receiver)) return widget->GDGameLayer::isDestroyed(values...); if (auto* widget = dynamic_cast<PickupLayer*>(receiver)) return widget->PickupLayer::isDestroyed(values...); if (auto* widget = dynamic_cast<WeaponLayer*>(receiver)) return widget->WeaponLayer::isDestroyed(values...); return receiver->isDestroyed(values...); }(this->currentTargetLayerInterfaceP)))
+                        if((JavaTemps(), javaHere(this->currentTargetLayerInterfaceP)->isDestroyed()))
                         
                                     {
-                                    this->associatedAdvancedRTSGameLayer->getWaypoint2LogHelper()->setTargetPath(this->associatedAdvancedRTSGameLayer);
+                                    (JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->associatedAdvancedRTSGameLayer)->getWaypoint2LogHelper()))->setTargetPath(javaRaw(this->associatedAdvancedRTSGameLayer)));
     
-this->associatedAdvancedRTSGameLayer->getCaptionAnimationHelper()->update(this->unitWaypointStrings->KILL, BasicColorFactory::getInstance()->ORANGE);
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->associatedAdvancedRTSGameLayer)->getCaptionAnimationHelper()))->update(JavaTemps().keep(javaHere(this->unitWaypointStrings)->KILL), JavaTemps().keep(javaHere(JavaTemps().keep(BasicColorFactory::getInstance()))->ORANGE)));
     
-this->clearTarget();
+(JavaTemps(), this->clearTarget());
     
 
 
@@ -707,14 +616,14 @@ this->clearTarget();
                                     }
                                 
 
-                        if((dynamic_cast<const void*>(this->currentTargetLayerInterfaceP) == dynamic_cast<const void*>(this->waypointPathRunnable->getTargetLayer())))
+                        if((JavaTemps(), (dynamic_cast<const void*>(javaRaw(this->currentTargetLayerInterfaceP)) == dynamic_cast<const void*>(JavaTemps().keep(javaHere(this->waypointPathRunnable)->getTargetLayer())))))
                         
                                     {
-                                    this->associatedAdvancedRTSGameLayer->getWaypoint2LogHelper()->setTargetPathIgnoreNewPath(this->associatedAdvancedRTSGameLayer, this);
+                                    (JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->associatedAdvancedRTSGameLayer)->getWaypoint2LogHelper()))->setTargetPathIgnoreNewPath(javaRaw(this->associatedAdvancedRTSGameLayer), this));
     
-this->insertWaypoint(int32_t(0), this->currentTargetLayerInterfaceP);
+(JavaTemps(), this->insertWaypoint(int32_t(0), javaRaw(this->currentTargetLayerInterfaceP)));
     
-this->setRandomGeographicMapCellHistory(this->waypointPathsListP);
+(JavaTemps(), this->setRandomGeographicMapCellHistory(javaRaw(this->waypointPathsListP)));
     
 
                                     }
@@ -728,11 +637,11 @@ this->setRandomGeographicMapCellHistory(this->waypointPathsListP);
                 //@Throws(Exception.constructor)
             
     auto GDWaypointBehavior2::setGeographicMapCellHistoryPath(BasicArrayList* geographicMapCellPositionBasicArrayList) -> void{
-this->setCurrentPathGeographicMapCellPosition(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION);
+(JavaTemps(), this->setCurrentPathGeographicMapCellPosition(javaRaw(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)));
     
-this->setNextUnvisitedPathGeographicMapCellPosition(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION);
+(JavaTemps(), this->setNextUnvisitedPathGeographicMapCellPosition(javaRaw(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)));
     
-GDWaypointBehavior::setGeographicMapCellHistoryPath(geographicMapCellPositionBasicArrayList);
+(JavaTemps(), GDWaypointBehavior::setGeographicMapCellHistoryPath(geographicMapCellPositionBasicArrayList));
     
 }
 
@@ -741,34 +650,34 @@ GDWaypointBehavior::setGeographicMapCellHistoryPath(geographicMapCellPositionBas
             
     auto GDWaypointBehavior2::processWaypoint() -> void{
 
-    int32_t size = this->targetListP->size();;
+    int32_t size = (JavaTemps(), javaHere(this->targetListP)->size());;
     
 
                         if(size > 0)
                         
                                     {
                                     
-    PathFindingLayerInterface* targetLayer = dynamic_cast<PathFindingLayerInterface*>(this->targetListP->get(int32_t(0)));;
+    JavaFin<PathFindingLayerInterface*> targetLayer = (JavaTemps(), javaFresh(javaCast<PathFindingLayerInterface*>(JavaTemps().keep(javaHere(this->targetListP)->get(int32_t(0))))));;
     
-this->associatedAdvancedRTSGameLayer->getWaypoint2LogHelper()->processWaypoint(this->associatedAdvancedRTSGameLayer, this, targetLayer, size);
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->associatedAdvancedRTSGameLayer)->getWaypoint2LogHelper()))->processWaypoint(javaRaw(this->associatedAdvancedRTSGameLayer), this, javaRaw(targetLayer), size));
     
 
-                        if(targetLayer->isDestroyed())
+                        if((JavaTemps(), targetLayer->isDestroyed()))
                         
                                     {
-                                    this->associatedAdvancedRTSGameLayer->getCaptionAnimationHelper()->update(this->unitWaypointStrings->WAYPOINT_DESTROYED_SHORT, BasicColorFactory::getInstance()->YELLOW);
+                                    (JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->associatedAdvancedRTSGameLayer)->getCaptionAnimationHelper()))->update(JavaTemps().keep(javaHere(this->unitWaypointStrings)->WAYPOINT_DESTROYED_SHORT), JavaTemps().keep(javaHere(JavaTemps().keep(BasicColorFactory::getInstance()))->YELLOW)));
     
-this->removeWaypoint(targetLayer, this->unitWaypointStrings->WAYPOINT_DESTROYED);
+(JavaTemps(), this->removeWaypoint(javaRaw(targetLayer), JavaTemps().keep(javaHere(this->unitWaypointStrings)->WAYPOINT_DESTROYED)));
     
 
                                     }
                                 
                         else {
                             
-    GeographicMapCellPosition* geographicMapCellPosition = this->associatedAdvancedRTSGameLayer->getCurrentGeographicMapCellPosition();;
+    JavaFin<GeographicMapCellPosition*> geographicMapCellPosition = (JavaTemps(), javaFresh(javaHere(this->associatedAdvancedRTSGameLayer)->getCurrentGeographicMapCellPosition()));;
     
 
-                        if((dynamic_cast<const void*>(geographicMapCellPosition) == dynamic_cast<const void*>(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
+                        if((JavaTemps(), (dynamic_cast<const void*>(javaRaw(geographicMapCellPosition)) == dynamic_cast<const void*>(javaRaw(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)))))
                         
                                     {
                                     
@@ -782,32 +691,32 @@ this->removeWaypoint(targetLayer, this->unitWaypointStrings->WAYPOINT_DESTROYED)
                                     }
                                 
 
-                        if(this->isTrackingWaypoint())
+                        if((JavaTemps(), this->isTrackingWaypoint()))
                         
                                     {
-                                    this->associatedAdvancedRTSGameLayer->getWaypoint2LogHelper()->processWaypointTracked(this->associatedAdvancedRTSGameLayer, this);
+                                    (JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->associatedAdvancedRTSGameLayer)->getWaypoint2LogHelper()))->processWaypointTracked(javaRaw(this->associatedAdvancedRTSGameLayer), this));
     
 
-                        if(this->visitIfAtMidPoint(geographicMapCellPosition))
+                        if((JavaTemps(), this->visitIfAtMidPoint(javaRaw(geographicMapCellPosition))))
                         
                                     {
-                                    this->associatedAdvancedRTSGameLayer->getWaypoint2LogHelper()->processWaypointTrackedVisit(this->associatedAdvancedRTSGameLayer, geographicMapCellPosition);
+                                    (JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->associatedAdvancedRTSGameLayer)->getWaypoint2LogHelper()))->processWaypointTrackedVisit(javaRaw(this->associatedAdvancedRTSGameLayer), javaRaw(geographicMapCellPosition)));
     
 
                                     }
                                 
 
-                        if(this->currentGeographicMapCellHistoryP->isAllVisited2() && (dynamic_cast<const void*>(this->currentTargetLayerInterfaceP) != dynamic_cast<const void*>(CollidableDestroyableDamageableLayer::getNullInstance())))
+                        if((JavaTemps(), javaHere(this->currentGeographicMapCellHistoryP)->isAllVisited2() && (dynamic_cast<const void*>(javaRaw(this->currentTargetLayerInterfaceP)) != dynamic_cast<const void*>(JavaTemps().keep(CollidableDestroyableDamageableLayer::getNullInstance())))))
                         
                                     {
                                     
-    PathFindingLayerInterface* oldWaypointLayer = dynamic_cast<PathFindingLayerInterface*>(this->currentTargetLayerInterfaceP);;
+    JavaFin<PathFindingLayerInterface*> oldWaypointLayer = (JavaTemps(), javaFresh(javaCast<PathFindingLayerInterface*>(javaRaw(this->currentTargetLayerInterfaceP))));;
     
-oldWaypointLayer->getWaypointBehavior()->getWaypoint()->visit(this->associatedAdvancedRTSGameLayer);
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(oldWaypointLayer->getWaypointBehavior()))->getWaypoint()))->visit(javaRaw(this->associatedAdvancedRTSGameLayer)));
     
-this->associatedAdvancedRTSGameLayer->getCaptionAnimationHelper()->update(this->unitWaypointStrings->ALL_VISITED_SHORT, BasicColorFactory::getInstance()->GREEN);
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->associatedAdvancedRTSGameLayer)->getCaptionAnimationHelper()))->update(JavaTemps().keep(javaHere(this->unitWaypointStrings)->ALL_VISITED_SHORT), JavaTemps().keep(javaHere(JavaTemps().keep(BasicColorFactory::getInstance()))->GREEN)));
     
-this->updatePathOnTargetMove(this->unitWaypointStrings->_ALL_VISITED_SHORT);
+(JavaTemps(), this->updatePathOnTargetMove(JavaTemps().keep(javaHere(this->unitWaypointStrings)->_ALL_VISITED_SHORT)));
     
 
                                     }
@@ -816,23 +725,23 @@ this->updatePathOnTargetMove(this->unitWaypointStrings->_ALL_VISITED_SHORT);
                                     }
                                 
                              else 
-                        if((dynamic_cast<const void*>(this->currentTargetLayerInterfaceP) == dynamic_cast<const void*>(CollidableDestroyableDamageableLayer::getNullInstance())) || this->waypointOverridesAttacking)
+                        if((JavaTemps(), (dynamic_cast<const void*>(javaRaw(this->currentTargetLayerInterfaceP)) == dynamic_cast<const void*>(JavaTemps().keep(CollidableDestroyableDamageableLayer::getNullInstance()))) || this->waypointOverridesAttacking))
                         
                                     {
                                     
-    BasicArrayList* list = targetLayer->getWaypointBehavior()->getWaypoint()->getPathsListFromCacheOnly(geographicMapCellPosition);;
+    JavaFin<BasicArrayList*> list = (JavaTemps(), javaFresh(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(targetLayer->getWaypointBehavior()))->getWaypoint()))->getPathsListFromCacheOnly(javaRaw(geographicMapCellPosition))));;
     
-this->setWaypointPathsList(list);
+(JavaTemps(), this->setWaypointPathsList(javaRaw(list)));
     
 
-                        if((dynamic_cast<const void*>(this->waypointPathsListP) == dynamic_cast<const void*>(BasicArrayListUtil::getInstance()->getImmutableInstance())))
+                        if((JavaTemps(), (dynamic_cast<const void*>(javaRaw(this->waypointPathsListP)) == dynamic_cast<const void*>(JavaTemps().keep(javaHere(JavaTemps().keep(BasicArrayListUtil::getInstance()))->getImmutableInstance())))))
                         
                                     {
                                     this->waitingOnWaypointPath= true;
     
-this->associatedAdvancedRTSGameLayer->getCaptionAnimationHelper()->update(this->unitWaypointStrings->THINKING, BasicColorFactory::getInstance()->GREEN);
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->associatedAdvancedRTSGameLayer)->getCaptionAnimationHelper()))->update(JavaTemps().keep(javaHere(this->unitWaypointStrings)->THINKING), JavaTemps().keep(javaHere(JavaTemps().keep(BasicColorFactory::getInstance()))->GREEN)));
     
-this->runWaypointPathTask(targetLayer);
+(JavaTemps(), this->runWaypointPathTask(javaRaw(targetLayer)));
     
 
 
@@ -844,7 +753,7 @@ this->runWaypointPathTask(targetLayer);
 
                                     }
                                 
-this->setWaypointPath(targetLayer);
+(JavaTemps(), this->setWaypointPath(javaRaw(targetLayer)));
     
 
                                     }
@@ -862,61 +771,61 @@ this->setWaypointPath(targetLayer);
             
     auto GDWaypointBehavior2::wander() -> void{
 
-                        if(this->currentGeographicMapCellHistoryP->isAllVisited2())
+                        if((JavaTemps(), javaHere(this->currentGeographicMapCellHistoryP)->isAllVisited2()))
                         
                                     {
-                                    this->associatedAdvancedRTSGameLayer->getWaypoint2LogHelper()->wander(this->associatedAdvancedRTSGameLayer);
+                                    (JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->associatedAdvancedRTSGameLayer)->getWaypoint2LogHelper()))->wander(javaRaw(this->associatedAdvancedRTSGameLayer)));
     
-this->associatedAdvancedRTSGameLayer->getCaptionAnimationHelper()->update(this->unitWaypointStrings->WANDERING, BasicColorFactory::getInstance()->RED);
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->associatedAdvancedRTSGameLayer)->getCaptionAnimationHelper()))->update(JavaTemps().keep(javaHere(this->unitWaypointStrings)->WANDERING), JavaTemps().keep(javaHere(JavaTemps().keep(BasicColorFactory::getInstance()))->RED)));
     
-this->wanderPathsList->clear();
+(JavaTemps(), javaHere(this->wanderPathsList)->clear());
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->add(values...)) { if (auto* widget = dynamic_cast<ImmutableBasicArrayList*>(receiver)) return widget->ImmutableBasicArrayList::add(values...); return receiver->add(values...); }(this->wanderPathsList, this->associatedAdvancedRTSGameLayer->getSurroundingGeographicMapCellPositionList()));;
+(JavaTemps(), javaHere(this->wanderPathsList)->add(JavaTemps().keep(javaHere(this->associatedAdvancedRTSGameLayer)->getSurroundingGeographicMapCellPositionList())));
     
-this->setRandomGeographicMapCellHistory(this->wanderPathsList);
+(JavaTemps(), this->setRandomGeographicMapCellHistory(javaRaw(this->wanderPathsList)));
     
 
                                     }
                                 
-this->visitIfAtMidPoint(this->getCurrentPathGeographicMapCellPosition());
+(JavaTemps(), this->visitIfAtMidPoint(JavaTemps().keep(this->getCurrentPathGeographicMapCellPosition())));
     
-this->updateCurrentPathGeographicMapCellPosition();
+(JavaTemps(), this->updateCurrentPathGeographicMapCellPosition());
     
-this->associatedAdvancedRTSGameLayer->trackTo(this->unitWaypointStrings->NEXT_PATH_NODE);
+(JavaTemps(), javaHere(this->associatedAdvancedRTSGameLayer)->trackTo(JavaTemps().keep(javaHere(this->unitWaypointStrings)->NEXT_PATH_NODE)));
     
 }
 
 
     auto GDWaypointBehavior2::visitIfAtMidPoint(GeographicMapCellPosition* geographicMapCellPosition) -> bool{
 
-    CollidableDestroyableDamageableLayer* unitLayer = dynamic_cast<CollidableDestroyableDamageableLayer*>(this->associatedAdvancedRTSGameLayer);;
+    JavaFin<CollidableDestroyableDamageableLayer*> unitLayer = (JavaTemps(), javaFresh(javaCast<CollidableDestroyableDamageableLayer*>(javaRaw(this->associatedAdvancedRTSGameLayer))));;
     
 
-                        if((dynamic_cast<const void*>(geographicMapCellPosition) != dynamic_cast<const void*>(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)) && this->nextUnvisitedPathGeographicMapCellPositionP == geographicMapCellPosition)
+                        if((JavaTemps(), (dynamic_cast<const void*>(javaRaw(geographicMapCellPosition)) != dynamic_cast<const void*>(javaRaw(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION))) && this->nextUnvisitedPathGeographicMapCellPositionP == geographicMapCellPosition))
                         
                                     {
                                     
-    GPoint* point = geographicMapCellPosition->getMidPoint();;
+    JavaFin<GPoint*> point = (JavaTemps(), javaFresh(javaHere(geographicMapCellPosition)->getMidPoint()));;
     
 
-    GPoint* afterNextPoint = this->afterNextUnvisitedPathGeographicMapCellPosition->getMidPoint();;
+    JavaFin<GPoint*> afterNextPoint = (JavaTemps(), javaFresh(javaHere(this->afterNextUnvisitedPathGeographicMapCellPosition)->getMidPoint()));;
     
 
     bool beyondMidPoint = true;;
     
 
-                        if(geographicMapCellPosition->getColumn() == this->afterNextUnvisitedPathGeographicMapCellPosition->getColumn())
+                        if((JavaTemps(), javaHere(geographicMapCellPosition)->getColumn() == javaHere(this->afterNextUnvisitedPathGeographicMapCellPosition)->getColumn()))
                         
                                     {
                                     
                                     }
                                 
                              else 
-                        if(([](auto* receiver, auto&&... values) -> decltype(receiver->getX(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getX(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getX(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getX(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getX(values...); if (auto* widget = dynamic_cast<CustomGPoint*>(receiver)) return widget->CustomGPoint::getX(values...); return receiver->getX(values...); }(point)) < ([](auto* receiver, auto&&... values) -> decltype(receiver->getX(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getX(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getX(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getX(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getX(values...); if (auto* widget = dynamic_cast<CustomGPoint*>(receiver)) return widget->CustomGPoint::getX(values...); return receiver->getX(values...); }(afterNextPoint)))
+                        if((JavaTemps(), point->getX() < afterNextPoint->getX()))
                         
                                     {
                                     
-                        if(unitLayer->getXP() +unitLayer->getHalfWidth() < ([](auto* receiver, auto&&... values) -> decltype(receiver->getX(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getX(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getX(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getX(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getX(values...); if (auto* widget = dynamic_cast<CustomGPoint*>(receiver)) return widget->CustomGPoint::getX(values...); return receiver->getX(values...); }(point)))
+                        if((JavaTemps(), unitLayer->getXP() +unitLayer->getHalfWidth() < point->getX()))
                         
                                     {
                                     beyondMidPoint= false;
@@ -929,7 +838,7 @@ this->associatedAdvancedRTSGameLayer->trackTo(this->unitWaypointStrings->NEXT_PA
                                 
                         else {
                             
-                        if(unitLayer->getXP() +unitLayer->getHalfWidth() > ([](auto* receiver, auto&&... values) -> decltype(receiver->getX(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getX(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getX(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getX(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getX(values...); if (auto* widget = dynamic_cast<CustomGPoint*>(receiver)) return widget->CustomGPoint::getX(values...); return receiver->getX(values...); }(point)))
+                        if((JavaTemps(), unitLayer->getXP() +unitLayer->getHalfWidth() > point->getX()))
                         
                                     {
                                     beyondMidPoint= false;
@@ -941,18 +850,18 @@ this->associatedAdvancedRTSGameLayer->trackTo(this->unitWaypointStrings->NEXT_PA
                         }
                             
 
-                        if(geographicMapCellPosition->getRow() == this->afterNextUnvisitedPathGeographicMapCellPosition->getRow())
+                        if((JavaTemps(), javaHere(geographicMapCellPosition)->getRow() == javaHere(this->afterNextUnvisitedPathGeographicMapCellPosition)->getRow()))
                         
                                     {
                                     
                                     }
                                 
                              else 
-                        if(([](auto* receiver, auto&&... values) -> decltype(receiver->getY(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getY(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getY(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getY(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getY(values...); if (auto* widget = dynamic_cast<CustomGPoint*>(receiver)) return widget->CustomGPoint::getY(values...); return receiver->getY(values...); }(point)) < ([](auto* receiver, auto&&... values) -> decltype(receiver->getY(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getY(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getY(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getY(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getY(values...); if (auto* widget = dynamic_cast<CustomGPoint*>(receiver)) return widget->CustomGPoint::getY(values...); return receiver->getY(values...); }(afterNextPoint)))
+                        if((JavaTemps(), point->getY() < afterNextPoint->getY()))
                         
                                     {
                                     
-                        if(unitLayer->getYP() +unitLayer->getHalfHeight() < ([](auto* receiver, auto&&... values) -> decltype(receiver->getY(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getY(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getY(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getY(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getY(values...); if (auto* widget = dynamic_cast<CustomGPoint*>(receiver)) return widget->CustomGPoint::getY(values...); return receiver->getY(values...); }(point)))
+                        if((JavaTemps(), unitLayer->getYP() +unitLayer->getHalfHeight() < point->getY()))
                         
                                     {
                                     beyondMidPoint= false;
@@ -965,7 +874,7 @@ this->associatedAdvancedRTSGameLayer->trackTo(this->unitWaypointStrings->NEXT_PA
                                 
                         else {
                             
-                        if(unitLayer->getYP() +unitLayer->getHalfHeight() > ([](auto* receiver, auto&&... values) -> decltype(receiver->getY(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getY(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getY(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getY(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getY(values...); if (auto* widget = dynamic_cast<CustomGPoint*>(receiver)) return widget->CustomGPoint::getY(values...); return receiver->getY(values...); }(point)))
+                        if((JavaTemps(), unitLayer->getYP() +unitLayer->getHalfHeight() > point->getY()))
                         
                                     {
                                     beyondMidPoint= false;
@@ -986,7 +895,7 @@ this->associatedAdvancedRTSGameLayer->trackTo(this->unitWaypointStrings->NEXT_PA
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->currentGeographicMapCellHistoryP->visit(geographicMapCellPosition);;
+                        return JavaTemps().keep(javaHere(this->currentGeographicMapCellHistoryP)->visit(javaRaw(geographicMapCellPosition)));;
 
                                     }
                                 
@@ -1011,22 +920,22 @@ this->associatedAdvancedRTSGameLayer->trackTo(this->unitWaypointStrings->NEXT_PA
 
         
                         for (
-    int32_t index = this->getPossibleTargetList()->size() -1;index >= 0; index--)
+    int32_t index = (JavaTemps(), javaHere(JavaTemps().keep(this->getPossibleTargetList()))->size() -1);index >= 0; index--)
         {
 
-    PathFindingLayerInterface* layerInterface = dynamic_cast<PathFindingLayerInterface*>(this->getPossibleTargetList()->get(index));;
+    JavaFin<PathFindingLayerInterface*> layerInterface = (JavaTemps(), javaFresh(javaCast<PathFindingLayerInterface*>(JavaTemps().keep(javaHere(JavaTemps().keep(this->getPossibleTargetList()))->get(index)))));;
     
 
-                        if(layerInterface->isDestroyed())
+                        if((JavaTemps(), javaHere(layerInterface)->isDestroyed()))
                         
                                     {
-                                    this->getPossibleTargetList()->remove(layerInterface);
+                                    (JavaTemps(), javaHere(JavaTemps().keep(this->getPossibleTargetList()))->remove(javaRaw(layerInterface)));
     
 
                                     }
                                 
                         else {
-                            this->onEnemyMovement(layerInterface);
+                            (JavaTemps(), this->onEnemyMovement(javaRaw(layerInterface)));
     
 
                         }
@@ -1034,21 +943,21 @@ this->associatedAdvancedRTSGameLayer->trackTo(this->unitWaypointStrings->NEXT_PA
 }
 
 
-                        if((dynamic_cast<const void*>(this->targetWithoutCachedPathLayerInterface) != dynamic_cast<const void*>(CollidableDestroyableDamageableLayer::getNullInstance())))
+                        if((JavaTemps(), (dynamic_cast<const void*>(javaRaw(this->targetWithoutCachedPathLayerInterface)) != dynamic_cast<const void*>(JavaTemps().keep(CollidableDestroyableDamageableLayer::getNullInstance())))))
                         
                                     {
                                     this->waitingOnTargetPath= true;
     
-this->associatedAdvancedRTSGameLayer->getCaptionAnimationHelper()->update(this->unitWaypointStrings->THINKING_ABOUT_TARGET, BasicColorFactory::getInstance()->GREEN);
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->associatedAdvancedRTSGameLayer)->getCaptionAnimationHelper()))->update(JavaTemps().keep(javaHere(this->unitWaypointStrings)->THINKING_ABOUT_TARGET), JavaTemps().keep(javaHere(JavaTemps().keep(BasicColorFactory::getInstance()))->GREEN)));
     
-this->runWaypointPathTask(dynamic_cast<PathFindingLayerInterface*>(this->currentTargetLayerInterfaceP));
+(JavaTemps(), this->runWaypointPathTask(JavaTemps().keep(javaCast<PathFindingLayerInterface*>(javaRaw(this->currentTargetLayerInterfaceP)))));
     
-this->targetWithoutCachedPathLayerInterface= CollidableDestroyableDamageableLayer::getNullInstance();
+(JavaTemps(), this->targetWithoutCachedPathLayerInterface= javaFresh(CollidableDestroyableDamageableLayer::getNullInstance()));
     
 
                                     }
                                 
-this->getPossibleTargetList()->clear();
+(JavaTemps(), javaHere(JavaTemps().keep(this->getPossibleTargetList()))->clear());
     
 }
 
@@ -1057,18 +966,18 @@ this->getPossibleTargetList()->clear();
             
     auto GDWaypointBehavior2::processTargeting() -> void{
 
-                        if((dynamic_cast<const void*>(this->currentTargetLayerInterfaceP) != dynamic_cast<const void*>(CollidableDestroyableDamageableLayer::getNullInstance())) && (this->isInSensorRange(this->currentTargetLayerInterfaceP, this->getCurrentTargetDistance()) || this->isTrackingWaypoint() || this->targetWithoutSensors))
+                        if((JavaTemps(), (dynamic_cast<const void*>(javaRaw(this->currentTargetLayerInterfaceP)) != dynamic_cast<const void*>(JavaTemps().keep(CollidableDestroyableDamageableLayer::getNullInstance()))) && (this->isInSensorRange(javaRaw(this->currentTargetLayerInterfaceP), JavaTemps().keep(this->getCurrentTargetDistance())) || this->isTrackingWaypoint() || this->targetWithoutSensors)))
                         
                                     {
                                     
-                        if(([](auto* receiver, auto&&... values) -> decltype(receiver->isDestroyed(values...)) { if (auto* widget = dynamic_cast<GDGameLayer*>(receiver)) return widget->GDGameLayer::isDestroyed(values...); if (auto* widget = dynamic_cast<PickupLayer*>(receiver)) return widget->PickupLayer::isDestroyed(values...); if (auto* widget = dynamic_cast<WeaponLayer*>(receiver)) return widget->WeaponLayer::isDestroyed(values...); return receiver->isDestroyed(values...); }(this->currentTargetLayerInterfaceP)))
+                        if((JavaTemps(), javaHere(this->currentTargetLayerInterfaceP)->isDestroyed()))
                         
                                     {
-                                    this->associatedAdvancedRTSGameLayer->getWaypoint2LogHelper()->targetDestroyed(this->associatedAdvancedRTSGameLayer);
+                                    (JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->associatedAdvancedRTSGameLayer)->getWaypoint2LogHelper()))->targetDestroyed(javaRaw(this->associatedAdvancedRTSGameLayer)));
     
-this->associatedAdvancedRTSGameLayer->getCaptionAnimationHelper()->update(this->unitWaypointStrings->KILL, BasicColorFactory::getInstance()->ORANGE);
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->associatedAdvancedRTSGameLayer)->getCaptionAnimationHelper()))->update(JavaTemps().keep(javaHere(this->unitWaypointStrings)->KILL), JavaTemps().keep(javaHere(JavaTemps().keep(BasicColorFactory::getInstance()))->ORANGE)));
     
-this->clearTarget();
+(JavaTemps(), this->clearTarget());
     
 
 
@@ -1087,61 +996,61 @@ this->clearTarget();
     int32_t dy = 0;;
     
 
-    CollidableDestroyableDamageableLayer* associatedAdvancedRTSGameLayer2 = dynamic_cast<CollidableDestroyableDamageableLayer*>(this->associatedAdvancedRTSGameLayer);;
+    JavaFin<CollidableDestroyableDamageableLayer*> associatedAdvancedRTSGameLayer2 = (JavaTemps(), javaFresh(javaCast<CollidableDestroyableDamageableLayer*>(javaRaw(this->associatedAdvancedRTSGameLayer))));;
     
 
-                        if(this->isTrackingWaypoint())
+                        if((JavaTemps(), this->isTrackingWaypoint()))
                         
                                     {
-                                    this->updateCurrentPathGeographicMapCellPosition();
+                                    (JavaTemps(), this->updateCurrentPathGeographicMapCellPosition());
     
 
-    GPoint* point = this->nextUnvisitedPathGeographicMapCellPositionP->getMidPoint();;
+    JavaFin<GPoint*> point = (JavaTemps(), javaFresh(javaHere(this->nextUnvisitedPathGeographicMapCellPositionP)->getMidPoint()));;
     
 
-    GeographicMapCompositeInterface* geographicMapCompositeInterface = dynamic_cast<GeographicMapCompositeInterface*>(associatedAdvancedRTSGameLayer2->allBinaryGameLayerManagerP);;
+    JavaFin<GeographicMapCompositeInterface*> geographicMapCompositeInterface = (JavaTemps(), javaFresh(javaCast<GeographicMapCompositeInterface*>(JavaTemps().keep(associatedAdvancedRTSGameLayer2->allBinaryGameLayerManagerP))));;
     
 
-    BasicGeographicMap* geographicMapInterface = geographicMapCompositeInterface->getGeographicMapInterface()[0];;
+    JavaFin<BasicGeographicMap*> geographicMapInterface = (JavaTemps(), javaFresh(geographicMapCompositeInterface->getGeographicMapInterface()[0]));;
     
 
-    AllBinaryTiledLayer* tiledLayer = geographicMapInterface->getAllBinaryTiledLayer();;
+    JavaFin<AllBinaryTiledLayer*> tiledLayer = (JavaTemps(), javaFresh(geographicMapInterface->getAllBinaryTiledLayer()));;
     
-dx= associatedAdvancedRTSGameLayer2->getXP() +associatedAdvancedRTSGameLayer2->getHalfWidth() -([](auto* receiver, auto&&... values) -> decltype(receiver->getX(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getX(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getX(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getX(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getX(values...); if (auto* widget = dynamic_cast<CustomGPoint*>(receiver)) return widget->CustomGPoint::getX(values...); return receiver->getX(values...); }(point)) +tiledLayer->getXP();
+(JavaTemps(), dx= associatedAdvancedRTSGameLayer2->getXP() +associatedAdvancedRTSGameLayer2->getHalfWidth() -point->getX() +tiledLayer->getXP());
     
-dy= associatedAdvancedRTSGameLayer2->getYP() +associatedAdvancedRTSGameLayer2->getHalfHeight() -([](auto* receiver, auto&&... values) -> decltype(receiver->getY(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getY(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getY(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getY(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getY(values...); if (auto* widget = dynamic_cast<CustomGPoint*>(receiver)) return widget->CustomGPoint::getY(values...); return receiver->getY(values...); }(point)) +tiledLayer->getYP();
+(JavaTemps(), dy= associatedAdvancedRTSGameLayer2->getYP() +associatedAdvancedRTSGameLayer2->getHalfHeight() -point->getY() +tiledLayer->getYP());
     
-this->associatedAdvancedRTSGameLayer->getWaypoint2LogHelper()->processTargeting(this->associatedAdvancedRTSGameLayer, dx, dy);
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->associatedAdvancedRTSGameLayer)->getWaypoint2LogHelper()))->processTargeting(javaRaw(this->associatedAdvancedRTSGameLayer), dx, dy));
     
 
                                     }
                                 
                         else {
-                            this->associatedAdvancedRTSGameLayer->getWaypoint2LogHelper()->processTargetingNonWayPoint(this->associatedAdvancedRTSGameLayer, dx, dy);
+                            (JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->associatedAdvancedRTSGameLayer)->getWaypoint2LogHelper()))->processTargetingNonWayPoint(javaRaw(this->associatedAdvancedRTSGameLayer), dx, dy));
     
-dx= (associatedAdvancedRTSGameLayer2->getXP() +associatedAdvancedRTSGameLayer2->getHalfWidth()) -(this->currentTargetLayerInterfaceP->getXP() +this->currentTargetLayerInterfaceP->getHalfWidth());
+(JavaTemps(), dx= (associatedAdvancedRTSGameLayer2->getXP() +associatedAdvancedRTSGameLayer2->getHalfWidth()) -(javaHere(this->currentTargetLayerInterfaceP)->getXP() +javaHere(this->currentTargetLayerInterfaceP)->getHalfWidth()));
     
-dy= (associatedAdvancedRTSGameLayer2->getYP() +associatedAdvancedRTSGameLayer2->getHalfHeight()) -(this->currentTargetLayerInterfaceP->getYP() +this->currentTargetLayerInterfaceP->getHalfHeight());
+(JavaTemps(), dy= (associatedAdvancedRTSGameLayer2->getYP() +associatedAdvancedRTSGameLayer2->getHalfHeight()) -(javaHere(this->currentTargetLayerInterfaceP)->getYP() +javaHere(this->currentTargetLayerInterfaceP)->getHalfHeight()));
     
 
                         }
                             
-this->associatedAdvancedRTSGameLayer->trackToDXY(dx, dy);
+(JavaTemps(), javaHere(this->associatedAdvancedRTSGameLayer)->trackToDXY(dx, dy));
     
 
                                     }
                                 
                         else {
                             
-                        if(this->associatedAdvancedRTSGameLayer->isShowMoreCaptionStates())
+                        if((JavaTemps(), javaHere(this->associatedAdvancedRTSGameLayer)->isShowMoreCaptionStates()))
                         
                                     {
-                                    this->associatedAdvancedRTSGameLayer->getCaptionAnimationHelper()->update(this->unitWaypointStrings->STOP, BasicColorFactory::getInstance()->YELLOW);
+                                    (JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->associatedAdvancedRTSGameLayer)->getCaptionAnimationHelper()))->update(JavaTemps().keep(javaHere(this->unitWaypointStrings)->STOP), JavaTemps().keep(javaHere(JavaTemps().keep(BasicColorFactory::getInstance()))->YELLOW)));
     
 
                                     }
                                 
-this->associatedAdvancedRTSGameLayer->allStop();
+(JavaTemps(), javaHere(this->associatedAdvancedRTSGameLayer)->allStop());
     
 
                         }
@@ -1152,19 +1061,19 @@ this->associatedAdvancedRTSGameLayer->allStop();
                 //@Throws(Exception.constructor)
             
     auto GDWaypointBehavior2::updateCurrentPathGeographicMapCellPosition() -> void{
-this->setLastPathGeographicMapCellPosition(this->getCurrentPathGeographicMapCellPosition());
+(JavaTemps(), this->setLastPathGeographicMapCellPosition(JavaTemps().keep(this->getCurrentPathGeographicMapCellPosition())));
     
-this->setCurrentPathGeographicMapCellPosition(this->associatedAdvancedRTSGameLayer->getCurrentGeographicMapCellPosition());
+(JavaTemps(), this->setCurrentPathGeographicMapCellPosition(JavaTemps().keep(javaHere(this->associatedAdvancedRTSGameLayer)->getCurrentGeographicMapCellPosition())));
     
-this->setNextUnvisitedPathGeographicMapCellPosition(this->currentGeographicMapCellHistoryP->getFirstUnvisited());
+(JavaTemps(), this->setNextUnvisitedPathGeographicMapCellPosition(JavaTemps().keep(javaHere(this->currentGeographicMapCellHistoryP)->getFirstUnvisited())));
     
-this->afterNextUnvisitedPathGeographicMapCellPosition= this->currentGeographicMapCellHistoryP->getAfterIfNotLast(this->nextUnvisitedPathGeographicMapCellPositionP);
+(JavaTemps(), this->afterNextUnvisitedPathGeographicMapCellPosition= javaFresh(javaHere(this->currentGeographicMapCellHistoryP)->getAfterIfNotLast(javaRaw(this->nextUnvisitedPathGeographicMapCellPositionP))));
     
 
-                        if(this->getCurrentPathGeographicMapCellPosition() != this->nextUnvisitedPathGeographicMapCellPositionP)
+                        if((JavaTemps(), this->getCurrentPathGeographicMapCellPosition() != this->nextUnvisitedPathGeographicMapCellPositionP))
                         
                                     {
-                                    this->progressTimeDelayHelper->setStartTimeTNT();
+                                    (JavaTemps(), javaHere(this->progressTimeDelayHelper)->setStartTimeTNT());
     
 
                                     }
@@ -1176,57 +1085,52 @@ this->afterNextUnvisitedPathGeographicMapCellPosition= this->currentGeographicMa
             
     auto GDWaypointBehavior2::setWaypointPath(PathFindingLayerInterface* waypointLayer) -> void{
 
-                        if(this->waypointPathsListP->size() != 0)
+                        if((JavaTemps(), javaHere(this->waypointPathsListP)->size() != 0))
                         
                                     {
-                                    this->setCurrentTargetLayerInterface(dynamic_cast<CollidableDestroyableDamageableLayer*>(waypointLayer));
+                                    (JavaTemps(), this->setCurrentTargetLayerInterface(JavaTemps().keep(javaCast<CollidableDestroyableDamageableLayer*>(javaRaw(waypointLayer)))));
     
-this->setCurrentTargetDistance(Integer.MAX_VALUE);
+(JavaTemps(), this->setCurrentTargetDistance(javaRaw(Integer.MAX_VALUE)));
     
-this->setRandomGeographicMapCellHistory(this->waypointPathsListP);
+(JavaTemps(), this->setRandomGeographicMapCellHistory(javaRaw(this->waypointPathsListP)));
     
 
                                     }
                                 
                         else {
-                            waypointLayer->getWaypointBehavior()->getWaypoint()->visit(this->associatedAdvancedRTSGameLayer);
+                            (JavaTemps(), javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(waypointLayer)->getWaypointBehavior()))->getWaypoint()))->visit(javaRaw(this->associatedAdvancedRTSGameLayer)));
     
-this->associatedAdvancedRTSGameLayer->getCaptionAnimationHelper()->update(this->unitWaypointStrings->ALREADY_THERE_SHORT, BasicColorFactory::getInstance()->YELLOW);
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->associatedAdvancedRTSGameLayer)->getCaptionAnimationHelper()))->update(JavaTemps().keep(javaHere(this->unitWaypointStrings)->ALREADY_THERE_SHORT), JavaTemps().keep(javaHere(JavaTemps().keep(BasicColorFactory::getInstance()))->YELLOW)));
     
-this->updatePathOnTargetMove(this->unitWaypointStrings->_ALREADY_THERE_SHORT);
+(JavaTemps(), this->updatePathOnTargetMove(JavaTemps().keep(javaHere(this->unitWaypointStrings)->_ALREADY_THERE_SHORT)));
     
 
                         }
                             
 }
 
-auto GDWaypointBehavior2::runningWaypointPathList_owner() -> BasicArrayList* { static std::unique_ptr<BasicArrayList> value(new BasicArrayListD()); return value.get(); }
-BasicArrayList* GDWaypointBehavior2::runningWaypointPathList = GDWaypointBehavior2::runningWaypointPathList_owner();
+decltype(GDWaypointBehavior2::runningWaypointPathList) GDWaypointBehavior2::runningWaypointPathList = (JavaTemps(), JavaNew<BasicArrayListD>().get());
 
                 //@Throws(Exception.constructor)
             
     auto GDWaypointBehavior2::runWaypointPathTask(PathFindingLayerInterface* waypointLayer) -> void{
-this->setWaypointPathsList(GDWaypointBehavior2::runningWaypointPathList);
+(JavaTemps(), this->setWaypointPathsList(javaRaw(GDWaypointBehavior2::runningWaypointPathList)));
     
 
-                        if(this->waypointPathRunnable->isRunning())
+                        if((JavaTemps(), javaHere(this->waypointPathRunnable)->isRunning()))
                         
                                     {
-                                    
-
-
-                            throw Exception("Should never be running here");
-                    
+                                    throw (JavaTemps(), Exception("Should never be running here"));
 
                                     }
                                 
-this->waypointPathRunnable->setRunning(true);
+(JavaTemps(), javaHere(this->waypointPathRunnable)->setRunning(true));
     
-this->waypointPathRunnable->setUnitLayer(this->associatedAdvancedRTSGameLayer);
+(JavaTemps(), javaHere(this->waypointPathRunnable)->setUnitLayer(javaRaw(this->associatedAdvancedRTSGameLayer)));
     
-this->waypointPathRunnable->setTargetLayer(waypointLayer);
+(JavaTemps(), javaHere(this->waypointPathRunnable)->setTargetLayer(waypointLayer));
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->runTaskWithPriority(values...)) { if (auto* widget = dynamic_cast<PathFindingThreadPool*>(receiver)) return widget->PathFindingThreadPool::runTaskWithPriority(values...); return receiver->runTaskWithPriority(values...); }(this->pathFindingThreadPool, this->waypointPathRunnable));;
+(JavaTemps(), javaHere(this->pathFindingThreadPool)->runTaskWithPriority(javaRaw(this->waypointPathRunnable)));
     
 }
 
@@ -1234,19 +1138,19 @@ this->waypointPathRunnable->setTargetLayer(waypointLayer);
                 //@Throws(Exception.constructor)
             
     auto GDWaypointBehavior2::removeWaypoint(PathFindingLayerInterface* waypointLayer, std::string reason) -> void{
-this->associatedAdvancedRTSGameLayer->getWaypoint2LogHelper()->removeWaypoint(this->associatedAdvancedRTSGameLayer, this, waypointLayer, reason);
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->associatedAdvancedRTSGameLayer)->getWaypoint2LogHelper()))->removeWaypoint(javaRaw(this->associatedAdvancedRTSGameLayer), this, waypointLayer, reason));
     
-this->targetListP->remove(waypointLayer);
+(JavaTemps(), javaHere(this->targetListP)->remove(waypointLayer));
     
-this->associatedAdvancedRTSGameLayer->getWaypoint2LogHelper()->removeWaypointList(this->associatedAdvancedRTSGameLayer, this, this->targetListP);
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->associatedAdvancedRTSGameLayer)->getWaypoint2LogHelper()))->removeWaypointList(javaRaw(this->associatedAdvancedRTSGameLayer), this, javaRaw(this->targetListP)));
     
 
                         if(this->currentTargetLayerInterfaceP == waypointLayer)
                         
                                     {
-                                    this->associatedAdvancedRTSGameLayer->getWaypoint2LogHelper()->removeWaypointClear(this->associatedAdvancedRTSGameLayer);
+                                    (JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->associatedAdvancedRTSGameLayer)->getWaypoint2LogHelper()))->removeWaypointClear(javaRaw(this->associatedAdvancedRTSGameLayer)));
     
-this->clearTarget();
+(JavaTemps(), this->clearTarget());
     
 
                                     }
@@ -1257,25 +1161,25 @@ this->clearTarget();
                 //@Throws(Exception.constructor)
             
     auto GDWaypointBehavior2::clearTarget() -> void{
-this->associatedAdvancedRTSGameLayer->getWaypoint2LogHelper()->clearTarget(this->associatedAdvancedRTSGameLayer);
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->associatedAdvancedRTSGameLayer)->getWaypoint2LogHelper()))->clearTarget(javaRaw(this->associatedAdvancedRTSGameLayer)));
     
-this->setCurrentTargetLayerInterface(CollidableDestroyableDamageableLayer::getNullInstance());
+(JavaTemps(), this->setCurrentTargetLayerInterface(JavaTemps().keep(CollidableDestroyableDamageableLayer::getNullInstance())));
     
-this->setTrackingWaypoint(false);
+(JavaTemps(), this->setTrackingWaypoint(false));
     
-this->setCurrentTargetDistance(Integer.MAX_VALUE);
+(JavaTemps(), this->setCurrentTargetDistance(javaRaw(Integer.MAX_VALUE)));
     
-TrackingEventHandler::getInstance()->fireEvent(this->associatedAdvancedRTSGameLayer->getTrackingEvent());
+(JavaTemps(), javaHere(JavaTemps().keep(TrackingEventHandler::getInstance()))->fireEvent(JavaTemps().keep(javaHere(this->associatedAdvancedRTSGameLayer)->getTrackingEvent())));
     
 }
 
 
     auto GDWaypointBehavior2::isWaypointListEmptyOrOnlyTargets() -> bool{
 
-    BasicArrayList* list = this->targetListP;;
+    JavaFin<BasicArrayList*> list = this->targetListP;;
     
 
-                        if(list->size() == 0)
+                        if((JavaTemps(), list->size() == 0))
                         
                                     {
                                     
@@ -1293,13 +1197,13 @@ TrackingEventHandler::getInstance()->fireEvent(this->associatedAdvancedRTSGameLa
 
         
                         for (
-    int32_t index = list->size() -1;index >= 0; index--)
+    int32_t index = (JavaTemps(), list->size() -1);index >= 0; index--)
         {
 
-    PathFindingLayerInterface* layerInterface = dynamic_cast<PathFindingLayerInterface*>(list->get(index));;
+    JavaFin<PathFindingLayerInterface*> layerInterface = (JavaTemps(), javaFresh(javaCast<PathFindingLayerInterface*>(JavaTemps().keep(list->get(index)))));;
     
 
-                        if(layerInterface->isWaypointListEmptyOrOnlyTargets())
+                        if((JavaTemps(), javaHere(layerInterface)->isWaypointListEmptyOrOnlyTargets()))
                         
                                     {
                                     
@@ -1331,7 +1235,7 @@ TrackingEventHandler::getInstance()->fireEvent(this->associatedAdvancedRTSGameLa
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return targetDistance < this->closeRange +layerInterface->getHalfHeight();
+                        return JavaTemps().keep(targetDistance < this->closeRange +javaHere(layerInterface)->getHalfHeight());
 }
 
 
@@ -1342,33 +1246,33 @@ TrackingEventHandler::getInstance()->fireEvent(this->associatedAdvancedRTSGameLa
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return targetDistance < this->sensorRange +layerInterface->getHalfHeight();
+                        return JavaTemps().keep(targetDistance < this->sensorRange +javaHere(layerInterface)->getHalfHeight());
 }
 
 
     auto GDWaypointBehavior2::getCurrentTargetingStateString() -> std::string{
 
-    StringMaker* stringBuffer = new StringMaker();;
+    JavaFin<StringMaker*> stringBuffer = (JavaTemps(), javaFresh(JavaNew<StringMaker>().get()));;
     
 
-                        if((dynamic_cast<const void*>(this->currentTargetLayerInterfaceP) != dynamic_cast<const void*>(CollidableDestroyableDamageableLayer::getNullInstance())))
+                        if((JavaTemps(), (dynamic_cast<const void*>(javaRaw(this->currentTargetLayerInterfaceP)) != dynamic_cast<const void*>(JavaTemps().keep(CollidableDestroyableDamageableLayer::getNullInstance())))))
                         
                                     {
-                                    stringBuffer->append(GDWaypointBehavior2::TARGET_LAYER);
+                                    (JavaTemps(), stringBuffer->append(javaRaw(GDWaypointBehavior2::TARGET_LAYER)));
     
-stringBuffer->append(CommonSeps::getInstance()->SPACE);
+(JavaTemps(), stringBuffer->append(JavaTemps().keep(javaHere(JavaTemps().keep(CommonSeps::getInstance()))->SPACE)));
     
-stringBuffer->append(this->currentTargetLayerInterfaceP->getName());
+(JavaTemps(), stringBuffer->append(JavaTemps().keep(javaHere(this->currentTargetLayerInterfaceP)->getName())));
     
-stringBuffer->append(" with");
+(JavaTemps(), stringBuffer->append(" with"));
     
-stringBuffer->append(CommonSeps::getInstance()->SPACE);
+(JavaTemps(), stringBuffer->append(JavaTemps().keep(javaHere(JavaTemps().keep(CommonSeps::getInstance()))->SPACE)));
     
-stringBuffer->append(GDWaypointBehavior2::TARGET_DISTANCE);
+(JavaTemps(), stringBuffer->append(javaRaw(GDWaypointBehavior2::TARGET_DISTANCE)));
     
-stringBuffer->append(CommonSeps::getInstance()->SPACE);
+(JavaTemps(), stringBuffer->append(JavaTemps().keep(javaHere(JavaTemps().keep(CommonSeps::getInstance()))->SPACE)));
     
-stringBuffer->appendint(this->getCurrentTargetDistance());
+(JavaTemps(), stringBuffer->appendint(JavaTemps().keep(this->getCurrentTargetDistance())));
     
 
                                     }
@@ -1379,7 +1283,7 @@ stringBuffer->appendint(this->getCurrentTargetDistance());
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return JavaString::valueOf(stringBuffer);;
+                        return JavaTemps().keep(JavaString::valueOf(javaRaw(stringBuffer)));;
 }
 
 
@@ -1387,54 +1291,61 @@ stringBuffer->appendint(this->getCurrentTargetDistance());
             
     auto GDWaypointBehavior2::addWaypointFromUser(PathFindingLayerInterface* advancedRTSGameLayer) -> void{
 
-                        if(advancedRTSGameLayer->isDestroyed())
+                        if((JavaTemps(), javaHere(advancedRTSGameLayer)->isDestroyed()))
                         
                                     {
-                                    
-
-
-                            throw Exception(JavaString::valueOf("Trying to add a dead: ") +JavaString::valueOf(advancedRTSGameLayer));
-                    
+                                    throw (JavaTemps(), Exception(JavaTemps().keep(JavaString::valueOf("Trying to add a dead: ") +JavaString::valueOf(advancedRTSGameLayer))));
 
                                     }
                                 
-this->associatedAdvancedRTSGameLayer->getWaypoint2LogHelper()->addWaypointFromUser(this->associatedAdvancedRTSGameLayer, advancedRTSGameLayer);
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->associatedAdvancedRTSGameLayer)->getWaypoint2LogHelper()))->addWaypointFromUser(javaRaw(this->associatedAdvancedRTSGameLayer), advancedRTSGameLayer));
     
-this->targetListP->clear();
+(JavaTemps(), javaHere(this->targetListP)->clear());
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->add(values...)) { if (auto* widget = dynamic_cast<ImmutableBasicArrayList*>(receiver)) return widget->ImmutableBasicArrayList::add(values...); return receiver->add(values...); }(this->targetListP, advancedRTSGameLayer));;
+(JavaTemps(), javaHere(this->targetListP)->add(advancedRTSGameLayer));
     
-this->clearTarget();
+(JavaTemps(), this->clearTarget());
     
 }
 
 
-GDWaypointBehavior2::BuildingSteeringVisitor::BuildingSteeringVisitor() : positionList(new BasicArrayListD()) {
+GDWaypointBehavior2::BuildingSteeringVisitor::BuildingSteeringVisitor() : BuildingSteeringVisitor(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
+        
+auto GDWaypointBehavior2::BuildingSteeringVisitor::javaConstruct() -> void {
+        (JavaTemps(), JavaSuper<SteeringVisitor>{this});
+        (JavaTemps(), this->javaFields());
+        }
+        
+GDWaypointBehavior2::BuildingSteeringVisitor::BuildingSteeringVisitor(JavaBlank javaBlank) : SteeringVisitor(javaBlank) {
+            (void) javaBlank;
+        }
+
         
     auto GDWaypointBehavior2::BuildingSteeringVisitor::visit(Object* anyType) -> Object*{
 
         try {
             
-                        if(this->getList()->size() > 0)
+                        if((JavaTemps(), javaHere(JavaTemps().keep(this->getList()))->size() > 0))
                         
                                     {
                                     
-    AllBinaryLayer* allbinaryLayer = dynamic_cast<AllBinaryLayer*>(this->getList()->get(int32_t(0)));;
+    JavaFin<AllBinaryLayer*> allbinaryLayer = (JavaTemps(), javaFresh(javaCast<AllBinaryLayer*>(JavaTemps().keep(javaHere(JavaTemps().keep(this->getList()))->get(int32_t(0))))));;
     
 
-    GeographicMapCellPosition* cellPosition = dynamic_cast<GeographicMapCellPosition*>(this->getPositionList()->get(int32_t(0)));;
+    JavaFin<GeographicMapCellPosition*> cellPosition = (JavaTemps(), javaFresh(javaCast<GeographicMapCellPosition*>(JavaTemps().keep(javaHere(JavaTemps().keep(this->getPositionList()))->get(int32_t(0))))));;
     
 
-    bool clear = outer->buildingChase(allbinaryLayer, cellPosition);;
+    bool clear = (JavaTemps(), javaHere(outer)->buildingChase(javaRaw(allbinaryLayer), javaRaw(cellPosition)));;
     
 
                         if(clear)
                         
                                     {
-                                    this->getList()->clear();
+                                    (JavaTemps(), javaHere(JavaTemps().keep(this->getList()))->clear());
     
-this->positionList->clear();
+(JavaTemps(), javaHere(this->positionList)->clear());
     
 
 
@@ -1442,7 +1353,7 @@ this->positionList->clear();
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return JavaBoxes::toObject(NullUtil::getInstance()->NULL_OBJECT);
+                        return JavaTemps().keep(JavaBoxes::toObject(JavaTemps().keep(javaHere(JavaTemps().keep(NullUtil::getInstance()))->NULL_OBJECT)));
 
                                     }
                                 
@@ -1452,7 +1363,7 @@ this->positionList->clear();
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return JavaBoxes::toObject(Boolean::FALSE);
+                        return JavaTemps().keep(JavaBoxes::toObject(javaRaw(Boolean::FALSE)));
 
                                     }
                                 
@@ -1462,18 +1373,18 @@ this->positionList->clear();
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return JavaBoxes::toObject(NullUtil::getInstance()->NULL_OBJECT);
+                        return JavaTemps().keep(JavaBoxes::toObject(JavaTemps().keep(javaHere(JavaTemps().keep(NullUtil::getInstance()))->NULL_OBJECT)));
 
                 //: 
-} catch(Exception& e) 
-            {
+} catch(Exception& e_javaThrown)
+            { const auto e_javaHeld = javaCaught(e_javaThrown); Exception& e = *e_javaHeld.get(); (void) e;
 
-    CommonStrings* commonStrings = CommonStrings::getInstance();;
+    JavaFin<CommonStrings*> commonStrings = (JavaTemps(), javaFresh(CommonStrings::getInstance()));;
     
 
-    LogUtil* logUtil = LogUtil::getInstance();;
+    JavaFin<LogUtil*> logUtil = (JavaTemps(), javaFresh(LogUtil::getInstance()));;
     
-logUtil->put(commonStrings->EXCEPTION, this, "visit", &e);
+(JavaTemps(), logUtil->put(JavaTemps().keep(commonStrings->EXCEPTION), this, "visit", &e));
     
 
 
@@ -1481,7 +1392,7 @@ logUtil->put(commonStrings->EXCEPTION, this, "visit", &e);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return JavaBoxes::toObject(NullUtil::getInstance()->NULL_OBJECT);
+                        return JavaTemps().keep(JavaBoxes::toObject(JavaTemps().keep(javaHere(JavaTemps().keep(NullUtil::getInstance()))->NULL_OBJECT)));
 }
 
 }
@@ -1498,25 +1409,31 @@ logUtil->put(commonStrings->EXCEPTION, this, "visit", &e);
 }
 
 
+    auto GDWaypointBehavior2::BuildingSteeringVisitor::javaFields() -> void{
+(JavaTemps(), this->positionList= javaFresh(JavaNew<BasicArrayListD>().get()));
+    
+}
+
+
                 //@Throws(Exception.constructor)
             
     auto GDWaypointBehavior2::addBuildingChase(AllBinaryLayer* allbinaryLayer, GeographicMapCellPosition* cellPosition) -> void{
 
-                        if(!this->buildingSteeringVisitor->getList()->contains(allbinaryLayer))
+                        if((JavaTemps(), !JavaString::contains(JavaTemps().keep(javaHere(this->buildingSteeringVisitor)->getList()), javaRaw(allbinaryLayer))))
                         
                                     {
-                                    this->buildingSteeringVisitor->getList()->add(allbinaryLayer);
+                                    (JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->buildingSteeringVisitor)->getList()))->add(javaRaw(allbinaryLayer)));
     
-this->buildingSteeringVisitor->getPositionList()->add(cellPosition);
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->buildingSteeringVisitor)->getPositionList()))->add(javaRaw(cellPosition)));
     
 
                                     }
                                 
 
-                        if(!this->getSteeringVisitorList()->contains(this->buildingSteeringVisitor))
+                        if((JavaTemps(), !JavaString::contains(JavaTemps().keep(this->getSteeringVisitorList()), javaRaw(this->buildingSteeringVisitor))))
                         
                                     {
-                                    ([](auto* receiver, auto&&... values) -> decltype(receiver->add(values...)) { if (auto* widget = dynamic_cast<ImmutableBasicArrayList*>(receiver)) return widget->ImmutableBasicArrayList::add(values...); return receiver->add(values...); }(this->getSteeringVisitorList(), this->buildingSteeringVisitor));;
+                                    (JavaTemps(), javaHere(JavaTemps().keep(this->getSteeringVisitorList()))->add(javaRaw(this->buildingSteeringVisitor)));
     
 
                                     }
@@ -1533,7 +1450,7 @@ this->buildingSteeringVisitor->getPositionList()->add(cellPosition);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->associatedAdvancedRTSGameLayer->buildingChase(allbinaryLayer, cellPosition);;
+                        return JavaTemps().keep(javaHere(this->associatedAdvancedRTSGameLayer)->buildingChase(javaRaw(allbinaryLayer), javaRaw(cellPosition)));;
 }
 
 
@@ -1549,9 +1466,31 @@ this->buildingSteeringVisitor->getPositionList()->add(cellPosition);
 
 
     auto GDWaypointBehavior2::setNextUnvisitedPathGeographicMapCellPosition(GeographicMapCellPosition* nextUnvisitedPathGeographicMapCellPosition) -> void{
-this->associatedAdvancedRTSGameLayer->getWaypointLogHelper()->setNextUnvisitedPathGeographicMapCellPosition(this->associatedAdvancedRTSGameLayer, this->nextUnvisitedPathGeographicMapCellPositionP, nextUnvisitedPathGeographicMapCellPosition);
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->associatedAdvancedRTSGameLayer)->getWaypointLogHelper()))->setNextUnvisitedPathGeographicMapCellPosition(javaRaw(this->associatedAdvancedRTSGameLayer), javaRaw(this->nextUnvisitedPathGeographicMapCellPositionP), nextUnvisitedPathGeographicMapCellPosition));
     
 this->nextUnvisitedPathGeographicMapCellPositionP= nextUnvisitedPathGeographicMapCellPosition;
+    
+}
+
+
+    auto GDWaypointBehavior2::javaFields() -> void{
+(JavaTemps(), this->unitWaypointStrings= javaFresh(UnitWaypointStrings::getInstance()));
+    
+(JavaTemps(), this->layerDistanceUtil= javaFresh(LayerDistanceUtil::getInstance()));
+    
+(JavaTemps(), this->pathFindingThreadPool= javaFresh(PathFindingThreadPool::getInstance()));
+    
+this->sensorRange= 0;
+    
+this->closeRange= 0;
+    
+this->nextUnvisitedPathGeographicMapCellPositionP= SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    
+this->afterNextUnvisitedPathGeographicMapCellPosition= SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    
+(JavaTemps(), this->targetWithoutCachedPathLayerInterface= javaFresh(CollidableDestroyableDamageableLayer::getNullInstance()));
+    
+(JavaTemps(), this->buildingSteeringVisitor= javaFresh(javaConstructInner([&]() { return JavaNew<BuildingSteeringVisitor>().get(); }, this)));
     
 }
 

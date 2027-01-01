@@ -1,4 +1,4 @@
-{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules #-}
+{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules, BangPatterns #-}
 {-# LANGUAGE TypeOperators, FlexibleInstances, FlexibleContexts, DataKinds, TypeApplications, MultiParamTypeClasses, UndecidableInstances #-}
 {-# OPTIONS_GHC -fno-cse -fno-full-laziness #-}
 --
@@ -55,6 +55,7 @@ data GDNode = GDNode
     , commonStrings :: IORef (CommonStrings.CommonStrings)
     , nodeStatsFactory :: IORef (BaseGDNodeStats.BaseGDNodeStats)
     , currentRunnable :: IORef (Runnable.Runnable)
+    , matchedForElse :: IORef (Bool)
     , name :: IORef (Int)
     }
 
@@ -84,6 +85,9 @@ instance (a ~ (BaseGDNodeStats.BaseGDNodeStats)) => JavaFieldOf.JFieldOf "nodeSt
 instance (a ~ (Runnable.Runnable)) => JavaFieldOf.JFieldOf "currentRunnable" GDNode a where
     jfieldOf object = object.currentRunnable
 
+instance (a ~ (Bool)) => JavaFieldOf.JFieldOf "matchedForElse" GDNode a where
+    jfieldOf object = object.matchedForElse
+
 instance (a ~ (Int)) => JavaFieldOf.JFieldOf "name" GDNode a where
     jfieldOf object = object.name
 
@@ -100,8 +104,9 @@ newRecord_ = do
     commonStrings <- newIORef javaNull
     nodeStatsFactory <- newIORef javaNull
     currentRunnable <- newIORef javaNull
+    matchedForElse <- newIORef False
     name <- newIORef 0
-    let this = GDNode header_ logUtil commonStrings nodeStatsFactory currentRunnable name
+    let this = GDNode header_ logUtil commonStrings nodeStatsFactory currentRunnable matchedForElse name
     jregisterLevel header_ this
     jregisterMethod header_ "init" (\() -> init_impl this)
     jregisterMethod header_ "reset" (\() -> reset_impl this)
@@ -146,7 +151,7 @@ initFields_ this = do
     jset this.logUtil =<< (LogUtil.getInstance)
     jset this.commonStrings =<< (CommonStrings.getInstance)
     jset this.nodeStatsFactory =<< (GDNodeStatsFactory.getInstance)
-    jset this.currentRunnable =<< (fmap (\value_ -> javaCast value_ :: Runnable.Runnable) (NullRunnable.getInstance))
+    jset this.currentRunnable =<< (NullRunnable.getInstance)
     pure ()
 
 new_1 :: Int -> IO GDNode
@@ -182,7 +187,7 @@ reset_super object_ = (reset_impl (javaCast object_ :: GDNode))
 
 reset_impl :: GDNode -> IO (())
 reset_impl this = do
-        assignedValue <- (fmap (\value_ -> javaCast value_ :: Runnable.Runnable) (NullRunnable.getInstance))
+        assignedValue <- (NullRunnable.getInstance)
         jset (this).currentRunnable (assignedValue)
         pure ()
 
@@ -368,7 +373,7 @@ processIndex_super :: (JavaObjectClass this_) => this_ -> Int -> IO (Bool)
 processIndex_super object_ a1 = (processIndex_impl (javaCast object_ :: GDNode)) a1
 
 processIndex_impl :: GDNode -> Int -> IO (Bool)
-processIndex_impl this index = do
+processIndex_impl this !index = do
         jpure (False)
 
 
@@ -380,7 +385,7 @@ processIndexStats_super :: (JavaObjectClass this_) => this_ -> Int -> IO (())
 processIndexStats_super object_ a1 = (processIndexStats_impl (javaCast object_ :: GDNode)) a1
 
 processIndexStats_impl :: GDNode -> Int -> IO (())
-processIndexStats_impl this index = do
+processIndexStats_impl this !index = do
         Control.Monad.void (BaseGDNodeStats.push ((jget (this).nodeStatsFactory)) 6 (jget (this).name))
         pure ()
 
@@ -405,7 +410,7 @@ processIndexEnd_super :: (JavaObjectClass this_) => this_ -> Int -> Int -> IO ((
 processIndexEnd_super object_ a1 a2 = (processIndexEnd_impl (javaCast object_ :: GDNode)) a1 a2
 
 processIndexEnd_impl :: GDNode -> Int -> Int -> IO (())
-processIndexEnd_impl this index createIndex = do
+processIndexEnd_impl this !index !createIndex = do
         pure ()
 
 
@@ -458,7 +463,7 @@ processCreateByName_super :: (JavaObjectClass this_) => this_ -> GDObject.GDObje
 processCreateByName_super object_ a1 a2 a3 = (processCreateByName_impl (javaCast object_ :: GDNode)) a1 a2 a3
 
 processCreateByName_impl :: GDNode -> GDObject.GDObject -> String -> Int -> IO (Bool)
-processCreateByName_impl this gdObject createString createIndex = do
+processCreateByName_impl this gdObject !createString !createIndex = do
         when True $ do
             javaThrow ((JavaException "RuntimeException" ""))
         jpure (True)
@@ -542,7 +547,7 @@ processGDGameLayer_super :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGa
 processGDGameLayer_super object_ a1 a2 a3 = (processGDGameLayer_impl (javaCast object_ :: GDNode)) a1 a2 a3
 
 processGDGameLayer_impl :: GDNode -> GDGameLayer.GDGameLayer -> Int -> Int -> IO (())
-processGDGameLayer_impl this gameLayer x y = do
+processGDGameLayer_impl this gameLayer !x !y = do
         javaThrow ((JavaException "RuntimeException" ""))
         pure ()
 
@@ -554,7 +559,7 @@ processGDObject_super :: (JavaObjectClass this_) => this_ -> GDObject.GDObject -
 processGDObject_super object_ a1 a2 a3 = (processGDObject_impl (javaCast object_ :: GDNode)) a1 a2 a3
 
 processGDObject_impl :: GDNode -> GDObject.GDObject -> Int -> Int -> IO (())
-processGDObject_impl this gdObject x y = do
+processGDObject_impl this gdObject !x !y = do
         javaThrow ((JavaException "RuntimeException" ""))
         pure ()
 
@@ -618,7 +623,8 @@ getReturnValue_super object_ = (getReturnValue_impl (javaCast object_ :: GDNode)
 
 getReturnValue_impl :: GDNode -> IO (Any.Any)
 getReturnValue_impl this = do
-        jpure ((jtoObject (jget ((jio (NullUtil.getInstance))).nULL_OBJECT)))
+        hoisted_N68963 <- (NullUtil.getInstance)
+        jpure ((jtoObject (jget (hoisted_N68963).nULL_OBJECT)))
 
 
 getName :: (JavaObjectClass this_) => this_ -> IO (Int64)

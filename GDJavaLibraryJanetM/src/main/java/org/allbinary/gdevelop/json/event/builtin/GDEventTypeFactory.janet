@@ -46,7 +46,7 @@
             (if (= (JR/compareTo _type (this :f_FOR_EACH)) 0)
             (do
             (break (this :f_FOR_EACH)))
-            (if (= (JR/compareTo _type (this :f_FOR_EACH_CHILD)) 0)
+            (if (or (= (this :f_FOR_EACH_CHILD) _type) (= "BuiltinCommonInstructions::ForEachChildVariable" _type))
             (do
             (break (this :f_FOR_EACH_CHILD)))
             (if (= (JR/compareTo _type (this :f_GROUP)) 0)

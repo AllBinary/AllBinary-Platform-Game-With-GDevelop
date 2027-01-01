@@ -33,10 +33,13 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (JR/constructorTable @{:jclass "GDBehaviorUtil" :jname "org.allbinary.game.layer.behavior.GDBehaviorUtil" :f_PATHFINDING_BEHAVIOR_INDEX 0 :f_DRAGGABLE_BEHAVIOR_INDEX 0 :f_MAX 0} jproto))
+    (var this (JR/constructorTable @{:jclass "GDBehaviorUtil" :jname "org.allbinary.game.layer.behavior.GDBehaviorUtil" :f_PATHFINDING_BEHAVIOR_INDEX 0 :f_DRAGGABLE_BEHAVIOR_INDEX 0 :f_PHYSICS2_BEHAVIOR_INDEX 0 :f_TOPDOWNMOVEMENT_BEHAVIOR_INDEX 0 :f_SPRITEPROJECTION_BEHAVIOR_INDEX 0 :f_MAX 0} jproto))
     (put this :f_PATHFINDING_BEHAVIOR_INDEX 0)
     (put this :f_DRAGGABLE_BEHAVIOR_INDEX 1)
-    (put this :f_MAX (JR/i32 (+ (this :f_DRAGGABLE_BEHAVIOR_INDEX) 1)))
+    (put this :f_PHYSICS2_BEHAVIOR_INDEX 2)
+    (put this :f_TOPDOWNMOVEMENT_BEHAVIOR_INDEX (JR/i32 (+ (this :f_PHYSICS2_BEHAVIOR_INDEX) 1)))
+    (put this :f_SPRITEPROJECTION_BEHAVIOR_INDEX (JR/i32 (+ (this :f_TOPDOWNMOVEMENT_BEHAVIOR_INDEX) 1)))
+    (put this :f_MAX (JR/i32 (+ (this :f_SPRITEPROJECTION_BEHAVIOR_INDEX) 1)))
     this))
 
     

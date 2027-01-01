@@ -41,6 +41,7 @@ typedef struct PathFindingBehavior PathFindingBehavior;
 struct PathFindingBehavior {
     GDBehavior base;
 };
+extern const JavaRefs PathFindingBehavior_refs;
 
 
 PathFindingBehavior* PathFindingBehavior_new(void);

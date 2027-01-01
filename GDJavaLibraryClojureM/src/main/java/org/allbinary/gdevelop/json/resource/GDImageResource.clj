@@ -27,7 +27,7 @@
   (let [ l_kind p_kind l_jsonObject p_jsonObject l_gdProjectStrings (volatile! nil)]
         (GDResource/jinit_2 this l_kind l_jsonObject) (jinitfields this)
         (vreset! l_gdProjectStrings (JR/scall 'GDProjectStrings :jm_getInstance_0))
-        (JR/fset this :smooth (JR/invoke l_jsonObject :jm_getBoolean_1 (JR/fget @l_gdProjectStrings :SMOOTHED))))
+        (JR/fset this :smooth (JR/invoke l_jsonObject :jm_optBoolean_2 (JR/fget @l_gdProjectStrings :SMOOTHED) false)))
   this)
 
 (defn jnew_2 [p_kind p_jsonObject ]

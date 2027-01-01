@@ -8,6 +8,7 @@
 (import ../../../../../../allbinary_java :as JR)
 (def- jfile (dyn :current-file))
 (defn- GDProjectStrings/jm_getInstance [& args] (JR/call jfile "../../../../../../org/allbinary/gdevelop/json/GDProjectStrings" "jm_getInstance" args))
+(defn- GDEvent/jnew_2 [& args] (JR/call jfile "../../../../../../org/allbinary/gdevelop/json/event/GDEvent" "jnew_2" args))
 (defn- GDEvent/jstatic_NULL_GDEVENT [& args] (JR/call jfile "../../../../../../org/allbinary/gdevelop/json/event/GDEvent" "jstatic_NULL_GDEVENT" args))
 (defn- GDEventTypeFactory/jm_getInstance [& args] (JR/call jfile "./GDEventTypeFactory" "jm_getInstance" args))
 (defn- GDWhileEvent/jnew_2 [& args] (JR/call jfile "./GDWhileEvent" "jnew_2" args))
@@ -45,6 +46,9 @@
         (var _gdProjectStrings (GDProjectStrings/jm_getInstance))
         (var _eventTypeFactory (GDEventTypeFactory/jm_getInstance))
         (var _type (JR/invoke _jsonObject :jm_getString (_gdProjectStrings :f_TYPE)))
+        (if (= "BuiltinCommonInstructions::JsCode" _type)
+            (do
+            (break (GDEvent/jnew_2 _type _jsonObject))))
         (set _type (JR/invoke _eventTypeFactory :jm_get _type))
         (if (= _type (_eventTypeFactory :f_COMMENT))
             (do

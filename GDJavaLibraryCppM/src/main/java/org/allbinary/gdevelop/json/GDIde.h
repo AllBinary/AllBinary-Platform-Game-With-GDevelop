@@ -64,44 +64,50 @@ class GDIde
 
             
     public: GDIde();
+    public: void javaConstruct();
         
-    public: int32_t major= 0;
+    public: using JavaTwoStep = void;
+    public: explicit GDIde(JavaBlank javaBlank);
+        
+    public: int32_t major = {};
 
-    public: int32_t minor= 0;
+    public: int32_t minor = {};
 
-    public: int32_t build= 0;
+    public: int32_t build = {};
 
-    public: int32_t revision= 0;
+    public: int32_t revision = {};
 
-    public: std::string author;
+    public: std::string author = {};
 
-    public: std::string packageName;
+    public: std::string packageName = {};
 
-    public: std::string orientation;
+    public: std::string orientation = {};
 
-    public: bool folderProject= false;
+    public: bool folderProject = {};
 
-    public: std::string latestCompilationDirectory;
+    public: std::string latestCompilationDirectory = {};
 
-    public: JSONObject* platformSpecificAssets;
+    public: JavaVar<JSONObject*> platformSpecificAssets = {};
 
-    public: JSONObject* loadingScreen;
+    public: JavaVar<JSONObject*> loadingScreen = {};
 
-    public: JSONArray* extensionProperties;
+    public: JavaVar<JSONArray*> extensionProperties = {};
 
-    public: std::string currentPlatformName;
+    public: std::string currentPlatformName = {};
 
-    public: JSONArray* platforms;
+    public: JavaVar<JSONArray*> platforms = {};
 
-    public: JSONArray* objectsGroups;
+    public: JavaVar<JSONArray*> objectsGroups = {};
 
-    public: JSONArray* externalEvents;
+    public: JavaVar<JSONArray*> externalEvents = {};
 
-    public: JSONArray* eventsFunctionsExtensions;
+    public: JavaVar<JSONArray*> eventsFunctionsExtensions = {};
 
                 //@Throws(JSONException.constructor)
             
-    public: void load(JSONObject* gameAsConfiguration);
+    public: virtual void load(JSONObject* gameAsConfiguration);
+
+    private: void javaFields();
 
 };
 

@@ -37,9 +37,9 @@ class GDGameLayerManager : org_allbinary_game_layer_AllBinaryGameLayerManager.Al
     alias GeographicMapCompositeInterface = org_allbinary_media_graphics_geography_map_GeographicMapCompositeInterface.GeographicMapCompositeInterface;
     alias GeographicMapEventHandler = org_allbinary_media_graphics_geography_map_GeographicMapEventHandler.GeographicMapEventHandler;
     alias AllBinaryGameLayerManager = org_allbinary_game_layer_AllBinaryGameLayerManager.AllBinaryGameLayerManager;
-    private BasicGeographicMap[] geographicMapInterfaceArray;
+    private BasicGeographicMap[] geographicMapInterfaceArray; alias geographicMapInterfaceArray_jfield = geographicMapInterfaceArray;
     private GeographicMapCellType[] geographicMapCellTypeArray_jfield;
-    int layout = 0;
+    int layout = 0; alias layout_jfield = layout;
     private static __gshared int jcell_MAX_LEVEL;
     static ref int MAX_LEVEL() { jclinit(); return jcell_MAX_LEVEL; }
 private static __gshared bool jclinitDone;
@@ -85,9 +85,9 @@ private void jfields_GDGameLayerManager()
     void setGeographicMapInterface(BasicGeographicMap[] geographicMapInterfaceArray)
     {
         CommonStrings commonStrings = CommonStrings.getInstance();
-        this.logUtil.putF(commonStrings.START ~ jstr(this), this, commonStrings.PROCESS);
+        this.logUtil.putF(jnonNull(jstr(commonStrings.START) ~ jstr(this)), this, commonStrings.PROCESS);
         this.geographicMapInterfaceArray = geographicMapInterfaceArray;
-        this.geographicMapCellTypeArray_jfield = new GeographicMapCellType[](cast(int) this.geographicMapInterfaceArray.length);
+        this.geographicMapCellTypeArray_jfield = jnewArray!(GeographicMapCellType[])(cast(int) this.geographicMapInterfaceArray.length);
         GeographicMapEventHandler geographicMapEventHandler = GeographicMapEventHandler.getInstance();
         geographicMapEventHandler.fireEvent();
         geographicMapEventHandler.removeAllListeners();

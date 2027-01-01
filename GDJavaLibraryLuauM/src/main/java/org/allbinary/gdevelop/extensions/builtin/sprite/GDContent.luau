@@ -16,6 +16,7 @@ local java_lazy, java_real = JR.java_lazy, JR.java_real
 
 local String = JR.java_lazy("java.lang.String")
 local Number = JR.java_lazy("java.lang.Number")
+local Double = JR.java_lazy("java.lang.Double")
 local GDProjectStrings = java_lazy("org.allbinary.gdevelop.json.GDProjectStrings")
 local BasicArrayList = java_lazy("org.allbinary.util.BasicArrayList")
 local BasicArrayListD = java_lazy("org.allbinary.util.BasicArrayListD")
@@ -75,11 +76,11 @@ function GDContent._jinit(self, jsonObject)
         self.layerIndex = jsonObject:getInt(projectStrings.LAYER_INDEX)
         local levelIndex = 0
         if jsonObject:has(projectStrings.LEVEL_INDEX) then
-            jsonObject:getInt(projectStrings.LEVEL_INDEX)
+            levelIndex = jsonObject:getInt(projectStrings.LEVEL_INDEX)
         end
         self.levelIndex = levelIndex
-        self.animationSpeedScale = jsonObject:getNumber(projectStrings.ANIMATION_SPEED_SCALE)
-        self.animationFps = jsonObject:getNumber(projectStrings.ANIMATION_FPS)
+        self.animationSpeedScale = tostring(jsonObject:getDouble(projectStrings.ANIMATION_SPEED_SCALE))
+        self.animationFps = tostring(jsonObject:getDouble(projectStrings.ANIMATION_FPS))
     return self
 end
 

@@ -46,14 +46,34 @@ local function java_exception(className, message, cause)
     return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
 end
 
+local java_fmod = math.fmod
+local function java_div_zero()
+    error(require("java.lang.ArithmeticException").new("/ by zero"), 0)
+end
+
 local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
+    if b == 0 then java_div_zero() end
+    local q = a // b
+    if q < 0 and q * b ~= a then q = q + 1 end
+    if q == 0x80000000 then return -0x80000000 end
+    return q | 0
+end
+
+local function java_ldiv(a, b)
+    if b == 0 then java_div_zero() end
+    local q = a // b
+    if q < 0 and q * b ~= a then q = q + 1 end
+    return q | 0
+end
+
+local function java_irem(a, b)
+    if b == 0 then java_div_zero() end
+    return java_fmod(a, b)
 end
 
 local function java_div(a, b)
     if math.type(a) == "integer" and math.type(b) == "integer" then
+        if b == 0 then java_div_zero() end
         local q = a // b
         if q < 0 and q * b ~= a then q = q + 1 end
         return q
@@ -61,15 +81,40 @@ local function java_div(a, b)
     return a / b
 end
 
+local function java_rem(a, b)
+    if b == 0 and math.type(a) == "integer" and math.type(b) == "integer" then java_div_zero() end
+    return java_fmod(a, b)
+end
+
+local function java_lsar(a, n)
+    n = n & 63
+    if n == 63 then if a < 0 then return -1 end return 0 end
+    return a // (1 << n)
+end
+
 local function java_int(value)
+    if math.type(value) == "integer" then return (value + 0x80000000 & 0xFFFFFFFF) - 0x80000000 end
     -- a char (1 character string) whose type the converter did not know: (byte) name.charAt(i)
     if type(value) == "string" then
         local ok, code = pcall(utf8.codepoint, value)
         if ok and code ~= nil then return code end
         return string.byte(value) or 0
     end
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
+    if value ~= value then return 0 end
+    if value >= 2147483647 then return 2147483647 end
+    if value <= -2147483648 then return -2147483648 end
+    if value < 0 then return (-((-value) // 1)) | 0 end
+    return (value // 1) | 0
+end
+
+local function java_long(value)
+    if math.type(value) == "integer" then return value end
+    if type(value) == "string" then return java_int(value) end
+    if value ~= value then return 0 end
+    if value >= 9.2233720368547758e18 then return math.maxinteger end
+    if value <= -9.2233720368547758e18 then return math.mininteger end
+    if value < 0 then return (-((-value) // 1)) | 0 end
+    return (value // 1) | 0
 end
 
 -- class table GDResourceFactory is declared before the requires
@@ -82,6 +127,9 @@ function GDResourceFactory:_init_fields()
     self.KIND = "kind"
     self.IMAGE = "image"
     self.AUDIO = "audio"
+    self.ATLAS = "atlas"
+    self.SPINE = "spine"
+    self.MODEL_3D = "model3D"
     self.FONT = "font"
     self.VIDEO = "video"
     self.JSON = "json"
@@ -106,6 +154,15 @@ end
 
 
 function GDResourceFactory:get(kind)
+        if (self.ATLAS == kind) then
+            return self.ATLAS
+        end
+        if (self.SPINE == kind) then
+            return self.SPINE
+        end
+        if (self.MODEL_3D == kind) then
+            return self.MODEL_3D
+        end
         if rawequal(((kind < self.IMAGE and -1) or (kind > self.IMAGE and 1) or 0), 0) then
             return self.IMAGE
         elseif rawequal(((kind < self.AUDIO and -1) or (kind > self.AUDIO and 1) or 0), 0) then
@@ -132,6 +189,9 @@ end
 
 function GDResourceFactory:create(jsonObject)
         local kind = self:get(jsonObject:getString(self.KIND))
+        if rawequal(kind, self.ATLAS) or rawequal(kind, self.SPINE) or rawequal(kind, self.MODEL_3D) then
+            return GDResource.new(kind, jsonObject)
+        end
         if rawequal(kind, self.IMAGE) then
             return GDImageResource.new(kind, jsonObject)
         elseif rawequal(kind, self.AUDIO) then

@@ -41,10 +41,13 @@ typedef struct GDNodes GDNodes;
 struct GDNodes {
     BasicArrayList* runnableList;
 };
+extern const JavaRefs GDNodes_refs;
 
 
 GDNodes* GDNodes_new(void);
 void GDNodes_init(GDNodes* this);
+#define GDNodes_new0 GDNodes_new
+#define GDNodes_init0 GDNodes_init
 
 void GDNodes_process(GDNodes* this);
 

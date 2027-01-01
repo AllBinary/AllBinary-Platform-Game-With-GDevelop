@@ -17,8 +17,8 @@ class GDAudioResource : GDResource
     {
         this.jinit_GDResource(kind, jsonObject);
         GDProjectStrings@ gdProjectStrings = GDProjectStrings::getInstance();
-        this.preloadAsSound = jsonObject.getBoolean(gdProjectStrings.PRELOAD_AS_SOUND);
-        this.preloadAsMusic = jsonObject.getBoolean(gdProjectStrings.PRELOAD_AS_MUSIC);
+        this.preloadAsSound = jsonObject.has(gdProjectStrings.PRELOAD_AS_SOUND) && jsonObject.getBoolean(gdProjectStrings.PRELOAD_AS_SOUND);
+        this.preloadAsMusic = jsonObject.has(gdProjectStrings.PRELOAD_AS_MUSIC) && jsonObject.getBoolean(gdProjectStrings.PRELOAD_AS_MUSIC);
         return this;
     }
 }

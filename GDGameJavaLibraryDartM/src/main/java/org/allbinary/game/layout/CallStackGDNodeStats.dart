@@ -70,14 +70,14 @@ class CallStackGDNodeStats {
                     stringBuilder.appendint(this.callStack[index]![index2]);
                     stringBuilder.append(commonSeps.SEMICOLON);
                     if (stringBuilder.length() > 256) {
-                        this.logUtil.putF(stringBuilder.toString(), anyType, commonStrings.PROCESS);
+                        this.logUtil.putF(jToString(stringBuilder), anyType, commonStrings.PROCESS);
                         stringBuilder.delete(0, stringBuilder.length());
                     }
                 }
             }
         }
         if (stringBuilder.length() > 0) {
-            this.logUtil.putF(stringBuilder.toString(), anyType, commonStrings.PROCESS);
+            this.logUtil.putF(jToString(stringBuilder), anyType, commonStrings.PROCESS);
         }
     }
 }

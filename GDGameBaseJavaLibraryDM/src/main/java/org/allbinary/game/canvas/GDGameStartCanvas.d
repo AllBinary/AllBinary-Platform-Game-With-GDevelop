@@ -67,7 +67,7 @@ class GDGameStartCanvas : org_allbinary_game_displayable_canvas_DemoCanvas.DemoC
     alias AbeClientInformationInterface = org_allbinary_logic_system_security_licensing_AbeClientInformationInterface.AbeClientInformationInterface;
     alias GD0SpecialAnimation = org_allbinary_game_canvas_GD0SpecialAnimation.GD0SpecialAnimation;
     alias GDGameGameCanvas = org_allbinary_game_canvas_GDGameGameCanvas.GDGameGameCanvas;
-    private int WAIT;
+    private int WAIT; alias WAIT_jfield = WAIT;
 
 // Java field initializers and instance initializer blocks run after the super constructor
 private void jfields_GDGameStartCanvas()

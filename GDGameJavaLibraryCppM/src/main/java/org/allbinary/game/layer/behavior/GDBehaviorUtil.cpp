@@ -27,8 +27,6 @@
         
         #include "org/allbinary/game/layer/behavior/GDBehaviorUtil.h"
         
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <cstdint>
             #include <memory>
@@ -75,12 +73,22 @@
 #endif
 
 
-GDBehaviorUtil::GDBehaviorUtil() : MAX(this->DRAGGABLE_BEHAVIOR_INDEX +1) {
+GDBehaviorUtil::GDBehaviorUtil() : GDBehaviorUtil(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
-        auto GDBehaviorUtil::instance_owner() -> GDBehaviorUtil* { static std::unique_ptr<GDBehaviorUtil> value(new GDBehaviorUtil()); return value.get(); }
-GDBehaviorUtil* GDBehaviorUtil::instance = nullptr;
+        
+auto GDBehaviorUtil::javaConstruct() -> void {
+        (JavaTemps(), this->javaFields());
+        }
+        
+GDBehaviorUtil::GDBehaviorUtil(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
 
-    auto GDBehaviorUtil::getInstance() -> GDBehaviorUtil* { return instance_owner(); }
+        auto GDBehaviorUtil::instance_owner() -> JavaVar<GDBehaviorUtil*>& { static JavaOnce<JavaVar<GDBehaviorUtil*>> value; return value.get([](JavaVar<GDBehaviorUtil*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDBehaviorUtil>().get())); }); }
+/*final*/JavaFin<GDBehaviorUtil*> GDBehaviorUtil::instance = std::move(GDBehaviorUtil::instance_owner());
+
+    auto GDBehaviorUtil::getInstance() -> GDBehaviorUtil* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 
 
     auto GDBehaviorUtil::getInstance(int32_t index) -> GDBehavior*{
@@ -94,7 +102,7 @@ GDBehaviorUtil* GDBehaviorUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return PathFindingBehavior::getInstance();;
+                        return JavaTemps().keep(PathFindingBehavior::getInstance());;
 
                                     }
                                 
@@ -108,19 +116,25 @@ GDBehaviorUtil* GDBehaviorUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return DraggableBehavior::getInstance();;
+                        return JavaTemps().keep(DraggableBehavior::getInstance());;
 
                                     }
                                 
                         else {
-                            
-
-
-                            throw RuntimeException();
-                    
+                            throw (JavaTemps(), RuntimeException());
 
                         }
                             
+}
+
+
+    auto GDBehaviorUtil::javaFields() -> void{
+this->TOPDOWNMOVEMENT_BEHAVIOR_INDEX= this->PHYSICS2_BEHAVIOR_INDEX +1;
+    
+this->SPRITEPROJECTION_BEHAVIOR_INDEX= this->TOPDOWNMOVEMENT_BEHAVIOR_INDEX +1;
+    
+this->MAX= this->SPRITEPROJECTION_BEHAVIOR_INDEX +1;
+    
 }
 
 

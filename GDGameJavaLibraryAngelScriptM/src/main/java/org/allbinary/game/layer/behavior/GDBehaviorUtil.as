@@ -19,6 +19,9 @@ class GDBehaviorUtil : JObjectBase
 {
     int PATHFINDING_BEHAVIOR_INDEX;
     int DRAGGABLE_BEHAVIOR_INDEX;
+    int PHYSICS2_BEHAVIOR_INDEX;
+    int TOPDOWNMOVEMENT_BEHAVIOR_INDEX;
+    int SPRITEPROJECTION_BEHAVIOR_INDEX;
     int MAX;
 
     // Java field initializers run after the super constructor
@@ -26,7 +29,10 @@ class GDBehaviorUtil : JObjectBase
     {
     this.PATHFINDING_BEHAVIOR_INDEX = 0;
     this.DRAGGABLE_BEHAVIOR_INDEX = 1;
-    this.MAX = this.DRAGGABLE_BEHAVIOR_INDEX + 1;
+    this.PHYSICS2_BEHAVIOR_INDEX = 2;
+    this.TOPDOWNMOVEMENT_BEHAVIOR_INDEX = this.PHYSICS2_BEHAVIOR_INDEX + 1;
+    this.SPRITEPROJECTION_BEHAVIOR_INDEX = this.TOPDOWNMOVEMENT_BEHAVIOR_INDEX + 1;
+    this.MAX = this.SPRITEPROJECTION_BEHAVIOR_INDEX + 1;
     }
 
     GDBehaviorUtil@ jinit_GDBehaviorUtil()

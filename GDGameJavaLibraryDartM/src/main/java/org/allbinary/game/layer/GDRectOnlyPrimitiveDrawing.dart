@@ -55,8 +55,8 @@ class GDRectOnlyPrimitiveDrawing extends Animation {
     void addFillRectangle(int x, int y, int x2, int y2) {
         this.rectangleFilledAnimation.x = x;
         this.rectangleFilledAnimation.y = y;
-        this.rectangleFilledAnimation.setWidth(x2 - x);
-        this.rectangleFilledAnimation.setHeight(y2 - y);
+        this.rectangleFilledAnimation.setWidth(jint(x2 - x));
+        this.rectangleFilledAnimation.setHeight(jint(y2 - y));
     }
     
 

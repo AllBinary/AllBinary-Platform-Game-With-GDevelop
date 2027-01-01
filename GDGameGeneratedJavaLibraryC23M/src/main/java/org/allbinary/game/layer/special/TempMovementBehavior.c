@@ -3,24 +3,27 @@
 
 
 TempMovementBehavior* TempMovementBehavior_NULL_TEMP_MOVEMENT_BEHAVIOR;
+JAVA_REFS_OF(TempMovementBehavior, nullptr, -1);
+
+
+static void TempMovementBehavior_staticInitBody(void) {
+    J_S(J_SET(TempMovementBehavior_NULL_TEMP_MOVEMENT_BEHAVIOR, J_X(TempMovementBehavior_new())));
+}
 
 void TempMovementBehavior_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
-    TempMovementBehavior_NULL_TEMP_MOVEMENT_BEHAVIOR = TempMovementBehavior_new();
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.game.layer.special.TempMovementBehavior", TempMovementBehavior_staticInitBody);
 }
 
 void TempMovementBehavior_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("TempMovementBehavior", nullptr);
+    java_register_class_name("TempMovementBehavior", "org.allbinary.game.layer.special.TempMovementBehavior");
     java_register_method("TempMovementBehavior", "<new>", (void*) TempMovementBehavior_new);
+    registered = true;
 }
 
 void TempMovementBehavior_init(TempMovementBehavior* this) {
@@ -29,7 +32,7 @@ void TempMovementBehavior_init(TempMovementBehavior* this) {
 }
 
 TempMovementBehavior* TempMovementBehavior_new(void) {
-    TempMovementBehavior* this = java_object_alloc(sizeof(TempMovementBehavior), "TempMovementBehavior");
+    TempMovementBehavior* this = JAVA_NEW(TempMovementBehavior);
     TempMovementBehavior_init(this);
     return this;
 }

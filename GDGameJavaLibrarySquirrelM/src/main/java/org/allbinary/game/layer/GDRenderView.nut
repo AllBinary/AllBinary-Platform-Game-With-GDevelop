@@ -13,6 +13,7 @@ class GDRenderView extends ::JObject {
     width = 0;
     height = 0;
     excluded = null;
+    projectPart = null;
 
     function initFields_GDRenderView() {
         this.layers = ::AllBinaryGameLayerManager.getNullInstance_0();
@@ -21,6 +22,7 @@ class GDRenderView extends ::JObject {
         ;
         ;
         this.excluded = "";
+        this.projectPart = "";
     }
 
     function jinit_GDRenderView_0() {
@@ -50,6 +52,13 @@ class GDRenderView extends ::JObject {
     }
     
 
+    function showProject_3(part, width, height) {
+        this.width = width;
+        this.height = height;
+        this.projectPart = part;
+    }
+    
+
     function capture_6(layers, left, top, width, height, excluded) {
         this.layers = layers;
         this.left = left;
@@ -61,6 +70,12 @@ class GDRenderView extends ::JObject {
     
 
     function paint_5(graphics, x, y, width, height) {
+        if ((this.projectPart.length_0() > 0)) {
+            local color = graphics.getColor_0();
+            ::GDProjectEditor.getInstance_0().paintPart_6(graphics, this.projectPart, x, y, this.width, this.height);
+            graphics.setColor_1(color);
+            return true;
+        }
         if (((((this.width <= 0) || (this.height <= 0)) || (width <= 0)) || (height <= 0))) {
             return false;
         }

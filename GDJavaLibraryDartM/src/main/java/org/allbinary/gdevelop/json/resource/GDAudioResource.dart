@@ -24,12 +24,12 @@ class GDAudioResource extends GDResource {
     }
     
 
-    GDAudioResource(String kind, JSONObject jsonObject) : super(kind, jsonObject) {
+    GDAudioResource(String kind, dynamic jsonObject) : super(kind, jsonObject) {
         this.initFieldsGDAudioResource();
         
         final GDProjectStrings gdProjectStrings = GDProjectStrings.getInstance();
-        this.preloadAsSound = jsonObject.getBoolean(gdProjectStrings.PRELOAD_AS_SOUND);
-        this.preloadAsMusic = jsonObject.getBoolean(gdProjectStrings.PRELOAD_AS_MUSIC);
+        this.preloadAsSound = jsonObject.has(gdProjectStrings.PRELOAD_AS_SOUND) && jsonObject.getBoolean(gdProjectStrings.PRELOAD_AS_SOUND);
+        this.preloadAsMusic = jsonObject.has(gdProjectStrings.PRELOAD_AS_MUSIC) && jsonObject.getBoolean(gdProjectStrings.PRELOAD_AS_MUSIC);
     }
 }
 

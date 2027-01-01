@@ -21,7 +21,7 @@ class GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory : 
 
     GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory@ jinit_GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory(string name)
     {
-        this.jinit_BaseResourceAnimationInterfaceFactoryInterfaceFactory(name, StdUtil::getInstance().createHashtable(), StdUtil::getInstance().createHashtable(), StdUtil::getInstance().createHashtable());
+        auto jo1 = StdUtil::getInstance().createHashtable(); auto jo2 = StdUtil::getInstance().createHashtable(); this.jinit_BaseResourceAnimationInterfaceFactoryInterfaceFactory(name, jo1, jo2, StdUtil::getInstance().createHashtable());
         return this;
     }
     

@@ -2981,7 +2981,7 @@ f_GDInstructionState__m_inside_2__pOO__xGDGameLayer_GPoint: ; jsig III>I
     add rsp, 8
     push rax
     push 1
-    call f_jm_groupCoordinate_3__hOUZ__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig IIII>I
+    call f_jm_groupCoordinate_3__hOIZ__xGDGameLayer_int_boolean__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig IIII>I
     add rsp, 32
     push rax
     push qword [rbp+32]
@@ -2991,7 +2991,7 @@ f_GDInstructionState__m_inside_2__pOO__xGDGameLayer_GPoint: ; jsig III>I
     add rsp, 8
     push rax
     push 0
-    call f_jm_groupCoordinate_3__hOUZ__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig IIII>I
+    call f_jm_groupCoordinate_3__hOIZ__xGDGameLayer_int_boolean__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig IIII>I
     add rsp, 32
     push rax
     call f_jm_inside_3__hOII__xGDGameLayer_int_int__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig IIII>I
@@ -3120,7 +3120,7 @@ f_GDInstructionState__m_inside_3__pOII__xGDGameLayer_int_int: ; jsig IIII>I
     call f_jm_sliderCoordinate_3__hIIZ__xint_int_boolean ; jsig IIII>I
     add rsp, 32
     push rax
-    call f_jm_isInside_6__hUIUIII ; jsig IIIIIII>I
+    call f_jm_isInside_6__hIIIIII__xint_int_int_int_int_int ; jsig IIIIIII>I
     add rsp, 56
     push rax
     call f_jr_fretp ; jsig II>I
@@ -5684,6 +5684,7 @@ f_GDInstructionState__m_updateSelector_1__pO__xGDGameLayer: ; jsig II>I
     mov rcx, rax
     pop rax
     sub rax, rcx
+    movsxd rax, eax
     push rax
     push qword [rbp-64]
     call f_jm_getY_0 ; jsig I>I
@@ -5695,6 +5696,7 @@ f_GDInstructionState__m_updateSelector_1__pO__xGDGameLayer: ; jsig II>I
     mov rcx, rax
     pop rax
     sub rax, rcx
+    movsxd rax, eax
     push rax
     call f_jm_click_2__hII__xint_int ; jsig III>I
     add rsp, 24
@@ -6795,6 +6797,8 @@ f_GDInstructionState__m_joystick_2__pOZ__xGDGameLayer_boolean: ; jsig III>I
     pop rax
     sub rax, rcx
     movsxd rax, eax
+    cvtsi2sd xmm0, rax
+    movq rax, xmm0
     mov [rbp-40], rax
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -6821,6 +6825,8 @@ f_GDInstructionState__m_joystick_2__pOZ__xGDGameLayer_boolean: ; jsig III>I
     pop rax
     sub rax, rcx
     movsxd rax, eax
+    cvtsi2sd xmm0, rax
+    movq rax, xmm0
     mov [rbp-48], rax
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -7029,7 +7035,7 @@ f_GDInstructionState__m_activateJoystick_2__pOO__xGDGameLayer_GDExtensionObjectL
     call f_jgetf_gdLayerName__of_org_dallbinary_dgame_dlayout_dGDObject ; jsig I>I
     add rsp, 8
     push rax
-    call f_jm_create_4__hOUUS ; jsig IIIII>I
+    call f_jm_create_4__hOIIS ; jsig IIIII>I
     add rsp, 40
     push rax
     call f_jm_put_2__hOO ; jsig III>I
@@ -8241,7 +8247,7 @@ f_GDInstructionState__m_hovered_3__pOII__xGDGameLayer_int_int: ; jsig IIII>I
     push rax
     push qword [rbp-24]
     push qword [rbp-32]
-    call f_jm_isInside_6__hUIUIII ; jsig IIIIIII>I
+    call f_jm_isInside_6__hIIIIII__xint_int_int_int_int_int ; jsig IIIIIII>I
     add rsp, 56
     push rax
     call f_jr_fretp ; jsig II>I
@@ -8494,16 +8500,12 @@ f_GDInstructionState__m_updateInputFocus_1__pO__xGDGameLayer: ; jsig II>I
     add rsp, 16
     jmp .ret
 .L5:
+    call f_GDTextInputFocus__s_getInstance_0 ; jsig >I
+    push rax
     push qword [rbp-16]
-    call f_jm_getDimensionalBehavior_0 ; jsig I>I
-    add rsp, 8
-    push rax
-    call f_jm_getAnimationBehavior_0 ; jsig I>I
-    add rsp, 8
-    push rax
     push qword [rbp-32]
-    call f_jm_setFocus_1__hZ__xboolean ; jsig II>I
-    add rsp, 16
+    call f_jm_click_2__hOZ__xGDGameLayer_boolean ; jsig III>I
+    add rsp, 24
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
     add rsp, 8
@@ -8515,10 +8517,37 @@ f_GDInstructionState__m_updateInputFocus_1__pO__xGDGameLayer: ; jsig II>I
     add rsp, 16
     jmp .ret
 .L6:
-    jmp .L7
-.L1:
-    cmp qword [g_jexc], 0
-    je .L8
+    cmp qword [rbp-32], 0
+    jz .L7
+    call f_GDTextInputFocus__s_getInstance_0 ; jsig >I
+    push rax
+    push qword [rbp-16]
+    push qword [rbp+24]
+    call f_GDInstructionState__uget_clickEnds ; jsig I>I
+    add rsp, 8
+    push rax
+    push qword [rbp-24]
+    call f_jm_get_1__hI ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jm_getX_0 ; jsig I>I
+    add rsp, 8
+    push rax
+    push qword [rbp-16]
+    call f_jm_getXP_0 ; jsig I>I
+    add rsp, 8
+    mov rcx, rax
+    pop rax
+    sub rax, rcx
+    movsxd rax, eax
+    push rax
+    call f_jm_press_2__hOI__xGDGameLayer_int ; jsig III>I
+    add rsp, 24
+    push qword [rbp-8]
+    call f_jr_st ; jsig I>I
+    add rsp, 8
+    test rax, rax
+    jz .L8
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
@@ -8526,6 +8555,17 @@ f_GDInstructionState__m_updateInputFocus_1__pO__xGDGameLayer: ; jsig II>I
     jmp .ret
 .L8:
 .L7:
+    jmp .L9
+.L1:
+    cmp qword [g_jexc], 0
+    je .L10
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L10:
+.L9:
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
@@ -8566,6 +8606,7 @@ f_GDInstructionState__s_insideChoice_4__pOOAI: ; jsig IIII>I
     mov rcx, rax
     pop rax
     sub rax, rcx
+    movsxd rax, eax
     push rax
     push qword [rbp-32]
     push 0
@@ -8597,6 +8638,7 @@ f_GDInstructionState__s_insideChoice_4__pOOAI: ; jsig IIII>I
     mov rcx, rax
     pop rax
     sub rax, rcx
+    movsxd rax, eax
     push rax
     push qword [rbp-32]
     push 1
@@ -8940,6 +8982,7 @@ f_GDInstructionState__m_dialogCoordinate_2__pOZ__xGDGameLayer_boolean: ; jsig II
     mov rcx, rax
     pop rax
     sub rax, rcx
+    movsxd rax, eax
     jmp .L14
 .L13:
     push qword [rbp-56]
@@ -8952,6 +8995,7 @@ f_GDInstructionState__m_dialogCoordinate_2__pOZ__xGDGameLayer_boolean: ; jsig II
     mov rcx, rax
     pop rax
     sub rax, rcx
+    movsxd rax, eax
 .L14:
     push rax
     call f_jr_fretp ; jsig II>I
@@ -9934,7 +9978,7 @@ f_GDInstructionState__m_overNamedObjects_4__pOOSO__xGDSceneGlobals_GDGlobals_Str
     add rsp, 8
     push rax
     push 1
-    call f_jm_groupCoordinate_3__hOUZ__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig IIII>I
+    call f_jm_groupCoordinate_3__hOIZ__xGDGameLayer_int_boolean__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig IIII>I
     add rsp, 32
     mov [rbp-96], rax
     push qword [rbp-8]
@@ -9955,7 +9999,7 @@ f_GDInstructionState__m_overNamedObjects_4__pOOSO__xGDSceneGlobals_GDGlobals_Str
     add rsp, 8
     push rax
     push 0
-    call f_jm_groupCoordinate_3__hOUZ__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig IIII>I
+    call f_jm_groupCoordinate_3__hOIZ__xGDGameLayer_int_boolean__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig IIII>I
     add rsp, 32
     mov [rbp-104], rax
     push qword [rbp-8]
@@ -10993,7 +11037,7 @@ f_GDInstructionState__m_beginDrag_5__pIOSDD__xint_BasicArrayList_String_double_d
     add rax, rcx
     movsxd rax, eax
     push rax
-    call f_jm_pickAt_3__hOUU ; jsig IIII>I
+    call f_jm_pickAt_3__hOII__xBasicArrayList_int_int ; jsig IIII>I
     add rsp, 32
     mov [rbp-64], rax
     push qword [rbp-8]
@@ -11297,7 +11341,7 @@ f_GDInstructionState__m_beginDrag_5__pIOSDD__xint_BasicArrayList_String_double_d
     add rsp, 8
     push rax
     push 1
-    call f_jm_groupCoordinate_3__hOUZ__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig IIII>I
+    call f_jm_groupCoordinate_3__hOIZ__xGDGameLayer_int_boolean__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig IIII>I
     add rsp, 32
     push rax
     push qword [rbp+56]
@@ -11307,7 +11351,7 @@ f_GDInstructionState__m_beginDrag_5__pIOSDD__xint_BasicArrayList_String_double_d
     add rsp, 8
     push rax
     push 0
-    call f_jm_groupCoordinate_3__hOUZ__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig IIII>I
+    call f_jm_groupCoordinate_3__hOIZ__xGDGameLayer_int_boolean__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig IIII>I
     add rsp, 32
     push rax
     call f_GDInstructionState_Drag__new_4 ; jsig IIII>I
@@ -11835,7 +11879,7 @@ f_GDInstructionState__m_moveTouch_3__pIOZ__xint_GPoint_boolean: ; jsig IIII>I
     add rsp, 8
     push rax
     push 1
-    call f_jm_groupCoordinate_3__hOUZ__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig IIII>I
+    call f_jm_groupCoordinate_3__hOIZ__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig IIII>I
     add rsp, 32
     push rax
     push qword [rbp-48]
@@ -11856,7 +11900,7 @@ f_GDInstructionState__m_moveTouch_3__pIOZ__xint_GPoint_boolean: ; jsig IIII>I
     add rsp, 8
     push rax
     push 0
-    call f_jm_groupCoordinate_3__hOUZ__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig IIII>I
+    call f_jm_groupCoordinate_3__hOIZ__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig IIII>I
     add rsp, 32
     push rax
     push qword [rbp-48]
@@ -13595,6 +13639,7 @@ f_GDInstructionState__m_updateAbilities_1__pO__xGDGameLayer: ; jsig II>I
     mov rcx, rax
     pop rax
     sub rax, rcx
+    movsxd rax, eax
     push rax
     push qword [rbp-64]
     call f_jm_getY_0 ; jsig I>I
@@ -13606,6 +13651,7 @@ f_GDInstructionState__m_updateAbilities_1__pO__xGDGameLayer: ; jsig II>I
     mov rcx, rax
     pop rax
     sub rax, rcx
+    movsxd rax, eax
     push rax
     push qword [rbp-72]
     call f_jm_getX_0 ; jsig I>I
@@ -13617,6 +13663,7 @@ f_GDInstructionState__m_updateAbilities_1__pO__xGDGameLayer: ; jsig II>I
     mov rcx, rax
     pop rax
     sub rax, rcx
+    movsxd rax, eax
     push rax
     push qword [rbp-72]
     call f_jm_getY_0 ; jsig I>I
@@ -13628,6 +13675,7 @@ f_GDInstructionState__m_updateAbilities_1__pO__xGDGameLayer: ; jsig II>I
     mov rcx, rax
     pop rax
     sub rax, rcx
+    movsxd rax, eax
     push rax
     call f_jm_click_4__hIIII__xint_int_int_int ; jsig IIIII>I
     add rsp, 40
@@ -14307,6 +14355,8 @@ f_GDInstructionState__m_pinchCenter_2__pZS: ; jsig III>I
     call f_jm_getY_0 ; jsig I>I
     add rsp, 8
 .L11:
+    cvtsi2sd xmm0, rax
+    movq rax, xmm0
     mov rcx, rax
     pop rax
     movq xmm0, rax
@@ -14955,6 +15005,7 @@ f_GDInstructionState__m_controlInput_4__pIOZZ__xint_GPoint_boolean_boolean: ; js
     mov rcx, rax
     pop rax
     sub rax, rcx
+    movsxd rax, eax
     push rax
     push qword [rbp-24]
     call f_jm_getY_0 ; jsig I>I
@@ -14966,6 +15017,7 @@ f_GDInstructionState__m_controlInput_4__pIOZZ__xint_GPoint_boolean_boolean: ; js
     mov rcx, rax
     pop rax
     sub rax, rcx
+    movsxd rax, eax
     push rax
     call f_jm_contains_2__hII__xint_int ; jsig III>I
     add rsp, 24
@@ -15086,6 +15138,7 @@ f_GDInstructionState__m_controlInput_4__pIOZZ__xint_GPoint_boolean_boolean: ; js
     mov rcx, rax
     pop rax
     sub rax, rcx
+    movsxd rax, eax
     push rax
     push qword [rbp-32]
     call f_jm_input_2__hIZ__xint_boolean ; jsig III>I
@@ -24363,7 +24416,7 @@ f_GDInstructionState__m_projectView_3__pSII: ; jsig IIII>I
     add rsp, 8
     push rax
     push qword [rbp-48]
-    call f_jm_getLayerAt_1__hI ; jsig II>I
+    call f_jm_getLayerAt_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jclass ; jsig I>I
@@ -24384,7 +24437,7 @@ f_GDInstructionState__m_projectView_3__pSII: ; jsig IIII>I
     add rsp, 8
     push rax
     push qword [rbp-48]
-    call f_jm_getLayerAt_1__hI ; jsig II>I
+    call f_jm_getLayerAt_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I
@@ -26964,7 +27017,7 @@ f_GDInstructionState__m_lastPressedKey_0: ; jsig I>I
     push qword [rbp-8]
     call f_ABToGBUtil__s_getInstance_0 ; jsig >I
     push rax
-    call f_jgetf_abCanvas ; jsig I>I
+    call f_jgetf_abCanvas__of_org_dallbinary_dgame_dcanvas_dABToGBUtil ; jsig I>I
     add rsp, 8
     test rax, rax
     setne al
@@ -26979,14 +27032,14 @@ f_GDInstructionState__m_lastPressedKey_0: ; jsig I>I
 .L16:
     call f_ABToGBUtil__s_getInstance_0 ; jsig >I
     push rax
-    call f_jgetf_abCanvas ; jsig I>I
+    call f_jgetf_abCanvas__of_org_dallbinary_dgame_dcanvas_dABToGBUtil ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+16]
     call f_GDInstructionState__uget_lastPressedCode ; jsig I>I
     add rsp, 8
     push rax
-    call f_jm_getKeyName_1__hI ; jsig II>I
+    call f_jm_getKeyName_1__hI__xint ; jsig II>I
     add rsp, 16
     mov [rbp-24], rax
     cmp qword [g_jexc], 0
@@ -30697,18 +30750,21 @@ f_GDInstructionState__m_hasKey_2__pOS__xHashSet_String: ; jsig III>I
     push qword [rbp-8]
     call f_ABToGBUtil__s_getInstance_0 ; jsig >I
     push rax
-    call f_jgetf_abCanvas ; jsig I>I
+    call f_jgetf_abCanvas__of_org_dallbinary_dgame_dcanvas_dABToGBUtil ; jsig I>I
     add rsp, 8
     test rax, rax
     je .L89
     push qword [rbp-24]
     call f_ABToGBUtil__s_getInstance_0 ; jsig >I
     push rax
-    call f_jgetf_abCanvas ; jsig I>I
+    call f_jgetf_abCanvas__of_org_dallbinary_dgame_dcanvas_dABToGBUtil ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-64]
-    call f_jm_getKeyName_1__hO__xInteger ; jsig II>I
+    call f_jr_unbox ; jsig I>I
+    add rsp, 8
+    push rax
+    call f_jm_getKeyName_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jm_equalsIgnoreCase_1__hS ; jsig II>I
@@ -31605,7 +31661,7 @@ f_GDInstructionState__m_pickPressedGroup_4__pOOSS__xGDSceneGlobals_GDGlobals_Str
     call f_jm_getY_0 ; jsig I>I
     add rsp, 8
     push rax
-    call f_jm_pickGroupAt_5__hOOSUU ; jsig IIIIII>I
+    call f_jm_pickGroupAt_5__hOOSII__xGDSceneGlobals_GDGlobals_String_int_int ; jsig IIIIII>I
     add rsp, 48
     push rax
     call f_jr_cond ; jsig II>I
@@ -31873,7 +31929,7 @@ f_GDInstructionState__m_pickGroupAt_5__pOOSII__xGDSceneGlobals_GDGlobals_String_
     call f_jm_groupCoordinate_3__hOIZ__xGDGameLayer_int_boolean__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig IIII>I
     add rsp, 32
     push rax
-    call f_jm_isInside_6__hUUUUII ; jsig IIIIIII>I
+    call f_jm_isInside_6__hIIIIII__xint_int_int_int_int_int ; jsig IIIIIII>I
     add rsp, 56
     test rax, rax
     jz .L15
@@ -32324,7 +32380,7 @@ f_GDInstructionState__m_pickAt_3__pOII__xBasicArrayList_int_int: ; jsig IIII>I
     call f_jm_groupCoordinate_3__hOIZ__xGDGameLayer_int_boolean__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig IIII>I
     add rsp, 32
     push rax
-    call f_jm_isInside_6__hUIUIII ; jsig IIIIIII>I
+    call f_jm_isInside_6__hIIIIII__xint_int_int_int_int_int ; jsig IIIIIII>I
     add rsp, 56
     test rax, rax
     jz .L10
@@ -35164,7 +35220,7 @@ f_GDInstructionState__m_initializeDepthOrder_0: ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-40]
-    call f_jm_getLayerAt_1__hI ; jsig II>I
+    call f_jm_getLayerAt_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jclass ; jsig I>I
@@ -35185,7 +35241,7 @@ f_GDInstructionState__m_initializeDepthOrder_0: ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-40]
-    call f_jm_getLayerAt_1__hI ; jsig II>I
+    call f_jm_getLayerAt_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_AllBinaryLayer ; jsig I>I
@@ -36338,7 +36394,7 @@ f_GDInstructionState__m_channel_5__pOISID__xGDGlobals_int_String_int_double: ; j
     add rsp, 8
     push rax
     push qword [rbp-72]
-    call f_jm_setMediaTime_1__hL ; jsig II>I
+    call f_jm_setMediaTime_1__hL__xlong ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -36720,7 +36776,7 @@ f_GDInstructionState__m_storeValue_5__pSOSOO__xString_JSONObject_String_Any_AbeC
     push qword [rbp-8]
     push qword [rbp-64]
     push qword [rbp-112]
-    call f_jm_has_1__hS ; jsig II>I
+    call f_jm_has_1__hS__xString ; jsig II>I
     add rsp, 16
     test rax, rax
     sete al
@@ -36763,7 +36819,7 @@ f_GDInstructionState__m_storeValue_5__pSOSOO__xString_JSONObject_String_Any_AbeC
     push rax
     push qword [rbp-64]
     push qword [rbp-112]
-    call f_jm_getJSONObject_1__hS ; jsig II>I
+    call f_jm_getJSONObject_1__hS__xString ; jsig II>I
     add rsp, 16
     push rax
     call f_jr_lset ; jsig III>I
@@ -36834,13 +36890,13 @@ f_GDInstructionState__m_storeValue_5__pSOSOO__xString_JSONObject_String_Any_AbeC
     push qword [rbp-8]
     push qword [rbp-64]
     push qword [rbp-104]
-    call f_jm_has_1__hS ; jsig II>I
+    call f_jm_has_1__hS__xString ; jsig II>I
     add rsp, 16
     test rax, rax
     jz .L14
     push qword [rbp-64]
     push qword [rbp-104]
-    call f_jm_get_1__hS ; jsig II>I
+    call f_jm_get_1__hS__xString ; jsig II>I
     add rsp, 16
     push rax
     call f_jclass ; jsig I>I
@@ -36891,7 +36947,7 @@ f_GDInstructionState__m_storeValue_5__pSOSOO__xString_JSONObject_String_Any_AbeC
     push qword [rbp-8]
     push qword [rbp-64]
     push qword [rbp-104]
-    call f_jm_has_1__hS ; jsig II>I
+    call f_jm_has_1__hS__xString ; jsig II>I
     add rsp, 16
     test rax, rax
     sete al
@@ -36931,7 +36987,7 @@ f_GDInstructionState__m_storeValue_5__pSOSOO__xString_JSONObject_String_Any_AbeC
 .L22:
     push qword [rbp-64]
     push qword [rbp-104]
-    call f_jm_getJSONObject_1__hS ; jsig II>I
+    call f_jm_getJSONObject_1__hS__xString ; jsig II>I
     add rsp, 16
     push rax
     lea rax, [jlso_248f804c1dca767be044]
@@ -39417,7 +39473,7 @@ f_Orbit__m_animate_4__pOOOD__xGDInstructionState_GDGameLayer_GDExtensionObjectLi
     call f_jgetf_gdLayerName__of_org_dallbinary_dgame_dlayout_dGDObject ; jsig I>I
     add rsp, 8
     push rax
-    call f_jm_create_4__hOUUS ; jsig IIIII>I
+    call f_jm_create_4__hOIIS__xGDInstructionState_int_int_String ; jsig IIIII>I
     add rsp, 40
     mov [rbp-96], rax
     push qword [rbp-96]
@@ -43184,7 +43240,7 @@ f_GDInstructionState_2__new_9: ; jsig IIIIIIIII>I
 f_GDInstructionState_2__m_run_0: ; jsig I>I
     push rbp
     mov rbp, rsp
-    sub rsp, 104
+    sub rsp, 96
     cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
@@ -43224,6 +43280,8 @@ f_GDInstructionState_2__m_run_0: ; jsig I>I
     mov [rbp-40], rax
 .L4:
 .L6:
+    call f_jr_lmark ; jsig >I
+    mov [rbp-48], rax
     push qword [rbp-32]
     push 10000
     call f_jm_setConnectTimeout_1__hI ; jsig II>I
@@ -43251,10 +43309,10 @@ f_GDInstructionState_2__m_run_0: ; jsig I>I
     call f_GDInstructionState_2__uget_c_method ; jsig I>I
     add rsp, 8
     push rax
-    call f_jm_isEmpty_0 ; jsig I>I
+    call f_jm_length_0 ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L10
+    jne .L10
     lea rax, [jlso_405f25613ff669941f1f]
     shr rax, 3
     jmp .L11
@@ -43281,10 +43339,10 @@ f_GDInstructionState_2__m_run_0: ; jsig I>I
     call f_GDInstructionState_2__uget_c_contentType ; jsig I>I
     add rsp, 8
     push rax
-    call f_jm_isEmpty_0 ; jsig I>I
+    call f_jm_length_0 ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L13
+    jne .L13
     lea rax, [jlso_093c76e980258c339d42]
     shr rax, 3
     jmp .L14
@@ -43308,10 +43366,10 @@ f_GDInstructionState_2__m_run_0: ; jsig I>I
     call f_GDInstructionState_2__uget_c_body ; jsig I>I
     add rsp, 8
     push rax
-    call f_jm_isEmpty_0 ; jsig I>I
+    call f_jm_length_0 ; jsig I>I
     add rsp, 8
     test rax, rax
-    jnz .L17
+    je .L17
     lea rax, [jlso_405f25613ff669941f1f]
     shr rax, 3
     push rax
@@ -43333,6 +43391,8 @@ f_GDInstructionState_2__m_run_0: ; jsig I>I
     add rsp, 16
     test rax, rax
     jz .L16
+    call f_jr_lmark ; jsig >I
+    mov [rbp-56], rax
     push qword [rbp-32]
     push 1
     call f_jm_setDoOutput_1__hZ ; jsig II>I
@@ -43344,29 +43404,25 @@ f_GDInstructionState_2__m_run_0: ; jsig I>I
     jz .L19
     jmp .L7
 .L19:
-    call f_jr_lmark ; jsig >I
-    mov [rbp-48], rax
-.L20:
     push qword [rbp-32]
     call f_jm_getOutputStream_0 ; jsig I>I
     add rsp, 8
-    mov [rbp-56], rax
-    push qword [rbp-56]
+    mov [rbp-64], rax
+    push qword [rbp-64]
     call f_jr_lin ; jsig I>I
     add rsp, 8
-    mov rax, [rbp-56]
-    mov [rbp-64], rax
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L22
-    jmp .L21
-.L22:
+    jz .L20
+    jmp .L7
+.L20:
     call f_jr_lmark ; jsig >I
     mov [rbp-72], rax
+.L21:
 .L23:
-    push qword [rbp-56]
+    push qword [rbp-64]
     push qword [rbp+16]
     call f_GDInstructionState_2__uget_c_body ; jsig I>I
     add rsp, 8
@@ -43392,44 +43448,50 @@ f_GDInstructionState_2__m_run_0: ; jsig I>I
     push qword [rbp-72]
     call f_jr_lto ; jsig I>I
     add rsp, 8
-    cmp qword [rbp-64], 0
-    je .L26
+    jmp .L22
+    jmp .L21
+.L22:
+    push qword [rbp-72]
+    call f_jr_lto ; jsig I>I
+    add rsp, 8
     call f_jr_excTake ; jsig >I
     mov [rbp-80], rax
-    push qword [rbp-64]
-    call f_jm_close_0 ; jsig I>I
-    add rsp, 8
     push qword [rbp-80]
-    call f_jr_closed ; jsig I>I
+    call f_jr_lin ; jsig I>I
     add rsp, 8
     push qword [rbp-8]
     call f_jr_tp ; jsig I>I
     add rsp, 8
+    push qword [rbp-64]
+    call f_jm_close_0 ; jsig I>I
+    add rsp, 8
+    push qword [rbp-8]
+    call f_jr_st ; jsig I>I
+    add rsp, 8
+    test rax, rax
+    jz .L26
+    jmp .L7
 .L26:
-    cmp qword [g_jexc], 0
-    je .L27
-    jmp .L21
-.L27:
-    jmp .L21
-    jmp .L20
-.L21:
-    push qword [rbp-48]
+    push qword [rbp-80]
+    call f_jr_excSet ; jsig I>I
+    add rsp, 8
+    push qword [rbp-72]
     call f_jr_lto ; jsig I>I
     add rsp, 8
     cmp qword [g_jexc], 0
-    je .L28
+    je .L27
     jmp .L7
-.L28:
-    jmp .L29
+.L27:
+    push qword [rbp-56]
+    call f_jr_lto ; jsig I>I
+    add rsp, 8
+    jmp .L28
 .L16:
     cmp qword [g_jexc], 0
-    je .L30
+    je .L29
     jmp .L7
-.L30:
 .L29:
-    call f_jr_lmark ; jsig >I
-    mov [rbp-48], rax
-.L31:
+.L28:
     push qword [rbp-32]
     call f_jm_getInputStream_0 ; jsig I>I
     add rsp, 8
@@ -43437,21 +43499,34 @@ f_GDInstructionState_2__m_run_0: ; jsig I>I
     push qword [rbp-56]
     call f_jr_lin ; jsig I>I
     add rsp, 8
-    mov rax, [rbp-56]
-    mov [rbp-64], rax
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L33
-    jmp .L32
+    jz .L30
+    jmp .L7
+.L30:
+    call f_jr_lmark ; jsig >I
+    mov [rbp-64], rax
+.L31:
 .L33:
     call f_jr_lmark ; jsig >I
     mov [rbp-72], rax
-.L34:
-    call f_jr_lmark ; jsig >I
-    mov [rbp-80], rax
     call f_ByteArrayOutputStream__new_0 ; jsig >I
+    mov [rbp-80], rax
+    push qword [rbp-80]
+    call f_jr_lin ; jsig I>I
+    add rsp, 8
+    push qword [rbp-8]
+    call f_jr_st ; jsig I>I
+    add rsp, 8
+    test rax, rax
+    jz .L35
+    jmp .L34
+.L35:
+    push 4096
+    call f_jr_newArrayP ; jsig I>I
+    add rsp, 8
     mov [rbp-88], rax
     push qword [rbp-88]
     call f_jr_lin ; jsig I>I
@@ -43461,30 +43536,16 @@ f_GDInstructionState_2__m_run_0: ; jsig I>I
     add rsp, 8
     test rax, rax
     jz .L36
-    jmp .L35
+    jmp .L34
 .L36:
-    push 4096
-    call f_jr_newArrayP ; jsig I>I
-    add rsp, 8
-    mov [rbp-96], rax
-    push qword [rbp-96]
-    call f_jr_lin ; jsig I>I
-    add rsp, 8
-    push qword [rbp-8]
-    call f_jr_st ; jsig I>I
-    add rsp, 8
-    test rax, rax
-    jz .L37
-    jmp .L35
-.L37:
     xor eax, eax
-    mov [rbp-104], rax
-.L38:
+    mov [rbp-96], rax
+.L37:
     push qword [rbp-8]
-    lea rax, [rbp-104]
+    lea rax, [rbp-96]
     push rax
     push qword [rbp-56]
-    push qword [rbp-96]
+    push qword [rbp-88]
     call f_jm_read_1__hA__xbyteA ; jsig II>I
     add rsp, 16
     push rax
@@ -43497,28 +43558,28 @@ f_GDInstructionState_2__m_run_0: ; jsig I>I
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jnz .L40
-    jmp .L39
-.L40:
+    jnz .L39
+    jmp .L38
+.L39:
+    push qword [rbp-80]
     push qword [rbp-88]
-    push qword [rbp-96]
     push 0
-    push qword [rbp-104]
+    push qword [rbp-96]
     call f_jm_write_3__hAII__xbyteA_int_int ; jsig IIII>I
     add rsp, 32
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L41
-    jmp .L35
-.L41:
-    jmp .L38
-.L39:
+    jz .L40
+    jmp .L34
+.L40:
+    jmp .L37
+.L38:
     cmp qword [g_jexc], 0
-    je .L42
-    jmp .L35
-.L42:
+    je .L41
+    jmp .L34
+.L41:
     push qword [rbp+16]
     call f_GDInstructionState_2__uget_jouter ; jsig I>I
     add rsp, 8
@@ -43534,7 +43595,7 @@ f_GDInstructionState_2__m_run_0: ; jsig I>I
     call f_GDInstructionState_2__uget_c_result ; jsig I>I
     add rsp, 8
     push rax
-    push qword [rbp-88]
+    push qword [rbp-80]
     lea rax, [jlso_cc216f19d82301d50718]
     shr rax, 3
     push rax
@@ -43554,46 +43615,55 @@ f_GDInstructionState_2__m_run_0: ; jsig I>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L43
-    jmp .L35
-.L43:
-    push qword [rbp-80]
-    call f_jr_lto ; jsig I>I
-    add rsp, 8
-    jmp .L35
+    jz .L42
     jmp .L34
-.L35:
+.L42:
     push qword [rbp-72]
     call f_jr_lto ; jsig I>I
     add rsp, 8
-    cmp qword [rbp-64], 0
-    je .L44
-    call f_jr_excTake ; jsig >I
-    mov [rbp-80], rax
+    jmp .L34
+    jmp .L33
+.L34:
     push qword [rbp-64]
-    call f_jm_close_0 ; jsig I>I
+    call f_jr_lto ; jsig I>I
     add rsp, 8
-    push qword [rbp-80]
-    call f_jr_closed ; jsig I>I
+    jmp .L32
+    jmp .L31
+.L32:
+    push qword [rbp-64]
+    call f_jr_lto ; jsig I>I
+    add rsp, 8
+    call f_jr_excTake ; jsig >I
+    mov [rbp-72], rax
+    push qword [rbp-72]
+    call f_jr_lin ; jsig I>I
     add rsp, 8
     push qword [rbp-8]
     call f_jr_tp ; jsig I>I
     add rsp, 8
-.L44:
-    cmp qword [g_jexc], 0
-    je .L45
-    jmp .L32
-.L45:
-    jmp .L32
-    jmp .L31
-.L32:
-    push qword [rbp-48]
+    push qword [rbp-56]
+    call f_jm_close_0 ; jsig I>I
+    add rsp, 8
+    push qword [rbp-8]
+    call f_jr_st ; jsig I>I
+    add rsp, 8
+    test rax, rax
+    jz .L43
+    jmp .L7
+.L43:
+    push qword [rbp-72]
+    call f_jr_excSet ; jsig I>I
+    add rsp, 8
+    push qword [rbp-64]
     call f_jr_lto ; jsig I>I
     add rsp, 8
     cmp qword [g_jexc], 0
-    je .L46
+    je .L44
     jmp .L7
-.L46:
+.L44:
+    push qword [rbp-48]
+    call f_jr_lto ; jsig I>I
+    add rsp, 8
     jmp .L7
     jmp .L6
 .L7:
@@ -43621,9 +43691,9 @@ f_GDInstructionState_2__m_run_0: ; jsig I>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L47
+    jz .L45
     jmp .L2
-.L47:
+.L45:
     push qword [rbp-48]
     call f_jr_excSet ; jsig I>I
     add rsp, 8
@@ -43631,9 +43701,9 @@ f_GDInstructionState_2__m_run_0: ; jsig I>I
     call f_jr_lto ; jsig I>I
     add rsp, 8
     cmp qword [g_jexc], 0
-    je .L48
+    je .L46
     jmp .L2
-.L48:
+.L46:
     push qword [rbp-24]
     call f_jr_lto ; jsig I>I
     add rsp, 8
@@ -43644,12 +43714,12 @@ f_GDInstructionState_2__m_run_0: ; jsig I>I
     call f_jr_lto ; jsig I>I
     add rsp, 8
     cmp qword [g_jexc], 0
-    je .L49
+    je .L47
     push jcid_Exception
     call f_jr_catch ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L49
+    jz .L47
     call f_jr_excTake ; jsig >I
     mov [rbp-24], rax
     push qword [rbp-24]
@@ -43690,25 +43760,25 @@ f_GDInstructionState_2__m_run_0: ; jsig I>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L50
+    jz .L48
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L50:
+.L48:
     push qword [rbp-16]
     call f_jr_lto ; jsig I>I
     add rsp, 8
-.L49:
+.L47:
     cmp qword [g_jexc], 0
-    je .L51
+    je .L49
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L51:
+.L49:
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I

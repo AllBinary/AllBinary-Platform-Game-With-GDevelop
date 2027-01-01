@@ -194,7 +194,7 @@
                 (setf _y (aref _layer (prog1 _offset (setf _offset (JR.i32 (+ _offset 1))))))
                 (setf _flags (aref _layer (prog1 _offset (setf _offset (JR.i32 (+ _offset 1))))))
                 (setf _count (aref _layer (prog1 _offset (setf _offset (JR.i32 (+ _offset 1))))))
-                (setf _sample (JR.i32 (+ _offset (JR.i32 (* (floorMod (JR.lexicalField this 'f_tick) _count) 2)))))
+                (setf _sample (JR.i32 (+ _offset (JR.i32 (* (JR.floorMod (JR.lexicalField this 'f_tick) _count) 2)))))
                 (setf _u (aref _layer _sample))
                 (setf _v (aref _layer (JR.i32 (+ _sample 1))))
                 (setf _offset (JR.i32 (+ _offset (JR.i32 (* _count 2)))))

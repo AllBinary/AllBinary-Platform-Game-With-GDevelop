@@ -9,6 +9,7 @@
 (def- jfile (dyn :current-file))
 (defn- GDProjectStrings/jm_getInstance [& args] (JR/call jfile "../../../../../../org/allbinary/gdevelop/json/GDProjectStrings" "jm_getInstance" args))
 (defn- BasicArrayListD/jnew_0 [& args] (JR/call jfile "../../../../../../org/allbinary/util/BasicArrayListD" "jnew_0" args))
+(import ../../../../../../java/lang/Double :as Double)
 
 # Java class GDContent
 (var jproto nil)
@@ -35,10 +36,10 @@
         (var _levelIndex 0)
         (if (JR/invoke _jsonObject :jm_has (_projectStrings :f_LEVEL_INDEX))
             (do
-            (JR/invoke _jsonObject :jm_getInt (_projectStrings :f_LEVEL_INDEX))))
+            (set _levelIndex (JR/invoke _jsonObject :jm_getInt (_projectStrings :f_LEVEL_INDEX)))))
         (set (this :f_levelIndex) _levelIndex)
-        (set (this :f_animationSpeedScale) (JR/invoke _jsonObject :jm_getNumber (_projectStrings :f_ANIMATION_SPEED_SCALE)))
-        (set (this :f_animationFps) (JR/invoke _jsonObject :jm_getNumber (_projectStrings :f_ANIMATION_FPS)))
+        (set (this :f_animationSpeedScale) (JR/invoke _jsonObject :jm_getDouble (_projectStrings :f_ANIMATION_SPEED_SCALE)))
+        (set (this :f_animationFps) (JR/invoke _jsonObject :jm_getDouble (_projectStrings :f_ANIMATION_FPS)))
     this))
 
 (set jproto @{:java-type "GDContent" :java-interfaces [] })

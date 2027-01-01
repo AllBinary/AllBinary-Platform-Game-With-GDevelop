@@ -74,19 +74,24 @@ class GDGameLayer;
         
 class GDThreedBehavior: public GDTwodBehavior {
 
-    private: std::vector<RotationAnimation*> rotationAnimationInterfaceArray;
+    public: using JavaTwoStep = void;
+    public: explicit GDThreedBehavior(JavaBlank javaBlank);
+        
+    private: /*final*/JavaFin<JavaArray<RotationAnimation*>> rotationAnimationInterfaceArray = {};
 
-    private: float rotationRemainderZ= 0.0;
+    private: float rotationRemainderZ = {};
 
-public: GDThreedBehavior(GDAnimationBehaviorBase* animationBehavior, std::vector<RotationAnimation*> rotationAnimationInterfaceArray);
+public: GDThreedBehavior(GDAnimationBehaviorBase* animationBehavior, JavaArray<RotationAnimation*> rotationAnimationInterfaceArray);
+public: void javaConstruct(GDAnimationBehaviorBase* animationBehavior, JavaArray<RotationAnimation*> rotationAnimationInterfaceArray);
+    public: //array parameters by reference: temporaries
 
                 //@Throws(Exception.constructor)
             
-    public: void reset(GDGameLayer* gameLayer, GDObject* gdObject);
+    public: virtual void reset(GDGameLayer* gameLayer, GDObject* gdObject);
 
-    public: void updateRotation(GDGameLayer* gameLayer, int64_t timeDelta);
+    public: virtual void updateRotation(GDGameLayer* gameLayer, int64_t timeDelta);
 
-    public: void setRotationZ(GDObject* gdObject, int16_t angleAdjustment);
+    public: virtual void setRotationZ(GDObject* gdObject, int16_t angleAdjustment);
 
 
 };

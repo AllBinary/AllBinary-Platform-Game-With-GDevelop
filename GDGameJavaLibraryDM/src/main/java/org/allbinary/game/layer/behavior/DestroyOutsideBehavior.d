@@ -19,7 +19,7 @@ import jall;
 static import javax_microedition_lcdui_Graphics;
 static import org_allbinary_game_layer_GDGameLayer;
 static import org_allbinary_game_layout_GDObject;
-static import org_allbinary_graphics_displayable_GameTickDisplayInfoSingleton;
+static import org_allbinary_game_layout_GDUtil;
 static import org_allbinary_util_BasicArrayList;
 static import org_allbinary_game_layer_behavior_GDBehavior;
 
@@ -28,15 +28,15 @@ class DestroyOutsideBehavior : org_allbinary_game_layer_behavior_GDBehavior.GDBe
     alias Graphics = javax_microedition_lcdui_Graphics.Graphics;
     alias GDGameLayer = org_allbinary_game_layer_GDGameLayer.GDGameLayer;
     alias GDObject = org_allbinary_game_layout_GDObject.GDObject;
-    alias GameTickDisplayInfoSingleton = org_allbinary_graphics_displayable_GameTickDisplayInfoSingleton.GameTickDisplayInfoSingleton;
+    alias GDUtil = org_allbinary_game_layout_GDUtil.GDUtil;
     alias BasicArrayList = org_allbinary_util_BasicArrayList.BasicArrayList;
     alias GDBehavior = org_allbinary_game_layer_behavior_GDBehavior.GDBehavior;
-    private GameTickDisplayInfoSingleton gameTickDisplayInfoSingleton;
+    private GDUtil gdUtil; alias gdUtil_jfield = gdUtil;
 
 // Java field initializers and instance initializer blocks run after the super constructor
 private void jfields_DestroyOutsideBehavior()
 {
-    this.gameTickDisplayInfoSingleton = GameTickDisplayInfoSingleton.getInstance();
+    this.gdUtil = GDUtil.getInstance();
 }
 
 this()
@@ -48,21 +48,33 @@ this()
 
     override bool process(BasicArrayList gameLayerList, int index, Graphics graphics)
     {
+        return this.process(gameLayerList, index, graphics, 0);
+    }
+    
+
+    bool process(BasicArrayList gameLayerList, int index, Graphics graphics, double border)
+    {
+        return this.process(gameLayerList, index, graphics, border, this.SceneWindowWidth(), this.SceneWindowHeight());
+    }
+    
+
+    bool process(BasicArrayList gameLayerList, int index, Graphics graphics, double border, int sceneWidth, int sceneHeight)
+    {
         GDGameLayer gameLayer = jcast!(GDGameLayer)(gameLayerList.get(index));
         GDObject gdObject = gameLayer.gdObject;
         if (gdObject is null) {
             return false;
         }
-        if (gdObject.xP > this.SceneWindowWidth() + gdObject.Width(graphics)) {
+        if (cast(double) (gdObject.xP) > cast(double) (sceneWidth + gdObject.Width(graphics)) + border) {
             return true;
         }
-        if (gdObject.yP > this.SceneWindowHeight() + gdObject.Width(graphics)) {
+        if (cast(double) (gdObject.yP) > cast(double) (sceneHeight + gdObject.Height(graphics)) + border) {
             return true;
         }
-        if (gdObject.yP < -gdObject.Width(graphics)) {
+        if (cast(double) (gdObject.yP + gdObject.Height(graphics)) < -border) {
             return true;
         }
-        if (gdObject.xP < -gdObject.Height(graphics)) {
+        if (cast(double) (gdObject.xP + gdObject.Width(graphics)) < -border) {
             return true;
         }
         return false;
@@ -71,13 +83,13 @@ this()
 
     int SceneWindowWidth()
     {
-        return this.gameTickDisplayInfoSingleton.getLastWidth();
+        return this.gdUtil.SceneWindowWidth();
     }
     
 
     int SceneWindowHeight()
     {
-        return this.gameTickDisplayInfoSingleton.getLastHeight();
+        return this.gdUtil.SceneWindowHeight();
     }
 }
 

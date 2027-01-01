@@ -89,33 +89,40 @@ class GDGameLayerFactory
             : public virtual Object
              {
 
-    /*protected*/ public: LogUtil* logUtil;
+    public: using JavaTwoStep = void;
+    public: explicit GDGameLayerFactory(JavaBlank javaBlank);
+        
+    /*protected*/ public: /*final*/JavaFin<LogUtil*> logUtil = {};
 
-    /*protected*/ public: BasicArrayList* behaviorList = {};
+    /*protected*/ public: /*final*/JavaFin<BasicArrayList*> behaviorList = {};
 
-    /*protected*/ public: std::vector<Group*> groupInterface;
+    /*protected*/ public: /*final*/JavaFin<JavaArray<Group*>> groupInterface = {};
 
-    /*protected*/ public: std::vector<AnimationInterfaceFactoryInterface*> animationInterfaceFactoryInterfaceArray;
+    /*protected*/ public: /*final*/JavaFin<JavaArray<AnimationInterfaceFactoryInterface*>> animationInterfaceFactoryInterfaceArray = {};
 
-    /*protected*/ public: std::vector<BasicAnimationInterfaceFactoryInterface*> proceduralAnimationInterfaceFactoryInterfaceArray;
+    /*protected*/ public: /*final*/JavaFin<JavaArray<BasicAnimationInterfaceFactoryInterface*>> proceduralAnimationInterfaceFactoryInterfaceArray = {};
 
-    /*protected*/ public: Rectangle* layerInfo = {};
+    /*protected*/ public: /*final*/JavaFin<Rectangle*> layerInfo = {};
 
-    /*protected*/ public: std::vector<std::vector<Rectangle*>> rectangleArrayOfArrays;
+    /*protected*/ public: /*final*/JavaFin<JavaArray<JavaArray<Rectangle*>>> rectangleArrayOfArrays = {};
 
-    /*protected*/ public: GDAnimationBehaviorBaseFactory* animationBehaviorFactory = {};
+    /*protected*/ public: /*final*/JavaFin<GDAnimationBehaviorBaseFactory*> animationBehaviorFactory = {};
 
-    /*protected*/ public: BasicArrayList* gameLayerList = {};
+    /*protected*/ public: /*final*/JavaFin<BasicArrayList*> gameLayerList = {};
 
-    /*protected*/ public: BasicArrayList* gameLayerDestroyedList = {};
+    /*protected*/ public: /*final*/JavaFin<BasicArrayList*> gameLayerDestroyedList = {};
 
-    /*protected*/ public: bool resetAnimationBehavior= false;
+    /*protected*/ public: /*final*/bool resetAnimationBehavior = {};
 
-public: GDGameLayerFactory(BasicArrayList* gameLayerList, BasicArrayList* gameLayerDestroyedList, std::vector<Group*> groupInterface, BasicArrayList* behaviorList, std::vector<AnimationInterfaceFactoryInterface*> animationInterfaceFactoryInterfaceArray, std::vector<BasicAnimationInterfaceFactoryInterface*> proceduralAnimationInterfaceFactoryInterfaceArray, Rectangle* layerInfo, std::vector<std::vector<Rectangle*>> rectangleArrayOfArrays, GDAnimationBehaviorBaseFactory* animationBehaviorFactory, bool resetAnimationBehavior);
+public: GDGameLayerFactory(BasicArrayList* gameLayerList, BasicArrayList* gameLayerDestroyedList, JavaArray<Group*> groupInterface, BasicArrayList* behaviorList, JavaArray<AnimationInterfaceFactoryInterface*> animationInterfaceFactoryInterfaceArray, JavaArray<BasicAnimationInterfaceFactoryInterface*> proceduralAnimationInterfaceFactoryInterfaceArray, Rectangle* layerInfo, JavaArray<JavaArray<Rectangle*>> rectangleArrayOfArrays, GDAnimationBehaviorBaseFactory* animationBehaviorFactory, bool resetAnimationBehavior);
+public: void javaConstruct(BasicArrayList* gameLayerList, BasicArrayList* gameLayerDestroyedList, JavaArray<Group*> groupInterface, BasicArrayList* behaviorList, JavaArray<AnimationInterfaceFactoryInterface*> animationInterfaceFactoryInterfaceArray, JavaArray<BasicAnimationInterfaceFactoryInterface*> proceduralAnimationInterfaceFactoryInterfaceArray, Rectangle* layerInfo, JavaArray<JavaArray<Rectangle*>> rectangleArrayOfArrays, GDAnimationBehaviorBaseFactory* animationBehaviorFactory, bool resetAnimationBehavior);
+    public: //array parameters by reference: temporaries
 
                 //@Throws(Exception.constructor)
             
-    public: GDGameLayer* create(int32_t layoutIndex, std::string name, GDObject* gdObject, float scaleX, float scaleY, GDConditionWithGroupActions* collidableBehavior);
+    public: virtual GDGameLayer* create(int32_t layoutIndex, std::string name, GDObject* gdObject, float scaleX, float scaleY, GDConditionWithGroupActions* collidableBehavior);
+
+    private: void javaFields();
 
 };
 

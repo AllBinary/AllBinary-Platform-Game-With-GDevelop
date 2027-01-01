@@ -20,9 +20,10 @@ package allbinary
 // jclass TouchButtonAndroidResources extends Init
 TouchButtonAndroidResources__sinit: i64 = 0;
 TouchButtonAndroidResources__clinit :: proc() -> i64 {
-    if TouchButtonAndroidResources__sinit != 0 { return 0; }
+    if TouchButtonAndroidResources__sinit != 0 { return jr_classInitAgain(TouchButtonAndroidResources__sinit, "org.allbinary.android.input.motion.button.TouchButtonAndroidResources"); }
     TouchButtonAndroidResources__sinit = 1;
     Init__clinit();
+    if jexc != 0 { TouchButtonAndroidResources__sinit = 2; }
     return 0;
 }
 TouchButtonAndroidResources__initFields :: proc(this: i64) -> i64 {
@@ -34,7 +35,7 @@ TouchButtonAndroidResources__init_0 :: proc(this: i64) -> i64 {
     return TouchButtonAndroidResources__initFields(this);
 }
 TouchButtonAndroidResources__new_0 :: proc() -> i64 {
-    TouchButtonAndroidResources__clinit();
+    if TouchButtonAndroidResources__sinit != 1 { TouchButtonAndroidResources__clinit(); if jexc != 0 { return 0; } }
     this := jnew(jcid_TouchButtonAndroidResources, jsize_TouchButtonAndroidResources);
     TouchButtonAndroidResources__init_0(this);
     if jexc != 0 { return 0; }

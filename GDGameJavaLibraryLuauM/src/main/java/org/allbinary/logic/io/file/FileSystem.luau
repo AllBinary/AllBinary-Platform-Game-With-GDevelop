@@ -23,6 +23,7 @@ require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
 local String = JR.java_lazy("java.lang.String")
+local GDScreenshot = java_lazy("org.allbinary.game.layout.GDScreenshot")
 local LogUtil = java_lazy("org.allbinary.logic.communication.log.LogUtil")
 local AbPathData = java_lazy("org.allbinary.logic.io.path.AbPathData")
 local StringMaker = java_lazy("org.allbinary.logic.string.StringMaker")
@@ -75,6 +76,8 @@ local function java_int(value)
     return math.tointeger(math.floor(value))
 end
 
+local luau_idiv, luau_ldiv, luau_irem, luau_imul = JR.idiv, JR.ldiv, JR.irem, JR.imul
+
 -- class table FileSystem is declared before the requires
 FileSystem.__index = FileSystem
 FileSystem.className = "FileSystem"
@@ -118,8 +121,8 @@ function FileSystem.ReadDirectory(currentDirPath, fileList)
         if realFilePathAsStringArray == nil then
             return java_new_array(nil, PAGE_SIZE)
         end
-        local totalPages = (java_idiv((realFilePathAsStringArray.n or #realFilePathAsStringArray), PAGE_SIZE)) + 1
-        fileList = java_new_array(nil, totalPages * PAGE_SIZE)
+        local totalPages = ((((luau_idiv((realFilePathAsStringArray.n or #realFilePathAsStringArray), PAGE_SIZE)) + 1) + 2147483648) % 4294967296 - 2147483648)
+        fileList = java_new_array(nil, luau_imul(totalPages, PAGE_SIZE))
         local size = (realFilePathAsStringArray.n or #realFilePathAsStringArray)
         logUtil:putF(tostring(StringMaker.new():append("FileSystem::ReadDirectory - total files: "):appendint(size)), currentDirPath, commonStrings.PROCESS)
         local remainingPageSize = (fileList.n or #fileList) - (realFilePathAsStringArray.n or #realFilePathAsStringArray)
@@ -135,9 +138,14 @@ end
 
 function FileSystem.FixPath(path)
         if (CommonSeps.getInstance().COLON == "" or string.sub(path, -#CommonSeps.getInstance().COLON) == CommonSeps.getInstance().COLON) then
-            return path .. tostring(FilePathData.getInstance().SEPARATORCHAR)
+            return JR.to_string(path) .. JR.to_string(FilePathData.getInstance().SEPARATORCHAR)
         end
         return path
+end
+
+
+function FileSystem.DesktopPath()
+        return GDScreenshot.getInstance():desktopPath()
 end
 
 

@@ -2,6 +2,7 @@
 package org.allbinary.game.layer;
 
 import javax.microedition.lcdui.Graphics;
+import org.allbinary.game.canvas.GDProjectEditor;
 
 // Render a camera snapshot into the bounds of an existing sprite at its own draw order. 
 #if cpp
@@ -39,6 +40,13 @@ class GDRenderView {
     private var width : Int = 0;
     private var height : Int = 0;
     private var excluded : String = "";
+    private var projectPart : String = "";
+    public function showProject(part : String, width : Int, height : Int) : Void {
+        this.width = width;
+        this.height = height;
+        this.projectPart = part;
+    }
+
     public function capture(layers : AllBinaryGameLayerManager, left : Int, top : Int, width : Int, height : Int, excluded : String) : Void {
         this.layers = layers;
         this.left = left;
@@ -50,6 +58,12 @@ class GDRenderView {
 
     // throws Exception
     public function paint(graphics : Graphics, x : Int, y : Int, width : Int, height : Int) : Bool {
+        if (this.projectPart.length > 0) {
+            final color : Int = graphics.getColor();
+            GDProjectEditor.getInstance().paintPart(graphics, this.projectPart, x, y, this.width, this.height);
+            graphics.setColor(color);
+            return true;
+        }
         if (this.width <= 0 || this.height <= 0 || width <= 0 || height <= 0) {
             return false;
         }
@@ -63,13 +77,13 @@ class GDRenderView {
         final projection : GDCameraProjection = GDCameraProjection.getInstance();
         final saved : Int = projection.clipViewport(graphics, x, y, width, height);
         var mapped : Bool = false;
-        var jfin_N66802 : Int = 0; var jfinExc_N66802 : Dynamic = null; var jfinRet_N66802 : Bool = false;
+        var jfin_N67258 : Int = 0; var jfinExc_N67258 : Dynamic = null; var jfinRet_N67258 : Bool = false;
         do {
             try {
             {
             mapped = projection.viewport(graphics, x, y, width / this.width, height / this.height);
             if (!mapped) {
-                { jfinRet_N66802 = false; jfin_N66802 = 2; break; }
+                { jfinRet_N67258 = false; jfin_N67258 = 2; break; }
             }
             {
                 var i : Int = jre.lang.JavaNumber.toInt(this.layers.getSize() - 1);
@@ -87,7 +101,7 @@ class GDRenderView {
                 }
             }
         }
-            } catch (jfinx_N66802 : Dynamic) { jfin_N66802 = 1; jfinExc_N66802 = jfinx_N66802; }
+            } catch (jfinx_N67258 : Dynamic) { jfin_N67258 = 1; jfinExc_N67258 = jfinx_N67258; }
         } while (false);
         {
             if (mapped) {
@@ -95,8 +109,8 @@ class GDRenderView {
             }
             projection.restoreViewport(graphics, saved, clipX, clipY, clipW, clipH);
         }
-        if (jfin_N66802 == 1) throw jfinExc_N66802;
-        if (jfin_N66802 == 2) return jfinRet_N66802;
+        if (jfin_N67258 == 1) throw jfinExc_N67258;
+        if (jfin_N67258 == 2) return jfinRet_N67258;
         return true;
     }
 

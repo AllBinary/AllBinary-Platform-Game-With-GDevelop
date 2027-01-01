@@ -36,12 +36,12 @@ class SliderAnimation : org_allbinary_animation_IndexedAnimation.IndexedAnimatio
     alias CustomTextAnimation = org_allbinary_animation_text_CustomTextAnimation.CustomTextAnimation;
     alias SWTUtil = org_allbinary_game_layer_SWTUtil.SWTUtil;
     alias PrimitiveIntUtil = org_allbinary_logic_math_PrimitiveIntUtil.PrimitiveIntUtil;
-    private IndexedAnimation[] animationInterfaceArray;
-    private int width;
-    private int height;
-    private int dx;
-    private int value;
-    bool hasFocus;
+    private IndexedAnimation[] animationInterfaceArray; alias animationInterfaceArray_jfield = animationInterfaceArray;
+    private int width; alias width_jfield = width;
+    private int height; alias height_jfield = height;
+    private int dx; alias dx_jfield = dx;
+    private int value; alias value_jfield = value;
+    bool hasFocus; alias hasFocus_jfield = hasFocus;
     static if (__traits(hasMember, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "setFrame") && __traits(getOverloads, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "setFrame").length > 0) alias setFrame = org_allbinary_animation_IndexedAnimation.IndexedAnimation.setFrame;
     static if (__traits(hasMember, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "getFrame") && __traits(getOverloads, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "getFrame").length > 0) alias getFrame = org_allbinary_animation_IndexedAnimation.IndexedAnimation.getFrame;
     static if (__traits(hasMember, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "getSize") && __traits(getOverloads, org_allbinary_animation_IndexedAnimation.IndexedAnimation, "getSize").length > 0) alias getSize = org_allbinary_animation_IndexedAnimation.IndexedAnimation.getSize;
@@ -182,7 +182,7 @@ class SliderAnimation : org_allbinary_animation_IndexedAnimation.IndexedAnimatio
         } else if (thumbX > maxX) {
             usedThumbX = maxX;
         }
-        int value = (100 * usedThumbX / this.width);
+        int value = (jdiv(100 * usedThumbX, this.width));
         if (value > 100) {
             value = 100;
         }

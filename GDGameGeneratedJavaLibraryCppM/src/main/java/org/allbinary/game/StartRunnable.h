@@ -73,17 +73,23 @@ class StartRunnable
             : public virtual Object
             , public virtual Runnable {
 
-    /*protected*/ public: LogUtil* logUtil;
+    public: using JavaTwoStep = void;
+    public: explicit StartRunnable(JavaBlank javaBlank);
+        
+    /*protected*/ public: /*final*/JavaFin<LogUtil*> logUtil = {};
 
-    private: CommonStrings* commonStrings;
+    private: /*final*/JavaFin<CommonStrings*> commonStrings = {};
 
-    private: DemoGameMidlet* demoGameMidlet = {};
+    private: /*final*/JavaFin<DemoGameMidlet*> demoGameMidlet = {};
 
-    private: DemoGameMidletEvent* startDemoGameMidletEvent = {};
+    private: /*final*/JavaFin<DemoGameMidletEvent*> startDemoGameMidletEvent = {};
 
 public: StartRunnable(DemoGameMidlet* demoGameMidlet);
+public: void javaConstruct(DemoGameMidlet* demoGameMidlet);
 
-    public: void run();
+    public: virtual void run();
+
+    private: void javaFields();
 
 };
 

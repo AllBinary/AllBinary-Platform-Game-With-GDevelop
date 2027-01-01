@@ -16,13 +16,17 @@
 -module('GDFormInputProcessor').
 -allbinary_package('org.allbinary.game.layer.form').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_rc(1).
 
 static_init() ->
-    erlang:put({?MODULE, instance}, 'GDFormInputProcessor':new()),
+    allbinary_java:rput({?MODULE, instance}, 'GDFormInputProcessor':new()),
+    allbinary_java:rput({?MODULE, gdForm}, 'GDForm':new()),
     ok.
 
 init_fields(This) ->
     ok.
+
+'$fields'() -> [].
 
 new() ->
     allbinary_java:class_init(?MODULE),

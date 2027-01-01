@@ -27,13 +27,13 @@ class GDLayer : JObjectBase
     alias JSONArray = org_json_JSONArray.JSONArray;
     alias JSONObject = org_json_JSONObject.JSONObject;
     alias GDProjectStrings = org_allbinary_gdevelop_json_GDProjectStrings.GDProjectStrings;
-    string name;
-    bool isVisible;
-    bool isLightingLayer;
-    bool followBaseLayerCamera;
-    BasicColor ambientLightBasicColor;
-    BasicArrayList cameraList;
-    BasicArrayList effectsList;
+    string name; alias name_jfield = name;
+    bool isVisible; alias isVisible_jfield = isVisible;
+    bool isLightingLayer; alias isLightingLayer_jfield = isLightingLayer;
+    bool followBaseLayerCamera; alias followBaseLayerCamera_jfield = followBaseLayerCamera;
+    BasicColor ambientLightBasicColor; alias ambientLightBasicColor_jfield = ambientLightBasicColor;
+    BasicArrayList cameraList; alias cameraList_jfield = cameraList;
+    BasicArrayList effectsList; alias effectsList_jfield = effectsList;
 
 // Java field initializers and instance initializer blocks run after the super constructor
 private void jfields_GDLayer()
@@ -62,7 +62,7 @@ private void jfields_GDLayer()
         }
         this.isVisible = isVisible;
         bool isLightingLayer;
-        if (jsonObject.has(gdProjectStrings.VISIBILITY)) {
+        if (jsonObject.has(gdProjectStrings.IS_LIGHTING_LAYER)) {
             isLightingLayer = jsonObject.getBoolean(gdProjectStrings.IS_LIGHTING_LAYER);
         } else {
             isLightingLayer = false;

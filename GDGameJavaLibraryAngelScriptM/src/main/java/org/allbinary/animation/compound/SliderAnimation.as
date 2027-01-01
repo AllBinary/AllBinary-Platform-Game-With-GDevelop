@@ -156,7 +156,7 @@ class SliderAnimation : IndexedAnimation
         } else if (thumbX > maxX) {
             usedThumbX = maxX;
         }
-        int value = (100 * usedThumbX / this.width_SliderAnimation);
+        int value = ((this.width_SliderAnimation == -1 ? jdiv(this.width_SliderAnimation, 100 * usedThumbX) : 100 * usedThumbX / this.width_SliderAnimation));
         if (value > 100) {
             value = 100;
         }

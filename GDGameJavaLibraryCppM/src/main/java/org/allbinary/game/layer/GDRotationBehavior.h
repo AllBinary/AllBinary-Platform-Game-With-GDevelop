@@ -78,24 +78,32 @@ class GDRotationBehavior: public GDAnimationBehaviorBase {
 
             
     public: GDRotationBehavior();
+    public: void javaConstruct();
         
-    /*protected*/ public: FrameUtil* frameUtil;
+    public: using JavaTwoStep = void;
+    public: explicit GDRotationBehavior(JavaBlank javaBlank);
+        
+    /*protected*/ public: /*final*/JavaFin<FrameUtil*> frameUtil = {};
 
-    public: std::vector<RotationAnimation*> rotationAnimationInterfaceArrayP;
+    public: JavaArray<RotationAnimation*> rotationAnimationInterfaceArrayP = {};
 
-    public: std::vector<IndexedAnimation*> init(GDObject* gdObject, std::vector<AnimationInterfaceFactoryInterface*> animationInterfaceFactoryInterfaceArray);
+    public: JavaArray<IndexedAnimation*> init(GDObject* gdObject, JavaArray<AnimationInterfaceFactoryInterface*> animationInterfaceFactoryInterfaceArray);
+    public: //array parameters by reference: temporaries
 
-    public: void setAnimationArray(std::vector<IndexedAnimation*> rotationAnimationInterfaceArray);
+    public: virtual void setAnimationArray(JavaArray<IndexedAnimation*> rotationAnimationInterfaceArray);
+    public: //array parameters by reference: temporaries
 
-    public: std::vector<RotationAnimation*>& getRotationAnimationInterfaceArray();
+    public: JavaArray<RotationAnimation*> getRotationAnimationInterfaceArray();
 
                 //@Throws(Exception.constructor)
             
-    public: void set(GDGameLayer* gameLayer, GDObject* gdObject);
+    public: virtual void set(GDGameLayer* gameLayer, GDObject* gdObject);
 
-    public: void setRotation(GDGameLayer* gameLayer, int16_t angleAdjustment);
+    public: virtual void setRotation(GDGameLayer* gameLayer, int16_t angleAdjustment);
 
-    public: void toString(GDObject* gdObject, StringMaker* stringBuffer);
+    public: virtual void toString(GDObject* gdObject, StringMaker* stringBuffer);
+
+    private: void javaFields();
 
 
 };

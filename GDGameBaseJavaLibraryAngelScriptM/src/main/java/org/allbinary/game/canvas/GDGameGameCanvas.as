@@ -179,7 +179,7 @@ class GDGameGameCanvas : AllBinaryGameCanvas
         if (!this.isRunning()) {
             return;
         }
-        this.gameLayerManager.append(PlayerGameInputGameLayer().jinit_PlayerGameInputGameLayer(0));
+        auto jo1 = this.gameLayerManager; jo1.append(PlayerGameInputGameLayer().jinit_PlayerGameInputGameLayer(0));
         progressCanvas.addNormalPortion(this.portion_GDGameGameCanvas, "Ending Custom Build");
         if (this.gameLayerManager.getGameInfo().getGameType() !is GameTypeFactory::getInstance().BOT) {
         }

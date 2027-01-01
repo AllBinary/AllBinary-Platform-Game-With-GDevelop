@@ -85,7 +85,7 @@ function GDLayer._jinit(self, jsonObject)
         end
         self.isVisible_f = isVisible
         local isLightingLayer = false
-        if jsonObject:has(gdProjectStrings.VISIBILITY) then
+        if jsonObject:has(gdProjectStrings.IS_LIGHTING_LAYER) then
             isLightingLayer = jsonObject:getBoolean(gdProjectStrings.IS_LIGHTING_LAYER)
         else
             isLightingLayer = false

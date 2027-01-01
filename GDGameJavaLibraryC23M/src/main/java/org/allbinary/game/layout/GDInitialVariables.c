@@ -3,29 +3,32 @@
 
 
 static GDInitialVariables* GDInitialVariables_instance;
+JAVA_REFS_OF(GDInitialVariables, nullptr, -1);
 
 
+
+
+static void GDInitialVariables_staticInitBody(void) {
+    J_S(J_SET(GDInitialVariables_instance, J_X(GDInitialVariables_new())));
+}
 
 void GDInitialVariables_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
-    GDInitialVariables_instance = GDInitialVariables_new();
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.game.layout.GDInitialVariables", GDInitialVariables_staticInitBody);
 }
 
 void GDInitialVariables_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("GDInitialVariables", nullptr);
+    java_register_class_name("GDInitialVariables", "org.allbinary.game.layout.GDInitialVariables");
     java_register_method("GDInitialVariables", "<new>", (void*) GDInitialVariables_new);
     java_register_method("GDInitialVariables", "reset", (void*) GDInitialVariables_reset);
     java_register_method("GDInitialVariables", "reset()", (void*) GDInitialVariables_reset);
     java_register_method("GDInitialVariables", "reset@1", (void*) GDInitialVariables_reset);
+    registered = true;
 }
 
 void GDInitialVariables_init(GDInitialVariables* this) {
@@ -34,7 +37,7 @@ void GDInitialVariables_init(GDInitialVariables* this) {
 }
 
 GDInitialVariables* GDInitialVariables_new(void) {
-    GDInitialVariables* this = java_object_alloc(sizeof(GDInitialVariables), "GDInitialVariables");
+    GDInitialVariables* this = JAVA_NEW(GDInitialVariables);
     GDInitialVariables_init(this);
     return this;
 }
@@ -42,7 +45,7 @@ GDInitialVariables* GDInitialVariables_new(void) {
 
 GDInitialVariables* GDInitialVariables_getInstance(void) {
     GDInitialVariables_staticInit();
-        return (GDInitialVariables_staticInit(), GDInitialVariables_instance);
+        return J_X(J_LS(GDInitialVariables_staticInit(), GDInitialVariables_instance));
 }
 
 

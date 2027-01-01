@@ -1,4 +1,4 @@
-{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules #-}
+{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules, BangPatterns #-}
 {-# LANGUAGE TypeOperators, FlexibleInstances, FlexibleContexts, DataKinds, TypeApplications, MultiParamTypeClasses, UndecidableInstances #-}
 {-# OPTIONS_GHC -fno-cse -fno-full-laziness #-}
 -- 
@@ -123,8 +123,9 @@ init_1 this jsonObject = do
             assignedValue <- (JSONObject.getString jsonObject (jget (gdProjectStrings).nAME))
             jset name (assignedValue)
         else do
-            jset name ((Numeric.showHex (Prelude.fromIntegral (jio (GDLayer.hashCode this)) :: Data.Word.Word32) ""))
-        jset (this).name ((jget name))
+            hoisted_N66177 <- (GDLayer.hashCode this)
+            jset name (jforceString ((Numeric.showHex (Prelude.fromIntegral (hoisted_N66177) :: Data.Word.Word32) "")))
+        jset (this).name (jforceString ((jget name)))
         isVisible <- newIORef =<< jpure (False :: Bool)
         (JSONObject.has jsonObject (jget (gdProjectStrings).vISIBILITY)) >>= \javaGuardValue_ -> if javaGuardValue_ then do
             assignedValue <- (JSONObject.getBoolean jsonObject (jget (gdProjectStrings).vISIBILITY))
@@ -133,7 +134,7 @@ init_1 this jsonObject = do
             jset isVisible (False)
         jset (this).isVisible ((jget isVisible))
         isLightingLayer <- newIORef =<< jpure (False :: Bool)
-        (JSONObject.has jsonObject (jget (gdProjectStrings).vISIBILITY)) >>= \javaGuardValue_ -> if javaGuardValue_ then do
+        (JSONObject.has jsonObject (jget (gdProjectStrings).iS_LIGHTING_LAYER)) >>= \javaGuardValue_ -> if javaGuardValue_ then do
             assignedValue <- (JSONObject.getBoolean jsonObject (jget (gdProjectStrings).iS_LIGHTING_LAYER))
             jset isLightingLayer (assignedValue)
         else do
@@ -148,10 +149,16 @@ init_1 this jsonObject = do
         jset (this).followBaseLayerCamera ((jget followBaseLayerCamera))
         ambientLightBasicColor <- newIORef =<< jpure (javaNull)
         (JSONObject.has jsonObject (jget (gdProjectStrings).aMBIENT_LIGHT_COLOR_R)) >>= \javaGuardValue_ -> if javaGuardValue_ then do
-            assignedValue <- (BasicColorFactory.createInstanceARGB ((jio (BasicColorFactory.getInstance))) (jget ((jio (BasicColorUtil.getInstance))).aLPHA) (jio (JSONObject.getInt jsonObject (jget (gdProjectStrings).aMBIENT_LIGHT_COLOR_R))) (jio (JSONObject.getInt jsonObject (jget (gdProjectStrings).aMBIENT_LIGHT_COLOR_G))) (jio (JSONObject.getInt jsonObject (jget (gdProjectStrings).aMBIENT_LIGHT_COLOR_B))) (jget (this).name))
+            hoisted_N66960 <- (BasicColorFactory.getInstance)
+            hoisted_N66985 <- (BasicColorUtil.getInstance)
+            hoisted_N67002 <- (JSONObject.getInt jsonObject (jget (gdProjectStrings).aMBIENT_LIGHT_COLOR_R))
+            hoisted_N67037 <- (JSONObject.getInt jsonObject (jget (gdProjectStrings).aMBIENT_LIGHT_COLOR_G))
+            hoisted_N67072 <- (JSONObject.getInt jsonObject (jget (gdProjectStrings).aMBIENT_LIGHT_COLOR_B))
+            assignedValue <- (BasicColorFactory.createInstanceARGB hoisted_N66960 (jget (hoisted_N66985).aLPHA) (hoisted_N67002) (hoisted_N67037) (hoisted_N67072) (jget (this).name))
             jset ambientLightBasicColor (assignedValue)
         else do
-            jset ambientLightBasicColor ((jget ((jio (BasicColorFactory.getInstance))).bLACK))
+            hoisted_N66912 <- (BasicColorFactory.getInstance)
+            jset ambientLightBasicColor ((jget (hoisted_N66912).bLACK))
         jset (this).ambientLightBasicColor ((jget ambientLightBasicColor))
         (JSONObject.has jsonObject (jget (gdProjectStrings).cAMERAS)) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
             camerasJSONArray <- (JSONObject.getJSONArray jsonObject (jget (gdProjectStrings).cAMERAS))
@@ -160,7 +167,8 @@ init_1 this jsonObject = do
             forM_ [0 .. size - 1] $ \index -> javaIteration (pure ()) $ do
                 assignedValue <- (JSONArray.getJSONObject camerasJSONArray index)
                 jset nextJSONObject (assignedValue)
-                Control.Monad.void (BasicArrayList.add ((jget (this).cameraList)) (jio (new_1 (jget nextJSONObject))))
+                hoisted_N67406 <- (new_1 (jget nextJSONObject))
+                Control.Monad.void (BasicArrayList.add ((jget (this).cameraList)) (hoisted_N67406))
         pure ()
 
 

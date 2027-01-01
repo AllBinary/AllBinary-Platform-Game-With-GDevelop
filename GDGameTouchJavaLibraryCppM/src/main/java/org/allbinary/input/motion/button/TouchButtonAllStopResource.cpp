@@ -56,8 +56,17 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-TouchButtonAllStopResource::TouchButtonAllStopResource() {
+TouchButtonAllStopResource::TouchButtonAllStopResource() : TouchButtonAllStopResource(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
+        
+auto TouchButtonAllStopResource::javaConstruct() -> void {
+        }
+        
+TouchButtonAllStopResource::TouchButtonAllStopResource(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
+
         
 
 

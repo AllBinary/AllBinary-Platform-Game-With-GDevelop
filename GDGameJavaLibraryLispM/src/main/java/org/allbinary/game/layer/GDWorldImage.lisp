@@ -344,13 +344,13 @@
             (setf _row _top)
             (block jbreak (loop while (< _row _bottom) do
                 (block jcontinue
-            (setf _sy (floorMod (JR.i32 (+ (JR.i32 (- _row _y)) _offsetY)) _tileHeight))
+            (setf _sy (JR.floorMod (JR.i32 (+ (JR.i32 (- _row _y)) _offsetY)) _tileHeight))
             (setf _rows (min (JR.i32 (- _tileHeight _sy)) (JR.i32 (- _bottom _row))))
             (progn
                 (setf _col _left)
                 (block jbreak (loop while (< _col _right) do
                     (block jcontinue
-                (setf _sx (floorMod (JR.i32 (+ (JR.i32 (- _col _x)) _offsetX)) _tileWidth))
+                (setf _sx (JR.floorMod (JR.i32 (+ (JR.i32 (- _col _x)) _offsetX)) _tileWidth))
                 (setf _columns (min (JR.i32 (- _tileWidth _sx)) (JR.i32 (- _right _col))))
                 (if (JR.lexicalField this 'f_suppliedFrame)
                     (progn
@@ -408,7 +408,7 @@
         (if (or (<= _w 0) (<= _h 0))
             (progn
             (return-from jreturn)))
-        (setf _heading (floorMod _angle 360))
+        (setf _heading (JR.floorMod _angle 360))
         (if (and (and (and (and (JR.lexicalField this 'f_suppliedFrame) (= _heading 0)) (= _w (JR.lexicalField this 'f_width))) (= _h (JR.lexicalField this 'f_height))) (= _tint (JR.i32 #xffffffff)))
             (progn
             (jm_drawRGB_8 _graphics (JR.lexicalField this 'f_original) 0 _w _x _y _w _h t)

@@ -38,7 +38,7 @@ class PathFindingBehavior extends GDBehavior {
     
 
     @override
-    bool process(dynamic gameLayerList, int index, covariant Graphics graphics) {
+    bool process([dynamic gameLayerList = jnone, dynamic index = jnone, dynamic graphics = jnone]) {
         final GDGameLayer gameLayer = jJavaCast<GDGameLayer>(gameLayerList.get(index));
         final dynamic gdObject = gameLayer.gdObject;
         if (gdObject == null) {

@@ -41,8 +41,8 @@ class GDWithAllBinaryCollidableBehavior : org_allbinary_game_collision_Collidabl
     alias GDConditionWithGroupActions = org_allbinary_game_layer_special_GDConditionWithGroupActions.GDConditionWithGroupActions;
     alias CollidableDestroyableDamageableLayer = org_allbinary_game_layer_special_CollidableDestroyableDamageableLayer.CollidableDestroyableDamageableLayer;
     alias TempGameLayerUtil = org_allbinary_game_layer_special_TempGameLayerUtil.TempGameLayerUtil;
-    GDConditionWithGroupActions conditionWIthGroupActions;
-    private string IS_COLLISION = "isCollision";
+    GDConditionWithGroupActions conditionWIthGroupActions; alias conditionWIthGroupActions_jfield = conditionWIthGroupActions;
+    private string IS_COLLISION = "isCollision"; alias IS_COLLISION_jfield = IS_COLLISION;
     static if (__traits(hasMember, org_allbinary_game_collision_CollidableBaseBehavior.CollidableBaseBehavior, "isCollision") && __traits(getOverloads, org_allbinary_game_collision_CollidableBaseBehavior.CollidableBaseBehavior, "isCollision").length > 0) alias isCollision = org_allbinary_game_collision_CollidableBaseBehavior.CollidableBaseBehavior.isCollision;
     static if (__traits(hasMember, org_allbinary_game_collision_CollidableBaseBehavior.CollidableBaseBehavior, "collide") && __traits(getOverloads, org_allbinary_game_collision_CollidableBaseBehavior.CollidableBaseBehavior, "collide").length > 0) alias collide = org_allbinary_game_collision_CollidableBaseBehavior.CollidableBaseBehavior.collide;
     static if (__traits(hasMember, org_allbinary_game_collision_CollidableBaseBehavior.CollidableBaseBehavior, "isCollisionInterface") && __traits(getOverloads, org_allbinary_game_collision_CollidableBaseBehavior.CollidableBaseBehavior, "isCollisionInterface").length > 0) alias isCollisionInterface = org_allbinary_game_collision_CollidableBaseBehavior.CollidableBaseBehavior.isCollisionInterface;

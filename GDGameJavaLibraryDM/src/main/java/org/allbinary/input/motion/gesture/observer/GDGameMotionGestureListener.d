@@ -53,10 +53,10 @@ class GDGameMotionGestureListener : JObjectBase, org_allbinary_input_motion_gest
     alias BasicArrayListD = org_allbinary_util_BasicArrayListD.BasicArrayListD;
     alias MotionGestureEventListener = org_allbinary_input_motion_gesture_observer_MotionGestureEventListener.MotionGestureEventListener;
     alias MotionGestureEvent = org_allbinary_input_motion_gesture_observer_MotionGestureEvent.MotionGestureEvent;
-    LogUtil logUtil;
-    private CommonStrings commonStrings;
-    private RectangleCollisionUtil rectangleCollisionUtil;
-    private BasicArrayList gameLayerDraggedList;
+    LogUtil logUtil; alias logUtil_jfield = logUtil;
+    private CommonStrings commonStrings; alias commonStrings_jfield = commonStrings;
+    private RectangleCollisionUtil rectangleCollisionUtil; alias rectangleCollisionUtil_jfield = rectangleCollisionUtil;
+    private BasicArrayList gameLayerDraggedList; alias gameLayerDraggedList_jfield = gameLayerDraggedList;
 
 // Java field initializers and instance initializer blocks run after the super constructor
 private void jfields_GDGameMotionGestureListener()
@@ -142,6 +142,9 @@ private void jfields_GDGameMotionGestureListener()
         int size = allBinaryGameLayerManager.getSize();
         CollidableDestroyableDamageableLayer draggableGameLayer;
         for (int index = 0; index < size; index++) {
+            if (!((jcast!(CollidableDestroyableDamageableLayer)(allBinaryGameLayerManager.getLayerAt(index)) !is null))) {
+                continue;
+            }
             draggableGameLayer = jcast!(CollidableDestroyableDamageableLayer)(allBinaryGameLayerManager.getLayerAt(index));
             if (this.gameLayerDraggedList.size() == 0) {
                 if (draggableGameLayer.isDraggable) {
@@ -158,7 +161,7 @@ private void jfields_GDGameMotionGestureListener()
 
     void released(MotionGestureEvent ev)
     {
-        try {
+        try { try {
             int size = this.gameLayerDraggedList.size();
             CollidableDestroyableDamageableLayer draggableGameLayer;
             for (int index = 0; index < size; index++) {
@@ -167,7 +170,7 @@ private void jfields_GDGameMotionGestureListener()
                 draggableGameLayer.isDropped = true;
             }
             this.gameLayerDraggedList.clear();
-        } catch (JException e) {
+        } catch (JRangeError jrange) { throw jindexException(jrange); } } catch (JException e) {
             StringMaker stringBuffer = new StringMaker();
             stringBuffer.append(this.commonStrings.EXCEPTION_LABEL);
             stringBuffer.append(StringUtil.getInstance().toString(ev.getMotionGesture()));
@@ -178,14 +181,14 @@ private void jfields_GDGameMotionGestureListener()
 
     void onMotionGestureEvent(MotionGestureEvent ev)
     {
-        try {
+        try { try {
             MotionGestureInput motionGestureInput = ev.getMotionGesture();
             if (motionGestureInput is TouchMotionGestureFactory.getInstance().PRESSED) {
                 this.onPressedMotionGestureEvent(ev);
             } else if (motionGestureInput is TouchMotionGestureFactory.getInstance().RELEASED) {
                 this.released(ev);
             }
-        } catch (JException e) {
+        } catch (JRangeError jrange) { throw jindexException(jrange); } } catch (JException e) {
             StringMaker stringBuffer = new StringMaker();
             stringBuffer.append(this.commonStrings.EXCEPTION_LABEL);
             stringBuffer.append(StringUtil.getInstance().toString(ev.getMotionGesture()));

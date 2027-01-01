@@ -65,28 +65,44 @@ class GDConfig
             : public virtual Object
              {
 
-    private: static GDConfig* instance_owner();
-    private: static GDConfig* instance;
+    private: static JavaVar<GDConfig*>& instance_owner();
+    private: static /*final*/JavaFin<GDConfig*> instance;
 
     public: static GDConfig* getInstance();
 
 
             
     public: GDConfig();
+    public: void javaConstruct();
         
-    public: float getScale();
+    public: using JavaTwoStep = void;
+    public: explicit GDConfig(JavaBlank javaBlank);
+        
+    public: virtual float getScale();
 
-    public: float getScale2();
+    public: virtual float getScale2();
 
-    public: float getInverseScale();
+    public: virtual float getInverseScale();
 
-    public: int32_t getScaleHack();
+    public: virtual int32_t getScaleHack();
 
-    public: float getFontScale(float fontSize);
+    public: virtual float getFontScale(float fontSize);
 
-    public: float getGameScale(float androidScale, float htmlScale, float j2seScale);
+    public: virtual float getGameScale(float androidScale, float htmlScale, float j2seScale);
 
-    public: float getScaleThreed(float layoutScale);
+    private: bool fingerControls = {};
+
+    public: virtual void setFingerControls(bool fingerControls);
+
+    public: virtual bool isFingerControls();
+
+    private: bool exactText = {};
+
+    public: virtual void setExactText(bool exactText);
+
+    public: virtual float getTextScale(float layoutScale);
+
+    public: virtual float getScaleThreed(float layoutScale);
 
 };
 

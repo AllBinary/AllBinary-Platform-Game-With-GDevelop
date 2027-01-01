@@ -18,32 +18,35 @@
 -module('GDProject').
 -allbinary_package('org.allbinary.gdevelop.json').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_rc(1).
 
 init_fields(This) ->
-    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
-    erlang:put({This, 'LOAD_pGDProject'}, "load"),
-    erlang:put({This, 'OBJECTS_pGDProject'}, "GDObjects: "),
-    erlang:put({This, 'VARIABLES_pGDProject'}, "GDVariables: "),
-    erlang:put({This, 'LAYOUTS_pGDProject'}, "GDLayouts: "),
-    erlang:put({This, 'EXTERNAL_LAYOUT_pGDProject'}, "GDExternalLayouts: "),
-    erlang:put({This, gdIde}, 'GDIde':new()),
-    erlang:put({This, packageName}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    erlang:put({This, name}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    erlang:put({This, version}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    erlang:put({This, gameResolutionSize}, erlang:get(allbinary_java:static_key('RectangleFactory', 'SINGLETON'))),
+    allbinary_java:rput({This,logUtil}, 'LogUtil':getInstance()),
+    erlang:put({This,'LOAD_pGDProject'}, "load"),
+    erlang:put({This,'OBJECTS_pGDProject'}, "GDObjects: "),
+    erlang:put({This,'VARIABLES_pGDProject'}, "GDVariables: "),
+    erlang:put({This,'LAYOUTS_pGDProject'}, "GDLayouts: "),
+    erlang:put({This,'EXTERNAL_LAYOUT_pGDProject'}, "GDExternalLayouts: "),
+    allbinary_java:rput({This,gdIde}, 'GDIde':new()),
+    allbinary_java:rput({This,packageName}, allbinary_java:handout({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    allbinary_java:rput({This,name}, allbinary_java:handout({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    allbinary_java:rput({This,version}, allbinary_java:handout({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    allbinary_java:rput({This,gameResolutionSize}, allbinary_java:handout(allbinary_java:static_key('RectangleFactory', 'SINGLETON'))),
     allbinary_java:init_field(This, maxFPS, 0),
     allbinary_java:init_field(This, minFPS, 0),
     allbinary_java:init_field(This, verticalSyncActivatedByDefault, false),
-    erlang:put({This, scaleMode}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    allbinary_java:rput({This,scaleMode}, allbinary_java:handout({'StringUtil':getInstance(), 'EMPTY_STRING'})),
     allbinary_java:init_field(This, adaptGameResolutionAtRuntime, false),
-    erlang:put({This, sizeOnStartupMode}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    erlang:put({This, projectUuid}, erlang:get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    erlang:put({This, resourcesManager}, erlang:get(allbinary_java:static_key('GDResourcesManager', 'NULL_GDRESOURCEMANAGER'))),
-    erlang:put({This, objectList}, 'BasicArrayListD':new()),
-    erlang:put({This, variableList}, 'BasicArrayListD':new()),
-    erlang:put({This, layoutList}, 'BasicArrayListD':new()),
-    erlang:put({This, externalLayoutList}, 'BasicArrayListD':new()),
+    allbinary_java:rput({This,sizeOnStartupMode}, allbinary_java:handout({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    allbinary_java:rput({This,projectUuid}, allbinary_java:handout({'StringUtil':getInstance(), 'EMPTY_STRING'})),
+    allbinary_java:rput({This,resourcesManager}, allbinary_java:handout(allbinary_java:static_key('GDResourcesManager', 'NULL_GDRESOURCEMANAGER'))),
+    allbinary_java:rput({This,objectList}, 'BasicArrayListD':new()),
+    allbinary_java:rput({This,variableList}, 'BasicArrayListD':new()),
+    allbinary_java:rput({This,layoutList}, 'BasicArrayListD':new()),
+    allbinary_java:rput({This,externalLayoutList}, 'BasicArrayListD':new()),
     ok.
+
+'$fields'() -> [logUtil, 'LOAD_pGDProject', 'OBJECTS_pGDProject', 'VARIABLES_pGDProject', 'LAYOUTS_pGDProject', 'EXTERNAL_LAYOUT_pGDProject', gdIde, packageName, name, version, gameResolutionSize, maxFPS, minFPS, verticalSyncActivatedByDefault, scaleMode, adaptGameResolutionAtRuntime, sizeOnStartupMode, projectUuid, resourcesManager, objectList, variableList, layoutList, externalLayoutList].
 
 new() ->
     allbinary_java:class_init(?MODULE),
@@ -64,51 +67,51 @@ load(This, GameAsConfiguration) ->
         try
         GdProjectStrings = 'GDProjectStrings':getInstance(),
         (fun(Target_N66890) -> (erlang:get({Target_N66890, '$class'})):load(Target_N66890, GameAsConfiguration) end)(erlang:get({This, gdIde})),
-        Properties = (erlang:get({GameAsConfiguration, '$class'})):getJSONObject(GameAsConfiguration, erlang:get({GdProjectStrings, 'PROPERTIES'})),
-        erlang:put({This, packageName}, (erlang:get({Properties, '$class'})):getString(Properties, erlang:get({GdProjectStrings, 'PACKAGE_NAME'}))),
-        erlang:put({This, name}, (erlang:get({Properties, '$class'})):getString(Properties, erlang:get({GdProjectStrings, 'NAME'}))),
-        erlang:put({This, version}, (erlang:get({Properties, '$class'})):getString(Properties, erlang:get({GdProjectStrings, 'VERSION'}))),
-        Width = (erlang:get({Properties, '$class'})):getInt(Properties, erlang:get({GdProjectStrings, 'WINDOW_WIDTH'})),
-        Height = (erlang:get({Properties, '$class'})):getInt(Properties, erlang:get({GdProjectStrings, 'WINDOW_HEIGHT'})),
-        erlang:put({This, gameResolutionSize}, 'GameRectangle':new(erlang:get({'PointFactory':getInstance(), 'ZERO_ZERO'}), Width, Height)),
-        erlang:put({This, maxFPS}, (erlang:get({Properties, '$class'})):getInt(Properties, erlang:get({GdProjectStrings, 'MAX_FPS'}))),
-        erlang:put({This, minFPS}, (erlang:get({Properties, '$class'})):getInt(Properties, erlang:get({GdProjectStrings, 'MIN_FPS'}))),
-        erlang:put({This, verticalSyncActivatedByDefault}, (erlang:get({Properties, '$class'})):getBoolean(Properties, erlang:get({GdProjectStrings, 'VERTICAL_SYNC'}))),
-        erlang:put({This, scaleMode}, (erlang:get({Properties, '$class'})):getString(Properties, erlang:get({GdProjectStrings, 'SCALE_MODE'}))),
-        erlang:put({This, adaptGameResolutionAtRuntime}, (erlang:get({Properties, '$class'})):getBoolean(Properties, erlang:get({GdProjectStrings, 'ADAPT_GAME_RESOLUTION_AT_RUNTIME'}))),
-        erlang:put({This, sizeOnStartupMode}, (erlang:get({Properties, '$class'})):getString(Properties, erlang:get({GdProjectStrings, 'SIZE_ON_STARTUP_MODE'}))),
-        erlang:put({This, projectUuid}, (erlang:get({Properties, '$class'})):getString(Properties, erlang:get({GdProjectStrings, 'PROJECT_UUID'}))),
-        ResourceJSONObject = (erlang:get({GameAsConfiguration, '$class'})):getJSONObject(GameAsConfiguration, erlang:get({GdProjectStrings, 'RESOURCES'})),
-        erlang:put({This, resourcesManager}, 'GDResourcesManager':new(ResourceJSONObject)),
+        Properties = (erlang:get({GameAsConfiguration, '$class'})):getJSONObject(GameAsConfiguration, allbinary_java:handout({GdProjectStrings, 'PROPERTIES'})),
+        allbinary_java:rput({This, packageName}, (erlang:get({Properties, '$class'})):getString(Properties, allbinary_java:handout({GdProjectStrings, 'PACKAGE_NAME'}))),
+        allbinary_java:rput({This, name}, (erlang:get({Properties, '$class'})):getString(Properties, allbinary_java:handout({GdProjectStrings, 'NAME'}))),
+        allbinary_java:rput({This, version}, (erlang:get({Properties, '$class'})):getString(Properties, allbinary_java:handout({GdProjectStrings, 'VERSION'}))),
+        Width = (erlang:get({Properties, '$class'})):getInt(Properties, allbinary_java:handout({GdProjectStrings, 'WINDOW_WIDTH'})),
+        Height = (erlang:get({Properties, '$class'})):getInt(Properties, allbinary_java:handout({GdProjectStrings, 'WINDOW_HEIGHT'})),
+        allbinary_java:rput({This, gameResolutionSize}, 'GameRectangle':new(allbinary_java:handout({'PointFactory':getInstance(), 'ZERO_ZERO'}), Width, Height)),
+        erlang:put({This, maxFPS}, (erlang:get({Properties, '$class'})):getInt(Properties, allbinary_java:handout({GdProjectStrings, 'MAX_FPS'}))),
+        erlang:put({This, minFPS}, (erlang:get({Properties, '$class'})):getInt(Properties, allbinary_java:handout({GdProjectStrings, 'MIN_FPS'}))),
+        erlang:put({This, verticalSyncActivatedByDefault}, (erlang:get({Properties, '$class'})):getBoolean(Properties, allbinary_java:handout({GdProjectStrings, 'VERTICAL_SYNC'}))),
+        allbinary_java:rput({This, scaleMode}, (erlang:get({Properties, '$class'})):getString(Properties, allbinary_java:handout({GdProjectStrings, 'SCALE_MODE'}))),
+        erlang:put({This, adaptGameResolutionAtRuntime}, ((erlang:get({Properties, '$class'})):has(Properties, allbinary_java:handout({GdProjectStrings, 'ADAPT_GAME_RESOLUTION_AT_RUNTIME'})) andalso (erlang:get({Properties, '$class'})):getBoolean(Properties, allbinary_java:handout({GdProjectStrings, 'ADAPT_GAME_RESOLUTION_AT_RUNTIME'})))),
+        allbinary_java:rput({This, sizeOnStartupMode}, (erlang:get({Properties, '$class'})):getString(Properties, allbinary_java:handout({GdProjectStrings, 'SIZE_ON_STARTUP_MODE'}))),
+        allbinary_java:rput({This, projectUuid}, case (erlang:get({Properties, '$class'})):has(Properties, allbinary_java:handout({GdProjectStrings, 'PROJECT_UUID'})) of true -> (erlang:get({Properties, '$class'})):getString(Properties, allbinary_java:handout({GdProjectStrings, 'PROJECT_UUID'})); false -> allbinary_java:handout({'StringUtil':getInstance(), 'EMPTY_STRING'}) end),
+        ResourceJSONObject = (erlang:get({GameAsConfiguration, '$class'})):getJSONObject(GameAsConfiguration, allbinary_java:handout({GdProjectStrings, 'RESOURCES'})),
+        allbinary_java:rput({This, resourcesManager}, 'GDResourcesManager':new(ResourceJSONObject)),
         ObjectFactory = 'GDObjectFactory':getInstance(),
         ObjectJSONArray = (erlang:get({GameAsConfiguration, '$class'})):getJSONArray(GameAsConfiguration, erlang:get({GdProjectStrings, 'OBJECTS'})),
         erlang:put({local, ?MODULE, 'N66829', size}, (erlang:get({ObjectJSONArray, '$class'})):length(ObjectJSONArray)),
         erlang:put({local, ?MODULE, 'N66829', objectJSONObject}, undefined),
         lists:foreach(fun(Index) ->
             erlang:put({local, ?MODULE, 'N66829', objectJSONObject}, (erlang:get({ObjectJSONArray, '$class'})):getJSONObject(ObjectJSONArray, Index)),
-            (fun(Target_N68098) -> (erlang:get({Target_N68098, '$class'})):add(Target_N68098, (erlang:get({ObjectFactory, '$class'})):create(ObjectFactory, erlang:get({local, ?MODULE, 'N66829', objectJSONObject}))) end)(erlang:get({This, objectList}))
+            (fun(Target_N68201) -> (erlang:get({Target_N68201, '$class'})):add(Target_N68201, (erlang:get({ObjectFactory, '$class'})):create(ObjectFactory, erlang:get({local, ?MODULE, 'N66829', objectJSONObject}))) end)(erlang:get({This, objectList}))
         end, allbinary_java:seq(0, erlang:get({local, ?MODULE, 'N66829', size}) - 1)),
-        (fun(Target_N68217) -> (erlang:get({Target_N68217, '$class'})):putF(Target_N68217, allbinary_java:string_concat([erlang:get({This, 'OBJECTS_pGDProject'}), (fun(Target_N68252) -> (erlang:get({Target_N68252, '$class'})):size(Target_N68252) end)(erlang:get({This, objectList}))]), This, erlang:get({This, 'LOAD_pGDProject'})) end)(erlang:get({This, logUtil})),
+        (fun(Target_N68320) -> (erlang:get({Target_N68320, '$class'})):putF(Target_N68320, allbinary_java:string_concat([erlang:get({This, 'OBJECTS_pGDProject'}), (fun(Target_N68355) -> (erlang:get({Target_N68355, '$class'})):size(Target_N68355) end)(erlang:get({This, objectList}))]), This, erlang:get({This, 'LOAD_pGDProject'})) end)(erlang:get({This, logUtil})),
         VariableJSONArray = (erlang:get({GameAsConfiguration, '$class'})):getJSONArray(GameAsConfiguration, erlang:get({GdProjectStrings, 'VARIABLES'})),
         erlang:put({local, ?MODULE, 'N66829', size}, (erlang:get({VariableJSONArray, '$class'})):length(VariableJSONArray)),
         lists:foreach(fun(Index) ->
-            (fun(Target_N68402) -> (erlang:get({Target_N68402, '$class'})):add(Target_N68402, 'GDVariable':new((erlang:get({VariableJSONArray, '$class'})):getJSONObject(VariableJSONArray, Index))) end)(erlang:get({This, variableList}))
+            (fun(Target_N68505) -> (erlang:get({Target_N68505, '$class'})):add(Target_N68505, 'GDVariable':new((erlang:get({VariableJSONArray, '$class'})):getJSONObject(VariableJSONArray, Index))) end)(erlang:get({This, variableList}))
         end, allbinary_java:seq(0, erlang:get({local, ?MODULE, 'N66829', size}) - 1)),
-        (fun(Target_N68536) -> (erlang:get({Target_N68536, '$class'})):putF(Target_N68536, allbinary_java:string_concat([erlang:get({This, 'VARIABLES_pGDProject'}), (fun(Target_N68571) -> (erlang:get({Target_N68571, '$class'})):size(Target_N68571) end)(erlang:get({This, variableList}))]), This, erlang:get({This, 'LOAD_pGDProject'})) end)(erlang:get({This, logUtil})),
+        (fun(Target_N68639) -> (erlang:get({Target_N68639, '$class'})):putF(Target_N68639, allbinary_java:string_concat([erlang:get({This, 'VARIABLES_pGDProject'}), (fun(Target_N68674) -> (erlang:get({Target_N68674, '$class'})):size(Target_N68674) end)(erlang:get({This, variableList}))]), This, erlang:get({This, 'LOAD_pGDProject'})) end)(erlang:get({This, logUtil})),
         LayoutsJSONArray = (erlang:get({GameAsConfiguration, '$class'})):getJSONArray(GameAsConfiguration, erlang:get({GdProjectStrings, 'LAYOUTS'})),
         erlang:put({local, ?MODULE, 'N66829', size}, (erlang:get({LayoutsJSONArray, '$class'})):length(LayoutsJSONArray)),
         lists:foreach(fun(Index) ->
             erlang:put({local, ?MODULE, 'N66829', objectJSONObject}, (erlang:get({LayoutsJSONArray, '$class'})):getJSONObject(LayoutsJSONArray, Index)),
-            (fun(Target_N68765) -> (erlang:get({Target_N68765, '$class'})):add(Target_N68765, 'GDLayout':new(erlang:get({local, ?MODULE, 'N66829', objectJSONObject}))) end)(erlang:get({This, layoutList}))
+            (fun(Target_N68868) -> (erlang:get({Target_N68868, '$class'})):add(Target_N68868, 'GDLayout':new(erlang:get({local, ?MODULE, 'N66829', objectJSONObject}))) end)(erlang:get({This, layoutList}))
         end, allbinary_java:seq(0, erlang:get({local, ?MODULE, 'N66829', size}) - 1)),
-        (fun(Target_N68880) -> (erlang:get({Target_N68880, '$class'})):putF(Target_N68880, allbinary_java:string_concat([erlang:get({This, 'LAYOUTS_pGDProject'}), (fun(Target_N68915) -> (erlang:get({Target_N68915, '$class'})):size(Target_N68915) end)(erlang:get({This, layoutList}))]), This, erlang:get({This, 'LOAD_pGDProject'})) end)(erlang:get({This, logUtil})),
-        ExternalLayoutsJSONArray = (erlang:get({GameAsConfiguration, '$class'})):getJSONArray(GameAsConfiguration, erlang:get({GdProjectStrings, 'EXTERNAL_LAYOUTS'})),
+        (fun(Target_N68983) -> (erlang:get({Target_N68983, '$class'})):putF(Target_N68983, allbinary_java:string_concat([erlang:get({This, 'LAYOUTS_pGDProject'}), (fun(Target_N69018) -> (erlang:get({Target_N69018, '$class'})):size(Target_N69018) end)(erlang:get({This, layoutList}))]), This, erlang:get({This, 'LOAD_pGDProject'})) end)(erlang:get({This, logUtil})),
+        ExternalLayoutsJSONArray = (erlang:get({GameAsConfiguration, '$class'})):getJSONArray(GameAsConfiguration, allbinary_java:handout({GdProjectStrings, 'EXTERNAL_LAYOUTS'})),
         erlang:put({local, ?MODULE, 'N66829', size}, (erlang:get({ExternalLayoutsJSONArray, '$class'})):length(ExternalLayoutsJSONArray)),
         lists:foreach(fun(Index) ->
             erlang:put({local, ?MODULE, 'N66829', objectJSONObject}, (erlang:get({ExternalLayoutsJSONArray, '$class'})):getJSONObject(ExternalLayoutsJSONArray, Index)),
-            (fun(Target_N69109) -> (erlang:get({Target_N69109, '$class'})):add(Target_N69109, 'GDExternalLayout':new(erlang:get({local, ?MODULE, 'N66829', objectJSONObject}))) end)(erlang:get({This, externalLayoutList}))
+            (fun(Target_N69212) -> (erlang:get({Target_N69212, '$class'})):add(Target_N69212, 'GDExternalLayout':new(erlang:get({local, ?MODULE, 'N66829', objectJSONObject}))) end)(erlang:get({This, externalLayoutList}))
         end, allbinary_java:seq(0, erlang:get({local, ?MODULE, 'N66829', size}) - 1)),
-        (fun(Target_N69224) -> (erlang:get({Target_N69224, '$class'})):putF(Target_N69224, allbinary_java:string_concat([erlang:get({This, 'EXTERNAL_LAYOUT_pGDProject'}), (fun(Target_N69259) -> (erlang:get({Target_N69259, '$class'})):size(Target_N69259) end)(erlang:get({This, externalLayoutList}))]), This, erlang:get({This, 'LOAD_pGDProject'})) end)(erlang:get({This, logUtil}))
+        (fun(Target_N69327) -> (erlang:get({Target_N69327, '$class'})):putF(Target_N69327, allbinary_java:string_concat([erlang:get({This, 'EXTERNAL_LAYOUT_pGDProject'}), (fun(Target_N69362) -> (erlang:get({Target_N69362, '$class'})):size(Target_N69362) end)(erlang:get({This, externalLayoutList}))]), This, erlang:get({This, 'LOAD_pGDProject'})) end)(erlang:get({This, logUtil}))
         after
             erlang:put({'$locals_depth', ?MODULE, 'N66829'}, LocalsDepth),
             lists:foreach(fun({LocalsKey, LocalsValue}) -> erlang:put(LocalsKey, LocalsValue) end, LocalsSaved)

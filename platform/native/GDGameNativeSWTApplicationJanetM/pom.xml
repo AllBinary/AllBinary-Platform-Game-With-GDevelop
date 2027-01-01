@@ -48,7 +48,7 @@
                         <goals><goal>copy-resources</goal></goals>
                         <configuration>
                             <outputDirectory>${app}/native</outputDirectory>
-                            <resources><resource><directory>${swt.native}</directory><includes><include>swt-*.dll</include></includes></resource></resources>
+                            <resources><resource><directory>${swt.native}</directory><includes><include>swt-*.dll</include></includes></resource><resource><directory>C:/Strawberry/c/bin</directory><includes><include>libffi-8__.dll</include></includes></resource></resources>
                         </configuration>
                     </execution>
 <execution><id>desktop-janet-launcher</id><phase>process-resources</phase><goals><goal>copy-resources</goal></goals>

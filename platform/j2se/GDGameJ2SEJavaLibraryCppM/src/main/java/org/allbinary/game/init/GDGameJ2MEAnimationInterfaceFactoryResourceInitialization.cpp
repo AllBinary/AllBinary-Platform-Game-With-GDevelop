@@ -27,13 +27,6 @@
         
         #include "org/allbinary/game/init/GDGameJ2MEAnimationInterfaceFactoryResourceInitialization.h"
         
-#include <org/allbinary/canvas/GameStatisticsFactory.h>
-#include <org/allbinary/game/combat/damage/AnimationDamageFloaters.h>
-#include <org/allbinary/game/combat/damage/PtsDamageFloaters.h>
-#include <org/allbinary/util/ImmutableBasicArrayList.h>
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingletonDebug.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <cstdint>
             #include <memory>
@@ -81,7 +74,18 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-GDGameJ2MEAnimationInterfaceFactoryResourceInitialization::GDGameJ2MEAnimationInterfaceFactoryResourceInitialization(){
+GDGameJ2MEAnimationInterfaceFactoryResourceInitialization::GDGameJ2MEAnimationInterfaceFactoryResourceInitialization(JavaBlank javaBlank) : ResourceInitialization(javaBlank) {
+            (void) javaBlank;
+        }
+
+        
+GDGameJ2MEAnimationInterfaceFactoryResourceInitialization::GDGameJ2MEAnimationInterfaceFactoryResourceInitialization() : GDGameJ2MEAnimationInterfaceFactoryResourceInitialization(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
+        }
+        
+auto GDGameJ2MEAnimationInterfaceFactoryResourceInitialization::javaConstruct() -> void
+            {
+        (JavaTemps(), JavaSuper<ResourceInitialization>{this});
 }
 
 
@@ -89,11 +93,11 @@ GDGameJ2MEAnimationInterfaceFactoryResourceInitialization::GDGameJ2MEAnimationIn
             
     auto GDGameJ2MEAnimationInterfaceFactoryResourceInitialization::init() -> void{
 
-    FeaturedAnimationInterfaceFactoryInterfaceFactory* featuredAnimationInterfaceFactoryInterfaceFactory = FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance();;
+    JavaFin<FeaturedAnimationInterfaceFactoryInterfaceFactory*> featuredAnimationInterfaceFactoryInterfaceFactory = (JavaTemps(), javaFresh(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()));;
     
-featuredAnimationInterfaceFactoryInterfaceFactory->add(new GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory(GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory::DEFAULT_IMAGE_ANIMATIONS));
+(JavaTemps(), featuredAnimationInterfaceFactoryInterfaceFactory->add(JavaTemps().keep(JavaNew<GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory>(javaRaw(GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory::DEFAULT_IMAGE_ANIMATIONS)).get())));
     
-featuredAnimationInterfaceFactoryInterfaceFactory->add(new GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory());
+(JavaTemps(), featuredAnimationInterfaceFactoryInterfaceFactory->add(JavaTemps().keep(JavaNew<GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory>().get())));
     
 }
 

@@ -26,7 +26,7 @@ class GDGamePCClientInformation extends AbeClientInformation {
     static const String PC_DESC = "PC";
     
 
-    GDGamePCClientInformation() : super(GDGameSoftwareInfo.getInstance().getName() + GDGamePCClientInformation.PC_DESC, GDGameSoftwareInfo.getInstance().getVersion(), GDGameSoftwareInfo.getInstance().getName() + GDGamePCClientInformation.PC_DESC + CommonSeps.getInstance().SPACE + GDGameSoftwareInfo.getInstance().getVersion(), GDGameSoftwareInfo.getInstance().toShortString()) {
+    GDGamePCClientInformation() : super(jstr(GDGameSoftwareInfo.getInstance().getName()) + jstr(GDGamePCClientInformation.PC_DESC), GDGameSoftwareInfo.getInstance().getVersion(), jstr(GDGameSoftwareInfo.getInstance().getName()) + jstr(GDGamePCClientInformation.PC_DESC) + jfieldstr(() => CommonSeps.getInstance().SPACE) + jstr(GDGameSoftwareInfo.getInstance().getVersion()), GDGameSoftwareInfo.getInstance().toShortString()) {
         
     }
 }

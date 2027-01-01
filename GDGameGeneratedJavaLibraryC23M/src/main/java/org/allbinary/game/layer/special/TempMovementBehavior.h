@@ -34,11 +34,14 @@ typedef struct TempMovementBehavior TempMovementBehavior;
 struct TempMovementBehavior {
     char unused;
 };
+extern const JavaRefs TempMovementBehavior_refs;
 
 extern TempMovementBehavior* TempMovementBehavior_NULL_TEMP_MOVEMENT_BEHAVIOR;
 
 TempMovementBehavior* TempMovementBehavior_new(void);
 void TempMovementBehavior_init(TempMovementBehavior* this);
+#define TempMovementBehavior_new0 TempMovementBehavior_new
+#define TempMovementBehavior_init0 TempMovementBehavior_init
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void TempMovementBehavior_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

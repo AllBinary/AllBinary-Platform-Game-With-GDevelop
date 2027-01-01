@@ -46,6 +46,7 @@ type GDFormInputProcessor struct {
 }
 
 var GDFormInputProcessor_Instance *GDFormInputProcessor 
+var GDFormInputProcessor_GdForm *GDForm 
 
 func NewGDFormInputProcessor() *GDFormInputProcessor {
 javaObject := new(GDFormInputProcessor)
@@ -87,6 +88,8 @@ var GDFormInputProcessor_classInit JavaClassInit
 func GDFormInputProcessor_EnsureInitialized() {
 GDFormInputProcessor_classInit.Ensure(func() {
 GDFormInputProcessor_Instance = NewGDFormInputProcessor()
+GDFormInputProcessor_GdForm = NewGDForm()
 })
 }
 func GDFormInputProcessor_Instance_Access() **GDFormInputProcessor { GDFormInputProcessor_EnsureInitialized(); return &GDFormInputProcessor_Instance }
+func GDFormInputProcessor_GdForm_Access() **GDForm { GDFormInputProcessor_EnsureInitialized(); return &GDFormInputProcessor_GdForm }

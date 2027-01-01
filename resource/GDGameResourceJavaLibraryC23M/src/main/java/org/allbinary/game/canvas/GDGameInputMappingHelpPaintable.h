@@ -43,6 +43,7 @@ struct GDGameInputMappingHelpPaintable {
     InputMappingHelpPaintable base;
     AnimationInterface AnimationInterface_interface;
 };
+extern const JavaRefs GDGameInputMappingHelpPaintable_refs;
 
 
 GDGameInputMappingHelpPaintable* GDGameInputMappingHelpPaintable_new(void);

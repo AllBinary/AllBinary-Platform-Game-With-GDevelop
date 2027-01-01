@@ -42,6 +42,7 @@ typedef struct AbeClientInformationInterface AbeClientInformationInterface;
 #include "java/io/ByteArrayOutputStream.h"
 #include "java/io/DataInputStream.h"
 #include "java/io/DataOutputStream.h"
+#include "java/lang/Integer.h"
 #include "org/allbinary/game/configuration/persistance/BasicPersitance.h"
 #pragma pop_macro("C23_STRUCT_ONLY")
 
@@ -50,11 +51,16 @@ struct JSONPersistance {
     BasicPersitance base;
     TsUtil* tsUtil;
 };
+extern const JavaRefs JSONPersistance_refs;
 
 
 JSONPersistance* JSONPersistance_new(const char* recordId);
 
 void JSONPersistance_init(JSONPersistance* this, const char* recordId);
+
+const char* JSONPersistance_getRecordId(JSONPersistance* this, AbeClientInformationInterface* client);
+
+const char* JSONPersistance_recordName(const char* fullName);
 
 void JSONPersistance_loadAll2(JSONPersistance* this, AbeClientInformationInterface* abeClientInformation);
 
@@ -74,9 +80,6 @@ const char* JSONPersistance_getJSONAsString(JSONPersistance* this);
 #endif
 #ifndef JSONPersistance_delete
 #define JSONPersistance_delete BasicPersitance_delete
-#endif
-#ifndef JSONPersistance_getRecordId
-#define JSONPersistance_getRecordId BasicPersitance_getRecordId
 #endif
 #ifndef JSONPersistance_getList
 #define JSONPersistance_getList BasicPersitance_getList
@@ -102,6 +105,7 @@ void JSONPersistance_register(void);
 #include "java/io/ByteArrayOutputStream.h"
 #include "java/io/DataInputStream.h"
 #include "java/io/DataOutputStream.h"
+#include "java/lang/Integer.h"
 #include "org/allbinary/game/configuration/persistance/BasicPersitance.h"
 
 #if __has_include("org/allbinary/TsUtil.h")

@@ -27,172 +27,6 @@
         
         #include "org/allbinary/game/layer/GDGameLayer.h"
         
-#include <org/allbinary/game/ag/layer/weapon/mine/MineLayer.h>
-#include <org/allbinary/game/layer/GDCustomGameLayer.h>
-#include <org/allbinary/game/layer/GDGameLayer.h>
-#include <org/allbinary/game/layer/pickup/PickupLayer.h>
-#include <org/allbinary/game/layer/weapon/WeaponLayer.h>
-#include <org/allbinary/graphics/form/CommandCurrentSelectionForm.h>
-#include <org/allbinary/animation/image/AdjustedLeftToRightImageAnimation.h>
-#include <org/allbinary/animation/image/AdjustedRightToLeftImageAnimation.h>
-#include <org/allbinary/animation/image/sprite/AllBinaryAdjustedSpriteRotationAnimation.h>
-#include <org/allbinary/graphics/form/MultipleScrollSelectionHorizontalForm.h>
-#include <org/allbinary/graphics/form/ScrollCurrentSelectionForm.h>
-#include <org/allbinary/animation/image/AdjustedImageBaseRotationAnimation.h>
-#include <org/allbinary/animation/image/BottomToTopImageAnimation.h>
-#include <org/allbinary/animation/image/LeftToRightImageAnimation.h>
-#include <org/allbinary/animation/image/RightToLeftImageAnimation.h>
-#include <org/allbinary/animation/image/sprite/AllBinarySpriteRotationAnimation.h>
-#include <org/allbinary/animation/image/TopToBottomImageAnimation.h>
-#include <org/allbinary/animation/NullRotationAnimation2.h>
-#include <org/allbinary/animation/text/AdjustCustomTextAnimation.h>
-#include <org/allbinary/animation/VectorRotationAnimation.h>
-#include <org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h>
-#include <org/allbinary/graphics/form/ScrollSelectionForm.h>
-#include <org/allbinary/animation/AdjustedVectorAnimation.h>
-#include <org/allbinary/animation/ColorLessVectorAnimation.h>
-#include <org/allbinary/animation/compound/AutoCompoundRotationAnimation.h>
-#include <org/allbinary/animation/compound/CompoundRotationAnimation.h>
-#include <org/allbinary/animation/compound/SimultaneousCompoundRotationAnimation.h>
-#include <org/allbinary/animation/image/AdjustedImageAnimation.h>
-#include <org/allbinary/animation/image/AdjustedImageArrayAnimation.h>
-#include <org/allbinary/animation/image/ImageArrayBaseRotationAnimation.h>
-#include <org/allbinary/animation/image/ImageArraySpecialAnimation.h>
-#include <org/allbinary/animation/image/ImageBaseRotationAnimation.h>
-#include <org/allbinary/animation/image/ImageSegmentAnimation.h>
-#include <org/allbinary/animation/image/sprite/AdjustedSpriteIndexedAnimation.h>
-#include <org/allbinary/animation/image/sprite/HackRotationSpriteIndexedAnimation.h>
-#include <org/allbinary/animation/NullIndexedAnimationInner.h>
-#include <org/allbinary/animation/special/TitleAnimation.h>
-#include <org/allbinary/animation/text/CustomTextAnimation.h>
-#include <org/allbinary/animation/TimedVectorAnimation.h>
-#include <org/allbinary/animation/VectorBaseRotationAnimation.h>
-#include <org/allbinary/game/ag/ai/sequence/SequenceAI.h>
-#include <org/allbinary/game/layer/CollidableCompositeLayer.h>
-#include <org/allbinary/game/layer/GDGameLayerManager.h>
-#include <org/allbinary/game/layer/PlacementAllBinaryJ2METiledLayer.h>
-#include <org/allbinary/game/view/StaticTileLayerIntoPositionViewPosition.h>
-#include <org/allbinary/game/view/TileLayerPositionIntoViewPosition.h>
-#include <org/allbinary/graphics/form/item/SelectableTextItem.h>
-#include <org/allbinary/view/StaticViewPosition.h>
-#include <org/microemu/graphics/form/item/TextItem.h>
-#include <org/allbinary/animation/caption/CaptionAnimationHelper.h>
-#include <org/allbinary/animation/caption/CaptionIndexedAnimation.h>
-#include <org/allbinary/animation/compound/CompoundIndexedAnimation.h>
-#include <org/allbinary/animation/compound/ScrollBarAnimation.h>
-#include <org/allbinary/animation/compound/SimultaneousCompoundIndexedAnimation.h>
-#include <org/allbinary/animation/compound/SliderAnimation.h>
-#include <org/allbinary/animation/FillAnimation.h>
-#include <org/allbinary/animation/image/ImageAnimation.h>
-#include <org/allbinary/animation/image/ImageArrayAnimation.h>
-#include <org/allbinary/animation/image/sprite/SpriteIndexedAnimation.h>
-#include <org/allbinary/animation/image/TweenedImageAnimation.h>
-#include <org/allbinary/animation/RotationAnimation.h>
-#include <org/allbinary/animation/special/SpecialAnimation.h>
-#include <org/allbinary/animation/text/CustomTextBoxIndexedAnimation.h>
-#include <org/allbinary/animation/text/TextAnimation.h>
-#include <org/allbinary/animation/vector/AdjustedCircleAnimation.h>
-#include <org/allbinary/animation/vector/ARectangleFilledAnimation.h>
-#include <org/allbinary/animation/vector/RectangleFilledAdjustedAnimation.h>
-#include <org/allbinary/animation/VectorAnimation.h>
-#include <org/allbinary/canvas/GameStatisticsFactory.h>
-#include <org/allbinary/game/ag/ai/DiveAndDirectionalTrackingAI.h>
-#include <org/allbinary/game/combat/damage/AnimationDamageFloaters.h>
-#include <org/allbinary/game/combat/damage/PtsDamageFloaters.h>
-#include <org/allbinary/game/combat/destroy/GDDestroyableSimpleBehavior.h>
-#include <org/allbinary/game/displayable/canvas/StartIntermissionPaintable.h>
-#include <org/allbinary/game/health/HealthBarTwodAnimation.h>
-#include <org/allbinary/game/layer/AllBinaryJ2METiledLayer.h>
-#include <org/allbinary/util/ImmutableBasicArrayList.h>
-#include <org/allbinary/view/ViewPosition.h>
-#include <org/microemu/graphics/form/item/CustomCustomItem.h>
-#include <org/allbinary/android/input/motion/AllAnalogControllerVisitor.h>
-#include <org/allbinary/android/input/motion/event/AnalogControllerConfigurationEventHandler.h>
-#include <org/allbinary/android/input/motion/SingleAnalogControllerVisitor.h>
-#include <org/allbinary/animation/caption/CaptionAnimation.h>
-#include <org/allbinary/animation/caption/CaptionAnimationHelperBase.h>
-#include <org/allbinary/animation/compound/ScrollBarAnimationInterfaceFactory.h>
-#include <org/allbinary/animation/compound/SliderAnimationInterfaceFactory.h>
-#include <org/allbinary/animation/vector/CircleAnimation.h>
-#include <org/allbinary/animation/vector/CircleFilledAnimation.h>
-#include <org/allbinary/animation/vector/LineAnimation.h>
-#include <org/allbinary/animation/vector/RectangleAdjustedAnimation.h>
-#include <org/allbinary/animation/vector/RectangleAnimation.h>
-#include <org/allbinary/animation/vector/RectangleFilledAnimation.h>
-#include <org/allbinary/game/ag/layer/hud/basic/health/HealthHudWidget.h>
-#include <org/allbinary/game/ag/layer/hud/basic/life/LivesHudWidget.h>
-#include <org/allbinary/game/combat/destroy/DestroyableSimpleBehavior.h>
-#include <org/allbinary/game/combat/destroy/event/DestroyedEventHandler.h>
-#include <org/allbinary/game/configuration/event/GameFeatureEventHandler.h>
-#include <org/allbinary/game/configuration/event/GameInitializedEventHandler.h>
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/game/input/CompleteMotionGestureInputEventHandler.h>
-#include <org/allbinary/game/input/event/DownGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/DownKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/PressGameKeyEventHandler.h>
-#include <org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/UpKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/GameKey.h>
-#include <org/allbinary/game/input/J2MEGameKey.h>
-#include <org/allbinary/game/input/mapping/event/InputMappingEventHandler.h>
-#include <org/allbinary/game/input/PCGameKey.h>
-#include <org/allbinary/game/layer/GDIndividualAnimationBehavior.h>
-#include <org/allbinary/game/layer/GDPrimitiveDrawing.h>
-#include <org/allbinary/game/layer/GDPrimitiveDrawingLinesOnly.h>
-#include <org/allbinary/game/layer/GDRectOnlyPrimitiveDrawing.h>
-#include <org/allbinary/game/layer/GDRotationBehavior.h>
-#include <org/allbinary/game/layer/GDSingleAnimationBehavior.h>
-#include <org/allbinary/game/layer/GDSoftJoystickAnimationBehavior.h>
-#include <org/allbinary/game/layer/GDThreedBehavior.h>
-#include <org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h>
-#include <org/allbinary/game/layer/ResetRotationAnimationBehavior.h>
-#include <org/allbinary/game/layer/ScalableProcessor.h>
-#include <org/allbinary/game/layer/special/GDCustomMaskCollidableBehavior.h>
-#include <org/allbinary/game/layer/TileLayerItem.h>
-#include <org/allbinary/game/midlet/DemoGameMidletEventHandler.h>
-#include <org/allbinary/game/midlet/GameMidletEventHandler.h>
-#include <org/allbinary/game/paint/ColorFillBasePaintable.h>
-#include <org/allbinary/game/paint/OwnershipPaintable.h>
-#include <org/allbinary/game/physics/velocity/DragVelocityBehavior.h>
-#include <org/allbinary/game/physics/velocity/VelocityProperties.h>
-#include <org/allbinary/game/score/HighScoresPaintable.h>
-#include <org/allbinary/game/score/RecordStoreHighScores.h>
-#include <org/allbinary/game/terrain/TerrainEventHandler.h>
-#include <org/allbinary/game/tracking/TrackingEventHandler.h>
-#include <org/allbinary/graphics/CustomGPoint.h>
-#include <org/allbinary/graphics/displayable/event/DisplayChangeEventHandler.h>
-#include <org/allbinary/graphics/displayable/event/LastDisplayChangeEventHandler.h>
-#include <org/allbinary/graphics/opengles/shader/UniformCameraPositionOpenGLProcessor.h>
-#include <org/allbinary/graphics/opengles/shader/UniformLightColorOpenGLProcessor.h>
-#include <org/allbinary/graphics/opengles/shader/UniformLightPositionOpenGLProcessor.h>
-#include <org/allbinary/graphics/paint/SimpleTextPaintable.h>
-#include <org/allbinary/graphics/paint/StringLocationPaintable.h>
-#include <org/allbinary/input/DirectionalAnalogLocationInputProcessor.h>
-#include <org/allbinary/input/event/VirtualKeyboardEventHandler.h>
-#include <org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingletonDebug.h>
-#include <org/allbinary/input/motion/gesture/observer/BasicMotionGesturesHandler.h>
-#include <org/allbinary/input/motion/gesture/observer/MovedMotionGesturesHandler.h>
-#include <org/allbinary/input/motion/gesture/observer/ScrolledMotionGesturesHandler.h>
-#include <org/allbinary/layer/AllBinaryLayer.h>
-#include <org/allbinary/layer/AllBinaryLayerManager.h>
-#include <org/allbinary/layer/event/LayerManagerEventHandler.h>
-#include <org/allbinary/layer/event/ScrollMapEventHandler.h>
-#include <org/allbinary/layer/LayerManagerLogging.h>
-#include <org/allbinary/layer/relationship/RelativeLayerRelationship.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
-#include <org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEventHandler.h>
-#include <org/allbinary/view/event/ViewPositionEventHandler.h>
-#include <org/microemu/util/RecordStoreImpl.h>
-#include <string>
-#include <type_traits>
-#include <vector>
-template<class T, class A> static bool cppDesktopNull(const std::vector<T,A>& value) { return value.empty(); }
-template<class T> static bool cppDesktopNull(const T& value) {
-    if constexpr (std::is_same_v<T, std::string>) return value.empty();
-    else if constexpr (std::is_pointer_v<T>) return value == nullptr;
-    else return false;
-}
-
 
             #include <vector>
         
@@ -208,12 +42,62 @@ template<class T> static bool cppDesktopNull(const T& value) {
         
             #include "java/lang/RuntimeException.h"
         
+            #include "java/lang/System.h"
+        
+            #include "java/lang/Math.h"
+        
             #include "java/lang/Integer.h"
+        
+            #include "java/lang/Long.h"
+        
+            #include "java/lang/Double.h"
         
 #include <javax/microedition/khronos/opengles/GL.h>
 
       
 #include <javax/microedition/lcdui/Graphics.h>
+
+      
+#include <org/allbinary/AndroidUtil.h>
+
+      
+#include <org/allbinary/game/canvas/GDPathMotion.h>
+
+      
+#include <org/allbinary/game/canvas/GDTitleMenu.h>
+
+      
+#include <org/allbinary/game/canvas/GDUpgradePicker.h>
+
+      
+#include <org/allbinary/game/canvas/GDGamepadTester.h>
+
+      
+#include <org/allbinary/game/canvas/GDWeaponHud.h>
+
+      
+#include <org/allbinary/game/canvas/GDCharacterSelector.h>
+
+      
+#include <org/allbinary/game/canvas/GDQuestUI.h>
+
+      
+#include <org/allbinary/game/canvas/GDGameOverDialog.h>
+
+      
+#include <org/allbinary/game/canvas/GDDialogueBox.h>
+
+      
+#include <org/allbinary/game/canvas/GDFlashTransition.h>
+
+      
+#include <org/allbinary/game/canvas/GDRecolorizer.h>
+
+      
+#include <org/allbinary/game/canvas/GDSettingsDialog.h>
+
+      
+#include <org/allbinary/game/canvas/GDShopDialog.h>
 
       
 #include <javax/microedition/lcdui/NullGraphics.h>
@@ -231,10 +115,19 @@ template<class T> static bool cppDesktopNull(const T& value) {
 #include <org/allbinary/animation/IndexedAnimation.h>
 
       
+#include <org/allbinary/animation/IndexedAnimationBehavior.h>
+
+      
 #include <org/allbinary/animation/NullIndexedAnimationFactory.h>
 
       
+#include <org/allbinary/animation/NullRotationAnimationFactory.h>
+
+      
 #include <org/allbinary/animation/RotationAnimation.h>
+
+      
+#include <org/allbinary/animation/text/CustomTextBoxIndexedAnimationFactory.h>
 
       
 #include <org/allbinary/animation/text/TextChangeListener.h>
@@ -253,6 +146,9 @@ template<class T> static bool cppDesktopNull(const T& value) {
 
       
 #include <org/allbinary/game/layout/GDObject.h>
+
+      
+#include <org/allbinary/game/layout/GDVideoTimeline.h>
 
       
 #include <org/allbinary/game/identification/Group.h>
@@ -343,13 +239,116 @@ template<class T> static bool cppDesktopNull(const T& value) {
 #elif __has_include("GDTwodBehavior.h")
 #include "GDTwodBehavior.h"
 #endif
+#if __has_include("org/allbinary/game/layer/GDBitmapText.h")
+#include "org/allbinary/game/layer/GDBitmapText.h"
+#elif __has_include("GDBitmapText.h")
+#include "GDBitmapText.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GDRectanglePath.h")
+#include "org/allbinary/game/layer/GDRectanglePath.h"
+#elif __has_include("GDRectanglePath.h")
+#include "GDRectanglePath.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GDStrokeSurface.h")
+#include "org/allbinary/game/layer/GDStrokeSurface.h"
+#elif __has_include("GDStrokeSurface.h")
+#include "GDStrokeSurface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GDPrimitiveDrawing.h")
+#include "org/allbinary/game/layer/GDPrimitiveDrawing.h"
+#elif __has_include("GDPrimitiveDrawing.h")
+#include "GDPrimitiveDrawing.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GDAbilityBar.h")
+#include "org/allbinary/game/layer/GDAbilityBar.h"
+#elif __has_include("GDAbilityBar.h")
+#include "GDAbilityBar.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GDViewControl.h")
+#include "org/allbinary/game/layer/GDViewControl.h"
+#elif __has_include("GDViewControl.h")
+#include "GDViewControl.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GDMarchingField.h")
+#include "org/allbinary/game/layer/GDMarchingField.h"
+#elif __has_include("GDMarchingField.h")
+#include "GDMarchingField.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GDScrollView.h")
+#include "org/allbinary/game/layer/GDScrollView.h"
+#elif __has_include("GDScrollView.h")
+#include "GDScrollView.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GDButtonEffect.h")
+#include "org/allbinary/game/layer/GDButtonEffect.h"
+#elif __has_include("GDButtonEffect.h")
+#include "GDButtonEffect.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GDRichText.h")
+#include "org/allbinary/game/layer/GDRichText.h"
+#elif __has_include("GDRichText.h")
+#include "GDRichText.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GDWorldImage.h")
+#include "org/allbinary/game/layer/GDWorldImage.h"
+#elif __has_include("GDWorldImage.h")
+#include "GDWorldImage.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GDParticleEmitter.h")
+#include "org/allbinary/game/layer/GDParticleEmitter.h"
+#elif __has_include("GDParticleEmitter.h")
+#include "GDParticleEmitter.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GDSkeletalSprite.h")
+#include "org/allbinary/game/layer/GDSkeletalSprite.h"
+#elif __has_include("GDSkeletalSprite.h")
+#include "GDSkeletalSprite.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GDTiledScene.h")
+#include "org/allbinary/game/layer/GDTiledScene.h"
+#elif __has_include("GDTiledScene.h")
+#include "GDTiledScene.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GDMutableGrid.h")
+#include "org/allbinary/game/layer/GDMutableGrid.h"
+#elif __has_include("GDMutableGrid.h")
+#include "GDMutableGrid.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GDCameraProjection.h")
+#include "org/allbinary/game/layer/GDCameraProjection.h"
+#elif __has_include("GDCameraProjection.h")
+#include "GDCameraProjection.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GDRenderView.h")
+#include "org/allbinary/game/layer/GDRenderView.h"
+#elif __has_include("GDRenderView.h")
+#include "GDRenderView.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GDLightMap.h")
+#include "org/allbinary/game/layer/GDLightMap.h"
+#elif __has_include("GDLightMap.h")
+#include "GDLightMap.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GDLevelSelector.h")
+#include "org/allbinary/game/layer/GDLevelSelector.h"
+#elif __has_include("GDLevelSelector.h")
+#include "GDLevelSelector.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GDMinimap.h")
+#include "org/allbinary/game/layer/GDMinimap.h"
+#elif __has_include("GDMinimap.h")
+#include "GDMinimap.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GDChatBubble.h")
+#include "org/allbinary/game/layer/GDChatBubble.h"
+#elif __has_include("GDChatBubble.h")
+#include "GDChatBubble.h"
+#endif
 #if __has_include("org/allbinary/game/layer/ScalableBaseProcessor.h")
 #include "org/allbinary/game/layer/ScalableBaseProcessor.h"
 #elif __has_include("ScalableBaseProcessor.h")
 #include "ScalableBaseProcessor.h"
 #endif
-//#include "org/allbinary/game/layer/MoveProcessor.h"
-//#include "org/allbinary/game/layer/GDTextChangeListener.h"
 #if __has_include("org/allbinary/game/layer/ResetRotationAnimationBehavior.h")
 #include "org/allbinary/game/layer/ResetRotationAnimationBehavior.h"
 #elif __has_include("ResetRotationAnimationBehavior.h")
@@ -366,11 +365,18 @@ template<class T> static bool cppDesktopNull(const T& value) {
 #include "GDAnimationBehaviorBase.h"
 #endif
 //#include "org/allbinary/game/layer/MoveAndUpdateProcessor.h"
+#if __has_include("org/allbinary/game/layer/GDIndividualAnimationBehavior.h")
+#include "org/allbinary/game/layer/GDIndividualAnimationBehavior.h"
+#elif __has_include("GDIndividualAnimationBehavior.h")
+#include "GDIndividualAnimationBehavior.h"
+#endif
 #if __has_include("org/allbinary/game/layer/ScalableProcessor.h")
 #include "org/allbinary/game/layer/ScalableProcessor.h"
 #elif __has_include("ScalableProcessor.h")
 #include "ScalableProcessor.h"
 #endif
+//#include "org/allbinary/game/layer/MoveProcessor.h"
+//#include "org/allbinary/game/layer/GDTextChangeListener.h"
 #if __has_include("org/allbinary/game/layer/Object.h")
 #include "org/allbinary/game/layer/Object.h"
 #elif __has_include("Object.h")
@@ -378,7 +384,634 @@ template<class T> static bool cppDesktopNull(const T& value) {
 #endif
 
 
-GDGameLayer::MoveProcessor::MoveProcessor(GDGameLayer* gameLayer){
+GDGameLayer::GDGameLayer(JavaBlank javaBlank) : MultiPlayerGameLayer(javaBlank) {
+            (void) javaBlank;
+        }
+
+        decltype(GDGameLayer::NO_TILE_SURFACES) GDGameLayer::NO_TILE_SURFACES = (JavaTemps(), JavaArray<int32_t>(0));
+
+    auto GDGameLayer::clipToSprite(GDGameLayer* source, double anchorX, double anchorY) -> void{
+
+                        if(source == this)
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return ;
+
+                                    }
+                                
+this->spriteMask= source;
+    
+(JavaTemps(), this->maskAssignment= javaFresh(javaHere(source)->assignment));
+    
+(JavaTemps(), javaHere(source)->maskSource= true);
+    
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(source)->gdObject))->maskAnchorX= anchorX);
+    
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(source)->gdObject))->maskAnchorY= anchorY);
+    
+}
+
+
+    auto GDGameLayer::initPathDrawing(bool absolute, int32_t fill, int32_t outline, int32_t thickness) -> void{
+(JavaTemps(), this->initPathDrawing(absolute, fill, outline, thickness, true));
+    
+}
+
+
+    auto GDGameLayer::initPathDrawing(bool absolute, int32_t fill, int32_t outline, int32_t thickness, bool clearBetweenFrames) -> void{
+
+    JavaFin<GDPrimitiveDrawing*> drawing = (JavaTemps(), javaFresh(JavaNew<GDPrimitiveDrawing>().get()));;
+    
+(JavaTemps(), drawing->clearBetweenFrames= clearBetweenFrames);
+    
+(JavaTemps(), drawing->absolute= absolute);
+    
+(JavaTemps(), drawing->color(true, fill));
+    
+(JavaTemps(), drawing->color(false, outline));
+    
+(JavaTemps(), drawing->outlineSize= thickness);
+    
+this->primitiveDrawing= drawing;
+    
+}
+
+
+    auto GDGameLayer::initRectanglePath(double width, double height, double horizontal, double vertical, bool clockwise, std::string corner, std::string easing) -> void{
+(JavaTemps(), this->rectanglePath= javaFresh(JavaNew<GDRectanglePath>(this, width, height, horizontal, vertical, clockwise, corner, easing).get()));
+    
+}
+
+
+                //@Throws(Exception.constructor)
+            
+    auto GDGameLayer::rectangleCoordinate(BasicArrayList* owners, std::string property) -> int32_t{
+
+                        if((JavaTemps(), javaHere(owners)->size() == 0))
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return 0;
+
+                                    }
+                                
+
+    JavaFin<GDGameLayer*> owner = (JavaTemps(), javaFresh(javaCast<GDGameLayer*>(JavaTemps().keep(javaHere(owners)->get(int32_t(0))))));;
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(javaNumberCast<int32_t>(JavaTemps().keep(Math::round(JavaTemps().keep(javaHere(JavaTemps().keep(owner->rectanglePath))->value(property))))));
+}
+
+
+                //@Throws(Exception.constructor)
+            
+    auto GDGameLayer::initAbilityBar(std::string atlas, std::string names, int32_t width, int32_t height, int32_t x, int32_t y, int32_t size, int32_t spacing, bool vertical, bool keys) -> void{
+(JavaTemps(), this->abilities= javaFresh(JavaNew<GDAbilityBar>(atlas, names, width, height, x, y, size, spacing, vertical, keys).get()));
+    
+(JavaTemps(), javaHere(this->gdObject)->updateSize(width, height));
+    
+(JavaTemps(), this->setWidth(width));
+    
+(JavaTemps(), this->setHeight(height));
+    
+}
+
+
+    auto GDGameLayer::control() -> GDViewControl*{
+
+                        if(this->viewControl == GDViewControl::EMPTY)
+                        
+                                    {
+                                    (JavaTemps(), this->viewControl= javaFresh(JavaNew<GDViewControl>().get()));
+    
+
+                                    }
+                                
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return this->viewControl;
+}
+
+
+    auto GDGameLayer::initField(int32_t width, int32_t height, int32_t cellWidth, int32_t cellHeight) -> void{
+(JavaTemps(), this->field= javaFresh(JavaNew<GDMarchingField>(width, height, cellWidth, cellHeight).get()));
+    
+}
+
+
+                //@Throws(Exception.constructor)
+            
+    auto GDGameLayer::initResourceBar(int32_t maximum, double value) -> void{
+this->barMaximum= maximum;
+    
+(JavaTemps(), this->setBarValue(value));
+    
+}
+
+
+    auto GDGameLayer::barValue() -> double{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return this->barValue_;
+}
+
+
+                //@Throws(Exception.constructor)
+            
+    auto GDGameLayer::setBarValue(double value) -> void{
+(JavaTemps(), this->barValue_= javaFresh(Math::max(int32_t(0), JavaTemps().keep(Math::min(value, javaRaw(this->barMaximum))))));
+    
+
+    int32_t frame = (JavaTemps(), javaNumberCast<int32_t>(JavaTemps().keep(Math::round(javaRaw(this->barValue_)))));;
+    
+
+                        if((JavaTemps(), javaHere(this->gdObject)->setAnimationByIndex(frame)))
+                        
+                                    {
+                                    (JavaTemps(), this->resetAnimation());
+    
+
+                                    }
+                                
+}
+
+
+    auto GDGameLayer::score() -> double{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return this->score_;
+}
+
+
+    auto GDGameLayer::setScore(double value) -> void{
+this->score_= value;
+    
+(JavaTemps(), javaHere(this->bitmapText)->setText(JavaTemps().keep(JavaString::valueOf("@") +JavaString::valueOf(JavaTemps().keep((value == javaNumberCast<int64_t>(value)
+                        ?
+                                JavaString::numberText(javaNumberCast<int64_t>(value))
+                                :
+
+                            JavaString::numberText(value)))))));
+    
+}
+
+
+                //@Throws(Exception.constructor)
+            
+    auto GDGameLayer::initScore(std::string asset, std::string metrics, int32_t width, int32_t height, int32_t rgb, double value) -> void{
+(JavaTemps(), this->initBitmapText(asset, metrics, 1.0, int32_t(0), 0xffffff, ""));
+    
+(JavaTemps(), javaHere(this->bitmapText)->colorGlyphs("0123456789-.", rgb));
+    
+(JavaTemps(), javaHere(this->gdObject)->updateSize(width, height));
+    
+(JavaTemps(), this->setWidth(width));
+    
+(JavaTemps(), this->setHeight(height));
+    
+(JavaTemps(), this->setScore(value));
+    
+}
+
+
+                //@Throws(Exception.constructor)
+            
+    auto GDGameLayer::initScrollView(std::string asset, int32_t width, int32_t height, int32_t track, int32_t thumb) -> void{
+(JavaTemps(), this->scrollView= javaFresh(JavaNew<GDScrollView>(asset, width, height, track, thumb).get()));
+    
+(JavaTemps(), javaHere(this->gdObject)->updateSize(width, height));
+    
+(JavaTemps(), this->setWidth(width));
+    
+(JavaTemps(), this->setHeight(height));
+    
+}
+
+
+    auto GDGameLayer::textStyle() -> GDRichText*{
+
+                        if(this->styledText == GDRichText::NONE)
+                        
+                                    {
+                                    (JavaTemps(), this->styledText= javaFresh(JavaNew<GDRichText>().get()));
+    
+
+                                    }
+                                
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return this->styledText;
+}
+
+
+    auto GDGameLayer::setTextGeometry(int32_t width, int32_t height) -> void{
+(JavaTemps(), javaHere(this->gdObject)->updateSize(width, height));
+    
+(JavaTemps(), this->setWidth(width));
+    
+(JavaTemps(), this->setHeight(height));
+    
+}
+
+
+                //@Throws(Exception.constructor)
+            
+    auto GDGameLayer::initBitmapText(std::string image, std::string metrics, double scale, int32_t wrap, int32_t tint, std::string initial) -> void{
+
+                        if(this->bitmapText == GDBitmapText::EMPTY)
+                        
+                                    {
+                                    (JavaTemps(), this->bitmapText= javaFresh(JavaNew<GDBitmapText>(javaRaw(image), metrics, scale, wrap, tint, initial).get()));
+    
+
+                                    }
+                                
+}
+
+decltype(GDGameLayer::NO_WORLD_IMAGE) GDGameLayer::NO_WORLD_IMAGE = (JavaTemps(), JavaArray<GDWorldImage*>(0));
+decltype(GDGameLayer::SHARED_FRAME_FACTORY) GDGameLayer::SHARED_FRAME_FACTORY = (JavaTemps(), decltype(GDGameLayer::SHARED_FRAME_FACTORY){
+                                                            JavaTemps().keep(NullRotationAnimationFactory::getFactoryInstance())
+                                                        });
+decltype(GDGameLayer::NO_EMITTERS) GDGameLayer::NO_EMITTERS = (JavaTemps(), JavaArray<GDParticleEmitter*>(0));
+
+                //@Throws(Exception.constructor)
+            
+    auto GDGameLayer::reflect(GDGameLayer* source, int32_t x, int32_t y, int32_t opacity) -> void{
+this->mirrored= true;
+    
+
+    JavaFin<GDObject*> original = (JavaTemps(), javaFresh(javaHere(source)->gdObject));;
+    
+(JavaTemps(), javaHere(this->gdObject)->zOrder= javaFresh(original->zOrder -1));
+    
+(JavaTemps(), this->setPosition(x, y, JavaTemps().keep(javaHere(this->gdObject)->zOrder)));
+    
+(JavaTemps(), javaHere(this->gdObject)->opacity= javaFresh(Math::max(int32_t(0), JavaTemps().keep(Math::min(255, opacity)))));
+    
+(JavaTemps(), javaHere(this->gdObject)->scaleX= javaFresh(original->scaleX));
+    
+
+                        if((JavaTemps(), original->animation < this->initIndexedAnimationInterfaceArrayP.javaLength()))
+                        
+                                    {
+                                    (JavaTemps(), javaHere(this->gdObject)->animation= javaFresh(original->animation));
+    
+(JavaTemps(), javaHere(JavaTemps().keep(this->initIndexedAnimationInterfaceArrayP[original->animation]))->setFrame(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(source)->initIndexedAnimationInterfaceArrayP[original->animation]))->getFrame())));
+    
+
+                                    }
+                                
+(JavaTemps(), javaHere(this->gdObject)->setAngle(JavaTemps().keep(javaNumberCast<int16_t>( JavaTemps().keep(-original->Angle()))), this));
+    
+(JavaTemps(), this->updateGDObject(int32_t(0)));
+    
+}
+
+
+    auto GDGameLayer::configureUnits(int32_t unitWidth, int32_t width, int32_t height) -> void{
+
+                        if(this->unitWidth == 0)
+                        
+                                    {
+                                    this->unitWidth= unitWidth;
+    
+this->fullWidth= width;
+    
+(JavaTemps(), javaHere(this->gdObject)->updateSize(width, height));
+    
+
+                                    }
+                                
+}
+
+
+    auto GDGameLayer::setUnits(double value) -> void{
+
+                        if(this->unitWidth > 0)
+                        
+                                    {
+                                    (JavaTemps(), javaHere(this->gdObject)->updateSize(JavaTemps().keep(javaNumberCast<int32_t>(JavaTemps().keep(Math::max(int32_t(0), JavaTemps().keep(Math::min(javaRaw(this->fullWidth), value *this->unitWidth)))))), JavaTemps().keep(javaHere(this->gdObject)->height)));
+    
+
+                                    }
+                                
+}
+
+
+    auto GDGameLayer::configurePanel(int32_t left, int32_t top, int32_t right, int32_t bottom, bool tiled) -> void{
+
+                        if((JavaTemps(), this->panelMargins.javaLength() == 0))
+                        
+                                    {
+                                    this->panelMargins= {left,top,right,bottom};
+    
+this->panelTiled= tiled;
+    
+
+                                    }
+                                
+}
+
+
+                //@Throws(Exception.constructor)
+            
+    auto GDGameLayer::initGrid(std::string image, std::string atlas, int32_t columns, int32_t rows, int32_t size, std::string cells, std::string solid) -> void{
+(JavaTemps(), this->worldImage= 
+                                                {
+                                                    JavaTemps().keep(JavaNew<GDWorldImage>(javaRaw(image)).get())
+                                                });
+    
+(JavaTemps(), this->grid= javaFresh(JavaNew<GDMutableGrid>(this, atlas, columns, rows, size, cells, solid).get()));
+    
+}
+
+
+                //@Throws(Exception.constructor)
+            
+    auto GDGameLayer::initTiledScene(std::string image, std::string map, std::string mode, int32_t index, double fps, double speed) -> void{
+(JavaTemps(), this->worldImage= 
+                                                {
+                                                    JavaTemps().keep(JavaNew<GDWorldImage>(javaRaw(image)).get())
+                                                });
+    
+(JavaTemps(), this->tiledScene= javaFresh(JavaNew<GDTiledScene>(map, mode, index, fps, speed).get()));
+    
+}
+
+
+    auto GDGameLayer::pathBox(int32_t x1, int32_t y1, int32_t x2, int32_t y2) -> void{
+
+    double sx = (JavaTemps(), Math::abs(JavaTemps().keep(javaHere(this->gdObject)->scaleX)));;
+    
+
+    double sy = (JavaTemps(), Math::abs(JavaTemps().keep(javaHere(this->gdObject)->scaleY)));;
+    
+(JavaTemps(), this->pathLeft= javaFresh((Math::min(x1, x2) -this->pathOriginX) *sx));
+    
+(JavaTemps(), this->pathTop= javaFresh((Math::min(y1, y2) -this->pathOriginY) *sy));
+    
+(JavaTemps(), this->pathRight= javaFresh((Math::max(x1, x2) -this->pathOriginX) *sx));
+    
+(JavaTemps(), this->pathBottom= javaFresh((Math::max(y1, y2) -this->pathOriginY) *sy));
+    
+this->hasPathBox_= true;
+    
+}
+
+
+    auto GDGameLayer::hasPathBox() -> bool{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(this->hasPathBox_ && javaHere(this->gdObject)->Angle() == 0);
+}
+
+
+    auto GDGameLayer::pathContact(GDGameLayer* other) -> bool{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(this->getXP() +this->pathRight >= javaHere(other)->getXP() +javaHere(other)->pathLeft && javaHere(other)->getXP() +javaHere(other)->pathRight >= this->getXP() +this->pathLeft && this->getYP() +this->pathBottom >= javaHere(other)->getYP() +javaHere(other)->pathTop && javaHere(other)->getYP() +javaHere(other)->pathBottom >= this->getYP() +this->pathTop);
+}
+
+
+    auto GDGameLayer::hasPathOrigin() -> bool{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return this->pathFrame_ && (this->pathOriginX != 0 || this->pathOriginY != 0);
+}
+
+
+    auto GDGameLayer::spriteOriginX() -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(javaNumberCast<int32_t>(JavaTemps().keep(Math::round(JavaTemps().keep(this->pathOriginX *Math::abs(JavaTemps().keep(javaHere(this->gdObject)->scaleX)))))));
+}
+
+
+    auto GDGameLayer::spriteOriginY() -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(javaNumberCast<int32_t>(JavaTemps().keep(Math::round(JavaTemps().keep(this->pathOriginY *Math::abs(JavaTemps().keep(javaHere(this->gdObject)->scaleY)))))));
+}
+
+
+    auto GDGameLayer::pathContains(int32_t x, int32_t y) -> bool{
+
+    double sx = (JavaTemps(), Math::abs(JavaTemps().keep(javaHere(this->gdObject)->scaleX)));;
+    
+
+    double sy = (JavaTemps(), Math::abs(JavaTemps().keep(javaHere(this->gdObject)->scaleY)));;
+    
+
+    double dx = (JavaTemps(), x -this->getXP() +this->pathOriginX *sx);;
+    
+
+    double dy = (JavaTemps(), y -this->getYP() +this->pathOriginY *sy);;
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(dx >= 0 && dx < javaHere(this->gdObject)->width *sx && dy >= 0 && dy < javaHere(this->gdObject)->height *sy);
+}
+
+
+    auto GDGameLayer::pathFrame(JavaArray<GDWorldImage*> frame, double originX, double originY) -> void{
+this->hasPathBox_= false;
+    
+this->worldImage= frame;
+    
+this->pathFrame_= true;
+    
+this->pathOriginX= originX;
+    
+this->pathOriginY= originY;
+    
+}
+
+
+    auto GDGameLayer::setSliderAngle(int32_t angle) -> void{
+(JavaTemps(), this->sliderAngle= javaFresh(javaHere(JavaTemps().keep(GDCameraProjection::getInstance()))->supportsSliderRotation()
+                        ?
+                                angle
+                                :
+
+                            0));
+    
+}
+
+
+    auto GDGameLayer::sliderCoordinate(int32_t x, int32_t y, bool horizontal) -> int32_t{
+
+                        if(this->sliderAngle == 0)
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return horizontal
+                        ?
+                                x
+                                :
+
+                            y;;
+
+                                    }
+                                
+
+    double centerX = (JavaTemps(), (this->getXP() +this->getX2()) *0.5);;
+    
+
+    double centerY = (JavaTemps(), (this->getYP() +this->getY2()) *0.5);;
+    
+
+    double angle = (JavaTemps(), Math::toRadians(javaRaw(this->sliderAngle)));;
+    
+
+    double dx = x -centerX;;
+    
+
+    double dy = y -centerY;;
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(javaNumberCast<int32_t>(JavaTemps().keep(Math::round(JavaTemps().keep(horizontal
+                        ?
+                                centerX +dx *Math::cos(angle) +dy *Math::sin(angle)
+                                :
+
+                            centerY -dx *Math::sin(angle) +dy *Math::cos(angle))))));
+}
+
+
+                //@Throws(Exception.constructor)
+            
+    auto GDGameLayer::initSelector(std::string resource, int32_t total, int32_t unlocked, bool showStars, JavaArray<int32_t> positions) -> void{
+
+                        if(this->selector == GDLevelSelector::NONE)
+                        
+                                    {
+                                    (JavaTemps(), this->selector= javaFresh(JavaNew<GDLevelSelector>(resource, total, unlocked, showStars, positions).get()));
+    
+
+                                    }
+                                
+}
+
+
+    auto GDGameLayer::beginMap(bool follow, bool round, bool rotate, double padding, double range, double speed, double left, double top, double areaWidth, double areaHeight, int32_t shiftX, int32_t shiftY, int64_t elapsed) -> void{
+
+                        if(this->minimap == GDMinimap::NONE)
+                        
+                                    {
+                                    (JavaTemps(), this->minimap= javaFresh(JavaNew<GDMinimap>().get()));
+    
+
+                                    }
+                                
+(JavaTemps(), javaHere(this->minimap)->begin(this, follow, round, rotate, padding, range, speed, left, top, areaWidth, areaHeight, shiftX, shiftY, elapsed));
+    
+}
+
+
+    auto GDGameLayer::configureCharacterSelector(JavaArray<std::string> labels, JavaArray<int32_t> bounds, JavaArray<JavaArray<std::string>> animations) -> void{
+(JavaTemps(), javaHere(this->gdObject)->updateSize(JavaTemps().keep(bounds[0]), JavaTemps().keep(bounds[1])));
+    
+(JavaTemps(), this->updateSize());
+    
+(JavaTemps(), this->characterSelector= javaFresh(JavaNew<GDCharacterSelector>(labels, bounds, animations).get()));
+    
+}
+
+
+    auto GDGameLayer::configureWeaponHud(int32_t width, int32_t height, bool hotkeys) -> void{
+(JavaTemps(), javaHere(this->gdObject)->width= width);
+    
+(JavaTemps(), javaHere(this->gdObject)->height= height);
+    
+(JavaTemps(), this->weaponHud= javaFresh(JavaNew<GDWeaponHud>(width, height, hotkeys).get()));
+    
+}
+
+
+    auto GDGameLayer::configureUpgradePicker(std::string title, std::string subtitle, std::string rerollText, int32_t rerolls, int32_t spacing, bool pause, bool darken, bool escape) -> void{
+(JavaTemps(), this->upgradePicker= javaFresh(JavaNew<GDUpgradePicker>(title, subtitle, rerollText, rerolls, spacing, pause, darken, escape).get()));
+    
+}
+
+
+GDGameLayer::MoveProcessor::MoveProcessor(JavaBlank javaBlank) : Processor(javaBlank) {
+            (void) javaBlank;
+        }
+
+        
+GDGameLayer::MoveProcessor::MoveProcessor(GDGameLayer* gameLayer) : MoveProcessor(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct(gameLayer));
+        }
+        
+auto GDGameLayer::MoveProcessor::javaConstruct(GDGameLayer* gameLayer) -> void
+            {
+        (JavaTemps(), JavaSuper<Processor>{this});
 this->gameLayer= gameLayer;
     
 }
@@ -387,12 +1020,23 @@ this->gameLayer= gameLayer;
                 //@Throws(Exception.constructor)
             
     auto GDGameLayer::MoveProcessor::processt(int64_t timeDelta) -> void{
-this->gameLayer->move();
+(JavaTemps(), javaHere(this->gameLayer)->move());
     
 }
 
 
-GDGameLayer::MoveAndUpdateProcessor::MoveAndUpdateProcessor(GDGameLayer* gameLayer){
+GDGameLayer::MoveAndUpdateProcessor::MoveAndUpdateProcessor(JavaBlank javaBlank) : Processor(javaBlank) {
+            (void) javaBlank;
+        }
+
+        
+GDGameLayer::MoveAndUpdateProcessor::MoveAndUpdateProcessor(GDGameLayer* gameLayer) : MoveAndUpdateProcessor(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct(gameLayer));
+        }
+        
+auto GDGameLayer::MoveAndUpdateProcessor::javaConstruct(GDGameLayer* gameLayer) -> void
+            {
+        (JavaTemps(), JavaSuper<Processor>{this});
 this->gameLayer= gameLayer;
     
 }
@@ -401,29 +1045,104 @@ this->gameLayer= gameLayer;
                 //@Throws(Exception.constructor)
             
     auto GDGameLayer::MoveAndUpdateProcessor::processt(int64_t timeDelta) -> void{
-this->gameLayer->move();
+(JavaTemps(), javaHere(this->gameLayer)->move());
     
-this->gameLayer->updateGDObject(timeDelta);
+(JavaTemps(), javaHere(this->gameLayer)->updateGDObject(timeDelta));
     
 }
 
 
-GDGameLayer::GDTextChangeListener::GDTextChangeListener(GDGameLayer* gameLayer){
+    auto GDGameLayer::configureCenteredText(int32_t width, int32_t height) -> void{
+this->centeredTextBox= true;
+    
+(JavaTemps(), javaHere(this->gdObject)->width= width);
+    
+(JavaTemps(), javaHere(this->gdObject)->height= height);
+    
+(JavaTemps(), this->updateSize());
+    
+}
+
+
+    auto GDGameLayer::hitTop() -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(this->getYP() -(this->centeredTextBox
+                        ?
+                                javaHere(this->gdObject)->height /2
+                                :
+
+                            0));
+}
+
+
+    auto GDGameLayer::hitBottom() -> int32_t{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(this->getY2() -(this->centeredTextBox
+                        ?
+                                javaHere(this->gdObject)->height /2
+                                :
+
+                            0));
+}
+
+
+                //@Throws(Exception.constructor)
+            
+    auto GDGameLayer::configureTextBackdrop(std::string resource) -> void{
+(JavaTemps(), javaHere(JavaTemps().keep(GDCameraProjection::getInstance()))->textBackdrop(this, resource));
+    
+}
+
+
+GDGameLayer::GDTextChangeListener::GDTextChangeListener(JavaBlank javaBlank) : TextChangeListener(javaBlank) {
+            (void) javaBlank;
+        }
+
+        
+GDGameLayer::GDTextChangeListener::GDTextChangeListener(GDGameLayer* gameLayer) : GDTextChangeListener(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct(gameLayer));
+        }
+        
+auto GDGameLayer::GDTextChangeListener::javaConstruct(GDGameLayer* gameLayer) -> void
+            {
+        (JavaTemps(), JavaSuper<TextChangeListener>{this});
 this->gameLayer= gameLayer;
     
 }
 
 
     auto GDGameLayer::GDTextChangeListener::onMeasure() -> void{
-([](auto* receiver, auto&&... values) -> decltype(receiver->onMeasure(values...)) { if (auto* widget = dynamic_cast<GDCustomGameLayer*>(receiver)) return widget->GDCustomGameLayer::onMeasure(values...); return receiver->onMeasure(values...); }(this->gameLayer));;
+
+                        if((JavaTemps(), !javaHere(this->gameLayer)->centeredTextBox))
+                        
+                                    {
+                                    (JavaTemps(), javaHere(this->gameLayer)->onMeasure());
     
+
+                                    }
+                                
 }
 
 
-GDGameLayer::GDGameLayer(Animation* primitiveDrawing, BasicArrayList* gameLayerList, BasicArrayList* gameLayerDestroyedList, BasicArrayList* behaviorList, VelocityProperties* velocityInterface, RemoteInfo* remoteInfo, std::vector<Group*> groupInterface, std::string gdName, std::vector<AnimationInterfaceFactoryInterface*> animationInterfaceFactoryInterfaceArray, std::vector<BasicAnimationInterfaceFactoryInterface*> proceduralAnimationInterfaceFactoryInterfaceArray, Rectangle* layerInfo, std::vector<std::vector<Rectangle*>> rectangleArrayOfArrays, ViewPosition* viewPosition, GDObject* gdObject, GDAnimationBehaviorBase* animationBehavior, bool rotationAdjustment) : MultiPlayerGameLayer(remoteInfo, groupInterface, gdName, layerInfo, viewPosition), stringUtil(StringUtil::getInstance()), frameUtil(FrameUtil::getInstance()), scaleFactorFactory(ScaleFactorFactory::getInstance()), SCALE_FACTOR(this->scaleFactorFactory->DEFAULT_SCALE_FACTOR), SCALE_FACTOR2(this->SCALE_FACTOR *2), quarterWidth((this->getHalfWidth()>>1) -1), quarterHeight((this->getHalfHeight()>>1) -1), indexedAnimationInterfaceArrayP(NullIndexedAnimationFactory::NULL_INDEXED_ANIMATION_ARRAY), linkedGDGameLayerList(new BasicArrayListD()), scalableProcessor(ScalableBaseProcessor::getInstance()), moveProcessor(javaConstructInner([&]() { return new MoveProcessor(this); }, this)), processor(this->moveProcessor), velocityBehavior(DragVelocityBehavior::instance), textChangeListener(javaConstructInner([&]() { return new GDTextChangeListener(this); }, this)){
+GDGameLayer::GDGameLayer(Animation* primitiveDrawing, BasicArrayList* gameLayerList, BasicArrayList* gameLayerDestroyedList, BasicArrayList* behaviorList, VelocityProperties* velocityInterface, RemoteInfo* remoteInfo, JavaArray<Group*> groupInterface, std::string gdName, JavaArray<AnimationInterfaceFactoryInterface*> animationInterfaceFactoryInterfaceArray, JavaArray<BasicAnimationInterfaceFactoryInterface*> proceduralAnimationInterfaceFactoryInterfaceArray, Rectangle* layerInfo, JavaArray<JavaArray<Rectangle*>> rectangleArrayOfArrays, ViewPosition* viewPosition, GDObject* gdObject, GDAnimationBehaviorBase* animationBehavior, bool rotationAdjustment) : GDGameLayer(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct(primitiveDrawing, gameLayerList, gameLayerDestroyedList, behaviorList, velocityInterface, remoteInfo, groupInterface, gdName, animationInterfaceFactoryInterfaceArray, proceduralAnimationInterfaceFactoryInterfaceArray, layerInfo, rectangleArrayOfArrays, javaRaw(viewPosition), gdObject, animationBehavior, rotationAdjustment));
+        }
+        
+auto GDGameLayer::javaConstruct(Animation* primitiveDrawing, BasicArrayList* gameLayerList, BasicArrayList* gameLayerDestroyedList, BasicArrayList* behaviorList, VelocityProperties* velocityInterface, RemoteInfo* remoteInfo, JavaArray<Group*> groupInterface, std::string gdName, JavaArray<AnimationInterfaceFactoryInterface*> animationInterfaceFactoryInterfaceArray, JavaArray<BasicAnimationInterfaceFactoryInterface*> proceduralAnimationInterfaceFactoryInterfaceArray, Rectangle* layerInfo, JavaArray<JavaArray<Rectangle*>> rectangleArrayOfArrays, ViewPosition* viewPosition, GDObject* gdObject, GDAnimationBehaviorBase* animationBehavior, bool rotationAdjustment) -> void
+            {
+        (JavaTemps(), JavaSuper<MultiPlayerGameLayer>{this, remoteInfo, groupInterface, gdName, layerInfo, javaRaw(viewPosition)});
+        (JavaTemps(), this->javaFields());
 
-                        //super/this constructor call is in the constructor initializer list.
-                        
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -437,15 +1156,68 @@ this->behaviorList= behaviorList;
     
 this->gdObject= gdObject;
     
+this->animationPaused= false;
+    
+this->projectWidth= false;
+    
 this->velocityInterface= velocityInterface;
     
-this->initPositionXYZ(this->gdObject->xP, this->gdObject->yP, this->gdObject->zOrder);
+(JavaTemps(), this->initPositionXYZ(JavaTemps().keep(javaHere(this->gdObject)->xP), JavaTemps().keep(javaHere(this->gdObject)->yP), JavaTemps().keep(javaHere(this->gdObject)->zOrder)));
     
-this->initPosition();
+(JavaTemps(), this->initPosition());
+    
+(JavaTemps(), this->worldImage= javaFresh(javaHere(gdObject)->sharedFrame));
     
 
-    int32_t size = static_cast<int32_t>(animationInterfaceFactoryInterfaceArray.size());;
+    JavaArray<AnimationInterfaceFactoryInterface*> factories = (JavaTemps(), this->worldImage.javaLength() == 0
+                        ?
+                                animationInterfaceFactoryInterfaceArray
+                                :
+
+                            javaRaw(GDGameLayer::SHARED_FRAME_FACTORY));;
     
+
+    int32_t size = (JavaTemps(), factories.javaLength());;
+    
+
+    JavaFin<GDCameraProjection*> spriteProjection = (JavaTemps(), javaFresh(GDCameraProjection::getInstance()));;
+    
+
+    int32_t rasterLimit = (JavaTemps(), AndroidUtil::isAndroid()
+                        ?
+                                javaRaw(GDGameLayer::MAX_ANDROID_SPRITE_EDGE)
+                                :
+
+                            javaRaw(Integer.MAX_VALUE));;
+    
+
+    int32_t targetWidth = (JavaTemps(), javaHere(this->gdObject)->Width(javaRaw(NullGraphics::NULL_GRAPHICS)));;
+    
+
+    int32_t targetHeight = (JavaTemps(), javaHere(this->gdObject)->Height(javaRaw(NullGraphics::NULL_GRAPHICS)));;
+    
+
+    int32_t longestSide = (JavaTemps(), Math::max(targetWidth, targetHeight));;
+    
+
+                        if(longestSide > rasterLimit && targetWidth > 0 && targetHeight > 0)
+                        
+                                    {
+                                    (JavaTemps(), this->spriteRasterWidth= javaFresh(Math::max(1, JavaTemps().keep(javaNumberCast<int32_t>(JavaTemps().keep((javaNumberCast<int64_t>(targetWidth) *rasterLimit /javaDivisor(longestSide))))))));
+    
+(JavaTemps(), this->spriteRasterHeight= javaFresh(Math::max(1, JavaTemps().keep(javaNumberCast<int32_t>(JavaTemps().keep((javaNumberCast<int64_t>(targetHeight) *rasterLimit /javaDivisor(longestSide))))))));
+    
+
+                                    }
+                                
+                        else {
+                            this->spriteRasterWidth= 0;
+    
+this->spriteRasterHeight= 0;
+    
+
+                        }
+                            
 
 
 
@@ -454,76 +1226,100 @@ this->initPosition();
     int32_t index = 0;index < size; index++)
         {
 
-    std::string animationName = this->gdObject->getAnimationFromIndex(index);;
+    std::string animationName = (JavaTemps(), javaHere(this->gdObject)->getAnimationFromIndex(index));;
     
 
-    ScaleProperties* scaleProperties = new ScaleProperties();;
+    JavaFin<ScaleProperties*> scaleProperties = (JavaTemps(), javaFresh(JavaNew<ScaleProperties>().get()));;
     
-scaleProperties->scaleX= this->gdObject->initScaleX *this->gdObject->customScale;
+(JavaTemps(), scaleProperties->scaleX= javaFresh(javaHere(this->gdObject)->initScaleX *javaHere(this->gdObject)->customScale));
     
-scaleProperties->scaleY= this->gdObject->initScaleY *this->gdObject->customScale;
+(JavaTemps(), scaleProperties->scaleY= javaFresh(javaHere(this->gdObject)->initScaleY *javaHere(this->gdObject)->customScale));
     
-scaleProperties->scaleWidth= this->gdObject->Width(NullGraphics::NULL_GRAPHICS);
+(JavaTemps(), scaleProperties->scaleWidth= javaFresh(this->spriteRasterWidth > 0
+                        ?
+                                javaRaw(this->spriteRasterWidth)
+                                :
+
+                            targetWidth));
     
-scaleProperties->scaleHeight= this->gdObject->Height(NullGraphics::NULL_GRAPHICS);
+(JavaTemps(), scaleProperties->scaleHeight= javaFresh(this->spriteRasterHeight > 0
+                        ?
+                                javaRaw(this->spriteRasterHeight)
+                                :
+
+                            targetHeight));
     
 
-                        if(animationName != StringUtil::getInstance()->EMPTY_STRING && JavaString::indexOf(animationName, GDGameLayer::HACK_ANIMATION_NAME) >= 0)
+                        if((JavaTemps(), this->spriteRasterWidth == 0 && animationName != javaHere(JavaTemps().keep(StringUtil::getInstance()))->EMPTY_STRING && JavaString::indexOf(animationName, javaRaw(GDGameLayer::HACK_ANIMATION_NAME)) >= 0))
                         
                                     {
-                                    scaleProperties->shouldScale= true;
+                                    (JavaTemps(), scaleProperties->shouldScale= true);
     
 
                                     }
                                 
-animationInterfaceFactoryInterfaceArray[index]->setInitialScale(scaleProperties);
+
+                        if((JavaTemps(), !((dynamic_cast<const CustomTextBoxIndexedAnimationFactory*>(JavaTemps().keep(factories[index])) != nullptr))))
+                        
+                                    {
+                                    (JavaTemps(), javaHere(JavaTemps().keep(factories[index]))->setInitialScale(javaRaw(scaleProperties)));
+    
+
+                                    }
+                                
+}
+
+(JavaTemps(), this->initIndexedAnimationInterfaceArrayP= javaFresh(javaHere(animationBehavior)->init(javaRaw(this->gdObject), factories)));
+    
+
+                        for (JavaFin<IndexedAnimation*> animation : javaRange([&] { return javaIterable(javaRaw(this->initIndexedAnimationInterfaceArrayP)); }))
+                            {
+(JavaTemps(), spriteProjection->prepareSprite(javaRaw(animation)));
     
 }
 
-this->initIndexedAnimationInterfaceArrayP= ([](auto* receiver, auto&&... values) -> decltype(receiver->init(values...)) { if (auto* widget = dynamic_cast<GDRotationBehavior*>(receiver)) return widget->GDRotationBehavior::init(values...); if (auto* widget = dynamic_cast<GDSoftJoystickAnimationBehavior*>(receiver)) return widget->GDSoftJoystickAnimationBehavior::init(values...); return receiver->init(values...); }(animationBehavior, this->gdObject, animationInterfaceFactoryInterfaceArray));
-    
-this->setIndexedAnimationInterfaceArray(this->initIndexedAnimationInterfaceArrayP);
+(JavaTemps(), this->setIndexedAnimationInterfaceArray(javaRaw(this->initIndexedAnimationInterfaceArrayP)));
     
 
-                        if(([](auto* receiver, auto&&... values) -> decltype(receiver->getSize(values...)) { if (auto* widget = dynamic_cast<AutoCompoundRotationAnimation*>(receiver)) return widget->AutoCompoundRotationAnimation::getSize(values...); if (auto* widget = dynamic_cast<CompoundRotationAnimation*>(receiver)) return widget->CompoundRotationAnimation::getSize(values...); if (auto* widget = dynamic_cast<SimultaneousCompoundRotationAnimation*>(receiver)) return widget->SimultaneousCompoundRotationAnimation::getSize(values...); if (auto* widget = dynamic_cast<ImageSegmentAnimation*>(receiver)) return widget->ImageSegmentAnimation::getSize(values...); if (auto* widget = dynamic_cast<HackRotationSpriteIndexedAnimation*>(receiver)) return widget->HackRotationSpriteIndexedAnimation::getSize(values...); if (auto* widget = dynamic_cast<TitleAnimation*>(receiver)) return widget->TitleAnimation::getSize(values...); if (auto* widget = dynamic_cast<VectorBaseRotationAnimation*>(receiver)) return widget->VectorBaseRotationAnimation::getSize(values...); if (auto* widget = dynamic_cast<CaptionIndexedAnimation*>(receiver)) return widget->CaptionIndexedAnimation::getSize(values...); if (auto* widget = dynamic_cast<CompoundIndexedAnimation*>(receiver)) return widget->CompoundIndexedAnimation::getSize(values...); if (auto* widget = dynamic_cast<ScrollBarAnimation*>(receiver)) return widget->ScrollBarAnimation::getSize(values...); if (auto* widget = dynamic_cast<SimultaneousCompoundIndexedAnimation*>(receiver)) return widget->SimultaneousCompoundIndexedAnimation::getSize(values...); if (auto* widget = dynamic_cast<SliderAnimation*>(receiver)) return widget->SliderAnimation::getSize(values...); if (auto* widget = dynamic_cast<ImageAnimation*>(receiver)) return widget->ImageAnimation::getSize(values...); if (auto* widget = dynamic_cast<ImageArrayAnimation*>(receiver)) return widget->ImageArrayAnimation::getSize(values...); if (auto* widget = dynamic_cast<SpriteIndexedAnimation*>(receiver)) return widget->SpriteIndexedAnimation::getSize(values...); if (auto* widget = dynamic_cast<TweenedImageAnimation*>(receiver)) return widget->TweenedImageAnimation::getSize(values...); if (auto* widget = dynamic_cast<RotationAnimation*>(receiver)) return widget->RotationAnimation::getSize(values...); if (auto* widget = dynamic_cast<VectorAnimation*>(receiver)) return widget->VectorAnimation::getSize(values...); return receiver->getSize(values...); }(this->initIndexedAnimationInterfaceArrayP[0])) >= 90 && rotationAdjustment)
+                        if((JavaTemps(), javaHere(JavaTemps().keep(this->initIndexedAnimationInterfaceArrayP[0]))->getSize() >= 90 && rotationAdjustment))
                         
                                     {
-                                    this->resetAnimationBehavior= ResetRotationAnimationBehavior::getInstance();
+                                    (JavaTemps(), this->resetAnimationBehavior= javaFresh(ResetRotationAnimationBehavior::getInstance()));
     
 
                                     }
                                 
                         else {
-                            this->resetAnimationBehavior= ResetAnimationBehavior::getInstance();
+                            (JavaTemps(), this->resetAnimationBehavior= javaFresh(ResetAnimationBehavior::getInstance()));
     
 
                         }
                             
-animationBehavior->add(this);
+(JavaTemps(), javaHere(animationBehavior)->add(this));
     
 
-    GDTwodBehavior* dimensionalBehavior;;
+    JavaVar<GDTwodBehavior*> dimensionalBehavior;;
     
 
-                        if(static_cast<int32_t>(this->initIndexedAnimationInterfaceArrayP.size()) > 0 && this->initIndexedAnimationInterfaceArrayP[0]->isThreed())
+                        if((JavaTemps(), this->initIndexedAnimationInterfaceArrayP.javaLength() > 0 && javaHere(JavaTemps().keep(this->initIndexedAnimationInterfaceArrayP[0]))->isThreed()))
                         
                                     {
-                                    dimensionalBehavior= new GDThreedBehavior(animationBehavior, JavaBoxes::unbox<std::vector<RotationAnimation*>>(this->initIndexedAnimationInterfaceArrayP));
+                                    (JavaTemps(), dimensionalBehavior= javaFresh(JavaNew<GDThreedBehavior>(javaOrdered(animationBehavior), JavaTemps().keep(JavaBoxes::unbox<JavaArray<RotationAnimation*>>(javaRaw(this->initIndexedAnimationInterfaceArrayP)))).get()));
     
 
                                     }
                                 
                         else {
-                            dimensionalBehavior= new GDTwodBehavior(animationBehavior);
+                            (JavaTemps(), dimensionalBehavior= javaFresh(JavaNew<GDTwodBehavior>(animationBehavior).get()));
     
 
                         }
                             
 this->dimensionalBehavior= dimensionalBehavior;
     
-this->combatBaseBehaviorP= new CombatBaseBehavior(DamageableBaseBehavior::getInstance(), new GDDestroyableSimpleBehavior(this));
+(JavaTemps(), this->combatBaseBehaviorP= javaFresh(JavaNew<CombatBaseBehavior>{JavaTemps().keep(DamageableBaseBehavior::getInstance()), JavaTemps().keep(JavaNew<GDDestroyableSimpleBehavior>(this).get())}.get()));
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->reset(values...)) { if (auto* widget = dynamic_cast<GDThreedBehavior*>(receiver)) return widget->GDThreedBehavior::reset(values...); return receiver->reset(values...); }(this->dimensionalBehavior, this, gdObject));;
+(JavaTemps(), javaHere(this->dimensionalBehavior)->reset(this, gdObject));
     
 this->rectangleArrayOfArrays= rectangleArrayOfArrays;
     
@@ -532,7 +1328,7 @@ this->rectangleArrayOfArrays= rectangleArrayOfArrays;
 
     auto GDGameLayer::hasCollisionMask() -> bool{
 
-                        if(!cppDesktopNull(this->rectangleArrayOfArrays) && static_cast<int32_t>(this->rectangleArrayOfArrays.size()) > 0 && static_cast<int32_t>(this->rectangleArrayOfArrays[0].size()) > 0)
+                        if((JavaTemps(), !cppDesktopNull(javaRaw(this->rectangleArrayOfArrays)) && this->rectangleArrayOfArrays.javaLength() > 0 && this->rectangleArrayOfArrays[0].javaLength() > 0))
                         
                                     {
                                     
@@ -562,8 +1358,29 @@ this->rectangleArrayOfArrays= rectangleArrayOfArrays;
                 //@Throws(Exception.constructor)
             
     auto GDGameLayer::setGDObject(GDObject* gdObject) -> void{
+this->assignment++;
+    
+this->gamepadTester= GDGamepadTester::NONE;
+    
+this->strokeSurface= GDStrokeSurface::EMPTY;
+    
 
-    int32_t size = static_cast<int32_t>(this->initIndexedAnimationInterfaceArrayP.size());;
+                        if(this->skeleton != GDSkeletalSprite::EMPTY)
+                        
+                                    {
+                                    this->skeleton= GDSkeletalSprite::EMPTY;
+    
+this->worldImage= GDGameLayer::NO_WORLD_IMAGE;
+    
+
+                                    }
+                                
+this->spriteMask= this;
+    
+this->maskSource= false;
+    
+
+    int32_t size = (JavaTemps(), this->initIndexedAnimationInterfaceArrayP.javaLength());;
     
 
 
@@ -572,25 +1389,37 @@ this->rectangleArrayOfArrays= rectangleArrayOfArrays;
                         for (
     int32_t index = 0;index < size; index++)
         {
-([](auto* receiver, auto&&... values) -> decltype(receiver->setFrame(values...)) { if (auto* widget = dynamic_cast<BottomToTopImageAnimation*>(receiver)) return widget->BottomToTopImageAnimation::setFrame(values...); if (auto* widget = dynamic_cast<LeftToRightImageAnimation*>(receiver)) return widget->LeftToRightImageAnimation::setFrame(values...); if (auto* widget = dynamic_cast<RightToLeftImageAnimation*>(receiver)) return widget->RightToLeftImageAnimation::setFrame(values...); if (auto* widget = dynamic_cast<AllBinarySpriteRotationAnimation*>(receiver)) return widget->AllBinarySpriteRotationAnimation::setFrame(values...); if (auto* widget = dynamic_cast<TopToBottomImageAnimation*>(receiver)) return widget->TopToBottomImageAnimation::setFrame(values...); if (auto* widget = dynamic_cast<VectorRotationAnimation*>(receiver)) return widget->VectorRotationAnimation::setFrame(values...); if (auto* widget = dynamic_cast<AutoCompoundRotationAnimation*>(receiver)) return widget->AutoCompoundRotationAnimation::setFrame(values...); if (auto* widget = dynamic_cast<CompoundRotationAnimation*>(receiver)) return widget->CompoundRotationAnimation::setFrame(values...); if (auto* widget = dynamic_cast<SimultaneousCompoundRotationAnimation*>(receiver)) return widget->SimultaneousCompoundRotationAnimation::setFrame(values...); if (auto* widget = dynamic_cast<ImageArrayBaseRotationAnimation*>(receiver)) return widget->ImageArrayBaseRotationAnimation::setFrame(values...); if (auto* widget = dynamic_cast<ImageSegmentAnimation*>(receiver)) return widget->ImageSegmentAnimation::setFrame(values...); if (auto* widget = dynamic_cast<HackRotationSpriteIndexedAnimation*>(receiver)) return widget->HackRotationSpriteIndexedAnimation::setFrame(values...); if (auto* widget = dynamic_cast<TitleAnimation*>(receiver)) return widget->TitleAnimation::setFrame(values...); if (auto* widget = dynamic_cast<VectorBaseRotationAnimation*>(receiver)) return widget->VectorBaseRotationAnimation::setFrame(values...); if (auto* widget = dynamic_cast<CaptionIndexedAnimation*>(receiver)) return widget->CaptionIndexedAnimation::setFrame(values...); if (auto* widget = dynamic_cast<CompoundIndexedAnimation*>(receiver)) return widget->CompoundIndexedAnimation::setFrame(values...); if (auto* widget = dynamic_cast<ScrollBarAnimation*>(receiver)) return widget->ScrollBarAnimation::setFrame(values...); if (auto* widget = dynamic_cast<SimultaneousCompoundIndexedAnimation*>(receiver)) return widget->SimultaneousCompoundIndexedAnimation::setFrame(values...); if (auto* widget = dynamic_cast<SliderAnimation*>(receiver)) return widget->SliderAnimation::setFrame(values...); if (auto* widget = dynamic_cast<ImageAnimation*>(receiver)) return widget->ImageAnimation::setFrame(values...); if (auto* widget = dynamic_cast<ImageArrayAnimation*>(receiver)) return widget->ImageArrayAnimation::setFrame(values...); if (auto* widget = dynamic_cast<SpriteIndexedAnimation*>(receiver)) return widget->SpriteIndexedAnimation::setFrame(values...); if (auto* widget = dynamic_cast<TweenedImageAnimation*>(receiver)) return widget->TweenedImageAnimation::setFrame(values...); if (auto* widget = dynamic_cast<RotationAnimation*>(receiver)) return widget->RotationAnimation::setFrame(values...); if (auto* widget = dynamic_cast<VectorAnimation*>(receiver)) return widget->VectorAnimation::setFrame(values...); return receiver->setFrame(values...); }(this->initIndexedAnimationInterfaceArrayP[index], this->frameUtil->getFrameForAngle(static_cast<int16_t>(0), 1)));;
+(JavaTemps(), this->resetFrameTime(JavaTemps().keep(this->initIndexedAnimationInterfaceArrayP[index])));
+    
+(JavaTemps(), javaHere(JavaTemps().keep(this->initIndexedAnimationInterfaceArrayP[index]))->setFrame(JavaTemps().keep(javaHere(this->frameUtil)->getFrameForAngle(javaNumberCast<int16_t>(0), 1))));
     
 }
 
-gdObject->angleP= this->gdObject->angleP;
+(JavaTemps(), javaHere(gdObject)->angleP= javaFresh(javaHere(this->gdObject)->angleP));
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->setAnimationArray(values...)) { if (auto* widget = dynamic_cast<GDRotationBehavior*>(receiver)) return widget->GDRotationBehavior::setAnimationArray(values...); return receiver->setAnimationArray(values...); }(this->dimensionalBehavior->getAnimationBehavior(), this->initIndexedAnimationInterfaceArrayP));;
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->dimensionalBehavior)->getAnimationBehavior()))->setAnimationArray(javaRaw(this->initIndexedAnimationInterfaceArrayP)));
     
-this->setIndexedAnimationInterfaceArray(this->initIndexedAnimationInterfaceArrayP);
+(JavaTemps(), this->setIndexedAnimationInterfaceArray(javaRaw(this->initIndexedAnimationInterfaceArrayP)));
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->reset(values...)) { if (auto* widget = dynamic_cast<GDThreedBehavior*>(receiver)) return widget->GDThreedBehavior::reset(values...); return receiver->reset(values...); }(this->dimensionalBehavior, this, gdObject));;
+(JavaTemps(), javaHere(this->dimensionalBehavior)->reset(this, gdObject));
     
 this->gdObject= gdObject;
     
-this->initPositionXYZ(this->gdObject->xP, this->gdObject->yP, this->gdObject->zOrder);
+this->animationPaused= false;
     
-this->initPosition();
+this->projectWidth= false;
     
-this->setDestroyed(false);
+this->recolorizer= GDRecolorizer::EMPTY;
+    
+this->mirrored= false;
+    
+this->emitters= GDGameLayer::NO_EMITTERS;
+    
+(JavaTemps(), this->initPositionXYZ(JavaTemps().keep(javaHere(this->gdObject)->xP), JavaTemps().keep(javaHere(this->gdObject)->yP), JavaTemps().keep(javaHere(this->gdObject)->zOrder)));
+    
+(JavaTemps(), this->initPosition());
+    
+(JavaTemps(), this->setDestroyed(false));
     
 }
 
@@ -599,10 +1428,10 @@ this->setDestroyed(false);
             
     auto GDGameLayer::set(GL* gl) -> void{
 
-    int32_t size = static_cast<int32_t>(this->initIndexedAnimationInterfaceArrayP.size());;
+    int32_t size = (JavaTemps(), this->initIndexedAnimationInterfaceArrayP.javaLength());;
     
 
-    OpenGLSurfaceChangedInterface* openGLSurfaceChangedInterface;;
+    JavaVar<OpenGLSurfaceChangedInterface*> openGLSurfaceChangedInterface;;
     
 
 
@@ -611,9 +1440,9 @@ this->setDestroyed(false);
                         for (
     int32_t index = 0;index < size; index++)
         {
-openGLSurfaceChangedInterface= dynamic_cast<OpenGLSurfaceChangedInterface*>(this->initIndexedAnimationInterfaceArrayP[index]);
+(JavaTemps(), openGLSurfaceChangedInterface= javaFresh(javaCast<OpenGLSurfaceChangedInterface*>(JavaTemps().keep(this->initIndexedAnimationInterfaceArrayP[index]))));
     
-openGLSurfaceChangedInterface->set(gl);
+(JavaTemps(), openGLSurfaceChangedInterface->set(gl));
     
 }
 
@@ -632,12 +1461,12 @@ openGLSurfaceChangedInterface->set(gl);
 
 
     auto GDGameLayer::setRotation(int16_t angleAdjustment) -> void{
-([](auto* receiver, auto&&... values) -> decltype(receiver->setRotation(values...)) { if (auto* widget = dynamic_cast<GDRotationBehavior*>(receiver)) return widget->GDRotationBehavior::setRotation(values...); return receiver->setRotation(values...); }(this->dimensionalBehavior->getAnimationBehavior(), this, angleAdjustment));;
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->dimensionalBehavior)->getAnimationBehavior()))->setRotation(this, angleAdjustment));
     
 }
 
 
-    auto GDGameLayer::getInitIndexedAnimationInterfaceArray() -> std::vector<IndexedAnimation*>&{
+    auto GDGameLayer::getInitIndexedAnimationInterfaceArray() -> JavaArray<IndexedAnimation*>{
 
 
 
@@ -648,13 +1477,13 @@ openGLSurfaceChangedInterface->set(gl);
 }
 
 
-    auto GDGameLayer::setIndexedAnimationInterfaceArray(std::vector<IndexedAnimation*> animationInterface) -> void{
+    auto GDGameLayer::setIndexedAnimationInterfaceArray(JavaArray<IndexedAnimation*> animationInterface) -> void{
 this->indexedAnimationInterfaceArrayP= animationInterface;
     
 }
 
 
-    auto GDGameLayer::getIndexedAnimationInterfaceArray() -> std::vector<IndexedAnimation*>&{
+    auto GDGameLayer::getIndexedAnimationInterfaceArray() -> JavaArray<IndexedAnimation*>{
 
 
 
@@ -672,7 +1501,7 @@ this->indexedAnimationInterfaceArrayP= animationInterface;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->indexedAnimationInterfaceArrayP[this->gdObject->animation];
+                        return JavaTemps().keep(this->indexedAnimationInterfaceArrayP[javaHere(this->gdObject)->animation]);
 }
 
 
@@ -690,7 +1519,7 @@ this->indexedAnimationInterfaceArrayP= animationInterface;
                 //@Throws(Exception.constructor)
             
     auto GDGameLayer::damage(int32_t damage, int32_t damageType) -> void{
-this->combatBaseBehaviorP->getDamageableBaseBehavior()->damage(damage, damageType);
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->combatBaseBehaviorP)->getDamageableBaseBehavior()))->damage(damage, damageType));
     
 }
 
@@ -704,7 +1533,7 @@ this->combatBaseBehaviorP->getDamageableBaseBehavior()->damage(damage, damageTyp
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->combatBaseBehaviorP->getDamageableBaseBehavior()->getDamage(damageType);;
+                        return JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(this->combatBaseBehaviorP)->getDamageableBaseBehavior()))->getDamage(damageType));;
 }
 
 
@@ -717,43 +1546,43 @@ this->combatBaseBehaviorP->getDamageableBaseBehavior()->damage(damage, damageTyp
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return ([](auto* receiver, auto&&... values) -> decltype(receiver->isDestroyed(values...)) { if (auto* widget = dynamic_cast<DestroyableSimpleBehavior*>(receiver)) return widget->DestroyableSimpleBehavior::isDestroyed(values...); return receiver->isDestroyed(values...); }(this->combatBaseBehaviorP->getDestroyableBaseBehavior()));;
+                        return JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(this->combatBaseBehaviorP)->getDestroyableBaseBehavior()))->isDestroyed());;
 }
 
 
                 //@Throws(Exception.constructor)
             
     auto GDGameLayer::setDestroyed(bool destroyed) -> void{
-this->gameLayerList->remove(this);
+(JavaTemps(), javaHere(this->gameLayerList)->remove(this));
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->add(values...)) { if (auto* widget = dynamic_cast<ImmutableBasicArrayList*>(receiver)) return widget->ImmutableBasicArrayList::add(values...); return receiver->add(values...); }(this->gameLayerDestroyedList, this));;
+(JavaTemps(), javaHere(this->gameLayerDestroyedList)->add(this));
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->setDestroyed(values...)) { if (auto* widget = dynamic_cast<GDDestroyableSimpleBehavior*>(receiver)) return widget->GDDestroyableSimpleBehavior::setDestroyed(values...); if (auto* widget = dynamic_cast<DestroyableSimpleBehavior*>(receiver)) return widget->DestroyableSimpleBehavior::setDestroyed(values...); return receiver->setDestroyed(values...); }(this->combatBaseBehaviorP->getDestroyableBaseBehavior(), destroyed));;
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->combatBaseBehaviorP)->getDestroyableBaseBehavior()))->setDestroyed(destroyed));
     
 }
 
 
     auto GDGameLayer::move() -> void{
 
-    int64_t velocityX = this->velocityInterface->getVelocityXBasicDecimalP()->getUnscaled();;
+    int64_t velocityX = (JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->velocityInterface)->getVelocityXBasicDecimalP()))->getUnscaled());;
     
 
-    int64_t velocityY = this->velocityInterface->getVelocityYBasicDecimalP()->getUnscaled();;
+    int64_t velocityY = (JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->velocityInterface)->getVelocityYBasicDecimalP()))->getUnscaled());;
     
 this->realX= this->realX +velocityX;
     
 this->realY= this->realY +velocityY;
     
 
-    int32_t scaleFactorValue = this->scaleFactorFactory->DEFAULT_SCALE_VALUE;;
+    int32_t scaleFactorValue = (JavaTemps(), javaHere(this->scaleFactorFactory)->DEFAULT_SCALE_VALUE);;
     
 
-    int32_t x = static_cast<int32_t>((this->realX /scaleFactorValue));;
+    int32_t x = (JavaTemps(), javaNumberCast<int32_t>(JavaTemps().keep((this->realX /javaDivisor(scaleFactorValue)))));;
     
 
-    int32_t y = static_cast<int32_t>((this->realY /scaleFactorValue));;
+    int32_t y = (JavaTemps(), javaNumberCast<int32_t>(JavaTemps().keep((this->realY /javaDivisor(scaleFactorValue)))));;
     
-MultiPlayerGameLayer::setPosition(x, y, this->z);
+(JavaTemps(), MultiPlayerGameLayer::setPosition(x, y, javaRaw(this->z)));
     
 }
 
@@ -765,7 +1594,7 @@ MultiPlayerGameLayer::setPosition(x, y, this->z);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return static_cast<int32_t>((this->velocityInterface->getVelocityXBasicDecimalP()->getScaled() /this->SCALE_FACTOR));
+                        return JavaTemps().keep(javaNumberCast<int32_t>(JavaTemps().keep((javaHere(JavaTemps().keep(javaHere(this->velocityInterface)->getVelocityXBasicDecimalP()))->getScaled() /javaDivisor(javaRaw(this->SCALE_FACTOR))))));
 }
 
 
@@ -776,15 +1605,15 @@ MultiPlayerGameLayer::setPosition(x, y, this->z);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return static_cast<int32_t>((this->velocityInterface->getVelocityYBasicDecimalP()->getScaled() /this->SCALE_FACTOR));
+                        return JavaTemps().keep(javaNumberCast<int32_t>(JavaTemps().keep((javaHere(JavaTemps().keep(javaHere(this->velocityInterface)->getVelocityYBasicDecimalP()))->getScaled() /javaDivisor(javaRaw(this->SCALE_FACTOR))))));
 }
 
 
     auto GDGameLayer::setPosition(int32_t x, int32_t y, int32_t z) -> void{
-MultiPlayerGameLayer::setPosition(x, y, z);
+(JavaTemps(), MultiPlayerGameLayer::setPosition(x, y, z));
     
 
-    int32_t scaleFactorValue = ScaleFactorFactory::getInstance()->DEFAULT_SCALE_VALUE;;
+    int32_t scaleFactorValue = (JavaTemps(), javaHere(JavaTemps().keep(ScaleFactorFactory::getInstance()))->DEFAULT_SCALE_VALUE);;
     
 this->realX= x *scaleFactorValue;
     
@@ -793,9 +1622,15 @@ this->realY= y *scaleFactorValue;
 }
 
 
+    auto GDGameLayer::AddForceUsingPolarCoordinates(double angle, double length, double clearing) -> void{
+(JavaTemps(), this->AddForceUsingPolarCoordinates(static_cast<float>(angle), static_cast<float>(length), static_cast<float>(clearing)));
+    
+}
+
+
     auto GDGameLayer::AddForceUsingPolarCoordinates(float angle, float length, float clearing) -> void{
 
-    int16_t adjustedAngle = static_cast<int16_t>(angle);;
+    int16_t adjustedAngle = javaNumberCast<int16_t>(angle);;
     
 
         while(adjustedAngle > 359)
@@ -811,9 +1646,9 @@ adjustedAngle += 360;
     
 }
 
-this->gdObject->forceAngle= static_cast<int32_t>(adjustedAngle);
+(JavaTemps(), javaHere(this->gdObject)->forceAngle= javaNumberCast<int32_t>(adjustedAngle));
     
-this->velocityInterface->setVelocityi(length *this->SCALE_FACTOR2, static_cast<int32_t>(adjustedAngle), int32_t(0));
+(JavaTemps(), javaHere(this->velocityInterface)->setVelocityi(javaNumberCast<int64_t>(length) *this->SCALE_FACTOR2, javaNumberCast<int32_t>(adjustedAngle), int32_t(0)));
     
 
                         if(clearing == 1)
@@ -823,7 +1658,7 @@ this->velocityInterface->setVelocityi(length *this->SCALE_FACTOR2, static_cast<i
                         if(this->processor == this->moveProcessor)
                         
                                     {
-                                    this->processor= javaConstructInner([&]() { return new MoveAndUpdateProcessor(this); }, this);
+                                    (JavaTemps(), this->processor= javaFresh(javaConstructInner([&]() { return JavaNew<MoveAndUpdateProcessor>(this).get(); }, this)));
     
 
                                     }
@@ -834,30 +1669,151 @@ this->velocityInterface->setVelocityi(length *this->SCALE_FACTOR2, static_cast<i
 }
 
 
+    auto GDGameLayer::linearVelocityAngle() -> int32_t{
+
+    int64_t vx = (JavaTemps(), javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(this->getVelocityProperties()))->getVelocityXBasicDecimalP()))->getUnscaled());;
+    
+
+    int64_t vy = (JavaTemps(), javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(this->getVelocityProperties()))->getVelocityYBasicDecimalP()))->getUnscaled());;
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(javaNumberCast<int32_t>(JavaTemps().keep(Math::round(JavaTemps().keep(Math::toDegrees(JavaTemps().keep(Math::atan2(vy, vx))))))));
+}
+
+
     auto GDGameLayer::StopForce() -> void{
-this->velocityInterface->setVelocityi(int32_t(0), int32_t(0), int32_t(0));
+(JavaTemps(), javaHere(this->velocityInterface)->setVelocityi(int32_t(0), int32_t(0), int32_t(0)));
+    
+}
+
+
+    auto GDGameLayer::AddForce(double x, double y) -> void{
+(JavaTemps(), this->AddForce(JavaTemps().keep(javaNumberCast<int32_t>(JavaTemps().keep(Math::round(x)))), JavaTemps().keep(javaNumberCast<int32_t>(JavaTemps().keep(Math::round(y))))));
     
 }
 
 
     auto GDGameLayer::AddForce(int32_t x, int32_t y) -> void{
-this->velocityInterface->getVelocityXBasicDecimalP()->setint(x *this->SCALE_FACTOR2);
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->velocityInterface)->getVelocityXBasicDecimalP()))->setint(x *this->SCALE_FACTOR2));
     
-this->velocityInterface->getVelocityYBasicDecimalP()->setint(y *this->SCALE_FACTOR2);
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->velocityInterface)->getVelocityYBasicDecimalP()))->setint(y *this->SCALE_FACTOR2));
     
 }
 
 
+    auto GDGameLayer::rememberPlacement() -> void{
+(JavaTemps(), this->placementX= javaFresh(javaHere(this->gdObject)->xP));
+    
+(JavaTemps(), this->placementY= javaFresh(javaHere(this->gdObject)->yP));
+    
+this->hasPlacement= true;
+    
+}
+
+
+    auto GDGameLayer::restorePlacement() -> void{
+
+                        if(this->titleMenu != GDTitleMenu::EMPTY)
+                        
+                                    {
+                                    (JavaTemps(), javaHere(this->titleMenu)->reset(this));
+    
+
+                                    }
+                                
+
+                        if(this->upgradePicker != GDUpgradePicker::EMPTY)
+                        
+                                    {
+                                    (JavaTemps(), javaHere(this->upgradePicker)->reset());
+    
+
+                                    }
+                                
+
+                        if(this->characterSelector != GDCharacterSelector::EMPTY)
+                        
+                                    {
+                                    (JavaTemps(), javaHere(this->characterSelector)->reset());
+    
+
+                                    }
+                                
+
+                        if(this->gameOverDialog != GDGameOverDialog::EMPTY)
+                        
+                                    {
+                                    (JavaTemps(), javaHere(this->gameOverDialog)->reset());
+    
+
+                                    }
+                                
+
+                        if(this->dialogueBox != GDDialogueBox::EMPTY)
+                        
+                                    {
+                                    (JavaTemps(), javaHere(this->dialogueBox)->reset());
+    
+
+                                    }
+                                
+this->transition= GDFlashTransition::NONE;
+    
+this->textEntryActive= false;
+    
+this->textEntryValue= "";
+    
+
+                        if(this->dialog != GDSettingsDialog::EMPTY)
+                        
+                                    {
+                                    (JavaTemps(), javaHere(this->dialog)->reset(this));
+    
+
+                                    }
+                                
+
+                        if(this->shop != GDShopDialog::EMPTY)
+                        
+                                    {
+                                    (JavaTemps(), javaHere(this->shop)->reset(this));
+    
+
+                                    }
+                                
+this->floatingLabel= "";
+    
+
+                        if(this->hasPlacement)
+                        
+                                    {
+                                    (JavaTemps(), javaHere(this->gdObject)->setX(javaRaw(this->placementX)));
+    
+(JavaTemps(), javaHere(this->gdObject)->setY(javaRaw(this->placementY)));
+    
+(JavaTemps(), this->updatePosition());
+    
+
+                                    }
+                                
+}
+
+
     auto GDGameLayer::updatePosition() -> void{
-this->setPosition(this->gdObject->xP, this->gdObject->yP, this->gdObject->zOrder);
+(JavaTemps(), this->setPosition(JavaTemps().keep(javaHere(this->gdObject)->xP), JavaTemps().keep(javaHere(this->gdObject)->yP), JavaTemps().keep(javaHere(this->gdObject)->zOrder)));
     
 }
 
 
     auto GDGameLayer::updateSize() -> void{
-this->setWidth(this->gdObject->width);
+(JavaTemps(), this->setWidth(JavaTemps().keep(javaHere(this->gdObject)->width)));
     
-this->setHeight(this->gdObject->height);
+(JavaTemps(), this->setHeight(JavaTemps().keep(javaHere(this->gdObject)->height)));
     
 }
 
@@ -865,20 +1821,20 @@ this->setHeight(this->gdObject->height);
                 //@Throws(Exception.constructor)
             
     auto GDGameLayer::process(int64_t timeDelta) -> void{
-this->processor->processt(timeDelta);
+(JavaTemps(), javaHere(this->processor)->processt(timeDelta));
     
 }
 
 
     auto GDGameLayer::updateGDObject(int64_t timeDelta) -> void{
-this->gdObject->setX(this->x);
+(JavaTemps(), javaHere(this->gdObject)->setX(javaRaw(this->x)));
     
-this->gdObject->setY(this->y);
+(JavaTemps(), javaHere(this->gdObject)->setY(javaRaw(this->y)));
     
-this->updateRotation(timeDelta);
+(JavaTemps(), this->updateRotation(timeDelta));
     
 
-    int32_t opacity = static_cast<int32_t>(this->gdObject->opacity);;
+    int32_t opacity = (JavaTemps(), javaNumberCast<int32_t>(JavaTemps().keep(javaHere(this->gdObject)->opacity)));;
     
 
                         if(opacity < 0)
@@ -890,7 +1846,7 @@ this->updateRotation(timeDelta);
                                     }
                                 
 
-    int32_t size = static_cast<int32_t>(this->initIndexedAnimationInterfaceArrayP.size());;
+    int32_t size = (JavaTemps(), this->initIndexedAnimationInterfaceArrayP.javaLength());;
     
 
 
@@ -899,15 +1855,15 @@ this->updateRotation(timeDelta);
                         for (
     int32_t index = 0;index < size; index++)
         {
-([](auto* receiver, auto&&... values) -> decltype(receiver->setAlpha(values...)) { if (auto* widget = dynamic_cast<ImageArrayBaseRotationAnimation*>(receiver)) return widget->ImageArrayBaseRotationAnimation::setAlpha(values...); if (auto* widget = dynamic_cast<FillAnimation*>(receiver)) return widget->FillAnimation::setAlpha(values...); if (auto* widget = dynamic_cast<VectorAnimation*>(receiver)) return widget->VectorAnimation::setAlpha(values...); return receiver->setAlpha(values...); }(this->initIndexedAnimationInterfaceArrayP[index], opacity));;
+(JavaTemps(), javaHere(JavaTemps().keep(this->initIndexedAnimationInterfaceArrayP[index]))->setAlpha(opacity));
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->process(values...)) { if (auto* widget = dynamic_cast<ScalableProcessor*>(receiver)) return widget->ScalableProcessor::process(values...); return receiver->process(values...); }(this->scalableProcessor, this, this->initIndexedAnimationInterfaceArrayP[index]));;
+(JavaTemps(), javaHere(this->scalableProcessor)->process(this, JavaTemps().keep(this->initIndexedAnimationInterfaceArrayP[index])));
     
 
-                        if(this->gdObject->basicColor != BasicColorFactory::getInstance()->NULL_COLOR)
+                        if((JavaTemps(), javaHere(this->gdObject)->basicColor != javaHere(JavaTemps().keep(BasicColorFactory::getInstance()))->NULL_COLOR))
                         
                                     {
-                                    ([](auto* receiver, auto&&... values) -> decltype(receiver->changeBasicColor(values...)) { if (auto* widget = dynamic_cast<FillAnimation*>(receiver)) return widget->FillAnimation::changeBasicColor(values...); if (auto* widget = dynamic_cast<VectorAnimation*>(receiver)) return widget->VectorAnimation::changeBasicColor(values...); return receiver->changeBasicColor(values...); }(this->initIndexedAnimationInterfaceArrayP[index], this->gdObject->basicColor));;
+                                    (JavaTemps(), javaHere(JavaTemps().keep(this->initIndexedAnimationInterfaceArrayP[index]))->changeBasicColor(JavaTemps().keep(javaHere(this->gdObject)->basicColor)));
     
 
                                     }
@@ -917,8 +1873,117 @@ this->updateRotation(timeDelta);
 }
 
 
+                //@Throws(Exception.constructor)
+            
+    auto GDGameLayer::hasAnimationEnded() -> bool{
+
+    JavaFin<IndexedAnimation*> current = (JavaTemps(), javaFresh(this->initIndexedAnimationInterfaceArrayP[javaHere(this->gdObject)->animation]));;
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(GDIndividualAnimationBehavior::hasAnimationEnded(javaRaw(current)));;
+}
+
+
+    auto GDGameLayer::resetFrameTime(IndexedAnimation* animation) -> void{
+
+                        if(
+                                        (JavaTemps(), (dynamic_cast<const IndexedAnimationBehavior*>(JavaTemps().keep(javaHere(animation)->getAnimationBehavior())) != nullptr))
+                                    )
+                        
+                                    {
+                                    
+    JavaFin<IndexedAnimationBehavior*> behavior = (JavaTemps(), javaFresh(javaCast<IndexedAnimationBehavior*>(JavaTemps().keep(javaHere(animation)->getAnimationBehavior()))));;
+    
+(JavaTemps(), behavior->elapsedTime= 0);
+    
+
+                                    }
+                                
+}
+
+
+    auto GDGameLayer::pauseAnimation() -> void{
+(JavaTemps(), this->pausedFrame= javaFresh(javaHere(JavaTemps().keep(this->getIndexedAnimationInterface()))->getFrame()));
+    
+this->animationPaused= true;
+    
+}
+
+
+    auto GDGameLayer::changeFrame(int32_t frame) -> void{
+(JavaTemps(), javaHere(JavaTemps().keep(this->getIndexedAnimationInterface()))->setFrame(frame));
+    
+this->pausedFrame= frame;
+    
+}
+
+
+    auto GDGameLayer::advanceSingleFrame(int64_t delta, int32_t duration) -> void{
+
+                        if((JavaTemps(), this->timedAnimation != javaHere(this->gdObject)->animation))
+                        
+                                    {
+                                    (JavaTemps(), this->timedAnimation= javaFresh(javaHere(this->gdObject)->animation));
+    
+this->singleFrameElapsed= 0;
+    
+
+                                    }
+                                
+this->singleFrameDuration= duration;
+    
+
+                        if(!this->animationPaused && duration >= 0 && this->singleFrameElapsed < duration)
+                        
+                                    {
+                                    (JavaTemps(), this->singleFrameElapsed += Math::round(JavaTemps().keep(delta *Math::abs(JavaTemps().keep(static_cast<double>(JavaTemps().keep(javaHere(this->gdObject)->timeScale)))))));
+    
+
+                                    }
+                                
+}
+
+
+                //@Throws(Exception.constructor)
+            
+    auto GDGameLayer::singleFrameEnded() -> bool{
+
+                        if((JavaTemps(), this->timedAnimation != javaHere(this->gdObject)->animation))
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return false;
+
+                                    }
+                                
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return this->singleFrameDuration >= 0 && this->singleFrameElapsed >= this->singleFrameDuration;
+}
+
+
     auto GDGameLayer::resetAnimation() -> void{
-([](auto* receiver, auto&&... values) -> decltype(receiver->resetAnimation(values...)) { if (auto* widget = dynamic_cast<ResetRotationAnimationBehavior*>(receiver)) return widget->ResetRotationAnimationBehavior::resetAnimation(values...); return receiver->resetAnimation(values...); }(this->resetAnimationBehavior, this->indexedAnimationInterfaceArrayP, this->gdObject->animation));;
+this->pausedFrame= 0;
+    
+this->timedAnimation=  -1;
+    
+(JavaTemps(), this->resetFrameTime(JavaTemps().keep(this->initIndexedAnimationInterfaceArrayP[javaHere(this->gdObject)->animation])));
+    
+(JavaTemps(), javaHere(this->resetAnimationBehavior)->resetAnimation(javaRaw(this->indexedAnimationInterfaceArrayP), JavaTemps().keep(javaHere(this->gdObject)->animation)));
     
 }
 
@@ -926,28 +1991,90 @@ this->updateRotation(timeDelta);
                 //@Throws(Exception.constructor)
             
     auto GDGameLayer::animate(int64_t timeDelta) -> void{
-([](auto* receiver, auto&&... values) -> decltype(receiver->reduce(values...)) { if (auto* widget = dynamic_cast<DragVelocityBehavior*>(receiver)) return widget->DragVelocityBehavior::reduce(values...); return receiver->reduce(values...); }(this->velocityBehavior, this->velocityInterface, 30, 100));;
+(JavaTemps(), javaHere(this->velocityBehavior)->reduce(javaRaw(this->velocityInterface), 30, 100));
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->animate(values...)) { if (auto* widget = dynamic_cast<GDIndividualAnimationBehavior*>(receiver)) return widget->GDIndividualAnimationBehavior::animate(values...); if (auto* widget = dynamic_cast<GDSingleAnimationBehavior*>(receiver)) return widget->GDSingleAnimationBehavior::animate(values...); return receiver->animate(values...); }(this->dimensionalBehavior->getAnimationBehavior(), this->gdObject, this->initIndexedAnimationInterfaceArrayP, timeDelta));;
+
+                        if((JavaTemps(), javaHere(this->gdObject)->video != GDVideoTimeline::EMPTY))
+                        
+                                    {
+                                    
+    JavaFin<GDVideoTimeline*> clip = (JavaTemps(), javaFresh(javaHere(this->gdObject)->video));;
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->nextFrame(values...)) { if (auto* widget = dynamic_cast<BottomToTopImageAnimation*>(receiver)) return widget->BottomToTopImageAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<LeftToRightImageAnimation*>(receiver)) return widget->LeftToRightImageAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<RightToLeftImageAnimation*>(receiver)) return widget->RightToLeftImageAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<TopToBottomImageAnimation*>(receiver)) return widget->TopToBottomImageAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<AutoCompoundRotationAnimation*>(receiver)) return widget->AutoCompoundRotationAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<CompoundRotationAnimation*>(receiver)) return widget->CompoundRotationAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<SimultaneousCompoundRotationAnimation*>(receiver)) return widget->SimultaneousCompoundRotationAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<ImageArraySpecialAnimation*>(receiver)) return widget->ImageArraySpecialAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<ImageSegmentAnimation*>(receiver)) return widget->ImageSegmentAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<TitleAnimation*>(receiver)) return widget->TitleAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<TimedVectorAnimation*>(receiver)) return widget->TimedVectorAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<VectorBaseRotationAnimation*>(receiver)) return widget->VectorBaseRotationAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<CaptionIndexedAnimation*>(receiver)) return widget->CaptionIndexedAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<CompoundIndexedAnimation*>(receiver)) return widget->CompoundIndexedAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<ScrollBarAnimation*>(receiver)) return widget->ScrollBarAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<SimultaneousCompoundIndexedAnimation*>(receiver)) return widget->SimultaneousCompoundIndexedAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<SliderAnimation*>(receiver)) return widget->SliderAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<ImageAnimation*>(receiver)) return widget->ImageAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<ImageArrayAnimation*>(receiver)) return widget->ImageArrayAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<SpriteIndexedAnimation*>(receiver)) return widget->SpriteIndexedAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<TweenedImageAnimation*>(receiver)) return widget->TweenedImageAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<SpecialAnimation*>(receiver)) return widget->SpecialAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<TextAnimation*>(receiver)) return widget->TextAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<ARectangleFilledAnimation*>(receiver)) return widget->ARectangleFilledAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<RectangleFilledAdjustedAnimation*>(receiver)) return widget->RectangleFilledAdjustedAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<VectorAnimation*>(receiver)) return widget->VectorAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<CaptionAnimation*>(receiver)) return widget->CaptionAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<CircleAnimation*>(receiver)) return widget->CircleAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<CircleFilledAnimation*>(receiver)) return widget->CircleFilledAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<LineAnimation*>(receiver)) return widget->LineAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<RectangleAdjustedAnimation*>(receiver)) return widget->RectangleAdjustedAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<RectangleAnimation*>(receiver)) return widget->RectangleAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<RectangleFilledAnimation*>(receiver)) return widget->RectangleFilledAnimation::nextFrame(values...); if (auto* widget = dynamic_cast<GDPrimitiveDrawing*>(receiver)) return widget->GDPrimitiveDrawing::nextFrame(values...); if (auto* widget = dynamic_cast<GDPrimitiveDrawingLinesOnly*>(receiver)) return widget->GDPrimitiveDrawingLinesOnly::nextFrame(values...); if (auto* widget = dynamic_cast<GDRectOnlyPrimitiveDrawing*>(receiver)) return widget->GDRectOnlyPrimitiveDrawing::nextFrame(values...); return receiver->nextFrame(values...); }(this->primitiveDrawing));;
+(JavaTemps(), clip->advance(timeDelta));
+    
+(JavaTemps(), [&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(javaRaw(this->gdObject)); return javaHere(javaOrdered1)->animation= clip->strip(); }());
+    
+(JavaTemps(), this->changeFrame(JavaTemps().keep(clip->offset())));
+    
+
+                                    }
+                                
+                             else 
+                        if(this->animationPaused)
+                        
+                                    {
+                                    
+    JavaFin<IndexedAnimation*> current = (JavaTemps(), javaFresh(this->getIndexedAnimationInterface()));;
+    
+
+                        if((JavaTemps(), current->getFrame() != this->pausedFrame && this->pausedFrame >= 0 && this->pausedFrame < current->getSize()))
+                        
+                                    {
+                                    (JavaTemps(), current->setFrame(javaRaw(this->pausedFrame)));
+    
+
+                                    }
+                                
+
+                                    }
+                                
+                        else {
+                            (JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->dimensionalBehavior)->getAnimationBehavior()))->animate(javaRaw(this->gdObject), javaRaw(this->initIndexedAnimationInterfaceArrayP), timeDelta));
+    
+
+                        }
+                            
+(JavaTemps(), javaHere(this->primitiveDrawing)->nextFrame());
     
 }
 
 
     auto GDGameLayer::updateRotation(int64_t timeDelta) -> void{
-([](auto* receiver, auto&&... values) -> decltype(receiver->updateRotation(values...)) { if (auto* widget = dynamic_cast<GDThreedBehavior*>(receiver)) return widget->GDThreedBehavior::updateRotation(values...); return receiver->updateRotation(values...); }(this->dimensionalBehavior, this, timeDelta));;
+(JavaTemps(), javaHere(this->dimensionalBehavior)->updateRotation(this, timeDelta));
+    
+}
+
+
+    auto GDGameLayer::setScaleWidth(float value) -> void{
+(JavaTemps(), javaHere(this->gdObject)->scaleX= value);
+    
+(JavaTemps(), this->projectWidth= javaFresh(javaHere(JavaTemps().keep(GDCameraProjection::getInstance()))->supportsWidthScale() && (dynamic_cast<const void*>(javaRaw(this->scalableProcessor)) == dynamic_cast<const void*>(JavaTemps().keep(ScalableBaseProcessor::getInstance())))));
+    
+
+                        if(!this->projectWidth)
+                        
+                                    {
+                                    (JavaTemps(), this->setScalable());
+    
+(JavaTemps(), this->updateGDObject(int32_t(0)));
+    
+
+                                    }
+                                
+(JavaTemps(), this->updateSize());
     
 }
 
 
     auto GDGameLayer::setScalable() -> void{
+this->projectWidth= false;
+    
 
-                        if((dynamic_cast<const void*>(this->scalableProcessor) == dynamic_cast<const void*>(ScalableBaseProcessor::getInstance())))
+                        if((JavaTemps(), (dynamic_cast<const void*>(javaRaw(this->scalableProcessor)) == dynamic_cast<const void*>(JavaTemps().keep(ScalableBaseProcessor::getInstance())))))
                         
                                     {
                                     
-    int32_t size = static_cast<int32_t>(this->initIndexedAnimationInterfaceArrayP.size());;
+    int32_t size = (JavaTemps(), this->initIndexedAnimationInterfaceArrayP.javaLength());;
     
 
 
@@ -956,14 +2083,14 @@ this->updateRotation(timeDelta);
                         for (
     int32_t index = 0;index < size; index++)
         {
-([](auto* receiver, auto&&... values) -> decltype(receiver->setMaxScale(values...)) { if (auto* widget = dynamic_cast<FillAnimation*>(receiver)) return widget->FillAnimation::setMaxScale(values...); if (auto* widget = dynamic_cast<VectorAnimation*>(receiver)) return widget->VectorAnimation::setMaxScale(values...); return receiver->setMaxScale(values...); }(this->initIndexedAnimationInterfaceArrayP[index], 5.0, 5.0));;
+(JavaTemps(), javaHere(JavaTemps().keep(this->initIndexedAnimationInterfaceArrayP[index]))->setMaxScale(5.0f, 5.0f));
     
 }
 
 
                                     }
                                 
-this->scalableProcessor= ScalableProcessor::getInstance();
+(JavaTemps(), this->scalableProcessor= javaFresh(ScalableProcessor::getInstance()));
     
 }
 
@@ -971,11 +2098,7 @@ this->scalableProcessor= ScalableProcessor::getInstance();
                 //@Throws(Exception.constructor)
             
     auto GDGameLayer::isDestination(GDGameLayer* gdGameLayer) -> bool{
-
-
-
-                            throw RuntimeException();
-                    
+throw (JavaTemps(), RuntimeException());
 }
 
 
@@ -988,35 +2111,854 @@ this->scalableProcessor= ScalableProcessor::getInstance();
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return ([](auto* receiver, auto&&... values) -> decltype(receiver->getSize(values...)) { if (auto* widget = dynamic_cast<AutoCompoundRotationAnimation*>(receiver)) return widget->AutoCompoundRotationAnimation::getSize(values...); if (auto* widget = dynamic_cast<CompoundRotationAnimation*>(receiver)) return widget->CompoundRotationAnimation::getSize(values...); if (auto* widget = dynamic_cast<SimultaneousCompoundRotationAnimation*>(receiver)) return widget->SimultaneousCompoundRotationAnimation::getSize(values...); if (auto* widget = dynamic_cast<ImageSegmentAnimation*>(receiver)) return widget->ImageSegmentAnimation::getSize(values...); if (auto* widget = dynamic_cast<HackRotationSpriteIndexedAnimation*>(receiver)) return widget->HackRotationSpriteIndexedAnimation::getSize(values...); if (auto* widget = dynamic_cast<TitleAnimation*>(receiver)) return widget->TitleAnimation::getSize(values...); if (auto* widget = dynamic_cast<VectorBaseRotationAnimation*>(receiver)) return widget->VectorBaseRotationAnimation::getSize(values...); if (auto* widget = dynamic_cast<CaptionIndexedAnimation*>(receiver)) return widget->CaptionIndexedAnimation::getSize(values...); if (auto* widget = dynamic_cast<CompoundIndexedAnimation*>(receiver)) return widget->CompoundIndexedAnimation::getSize(values...); if (auto* widget = dynamic_cast<ScrollBarAnimation*>(receiver)) return widget->ScrollBarAnimation::getSize(values...); if (auto* widget = dynamic_cast<SimultaneousCompoundIndexedAnimation*>(receiver)) return widget->SimultaneousCompoundIndexedAnimation::getSize(values...); if (auto* widget = dynamic_cast<SliderAnimation*>(receiver)) return widget->SliderAnimation::getSize(values...); if (auto* widget = dynamic_cast<ImageAnimation*>(receiver)) return widget->ImageAnimation::getSize(values...); if (auto* widget = dynamic_cast<ImageArrayAnimation*>(receiver)) return widget->ImageArrayAnimation::getSize(values...); if (auto* widget = dynamic_cast<SpriteIndexedAnimation*>(receiver)) return widget->SpriteIndexedAnimation::getSize(values...); if (auto* widget = dynamic_cast<TweenedImageAnimation*>(receiver)) return widget->TweenedImageAnimation::getSize(values...); if (auto* widget = dynamic_cast<RotationAnimation*>(receiver)) return widget->RotationAnimation::getSize(values...); if (auto* widget = dynamic_cast<VectorAnimation*>(receiver)) return widget->VectorAnimation::getSize(values...); return receiver->getSize(values...); }(this->getIndexedAnimationInterface()));;
+                        return JavaTemps().keep(javaHere(JavaTemps().keep(this->getIndexedAnimationInterface()))->getSize());;
 }
 
 
     auto GDGameLayer::paint(Graphics* graphics) -> void{
+(JavaTemps(), this->paintView(graphics, javaRaw(this->viewOriginX), javaRaw(this->viewOriginY), false));
+    
+}
+
+
+    auto GDGameLayer::paintView(Graphics* graphics, int32_t originX, int32_t originY, bool captured) -> void{
+
+                        if(this->maskSource)
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return ;
+
+                                    }
+                                
+
+    JavaFin<GDGameLayer*> source = this->spriteMask;;
+    
+
+                        if((JavaTemps(), source == this || !javaHere(source)->maskSource || javaHere(source)->assignment != this->maskAssignment))
+                        
+                                    {
+                                    (JavaTemps(), this->paintContents(graphics, originX, originY, captured));
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return ;
+
+                                    }
+                                
+
+    JavaFin<GDObject*> mask = (JavaTemps(), javaFresh(javaHere(source)->gdObject));;
+    
+
+    int32_t width = (JavaTemps(), Math::round(JavaTemps().keep(mask->width *Math::abs(JavaTemps().keep(mask->scaleX)))));;
+    
+
+    int32_t height = (JavaTemps(), Math::round(JavaTemps().keep(mask->height *Math::abs(JavaTemps().keep(mask->scaleY)))));;
+    
+
+                        if(width <= 0 || height <= 0)
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return ;
+
+                                    }
+                                
+
+    int32_t x = (JavaTemps(), javaHere(source)->getXP() -(captured
+                        ?
+                                originX
+                                :
+
+                            javaRaw(javaHere(source)->viewOriginX)) -javaNumberCast<int32_t>(JavaTemps().keep(Math::round(JavaTemps().keep(width *mask->maskAnchorX)))));;
+    
+
+    int32_t y = (JavaTemps(), javaHere(source)->getYP() -(captured
+                        ?
+                                originY
+                                :
+
+                            javaRaw(javaHere(source)->viewOriginY)) -javaNumberCast<int32_t>(JavaTemps().keep(Math::round(JavaTemps().keep(height *mask->maskAnchorY)))));;
+    
+
+    int32_t clipX = (JavaTemps(), javaHere(graphics)->getClipX());;
+    
+
+    int32_t clipY = (JavaTemps(), javaHere(graphics)->getClipY());;
+    
+
+    int32_t clipWidth = (JavaTemps(), javaHere(graphics)->getClipWidth());;
+    
+
+    int32_t clipHeight = (JavaTemps(), javaHere(graphics)->getClipHeight());;
+    
+
+    JavaFin<GDCameraProjection*> projection = (JavaTemps(), javaFresh(GDCameraProjection::getInstance()));;
+    
+
+    int32_t saved = (JavaTemps(), projection->clipViewport(graphics, x, y, width, height));;
+    
+
+        {
+        
+        auto finallyFunction_N95696 = [&]() {
+            (JavaTemps(), projection->restoreViewport(graphics, saved, clipX, clipY, clipWidth, clipHeight));
+    
+
+        };
+        
+        struct FinallyGuard_N95696 { decltype(finallyFunction_N95696)& function; bool active; ~FinallyGuard_N95696() noexcept(false) { if (active) function(); } } finallyGuard_N95696{finallyFunction_N95696, true};
+        try {
+        
+        {
+            (JavaTemps(), this->paintContents(graphics, originX, originY, captured));
+    
+
+        }
+
+        } catch (...) {
+            finallyGuard_N95696.active = false;
+            (JavaTemps(), finallyFunction_N95696());
+            throw;
+        }
+        }
+
+}
+
+
+    auto GDGameLayer::paintContents(Graphics* graphics, int32_t originX, int32_t originY, bool captured) -> void{
+
+                        if(!this->sceneLayerVisible)
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return ;
+
+                                    }
+                                
+
+                        if((JavaTemps(), this->transition.javaLength() != 0))
+                        
+                                    {
+                                    (JavaTemps(), javaHere(JavaTemps().keep(this->transition[0]))->paint(graphics));
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return ;
+
+                                    }
+                                
+
+                        if(this->lightMap != GDLightMap::NONE)
+                        
+                                    {
+                                    (JavaTemps(), javaHere(this->lightMap)->paint(graphics));
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return ;
+
+                                    }
+                                
+
+                        if(this->chatBubble != GDChatBubble::NONE)
+                        
+                                    {
+                                    (JavaTemps(), javaHere(this->chatBubble)->paint(graphics, this));
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return ;
+
+                                    }
+                                
 
         try {
-            MultiPlayerGameLayer::paintFirst(graphics);
+            (JavaTemps(), MultiPlayerGameLayer::paintFirst(graphics));
     
 
-    ViewPositionBase* viewPosition = this->getViewPosition();;
+    JavaFin<ViewPositionBase*> viewPosition = (JavaTemps(), javaFresh(this->getViewPosition()));;
     
 
-    int32_t x = ([](auto* receiver, auto&&... values) -> decltype(receiver->getX(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getX(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getX(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getX(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getX(values...); return receiver->getX(values...); }(viewPosition));;
+    int32_t x = (JavaTemps(), javaHere(viewPosition)->getX() -originX);;
     
 
-    int32_t y = ([](auto* receiver, auto&&... values) -> decltype(receiver->getY(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getY(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getY(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getY(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getY(values...); return receiver->getY(values...); }(viewPosition));;
+    int32_t y = (JavaTemps(), javaHere(viewPosition)->getY() -originY);;
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->paintXY(values...)) { if (auto* widget = dynamic_cast<AdjustedLeftToRightImageAnimation*>(receiver)) return widget->AdjustedLeftToRightImageAnimation::paintXY(values...); if (auto* widget = dynamic_cast<AdjustedRightToLeftImageAnimation*>(receiver)) return widget->AdjustedRightToLeftImageAnimation::paintXY(values...); if (auto* widget = dynamic_cast<AllBinaryAdjustedSpriteRotationAnimation*>(receiver)) return widget->AllBinaryAdjustedSpriteRotationAnimation::paintXY(values...); if (auto* widget = dynamic_cast<AdjustedImageBaseRotationAnimation*>(receiver)) return widget->AdjustedImageBaseRotationAnimation::paintXY(values...); if (auto* widget = dynamic_cast<BottomToTopImageAnimation*>(receiver)) return widget->BottomToTopImageAnimation::paintXY(values...); if (auto* widget = dynamic_cast<LeftToRightImageAnimation*>(receiver)) return widget->LeftToRightImageAnimation::paintXY(values...); if (auto* widget = dynamic_cast<RightToLeftImageAnimation*>(receiver)) return widget->RightToLeftImageAnimation::paintXY(values...); if (auto* widget = dynamic_cast<TopToBottomImageAnimation*>(receiver)) return widget->TopToBottomImageAnimation::paintXY(values...); if (auto* widget = dynamic_cast<NullRotationAnimation2*>(receiver)) return widget->NullRotationAnimation2::paintXY(values...); if (auto* widget = dynamic_cast<AdjustCustomTextAnimation*>(receiver)) return widget->AdjustCustomTextAnimation::paintXY(values...); if (auto* widget = dynamic_cast<AdjustedVectorAnimation*>(receiver)) return widget->AdjustedVectorAnimation::paintXY(values...); if (auto* widget = dynamic_cast<ColorLessVectorAnimation*>(receiver)) return widget->ColorLessVectorAnimation::paintXY(values...); if (auto* widget = dynamic_cast<AutoCompoundRotationAnimation*>(receiver)) return widget->AutoCompoundRotationAnimation::paintXY(values...); if (auto* widget = dynamic_cast<CompoundRotationAnimation*>(receiver)) return widget->CompoundRotationAnimation::paintXY(values...); if (auto* widget = dynamic_cast<SimultaneousCompoundRotationAnimation*>(receiver)) return widget->SimultaneousCompoundRotationAnimation::paintXY(values...); if (auto* widget = dynamic_cast<AdjustedImageAnimation*>(receiver)) return widget->AdjustedImageAnimation::paintXY(values...); if (auto* widget = dynamic_cast<AdjustedImageArrayAnimation*>(receiver)) return widget->AdjustedImageArrayAnimation::paintXY(values...); if (auto* widget = dynamic_cast<ImageArrayBaseRotationAnimation*>(receiver)) return widget->ImageArrayBaseRotationAnimation::paintXY(values...); if (auto* widget = dynamic_cast<ImageArraySpecialAnimation*>(receiver)) return widget->ImageArraySpecialAnimation::paintXY(values...); if (auto* widget = dynamic_cast<ImageBaseRotationAnimation*>(receiver)) return widget->ImageBaseRotationAnimation::paintXY(values...); if (auto* widget = dynamic_cast<ImageSegmentAnimation*>(receiver)) return widget->ImageSegmentAnimation::paintXY(values...); if (auto* widget = dynamic_cast<AdjustedSpriteIndexedAnimation*>(receiver)) return widget->AdjustedSpriteIndexedAnimation::paintXY(values...); if (auto* widget = dynamic_cast<HackRotationSpriteIndexedAnimation*>(receiver)) return widget->HackRotationSpriteIndexedAnimation::paintXY(values...); if (auto* widget = dynamic_cast<NullIndexedAnimationInner*>(receiver)) return widget->NullIndexedAnimationInner::paintXY(values...); if (auto* widget = dynamic_cast<TitleAnimation*>(receiver)) return widget->TitleAnimation::paintXY(values...); if (auto* widget = dynamic_cast<CustomTextAnimation*>(receiver)) return widget->CustomTextAnimation::paintXY(values...); if (auto* widget = dynamic_cast<VectorBaseRotationAnimation*>(receiver)) return widget->VectorBaseRotationAnimation::paintXY(values...); if (auto* widget = dynamic_cast<CaptionIndexedAnimation*>(receiver)) return widget->CaptionIndexedAnimation::paintXY(values...); if (auto* widget = dynamic_cast<CompoundIndexedAnimation*>(receiver)) return widget->CompoundIndexedAnimation::paintXY(values...); if (auto* widget = dynamic_cast<ScrollBarAnimation*>(receiver)) return widget->ScrollBarAnimation::paintXY(values...); if (auto* widget = dynamic_cast<SimultaneousCompoundIndexedAnimation*>(receiver)) return widget->SimultaneousCompoundIndexedAnimation::paintXY(values...); if (auto* widget = dynamic_cast<SliderAnimation*>(receiver)) return widget->SliderAnimation::paintXY(values...); if (auto* widget = dynamic_cast<ImageAnimation*>(receiver)) return widget->ImageAnimation::paintXY(values...); if (auto* widget = dynamic_cast<ImageArrayAnimation*>(receiver)) return widget->ImageArrayAnimation::paintXY(values...); if (auto* widget = dynamic_cast<SpriteIndexedAnimation*>(receiver)) return widget->SpriteIndexedAnimation::paintXY(values...); if (auto* widget = dynamic_cast<TweenedImageAnimation*>(receiver)) return widget->TweenedImageAnimation::paintXY(values...); if (auto* widget = dynamic_cast<CustomTextBoxIndexedAnimation*>(receiver)) return widget->CustomTextBoxIndexedAnimation::paintXY(values...); if (auto* widget = dynamic_cast<TextAnimation*>(receiver)) return widget->TextAnimation::paintXY(values...); if (auto* widget = dynamic_cast<VectorAnimation*>(receiver)) return widget->VectorAnimation::paintXY(values...); return receiver->paintXY(values...); }(this->indexedAnimationInterfaceArrayP[this->gdObject->animation], graphics, x, y));;
+
+                        if(this->strokeSurface != GDStrokeSurface::EMPTY)
+                        
+                                    {
+                                    (JavaTemps(), javaHere(this->strokeSurface)->paint(graphics, x, y));
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->paintXY(values...)) { if (auto* widget = dynamic_cast<AdjustedLeftToRightImageAnimation*>(receiver)) return widget->AdjustedLeftToRightImageAnimation::paintXY(values...); if (auto* widget = dynamic_cast<AdjustedRightToLeftImageAnimation*>(receiver)) return widget->AdjustedRightToLeftImageAnimation::paintXY(values...); if (auto* widget = dynamic_cast<AllBinaryAdjustedSpriteRotationAnimation*>(receiver)) return widget->AllBinaryAdjustedSpriteRotationAnimation::paintXY(values...); if (auto* widget = dynamic_cast<AdjustedImageBaseRotationAnimation*>(receiver)) return widget->AdjustedImageBaseRotationAnimation::paintXY(values...); if (auto* widget = dynamic_cast<BottomToTopImageAnimation*>(receiver)) return widget->BottomToTopImageAnimation::paintXY(values...); if (auto* widget = dynamic_cast<LeftToRightImageAnimation*>(receiver)) return widget->LeftToRightImageAnimation::paintXY(values...); if (auto* widget = dynamic_cast<RightToLeftImageAnimation*>(receiver)) return widget->RightToLeftImageAnimation::paintXY(values...); if (auto* widget = dynamic_cast<TopToBottomImageAnimation*>(receiver)) return widget->TopToBottomImageAnimation::paintXY(values...); if (auto* widget = dynamic_cast<NullRotationAnimation2*>(receiver)) return widget->NullRotationAnimation2::paintXY(values...); if (auto* widget = dynamic_cast<AdjustCustomTextAnimation*>(receiver)) return widget->AdjustCustomTextAnimation::paintXY(values...); if (auto* widget = dynamic_cast<AdjustedVectorAnimation*>(receiver)) return widget->AdjustedVectorAnimation::paintXY(values...); if (auto* widget = dynamic_cast<ColorLessVectorAnimation*>(receiver)) return widget->ColorLessVectorAnimation::paintXY(values...); if (auto* widget = dynamic_cast<AutoCompoundRotationAnimation*>(receiver)) return widget->AutoCompoundRotationAnimation::paintXY(values...); if (auto* widget = dynamic_cast<CompoundRotationAnimation*>(receiver)) return widget->CompoundRotationAnimation::paintXY(values...); if (auto* widget = dynamic_cast<SimultaneousCompoundRotationAnimation*>(receiver)) return widget->SimultaneousCompoundRotationAnimation::paintXY(values...); if (auto* widget = dynamic_cast<AdjustedImageAnimation*>(receiver)) return widget->AdjustedImageAnimation::paintXY(values...); if (auto* widget = dynamic_cast<AdjustedImageArrayAnimation*>(receiver)) return widget->AdjustedImageArrayAnimation::paintXY(values...); if (auto* widget = dynamic_cast<ImageArrayBaseRotationAnimation*>(receiver)) return widget->ImageArrayBaseRotationAnimation::paintXY(values...); if (auto* widget = dynamic_cast<ImageArraySpecialAnimation*>(receiver)) return widget->ImageArraySpecialAnimation::paintXY(values...); if (auto* widget = dynamic_cast<ImageBaseRotationAnimation*>(receiver)) return widget->ImageBaseRotationAnimation::paintXY(values...); if (auto* widget = dynamic_cast<ImageSegmentAnimation*>(receiver)) return widget->ImageSegmentAnimation::paintXY(values...); if (auto* widget = dynamic_cast<AdjustedSpriteIndexedAnimation*>(receiver)) return widget->AdjustedSpriteIndexedAnimation::paintXY(values...); if (auto* widget = dynamic_cast<HackRotationSpriteIndexedAnimation*>(receiver)) return widget->HackRotationSpriteIndexedAnimation::paintXY(values...); if (auto* widget = dynamic_cast<NullIndexedAnimationInner*>(receiver)) return widget->NullIndexedAnimationInner::paintXY(values...); if (auto* widget = dynamic_cast<TitleAnimation*>(receiver)) return widget->TitleAnimation::paintXY(values...); if (auto* widget = dynamic_cast<CustomTextAnimation*>(receiver)) return widget->CustomTextAnimation::paintXY(values...); if (auto* widget = dynamic_cast<VectorBaseRotationAnimation*>(receiver)) return widget->VectorBaseRotationAnimation::paintXY(values...); if (auto* widget = dynamic_cast<CaptionAnimationHelper*>(receiver)) return widget->CaptionAnimationHelper::paintXY(values...); if (auto* widget = dynamic_cast<CaptionIndexedAnimation*>(receiver)) return widget->CaptionIndexedAnimation::paintXY(values...); if (auto* widget = dynamic_cast<CompoundIndexedAnimation*>(receiver)) return widget->CompoundIndexedAnimation::paintXY(values...); if (auto* widget = dynamic_cast<ScrollBarAnimation*>(receiver)) return widget->ScrollBarAnimation::paintXY(values...); if (auto* widget = dynamic_cast<SimultaneousCompoundIndexedAnimation*>(receiver)) return widget->SimultaneousCompoundIndexedAnimation::paintXY(values...); if (auto* widget = dynamic_cast<SliderAnimation*>(receiver)) return widget->SliderAnimation::paintXY(values...); if (auto* widget = dynamic_cast<ImageAnimation*>(receiver)) return widget->ImageAnimation::paintXY(values...); if (auto* widget = dynamic_cast<ImageArrayAnimation*>(receiver)) return widget->ImageArrayAnimation::paintXY(values...); if (auto* widget = dynamic_cast<SpriteIndexedAnimation*>(receiver)) return widget->SpriteIndexedAnimation::paintXY(values...); if (auto* widget = dynamic_cast<TweenedImageAnimation*>(receiver)) return widget->TweenedImageAnimation::paintXY(values...); if (auto* widget = dynamic_cast<CustomTextBoxIndexedAnimation*>(receiver)) return widget->CustomTextBoxIndexedAnimation::paintXY(values...); if (auto* widget = dynamic_cast<TextAnimation*>(receiver)) return widget->TextAnimation::paintXY(values...); if (auto* widget = dynamic_cast<AdjustedCircleAnimation*>(receiver)) return widget->AdjustedCircleAnimation::paintXY(values...); if (auto* widget = dynamic_cast<ARectangleFilledAnimation*>(receiver)) return widget->ARectangleFilledAnimation::paintXY(values...); if (auto* widget = dynamic_cast<RectangleFilledAdjustedAnimation*>(receiver)) return widget->RectangleFilledAdjustedAnimation::paintXY(values...); if (auto* widget = dynamic_cast<VectorAnimation*>(receiver)) return widget->VectorAnimation::paintXY(values...); if (auto* widget = dynamic_cast<HealthBarTwodAnimation*>(receiver)) return widget->HealthBarTwodAnimation::paintXY(values...); if (auto* widget = dynamic_cast<CaptionAnimation*>(receiver)) return widget->CaptionAnimation::paintXY(values...); if (auto* widget = dynamic_cast<CaptionAnimationHelperBase*>(receiver)) return widget->CaptionAnimationHelperBase::paintXY(values...); if (auto* widget = dynamic_cast<CircleAnimation*>(receiver)) return widget->CircleAnimation::paintXY(values...); if (auto* widget = dynamic_cast<CircleFilledAnimation*>(receiver)) return widget->CircleFilledAnimation::paintXY(values...); if (auto* widget = dynamic_cast<LineAnimation*>(receiver)) return widget->LineAnimation::paintXY(values...); if (auto* widget = dynamic_cast<RectangleAdjustedAnimation*>(receiver)) return widget->RectangleAdjustedAnimation::paintXY(values...); if (auto* widget = dynamic_cast<RectangleAnimation*>(receiver)) return widget->RectangleAnimation::paintXY(values...); if (auto* widget = dynamic_cast<RectangleFilledAnimation*>(receiver)) return widget->RectangleFilledAnimation::paintXY(values...); if (auto* widget = dynamic_cast<GDPrimitiveDrawing*>(receiver)) return widget->GDPrimitiveDrawing::paintXY(values...); if (auto* widget = dynamic_cast<GDPrimitiveDrawingLinesOnly*>(receiver)) return widget->GDPrimitiveDrawingLinesOnly::paintXY(values...); if (auto* widget = dynamic_cast<GDRectOnlyPrimitiveDrawing*>(receiver)) return widget->GDRectOnlyPrimitiveDrawing::paintXY(values...); return receiver->paintXY(values...); }(this->primitiveDrawing, graphics, x, y));;
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return ;
+
+                                    }
+                                
+
+                        if((JavaTemps(), !captured && this->renderView != GDRenderView::EMPTY && javaHere(this->renderView)->paint(graphics, x, y, JavaTemps().keep(javaHere(this->gdObject)->width), JavaTemps().keep(javaHere(this->gdObject)->height))))
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return ;
+
+                                    }
+                                
+
+    double zoom = (JavaTemps(), captured
+                        ?
+                                1.0
+                                :
+
+                            javaRaw(this->viewZoom));;
     
-this->paintDebug(graphics);
+
+    JavaFin<GDCameraProjection*> projection = (JavaTemps(), javaFresh(GDCameraProjection::getInstance()));;
     
+
+    float widthScale = (JavaTemps(), this->projectWidth
+                        ?
+                                Math::abs(JavaTemps().keep(javaHere(this->gdObject)->scaleX))
+                                :
+
+                            1.0f);;
+    
+
+                        if(widthScale == 0)
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return ;
+
+                                    }
+                                
+
+    JavaFin<Graphics*> spriteGraphics = (JavaTemps(), javaFresh(widthScale == 1.0f
+                        ?
+                                graphics
+                                :
+
+                            projection->scaleWidth(graphics, widthScale, x)));;
+    
+
+                        if(this->mirrored)
+                        
+                                    {
+                                    (JavaTemps(), projection->reflect(graphics, zoom, y, JavaTemps().keep(javaHere(this->gdObject)->height)));
+    
+
+                                    }
+                                
+                             else 
+                        if(zoom != 1.0)
+                        
+                                    {
+                                    (JavaTemps(), projection->transform(graphics, zoom));
+    
+
+                                    }
+                                
+
+                        if(this->sliderAngle != 0)
+                        
+                                    {
+                                    (JavaTemps(), projection->rotateSlider(graphics, zoom, javaRaw(this->sliderAngle), JavaTemps().keep(x +(this->getX2() -this->getXP()) /2), JavaTemps().keep(y +(this->getY2() -this->getYP()) /2)));
+    
+
+                                    }
+                                
+
+    JavaFin<GDRecolorizer*> palette = this->recolorizer;;
+    
+
+    bool fade = (JavaTemps(), javaHere(this->gdObject)->opacity < 255 && ((dynamic_cast<const void*>(javaRaw(palette)) == dynamic_cast<const void*>(javaRaw(GDRecolorizer::EMPTY)))
+                        ?
+                                this->worldImage.javaLength() == 0
+                                :
+
+                            this->tiledImage || this->panelMargins.javaLength() > 0));;
+    
+
+    float previousAlpha = (JavaTemps(), fade
+                        ?
+                                projection->beginOpacity(graphics, JavaTemps().keep(Math::max(0.0f, JavaTemps().keep(javaHere(this->gdObject)->opacity /255.0f))))
+                                :
+
+                            1.0f);;
+    
+
+        {
+        
+        auto finallyFunction_N97695 = [&]() {
+            
+                        if(fade)
+                        
+                                    {
+                                    (JavaTemps(), projection->endOpacity(graphics, previousAlpha));
+    
+
+                                    }
+                                
+
+                        if(this->sliderAngle != 0 || this->mirrored || zoom != 1.0)
+                        
+                                    {
+                                    (JavaTemps(), projection->transform(graphics, 1.0));
+    
+
+                                    }
+                                
+
+        };
+        
+        struct FinallyGuard_N97695 { decltype(finallyFunction_N97695)& function; bool active; ~FinallyGuard_N97695() noexcept(false) { if (active) function(); } } finallyGuard_N97695{finallyFunction_N97695, true};
+        try {
+        
+        {
+            
+                        if(this->field != GDMarchingField::EMPTY)
+                        
+                                    {
+                                    (JavaTemps(), javaHere(this->field)->paintFill(graphics));
+    
+
+                                    }
+                                
+
+                        if((JavaTemps(), this->fieldMask != GDMarchingField::EMPTY && this->worldImage.javaLength() > 0))
+                        
+                                    {
+                                    (JavaTemps(), javaHere(this->fieldMask)->paint(javaRaw(spriteGraphics), JavaTemps().keep(this->worldImage[0]), x, y));
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return ;
+
+                                    }
+                                
+
+                        if((JavaTemps(), this->emitters.javaLength() != 0))
+                        
+                                    {
+                                    (JavaTemps(), javaHere(JavaTemps().keep(this->emitters[0]))->paint(graphics, x, y));
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return ;
+
+                                    }
+                                
+
+                        if(this->pathOverlay != GDPathMotion::EMPTY)
+                        
+                                    {
+                                    (JavaTemps(), javaHere(this->pathOverlay)->paint(this, graphics, x, y));
+    
+
+                                    }
+                                
+
+                        if(this->viewControl != GDViewControl::EMPTY)
+                        
+                                    {
+                                    (JavaTemps(), javaHere(this->viewControl)->paint(graphics, x, y));
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return ;
+
+                                    }
+                                
+
+                        if(this->dialogueBox != GDDialogueBox::EMPTY)
+                        
+                                    {
+                                    (JavaTemps(), javaHere(this->dialogueBox)->paint(graphics, x, y, JavaTemps().keep(javaHere(this->gdObject)->width), JavaTemps().keep(javaHere(this->gdObject)->height)));
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return ;
+
+                                    }
+                                
+
+                        if(this->gameOverDialog != GDGameOverDialog::EMPTY)
+                        
+                                    {
+                                    (JavaTemps(), javaHere(this->gameOverDialog)->paint(graphics, x, y, JavaTemps().keep(javaHere(this->gdObject)->width), JavaTemps().keep(javaHere(this->gdObject)->height)));
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return ;
+
+                                    }
+                                
+
+                        if(this->questPanel != GDQuestUI::Panel::EMPTY)
+                        
+                                    {
+                                    (JavaTemps(), javaHere(this->questPanel)->paint(graphics, x, y));
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return ;
+
+                                    }
+                                
+
+                        if(this->characterSelector != GDCharacterSelector::EMPTY)
+                        
+                                    {
+                                    (JavaTemps(), javaHere(this->characterSelector)->paint(graphics, x, y));
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return ;
+
+                                    }
+                                
+
+                        if(this->weaponHud != GDWeaponHud::EMPTY)
+                        
+                                    {
+                                    (JavaTemps(), javaHere(this->weaponHud)->paint(graphics, x, y, JavaTemps().keep(System.currentTimeMillis())));
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return ;
+
+                                    }
+                                
+
+                        if((JavaTemps(), this->gamepadTester.javaLength() > 0))
+                        
+                                    {
+                                    (JavaTemps(), javaHere(JavaTemps().keep(this->gamepadTester[0]))->paint(graphics, this, x, y));
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return ;
+
+                                    }
+                                
+
+                        if(this->upgradePicker != GDUpgradePicker::EMPTY)
+                        
+                                    {
+                                    (JavaTemps(), javaHere(this->upgradePicker)->paint(graphics, x, y, JavaTemps().keep(javaHere(this->gdObject)->width), JavaTemps().keep(javaHere(this->gdObject)->height)));
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return ;
+
+                                    }
+                                
+
+                        if(this->abilities != GDAbilityBar::EMPTY)
+                        
+                                    {
+                                    (JavaTemps(), javaHere(this->abilities)->paint(graphics, x, y));
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return ;
+
+                                    }
+                                
+
+                        if((JavaTemps(), this->buttonEffect != GDButtonEffect::EMPTY && javaHere(this->buttonEffect)->paint(graphics, x, y)))
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return ;
+
+                                    }
+                                
+
+                        if(this->scrollView != GDScrollView::EMPTY)
+                        
+                                    {
+                                    (JavaTemps(), javaHere(this->scrollView)->paint(graphics, x, y));
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return ;
+
+                                    }
+                                
+
+                        if((JavaTemps(), this->styledText != GDRichText::NONE && javaHere(this->styledText)->paint(graphics, this, x, y)))
+                        
+                                    {
+                                    (JavaTemps(), javaHere(this->primitiveDrawing)->paintXY(graphics, x, y));
+    
+
+                                    }
+                                
+                             else 
+                        if((JavaTemps(), this->worldImage.javaLength() > 0 || (dynamic_cast<const void*>(javaRaw(palette)) != dynamic_cast<const void*>(javaRaw(GDRecolorizer::EMPTY)))))
+                        
+                                    {
+                                    
+    JavaFin<GDWorldImage*> image = (JavaTemps(), javaFresh((dynamic_cast<const void*>(javaRaw(palette)) == dynamic_cast<const void*>(javaRaw(GDRecolorizer::EMPTY)))
+                        ?
+                                javaRaw(this->worldImage[0])
+                                :
+
+                            palette->frame(JavaTemps().keep(javaHere(this->gdObject)->animation), JavaTemps().keep(javaHere(JavaTemps().keep(this->getIndexedAnimationInterface()))->getFrame()))));;
+    
+
+                        if(this->pathFrame_)
+                        
+                                    {
+                                    
+    float sx = (JavaTemps(), Math::abs(JavaTemps().keep(javaHere(this->gdObject)->scaleX)));;
+    
+
+    float sy = (JavaTemps(), Math::abs(JavaTemps().keep(javaHere(this->gdObject)->scaleY)));;
+    
+(JavaTemps(), [&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(x -javaNumberCast<int32_t>(JavaTemps().keep(Math::round(this->pathOriginX *sx))))); auto&& javaOrdered2 = javaOrdered(JavaTemps().keep(y -javaNumberCast<int32_t>(JavaTemps().keep(Math::round(this->pathOriginY *sy))))); auto&& javaOrdered3 = javaOrdered(JavaTemps().keep(javaHere(this->gdObject)->Angle())); return javaHere(image)->draw(graphics, std::move(javaOrdered1), std::move(javaOrdered2), std::move(javaOrdered3), JavaTemps().keep(Math::round(JavaTemps().keep(javaHere(this->gdObject)->width *sx))), JavaTemps().keep(Math::round(JavaTemps().keep(javaHere(this->gdObject)->height *sy)))); }());
+    
+
+                                    }
+                                
+                             else 
+                        if((JavaTemps(), this->panelMargins.javaLength() > 0))
+                        
+                                    {
+                                    (JavaTemps(), javaHere(image)->panel(graphics, x, y, JavaTemps().keep(javaHere(this->gdObject)->width), JavaTemps().keep(javaHere(this->gdObject)->height), javaRaw(this->panelMargins), javaRaw(this->panelTiled)));
+    
+
+                                    }
+                                
+                             else 
+                        if(this->tiledImage)
+                        
+                                    {
+                                    (JavaTemps(), javaHere(image)->tile(graphics, x, y, JavaTemps().keep(javaHere(this->gdObject)->width), JavaTemps().keep(javaHere(this->gdObject)->height), JavaTemps().keep(javaNumberCast<int32_t>(JavaTemps().keep(Math::floor(javaRaw(this->textureOffsetX))))), JavaTemps().keep(javaNumberCast<int32_t>(JavaTemps().keep(Math::floor(javaRaw(this->textureOffsetY))))), JavaTemps().keep(javaNumberCast<int32_t>(JavaTemps().keep(javaHere(this->gdObject)->opacity)))));
+    
+
+                                    }
+                                
+                        else {
+                            
+    int32_t rgb = (JavaTemps(), javaHere(this->gdObject)->basicColor == javaHere(JavaTemps().keep(BasicColorFactory::getInstance()))->NULL_COLOR
+                        ?
+                                0xffffff
+                                :
+
+                            javaHere(JavaTemps().keep(javaHere(this->gdObject)->basicColor))->intValue()&0xffffff);;
+    
+
+    int32_t opacity = (JavaTemps(), Math::max(int32_t(0), JavaTemps().keep(Math::min(255, JavaTemps().keep(javaNumberCast<int32_t>(JavaTemps().keep(javaHere(this->gdObject)->opacity)))))));;
+    
+
+                        if((JavaTemps(), this->worldImage == javaHere(this->gdObject)->sharedFrame && this->worldImage.javaLength() > 0 && (dynamic_cast<const void*>(javaRaw(palette)) == dynamic_cast<const void*>(javaRaw(GDRecolorizer::EMPTY))) && rgb == 0xffffff && opacity == 255 && javaHere(this->gdObject)->Angle() == 0 && javaHere(this->gdObject)->width == javaHere(JavaTemps().keep(javaHere(image)->getSource()))->getWidth() && javaHere(this->gdObject)->height == javaHere(JavaTemps().keep(javaHere(image)->getSource()))->getHeight()))
+                        
+                                    {
+                                    (JavaTemps(), javaHere(graphics)->drawImage(JavaTemps().keep(javaHere(image)->getSource()), x, y, Graphics::LEFT | Graphics::TOP));
+    
+
+                                    }
+                                
+                        else {
+                            (JavaTemps(), [&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(x -javaHere(this->skeleton)->offsetX(JavaTemps().keep(javaHere(this->gdObject)->width)))); auto&& javaOrdered2 = javaOrdered(JavaTemps().keep(y -javaHere(this->skeleton)->offsetY(JavaTemps().keep(javaHere(this->gdObject)->height)))); auto&& javaOrdered3 = javaOrdered(JavaTemps().keep(javaHere(this->gdObject)->Angle())); return javaHere(image)->draw(graphics, std::move(javaOrdered1), std::move(javaOrdered2), std::move(javaOrdered3), JavaTemps().keep(javaHere(this->gdObject)->width), JavaTemps().keep(javaHere(this->gdObject)->height), opacity<<24 | rgb); }());
+    
+
+                        }
+                            
+
+                        }
+                            
+
+                                    }
+                                
+                             else 
+                        if(this->bitmapText == GDBitmapText::EMPTY)
+                        
+                                    {
+                                    
+                        if(this->centeredTextBox)
+                        
+                                    {
+                                    
+    JavaFin<TextInterface*> text = (JavaTemps(), javaFresh(javaCast<TextInterface*>(JavaTemps().keep(this->initIndexedAnimationInterfaceArrayP[0]))));;
+    
+
+    int32_t textX = (JavaTemps(), x +(javaHere(this->gdObject)->width -javaHere(text)->getWidth()) /2);;
+    
+
+    int32_t textY = (JavaTemps(), y -javaHere(text)->getFontHeight() /2);;
+    
+(JavaTemps(), javaHere(JavaTemps().keep(this->indexedAnimationInterfaceArrayP[javaHere(this->gdObject)->animation]))->paintXY(javaRaw(spriteGraphics), textX, textY));
+    
+
+                                    }
+                                
+                             else 
+                        if(this->spriteRasterWidth > 0)
+                        
+                                    {
+                                    
+    int32_t width = (JavaTemps(), javaHere(this->gdObject)->width);;
+    
+
+    int32_t height = (JavaTemps(), javaHere(this->gdObject)->height);;
+    
+
+    int32_t left = (JavaTemps(), spriteGraphics->getClipX());;
+    
+
+    int32_t top = (JavaTemps(), spriteGraphics->getClipY());;
+    
+
+    int32_t clipWidth = (JavaTemps(), spriteGraphics->getClipWidth());;
+    
+
+    int32_t clipHeight = (JavaTemps(), spriteGraphics->getClipHeight());;
+    
+
+    int32_t saved = (JavaTemps(), projection->clipViewport(javaRaw(spriteGraphics), x, y, width, height));;
+    
+
+        {
+        
+        auto finallyFunction_N100271 = [&]() {
+            (JavaTemps(), projection->restoreViewport(javaRaw(spriteGraphics), saved, left, top, clipWidth, clipHeight));
+    
+
+        };
+        
+        struct FinallyGuard_N100271 { decltype(finallyFunction_N100271)& function; bool active; ~FinallyGuard_N100271() noexcept(false) { if (active) function(); } } finallyGuard_N100271{finallyFunction_N100271, true};
+        try {
+        
+        {
+            
+    bool transformed = (JavaTemps(), [&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(static_cast<float>(width) /javaDivisor(javaRaw(this->spriteRasterWidth)))); return projection->viewport(javaRaw(spriteGraphics), x, y, std::move(javaOrdered1), JavaTemps().keep(static_cast<float>(height) /javaDivisor(javaRaw(this->spriteRasterHeight)))); }());;
+    
+(JavaTemps(), javaHere(JavaTemps().keep(this->indexedAnimationInterfaceArrayP[javaHere(this->gdObject)->animation]))->paintXY(javaRaw(spriteGraphics), transformed
+                        ?
+                                0
+                                :
+
+                            x, transformed
+                        ?
+                                0
+                                :
+
+                            y));
+    
+
+        }
+
+        } catch (...) {
+            finallyGuard_N100271.active = false;
+            (JavaTemps(), finallyFunction_N100271());
+            throw;
+        }
+        }
+
+
+                                    }
+                                
+                        else {
+                            (JavaTemps(), javaHere(JavaTemps().keep(this->indexedAnimationInterfaceArrayP[javaHere(this->gdObject)->animation]))->paintXY(javaRaw(spriteGraphics), x, y));
+    
+
+                        }
+                            
+(JavaTemps(), javaHere(this->primitiveDrawing)->paintXY(graphics, x, y));
+    
+
+                                    }
+                                
+                             else 
+                        if((JavaTemps(), javaHere(this->gdObject)->opacity > 0))
+                        
+                                    {
+                                    (JavaTemps(), javaHere(this->bitmapText)->paint(graphics, x, y));
+    
+
+                                    }
+                                
+
+        }
+
+        } catch (...) {
+            finallyGuard_N97695.active = false;
+            (JavaTemps(), finallyFunction_N97695());
+            throw;
+        }
+        }
+
+
+                        if(this->titleMenu != GDTitleMenu::EMPTY)
+                        
+                                    {
+                                    (JavaTemps(), javaHere(this->titleMenu)->paint(graphics, x, y));
+    
+
+                                    }
+                                
+
+                        if(this->dialog != GDSettingsDialog::EMPTY)
+                        
+                                    {
+                                    (JavaTemps(), javaHere(this->dialog)->paint(graphics, x, y));
+    
+
+                                    }
+                                
+
+                        if(this->shop != GDShopDialog::EMPTY)
+                        
+                                    {
+                                    (JavaTemps(), javaHere(this->shop)->paint(graphics, x, y));
+    
+
+                                    }
+                                
+
+                        if((JavaTemps(), !JavaString::isEmpty(javaRaw(this->floatingLabel))))
+                        
+                                    {
+                                    (JavaTemps(), GDShopDialog::paintNotice(graphics, x, y, javaRaw(this->floatingLabel)));
+    
+
+                                    }
+                                
+
+                        if(this->selector != GDLevelSelector::NONE)
+                        
+                                    {
+                                    (JavaTemps(), javaHere(this->selector)->paint(graphics, x, y));
+    
+
+                                    }
+                                
+
+                        if(this->minimap != GDMinimap::NONE)
+                        
+                                    {
+                                    (JavaTemps(), javaHere(this->minimap)->paint(graphics, x, y));
+    
+
+                                    }
+                                
+
+                        if((JavaTemps(), !captured && !AndroidUtil::isAndroid() && this->bitmapText == GDBitmapText::EMPTY && this->worldImage.javaLength() == 0))
+                        
+                                    {
+                                    (JavaTemps(), this->paintDebug(graphics));
+    
+
+                                    }
+                                
 
                 //: 
-} catch(Exception& e) 
-            {
-this->logUtil->put(this->commonStrings->EXCEPTION, this, "paint", &e);
+} catch(Exception& e_javaThrown)
+            { const auto e_javaHeld = javaCaught(e_javaThrown); Exception& e = *e_javaHeld.get(); (void) e;
+(JavaTemps(), javaHere(this->logUtil)->put(JavaTemps().keep(javaHere(this->commonStrings)->EXCEPTION), this, "paint", &e));
     
 }
 
@@ -1025,28 +2967,42 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, "paint", &e);
 
     auto GDGameLayer::paintThreed(Graphics* graphics) -> void{
 
+                        if(!this->sceneLayerVisible)
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return ;
+
+                                    }
+                                
+
         try {
             
-    ViewPositionBase* viewPosition = this->getViewPosition();;
+    JavaFin<ViewPositionBase*> viewPosition = (JavaTemps(), javaFresh(this->getViewPosition()));;
     
 
-    int32_t x = ([](auto* receiver, auto&&... values) -> decltype(receiver->getX(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getX(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getX(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getX(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getX(values...); return receiver->getX(values...); }(viewPosition));;
+    int32_t x = (JavaTemps(), javaHere(viewPosition)->getX() -this->viewOriginX);;
     
 
-    int32_t y = ([](auto* receiver, auto&&... values) -> decltype(receiver->getY(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getY(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getY(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getY(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getY(values...); return receiver->getY(values...); }(viewPosition));;
+    int32_t y = (JavaTemps(), javaHere(viewPosition)->getY() -this->viewOriginY);;
     
 
-    int32_t z = ([](auto* receiver, auto&&... values) -> decltype(receiver->getZ(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getZ(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getZ(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getZ(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getZ(values...); return receiver->getZ(values...); }(viewPosition));;
+    int32_t z = (JavaTemps(), javaHere(viewPosition)->getZ());;
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->paintThreedXYZ(values...)) { if (auto* widget = dynamic_cast<AutoCompoundRotationAnimation*>(receiver)) return widget->AutoCompoundRotationAnimation::paintThreedXYZ(values...); if (auto* widget = dynamic_cast<CompoundRotationAnimation*>(receiver)) return widget->CompoundRotationAnimation::paintThreedXYZ(values...); if (auto* widget = dynamic_cast<SimultaneousCompoundRotationAnimation*>(receiver)) return widget->SimultaneousCompoundRotationAnimation::paintThreedXYZ(values...); if (auto* widget = dynamic_cast<CaptionIndexedAnimation*>(receiver)) return widget->CaptionIndexedAnimation::paintThreedXYZ(values...); if (auto* widget = dynamic_cast<CompoundIndexedAnimation*>(receiver)) return widget->CompoundIndexedAnimation::paintThreedXYZ(values...); if (auto* widget = dynamic_cast<ScrollBarAnimation*>(receiver)) return widget->ScrollBarAnimation::paintThreedXYZ(values...); if (auto* widget = dynamic_cast<SimultaneousCompoundIndexedAnimation*>(receiver)) return widget->SimultaneousCompoundIndexedAnimation::paintThreedXYZ(values...); if (auto* widget = dynamic_cast<SliderAnimation*>(receiver)) return widget->SliderAnimation::paintThreedXYZ(values...); if (auto* widget = dynamic_cast<CustomTextBoxIndexedAnimation*>(receiver)) return widget->CustomTextBoxIndexedAnimation::paintThreedXYZ(values...); return receiver->paintThreedXYZ(values...); }(this->indexedAnimationInterfaceArrayP[this->gdObject->animation], graphics, x, y, z));;
+(JavaTemps(), javaHere(JavaTemps().keep(this->indexedAnimationInterfaceArrayP[javaHere(this->gdObject)->animation]))->paintThreedXYZ(graphics, x, y, z));
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->paintThreedXYZ(values...)) { if (auto* widget = dynamic_cast<AutoCompoundRotationAnimation*>(receiver)) return widget->AutoCompoundRotationAnimation::paintThreedXYZ(values...); if (auto* widget = dynamic_cast<CompoundRotationAnimation*>(receiver)) return widget->CompoundRotationAnimation::paintThreedXYZ(values...); if (auto* widget = dynamic_cast<SimultaneousCompoundRotationAnimation*>(receiver)) return widget->SimultaneousCompoundRotationAnimation::paintThreedXYZ(values...); if (auto* widget = dynamic_cast<CaptionIndexedAnimation*>(receiver)) return widget->CaptionIndexedAnimation::paintThreedXYZ(values...); if (auto* widget = dynamic_cast<CompoundIndexedAnimation*>(receiver)) return widget->CompoundIndexedAnimation::paintThreedXYZ(values...); if (auto* widget = dynamic_cast<ScrollBarAnimation*>(receiver)) return widget->ScrollBarAnimation::paintThreedXYZ(values...); if (auto* widget = dynamic_cast<SimultaneousCompoundIndexedAnimation*>(receiver)) return widget->SimultaneousCompoundIndexedAnimation::paintThreedXYZ(values...); if (auto* widget = dynamic_cast<SliderAnimation*>(receiver)) return widget->SliderAnimation::paintThreedXYZ(values...); if (auto* widget = dynamic_cast<CustomTextBoxIndexedAnimation*>(receiver)) return widget->CustomTextBoxIndexedAnimation::paintThreedXYZ(values...); if (auto* widget = dynamic_cast<CaptionAnimation*>(receiver)) return widget->CaptionAnimation::paintThreedXYZ(values...); if (auto* widget = dynamic_cast<GDPrimitiveDrawing*>(receiver)) return widget->GDPrimitiveDrawing::paintThreedXYZ(values...); if (auto* widget = dynamic_cast<GDPrimitiveDrawingLinesOnly*>(receiver)) return widget->GDPrimitiveDrawingLinesOnly::paintThreedXYZ(values...); if (auto* widget = dynamic_cast<GDRectOnlyPrimitiveDrawing*>(receiver)) return widget->GDRectOnlyPrimitiveDrawing::paintThreedXYZ(values...); return receiver->paintThreedXYZ(values...); }(this->primitiveDrawing, graphics, x, y, z));;
+(JavaTemps(), javaHere(this->primitiveDrawing)->paintThreedXYZ(graphics, x, y, z));
     
 
                 //: 
-} catch(Exception& e) 
-            {
-this->logUtil->put(this->commonStrings->EXCEPTION, this, "paintThreed", &e);
+} catch(Exception& e_javaThrown)
+            { const auto e_javaHeld = javaCaught(e_javaThrown); Exception& e = *e_javaHeld.get(); (void) e;
+(JavaTemps(), javaHere(this->logUtil)->put(JavaTemps().keep(javaHere(this->commonStrings)->EXCEPTION), this, "paintThreed", &e));
     
 }
 
@@ -1065,46 +3021,60 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, "paintThreed", &e);
 
 
     auto GDGameLayer::paintDebug(Graphics* graphics) -> void{
-MultiPlayerGameLayer::paintDebug(graphics);
+
+                        if(!this->sceneLayerVisible)
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return ;
+
+                                    }
+                                
+(JavaTemps(), MultiPlayerGameLayer::paintDebug(graphics));
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->paint(values...)) { if (auto* widget = dynamic_cast<GDCustomMaskCollidableBehavior*>(receiver)) return widget->GDCustomMaskCollidableBehavior::paint(values...); return receiver->paint(values...); }(this->getCollidableInferface(), this, graphics));;
+(JavaTemps(), javaHere(JavaTemps().keep(this->getCollidableInferface()))->paint(this, graphics));
     
 }
 
 
     auto GDGameLayer::setBasicColor(BasicColor* basicColor) -> void{
-([](auto* receiver, auto&&... values) -> decltype(receiver->setBasicColorP(values...)) { if (auto* widget = dynamic_cast<VectorBaseRotationAnimation*>(receiver)) return widget->VectorBaseRotationAnimation::setBasicColorP(values...); if (auto* widget = dynamic_cast<FillAnimation*>(receiver)) return widget->FillAnimation::setBasicColorP(values...); if (auto* widget = dynamic_cast<SpriteIndexedAnimation*>(receiver)) return widget->SpriteIndexedAnimation::setBasicColorP(values...); if (auto* widget = dynamic_cast<CustomTextBoxIndexedAnimation*>(receiver)) return widget->CustomTextBoxIndexedAnimation::setBasicColorP(values...); if (auto* widget = dynamic_cast<VectorAnimation*>(receiver)) return widget->VectorAnimation::setBasicColorP(values...); return receiver->setBasicColorP(values...); }(this->initIndexedAnimationInterfaceArrayP[0], basicColor));;
+(JavaTemps(), javaHere(JavaTemps().keep(this->initIndexedAnimationInterfaceArrayP[0]))->setBasicColorP(basicColor));
     
 }
 
 
     auto GDGameLayer::setBackgroundBasicColor(BasicColor* basicColor) -> void{
-([](auto* receiver, auto&&... values) -> decltype(receiver->setBackgroundBasicColorP(values...)) { if (auto* widget = dynamic_cast<CustomTextBoxIndexedAnimation*>(receiver)) return widget->CustomTextBoxIndexedAnimation::setBackgroundBasicColorP(values...); return receiver->setBackgroundBasicColorP(values...); }(this->initIndexedAnimationInterfaceArrayP[0], basicColor));;
+(JavaTemps(), javaHere(JavaTemps().keep(this->initIndexedAnimationInterfaceArrayP[0]))->setBackgroundBasicColorP(basicColor));
     
 }
 
 
     auto GDGameLayer::setText(int32_t value) -> void{
-this->setText(std::to_string(value));
+(JavaTemps(), this->setText(JavaTemps().keep(JavaString::numberText(value))));
     
 }
 
 
     auto GDGameLayer::setText(std::string text) -> void{
 
-    TextInterface* textInterface = (dynamic_cast<TextInterface*>(this->initIndexedAnimationInterfaceArrayP[0]));;
+    JavaFin<TextInterface*> textInterface = (JavaTemps(), javaFresh((javaCast<TextInterface*>(JavaTemps().keep(this->initIndexedAnimationInterfaceArrayP[0])))));;
     
 
-                        if(cppDesktopNull(text))
+                        if((JavaTemps(), (text).empty()))
                         
                                     {
-                                    textInterface->setTextWithOnMeasure(this->stringUtil->EMPTY_STRING, this->textChangeListener);
+                                    (JavaTemps(), textInterface->setTextWithOnMeasure(JavaTemps().keep(javaHere(this->stringUtil)->EMPTY_STRING), javaRaw(this->textChangeListener)));
     
 
                                     }
                                 
                         else {
-                            textInterface->setTextWithOnMeasure(text, this->textChangeListener);
+                            (JavaTemps(), textInterface->setTextWithOnMeasure(javaRaw(text), javaRaw(this->textChangeListener)));
     
 
                         }
@@ -1113,17 +3083,27 @@ this->setText(std::to_string(value));
 
 
     auto GDGameLayer::onMeasure() -> void{
-
-
-
-                            throw RuntimeException();
-                    
+throw (JavaTemps(), RuntimeException());
 }
 
 
     auto GDGameLayer::Text() -> std::string{
 
-    TextInterface* textInterface = (dynamic_cast<TextInterface*>(this->initIndexedAnimationInterfaceArrayP[0]));;
+                        if(this->textEntryActive)
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return this->textEntryValue;
+
+                                    }
+                                
+
+    JavaFin<TextInterface*> textInterface = (JavaTemps(), javaFresh((javaCast<TextInterface*>(JavaTemps().keep(this->initIndexedAnimationInterfaceArrayP[0])))));;
     
 
 
@@ -1131,7 +3111,7 @@ this->setText(std::to_string(value));
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return textInterface->getText();;
+                        return JavaTemps().keep(textInterface->getText());;
 }
 
 
@@ -1147,45 +3127,39 @@ this->setText(std::to_string(value));
 
 
     auto GDGameLayer::setValue(int32_t value) -> void{
-
-
-
-                            throw RuntimeException();
-                    
+throw (JavaTemps(), RuntimeException());
 }
 
 
     auto GDGameLayer::Value() -> int32_t{
-
-
-
-                            throw RuntimeException();
-                    
+throw (JavaTemps(), RuntimeException());
 }
 
 
     auto GDGameLayer::toStringAppend(StringMaker* stringBuffer) -> void{
-MultiPlayerGameLayer::toStringAppend(stringBuffer);
+(JavaTemps(), MultiPlayerGameLayer::toStringAppend(javaRaw(stringBuffer)));
     
 
-                        if(!cppDesktopNull(this->dimensionalBehavior))
+                        if(this->dimensionalBehavior != 
+                                    nullptr
+                                )
                         
                                     {
-                                    ([](auto* receiver, auto&&... values) -> decltype(receiver->toString(values...)) { if (auto* widget = dynamic_cast<GDRotationBehavior*>(receiver)) return widget->GDRotationBehavior::toString(values...); return receiver->toString(values...); }(this->dimensionalBehavior->getAnimationBehavior(), this->gdObject, stringBuffer));;
+                                    (JavaTemps(), javaHere(JavaTemps().keep(javaHere(this->dimensionalBehavior)->getAnimationBehavior()))->toString(javaRaw(this->gdObject), javaRaw(stringBuffer)));
     
 
                                     }
                                 
-stringBuffer->append(JavaString::valueOf(this->gdObject));
+(JavaTemps(), javaHere(stringBuffer)->append(JavaTemps().keep(JavaString::valueOf(javaRaw(this->gdObject)))));
     
 }
 
 
     auto GDGameLayer::toString() -> std::string{
 
-    StringMaker* stringBuffer = new StringMaker();;
+    JavaFin<StringMaker*> stringBuffer = (JavaTemps(), javaFresh(JavaNew<StringMaker>().get()));;
     
-this->toStringAppend(stringBuffer);
+(JavaTemps(), this->toStringAppend(javaRaw(stringBuffer)));
     
 
 
@@ -1193,7 +3167,121 @@ this->toStringAppend(stringBuffer);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return JavaString::valueOf(stringBuffer);;
+                        return JavaTemps().keep(JavaString::valueOf(javaRaw(stringBuffer)));;
+}
+
+
+    auto GDGameLayer::javaFields() -> void{
+(JavaTemps(), this->stringUtil= javaFresh(StringUtil::getInstance()));
+    
+(JavaTemps(), this->frameUtil= javaFresh(FrameUtil::getInstance()));
+    
+(JavaTemps(), this->scaleFactorFactory= javaFresh(ScaleFactorFactory::getInstance()));
+    
+(JavaTemps(), this->SCALE_FACTOR= javaFresh(javaHere(this->scaleFactorFactory)->DEFAULT_SCALE_FACTOR));
+    
+this->SCALE_FACTOR2= this->SCALE_FACTOR *2;
+    
+(JavaTemps(), this->quarterWidth= javaFresh((this->getHalfWidth()>>1) -1));
+    
+(JavaTemps(), this->quarterHeight= javaFresh((this->getHalfHeight()>>1) -1));
+    
+this->indexedAnimationInterfaceArrayP= NullIndexedAnimationFactory::NULL_INDEXED_ANIMATION_ARRAY;
+    
+(JavaTemps(), this->linkedGDGameLayerList= javaFresh(JavaNew<BasicArrayListD>().get()));
+    
+this->tileSurfaces= GDGameLayer::NO_TILE_SURFACES;
+    
+this->spriteMask= this;
+    
+this->bitmapText= GDBitmapText::EMPTY;
+    
+this->rectanglePath= GDRectanglePath::EMPTY;
+    
+this->strokeSurface= GDStrokeSurface::EMPTY;
+    
+this->abilities= GDAbilityBar::EMPTY;
+    
+this->viewControl= GDViewControl::EMPTY;
+    
+this->field= GDMarchingField::EMPTY;
+    
+this->fieldMask= GDMarchingField::EMPTY;
+    
+this->scrollView= GDScrollView::EMPTY;
+    
+this->buttonEffect= GDButtonEffect::EMPTY;
+    
+this->styledText= GDRichText::NONE;
+    
+this->pathOverlay= GDPathMotion::EMPTY;
+    
+this->emitters= GDGameLayer::NO_EMITTERS;
+    
+(JavaTemps(), this->panelMargins= javaFresh(JavaArray<int32_t>(0)));
+    
+this->worldImage= GDGameLayer::NO_WORLD_IMAGE;
+    
+this->recolorizer= GDRecolorizer::EMPTY;
+    
+this->skeleton= GDSkeletalSprite::EMPTY;
+    
+this->tiledScene= GDTiledScene::EMPTY;
+    
+this->grid= GDMutableGrid::EMPTY;
+    
+this->renderView= GDRenderView::EMPTY;
+    
+this->lightMap= GDLightMap::NONE;
+    
+this->selector= GDLevelSelector::NONE;
+    
+this->minimap= GDMinimap::NONE;
+    
+this->chatBubble= GDChatBubble::NONE;
+    
+this->viewZoom= 1.0;
+    
+this->titleMenu= GDTitleMenu::EMPTY;
+    
+this->upgradePicker= GDUpgradePicker::EMPTY;
+    
+this->gamepadTester= GDGamepadTester::NONE;
+    
+this->weaponHud= GDWeaponHud::EMPTY;
+    
+this->characterSelector= GDCharacterSelector::EMPTY;
+    
+this->questPanel= GDQuestUI::Panel::EMPTY;
+    
+this->gameOverDialog= GDGameOverDialog::EMPTY;
+    
+this->dialogueBox= GDDialogueBox::EMPTY;
+    
+this->transition= GDFlashTransition::NONE;
+    
+this->dialog= GDSettingsDialog::EMPTY;
+    
+this->shop= GDShopDialog::EMPTY;
+    
+this->floatingLabel= "";
+    
+this->sceneLayerVisible= true;
+    
+(JavaTemps(), this->scalableProcessor= javaFresh(ScalableBaseProcessor::getInstance()));
+    
+(JavaTemps(), this->moveProcessor= javaFresh(javaConstructInner([&]() { return JavaNew<MoveProcessor>(this).get(); }, this)));
+    
+this->processor= this->moveProcessor;
+    
+this->velocityBehavior= DragVelocityBehavior::instance;
+    
+(JavaTemps(), this->textChangeListener= javaFresh(javaConstructInner([&]() { return JavaNew<GDTextChangeListener>(this).get(); }, this)));
+    
+this->timedAnimation=  -1;
+    
+this->textEntryValue= "";
+    
 }
 
 

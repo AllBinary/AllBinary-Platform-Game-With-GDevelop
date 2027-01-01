@@ -42,7 +42,7 @@ class GDThreedBehavior extends GDTwodBehavior {
     
 
     @override
-    void reset(covariant GDGameLayer gameLayer, covariant GDObject gdObject) {
+    void reset(dynamic gameLayer, dynamic gdObject) {
         super.reset(gameLayer, gdObject);
         this.rotationRemainderZ = 0.0;
     }
@@ -52,13 +52,13 @@ class GDThreedBehavior extends GDTwodBehavior {
     void updateRotation(covariant GDGameLayer gameLayer, int timeDelta) {
         super.updateRotation(gameLayer, timeDelta);
         final GDObject gdObject = gameLayer.gdObject;
-        final double newPortion = (gdObject.rotationZP * (timeDelta).toDouble() / 1000.0);
-        this.rotationRemainderZ = this.rotationRemainderZ + newPortion;
-        final int angleAdjustment = JMath.toInt32(this.rotationRemainderZ).toSigned(16);
+        final double newPortion = (jfloat(jfloat(gdObject.rotationZP * jfloat((timeDelta).toDouble())) / 1000.0));
+        this.rotationRemainderZ = jfloat(this.rotationRemainderZ + newPortion);
+        final int angleAdjustment = jshort(JMath.toInt32(this.rotationRemainderZ));
         if (angleAdjustment != 0) {
-            gdObject.angleP = (((gdObject.angleP as int) + angleAdjustment)).toSigned(16);
+            gdObject.angleP = jshort((gdObject.angleP + angleAdjustment));
             this.setRotationZ(gdObject, angleAdjustment);
-            this.rotationRemainderZ -= (angleAdjustment).toDouble();
+            this.rotationRemainderZ = jfloat(this.rotationRemainderZ - (angleAdjustment).toDouble());
         } else {
         }
     }
@@ -70,13 +70,13 @@ class GDThreedBehavior extends GDTwodBehavior {
             int value = angleAdjustment;
             while (value > 0) {
                 rotationAnimation.nextRotationZ();
-                value--;
+                value = jshort(value - 1);
             }
         } else {
             int value = angleAdjustment;
             while (value < 0) {
                 rotationAnimation.previousRotationZ();
-                value++;
+                value = jshort(value + 1);
             }
         }
     }

@@ -41,6 +41,32 @@ local BasicArrayListD = java_lazy("org.allbinary.util.BasicArrayListD")
 local MotionGestureEventListener = require("org.allbinary.input.motion.gesture.observer.MotionGestureEventListener")
 local MotionGestureEvent = java_lazy("org.allbinary.input.motion.gesture.observer.MotionGestureEvent")
 
+local function java_instanceof_interface(interface, wanted, depth)
+    interface = java_real(interface)
+    if interface == wanted then return true end
+    if type(interface) ~= "table" or depth > 32 then return false end
+    local interfaces = rawget(interface, "java_interfaces")
+    if interfaces ~= nil then
+        for _, each in pairs(interfaces()) do if java_instanceof_interface(each, wanted, depth + 1) then return true end end
+    end
+    return false
+end
+
+local function java_instanceof(object, class)
+    class = java_real(class)
+    local metatable = getmetatable(object)
+    while metatable do
+        if metatable == class then return true end
+        local interfaces = rawget(metatable, "java_interfaces")
+        if interfaces ~= nil then
+            for _, each in pairs(interfaces()) do if java_instanceof_interface(each, class, 0) then return true end end
+        end
+        local parent = getmetatable(metatable)
+        metatable = parent and java_real(parent.__index)
+    end
+    return false
+end
+
 local function java_idiv(a, b)
     local q = a / b
     if q < 0 then return math.ceil(q) end
@@ -151,6 +177,9 @@ function GDGameMotionGestureListener:onPressedMotionGestureEvent(ev)
         local size = allBinaryGameLayerManager:getSize()
         local draggableGameLayer = nil
         for index = 0, size - 1 do
+            if not (java_instanceof(allBinaryGameLayerManager:getLayerAt(index), CollidableDestroyableDamageableLayer)) then
+                continue
+            end
             draggableGameLayer = allBinaryGameLayerManager:getLayerAt(index)
             if self.gameLayerDraggedList_pGDGameMotionGestureListener:size() == 0 then
                 if draggableGameLayer.isDraggable then
@@ -177,33 +206,41 @@ function GDGameMotionGestureListener:released(ev)
             self.gameLayerDraggedList_pGDGameMotionGestureListener:clear()
         end)
         if not try_ok then
-            local e = try_error
-            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            try_error = JR.throwable(try_error)
+            if JR.catches(try_error, "Exception") then
+                try_ok = true
+                local e = try_error
             local stringBuffer = StringMaker.new()
             stringBuffer:append(self.commonStrings_pGDGameMotionGestureListener.EXCEPTION_LABEL)
             stringBuffer:append(StringUtil.getInstance():toString(ev:getMotionGesture()))
             self.logUtil:put(tostring(stringBuffer), self, "release", e)
+            end
         end
+        if not try_ok then error(try_error, 0) end
 end
 
 
 function GDGameMotionGestureListener:onMotionGestureEvent(ev)
         local try_ok, try_error, try_value = pcall(function()
             local motionGestureInput = ev:getMotionGesture()
-            if motionGestureInput == TouchMotionGestureFactory.getInstance().PRESSED then
+            if rawequal(motionGestureInput, TouchMotionGestureFactory.getInstance().PRESSED) then
                 self:onPressedMotionGestureEvent(ev)
-            elseif motionGestureInput == TouchMotionGestureFactory.getInstance().RELEASED then
+            elseif rawequal(motionGestureInput, TouchMotionGestureFactory.getInstance().RELEASED) then
                 self:released(ev)
             end
         end)
         if not try_ok then
-            local e = try_error
-            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            try_error = JR.throwable(try_error)
+            if JR.catches(try_error, "Exception") then
+                try_ok = true
+                local e = try_error
             local stringBuffer = StringMaker.new()
             stringBuffer:append(self.commonStrings_pGDGameMotionGestureListener.EXCEPTION_LABEL)
             stringBuffer:append(StringUtil.getInstance():toString(ev:getMotionGesture()))
             self.logUtil:put(tostring(stringBuffer), self, "onMotionGestureEvent", e)
+            end
         end
+        if not try_ok then error(try_error, 0) end
 end
 
 return GDGameMotionGestureListener

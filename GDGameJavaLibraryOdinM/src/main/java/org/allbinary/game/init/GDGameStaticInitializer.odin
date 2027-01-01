@@ -20,9 +20,10 @@ package allbinary
 // jclass GDGameStaticInitializer extends CommonGameInitialization
 GDGameStaticInitializer__sinit: i64 = 0;
 GDGameStaticInitializer__clinit :: proc() -> i64 {
-    if GDGameStaticInitializer__sinit != 0 { return 0; }
+    if GDGameStaticInitializer__sinit != 0 { return jr_classInitAgain(GDGameStaticInitializer__sinit, "org.allbinary.game.init.GDGameStaticInitializer"); }
     GDGameStaticInitializer__sinit = 1;
     CommonGameInitialization__clinit();
+    if jexc != 0 { GDGameStaticInitializer__sinit = 2; }
     return 0;
 }
 GDGameStaticInitializer__initFields :: proc(this: i64) -> i64 {
@@ -31,13 +32,15 @@ GDGameStaticInitializer__initFields :: proc(this: i64) -> i64 {
 GDGameStaticInitializer__init_2 :: proc(this: i64, p_resourceInitializationArray: i64, p_portion: i64) -> i64 {
     l_resourceInitializationArray: i64 = p_resourceInitializationArray;
     l_portion: i64 = p_portion;
+    jfm := jr_enter();
         CommonGameInitialization__init_2(this, l_resourceInitializationArray, l_portion);
         if jexc != 0 { return 0; }
         GDGameStaticInitializer__initFields(this);
+        jr_tpop(jfm);
     return 0;
 }
 GDGameStaticInitializer__new_2 :: proc(p_resourceInitializationArray: i64, p_portion: i64) -> i64 {
-    GDGameStaticInitializer__clinit();
+    if GDGameStaticInitializer__sinit != 1 { GDGameStaticInitializer__clinit(); if jexc != 0 { return 0; } }
     this := jnew(jcid_GDGameStaticInitializer, jsize_GDGameStaticInitializer);
     GDGameStaticInitializer__init_2(this, p_resourceInitializationArray, p_portion);
     if jexc != 0 { return 0; }

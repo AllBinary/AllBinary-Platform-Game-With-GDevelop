@@ -41,11 +41,12 @@ class GDNode : JObjectBase
     alias GDNodeStatsFactory = org_allbinary_game_layout_GDNodeStatsFactory.GDNodeStatsFactory;
     alias BaseGDNodeStats = org_allbinary_game_layout_BaseGDNodeStats.BaseGDNodeStats;
     alias GDObject = org_allbinary_game_layout_GDObject.GDObject;
-    LogUtil logUtil;
-    CommonStrings commonStrings;
-    private BaseGDNodeStats nodeStatsFactory;
-    Runnable currentRunnable;
-    private int name;
+    LogUtil logUtil; alias logUtil_jfield = logUtil;
+    CommonStrings commonStrings; alias commonStrings_jfield = commonStrings;
+    private BaseGDNodeStats nodeStatsFactory; alias nodeStatsFactory_jfield = nodeStatsFactory;
+    Runnable currentRunnable; alias currentRunnable_jfield = currentRunnable;
+    bool matchedForElse; alias matchedForElse_jfield = matchedForElse;
+    private int name; alias name_jfield = name;
 
 // Java field initializers and instance initializer blocks run after the super constructor
 private void jfields_GDNode()

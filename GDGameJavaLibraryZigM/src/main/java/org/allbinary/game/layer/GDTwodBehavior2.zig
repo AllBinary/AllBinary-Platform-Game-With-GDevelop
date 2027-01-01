@@ -14,7 +14,8 @@
 // package org.allbinary.game.layer
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -28,7 +29,8 @@ pub const GDTwodBehavior2 = struct {
     rotationRemainder: f32 = 0.0,
 
     fn initFields(this: *Self) void {
-        this.rotationRemainder = 0.0;
+        _ = this;
+        
     }
     
 
@@ -36,13 +38,14 @@ pub const GDTwodBehavior2 = struct {
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit1(animationBehavior);
         return this;
     }
 
     pub fn jinit1(this: *Self, animationBehavior: ?*GDAnimationBehaviorBase) void {
         _ = &this;
-        Inheritance.construct(&this.base, "create1", .{ animationBehavior });
+        Inheritance.construct(&this.base, "create1", .{ animationBehavior }); if (Inheritance.thrown()) return;
         this.initFields();
         Inheritance.bindOverrides(this);
     }

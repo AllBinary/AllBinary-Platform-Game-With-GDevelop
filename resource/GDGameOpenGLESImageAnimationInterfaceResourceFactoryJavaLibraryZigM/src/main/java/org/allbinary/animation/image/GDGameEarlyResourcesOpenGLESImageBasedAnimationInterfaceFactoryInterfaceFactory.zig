@@ -14,7 +14,8 @@
 // package org.allbinary.animation.image
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -34,27 +35,29 @@ pub const GDGameEarlyResourcesOpenGLESImageBasedAnimationInterfaceFactoryInterfa
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit();
         return this;
     }
 
     pub fn jinit(this: *Self) void {
         _ = &this;
-        Inheritance.construct(&this.base, "create1", .{ String.literal("Early OpenGL Image Animations") });
+        Inheritance.construct(&this.base, "create1", .{ String.literal("Early OpenGL Image Animations") }); if (Inheritance.thrown()) return;
         Inheritance.bindOverrides(this);
     }
     
 
     // throws Exception
     pub fn init(self: *Self, level: i32) void {
-        _ = Inheritance.callSuper(&self.base, "initImageCache", .{ OpenGLImageCacheFactory.getInstance(), level });
+        _ = self.base.initImageCache((Inheritance.jx(OpenGLImageCacheFactory.getInstance()) orelse return), level);
     }
     
 
     pub fn isFeature(self: *Self) bool {
         _ = &self;
-        const features: ?*Features = Inheritance.upcast(?*Features, Features.getInstance());
-        if (Inheritance.call(features.?, "isFeature", .{ Inheritance.fieldPointer(GraphicsFeatureFactory.getInstance().?, "IMAGE_GRAPHICS").* }) and Inheritance.call(features.?, "isFeature", .{ Inheritance.fieldPointer(GraphicsFeatureFactory.getInstance().?, "IMAGE_TO_ARRAY_GRAPHICS").* }) and Inheritance.call(features.?, "isDefault", .{ Inheritance.fieldPointer(OpenGLFeatureFactory.getInstance().?, "OPENGL").* })) {
+        const JReturn_3 = bool;
+        const features: ?*Features = Inheritance.upcast(?*Features, (Inheritance.jx(Features.getInstance()) orelse return Inheritance.none(JReturn_3)));
+        if ((((Inheritance.jx(jcall_N65972: { const jcall_N65972_jo = features; const jcall_N65972_ja = .{ JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(GraphicsFeatureFactory.getInstance()) orelse return Inheritance.none(JReturn_3)) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_3); }), "IMAGE_GRAPHICS").*) }; break :jcall_N65972 Inheritance.call((jcall_N65972_jo orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_3); }), "isFeature", jcall_N65972_ja); }) orelse return Inheritance.none(JReturn_3)) and (Inheritance.jx(jcall_N66032: { const jcall_N66032_jo = features; const jcall_N66032_ja = .{ JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(GraphicsFeatureFactory.getInstance()) orelse return Inheritance.none(JReturn_3)) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_3); }), "IMAGE_TO_ARRAY_GRAPHICS").*) }; break :jcall_N66032 Inheritance.call((jcall_N66032_jo orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_3); }), "isFeature", jcall_N66032_ja); }) orelse return Inheritance.none(JReturn_3))) and (Inheritance.jx(jcall_N66093: { const jcall_N66093_jo = features; const jcall_N66093_ja = .{ JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(OpenGLFeatureFactory.getInstance()) orelse return Inheritance.none(JReturn_3)) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_3); }), "OPENGL").*) }; break :jcall_N66093 Inheritance.call((jcall_N66093_jo orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_3); }), "isDefault", jcall_N66093_ja); }) orelse return Inheritance.none(JReturn_3)))) {
             return true;
         } else {
             return false;

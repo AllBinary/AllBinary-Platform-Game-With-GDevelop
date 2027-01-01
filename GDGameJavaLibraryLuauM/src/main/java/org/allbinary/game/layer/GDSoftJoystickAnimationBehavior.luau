@@ -27,6 +27,7 @@ local Animation = java_lazy("org.allbinary.animation.Animation")
 local AnimationInterfaceFactoryInterface = java_lazy("org.allbinary.animation.AnimationInterfaceFactoryInterface")
 local IndexedAnimation = java_lazy("org.allbinary.animation.IndexedAnimation")
 local SimultaneousCompoundIndexedAnimation = java_lazy("org.allbinary.animation.compound.SimultaneousCompoundIndexedAnimation")
+local GDConfig = java_lazy("org.allbinary.game.layout.GDConfig")
 local GDObject = java_lazy("org.allbinary.game.layout.GDObject")
 local GPoint = java_lazy("org.allbinary.graphics.GPoint")
 local PointFactory = java_lazy("org.allbinary.graphics.PointFactory")
@@ -222,6 +223,10 @@ function GDSoftJoystickAnimationBehavior:init(gdObject, animationInterfaceFactor
         local indexedAnimationArray = java_super(GDAnimationBehaviorBase, "init", 2)(self, gdObject, animationInterfaceFactoryInterfaceArray)
         local simultaneousCompoundIndexedAnimation = indexedAnimationArray[1]
         local animation = simultaneousCompoundIndexedAnimation:getAnimationInterfaceArray()[2]
+        if GDConfig.getInstance():isFingerControls() then
+            animation:setDx(JR.arshift(gdObject.width, 2))
+            animation:setDy(JR.arshift(gdObject.height, 2))
+        end
         self.initialX_pGDSoftJoystickAnimationBehavior = animation:getDx()
         self.initialY_pGDSoftJoystickAnimationBehavior = animation:getDy()
         return indexedAnimationArray
@@ -235,12 +240,12 @@ function GDSoftJoystickAnimationBehavior:set(gameLayer, gdObject)
         local animation = simultaneousCompoundIndexedAnimation:getAnimationInterfaceArray()[2]
         local softJoystickInterface = gdObject
         local point = softJoystickInterface:getPoint()
-        if point == PointFactory.getInstance().ZERO_ZERO then
+        if rawequal(point, PointFactory.getInstance().ZERO_ZERO) then
             animation:setDx(self.initialX_pGDSoftJoystickAnimationBehavior)
             animation:setDy(self.initialY_pGDSoftJoystickAnimationBehavior)
         else
-            animation:setDx(point:getX() - gameLayer:getXP() - (JR.arshift(gameLayer:getWidth(), 2)))
-            animation:setDy(point:getY() - gameLayer:getYP() - (JR.arshift(gameLayer:getHeight(), 2)))
+            animation:setDx((((point:getX() - gameLayer:getXP() - (JR.arshift(gameLayer:getWidth(), 2))) + 2147483648) % 4294967296 - 2147483648))
+            animation:setDy((((point:getY() - gameLayer:getYP() - (JR.arshift(gameLayer:getHeight(), 2))) + 2147483648) % 4294967296 - 2147483648))
         end
 end
 java_overload(GDSoftJoystickAnimationBehavior, "set", 2, function(java_a1, java_a2) return true and (java_a1 == nil or java_is(java_a1, "GDGameLayer")) and (java_a2 == nil or java_is(java_a2, "GDObject")) end, "ClassOrInterfaceType:GDGameLayer,ClassOrInterfaceType:GDObject")

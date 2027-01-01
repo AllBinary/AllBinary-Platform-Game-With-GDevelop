@@ -1,4 +1,4 @@
-{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules #-}
+{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules, BangPatterns #-}
 {-# LANGUAGE TypeOperators, FlexibleInstances, FlexibleContexts, DataKinds, TypeApplications, MultiParamTypeClasses, UndecidableInstances #-}
 {-# OPTIONS_GHC -fno-cse -fno-full-laziness #-}
 -- 
@@ -83,7 +83,7 @@ init_2 this kind jsonObject = do
         initFields_ this
         pure () -- super(...) is in the record above
         gdProjectStrings <- (GDProjectStrings.getInstance)
-        assignedValue <- (JSONObject.getBoolean jsonObject (jget (gdProjectStrings).sMOOTHED))
+        assignedValue <- (JSONObject.optBoolean jsonObject (jget (gdProjectStrings).sMOOTHED) False)
         jset (this).smooth (assignedValue)
         pure ()
 

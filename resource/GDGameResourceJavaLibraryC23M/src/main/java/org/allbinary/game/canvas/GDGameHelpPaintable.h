@@ -37,6 +37,7 @@ typedef struct GDGameHelpPaintable GDGameHelpPaintable;
 struct GDGameHelpPaintable {
     HelpPaintable base;
 };
+extern const JavaRefs GDGameHelpPaintable_refs;
 
 
 GDGameHelpPaintable* GDGameHelpPaintable_new(void);

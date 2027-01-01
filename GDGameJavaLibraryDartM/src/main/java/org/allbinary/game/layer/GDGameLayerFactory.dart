@@ -78,12 +78,12 @@ class GDGameLayerFactory {
     }
     
 
-    GDGameLayer create(int layoutIndex, dynamic name, GDObject gdObject, double scaleX, double scaleY, GDConditionWithGroupActions collidableBehavior) {
+    GDGameLayer create([dynamic layoutIndex = jnone, dynamic name = jnone, dynamic gdObject = jnone, dynamic scaleX = jnone, dynamic scaleY = jnone, dynamic collidableBehavior = jnone]) {
         if (!name.startsWith(gdObject.name)) {
-            final String animationName = (this.animationInterfaceFactoryInterfaceArray.length > 0 ? this.animationInterfaceFactoryInterfaceArray[0]!.toString() : "empty");
-            this.logUtil.put(StringMaker().append(name).append(" GDObject name: ").append(gdObject.name).append(" animationInterfaceFactoryInterfaceArray size: ").appendint(this.animationInterfaceFactoryInterfaceArray.length).append(" animationInterfaceFactoryInterfaceArray[0]: ").append(animationName).toString(), this, "create", JException('Exception', ''));
+            final String animationName = (this.animationInterfaceFactoryInterfaceArray.length > 0 ? jToString(this.animationInterfaceFactoryInterfaceArray[0]!) : "empty");
+            this.logUtil.put(jToString(StringMaker().append(name).append(" GDObject name: ").append(gdObject.name).append(" animationInterfaceFactoryInterfaceArray size: ").appendint(this.animationInterfaceFactoryInterfaceArray.length).append(" animationInterfaceFactoryInterfaceArray[0]: ").append(animationName)), this, "create", JException('Exception', ''));
         }
-        final Rectangle rectangle = Rectangle(PointFactory.getInstance().ZERO_ZERO, JMath.toInt32(((this.layerInfo.getWidth()).toDouble() * scaleX)), JMath.toInt32(((this.layerInfo.getHeight()).toDouble() * scaleY)));
+        final Rectangle rectangle = Rectangle(PointFactory.getInstance().ZERO_ZERO, JMath.toInt32((jfloat(jfloat((this.layerInfo.getWidth()).toDouble()) * scaleX))), JMath.toInt32((jfloat(jfloat((this.layerInfo.getHeight()).toDouble()) * scaleY))));
         gdObject.updateScale(scaleX, scaleY);
         final GDGameLayer gameLayer = GDGameLayer(NullAnimationFactory.getFactoryInstance().getInstance1(0), this.gameLayerList, this.gameLayerDestroyedList, this.behaviorList, VelocityProperties(9600, 9600), RemoteInfo.REMOTE_INFO, this.groupInterface, name, this.animationInterfaceFactoryInterfaceArray, this.proceduralAnimationInterfaceFactoryInterfaceArray, rectangle, this.rectangleArrayOfArrays, ViewPosition.getInstanceD(), gdObject, this.animationBehaviorFactory.create(), this.resetAnimationBehavior);
         return gameLayer;

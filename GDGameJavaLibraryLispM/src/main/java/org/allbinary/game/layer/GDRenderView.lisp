@@ -13,7 +13,8 @@
    (f_top :initform 0)
    (f_width :initform 0)
    (f_height :initform 0)
-   (f_excluded :initform nil)))
+   (f_excluded :initform nil)
+   (f_projectPart :initform nil)))
 
 (defvar GDRenderView.jcell_EMPTY :jnone)
 (defun GDRenderView.jstatic_EMPTY ()
@@ -33,7 +34,18 @@
     
     
     (setf (slot-value this 'f_excluded) "")
+    (setf (slot-value this 'f_projectPart) "")
   this)
+
+    
+(unless (fboundp 'jm_showProject_3) (defgeneric jm_showProject_3 (this p1 p2 p3)))
+(defmethod jm_showProject_3 ((this GDRenderView) _part _width _height)
+  (declare (ignorable this _part _width _height))
+  (let ()
+    (block jreturn
+        (setf (JR.lexicalField this 'f_width) _width)
+        (setf (JR.lexicalField this 'f_height) _height)
+        (setf (JR.lexicalField this 'f_projectPart) _part))))
 
     
 (unless (fboundp 'jm_capture_6) (defgeneric jm_capture_6 (this p1 p2 p3 p4 p5 p6)))
@@ -52,9 +64,15 @@
 (unless (fboundp 'jm_paint_5) (defgeneric jm_paint_5 (this p1 p2 p3 p4 p5)))
 (defmethod jm_paint_5 ((this GDRenderView) _graphics _x _y _width _height)
   (declare (ignorable this _graphics _x _y _width _height))
-  (let (_clipX _clipY _clipW _clipH _projection _saved _mapped _item _i)
-  (declare (ignorable _clipX _clipY _clipW _clipH _projection _saved _mapped _item _i))
+  (let (_color _clipX _clipY _clipW _clipH _projection _saved _mapped _item _i)
+  (declare (ignorable _color _clipX _clipY _clipW _clipH _projection _saved _mapped _item _i))
     (block jreturn
+        (if (> (length (JR.lexicalField this 'f_projectPart)) 0)
+            (progn
+            (setf _color (jm_getColor_0 _graphics))
+            (jm_paintPart_6 (GDProjectEditor.jm_getInstance_0) _graphics (JR.lexicalField this 'f_projectPart) _x _y (JR.lexicalField this 'f_width) (JR.lexicalField this 'f_height))
+            (jm_setColor_1 _graphics _color)
+            (return-from jreturn t)))
         (if (or (or (or (<= (JR.lexicalField this 'f_width) 0) (<= (JR.lexicalField this 'f_height) 0)) (<= _width 0)) (<= _height 0))
             (progn
             (return-from jreturn nil)))

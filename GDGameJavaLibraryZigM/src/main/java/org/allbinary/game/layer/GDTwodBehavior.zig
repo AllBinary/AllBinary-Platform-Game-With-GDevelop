@@ -14,7 +14,8 @@
 // package org.allbinary.game.layer
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -30,13 +31,14 @@ pub const GDTwodBehavior = struct {
     const Self = @This();
     pub const java_name = "org.allbinary.game.layer.GDTwodBehavior";
     pub const java_virtual = true;
-    jdynamic: ?Object = null,
+    jdynamic: ?Object = null, jrc: JavaRc.Rc = .{},
     animationBehavior: ?*GDAnimationBehaviorBase = null,
     rotationRemainder: f32 = 0.0,
 
     fn initFields(this: *Self) void {
+        _ = this;
         
-        this.rotationRemainder = 0.0;
+        
     }
     
 
@@ -44,6 +46,7 @@ pub const GDTwodBehavior = struct {
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit1(animationBehavior);
         return this;
     }
@@ -51,7 +54,7 @@ pub const GDTwodBehavior = struct {
     pub fn jinit1(this: *Self, animationBehavior: ?*GDAnimationBehaviorBase) void {
         _ = &this;
         this.initFields();
-        this.animationBehavior = animationBehavior;
+        JavaRc.store(&this.animationBehavior, animationBehavior);
     }
     
 
@@ -64,35 +67,35 @@ pub const GDTwodBehavior = struct {
 
     // throws Exception
     pub fn reset(self: *Self, gameLayer: ?*GDGameLayer, gdObject: ?*GDObject) void {
-        self.rotationRemainder = 0.0;
-        _ = Inheritance.call(self.animationBehavior.?, "set", .{ gameLayer, gdObject });
+        self.rotationRemainder = @as(f32, @floatFromInt(@as(i32, 0)));
+        _ = Inheritance.call((JavaRc.rd(self.animationBehavior) orelse { Inheritance.raiseNull(); return; }), "set", .{ gameLayer, gdObject });
     }
     
 
     pub fn updateRotation(self: *Self, gameLayer: ?*GDGameLayer, timeDelta: i64) void {
-        const gdObject: ?*GDObject = Inheritance.upcast(?*GDObject, Inheritance.fieldPointer(gameLayer.?, "gdObject").*);
-        const newPortion: f32 = (Inheritance.divide(Inheritance.number(f32, Inheritance.arithmetic(.multiply, Inheritance.fieldPointer(gdObject.?, "rotationP").*, timeDelta)), 1000.0));
-        self.rotationRemainder = self.rotationRemainder + newPortion;
-        const angleAdjustment: i16 = @as(i16, @intFromFloat(self.rotationRemainder));
-        if (Inheritance.number(i32, angleAdjustment) != 0) {
-            var adjustedAngle2: i32 = Inheritance.plus(Inheritance.fieldPointer(gdObject.?, "angleP").*, angleAdjustment);
-            while (adjustedAngle2 > 359) {
-                adjustedAngle2 -= 360;
+        const gdObject: ?*GDObject = Inheritance.upcast(?*GDObject, JavaRc.rd(Inheritance.fieldPointer((gameLayer orelse { Inheritance.raiseNull(); return; }), "gdObject").*));
+        const newPortion: f32 = (((Inheritance.fieldPointer((gdObject orelse { Inheritance.raiseNull(); return; }), "rotationP").* * @as(f32, @floatFromInt(timeDelta))) / @as(f32, 1000.0)));
+        self.rotationRemainder = (self.rotationRemainder + newPortion);
+        const angleAdjustment: i16 = Inheritance.number(i16, Inheritance.toInteger(i32, self.rotationRemainder));
+        if ((@as(i32, angleAdjustment) != @as(i32, 0))) {
+            var adjustedAngle2: i32 = (@as(i32, Inheritance.fieldPointer((gdObject orelse { Inheritance.raiseNull(); return; }), "angleP").*) +% @as(i32, angleAdjustment));
+            while ((adjustedAngle2 > @as(i32, 359))) {
+                adjustedAngle2 = (adjustedAngle2 -% @as(i32, 360));
             }
-            while (adjustedAngle2 < 0) {
-                adjustedAngle2 += 360;
+            while ((adjustedAngle2 < @as(i32, 0))) {
+                adjustedAngle2 = (adjustedAngle2 +% @as(i32, 360));
             }
-            _ = Inheritance.call(gdObject.?, "setAngle", .{ Inheritance.number(i16, adjustedAngle2) });
-            Inheritance.fieldPointer(gdObject.?, "angleP").* = Inheritance.number(i16, adjustedAngle2);
-            _ = Inheritance.call(Inheritance.call(self, "getAnimationBehavior", .{  }).?, "setRotation", .{ gameLayer, angleAdjustment });
-            self.rotationRemainder -= @as(f32, @floatFromInt(angleAdjustment));
+            _ = (Inheritance.jx((gdObject orelse { Inheritance.raiseNull(); return; }).setAngle(Inheritance.number(i16, adjustedAngle2))) orelse return);
+            Inheritance.fieldPointer((gdObject orelse { Inheritance.raiseNull(); return; }), "angleP").* = Inheritance.number(i16, adjustedAngle2);
+            _ = (Inheritance.jx(Inheritance.call(((Inheritance.jx(self.getAnimationBehavior()) orelse return) orelse { Inheritance.raiseNull(); return; }), "setRotation", .{ gameLayer, angleAdjustment })) orelse return);
+            self.rotationRemainder = (self.rotationRemainder - @as(f32, @floatFromInt(angleAdjustment)));
         } else {
         }
     }
     
 
     pub fn getAnimationBehavior(self: *Self) ?*GDAnimationBehaviorBase {
-        return Inheritance.upcast(?*GDAnimationBehaviorBase, self.animationBehavior);
+        return Inheritance.upcast(?*GDAnimationBehaviorBase, JavaRc.rd(self.animationBehavior));
     }
 };
 

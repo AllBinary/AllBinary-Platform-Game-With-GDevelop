@@ -64,15 +64,22 @@ class BasicColorFactory;
         
 class PlacementAllBinaryJ2METiledLayer: public AllBinaryJ2METiledLayer {
 
-public: PlacementAllBinaryJ2METiledLayer(int32_t dataId, TiledLayer* tiledLayer, std::vector<std::vector<int32_t>> i_Map2DArray, int32_t debugColor);
+    public: using JavaTwoStep = void;
+    public: explicit PlacementAllBinaryJ2METiledLayer(JavaBlank javaBlank);
+        
+public: PlacementAllBinaryJ2METiledLayer(int32_t dataId, TiledLayer* tiledLayer, JavaArray<JavaArray<int32_t>> i_Map2DArray, int32_t debugColor);
+public: void javaConstruct(int32_t dataId, TiledLayer* tiledLayer, JavaArray<JavaArray<int32_t>> i_Map2DArray, int32_t debugColor);
+    public: //array parameters by reference: temporaries
 
-    public: void setPosition(int32_t x, int32_t y, int32_t z);
+    public: virtual void setPosition(int32_t x, int32_t y, int32_t z);
 
-    public: void paint(Graphics* graphics);
+    public: virtual void paint(Graphics* graphics);
 
-    private: std::vector<int32_t> colorArray;
+    private: /*final*/JavaFin<JavaArray<int32_t>> colorArray = {};
 
-    public: void paintPlacementDebug(Graphics* graphics);
+    public: virtual void paintPlacementDebug(Graphics* graphics);
+
+    private: void javaFields();
 
 
 };

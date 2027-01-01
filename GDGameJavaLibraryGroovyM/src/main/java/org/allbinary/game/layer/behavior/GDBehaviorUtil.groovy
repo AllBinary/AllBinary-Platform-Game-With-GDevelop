@@ -18,7 +18,13 @@ public class GDBehaviorUtil {
 
     public final int DRAGGABLE_BEHAVIOR_INDEX = 1;
 
-    public final int MAX = this.DRAGGABLE_BEHAVIOR_INDEX + 1;
+    public final int PHYSICS2_BEHAVIOR_INDEX = 2;
+
+    public final int TOPDOWNMOVEMENT_BEHAVIOR_INDEX = this.PHYSICS2_BEHAVIOR_INDEX + 1;
+
+    public final int SPRITEPROJECTION_BEHAVIOR_INDEX = this.TOPDOWNMOVEMENT_BEHAVIOR_INDEX + 1;
+
+    public final int MAX = this.SPRITEPROJECTION_BEHAVIOR_INDEX + 1;
 
     public GDBehavior getInstance(final int index) {
         if (index == this.PATHFINDING_BEHAVIOR_INDEX) {

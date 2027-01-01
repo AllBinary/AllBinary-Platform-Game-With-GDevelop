@@ -100,7 +100,7 @@
                 (block jbreak (loop while (and (< _index (length _svg)) (Character.jm_isDigit_1 (JR.charAt _svg _index))) do
                         (block jcontinue
                     (setf _index (JR.i32 (+ _index 1))))))
-                (if (and (< _index (length _svg)) (eq (JR.charAt _svg _index) (char-code #\.)))
+                (if (and (< _index (length _svg)) (= (JR.charAt _svg _index) (char-code #\.)))
                     (progn
                     (setf _index (JR.i32 (+ _index 1)))
                     (block jbreak (loop while (and (< _index (length _svg)) (Character.jm_isDigit_1 (JR.charAt _svg _index))) do

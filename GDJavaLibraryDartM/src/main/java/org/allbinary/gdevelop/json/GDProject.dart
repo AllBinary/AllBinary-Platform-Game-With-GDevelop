@@ -30,13 +30,13 @@ import 'package:allbinary/org/allbinary/gdevelop/json/GDExternalLayout.dart';
 class GDProject {
     late LogUtil logUtil;
     late String LOAD;
-    late String OBJECTS;
-    late String VARIABLES;
-    late String LAYOUTS;
-    late String EXTERNAL_LAYOUT;
+    dynamic OBJECTS;
+    dynamic VARIABLES;
+    dynamic LAYOUTS;
+    dynamic EXTERNAL_LAYOUT;
     late GDIde gdIde;
     late String packageName;
-    dynamic name;
+    late String name;
     late String version;
     late Rectangle gameResolutionSize;
     int maxFPS = 0;
@@ -84,7 +84,7 @@ class GDProject {
     }
     
 
-    void load(dynamic gameAsConfiguration) {
+    void load(JSONObject gameAsConfiguration) {
         final GDProjectStrings gdProjectStrings = GDProjectStrings.getInstance();
         this.gdIde.load(gameAsConfiguration);
         final JSONObject properties = gameAsConfiguration.getJSONObject(gdProjectStrings.PROPERTIES);
@@ -98,9 +98,9 @@ class GDProject {
         this.minFPS = properties.getInt(gdProjectStrings.MIN_FPS);
         this.verticalSyncActivatedByDefault = properties.getBoolean(gdProjectStrings.VERTICAL_SYNC);
         this.scaleMode = properties.getString(gdProjectStrings.SCALE_MODE);
-        this.adaptGameResolutionAtRuntime = properties.getBoolean(gdProjectStrings.ADAPT_GAME_RESOLUTION_AT_RUNTIME);
+        this.adaptGameResolutionAtRuntime = properties.has(gdProjectStrings.ADAPT_GAME_RESOLUTION_AT_RUNTIME) && properties.getBoolean(gdProjectStrings.ADAPT_GAME_RESOLUTION_AT_RUNTIME);
         this.sizeOnStartupMode = properties.getString(gdProjectStrings.SIZE_ON_STARTUP_MODE);
-        this.projectUuid = properties.getString(gdProjectStrings.PROJECT_UUID);
+        this.projectUuid = (properties.has(gdProjectStrings.PROJECT_UUID) ? properties.getString(gdProjectStrings.PROJECT_UUID) : StringUtil.getInstance().EMPTY_STRING);
         final JSONObject resourceJSONObject = gameAsConfiguration.getJSONObject(gdProjectStrings.RESOURCES);
         this.resourcesManager = GDResourcesManager(resourceJSONObject);
         final GDObjectFactory objectFactory = GDObjectFactory.getInstance();
@@ -111,27 +111,27 @@ class GDProject {
             objectJSONObject = objectJSONArray.getJSONObject(index);
             this.objectList.add(objectFactory.create(objectJSONObject));
         }
-        this.logUtil.putF(this.OBJECTS + jstr(this.objectList.size()), this, this.LOAD);
+        this.logUtil.putF(jstr(this.OBJECTS) + jstr(this.objectList.size()), this, this.LOAD);
         final JSONArray variableJSONArray = gameAsConfiguration.getJSONArray(gdProjectStrings.VARIABLES);
         size = variableJSONArray.length();
         for (int index = 0; index < size; index++) {
             this.variableList.add(GDVariable(variableJSONArray.getJSONObject(index)));
         }
-        this.logUtil.putF(this.VARIABLES + jstr(this.variableList.size()), this, this.LOAD);
+        this.logUtil.putF(jstr(this.VARIABLES) + jstr(this.variableList.size()), this, this.LOAD);
         final JSONArray layoutsJSONArray = gameAsConfiguration.getJSONArray(gdProjectStrings.LAYOUTS);
         size = layoutsJSONArray.length();
         for (int index = 0; index < size; index++) {
             objectJSONObject = layoutsJSONArray.getJSONObject(index);
             this.layoutList.add(GDLayout(objectJSONObject));
         }
-        this.logUtil.putF(this.LAYOUTS + jstr(this.layoutList.size()), this, this.LOAD);
+        this.logUtil.putF(jstr(this.LAYOUTS) + jstr(this.layoutList.size()), this, this.LOAD);
         final JSONArray externalLayoutsJSONArray = gameAsConfiguration.getJSONArray(gdProjectStrings.EXTERNAL_LAYOUTS);
         size = externalLayoutsJSONArray.length();
         for (int index = 0; index < size; index++) {
             objectJSONObject = externalLayoutsJSONArray.getJSONObject(index);
             this.externalLayoutList.add(GDExternalLayout(objectJSONObject));
         }
-        this.logUtil.putF(this.EXTERNAL_LAYOUT + jstr(this.externalLayoutList.size()), this, this.LOAD);
+        this.logUtil.putF(jstr(this.EXTERNAL_LAYOUT) + jstr(this.externalLayoutList.size()), this, this.LOAD);
     }
 }
 

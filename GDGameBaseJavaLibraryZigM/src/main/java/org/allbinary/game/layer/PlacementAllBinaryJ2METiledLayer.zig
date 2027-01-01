@@ -14,7 +14,8 @@
 // package org.allbinary.game.layer
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -30,7 +31,7 @@ pub const PlacementAllBinaryJ2METiledLayer = struct {
     colorArray: []i32 = &.{},
 
     fn initFields(this: *Self) void {
-        this.colorArray = (allocator.dupe(i32, &[_]i32{ Inheritance.call(Inheritance.fieldPointer(BasicColorFactory.getInstance().?, "RED").*.?, "intValue", .{  }), Inheritance.call(Inheritance.fieldPointer(BasicColorFactory.getInstance().?, "GREEN").*.?, "intValue", .{  }), Inheritance.call(Inheritance.fieldPointer(BasicColorFactory.getInstance().?, "YELLOW").*.?, "intValue", .{  }), Inheritance.call(Inheritance.fieldPointer(BasicColorFactory.getInstance().?, "BLUE").*.?, "intValue", .{  }) }) catch unreachable);
+        JavaRc.store(&this.colorArray, Inheritance.arrayDupe(i32, &[_]i32{ (Inheritance.jx((Inheritance.fieldPointer(((Inheritance.jx(BasicColorFactory.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }), "RED").* orelse { Inheritance.raiseNull(); return; }).intValue()) orelse return), (Inheritance.jx((Inheritance.fieldPointer(((Inheritance.jx(BasicColorFactory.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }), "GREEN").* orelse { Inheritance.raiseNull(); return; }).intValue()) orelse return), (Inheritance.jx((Inheritance.fieldPointer(((Inheritance.jx(BasicColorFactory.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }), "YELLOW").* orelse { Inheritance.raiseNull(); return; }).intValue()) orelse return), (Inheritance.jx((Inheritance.fieldPointer(((Inheritance.jx(BasicColorFactory.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }), "BLUE").* orelse { Inheritance.raiseNull(); return; }).intValue()) orelse return) }));
     }
     
 
@@ -38,25 +39,26 @@ pub const PlacementAllBinaryJ2METiledLayer = struct {
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit4(dataId, tiledLayer, i_Map2DArray, debugColor);
         return this;
     }
 
     pub fn jinit4(this: *Self, dataId: ?*Integer, tiledLayer: ?*TiledLayer, i_Map2DArray: [][]i32, debugColor: i32) void {
         _ = &this;
-        Inheritance.construct(&this.base, "create4", .{ dataId, tiledLayer, i_Map2DArray, debugColor });
-        this.initFields();
+        Inheritance.construct(&this.base, "create4", .{ dataId, tiledLayer, i_Map2DArray, debugColor }); if (Inheritance.thrown()) return;
+        this.initFields(); if (Inheritance.thrown()) return;
         Inheritance.bindOverrides(this);
     }
     
 
     pub fn setPosition(self: *Self, x: i32, y: i32, z: i32) void {
-        _ = Inheritance.callSuper(&self.base, "setPosition", .{ x, y, z });
+        _ = self.base.setPosition(x, y, z);
     }
     
 
     pub fn paint(self: *Self, graphics: ?*Graphics) void {
-        _ = Inheritance.callSuper(&self.base, "paint", .{ graphics });
+        _ = self.base.paint(graphics);
     }
     
 

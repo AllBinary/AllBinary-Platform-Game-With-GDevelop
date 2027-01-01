@@ -64,16 +64,22 @@ class GDConditionWithGroupActions
             : public virtual Object
              {
 
-    private: static GDConditionWithGroupActions* NULL_GD_CONDITION_WITH_GROUP_ACTIONS_owner();
-    public: static GDConditionWithGroupActions* NULL_GD_CONDITION_WITH_GROUP_ACTIONS;
+    private: static JavaVar<GDConditionWithGroupActions*>& NULL_GD_CONDITION_WITH_GROUP_ACTIONS_owner();
+    public: static /*final*/JavaFin<GDConditionWithGroupActions*> NULL_GD_CONDITION_WITH_GROUP_ACTIONS;
 
-    public: BasicArrayList* groupWithActionsList;
+    public: using JavaTwoStep = void;
+    public: explicit GDConditionWithGroupActions(JavaBlank javaBlank);
+        
+    public: /*final*/JavaFin<BasicArrayList*> groupWithActionsList = {};
 
-    public: BasicArrayList* actionForGroupsList;
+    public: /*final*/JavaFin<BasicArrayList*> actionForGroupsList = {};
 
 public: GDConditionWithGroupActions();
+public: void javaConstruct();
 
-    public: void append(StringMaker* stringBuilder);
+    public: virtual void append(StringMaker* stringBuilder);
+
+    private: void javaFields();
 
 };
 

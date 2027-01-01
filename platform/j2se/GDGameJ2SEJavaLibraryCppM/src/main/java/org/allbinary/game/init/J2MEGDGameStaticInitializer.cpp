@@ -27,13 +27,6 @@
         
         #include "org/allbinary/game/init/J2MEGDGameStaticInitializer.h"
         
-#include <org/allbinary/canvas/GameStatisticsFactory.h>
-#include <org/allbinary/game/combat/damage/AnimationDamageFloaters.h>
-#include <org/allbinary/game/combat/damage/PtsDamageFloaters.h>
-#include <org/allbinary/util/ImmutableBasicArrayList.h>
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingletonDebug.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <vector>
         
@@ -77,10 +70,19 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-J2MEGDGameStaticInitializer::J2MEGDGameStaticInitializer(std::vector<ResourceInitialization*> resourceInitializationArray, int32_t portion) : GDGameStaticInitializer(resourceInitializationArray, portion){
+J2MEGDGameStaticInitializer::J2MEGDGameStaticInitializer(JavaBlank javaBlank) : GDGameStaticInitializer(javaBlank) {
+            (void) javaBlank;
+        }
 
-                        //super/this constructor call is in the constructor initializer list.
-                        
+        
+J2MEGDGameStaticInitializer::J2MEGDGameStaticInitializer(JavaArray<ResourceInitialization*> resourceInitializationArray, int32_t portion) : J2MEGDGameStaticInitializer(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct(resourceInitializationArray, portion));
+        }
+        
+auto J2MEGDGameStaticInitializer::javaConstruct(JavaArray<ResourceInitialization*> resourceInitializationArray, int32_t portion) -> void
+            {
+        (JavaTemps(), JavaSuper<GDGameStaticInitializer>{this, resourceInitializationArray, portion});
+
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -90,7 +92,7 @@ J2MEGDGameStaticInitializer::J2MEGDGameStaticInitializer(std::vector<ResourceIni
                 //@Throws(Exception.constructor)
             
     auto J2MEGDGameStaticInitializer::initFeatureResources() -> void{
-FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()->add(new GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory(GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory::DEFAULT_IMAGE_ANIMATIONS));
+(JavaTemps(), javaHere(JavaTemps().keep(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()))->add(JavaTemps().keep(JavaNew<GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory>(javaRaw(GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory::DEFAULT_IMAGE_ANIMATIONS)).get())));
     
 }
 

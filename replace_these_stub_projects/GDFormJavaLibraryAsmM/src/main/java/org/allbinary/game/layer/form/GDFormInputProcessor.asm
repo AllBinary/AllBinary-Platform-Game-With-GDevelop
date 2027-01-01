@@ -50,6 +50,41 @@ f_GDFormInputProcessor__sset_instance: ; jsig I>I
     mov rsp, rbp
     pop rbp
     ret
+section .data
+g_GDFormInputProcessor__sv_gdForm: dq 0
+section .text
+f_GDFormInputProcessor__sget_gdForm: ; jsig >I
+    push rbp
+    mov rbp, rsp
+    call f_GDFormInputProcessor__clinit ; jsig >I
+    push qword [g_GDFormInputProcessor__sv_gdForm]
+    call f_jr_rd ; jsig I>I
+    add rsp, 8
+    jmp .ret
+    xor eax, eax
+.ret:
+    mov rsp, rbp
+    pop rbp
+    ret
+f_GDFormInputProcessor__sset_gdForm: ; jsig I>I
+    push rbp
+    mov rbp, rsp
+    call f_GDFormInputProcessor__clinit ; jsig >I
+    cmp qword [g_jexc], 0
+    jne .L0
+    lea rax, [g_GDFormInputProcessor__sv_gdForm]
+    push rax
+    push qword [rbp+16]
+    call f_jr_sset ; jsig II>I
+    add rsp, 16
+.L0:
+    mov rax, [rbp+16]
+    jmp .ret
+    xor eax, eax
+.ret:
+    mov rsp, rbp
+    pop rbp
+    ret
 f_GDFormInputProcessor__clinit: ; jsig >I
     push rbp
     mov rbp, rsp
@@ -99,6 +134,23 @@ f_GDFormInputProcessor__clinit: ; jsig >I
     add rsp, 16
     jmp .ret
 .L4:
+    lea rax, [g_GDFormInputProcessor__sv_gdForm]
+    push rax
+    call f_GDForm__new_0 ; jsig >I
+    push rax
+    call f_jr_sset ; jsig II>I
+    add rsp, 16
+    push qword [rbp-8]
+    call f_jr_st ; jsig I>I
+    add rsp, 8
+    test rax, rax
+    jz .L5
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L5:
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I

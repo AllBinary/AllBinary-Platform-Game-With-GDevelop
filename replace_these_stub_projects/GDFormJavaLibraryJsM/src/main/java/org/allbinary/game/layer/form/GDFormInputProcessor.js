@@ -13,6 +13,8 @@
 */
 /* Generated Code Do Not Modify */
 import { Object } from '../../../../../java/lang/Object.js';
+//Current folder imports from return types, extended types, and scope (deduplicated)
+import { GDForm } from './GDForm.js';
 //sameFolderImports - not GWT import - same folder const GDFormInput
 export class GDFormInputProcessor extends Object {
     static getInstance() {
@@ -29,3 +31,4 @@ export class GDFormInputProcessor extends Object {
     }
 }
 GDFormInputProcessor.instance = new GDFormInputProcessor();
+GDFormInputProcessor.gdForm = new GDForm();

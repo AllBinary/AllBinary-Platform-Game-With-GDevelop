@@ -863,7 +863,10 @@ class GDInstructionState extends ::JObject {
         if (!this.clickEnds.isEmpty_0()) {
             local last = jint(this.clickEnds.size_0() - 1);
             local focused = (((layer.isVisible_0() && layer.sceneLayerVisible) && this.inside_2(layer, this.clickStarts.get_1(last))) && this.inside_2(layer, this.clickEnds.get_1(last)));
-            layer.getDimensionalBehavior_0().getAnimationBehavior_0().setFocus_1(focused);
+            ::GDTextInputFocus.getInstance_0().click_2(layer, focused);
+            if (focused) {
+                ::GDTextInputFocus.getInstance_0().press_2(layer, jint(this.clickEnds.get_1(last).getX_0() - layer.getXP_0()));
+            }
         }
     }
     
@@ -1322,7 +1325,7 @@ class GDInstructionState extends ::JObject {
         local copy = source.strokeSurface.snapshot_0();
         target.strokeSurface = copy;
         target.gdObject.setX_1((source.getXP_0() + source.strokeSurface.left_0()));
-        target.gdObject.setY_1(jint(source.getYP_0() + source.strokeSurface.top_0()));
+        target.gdObject.setY_1((source.getYP_0() + source.strokeSurface.top_0()));
         target.gdObject.updateSize_2(copy.width_0(), copy.height_0());
         target.updateSize_0();
         target.updatePosition_0();
@@ -1399,7 +1402,7 @@ class GDInstructionState extends ::JObject {
             local palette = type.getField_1("palette").get_1(data);
             local rgb = jgetclass(palette).getMethod_2("getRGB", ::jinheritedstatic(::Integer, "TYPE")).invoke_2(palette, pixel);
             local alpha = type.getMethod_3("getAlpha", ::jinheritedstatic(::Integer, "TYPE"), ::jinheritedstatic(::Integer, "TYPE")).invoke_3(data, x, y);
-            this.sampledColor = ((((jint(alpha << (24 & 31))) | ((jgetclass(rgb).getField_1("red").getInt_1(rgb) << 16))) | ((jgetclass(rgb).getField_1("green").getInt_1(rgb) << 8))) | jgetclass(rgb).getField_1("blue").getInt_1(rgb));
+            this.sampledColor = ((((jint(alpha << (24 & 31))) | (jint(jgetclass(rgb).getField_1("red").getInt_1(rgb) << (16 & 31)))) | (jint(jgetclass(rgb).getField_1("green").getInt_1(rgb) << (8 & 31)))) | jgetclass(rgb).getField_1("blue").getInt_1(rgb));
             this.sampledX = x;
             this.sampledY = y;
             this.sampled = true;
@@ -2693,7 +2696,7 @@ class GDInstructionState extends ::JObject {
 
     function structureNumber_3(array, index, key) {
         local path = ((((array + "[") + jstr(this.eventNumber_1(index))) + "].") + key);
-        return jint(::Double.parseDouble_1(this.structureStrings.getOrDefault_2(path, "0")));
+        return jd2i(::Double.parseDouble_1(this.structureStrings.getOrDefault_2(path, "0")));
     }
     
 
@@ -3594,22 +3597,27 @@ class GDInstructionState_GDInstructionState_Anon_request_1 extends ::JObject {
                     try {
                     connection.setConnectTimeout_1(10000);
                     connection.setReadTimeout_1(15000);
-                    connection.setRequestMethod_1((this.method.isEmpty_0() ? "GET" : this.method));
-                    connection.setRequestProperty_2("Content-Type", (this.contentType.isEmpty_0() ? "application/x-www-form-urlencoded" : this.contentType));
-                    if ((!this.body.isEmpty_0() && !"GET".equalsIgnoreCase_1(connection.getRequestMethod_0()))) {
+                    connection.setRequestMethod_1(((this.method.length_0() == 0) ? "GET" : this.method));
+                    connection.setRequestProperty_2("Content-Type", ((this.contentType.length_0() == 0) ? "application/x-www-form-urlencoded" : this.contentType));
+                    if (((this.body.length_0() != 0) && !"GET".equalsIgnoreCase_1(connection.getRequestMethod_0()))) {
                         connection.setDoOutput_1(true);
+                        local output = connection.getOutputStream_0();
+                        local jthrown7 = null;
                         try {
-                            local output = connection.getOutputStream_0();
                             try {
                             output.write_1(this.body.getBytes_1("UTF-8"));
-                            } catch (jresourcev) { if (output != null) { try { output.close_0(); } catch (jsuppressed) { } } throw jresourcev; }
-                            if (output != null) output.close_0();
                         } catch (jcaught7) {
                             throw jcaught7;
                         }
+                        } catch (jfinally7) {
+                            jthrown7 = jfinally7;
+                        }
+                            output.close_0();
+                        if (jthrown7 != null) throw jthrown7;
                     }
+                    local input = connection.getInputStream_0();
+                    local jthrown8 = null;
                     try {
-                        local input = connection.getInputStream_0();
                         try {
                         local data = ::ByteArrayOutputStream().jinit_ByteArrayOutputStream_0();
                         local buffer = jnewarray(4096, 0);
@@ -3618,11 +3626,14 @@ class GDInstructionState_GDInstructionState_Anon_request_1 extends ::JObject {
                             data.write_3(buffer, 0, length);
                         }
                         this.jouter.responses.add_1(::GDInstructionState_Response().jinit_GDInstructionState_Response_4(this.token, this.result, data.toString_1("UTF-8"), this.continuation));
-                        } catch (jresourcev) { if (input != null) { try { input.close_0(); } catch (jsuppressed) { } } throw jresourcev; }
-                        if (input != null) input.close_0();
                     } catch (jcaught8) {
                         throw jcaught8;
                     }
+                    } catch (jfinally8) {
+                        jthrown8 = jfinally8;
+                    }
+                        input.close_0();
+                    if (jthrown8 != null) throw jthrown8;
                 } catch (jcaught6) {
                     throw jcaught6;
                 }

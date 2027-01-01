@@ -27,8 +27,6 @@
         
         #include "org/allbinary/game/canvas/GDGameMenuPaintable.h"
         
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <cstdint>
             #include <memory>
@@ -78,10 +76,19 @@
 #endif
 
 
-GDGameMenuPaintable::GDGameMenuPaintable(Paintable* paintable) : GameScrollMenuPaintable(new MainGameDemoStatePaintable(OwnershipPaintable::getInstance(), paintable), OwnershipPaintable::getInstance(), GDGameHelpPaintable::getInstance(), BasicColorFactory::getInstance()->YELLOW){
+GDGameMenuPaintable::GDGameMenuPaintable(JavaBlank javaBlank) : GameScrollMenuPaintable(javaBlank) {
+            (void) javaBlank;
+        }
 
-                        //super/this constructor call is in the constructor initializer list.
-                        
+        
+GDGameMenuPaintable::GDGameMenuPaintable(Paintable* paintable) : GDGameMenuPaintable(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct(paintable));
+        }
+        
+auto GDGameMenuPaintable::javaConstruct(Paintable* paintable) -> void
+            {
+        (JavaTemps(), JavaSuper<GameScrollMenuPaintable>{this, JavaTemps().keep(JavaNew<MainGameDemoStatePaintable>(JavaTemps().keep(OwnershipPaintable::getInstance()), paintable).get()), JavaTemps().keep(OwnershipPaintable::getInstance()), JavaTemps().keep(GDGameHelpPaintable::getInstance()), JavaTemps().keep(javaHere(JavaTemps().keep(BasicColorFactory::getInstance()))->YELLOW)});
+
 
                             //For kotlin this is before the body of the constructor.
                     

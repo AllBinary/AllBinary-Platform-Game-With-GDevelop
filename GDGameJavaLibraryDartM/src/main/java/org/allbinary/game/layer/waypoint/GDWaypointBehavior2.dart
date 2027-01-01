@@ -87,7 +87,7 @@ class GDWaypointBehavior2 extends GDWaypointBehavior {
     void initRange(int weaponRange) {
         super.initRange(weaponRange);
         this.closeRange = weaponRange;
-        this.sensorRange = (weaponRange * 4) as int;
+        this.sensorRange = jint(weaponRange * 4);
         this.associatedAdvancedRTSGameLayer.getWaypoint2LogHelper().initRange(this.associatedAdvancedRTSGameLayer, this.closeRange, this.sensorRange);
     }
     
@@ -104,14 +104,14 @@ class GDWaypointBehavior2 extends GDWaypointBehavior {
 
     @override
     void processTick(dynamic allBinaryLayerManager) {
-        if (this.waypointPathsListP == GDWaypointBehavior.DEFAULT) {
+        if (identical(this.waypointPathsListP, GDWaypointBehavior.DEFAULT)) {
             return;
         }
-        if (this.currentTargetLayerInterfaceP != CollidableDestroyableDamageableLayer.getNullInstance() && this.getCurrentGeographicMapCellHistory().getTotalVisited() > this.getCurrentGeographicMapCellHistory().getTotalNotVisited()) {
+        if (!identical(this.currentTargetLayerInterfaceP, CollidableDestroyableDamageableLayer.getNullInstance()) && this.getCurrentGeographicMapCellHistory().getTotalVisited() > this.getCurrentGeographicMapCellHistory().getTotalNotVisited()) {
             this.updatePathOnTargetMove(this.unitWaypointStrings_jfield.VISITED_MOST_OF_THE_PATH);
         }
         if (this.waypointPathRunnable.isRunning()) {
-            if (this.waypointPathsListP != GDWaypointBehavior2.runningWaypointPathList) {
+            if (!identical(this.waypointPathsListP, GDWaypointBehavior2.runningWaypointPathList)) {
                 this.waypointPathRunnable.setRunning(false);
                 if (this.waitingOnTargetPath) {
                     this.setTargetPath();
@@ -146,7 +146,7 @@ class GDWaypointBehavior2 extends GDWaypointBehavior {
 
     void onEnemyMovement(PathFindingLayerInterface layerInterface) {
         final int anotherTargetDistance = this.layerDistanceUtil.getDistance((this.associatedAdvancedRTSGameLayer as CollidableDestroyableDamageableLayer), ((layerInterface as dynamic) as CollidableDestroyableDamageableLayer));
-        if (layerInterface == this.currentTargetLayerInterfaceP) {
+        if (identical(layerInterface, this.currentTargetLayerInterfaceP)) {
             this.setCurrentTargetDistance(anotherTargetDistance);
         } else {
             this.processPossibleTarget(layerInterface, anotherTargetDistance);
@@ -156,7 +156,7 @@ class GDWaypointBehavior2 extends GDWaypointBehavior {
 
     void processPossibleTarget(PathFindingLayerInterface layerInterface, int anotherTargetDistance) {
         bool isShorterThanCurrentTargetDistance = this.getCurrentTargetDistance() > anotherTargetDistance;
-        bool isCurrentTargetDestroyed = this.currentTargetLayerInterfaceP != CollidableDestroyableDamageableLayer.getNullInstance() && this.currentTargetLayerInterfaceP.isDestroyed();
+        bool isCurrentTargetDestroyed = !identical(this.currentTargetLayerInterfaceP, CollidableDestroyableDamageableLayer.getNullInstance()) && this.currentTargetLayerInterfaceP.isDestroyed();
         this.associatedAdvancedRTSGameLayer.getWaypoint2LogHelper().processPossibleTarget(this.associatedAdvancedRTSGameLayer, this, layerInterface, anotherTargetDistance, isShorterThanCurrentTargetDistance, isCurrentTargetDestroyed);
         if (this.isWaypointListEmptyOrOnlyTargets() && this.isInSensorRange(((layerInterface as dynamic) as CollidableDestroyableDamageableLayer), anotherTargetDistance) && (isShorterThanCurrentTargetDistance || isCurrentTargetDestroyed)) {
             this.associatedAdvancedRTSGameLayer.getWaypoint2LogHelper().processSetTarget(this.associatedAdvancedRTSGameLayer, this, layerInterface, anotherTargetDistance);
@@ -170,11 +170,11 @@ class GDWaypointBehavior2 extends GDWaypointBehavior {
 
     void teleportIfNoProgress() {
         if (this.isTrackingWaypoint()) {
-            if (this.progressTimeDelayHelper.isTimeTNT() && this.nextUnvisitedPathGeographicMapCellPositionP != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
+            if (this.progressTimeDelayHelper.isTimeTNT() && !identical(this.nextUnvisitedPathGeographicMapCellPositionP, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)) {
                 this.associatedAdvancedRTSGameLayer.teleportTo(this.nextUnvisitedPathGeographicMapCellPositionP);
             }
             if (this.getCompleteTimeDelayHelper().isTimeTNT()) {
-                final GeographicMapCellPosition geographicMapCellPosition = jJavaCast<GeographicMapCellPosition>(this.currentGeographicMapCellHistoryP.getTracked().get((this.currentGeographicMapCellHistoryP.getSize() - 1).toInt()));
+                final GeographicMapCellPosition geographicMapCellPosition = jJavaCast<GeographicMapCellPosition>(this.currentGeographicMapCellHistoryP.getTracked().get(jint(this.currentGeographicMapCellHistoryP.getSize() - 1)));
                 this.associatedAdvancedRTSGameLayer.teleportTo(geographicMapCellPosition);
             }
         }
@@ -184,12 +184,12 @@ class GDWaypointBehavior2 extends GDWaypointBehavior {
     @override
     void updatePathOnTargetMove(covariant String reason) {
         final CollidableDestroyableDamageableLayer currentTargetLayerInterface = this.currentTargetLayerInterfaceP;
-        if (currentTargetLayerInterface != CollidableDestroyableDamageableLayer.getNullInstance()) {
+        if (!identical(currentTargetLayerInterface, CollidableDestroyableDamageableLayer.getNullInstance())) {
             final GeographicMapCellPosition geographicMapCellPosition = ((currentTargetLayerInterface as PathFindingLayerInterface)).getCurrentGeographicMapCellPosition();
-            if (geographicMapCellPosition == SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
+            if (identical(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)) {
                 return;
             }
-            if (this.currentTargetGeographicMapCellPosition != geographicMapCellPosition) {
+            if (!identical(this.currentTargetGeographicMapCellPosition, geographicMapCellPosition)) {
                 this.associatedAdvancedRTSGameLayer.getWaypoint2LogHelper().targetMovedSoRetarget(this.associatedAdvancedRTSGameLayer);
                 this.setWaypointPathsList(GDWaypointBehavior.DEFAULT);
                 this.setTarget((currentTargetLayerInterface as PathFindingLayerInterface));
@@ -202,7 +202,7 @@ class GDWaypointBehavior2 extends GDWaypointBehavior {
     
 
     @override
-    void setTarget(covariant PathFindingLayerInterface layerInterface) {
+    void setTarget([dynamic layerInterface = jnone]) {
         final int anotherTargetDistance = this.layerDistanceUtil.getDistance((this.associatedAdvancedRTSGameLayer as AllBinaryLayer), ((layerInterface as dynamic) as AllBinaryLayer));
         this.setTargetWithDistance(layerInterface, anotherTargetDistance);
     }
@@ -219,14 +219,14 @@ class GDWaypointBehavior2 extends GDWaypointBehavior {
         this.targetListP.clear();
         if (!this.isCloseRange(((layerInterface as dynamic) as CollidableDestroyableDamageableLayer), anotherTargetDistance) && this.canInsertWaypoint(0, this.currentTargetLayerInterfaceP)) {
             final GeographicMapCellPosition geographicMapCellPosition = this.associatedAdvancedRTSGameLayer.getCurrentGeographicMapCellPosition();
-            if (geographicMapCellPosition == SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
+            if (identical(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)) {
                 return;
             }
             PathFindingLayerInterface pathFindingLayerInterface = ((this.currentTargetLayerInterfaceP as PathFindingLayerInterface));
             final WaypointBase waypoint = pathFindingLayerInterface.getWaypointBehavior().getWaypoint();
             final BasicArrayList list = waypoint.getPathsListFromCacheOnly(geographicMapCellPosition);
             this.setWaypointPathsList(list);
-            if (this.waypointPathsListP == BasicArrayListUtil.getInstance().getImmutableInstance()) {
+            if (identical(this.waypointPathsListP, BasicArrayListUtil.getInstance().getImmutableInstance())) {
                 this.targetWithoutCachedPathLayerInterface = this.currentTargetLayerInterfaceP;
             } else if (this.waypointPathsListP.size() != 0) {
                 this.setTargetPath();
@@ -236,14 +236,14 @@ class GDWaypointBehavior2 extends GDWaypointBehavior {
     
 
     void setTargetPath() {
-        if (this.currentTargetLayerInterfaceP != CollidableDestroyableDamageableLayer.getNullInstance()) {
+        if (!identical(this.currentTargetLayerInterfaceP, CollidableDestroyableDamageableLayer.getNullInstance())) {
             if (this.currentTargetLayerInterfaceP.isDestroyed()) {
                 this.associatedAdvancedRTSGameLayer.getWaypoint2LogHelper().setTargetPath(this.associatedAdvancedRTSGameLayer);
                 this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings_jfield.KILL, BasicColorFactory.getInstance().ORANGE);
                 this.clearTarget();
                 return;
             }
-            if (this.currentTargetLayerInterfaceP == this.waypointPathRunnable.getTargetLayer()) {
+            if (identical(this.currentTargetLayerInterfaceP, this.waypointPathRunnable.getTargetLayer())) {
                 this.associatedAdvancedRTSGameLayer.getWaypoint2LogHelper().setTargetPathIgnoreNewPath(this.associatedAdvancedRTSGameLayer, this);
                 this.insertWaypoint(0, this.currentTargetLayerInterfaceP);
                 this.setRandomGeographicMapCellHistory(this.waypointPathsListP);
@@ -270,7 +270,7 @@ class GDWaypointBehavior2 extends GDWaypointBehavior {
                 this.removeWaypoint(targetLayer, this.unitWaypointStrings_jfield.WAYPOINT_DESTROYED);
             } else {
                 final GeographicMapCellPosition geographicMapCellPosition = this.associatedAdvancedRTSGameLayer.getCurrentGeographicMapCellPosition();
-                if (geographicMapCellPosition == SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
+                if (identical(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)) {
                     return;
                 }
                 if (this.isTrackingWaypoint()) {
@@ -278,16 +278,16 @@ class GDWaypointBehavior2 extends GDWaypointBehavior {
                     if (this.visitIfAtMidPoint(geographicMapCellPosition)) {
                         this.associatedAdvancedRTSGameLayer.getWaypoint2LogHelper().processWaypointTrackedVisit(this.associatedAdvancedRTSGameLayer, geographicMapCellPosition);
                     }
-                    if (this.currentGeographicMapCellHistoryP.isAllVisited2() && this.currentTargetLayerInterfaceP != CollidableDestroyableDamageableLayer.getNullInstance()) {
+                    if (this.currentGeographicMapCellHistoryP.isAllVisited2() && !identical(this.currentTargetLayerInterfaceP, CollidableDestroyableDamageableLayer.getNullInstance())) {
                         final PathFindingLayerInterface oldWaypointLayer = (this.currentTargetLayerInterfaceP as PathFindingLayerInterface);
                         oldWaypointLayer.getWaypointBehavior().getWaypoint().visit(this.associatedAdvancedRTSGameLayer);
                         this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings_jfield.ALL_VISITED_SHORT, BasicColorFactory.getInstance().GREEN);
                         this.updatePathOnTargetMove(this.unitWaypointStrings_jfield.u_ALL_VISITED_SHORT);
                     }
-                } else if (this.currentTargetLayerInterfaceP == CollidableDestroyableDamageableLayer.getNullInstance() || this.waypointOverridesAttacking) {
+                } else if (identical(this.currentTargetLayerInterfaceP, CollidableDestroyableDamageableLayer.getNullInstance()) || this.waypointOverridesAttacking) {
                     final BasicArrayList list = targetLayer.getWaypointBehavior().getWaypoint().getPathsListFromCacheOnly(geographicMapCellPosition);
                     this.setWaypointPathsList(list);
-                    if (this.waypointPathsListP == BasicArrayListUtil.getInstance().getImmutableInstance()) {
+                    if (identical(this.waypointPathsListP, BasicArrayListUtil.getInstance().getImmutableInstance())) {
                         this.waitingOnWaypointPath = true;
                         this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings_jfield.THINKING, BasicColorFactory.getInstance().GREEN);
                         this.runWaypointPathTask(targetLayer);
@@ -316,27 +316,27 @@ class GDWaypointBehavior2 extends GDWaypointBehavior {
 
     bool visitIfAtMidPoint(GeographicMapCellPosition geographicMapCellPosition) {
         final CollidableDestroyableDamageableLayer unitLayer = (this.associatedAdvancedRTSGameLayer as CollidableDestroyableDamageableLayer);
-        if (geographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION && identical(this.nextUnvisitedPathGeographicMapCellPositionP, geographicMapCellPosition)) {
+        if (!identical(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) && identical(this.nextUnvisitedPathGeographicMapCellPositionP, geographicMapCellPosition)) {
             final GPoint point = geographicMapCellPosition.getMidPoint();
             final GPoint afterNextPoint = this.afterNextUnvisitedPathGeographicMapCellPosition.getMidPoint();
             bool beyondMidPoint = true;
             if (geographicMapCellPosition.getColumn() == this.afterNextUnvisitedPathGeographicMapCellPosition.getColumn()) {
             } else if (point.getX() < afterNextPoint.getX()) {
-                if (unitLayer.getXP() + unitLayer.getHalfWidth() < point.getX()) {
+                if (jint(unitLayer.getXP() + (unitLayer.getHalfWidth() as int)) < point.getX()) {
                     beyondMidPoint = false;
                 }
             } else {
-                if (unitLayer.getXP() + unitLayer.getHalfWidth() > point.getX()) {
+                if (jint(unitLayer.getXP() + (unitLayer.getHalfWidth() as int)) > point.getX()) {
                     beyondMidPoint = false;
                 }
             }
             if (geographicMapCellPosition.getRow() == this.afterNextUnvisitedPathGeographicMapCellPosition.getRow()) {
             } else if (point.getY() < afterNextPoint.getY()) {
-                if (unitLayer.getYP() + unitLayer.getHalfHeight() < point.getY()) {
+                if (jint(unitLayer.getYP() + (unitLayer.getHalfHeight() as int)) < point.getY()) {
                     beyondMidPoint = false;
                 }
             } else {
-                if (unitLayer.getYP() + unitLayer.getHalfHeight() > point.getY()) {
+                if (jint(unitLayer.getYP() + (unitLayer.getHalfHeight() as int)) > point.getY()) {
                     beyondMidPoint = false;
                 }
             }
@@ -349,7 +349,7 @@ class GDWaypointBehavior2 extends GDWaypointBehavior {
     
 
     void processTargetList() {
-        for (int index = (this.getPossibleTargetList().size() - 1).toInt(); index >= 0; index--) {
+        for (int index = jint(this.getPossibleTargetList().size() - 1); index >= 0; index--) {
             final PathFindingLayerInterface layerInterface = jJavaCast<PathFindingLayerInterface>(this.getPossibleTargetList().get(index));
             if (layerInterface.isDestroyed()) {
                 this.getPossibleTargetList().remove(layerInterface);
@@ -357,7 +357,7 @@ class GDWaypointBehavior2 extends GDWaypointBehavior {
                 this.onEnemyMovement(layerInterface);
             }
         }
-        if (this.targetWithoutCachedPathLayerInterface != CollidableDestroyableDamageableLayer.getNullInstance()) {
+        if (!identical(this.targetWithoutCachedPathLayerInterface, CollidableDestroyableDamageableLayer.getNullInstance())) {
             this.waitingOnTargetPath = true;
             this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings_jfield.THINKING_ABOUT_TARGET, BasicColorFactory.getInstance().GREEN);
             this.runWaypointPathTask((this.currentTargetLayerInterfaceP as PathFindingLayerInterface));
@@ -368,7 +368,7 @@ class GDWaypointBehavior2 extends GDWaypointBehavior {
     
 
     void processTargeting() {
-        if (this.currentTargetLayerInterfaceP != CollidableDestroyableDamageableLayer.getNullInstance() && (this.isInSensorRange(this.currentTargetLayerInterfaceP, this.getCurrentTargetDistance()) || this.isTrackingWaypoint() || this.targetWithoutSensors)) {
+        if (!identical(this.currentTargetLayerInterfaceP, CollidableDestroyableDamageableLayer.getNullInstance()) && (this.isInSensorRange(this.currentTargetLayerInterfaceP, this.getCurrentTargetDistance()) || this.isTrackingWaypoint() || this.targetWithoutSensors)) {
             if (this.currentTargetLayerInterfaceP.isDestroyed()) {
                 this.associatedAdvancedRTSGameLayer.getWaypoint2LogHelper().targetDestroyed(this.associatedAdvancedRTSGameLayer);
                 this.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(this.unitWaypointStrings_jfield.KILL, BasicColorFactory.getInstance().ORANGE);
@@ -384,13 +384,13 @@ class GDWaypointBehavior2 extends GDWaypointBehavior {
                 final GeographicMapCompositeInterface geographicMapCompositeInterface = (associatedAdvancedRTSGameLayer2.allBinaryGameLayerManagerP as GeographicMapCompositeInterface);
                 final BasicGeographicMap geographicMapInterface = geographicMapCompositeInterface.getGeographicMapInterface()[0]!;
                 final dynamic tiledLayer = geographicMapInterface.getAllBinaryTiledLayer();
-                dx = ((associatedAdvancedRTSGameLayer2.getXP() + associatedAdvancedRTSGameLayer2.getHalfWidth() - point.getX() + tiledLayer.getXP()).toInt()) as int;
-                dy = ((associatedAdvancedRTSGameLayer2.getYP() + associatedAdvancedRTSGameLayer2.getHalfHeight() - point.getY() + tiledLayer.getYP()).toInt()) as int;
+                dx = jint(associatedAdvancedRTSGameLayer2.getXP() + (associatedAdvancedRTSGameLayer2.getHalfWidth() as int) - (point.getX() as int) + (tiledLayer.getXP() as int));
+                dy = jint(associatedAdvancedRTSGameLayer2.getYP() + (associatedAdvancedRTSGameLayer2.getHalfHeight() as int) - (point.getY() as int) + (tiledLayer.getYP() as int));
                 this.associatedAdvancedRTSGameLayer.getWaypoint2LogHelper().processTargeting(this.associatedAdvancedRTSGameLayer, dx, dy);
             } else {
                 this.associatedAdvancedRTSGameLayer.getWaypoint2LogHelper().processTargetingNonWayPoint(this.associatedAdvancedRTSGameLayer, dx, dy);
-                dx = (((associatedAdvancedRTSGameLayer2.getXP() + associatedAdvancedRTSGameLayer2.getHalfWidth()) - (this.currentTargetLayerInterfaceP.getXP() + this.currentTargetLayerInterfaceP.getHalfWidth())).toInt()) as int;
-                dy = (((associatedAdvancedRTSGameLayer2.getYP() + associatedAdvancedRTSGameLayer2.getHalfHeight()) - (this.currentTargetLayerInterfaceP.getYP() + this.currentTargetLayerInterfaceP.getHalfHeight())).toInt()) as int;
+                dx = jint((associatedAdvancedRTSGameLayer2.getXP() + (associatedAdvancedRTSGameLayer2.getHalfWidth() as int)) - ((this.currentTargetLayerInterfaceP.getXP() + (this.currentTargetLayerInterfaceP.getHalfWidth() as int)) as int));
+                dy = jint((associatedAdvancedRTSGameLayer2.getYP() + (associatedAdvancedRTSGameLayer2.getHalfHeight() as int)) - ((this.currentTargetLayerInterfaceP.getYP() + (this.currentTargetLayerInterfaceP.getHalfHeight() as int)) as int));
             }
             this.associatedAdvancedRTSGameLayer.trackToDXY(dx, dy);
         } else {
@@ -407,7 +407,7 @@ class GDWaypointBehavior2 extends GDWaypointBehavior {
         this.setCurrentPathGeographicMapCellPosition(this.associatedAdvancedRTSGameLayer.getCurrentGeographicMapCellPosition());
         this.setNextUnvisitedPathGeographicMapCellPosition(this.currentGeographicMapCellHistoryP.getFirstUnvisited());
         this.afterNextUnvisitedPathGeographicMapCellPosition = this.currentGeographicMapCellHistoryP.getAfterIfNotLast(this.nextUnvisitedPathGeographicMapCellPositionP);
-        if (this.getCurrentPathGeographicMapCellPosition() != this.nextUnvisitedPathGeographicMapCellPositionP) {
+        if (!identical(this.getCurrentPathGeographicMapCellPosition(), this.nextUnvisitedPathGeographicMapCellPositionP)) {
             this.progressTimeDelayHelper.setStartTimeTNT();
         }
     }
@@ -442,7 +442,7 @@ class GDWaypointBehavior2 extends GDWaypointBehavior {
         this.associatedAdvancedRTSGameLayer.getWaypoint2LogHelper().removeWaypoint(this.associatedAdvancedRTSGameLayer, this, waypointLayer, reason);
         this.targetListP.remove(waypointLayer);
         this.associatedAdvancedRTSGameLayer.getWaypoint2LogHelper().removeWaypointList(this.associatedAdvancedRTSGameLayer, this, this.targetListP);
-        if (this.currentTargetLayerInterfaceP == waypointLayer) {
+        if (identical(this.currentTargetLayerInterfaceP, waypointLayer)) {
             this.associatedAdvancedRTSGameLayer.getWaypoint2LogHelper().removeWaypointClear(this.associatedAdvancedRTSGameLayer);
             this.clearTarget();
         }
@@ -465,7 +465,7 @@ class GDWaypointBehavior2 extends GDWaypointBehavior {
         if (list.size() == 0) {
             return true;
         }
-        for (int index = (list.size() - 1).toInt(); index >= 0; index--) {
+        for (int index = jint(list.size() - 1); index >= 0; index--) {
             final PathFindingLayerInterface layerInterface = jJavaCast<PathFindingLayerInterface>(list.get(index));
             if (layerInterface.isWaypointListEmptyOrOnlyTargets()) {
                 return false;
@@ -476,20 +476,20 @@ class GDWaypointBehavior2 extends GDWaypointBehavior {
     
 
     bool isCloseRange(CollidableDestroyableDamageableLayer layerInterface, int targetDistance) {
-        return targetDistance < this.closeRange + layerInterface.getHalfHeight();
+        return targetDistance < jint(this.closeRange + (layerInterface.getHalfHeight() as int));
     }
     
 
     @override
     bool isInSensorRange(covariant CollidableDestroyableDamageableLayer layerInterface, int targetDistance) {
-        return targetDistance < this.sensorRange + layerInterface.getHalfHeight();
+        return targetDistance < jint(this.sensorRange + (layerInterface.getHalfHeight() as int));
     }
     
 
     @override
     String getCurrentTargetingStateString() {
         final StringMaker stringBuffer = StringMaker();
-        if (this.currentTargetLayerInterfaceP != CollidableDestroyableDamageableLayer.getNullInstance()) {
+        if (!identical(this.currentTargetLayerInterfaceP, CollidableDestroyableDamageableLayer.getNullInstance())) {
             stringBuffer.append(GDWaypointBehavior2.TARGET_LAYER);
             stringBuffer.append(CommonSeps.getInstance().SPACE);
             stringBuffer.append(this.currentTargetLayerInterfaceP.getName());
@@ -499,7 +499,7 @@ class GDWaypointBehavior2 extends GDWaypointBehavior {
             stringBuffer.append(CommonSeps.getInstance().SPACE);
             stringBuffer.appendint(this.getCurrentTargetDistance());
         }
-        return stringBuffer.toString();
+        return jToString(stringBuffer);
     }
     
 

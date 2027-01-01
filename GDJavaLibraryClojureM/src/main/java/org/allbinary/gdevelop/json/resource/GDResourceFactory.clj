@@ -27,6 +27,9 @@
   (JR/fdefault this :KIND nil)
   (JR/fdefault this :IMAGE nil)
   (JR/fdefault this :AUDIO nil)
+  (JR/fdefault this :ATLAS nil)
+  (JR/fdefault this :SPINE nil)
+  (JR/fdefault this :MODEL_3D nil)
   (JR/fdefault this :FONT nil)
   (JR/fdefault this :VIDEO nil)
   (JR/fdefault this :JSON nil)
@@ -37,6 +40,9 @@
     (JR/fset this :KIND "kind")
     (JR/fset this :IMAGE "image")
     (JR/fset this :AUDIO "audio")
+    (JR/fset this :ATLAS "atlas")
+    (JR/fset this :SPINE "spine")
+    (JR/fset this :MODEL_3D "model3D")
     (JR/fset this :FONT "font")
     (JR/fset this :VIDEO "video")
     (JR/fset this :JSON "json")
@@ -59,41 +65,53 @@
 
     
 (defn jm_get_1 [this p_kind]
-  (let [ l_kind p_kind l_commonStrings (volatile! nil)]
-        (if (JR/eq (JR/invoke l_kind :jm_compareTo_1 (JR/fget this :IMAGE)) 0)
+  (let [ l_kind p_kind l_commonStrings (volatile! nil)](JR/method
+        (if (JR/sequals (JR/fget this :ATLAS) l_kind)
+            (do
+            (JR/jreturn (JR/fget this :ATLAS))))
+        (if (JR/sequals (JR/fget this :SPINE) l_kind)
+            (do
+            (JR/jreturn (JR/fget this :SPINE))))
+        (if (JR/sequals (JR/fget this :MODEL_3D) l_kind)
+            (do
+            (JR/jreturn (JR/fget this :MODEL_3D))))
+        (if (== (JR/invoke l_kind :jm_compareTo_1 (JR/fget this :IMAGE)) 0)
             (do
             (JR/fget this :IMAGE))
-            (if (JR/eq (JR/invoke l_kind :jm_compareTo_1 (JR/fget this :AUDIO)) 0)
+            (if (== (JR/invoke l_kind :jm_compareTo_1 (JR/fget this :AUDIO)) 0)
             (do
             (JR/fget this :AUDIO))
-            (if (JR/eq (JR/invoke l_kind :jm_compareTo_1 (JR/fget this :FONT)) 0)
+            (if (== (JR/invoke l_kind :jm_compareTo_1 (JR/fget this :FONT)) 0)
             (do
             (JR/fget this :FONT))
-            (if (JR/eq (JR/invoke l_kind :jm_compareTo_1 (JR/fget this :VIDEO)) 0)
+            (if (== (JR/invoke l_kind :jm_compareTo_1 (JR/fget this :VIDEO)) 0)
             (do
             (JR/fget this :VIDEO))
-            (if (JR/eq (JR/invoke l_kind :jm_compareTo_1 (JR/fget this :JSON)) 0)
+            (if (== (JR/invoke l_kind :jm_compareTo_1 (JR/fget this :JSON)) 0)
             (do
             (JR/fget this :JSON))
-            (if (JR/eq (JR/invoke l_kind :jm_compareTo_1 (JR/fget this :TILE_MAP)) 0)
+            (if (== (JR/invoke l_kind :jm_compareTo_1 (JR/fget this :TILE_MAP)) 0)
             (do
             (JR/fget this :TILE_MAP))
-            (if (JR/eq (JR/invoke l_kind :jm_compareTo_1 (JR/fget this :TILE_SET)) 0)
+            (if (== (JR/invoke l_kind :jm_compareTo_1 (JR/fget this :TILE_SET)) 0)
             (do
             (JR/fget this :TILE_SET))
-            (if (JR/eq (JR/invoke l_kind :jm_compareTo_1 (JR/fget this :BITMAP_FONT)) 0)
+            (if (== (JR/invoke l_kind :jm_compareTo_1 (JR/fget this :BITMAP_FONT)) 0)
             (do
             (JR/fget this :BITMAP_FONT))
             (do
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 l_kind this (JR/fget @l_commonStrings :CONSTRUCTOR))
-            (JR/jthrow (JR/jvm-new java.lang.RuntimeException l_kind)))))))))))))
+            (JR/jthrow (JR/jvm-new java.lang.RuntimeException l_kind))))))))))))))
 (JR/signature 'GDResourceFactory :jm_get_1 "Ljava/lang/String;" 'jm_get_1)
 
     
 (defn jm_create_1 [this p_jsonObject]
-  (let [ l_jsonObject p_jsonObject l_kind (volatile! nil)]
+  (let [ l_jsonObject p_jsonObject l_kind (volatile! nil)](JR/method
         (vreset! l_kind (JR/invoke this :jm_get_1 (JR/invoke l_jsonObject :jm_getString_1 (JR/fget this :KIND))))
+        (if (or (or (JR/eq @l_kind (JR/fget this :ATLAS)) (JR/eq @l_kind (JR/fget this :SPINE))) (JR/eq @l_kind (JR/fget this :MODEL_3D)))
+            (do
+            (JR/jreturn (GDResource/jnew_2 @l_kind l_jsonObject))))
         (if (JR/eq @l_kind (JR/fget this :IMAGE))
             (do
             (GDImageResource/jnew_2 @l_kind l_jsonObject))
@@ -119,7 +137,7 @@
             (do
             (GDBitmapFontResource/jnew_2 @l_kind l_jsonObject))
             (do
-            (JR/jthrow (JR/jvm-new java.lang.RuntimeException @l_kind)))))))))))))
+            (JR/jthrow (JR/jvm-new java.lang.RuntimeException @l_kind))))))))))))))
 (JR/signature 'GDResourceFactory :jm_create_1 "Lorg/json/JSONObject;" 'jm_create_1)
 
 

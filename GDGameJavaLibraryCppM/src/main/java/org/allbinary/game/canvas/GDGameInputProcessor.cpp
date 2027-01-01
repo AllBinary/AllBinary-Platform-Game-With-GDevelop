@@ -27,84 +27,9 @@
         
         #include "org/allbinary/game/canvas/GDGameInputProcessor.h"
         
-#include <org/allbinary/game/score/displayable/HighScoreTextBox.h>
-#include <org/allbinary/game/ag/ai/scroller/TerrainPatrolAI.h>
-#include <org/allbinary/game/canvas/GD0SpecialAnimation.h>
-#include <org/allbinary/game/canvas/GD1SpecialAnimation.h>
-#include <org/allbinary/game/configuration/GameDifficultyOptions.h>
-#include <org/allbinary/game/configuration/LoadGameForm.h>
-#include <org/allbinary/game/displayable/canvas/GameInputMappingCanvas.h>
-#include <org/allbinary/game/displayable/canvas/PopupCommandFormInputProcessor.h>
-#include <org/allbinary/game/input/TestingInputSingleton.h>
-#include <org/allbinary/game/layer/PlayerGameInputGameLayer.h>
-#include <org/allbinary/game/score/HighScoresCanvasLevelChangeInputProcessor.h>
-#include <org/allbinary/input/motion/touch/action/ReleaseTouchInputToGameKeyEventAction.h>
-#include <org/allbinary/game/displayable/canvas/CheatGameInputProcessor.h>
-#include <org/allbinary/game/displayable/canvas/GamePerformanceInitUpdatePaintable.h>
-#include <org/allbinary/game/displayable/canvas/OverlayPaintable.h>
-#include <org/allbinary/game/displayable/canvas/StartIntermissionPaintable.h>
-#include <org/allbinary/game/input/GameInputProcessorComposite.h>
-#include <org/allbinary/game/input/PlayerInput.h>
-#include <org/allbinary/game/layer/special/Special1GameInputInterfaceProcessor.h>
-#include <org/allbinary/game/layer/special/Special1GameInputProcessor.h>
-#include <org/allbinary/game/layer/special/Special2GameInputInterfaceProcessor.h>
-#include <org/allbinary/game/layer/special/Special2GameInputProcessor.h>
-#include <org/allbinary/game/layer/special/Special3GameInputInterfaceProcessor.h>
-#include <org/allbinary/game/layer/special/Special3GameInputProcessor.h>
-#include <org/allbinary/game/layer/special/Special4GameInputInterfaceProcessor.h>
-#include <org/allbinary/game/layer/special/Special4GameInputProcessor.h>
-#include <org/allbinary/game/layer/special/Special5GameInputInterfaceProcessor.h>
-#include <org/allbinary/game/layer/special/Special5GameInputProcessor.h>
-#include <org/allbinary/game/layer/special/SpecialDownGameInputInterfaceProcessor.h>
-#include <org/allbinary/game/layer/special/SpecialDownGameInputProcessor.h>
-#include <org/allbinary/game/layer/special/SpecialFireGameInputInterfaceProcessor.h>
-#include <org/allbinary/game/layer/special/SpecialFireGameInputProcessor.h>
-#include <org/allbinary/game/layer/special/SpecialLeftGameInputInterfaceProcessor.h>
-#include <org/allbinary/game/layer/special/SpecialLeftGameInputProcessor.h>
-#include <org/allbinary/game/layer/special/SpecialRightGameInputInterfaceProcessor.h>
-#include <org/allbinary/game/layer/special/SpecialRightGameInputProcessor.h>
-#include <org/allbinary/game/layer/special/SpecialStrafeLeftGameInputInterfaceProcessor.h>
-#include <org/allbinary/game/layer/special/SpecialStrafeLeftGameInputProcessor.h>
-#include <org/allbinary/game/layer/special/SpecialStrafeRightGameInputInterfaceProcessor.h>
-#include <org/allbinary/game/layer/special/SpecialStrafeRightGameInputProcessor.h>
-#include <org/allbinary/game/layer/special/SpecialUpGameInputInterfaceProcessor.h>
-#include <org/allbinary/game/layer/special/SpecialUpGameInputProcessor.h>
-#include <org/allbinary/android/input/motion/AllAnalogControllerVisitor.h>
-#include <org/allbinary/android/input/motion/event/AnalogControllerConfigurationEventHandler.h>
-#include <org/allbinary/android/input/motion/SingleAnalogControllerVisitor.h>
-#include <org/allbinary/game/combat/destroy/event/DestroyedEventHandler.h>
-#include <org/allbinary/game/configuration/event/GameFeatureEventHandler.h>
-#include <org/allbinary/game/configuration/event/GameInitializedEventHandler.h>
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/game/input/CompleteMotionGestureInputEventHandler.h>
-#include <org/allbinary/game/input/event/DownGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/PressGameKeyEventHandler.h>
-#include <org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/GDRGameInputProcessor.h>
-#include <org/allbinary/game/input/mapping/event/InputMappingEventHandler.h>
-#include <org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h>
-#include <org/allbinary/game/layer/ScalableProcessor.h>
-#include <org/allbinary/game/layer/special/GDCustomMaskCollidableBehavior.h>
-#include <org/allbinary/game/midlet/DemoGameMidletEventHandler.h>
-#include <org/allbinary/game/midlet/GameMidletEventHandler.h>
-#include <org/allbinary/game/terrain/TerrainEventHandler.h>
-#include <org/allbinary/game/tracking/TrackingEventHandler.h>
-#include <org/allbinary/graphics/displayable/event/DisplayChangeEventHandler.h>
-#include <org/allbinary/graphics/displayable/event/LastDisplayChangeEventHandler.h>
-#include <org/allbinary/graphics/opengles/shader/UniformCameraPositionOpenGLProcessor.h>
-#include <org/allbinary/graphics/opengles/shader/UniformLightColorOpenGLProcessor.h>
-#include <org/allbinary/graphics/opengles/shader/UniformLightPositionOpenGLProcessor.h>
-#include <org/allbinary/input/DirectionalAnalogLocationInputProcessor.h>
-#include <org/allbinary/input/event/VirtualKeyboardEventHandler.h>
-#include <org/allbinary/input/motion/gesture/observer/BasicMotionGesturesHandler.h>
-#include <org/allbinary/input/motion/gesture/observer/MovedMotionGesturesHandler.h>
-#include <org/allbinary/input/motion/gesture/observer/ScrolledMotionGesturesHandler.h>
-#include <org/allbinary/layer/event/LayerManagerEventHandler.h>
-#include <org/allbinary/layer/event/ScrollMapEventHandler.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
-#include <org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEventHandler.h>
-#include <org/allbinary/view/event/ViewPositionEventHandler.h>
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
@@ -115,9 +40,25 @@
         
             #include "java/lang/Exception.h"
         
+            #include "java/lang/Math.h"
+        
             #include "java/lang/Integer.h"
         
+            #include "java/lang/Boolean.h"
+        
+#include <java/util/WeakHashMap.h>
+
+      
+#include <java/util/concurrent/ConcurrentLinkedQueue.h>
+
+      
+#include <javax/microedition/lcdui/Canvas.h>
+
+      
 #include <org/allbinary/animation/Animation.h>
+
+      
+#include <org/allbinary/game/input/GDRGameInputProcessor.h>
 
       
 #include <org/allbinary/animation/special/SpecialAnimation.h>
@@ -168,26 +109,528 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #if __has_include("org/allbinary/game/canvas/GDSpecialAnimation.h")
-#include "org/allbinary/game/canvas/GDSpecialAnimation.h"
-#elif __has_include("GDSpecialAnimation.h")
-#include "GDSpecialAnimation.h"
-#endif
-#if __has_include("org/allbinary/game/canvas/GDSceneGlobals.h")
+        #if __has_include("org/allbinary/game/canvas/GDSceneGlobals.h")
 #include "org/allbinary/game/canvas/GDSceneGlobals.h"
 #elif __has_include("GDSceneGlobals.h")
 #include "GDSceneGlobals.h"
 #endif
+//#include "org/allbinary/game/canvas/PhysicalKey.h"
+#if __has_include("org/allbinary/game/canvas/GDSpecialAnimation.h")
+#include "org/allbinary/game/canvas/GDSpecialAnimation.h"
+#elif __has_include("GDSpecialAnimation.h")
+#include "GDSpecialAnimation.h"
+#endif
 
 
-GDGameInputProcessor::GDGameInputProcessor() : logUtil(LogUtil::getInstance()), gameInputStrings(GameInputStrings::getInstance()), gameKeyEventList(new BasicArrayListD()), removalGameKeyEventList(new BasicArrayListD()), keyEventList(new BasicArrayListD()), removalKeyEventList(new BasicArrayListD()), playerGameInput(new PlayerInput(this->keyEventList, this->removalKeyEventList, this->gameKeyEventList, this->removalGameKeyEventList, int32_t(0))) {
+GDGameInputProcessor::GDGameInputProcessor() : GDGameInputProcessor(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
         
+auto GDGameInputProcessor::javaConstruct() -> void {
+        (JavaTemps(), this->javaFields());
+        }
+        
+GDGameInputProcessor::GDGameInputProcessor(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
+
+        auto GDGameInputProcessor::LETTER_SCENES_owner() -> JavaVar<WeakHashMap<GDSceneGlobals*, ConcurrentLinkedQueue<int32_t>*>*>& { static JavaOnce<JavaVar<WeakHashMap<GDSceneGlobals*, ConcurrentLinkedQueue<int32_t>*>*>> value; return value.get([](JavaVar<WeakHashMap<GDSceneGlobals*, ConcurrentLinkedQueue<int32_t>*>*>& made) { made = (JavaTemps(), javaFresh(JavaNew<WeakHashMap<GDSceneGlobals*, ConcurrentLinkedQueue<int32_t>*>>().get())); }); }
+/*final*/JavaFin<WeakHashMap<GDSceneGlobals*, ConcurrentLinkedQueue<int32_t>*>*> GDGameInputProcessor::LETTER_SCENES = std::move(GDGameInputProcessor::LETTER_SCENES_owner());
+auto GDGameInputProcessor::NO_LETTERS_owner() -> JavaVar<ConcurrentLinkedQueue<int32_t>*>& { static JavaOnce<JavaVar<ConcurrentLinkedQueue<int32_t>*>> value; return value.get([](JavaVar<ConcurrentLinkedQueue<int32_t>*>& made) { made = (JavaTemps(), javaFresh(JavaNew<ConcurrentLinkedQueue<int32_t>>().get())); }); }
+/*final*/JavaFin<ConcurrentLinkedQueue<int32_t>*> GDGameInputProcessor::NO_LETTERS = std::move(GDGameInputProcessor::NO_LETTERS_owner());
+decltype(GDGameInputProcessor::activeLetters) GDGameInputProcessor::activeLetters = GDGameInputProcessor::NO_LETTERS;
+
+    auto GDGameInputProcessor::enqueueBoundLetter(int32_t letter, bool down) -> bool{
+
+                        if((JavaTemps(), letter < 'A' || letter > 'Z' || (GDGameInputProcessor::boundLetters&(1<<javaDistance((letter -'A')))) == 0))
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return false;
+
+                                    }
+                                
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(GDGameInputProcessor::enqueueLetter(letter, down));;
+}
+
+
+    auto GDGameInputProcessor::registerLetterInput(GDSceneGlobals* scene) -> void{
+{
+    java::lang::Object::MonitorGuard monitorGuard((JavaTemps(), (GDGameInputProcessor::LETTER_SCENES != nullptr ? javaRaw(GDGameInputProcessor::LETTER_SCENES) : javaRaw(GDGameInputProcessor::LETTER_SCENES_owner()))));
+
+
+                        if((JavaTemps(), !javaHere(GDGameInputProcessor::LETTER_SCENES)->containsKey(scene)))
+                        
+                                    {
+                                    (JavaTemps(), javaHere(GDGameInputProcessor::LETTER_SCENES)->put(scene, JavaTemps().keep(JavaNew<ConcurrentLinkedQueue<int32_t>>().get())));
+    
+
+                                    }
+                                
+
+
+}
+
+}
+
+
+    auto GDGameInputProcessor::enqueueLetter(int32_t letter, bool down) -> bool{
+
+    JavaFin<ConcurrentLinkedQueue<int32_t>*> events = GDGameInputProcessor::activeLetters;;
+    
+
+                        if((JavaTemps(), (dynamic_cast<const void*>(javaRaw(events)) == dynamic_cast<const void*>(javaRaw(GDGameInputProcessor::NO_LETTERS))) || letter < 'A' || letter > 'Z'))
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return false;
+
+                                    }
+                                
+(JavaTemps(), javaHere(events)->offer(down
+                        ?
+                                letter
+                                :
+
+                             -letter));
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return true;
+}
+
+
+                //@Throws(Exception.constructor)
+            
+    auto GDGameInputProcessor::processLetters(GDSceneGlobals* globals, AllBinaryLayerManager* manager) -> void{
+
+    JavaVar<ConcurrentLinkedQueue<int32_t>*> events;;
+    
+
+    int32_t polled = (JavaTemps(), javaHere(JavaTemps().keep(javaHere(globals)->instructions))->polledLetterMask());;
+    
+{
+    java::lang::Object::MonitorGuard monitorGuard((JavaTemps(), (GDGameInputProcessor::LETTER_SCENES != nullptr ? javaRaw(GDGameInputProcessor::LETTER_SCENES) : javaRaw(GDGameInputProcessor::LETTER_SCENES_owner()))));
+
+
+                        if((JavaTemps(), polled != 0 && !javaHere(GDGameInputProcessor::LETTER_SCENES)->containsKey(javaRaw(globals))))
+                        
+                                    {
+                                    (JavaTemps(), GDGameInputProcessor::registerLetterInput(javaRaw(globals)));
+    
+
+                                    }
+                                
+
+                        if((JavaTemps(), !javaHere(GDGameInputProcessor::LETTER_SCENES)->containsKey(javaRaw(globals))))
+                        
+                                    {
+                                    
+
+
+        
+                        for (
+    int32_t key = 'a';(JavaTemps(), key <= 'z' && key < javaHere(globals)->inputProcessorArray.javaLength()); key++)
+        {
+
+                        if(
+                                        (JavaTemps(), (dynamic_cast<const GDRGameInputProcessor*>(JavaTemps().keep(javaHere(globals)->inputProcessorArray[key])) != nullptr))
+                                    )
+                        
+                                    {
+                                    (JavaTemps(), GDGameInputProcessor::registerLetterInput(javaRaw(globals)));
+    
+break;
+
+                    
+
+                                    }
+                                
+}
+
+
+                                    }
+                                
+(JavaTemps(), events= javaFresh(javaHere(GDGameInputProcessor::LETTER_SCENES)->getOrDefault(javaRaw(globals), javaRaw(GDGameInputProcessor::NO_LETTERS))));
+    
+
+
+}
+
+
+                        if(this->currentLetters != events)
+                        
+                                    {
+                                    
+
+
+        
+                        for (
+    int32_t i = 0;(JavaTemps(), i < this->heldLetters.javaLength()); i++)
+        {
+(JavaTemps(), this->heldLetters[i]= false);
+    
+}
+
+this->currentLetters= events;
+    
+
+                                    }
+                                
+GDGameInputProcessor::activeLetters= events;
+    
+
+                        if((JavaTemps(), (dynamic_cast<const void*>(javaRaw(events)) == dynamic_cast<const void*>(javaRaw(GDGameInputProcessor::NO_LETTERS)))))
+                        
+                                    {
+                                    GDGameInputProcessor::boundLetters= 0;
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return ;
+
+                                    }
+                                
+
+    JavaNullable<int32_t> edge = (JavaTemps(), javaHere(events)->poll());;
+    
+
+                        if(edge != 
+                                    nullptr
+                                )
+                        
+                                    {
+                                    
+    int32_t letter = (JavaTemps(), Math::abs(edge));;
+    
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(globals)->instructions))->key(letter, edge > 0));
+    
+(JavaTemps(), this->heldLetters[letter -'A']= edge > 0);
+    
+
+                                    }
+                                
+
+    int32_t bindings = polled;;
+    
+
+
+
+        
+                        for (
+    int32_t i = 0;(JavaTemps(), i < this->heldLetters.javaLength()); i++)
+        {
+
+    int32_t code = 'a' +i;;
+    
+
+                        if((JavaTemps(), code >= javaHere(globals)->inputProcessorArray.javaLength() || !((dynamic_cast<const GDRGameInputProcessor*>(JavaTemps().keep(javaHere(globals)->inputProcessorArray[code])) != nullptr))))
+                        
+                                    {
+                                    
+
+                        continue;
+                    
+
+                                    }
+                                
+(JavaTemps(), bindings |= 1<<javaDistance(i));
+    
+
+    bool released = edge != 
+                                    nullptr
+                                 && edge ==  -('A' +i);;
+    
+
+                        if((JavaTemps(), !this->heldLetters[i] && !released))
+                        
+                                    {
+                                    
+
+                        continue;
+                    
+
+                                    }
+                                
+
+    JavaVar<GameKeyEvent*> key = (JavaTemps(), javaFresh(GameKeyEvent::createEvent(this, int32_t(0), code)));;
+    
+
+                        if(released)
+                        
+                                    {
+                                    (JavaTemps(), javaHere(JavaTemps().keep(javaHere(globals)->inputProcessorArray[code]))->processReleasedEvent(manager, javaRaw(key)));
+    
+
+                                    }
+                                
+                        else {
+                            (JavaTemps(), javaHere(JavaTemps().keep(javaHere(globals)->inputProcessorArray[code]))->processEvent(manager, javaRaw(key)));
+    
+
+                        }
+                            
+}
+
+GDGameInputProcessor::boundLetters= bindings;
+    
+}
+
+
+GDGameInputProcessor::PhysicalKey::PhysicalKey(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
+
+        
+GDGameInputProcessor::PhysicalKey::PhysicalKey(int32_t code) : PhysicalKey(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct(code));
+        }
+        
+auto GDGameInputProcessor::PhysicalKey::javaConstruct(int32_t code) -> void
+            {
+        (JavaTemps(), this->javaFields());
+this->code= code;
+    
+}
+
+
+    auto GDGameInputProcessor::PhysicalKey::enqueue(bool down) -> bool{
+
+                        if(!this->bound)
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return false;
+
+                                    }
+                                
+(JavaTemps(), javaHere(this->edges)->offer(down));
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return true;
+}
+
+
+                //@Throws(Exception.constructor)
+            
+    auto GDGameInputProcessor::PhysicalKey::process(GDSceneGlobals* globals, AllBinaryLayerManager* manager, GameKeyEvent* key) -> void{
+
+    bool hasHandler = (JavaTemps(), (dynamic_cast<const GDRGameInputProcessor*>(JavaTemps().keep(javaHere(globals)->inputProcessorArray[this->code])) != nullptr));;
+    
+
+                        if((JavaTemps(), !hasHandler && !javaHere(JavaTemps().keep(javaHere(globals)->instructions))->pollsPhysicalKey(javaRaw(this->code))))
+                        
+                                    {
+                                    
+                        if(this->bound)
+                        
+                                    {
+                                    this->bound= false;
+    
+(JavaTemps(), javaHere(this->edges)->clear());
+    
+
+                                    }
+                                
+this->held= false;
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return ;
+
+                                    }
+                                
+this->bound= true;
+    
+
+    JavaNullable<bool> edge = (JavaTemps(), javaHere(this->edges)->poll());;
+    
+
+                        if(edge != 
+                                    nullptr
+                                )
+                        
+                                    {
+                                    this->held= edge;
+    
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(globals)->instructions))->key(javaRaw(this->code), javaRaw(this->held)));
+    
+
+                        if(!this->held && hasHandler)
+                        
+                                    {
+                                    (JavaTemps(), javaHere(JavaTemps().keep(javaHere(globals)->inputProcessorArray[this->code]))->processReleasedEvent(manager, javaRaw(key)));
+    
+
+                                    }
+                                
+
+                                    }
+                                
+
+                        if(this->held && hasHandler)
+                        
+                                    {
+                                    (JavaTemps(), javaHere(JavaTemps().keep(javaHere(globals)->inputProcessorArray[this->code]))->processEvent(manager, javaRaw(key)));
+    
+
+                                    }
+                                
+}
+
+
+    auto GDGameInputProcessor::PhysicalKey::javaFields() -> void{
+(JavaTemps(), this->edges= javaFresh(JavaNew<ConcurrentLinkedQueue<bool>>().get()));
+    
+}
+
+auto GDGameInputProcessor::SPACE_owner() -> JavaVar<PhysicalKey*>& { static JavaOnce<JavaVar<PhysicalKey*>> value; return value.get([](JavaVar<PhysicalKey*>& made) { made = (JavaTemps(), javaFresh(JavaNew<PhysicalKey>(32).get())); }); }
+/*final*/decltype(GDGameInputProcessor::SPACE) GDGameInputProcessor::SPACE = std::move(GDGameInputProcessor::SPACE_owner());
+auto GDGameInputProcessor::CONTROL_owner() -> JavaVar<PhysicalKey*>& { static JavaOnce<JavaVar<PhysicalKey*>> value; return value.get([](JavaVar<PhysicalKey*>& made) { made = (JavaTemps(), javaFresh(JavaNew<PhysicalKey>(17).get())); }); }
+/*final*/decltype(GDGameInputProcessor::CONTROL) GDGameInputProcessor::CONTROL = std::move(GDGameInputProcessor::CONTROL_owner());
+auto GDGameInputProcessor::RETURN_owner() -> JavaVar<PhysicalKey*>& { static JavaOnce<JavaVar<PhysicalKey*>> value; return value.get([](JavaVar<PhysicalKey*>& made) { made = (JavaTemps(), javaFresh(JavaNew<PhysicalKey>(javaRaw(Canvas::KEY_NUM0)).get())); }); }
+/*final*/decltype(GDGameInputProcessor::RETURN) GDGameInputProcessor::RETURN = std::move(GDGameInputProcessor::RETURN_owner());
+decltype(GDGameInputProcessor::DIGITS) GDGameInputProcessor::DIGITS = (JavaTemps(), GDGameInputProcessor::createDigitKeys());
+
+    auto GDGameInputProcessor::createDigitKeys() -> JavaArray<PhysicalKey*>{
+
+    JavaArray<PhysicalKey*> keys = (JavaTemps(), JavaArray<PhysicalKey*>(10));;
+    
+(JavaTemps(), keys[0]= GDGameInputProcessor::RETURN);
+    
+
+
+
+        
+                        for (
+    int32_t digit = 1;(JavaTemps(), digit < keys.javaLength()); digit++)
+        {
+(JavaTemps(), keys[digit]= javaFresh(JavaNew<PhysicalKey>(Canvas::KEY_NUM0 +digit).get()));
+    
+}
+
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return keys;
+}
+
+
+    auto GDGameInputProcessor::createDigitEvents() -> JavaArray<GameKeyEvent*>{
+
+    JavaArray<GameKeyEvent*> events = (JavaTemps(), JavaArray<GameKeyEvent*>(JavaTemps().keep(GDGameInputProcessor::DIGITS.javaLength())));;
+    
+
+
+
+        
+                        for (
+    int32_t digit = 0;(JavaTemps(), digit < events.javaLength()); digit++)
+        {
+(JavaTemps(), events[digit]= javaFresh(GameKeyEvent::createEvent(this, int32_t(0), JavaTemps().keep(javaHere(JavaTemps().keep(GDGameInputProcessor::DIGITS[digit]))->code))));
+    
+}
+
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(events);
+}
+
+
+    auto GDGameInputProcessor::enqueueDigit(int32_t digit, bool down) -> bool{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(javaHere(JavaTemps().keep(GDGameInputProcessor::DIGITS[digit]))->enqueue(down));;
+}
+
+
+    auto GDGameInputProcessor::enqueueControl(bool down) -> bool{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(javaHere(GDGameInputProcessor::CONTROL)->enqueue(down));;
+}
+
+
+    auto GDGameInputProcessor::enqueueSpace(bool down) -> bool{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(javaHere(GDGameInputProcessor::SPACE)->enqueue(down));;
+}
+
+
+    auto GDGameInputProcessor::enqueueReturn(bool down) -> bool{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(javaHere(GDGameInputProcessor::RETURN)->enqueue(down));;
+}
+
+
                 //@Throws(Exception.constructor)
             
     auto GDGameInputProcessor::process(AllBinaryLayerManager* allbinaryLayerManager, Animation* specialAnimation) -> void{
 
-                        if((dynamic_cast<const void*>(specialAnimation) == dynamic_cast<const void*>(SpecialAnimation::getInstance())))
+                        if((JavaTemps(), (dynamic_cast<const void*>(javaRaw(specialAnimation)) == dynamic_cast<const void*>(JavaTemps().keep(SpecialAnimation::getInstance())))))
                         
                                     {
                                     
@@ -201,13 +644,30 @@ GDGameInputProcessor::GDGameInputProcessor() : logUtil(LogUtil::getInstance()), 
                                     }
                                 
 
-    GDSceneGlobals* globals = ([](auto* receiver, auto&&... values) -> decltype(receiver->getGlobals(values...)) { if (auto* widget = dynamic_cast<GD0SpecialAnimation*>(receiver)) return widget->GD0SpecialAnimation::getGlobals(values...); if (auto* widget = dynamic_cast<GD1SpecialAnimation*>(receiver)) return widget->GD1SpecialAnimation::getGlobals(values...); return receiver->getGlobals(values...); }((dynamic_cast<GDSpecialAnimation*>(specialAnimation))));;
+    JavaFin<GDSceneGlobals*> globals = (JavaTemps(), javaFresh(javaHere(JavaTemps().keep((javaCast<GDSpecialAnimation*>(javaRaw(specialAnimation)))))->getGlobals()));;
+    
+(JavaTemps(), this->processLetters(javaRaw(globals), allbinaryLayerManager));
+    
+(JavaTemps(), javaHere(GDGameInputProcessor::SPACE)->process(javaRaw(globals), allbinaryLayerManager, javaRaw(this->physicalSpace)));
+    
+(JavaTemps(), javaHere(GDGameInputProcessor::CONTROL)->process(javaRaw(globals), allbinaryLayerManager, javaRaw(this->physicalControl)));
     
 
-    GameKeyEvent* gameKeyEvent;;
+
+
+        
+                        for (
+    int32_t digit = 0;(JavaTemps(), digit < GDGameInputProcessor::DIGITS.javaLength()); digit++)
+        {
+(JavaTemps(), javaHere(JavaTemps().keep(GDGameInputProcessor::DIGITS[digit]))->process(javaRaw(globals), allbinaryLayerManager, JavaTemps().keep(this->digitEvents[digit])));
+    
+}
+
+
+    JavaVar<GameKeyEvent*> gameKeyEvent;;
     
 
-    int32_t size = this->gameKeyEventList->size();;
+    int32_t size = (JavaTemps(), javaHere(this->gameKeyEventList)->size());;
     
 
 
@@ -216,14 +676,16 @@ GDGameInputProcessor::GDGameInputProcessor() : logUtil(LogUtil::getInstance()), 
                         for (
     int32_t index = 0;index < size; index++)
         {
-gameKeyEvent= dynamic_cast<GameKeyEvent*>(this->gameKeyEventList->get(index));
+(JavaTemps(), gameKeyEvent= javaFresh(javaCast<GameKeyEvent*>(JavaTemps().keep(javaHere(this->gameKeyEventList)->get(index)))));
     
-globals->inputProcessorArray[gameKeyEvent->getKey()]->processEvent(allbinaryLayerManager, gameKeyEvent);
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(globals)->instructions))->key(JavaTemps().keep(gameKeyEvent->getKey()), true));
+    
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(globals)->inputProcessorArray[gameKeyEvent->getKey()]))->processEvent(allbinaryLayerManager, javaRaw(gameKeyEvent)));
     
 }
 
 
-    int32_t size2 = this->removalGameKeyEventList->size();;
+    int32_t size2 = (JavaTemps(), javaHere(this->removalGameKeyEventList)->size());;
     
 
 
@@ -232,25 +694,27 @@ globals->inputProcessorArray[gameKeyEvent->getKey()]->processEvent(allbinaryLaye
                         for (
     int32_t index = 0;index < size2; index++)
         {
-gameKeyEvent= dynamic_cast<GameKeyEvent*>(this->removalGameKeyEventList->get(index));
+(JavaTemps(), gameKeyEvent= javaFresh(javaCast<GameKeyEvent*>(JavaTemps().keep(javaHere(this->removalGameKeyEventList)->get(index)))));
     
-globals->inputProcessorArray[gameKeyEvent->getKey()]->processReleasedEvent(allbinaryLayerManager, gameKeyEvent);
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(globals)->instructions))->key(JavaTemps().keep(gameKeyEvent->getKey()), false));
+    
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(globals)->inputProcessorArray[gameKeyEvent->getKey()]))->processReleasedEvent(allbinaryLayerManager, javaRaw(gameKeyEvent)));
     
 }
 
 
-    int32_t keyAsInteger;;
+    JavaNullable<int32_t> keyAsInteger;;
     
 
-    int32_t size3 = this->keyEventList->size();;
+    int32_t size3 = (JavaTemps(), javaHere(this->keyEventList)->size());;
     
 
                         if(size3 > 0)
                         
                                     {
-                                    keyAsInteger= JavaBoxes::unbox<int32_t>(this->keyEventList->get(int32_t(0)));
+                                    (JavaTemps(), keyAsInteger= JavaBoxes::unbox<JavaNullable<int32_t>>(JavaTemps().keep(javaHere(this->keyEventList)->get(int32_t(0)))));
     
-globals->anyKeyProcessorArray[0]->process(allbinaryLayerManager, keyAsInteger);
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(globals)->anyKeyProcessorArray[0]))->process(allbinaryLayerManager, keyAsInteger));
     
 
                                     }
@@ -262,14 +726,14 @@ globals->anyKeyProcessorArray[0]->process(allbinaryLayerManager, keyAsInteger);
                         for (
     int32_t index = 0;index < size3; index++)
         {
-keyAsInteger= JavaBoxes::unbox<int32_t>(this->keyEventList->get(index));
+(JavaTemps(), keyAsInteger= JavaBoxes::unbox<JavaNullable<int32_t>>(JavaTemps().keep(javaHere(this->keyEventList)->get(index))));
     
-globals->unmappedInputProcessorArray[keyAsInteger]->process(allbinaryLayerManager, keyAsInteger);
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(globals)->unmappedInputProcessorArray[javaNumberCast<int32_t>(JavaTemps().keep(JavaBoxes::value<int32_t>(keyAsInteger)))]))->process(allbinaryLayerManager, keyAsInteger));
     
 }
 
 
-    int32_t size4 = this->removalKeyEventList->size();;
+    int32_t size4 = (JavaTemps(), javaHere(this->removalKeyEventList)->size());;
     
 
 
@@ -278,13 +742,13 @@ globals->unmappedInputProcessorArray[keyAsInteger]->process(allbinaryLayerManage
                         for (
     int32_t index = 0;index < size4; index++)
         {
-keyAsInteger= JavaBoxes::unbox<int32_t>(this->removalKeyEventList->get(index));
+(JavaTemps(), keyAsInteger= JavaBoxes::unbox<JavaNullable<int32_t>>(JavaTemps().keep(javaHere(this->removalKeyEventList)->get(index))));
     
-globals->unmappedInputProcessorArray[keyAsInteger]->processReleased(allbinaryLayerManager, keyAsInteger);
+(JavaTemps(), javaHere(JavaTemps().keep(javaHere(globals)->unmappedInputProcessorArray[javaNumberCast<int32_t>(JavaTemps().keep(JavaBoxes::value<int32_t>(keyAsInteger)))]))->processReleased(allbinaryLayerManager, keyAsInteger));
     
 }
 
-this->processInput(allbinaryLayerManager);
+(JavaTemps(), this->processInput(allbinaryLayerManager));
     
 }
 
@@ -294,16 +758,16 @@ this->processInput(allbinaryLayerManager);
     auto GDGameInputProcessor::processInput(AllBinaryLayerManager* allbinaryLayerManager) -> void{
 
         try {
-            ([](auto* receiver, auto&&... values) -> decltype(receiver->update(values...)) { if (auto* widget = dynamic_cast<HighScoresCanvasLevelChangeInputProcessor*>(receiver)) return widget->HighScoresCanvasLevelChangeInputProcessor::update(values...); if (auto* widget = dynamic_cast<CheatGameInputProcessor*>(receiver)) return widget->CheatGameInputProcessor::update(values...); if (auto* widget = dynamic_cast<GameInputProcessorComposite*>(receiver)) return widget->GameInputProcessorComposite::update(values...); if (auto* widget = dynamic_cast<PlayerInput*>(receiver)) return widget->PlayerInput::update(values...); return receiver->update(values...); }(this->playerGameInput));;
+            (JavaTemps(), javaHere(this->playerGameInput)->update());
     
 
                 //: 
-} catch(Exception& e) 
-            {
+} catch(Exception& e_javaThrown)
+            { const auto e_javaHeld = javaCaught(e_javaThrown); Exception& e = *e_javaHeld.get(); (void) e;
 
-    CommonStrings* commonStrings = CommonStrings::getInstance();;
+    JavaFin<CommonStrings*> commonStrings = (JavaTemps(), javaFresh(CommonStrings::getInstance()));;
     
-this->logUtil->putF(commonStrings->EXCEPTION, this, this->gameInputStrings->PROCESS_INPUT);
+(JavaTemps(), javaHere(this->logUtil)->putF(JavaTemps().keep(commonStrings->EXCEPTION), this, JavaTemps().keep(javaHere(this->gameInputStrings)->PROCESS_INPUT)));
     
 }
 
@@ -329,6 +793,34 @@ this->logUtil->putF(commonStrings->EXCEPTION, this, this->gameInputStrings->PROC
                         
                         
                         return this->gameKeyEventList;
+}
+
+
+    auto GDGameInputProcessor::javaFields() -> void{
+(JavaTemps(), this->logUtil= javaFresh(LogUtil::getInstance()));
+    
+(JavaTemps(), this->gameInputStrings= javaFresh(GameInputStrings::getInstance()));
+    
+(JavaTemps(), this->heldLetters= javaFresh(JavaArray<bool>(26)));
+    
+this->currentLetters= GDGameInputProcessor::NO_LETTERS;
+    
+(JavaTemps(), this->digitEvents= javaFresh(this->createDigitEvents()));
+    
+(JavaTemps(), this->physicalSpace= javaFresh(GameKeyEvent::createEvent(this, int32_t(0), JavaTemps().keep(javaHere(GDGameInputProcessor::SPACE)->code))));
+    
+(JavaTemps(), this->physicalControl= javaFresh(GameKeyEvent::createEvent(this, int32_t(0), JavaTemps().keep(javaHere(GDGameInputProcessor::CONTROL)->code))));
+    
+(JavaTemps(), this->gameKeyEventList= javaFresh(JavaNew<BasicArrayListD>().get()));
+    
+(JavaTemps(), this->removalGameKeyEventList= javaFresh(JavaNew<BasicArrayListD>().get()));
+    
+(JavaTemps(), this->keyEventList= javaFresh(JavaNew<BasicArrayListD>().get()));
+    
+(JavaTemps(), this->removalKeyEventList= javaFresh(JavaNew<BasicArrayListD>().get()));
+    
+(JavaTemps(), this->playerGameInput= javaFresh(JavaNew<PlayerInput>(javaOrdered(javaRaw(this->keyEventList)),javaOrdered( javaRaw(this->removalKeyEventList)),javaOrdered( javaRaw(this->gameKeyEventList)),javaOrdered( javaRaw(this->removalGameKeyEventList)), int32_t(0)).get()));
+    
 }
 
 

@@ -62,8 +62,17 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-GDBehavior::GDBehavior() {
+GDBehavior::GDBehavior() : GDBehavior(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
+        
+auto GDBehavior::javaConstruct() -> void {
+        }
+        
+GDBehavior::GDBehavior(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
+
         
     auto GDBehavior::process(BasicArrayList* gameLayerList, int32_t index, Graphics* graphics) -> bool{
 

@@ -36,6 +36,7 @@ typedef struct GDGameGameInputMappingFactory GDGameGameInputMappingFactory;
 struct GDGameGameInputMappingFactory {
     GameInputMapping** gameInputMappingArray;
 };
+extern const JavaRefs GDGameGameInputMappingFactory_refs;
 
 
 GDGameGameInputMappingFactory* GDGameGameInputMappingFactory_new(void);

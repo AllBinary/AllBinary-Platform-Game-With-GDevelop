@@ -15,24 +15,27 @@
 #endif
 
 
+JAVA_REFS_OF(GDGameTouchButtonsBuilder, nullptr, -1);
 
+
+
+static void GDGameTouchButtonsBuilder_staticInitBody(void) {
+}
 
 void GDGameTouchButtonsBuilder_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.input.motion.button.GDGameTouchButtonsBuilder", GDGameTouchButtonsBuilder_staticInitBody);
 }
 
 void GDGameTouchButtonsBuilder_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("GDGameTouchButtonsBuilder", nullptr);
+    java_register_class_name("GDGameTouchButtonsBuilder", "org.allbinary.input.motion.button.GDGameTouchButtonsBuilder");
     java_register_method("GDGameTouchButtonsBuilder", "<new>", (void*) GDGameTouchButtonsBuilder_new);
+    registered = true;
 }
 
 void GDGameTouchButtonsBuilder_init(GDGameTouchButtonsBuilder* this) {
@@ -41,7 +44,7 @@ void GDGameTouchButtonsBuilder_init(GDGameTouchButtonsBuilder* this) {
 }
 
 GDGameTouchButtonsBuilder* GDGameTouchButtonsBuilder_new(void) {
-    GDGameTouchButtonsBuilder* this = java_object_alloc(sizeof(GDGameTouchButtonsBuilder), "GDGameTouchButtonsBuilder");
+    GDGameTouchButtonsBuilder* this = JAVA_NEW(GDGameTouchButtonsBuilder);
     GDGameTouchButtonsBuilder_init(this);
     return this;
 }
@@ -49,12 +52,12 @@ GDGameTouchButtonsBuilder* GDGameTouchButtonsBuilder_new(void) {
 
 BaseTouchInput* GDGameTouchButtonsBuilder_getInstance(SensorGameUpdateProcessor* sensorGameUpdateProcessor) {
     GDGameTouchButtonsBuilder_staticInit();
-        if (({ void* c23_receiver = (void*) (sensorGameUpdateProcessor); ((typeof(&SensorGameUpdateProcessor_isAnySensor)) java_virtual_method(c23_receiver, "isAnySensor", "isAnySensor()", (void*) &SensorGameUpdateProcessor_isAnySensor))(c23_receiver); })) {
-            return GDGameWithSensorTouchButtonsBuilder_new();
-        } else if (({ void* c23_receiver = (void*) (TouchScreenFactory_getInstance()); ((typeof(&TouchScreenFactory_isMultiTouch)) java_virtual_method(c23_receiver, "isMultiTouch", "isMultiTouch()", (void*) &TouchScreenFactory_isMultiTouch))(c23_receiver); })) {
-            return GDGameMultiTouchButtonsBuilder_new();
+        if (J_X(({ void* c23_receiver = (void*) (sensorGameUpdateProcessor); ((typeof(&SensorGameUpdateProcessor_isAnySensor)) java_virtual_method(c23_receiver, "isAnySensor", "isAnySensor()", (void*) &SensorGameUpdateProcessor_isAnySensor))(c23_receiver); }))) {
+            return J_X(J_X(GDGameWithSensorTouchButtonsBuilder_new()));
+        } else if (J_X(({ void* c23_receiver = (void*) (J_X(TouchScreenFactory_getInstance())); ((typeof(&TouchScreenFactory_isMultiTouch)) java_virtual_method(c23_receiver, "isMultiTouch", "isMultiTouch()", (void*) &TouchScreenFactory_isMultiTouch))(c23_receiver); }))) {
+            return J_X(J_X(GDGameMultiTouchButtonsBuilder_new()));
         } else {
-            return GDGameMultiTouchButtonsBuilder_new();
+            return J_X(J_X(GDGameMultiTouchButtonsBuilder_new()));
         }
 }
 

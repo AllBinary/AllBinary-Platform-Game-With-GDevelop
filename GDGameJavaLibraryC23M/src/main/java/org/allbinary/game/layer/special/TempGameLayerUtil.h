@@ -35,10 +35,13 @@ typedef struct TempGameLayerUtil TempGameLayerUtil;
 struct TempGameLayerUtil {
     CollidableCompositeLayer** gameLayerArray;
 };
+extern const JavaRefs TempGameLayerUtil_refs;
 
 
 TempGameLayerUtil* TempGameLayerUtil_new(void);
 void TempGameLayerUtil_init(TempGameLayerUtil* this);
+#define TempGameLayerUtil_new0 TempGameLayerUtil_new
+#define TempGameLayerUtil_init0 TempGameLayerUtil_init
 
 TempGameLayerUtil* TempGameLayerUtil_getInstance(void);
 

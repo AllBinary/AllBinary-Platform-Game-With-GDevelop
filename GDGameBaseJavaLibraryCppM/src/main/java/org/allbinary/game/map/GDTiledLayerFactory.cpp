@@ -27,14 +27,6 @@
         
         #include "org/allbinary/game/map/GDTiledLayerFactory.h"
         
-#include <org/allbinary/animation/image/ImageBaseRotationAnimation.h>
-#include <org/allbinary/animation/text/CustomTextAnimation.h>
-#include <org/allbinary/graphics/form/PaintableForm.h>
-#include <org/allbinary/animation/text/CustomTextBoxIndexedAnimation.h>
-#include <org/allbinary/graphics/displayable/MyCanvas.h>
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/layer/AllBinaryLayer.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <vector>
         
@@ -101,7 +93,17 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-GDTiledLayerFactory::GDTiledLayerFactory(TileLayer* tileLayer, std::vector<int32_t> cellTypeIdToGeographicMapCellType, TiledMap* map, Image* tileSetImage, BasicColor* debugColor){
+GDTiledLayerFactory::GDTiledLayerFactory(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
+
+        
+GDTiledLayerFactory::GDTiledLayerFactory(TileLayer* tileLayer, JavaArray<int32_t> cellTypeIdToGeographicMapCellType, TiledMap* map, Image* tileSetImage, BasicColor* debugColor) : GDTiledLayerFactory(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct(tileLayer, cellTypeIdToGeographicMapCellType, map, tileSetImage, debugColor));
+        }
+        
+auto GDTiledLayerFactory::javaConstruct(TileLayer* tileLayer, JavaArray<int32_t> cellTypeIdToGeographicMapCellType, TiledMap* map, Image* tileSetImage, BasicColor* debugColor) -> void
+            {
 this->tileLayer= tileLayer;
     
 this->map= map;
@@ -116,7 +118,7 @@ this->debugColor= debugColor;
                 //@Throws(Exception.constructor)
             
     auto GDTiledLayerFactory::getInstance(RaceTrackInfo* raceTrackInfo, RaceTrackData* raceTrackData) -> AllBinaryTiledLayer*{
-this->useAsMiniAllBinaryTiledLayerLateInit= new PlacementAllBinaryJ2METiledLayer(SmallIntegerSingletonFactory::getInstance()->getAt( -1), new TiledLayer(this->map->getWidth(), this->map->getHeight(), this->tileSetImage, static_cast<int32_t>((this->map->getTileWidth())), static_cast<int32_t>((this->map->getTileHeight()))), this->tileLayer->getMapArray(), this->debugColor->intValue());
+(JavaTemps(), this->useAsMiniAllBinaryTiledLayerLateInit= javaFresh(JavaNew<PlacementAllBinaryJ2METiledLayer>{JavaTemps().keep(javaHere(JavaTemps().keep(SmallIntegerSingletonFactory::getInstance()))->getAt( -1)), JavaTemps().keep(JavaNew<TiledLayer>(JavaTemps().keep(javaHere(this->map)->getWidth()), JavaTemps().keep(javaHere(this->map)->getHeight()),javaOrdered( javaRaw(this->tileSetImage)), JavaTemps().keep(javaNumberCast<int32_t>(JavaTemps().keep((javaHere(this->map)->getTileWidth())))), JavaTemps().keep(javaNumberCast<int32_t>(JavaTemps().keep((javaHere(this->map)->getTileHeight()))))).get()), JavaTemps().keep(javaHere(this->tileLayer)->getMapArray()), JavaTemps().keep(javaHere(this->debugColor)->intValue())}.get()));
     
 
 

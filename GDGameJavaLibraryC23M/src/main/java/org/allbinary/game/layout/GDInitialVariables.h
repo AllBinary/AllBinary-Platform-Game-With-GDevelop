@@ -34,10 +34,13 @@ typedef struct GDInitialVariables GDInitialVariables;
 struct GDInitialVariables {
     char unused;
 };
+extern const JavaRefs GDInitialVariables_refs;
 
 
 GDInitialVariables* GDInitialVariables_new(void);
 void GDInitialVariables_init(GDInitialVariables* this);
+#define GDInitialVariables_new0 GDInitialVariables_new
+#define GDInitialVariables_init0 GDInitialVariables_init
 
 GDInitialVariables* GDInitialVariables_getInstance(void);
 

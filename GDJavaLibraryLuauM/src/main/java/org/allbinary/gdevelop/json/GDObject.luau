@@ -78,7 +78,7 @@ function GDObject._jinit(self, type, jsonObject)
         else
             self.tags = StringUtil.getInstance().EMPTY_STRING
         end
-        local variableJSONArray = jsonObject:getJSONArray(gdProjectStrings.VARIABLES)
+        local variableJSONArray = (function() if jsonObject:has(gdProjectStrings.VARIABLES) then return jsonObject:getJSONArray(gdProjectStrings.VARIABLES) else return JSONArray.new() end end)()
         local size = variableJSONArray:length()
         for index = 0, size - 1 do
             self.variableList:add(GDVariable.new(variableJSONArray:getJSONObject(index)))
@@ -90,7 +90,7 @@ function GDObject._jinit(self, type, jsonObject)
                 self.effectsList:add(GDEffect.new(effectsJSONArray:getJSONObject(index)))
             end
         end
-        local behaviorsJSONArray = jsonObject:getJSONArray(gdProjectStrings.BEHAVIORS)
+        local behaviorsJSONArray = (function() if jsonObject:has(gdProjectStrings.BEHAVIORS) then return jsonObject:getJSONArray(gdProjectStrings.BEHAVIORS) else return JSONArray.new() end end)()
         size = behaviorsJSONArray:length()
         for index = 0, size - 1 do
             self.behaviorContentList:add(GDBehavior.new(behaviorsJSONArray:getJSONObject(index)))

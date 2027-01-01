@@ -34,7 +34,10 @@ class GDEventFactory {
     GDEvent create(dynamic jsonObject) {
         final GDProjectStrings gdProjectStrings = GDProjectStrings.getInstance();
         final GDEventTypeFactory eventTypeFactory = GDEventTypeFactory.getInstance();
-        dynamic type = jsonObject.getString(gdProjectStrings.TYPE);
+        String type = jsonObject.getString(gdProjectStrings.TYPE);
+        if (("BuiltinCommonInstructions::JsCode" == type)) {
+            return GDEvent(type, jsonObject);
+        }
         type = eventTypeFactory.get(type);
         if (type == eventTypeFactory.COMMENT) {
             return GDCommentEvent(type, jsonObject);

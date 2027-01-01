@@ -27,21 +27,6 @@
         
         #include "org/allbinary/game/resource/GDGameJ2MEEarlyResourceInitialization.h"
         
-#include <org/allbinary/game/layer/geographic/map/ImageMiniMapLayer.h>
-#include <org/allbinary/game/resource/GDGameJ2MEResourceInitialization.h>
-#include <org/allbinary/game/displayable/canvas/GamePerformanceInitUpdatePaintable.h>
-#include <org/allbinary/game/init/GDGameJ2MEAnimationInterfaceFactoryEarlyResourceInitialization.h>
-#include <org/allbinary/game/init/GDGameJ2MEAnimationInterfaceFactoryResourceInitialization.h>
-#include <org/allbinary/game/init/GDGameResourceInitialization.h>
-#include <org/allbinary/game/resource/GDGameJ2MEEarlyResourceInitialization.h>
-#include <org/allbinary/android/input/motion/button/TouchButtonAndroidResources.h>
-#include <org/allbinary/game/configuration/InGameFeatures.h>
-#include <org/allbinary/game/displayable/canvas/BaseGameBehavior.h>
-#include <org/allbinary/game/input/KeyFactoryInitializer.h>
-#include <org/allbinary/logic/system/security/licensing/AbeClientInformation.h>
-#include <org/allbinary/media/audio/CompositeSound.h>
-#include <org/allbinary/media/audio/GDGameSounds.h>
-#include <org/allbinary/media/graphics/geography/map/GeographicMapCellHistoryProgress.h>
 
             #include <cstdint>
             #include <memory>
@@ -74,13 +59,23 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-GDGameJ2MEEarlyResourceInitialization::GDGameJ2MEEarlyResourceInitialization() {
+GDGameJ2MEEarlyResourceInitialization::GDGameJ2MEEarlyResourceInitialization() : GDGameJ2MEEarlyResourceInitialization(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
+        
+auto GDGameJ2MEEarlyResourceInitialization::javaConstruct() -> void {
+        (JavaTemps(), JavaSuper<ResourceInitialization>{this});
+        }
+        
+GDGameJ2MEEarlyResourceInitialization::GDGameJ2MEEarlyResourceInitialization(JavaBlank javaBlank) : ResourceInitialization(javaBlank) {
+            (void) javaBlank;
+        }
+
         
                 //@Throws(Exception.constructor)
             
     auto GDGameJ2MEEarlyResourceInitialization::init() -> void{
-ResourceInitialization::init();
+(JavaTemps(), ResourceInitialization::init());
     
 }
 

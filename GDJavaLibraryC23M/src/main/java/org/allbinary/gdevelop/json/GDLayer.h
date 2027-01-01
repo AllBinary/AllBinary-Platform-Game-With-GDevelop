@@ -41,6 +41,7 @@ struct GDLayer {
     BasicArrayList* cameraList;
     BasicArrayList* effectsList;
 };
+extern const JavaRefs GDLayer_refs;
 
 
 GDLayer* GDLayer_new(JSONObject* jsonObject);

@@ -8,10 +8,12 @@ class GDPointer extends ::JObject {
     static jclinitstate = [0, "GDPointer"];
     visible = false;
     latestButton = 0;
+    rightPresses = 0;
 
     function initFields_GDPointer() {
         this.visible = true;
         this.latestButton = 1;
+        ;
     }
 
     function jinit_GDPointer_0() {
@@ -46,7 +48,15 @@ class GDPointer extends ::JObject {
     
 
     function recordButton_1(button) {
+        if ((button == 3)) {
+            this.rightPresses = jint(this.rightPresses + 1);
+        }
         this.latestButton = button;
+    }
+    
+
+    function rightPresses_0() {
+        return this.rightPresses;
     }
     
 

@@ -36,6 +36,7 @@ typedef struct GDGameResourceInitialization GDGameResourceInitialization;
 struct GDGameResourceInitialization {
     ResourceInitialization base;
 };
+extern const JavaRefs GDGameResourceInitialization_refs;
 
 
 GDGameResourceInitialization* GDGameResourceInitialization_new(void);

@@ -47,7 +47,7 @@ class JSONPersistance : org_allbinary_game_configuration_persistance_BasicPersit
     alias BasicPersitance = org_allbinary_game_configuration_persistance_BasicPersitance.BasicPersitance;
     alias NullRecordFilter = org_allbinary_game_configuration_persistance_NullRecordFilter.NullRecordFilter;
     alias NullRecordComparator = org_allbinary_game_configuration_persistance_NullRecordComparator.NullRecordComparator;
-    private TsUtil tsUtil;
+    private TsUtil tsUtil; alias tsUtil_jfield = tsUtil;
     enum string JSON_ = "JSON ";
 
 // Java field initializers and instance initializer blocks run after the super constructor
@@ -55,12 +55,29 @@ private void jfields_JSONPersistance()
 {
     this.tsUtil = TsUtil.getInstance();
 }
+    static if (__traits(hasMember, org_allbinary_game_configuration_persistance_BasicPersitance.BasicPersitance, "getRecordId") && __traits(getOverloads, org_allbinary_game_configuration_persistance_BasicPersitance.BasicPersitance, "getRecordId").length > 0) alias getRecordId = org_allbinary_game_configuration_persistance_BasicPersitance.BasicPersitance.getRecordId;
     
 
     this(string recordId)
     {
         super(recordId);
         this.jfields_JSONPersistance();
+    }
+    
+
+    override string getRecordId(AbeClientInformationInterface client)
+    {
+        return JSONPersistance.recordName(super.getRecordId(client));
+    }
+    
+
+    static string recordName(string fullName)
+    {
+        if (jlength(fullName) <= 32) {
+            return fullName;
+        }
+        string suffix = Integer.toHexString(jstring_hashCode(fullName));
+        return jstr(jstring_substring(fullName, 0, 31 - jlength(suffix))) ~ "_" ~ jstr(suffix);
     }
     
 
@@ -106,8 +123,22 @@ private void jfields_JSONPersistance()
         DataOutputStream outputStream = new DataOutputStream(byteArrayOutputStream);
         outputStream.writeUTF(jstringOf(stringAsJSON));
         byte[] savedGameBytes = byteArrayOutputStream.toByteArray();
-        recordStore.addRecord(savedGameBytes, 0, cast(int) savedGameBytes.length);
-        recordStore.closeRecordStore();
+        { bool jthrown0; void jfinally0() {
+            recordStore.closeRecordStore();
+        }
+        try {
+            RecordEnumeration records = recordStore.enumerateRecords(NullRecordFilter.NULL_RECORD_FILTER, NullRecordComparator.NULL_RECORD_COMPARATOR, false);
+            { bool jthrown1; void jfinally1() {
+                records.destroy();
+            }
+            try {
+                if (records.hasNextElement()) {
+                    recordStore.setRecord(records.nextRecordId(), savedGameBytes, 0, cast(int) savedGameBytes.length);
+                } else {
+                    recordStore.addRecord(savedGameBytes, 0, cast(int) savedGameBytes.length);
+                }
+            } catch (Throwable jthrowable1) { jthrown1 = true; jfinally1(); throw jthrowable1; } finally { if (!jthrown1) { jfinally1(); } } }
+        } catch (Throwable jthrowable0) { jthrown0 = true; jfinally0(); throw jthrowable0; } finally { if (!jthrown0) { jfinally0(); } } }
     }
     
 

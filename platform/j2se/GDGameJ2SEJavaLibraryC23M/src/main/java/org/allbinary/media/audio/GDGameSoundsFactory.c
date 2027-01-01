@@ -7,25 +7,28 @@
 
 
 static SoundsFactoryInterface* GDGameSoundsFactory_STATIC;
+JAVA_REFS_OF(GDGameSoundsFactory, nullptr, -1);
 
+
+
+static void GDGameSoundsFactory_staticInitBody(void) {
+    J_S(J_SET(GDGameSoundsFactory_STATIC, J_X(GDGameSounds_new())));
+}
 
 void GDGameSoundsFactory_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
-    GDGameSoundsFactory_STATIC = GDGameSounds_new();
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.media.audio.GDGameSoundsFactory", GDGameSoundsFactory_staticInitBody);
 }
 
 void GDGameSoundsFactory_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("GDGameSoundsFactory", nullptr);
+    java_register_class_name("GDGameSoundsFactory", "org.allbinary.media.audio.GDGameSoundsFactory");
     java_register_method("GDGameSoundsFactory", "<new>", (void*) GDGameSoundsFactory_new);
+    registered = true;
 }
 
 void GDGameSoundsFactory_init(GDGameSoundsFactory* this) {
@@ -34,7 +37,7 @@ void GDGameSoundsFactory_init(GDGameSoundsFactory* this) {
 }
 
 GDGameSoundsFactory* GDGameSoundsFactory_new(void) {
-    GDGameSoundsFactory* this = java_object_alloc(sizeof(GDGameSoundsFactory), "GDGameSoundsFactory");
+    GDGameSoundsFactory* this = JAVA_NEW(GDGameSoundsFactory);
     GDGameSoundsFactory_init(this);
     return this;
 }
@@ -42,6 +45,6 @@ GDGameSoundsFactory* GDGameSoundsFactory_new(void) {
 
 SoundsFactoryInterface* GDGameSoundsFactory_getInstance(void) {
     GDGameSoundsFactory_staticInit();
-        return (GDGameSoundsFactory_staticInit(), GDGameSoundsFactory_STATIC);
+        return J_X(J_LS(GDGameSoundsFactory_staticInit(), GDGameSoundsFactory_STATIC));
 }
 

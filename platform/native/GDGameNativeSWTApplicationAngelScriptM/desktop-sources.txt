@@ -1,5 +1,4 @@
 # Direct game sources, desktop providers and ordered platform libraries.
-compatibility/src/main/java
 GDGamesP/platform/j2se/GDGameJ2SEWithSWTAngelScriptM/src/main/java
 GDGamesP/platform/j2se/GDGameJ2SEJavaLibraryAngelScriptM/src/main/java
 GDGamesP/platform/j2se/GDGamePCClientInfoJavaLibraryAngelScriptM/src/main/java
@@ -275,3 +274,4 @@ xml working_thirdpartyjavaparserxml/graphics/map/TileMapGeneratorJavaLibraryM/sr
 AllBinary-Platform-Integrationangelscript/data/json/j2me-jsonAngelScript/src
 AllBinary-Platform-Integrationangelscript/embedded/j2me/microemulator/custom/MicroEmulatorCustomGameJavaLibraryAngelScriptM/src/main/java
 AllBinary-Platform-Integrationangelscript/communication/XmlRpc/XmlRpcJavaLibraryAngelScriptM/src/main/java/org/apache/xmlrpc/Base64.as
+working_thirdpartyangelscript/physics/jbox2d/jbox2d-libraryAngelScript/src/main/java

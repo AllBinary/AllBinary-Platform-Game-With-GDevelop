@@ -40,10 +40,13 @@ struct GDNodeUtil {
     GDNode* NULL_GDNODE;
     BasicArrayList* gdNodesList;
 };
+extern const JavaRefs GDNodeUtil_refs;
 
 
 GDNodeUtil* GDNodeUtil_new(void);
 void GDNodeUtil_init(GDNodeUtil* this);
+#define GDNodeUtil_new0 GDNodeUtil_new
+#define GDNodeUtil_init0 GDNodeUtil_init
 
 GDNodeUtil* GDNodeUtil_getInstance(void);
 

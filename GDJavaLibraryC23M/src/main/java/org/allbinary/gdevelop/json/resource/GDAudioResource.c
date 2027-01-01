@@ -7,23 +7,27 @@
 #endif
 
 
+JAVA_REFS_OF(GDAudioResource, &GDResource_refs, JAVA_FIELD_OFFSET(GDAudioResource, preloadAsSound), JAVA_FIELD_OFFSET(GDAudioResource, preloadAsMusic), -1);
 
+
+
+static void GDAudioResource_staticInitBody(void) {
+    GDResource_staticInit();
+}
 
 void GDAudioResource_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.gdevelop.json.resource.GDAudioResource", GDAudioResource_staticInitBody);
 }
 
 void GDAudioResource_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("GDAudioResource", "GDResource");
+    java_register_class_name("GDAudioResource", "org.allbinary.gdevelop.json.resource.GDAudioResource");
+    registered = true;
 }
 
 static void GDAudioResource_initFields(GDAudioResource* this) {
@@ -35,15 +39,15 @@ static void GDAudioResource_initFields(GDAudioResource* this) {
 void GDAudioResource_init(GDAudioResource* this, const char* kind, JSONObject* jsonObject) {
     GDAudioResource_register();
     GDAudioResource_staticInit();
-        GDResource_init(&this->base, kind, jsonObject);
+        J_S(GDResource_init(&this->base, kind, jsonObject));
         GDAudioResource_initFields(this);
-        GDProjectStrings* gdProjectStrings = GDProjectStrings_getInstance();
-        this->preloadAsSound = JSONObject_getBoolean(jsonObject, gdProjectStrings->PRELOAD_AS_SOUND);
-        this->preloadAsMusic = JSONObject_getBoolean(jsonObject, gdProjectStrings->PRELOAD_AS_MUSIC);
+        J_VAR(GDProjectStrings*, gdProjectStrings, J_X(GDProjectStrings_getInstance()));
+        J_S(J_SET(this->preloadAsSound, J_X(J_X(({ void* c23_receiver = (void*) (jsonObject); ((typeof(&JSONObject_has)) java_virtual_method(c23_receiver, "has", "has(String|)", (void*) &JSONObject_has))(c23_receiver, J_F(gdProjectStrings->PRELOAD_AS_SOUND)); })) && J_X(({ void* c23_receiver = (void*) (jsonObject); ((typeof(&JSONObject_getBoolean)) java_virtual_method(c23_receiver, "getBoolean", "getBoolean(String|)", (void*) &JSONObject_getBoolean))(c23_receiver, J_F(gdProjectStrings->PRELOAD_AS_SOUND)); })))));
+        J_S(J_SET(this->preloadAsMusic, J_X(J_X(({ void* c23_receiver = (void*) (jsonObject); ((typeof(&JSONObject_has)) java_virtual_method(c23_receiver, "has", "has(String|)", (void*) &JSONObject_has))(c23_receiver, J_F(gdProjectStrings->PRELOAD_AS_MUSIC)); })) && J_X(({ void* c23_receiver = (void*) (jsonObject); ((typeof(&JSONObject_getBoolean)) java_virtual_method(c23_receiver, "getBoolean", "getBoolean(String|)", (void*) &JSONObject_getBoolean))(c23_receiver, J_F(gdProjectStrings->PRELOAD_AS_MUSIC)); })))));
 }
 
 GDAudioResource* GDAudioResource_new(const char* kind, JSONObject* jsonObject) {
-    GDAudioResource* this = java_object_alloc(sizeof(GDAudioResource), "GDAudioResource");
+    GDAudioResource* this = JAVA_NEW(GDAudioResource);
     GDAudioResource_init(this, kind, jsonObject);
     return this;
 }

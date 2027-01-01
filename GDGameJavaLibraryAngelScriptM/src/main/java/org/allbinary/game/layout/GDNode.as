@@ -21,6 +21,7 @@ class GDNode : JObjectBase
     CommonStrings@ commonStrings;
     BaseGDNodeStats@ nodeStatsFactory_GDNode;
     Runnable@ currentRunnable;
+    bool matchedForElse;
     int name_GDNode;
 
     // Java field initializers run after the super constructor
@@ -30,6 +31,7 @@ class GDNode : JObjectBase
     @this.commonStrings = CommonStrings::getInstance();
     @this.nodeStatsFactory_GDNode = GDNodeStatsFactory::getInstance();
     @this.currentRunnable = NullRunnable::getInstance();
+    
     
     }
     

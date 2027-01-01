@@ -61,18 +61,25 @@ class FrameUtil;
         
 class ResetRotationAnimationBehavior: public ResetAnimationBehavior {
 
-    private: static ResetRotationAnimationBehavior* instance_owner();
-    private: static ResetRotationAnimationBehavior* instance;
+    private: static JavaVar<ResetRotationAnimationBehavior*>& instance_owner();
+    private: static /*final*/JavaFin<ResetRotationAnimationBehavior*> instance;
 
     public: static ResetRotationAnimationBehavior* getInstance();
 
 
             
     public: ResetRotationAnimationBehavior();
+    public: void javaConstruct();
         
-    private: FrameUtil* frameUtil;
+    public: using JavaTwoStep = void;
+    public: explicit ResetRotationAnimationBehavior(JavaBlank javaBlank);
+        
+    private: /*final*/JavaFin<FrameUtil*> frameUtil = {};
 
-    public: void resetAnimation(std::vector<IndexedAnimation*> indexedAnimationInterfaceArray, int32_t animationIndex);
+    public: virtual void resetAnimation(JavaArray<IndexedAnimation*> indexedAnimationInterfaceArray, int32_t animationIndex);
+    public: //array parameters by reference: temporaries
+
+    private: void javaFields();
 
 
 };

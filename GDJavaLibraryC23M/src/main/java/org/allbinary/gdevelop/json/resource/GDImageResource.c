@@ -7,23 +7,27 @@
 #endif
 
 
+JAVA_REFS_OF(GDImageResource, &GDResource_refs, JAVA_FIELD_OFFSET(GDImageResource, smooth), -1);
 
+
+
+static void GDImageResource_staticInitBody(void) {
+    GDResource_staticInit();
+}
 
 void GDImageResource_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.gdevelop.json.resource.GDImageResource", GDImageResource_staticInitBody);
 }
 
 void GDImageResource_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("GDImageResource", "GDResource");
+    java_register_class_name("GDImageResource", "org.allbinary.gdevelop.json.resource.GDImageResource");
+    registered = true;
 }
 
 static void GDImageResource_initFields(GDImageResource* this) {
@@ -34,14 +38,14 @@ static void GDImageResource_initFields(GDImageResource* this) {
 void GDImageResource_init(GDImageResource* this, const char* kind, JSONObject* jsonObject) {
     GDImageResource_register();
     GDImageResource_staticInit();
-        GDResource_init(&this->base, kind, jsonObject);
+        J_S(GDResource_init(&this->base, kind, jsonObject));
         GDImageResource_initFields(this);
-        GDProjectStrings* gdProjectStrings = GDProjectStrings_getInstance();
-        this->smooth = JSONObject_getBoolean(jsonObject, gdProjectStrings->SMOOTHED);
+        J_VAR(GDProjectStrings*, gdProjectStrings, J_X(GDProjectStrings_getInstance()));
+        J_S(J_SET(this->smooth, J_X(({ void* c23_receiver = (void*) (jsonObject); ((typeof(&JSONObject_optBoolean3)) java_virtual_method(c23_receiver, "optBoolean@3", "optBoolean(String|boolean|)", (void*) &JSONObject_optBoolean3))(c23_receiver, J_F(gdProjectStrings->SMOOTHED), false); }))));
 }
 
 GDImageResource* GDImageResource_new(const char* kind, JSONObject* jsonObject) {
-    GDImageResource* this = java_object_alloc(sizeof(GDImageResource), "GDImageResource");
+    GDImageResource* this = JAVA_NEW(GDImageResource);
     GDImageResource_init(this, kind, jsonObject);
     return this;
 }

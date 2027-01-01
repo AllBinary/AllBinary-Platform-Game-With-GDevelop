@@ -34,6 +34,12 @@ class JSONPersistance : BasicPersitance
     }
     
 
+    string getRecordId(AbeClientInformationInterface@ client)
+    {
+        return JSONPersistance::recordName(BasicPersitance::getRecordId(client));
+    }
+    
+
     void loadAll(AbeClientInformationInterface@ abeClientInformation)
     {
         this.loadAll(abeClientInformation, 1);
@@ -44,7 +50,7 @@ class JSONPersistance : BasicPersitance
     {
         RecordStore@ recordStore = RecordStore::openRecordStore(this.getRecordId(abeClientInformation), true);
         RecordEnumeration@ recordEnum = recordStore.enumerateRecords(NullRecordFilter::NULL_RECORD_FILTER, NullRecordComparator::NULL_RECORD_COMPARATOR, true);
-        this.logUtil.putF(StringMaker().jinit_StringMaker().append(this.persistanceStrings.NUMBER_OF_RECORDS).appendint(int(recordEnum.numRecords())).toString(), this, this.persistanceStrings.LOAD_ALL);
+        auto jo1 = StringMaker().jinit_StringMaker().append(this.persistanceStrings.NUMBER_OF_RECORDS); this.logUtil.putF(jo1.appendint(recordEnum.numRecords()).toString(), this, this.persistanceStrings.LOAD_ALL);
         SmallIntegerSingletonFactory@ smallIntegerSingletonFactory = SmallIntegerSingletonFactory::getInstance();
         StringMaker@ stringBuffer = StringMaker().jinit_StringMaker();
         ByteArrayInputStream@ byteArrayInputStream;
@@ -76,8 +82,30 @@ class JSONPersistance : BasicPersitance
         DataOutputStream@ outputStream = DataOutputStream().jinit_DataOutputStream(byteArrayOutputStream);
         outputStream.writeUTF(jstringOf(stringAsJSON));
         int8[]@ savedGameBytes = byteArrayOutputStream.toByteArray();
-        recordStore.addRecord(savedGameBytes, 0, int(savedGameBytes.length()));
-        recordStore.closeRecordStore();
+        {
+            Throwable@ jfinally0;
+            try {
+            RecordEnumeration@ records = recordStore.enumerateRecords(NullRecordFilter::NULL_RECORD_FILTER, NullRecordComparator::NULL_RECORD_COMPARATOR, false);
+            {
+                Throwable@ jfinally1;
+                try {
+                if (records.hasNextElement()) {
+                    auto jo2 = records.nextRecordId(); recordStore.setRecord(jo2, savedGameBytes, 0, int(savedGameBytes.length()));
+                } else {
+                    recordStore.addRecord(savedGameBytes, 0, int(savedGameBytes.length()));
+                }
+                } catch {
+                    @jfinally1 = jcatch();
+                }
+                records.destroy();
+                if (jfinally1 !is null) { jthrow(jfinally1); }
+            }
+            } catch {
+                @jfinally0 = jcatch();
+            }
+            recordStore.closeRecordStore();
+            if (jfinally0 !is null) { jthrow(jfinally0); }
+        }
     }
     
 
@@ -93,5 +121,15 @@ class JSONPersistance : BasicPersitance
 namespace JSONPersistance
 {
     const string JSON_ = "JSON ";
+    
+
+    string recordName(string fullName)
+    {
+        if (int(fullName.length()) <= 32) {
+            return fullName;
+        }
+        string suffix = Integer::toHexString(String::hashCode(fullName));
+        return String::substring(fullName, 0, 31 - int(suffix.length())) + "_" + suffix;
+    }
 }
 

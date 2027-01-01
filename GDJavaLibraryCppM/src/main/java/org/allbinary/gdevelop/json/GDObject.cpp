@@ -19,13 +19,6 @@
         
         #include "org/allbinary/gdevelop/json/GDObject.h"
         
-#include <org/allbinary/canvas/GameStatisticsFactory.h>
-#include <org/allbinary/game/combat/damage/AnimationDamageFloaters.h>
-#include <org/allbinary/game/combat/damage/PtsDamageFloaters.h>
-#include <org/allbinary/util/ImmutableBasicArrayList.h>
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingletonDebug.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <cstdint>
             #include <memory>
@@ -90,36 +83,52 @@
 #endif
 
 
-GDObject::GDObject(std::string type, JSONObject* jsonObject) : variableList(new BasicArrayListD()), effectsList(new BasicArrayListD()), behaviorContentList(new BasicArrayListD()){
+GDObject::GDObject(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
+
+        
+GDObject::GDObject(std::string type, JSONObject* jsonObject) : GDObject(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct(type, jsonObject));
+        }
+        
+auto GDObject::javaConstruct(std::string type, JSONObject* jsonObject) -> void
+            {
+        (JavaTemps(), this->javaFields());
 this->jsonObject= jsonObject;
     
 
-    GDProjectStrings* gdProjectStrings = GDProjectStrings::getInstance();;
+    JavaFin<GDProjectStrings*> gdProjectStrings = (JavaTemps(), javaFresh(GDProjectStrings::getInstance()));;
     
 this->type= type;
     
-this->name= jsonObject->getString(gdProjectStrings->NAME);
+(JavaTemps(), this->name= javaFresh(javaHere(jsonObject)->getString(JavaTemps().keep(gdProjectStrings->NAME))));
     
 
-                        if(jsonObject->has(gdProjectStrings->TAGS))
+                        if((JavaTemps(), javaHere(jsonObject)->has(JavaTemps().keep(gdProjectStrings->TAGS))))
                         
                                     {
-                                    this->tags= jsonObject->getString(gdProjectStrings->TAGS);
+                                    (JavaTemps(), this->tags= javaFresh(javaHere(jsonObject)->getString(JavaTemps().keep(gdProjectStrings->TAGS))));
     
 
                                     }
                                 
                         else {
-                            this->tags= StringUtil::getInstance()->EMPTY_STRING;
+                            (JavaTemps(), this->tags= javaFresh(javaHere(JavaTemps().keep(StringUtil::getInstance()))->EMPTY_STRING));
     
 
                         }
                             
 
-    JSONArray* variableJSONArray = jsonObject->getJSONArray(gdProjectStrings->VARIABLES);;
+    JavaFin<JSONArray*> variableJSONArray = (JavaTemps(), javaFresh(javaHere(jsonObject)->has(JavaTemps().keep(gdProjectStrings->VARIABLES))
+                        ?
+                                javaHere(jsonObject)->getJSONArray(JavaTemps().keep(gdProjectStrings->VARIABLES))
+                                :
+
+                            JavaNew<JSONArray>().get()));;
     
 
-    int32_t size = variableJSONArray->length();;
+    int32_t size = (JavaTemps(), variableJSONArray->length());;
     
 
 
@@ -128,18 +137,18 @@ this->name= jsonObject->getString(gdProjectStrings->NAME);
                         for (
     int32_t index = 0;index < size; index++)
         {
-([](auto* receiver, auto&&... values) -> decltype(receiver->add(values...)) { if (auto* widget = dynamic_cast<ImmutableBasicArrayList*>(receiver)) return widget->ImmutableBasicArrayList::add(values...); return receiver->add(values...); }(this->variableList, new GDVariable(variableJSONArray->getJSONObject(index))));;
+(JavaTemps(), javaHere(this->variableList)->add(JavaTemps().keep(JavaNew<GDVariable>(JavaTemps().keep(variableJSONArray->getJSONObject(index))).get())));
     
 }
 
 
-                        if(jsonObject->has(gdProjectStrings->EFFECTS))
+                        if((JavaTemps(), javaHere(jsonObject)->has(JavaTemps().keep(gdProjectStrings->EFFECTS))))
                         
                                     {
                                     
-    JSONArray* effectsJSONArray = jsonObject->getJSONArray(gdProjectStrings->EFFECTS);;
+    JavaFin<JSONArray*> effectsJSONArray = (JavaTemps(), javaFresh(javaHere(jsonObject)->getJSONArray(JavaTemps().keep(gdProjectStrings->EFFECTS))));;
     
-size= effectsJSONArray->length();
+(JavaTemps(), size= effectsJSONArray->length());
     
 
 
@@ -148,7 +157,7 @@ size= effectsJSONArray->length();
                         for (
     int32_t index = 0;index < size; index++)
         {
-([](auto* receiver, auto&&... values) -> decltype(receiver->add(values...)) { if (auto* widget = dynamic_cast<ImmutableBasicArrayList*>(receiver)) return widget->ImmutableBasicArrayList::add(values...); return receiver->add(values...); }(this->effectsList, new GDEffect(effectsJSONArray->getJSONObject(index))));;
+(JavaTemps(), javaHere(this->effectsList)->add(JavaTemps().keep(JavaNew<GDEffect>(JavaTemps().keep(effectsJSONArray->getJSONObject(index))).get())));
     
 }
 
@@ -156,9 +165,14 @@ size= effectsJSONArray->length();
                                     }
                                 
 
-    JSONArray* behaviorsJSONArray = jsonObject->getJSONArray(gdProjectStrings->BEHAVIORS);;
+    JavaFin<JSONArray*> behaviorsJSONArray = (JavaTemps(), javaFresh(javaHere(jsonObject)->has(JavaTemps().keep(gdProjectStrings->BEHAVIORS))
+                        ?
+                                javaHere(jsonObject)->getJSONArray(JavaTemps().keep(gdProjectStrings->BEHAVIORS))
+                                :
+
+                            JavaNew<JSONArray>().get()));;
     
-size= behaviorsJSONArray->length();
+(JavaTemps(), size= behaviorsJSONArray->length());
     
 
 
@@ -167,10 +181,20 @@ size= behaviorsJSONArray->length();
                         for (
     int32_t index = 0;index < size; index++)
         {
-([](auto* receiver, auto&&... values) -> decltype(receiver->add(values...)) { if (auto* widget = dynamic_cast<ImmutableBasicArrayList*>(receiver)) return widget->ImmutableBasicArrayList::add(values...); return receiver->add(values...); }(this->behaviorContentList, new GDBehavior(behaviorsJSONArray->getJSONObject(index))));;
+(JavaTemps(), javaHere(this->behaviorContentList)->add(JavaTemps().keep(JavaNew<GDBehavior>(JavaTemps().keep(behaviorsJSONArray->getJSONObject(index))).get())));
     
 }
 
+}
+
+
+    auto GDObject::javaFields() -> void{
+(JavaTemps(), this->variableList= javaFresh(JavaNew<BasicArrayListD>().get()));
+    
+(JavaTemps(), this->effectsList= javaFresh(JavaNew<BasicArrayListD>().get()));
+    
+(JavaTemps(), this->behaviorContentList= javaFresh(JavaNew<BasicArrayListD>().get()));
+    
 }
 
 

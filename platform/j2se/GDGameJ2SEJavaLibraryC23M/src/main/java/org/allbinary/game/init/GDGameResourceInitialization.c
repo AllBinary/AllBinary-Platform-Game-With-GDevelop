@@ -2,28 +2,32 @@
 #include "org/allbinary/game/init/GDGameResourceInitialization.h"
 
 
+JAVA_REFS_OF(GDGameResourceInitialization, &ResourceInitialization_refs, -1);
 
 
+
+
+static void GDGameResourceInitialization_staticInitBody(void) {
+    ResourceInitialization_staticInit();
+}
 
 void GDGameResourceInitialization_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.game.init.GDGameResourceInitialization", GDGameResourceInitialization_staticInitBody);
 }
 
 void GDGameResourceInitialization_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("GDGameResourceInitialization", "ResourceInitialization");
+    java_register_class_name("GDGameResourceInitialization", "org.allbinary.game.init.GDGameResourceInitialization");
     java_register_method("GDGameResourceInitialization", "<new>", (void*) GDGameResourceInitialization_new);
     java_register_method("GDGameResourceInitialization", "init", (void*) GDGameResourceInitialization_initMethod);
     java_register_method("GDGameResourceInitialization", "init()", (void*) GDGameResourceInitialization_initMethod);
     java_register_method("GDGameResourceInitialization", "init@1", (void*) GDGameResourceInitialization_initMethod);
+    registered = true;
 }
 
 
@@ -34,7 +38,7 @@ void GDGameResourceInitialization_init(GDGameResourceInitialization* this) {
 }
 
 GDGameResourceInitialization* GDGameResourceInitialization_new(void) {
-    GDGameResourceInitialization* this = java_object_alloc(sizeof(GDGameResourceInitialization), "GDGameResourceInitialization");
+    GDGameResourceInitialization* this = JAVA_NEW(GDGameResourceInitialization);
     GDGameResourceInitialization_init(this);
     return this;
 }
@@ -42,6 +46,6 @@ GDGameResourceInitialization* GDGameResourceInitialization_new(void) {
 
 // throws Exception
 void GDGameResourceInitialization_initMethod(GDGameResourceInitialization* this) {
-        Init_initMethod((void*) (&this->base));
+        J_S(Init_initMethod((void*) (&this->base)));
 }
 

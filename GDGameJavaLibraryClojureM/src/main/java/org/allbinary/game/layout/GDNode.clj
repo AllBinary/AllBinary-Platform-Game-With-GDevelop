@@ -31,6 +31,7 @@
   (JR/fdefault this :commonStrings nil)
   (JR/fdefault this :nodeStatsFactory nil)
   (JR/fdefault this :currentRunnable nil)
+  (JR/fdefault this :matchedForElse false)
   (JR/fdefault this :name 0)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))

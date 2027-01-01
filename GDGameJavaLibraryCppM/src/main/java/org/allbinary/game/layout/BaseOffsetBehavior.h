@@ -60,18 +60,22 @@ class BaseOffsetBehavior
             : public virtual Object
              {
 
-    private: static BaseOffsetBehavior* instance_owner();
-    private: static BaseOffsetBehavior* instance;
+    private: static JavaVar<BaseOffsetBehavior*>& instance_owner();
+    private: static /*final*/JavaFin<BaseOffsetBehavior*> instance;
 
     public: static BaseOffsetBehavior* getInstance();
 
 
             
     public: BaseOffsetBehavior();
+    public: void javaConstruct();
         
-    public: int32_t PointX(int32_t value);
+    public: using JavaTwoStep = void;
+    public: explicit BaseOffsetBehavior(JavaBlank javaBlank);
+        
+    public: virtual int32_t PointX(int32_t value);
 
-    public: int32_t PointY(int32_t value);
+    public: virtual int32_t PointY(int32_t value);
 
 };
 

@@ -108,7 +108,7 @@ class GDIde is JObject {
         _latestCompilationDirectory = propertiesJSONObject.getString(gdProjectStrings.LATEST_COMPILATION_DIRECTORY)
         _platformSpecificAssets = propertiesJSONObject.getJSONObject(gdProjectStrings.PLATFORM_SPECIFIC_ASSETS)
         _loadingScreen = propertiesJSONObject.getJSONObject(gdProjectStrings.LOADING_SCREEN)
-        _extensionProperties = propertiesJSONObject.getJSONArray(gdProjectStrings.EXTENSION_PROPERTIES)
+        _extensionProperties = (propertiesJSONObject.has(gdProjectStrings.EXTENSION_PROPERTIES) ? propertiesJSONObject.getJSONArray(gdProjectStrings.EXTENSION_PROPERTIES) : JSONArray.NULL_JSONARRAY)
         _currentPlatformName = propertiesJSONObject.getString(gdProjectStrings.CURRENT_PLATFORM)
         _platforms = propertiesJSONObject.getJSONArray(gdProjectStrings.PLATFORMS)
         _objectsGroups = gameAsConfiguration.getJSONArray(gdProjectStrings.OBJECT_GROUPS)

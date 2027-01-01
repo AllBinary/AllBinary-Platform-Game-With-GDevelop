@@ -116,7 +116,7 @@ class GDWaypointBehavior2 : GDWaypointBehavior
     void onEnemyMovement(PathFindingLayerInterface@ layerInterface)
     {
         int anotherTargetDistance = this.layerDistanceUtil_GDWaypointBehavior2.getDistance(cast<CollidableDestroyableDamageableLayer>(this.associatedAdvancedRTSGameLayer), cast<CollidableDestroyableDamageableLayer>(layerInterface));
-        if (layerInterface is cast<PathFindingLayerInterface>(this.currentTargetLayerInterfaceP)) {
+        if (cast<JObject>(layerInterface) is cast<JObject>(this.currentTargetLayerInterfaceP)) {
             this.setCurrentTargetDistance(anotherTargetDistance);
         } else {
             this.processPossibleTarget(layerInterface, anotherTargetDistance);
@@ -216,7 +216,7 @@ class GDWaypointBehavior2 : GDWaypointBehavior
                 this.clearTarget();
                 return;
             }
-            if (cast<PathFindingLayerInterface>(this.currentTargetLayerInterfaceP) is this.waypointPathRunnable_GDWaypointBehavior2.getTargetLayer()) {
+            if (cast<JObject>(this.currentTargetLayerInterfaceP) is cast<JObject>(this.waypointPathRunnable_GDWaypointBehavior2.getTargetLayer())) {
                 this.associatedAdvancedRTSGameLayer.getWaypoint2LogHelper().setTargetPathIgnoreNewPath(this.associatedAdvancedRTSGameLayer, this);
                 this.insertWaypoint(0, this.currentTargetLayerInterfaceP);
                 this.setRandomGeographicMapCellHistory(this.waypointPathsListP);
@@ -424,7 +424,7 @@ class GDWaypointBehavior2 : GDWaypointBehavior
         this.associatedAdvancedRTSGameLayer.getWaypoint2LogHelper().removeWaypoint(this.associatedAdvancedRTSGameLayer, this, waypointLayer, reason);
         this.targetListP.remove(waypointLayer);
         this.associatedAdvancedRTSGameLayer.getWaypoint2LogHelper().removeWaypointList(this.associatedAdvancedRTSGameLayer, this, this.targetListP);
-        if (cast<PathFindingLayerInterface>(this.currentTargetLayerInterfaceP) is waypointLayer) {
+        if (cast<JObject>(this.currentTargetLayerInterfaceP) is cast<JObject>(waypointLayer)) {
             this.associatedAdvancedRTSGameLayer.getWaypoint2LogHelper().removeWaypointClear(this.associatedAdvancedRTSGameLayer);
             this.clearTarget();
         }
@@ -480,7 +480,7 @@ class GDWaypointBehavior2 : GDWaypointBehavior
             stringBuffer.append(CommonSeps::getInstance().SPACE);
             stringBuffer.append(GDWaypointBehavior2::TARGET_DISTANCE);
             stringBuffer.append(CommonSeps::getInstance().SPACE);
-            stringBuffer.appendint(int(this.getCurrentTargetDistance()));
+            stringBuffer.appendint(this.getCurrentTargetDistance());
         }
         return stringBuffer.toString();
     }

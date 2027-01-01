@@ -11,7 +11,8 @@ import { GDProjectStrings } from '../../../../../../org/allbinary/gdevelop/json/
 const BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
 //not plain js import { BasicArrayListD } 
 const BasicArrayListD = globalThis.org.allbinary.util.BasicArrayListD;
-//sameFolderImports - not GWT import - same folder const Number
+//not GWT import const JSONObject
+//Current folder imports from return types, extended types, and scope (deduplicated)
 export class GDContent extends Object {
     constructor(jsonObject) {
         super();
@@ -26,10 +27,10 @@ export class GDContent extends Object {
         let levelIndex = 0;
         ;
         if (jsonObject.has(projectStrings.LEVEL_INDEX)) {
-            jsonObject.getInt(projectStrings.LEVEL_INDEX);
+            levelIndex = jsonObject.getInt(projectStrings.LEVEL_INDEX);
         }
         this.levelIndex = levelIndex;
-        this.animationSpeedScale = jsonObject.getNumber(projectStrings.ANIMATION_SPEED_SCALE);
-        this.animationFps = jsonObject.getNumber(projectStrings.ANIMATION_FPS);
+        this.animationSpeedScale = (jsonObject.getDouble(projectStrings.ANIMATION_SPEED_SCALE));
+        this.animationFps = (jsonObject.getDouble(projectStrings.ANIMATION_FPS));
     }
 }

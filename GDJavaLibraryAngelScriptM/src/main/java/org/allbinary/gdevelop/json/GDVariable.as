@@ -66,7 +66,7 @@ class GDVariable : JObjectBase
                 for (int index = 0; index < size; index++) {
                     @childJSONObject = variableJSONArray.getJSONObject(index);
                     if (this.type == typeFactory.STRUCTURE) {
-                        this.childVariableMap.put(childJSONObject.getString(gdProjectStrings.NAME), GDVariable().jinit_GDVariable(childJSONObject));
+                        auto jo1 = jbox(childJSONObject.getString(gdProjectStrings.NAME)); this.childVariableMap.put(jo1, GDVariable().jinit_GDVariable(childJSONObject));
                     } else if (this.type == typeFactory.ARRAY) {
                         this.childVariableList.add(GDVariable().jinit_GDVariable(childJSONObject));
                     }

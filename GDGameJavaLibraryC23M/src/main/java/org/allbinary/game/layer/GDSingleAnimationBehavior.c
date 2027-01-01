@@ -12,33 +12,37 @@
 
 
 static GDSingleAnimationBehavior* GDSingleAnimationBehavior_instance;
+JAVA_REFS_OF(GDSingleAnimationBehavior, &GDAnimationBehaviorBase_refs, JAVA_FIELD_OFFSET(GDSingleAnimationBehavior, elapsedTime), -1);
 
 
+
+
+static void GDSingleAnimationBehavior_staticInitBody(void) {
+    GDAnimationBehaviorBase_staticInit();
+    J_S(J_SET(GDSingleAnimationBehavior_instance, J_X(GDSingleAnimationBehavior_new())));
+}
 
 void GDSingleAnimationBehavior_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
-    GDSingleAnimationBehavior_instance = GDSingleAnimationBehavior_new();
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.game.layer.GDSingleAnimationBehavior", GDSingleAnimationBehavior_staticInitBody);
 }
 
 void GDSingleAnimationBehavior_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("GDSingleAnimationBehavior", "GDAnimationBehaviorBase");
+    java_register_class_name("GDSingleAnimationBehavior", "org.allbinary.game.layer.GDSingleAnimationBehavior");
     java_register_method("GDSingleAnimationBehavior", "<new>", (void*) GDSingleAnimationBehavior_new);
     java_register_method("GDSingleAnimationBehavior", "animate", (void*) GDSingleAnimationBehavior_animate);
     java_register_method("GDSingleAnimationBehavior", "animate(GDObject|IndexedAnimation[]|long|)", (void*) GDSingleAnimationBehavior_animate);
     java_register_method("GDSingleAnimationBehavior", "animate@4", (void*) GDSingleAnimationBehavior_animate);
+    registered = true;
 }
 
 static void GDSingleAnimationBehavior_initFields(GDSingleAnimationBehavior* this) {
-    this->elapsedTime = 0LL;
+    J_S(J_SET(this->elapsedTime, 0LL));
 }
 
 void GDSingleAnimationBehavior_init(GDSingleAnimationBehavior* this) {
@@ -49,7 +53,7 @@ void GDSingleAnimationBehavior_init(GDSingleAnimationBehavior* this) {
 }
 
 GDSingleAnimationBehavior* GDSingleAnimationBehavior_new(void) {
-    GDSingleAnimationBehavior* this = java_object_alloc(sizeof(GDSingleAnimationBehavior), "GDSingleAnimationBehavior");
+    GDSingleAnimationBehavior* this = JAVA_NEW(GDSingleAnimationBehavior);
     GDSingleAnimationBehavior_init(this);
     return this;
 }
@@ -57,20 +61,20 @@ GDSingleAnimationBehavior* GDSingleAnimationBehavior_new(void) {
 
 GDSingleAnimationBehavior* GDSingleAnimationBehavior_getInstance(void) {
     GDSingleAnimationBehavior_staticInit();
-        return (GDSingleAnimationBehavior_staticInit(), GDSingleAnimationBehavior_instance);
+        return J_X(J_LS(GDSingleAnimationBehavior_staticInit(), GDSingleAnimationBehavior_instance));
 }
 
 
 void GDSingleAnimationBehavior_animate(GDSingleAnimationBehavior* this, GDObject* gdObject, IndexedAnimation** initIndexedAnimationInterfaceArray, int64_t timeDelta) {
-        JAVA_TRY_NAMED(c23_frame_N67674) {
+        { JAVA_TRY_BEGIN(jtry1); if (setjmp(jtry1.jumpBuffer) == 0) {
             this->elapsedTime += timeDelta;
-            if (this->elapsedTime > 200LL) {
-                this->elapsedTime = this->elapsedTime - 200LL;
-                ({ void* c23_receiver = (void*) (initIndexedAnimationInterfaceArray[gdObject->animation]); ((typeof(&Animation_nextFrame)) java_virtual_method(c23_receiver, "nextFrame", "nextFrame()", (void*) &Animation_nextFrame))(c23_receiver); });
+            if (J_X(J_F(this->elapsedTime) > 200LL)) {
+                J_S(J_SET(this->elapsedTime, J_X(J_F(this->elapsedTime) - 200LL)));
+                J_S(({ void* c23_receiver = (void*) (J_L((*JAVA_AT(initIndexedAnimationInterfaceArray, J_F(gdObject->animation))))); ((typeof(&Animation_nextFrame)) java_virtual_method(c23_receiver, "nextFrame", "nextFrame()", (void*) &Animation_nextFrame))(c23_receiver); }));
             }
-        } JAVA_CATCH(Exception, e) {
-            CommonStrings* commonStrings = CommonStrings_getInstance();
-            ({ void* c23_receiver = (void*) (this->base.logUtil); ((typeof(&LogUtil_put)) java_virtual_method(c23_receiver, "put", "put(String|Any|String|Any|)", (void*) &LogUtil_put))(c23_receiver, commonStrings->EXCEPTION, this, "animate", e); });
-        } JAVA_END_TRY;
+        } else if (java_catches(&jtry1, "Exception")) { JAVA_CATCH_BEGIN(e, jtry1);
+            J_VAR(CommonStrings*, commonStrings, J_X(CommonStrings_getInstance()));
+            J_S(({ void* c23_receiver = (void*) (J_F(this->base.logUtil)); ((typeof(&LogUtil_put)) java_virtual_method(c23_receiver, "put", "put(String|Any|String|Any|)", (void*) &LogUtil_put))(c23_receiver, J_F(commonStrings->EXCEPTION), this, "animate", e); }));
+        } else { java_throw_exception(jtry1.exception); } }
 }
 

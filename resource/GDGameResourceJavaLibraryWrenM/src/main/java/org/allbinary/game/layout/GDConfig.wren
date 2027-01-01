@@ -31,10 +31,18 @@ class GDConfig is JObject {
     __instance_set = true
     __instance = value
   }
+  fingerControls { _fingerControls }
+  fingerControls=(value) { _fingerControls = value }
+  exactText { _exactText }
+  exactText=(value) { _exactText = value }
 
   initZeroes_GDConfig() {
+    _fingerControls = false
+    _exactText = false
   }
   initFields_GDConfig() {
+        
+        
   }
 
   construct new() {
@@ -104,6 +112,26 @@ class GDConfig is JObject {
                 return j2seScale
             }
         }
+    }
+    
+
+    setFingerControls(fingerControls) {
+        _fingerControls = fingerControls
+    }
+    
+
+    isFingerControls() {
+        return _fingerControls
+    }
+    
+
+    setExactText(exactText) {
+        _exactText = exactText
+    }
+    
+
+    getTextScale(layoutScale) {
+        return (_exactText ? 1.0 : this.getScaleThreed(layoutScale))
     }
     
 

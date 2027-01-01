@@ -56,17 +56,17 @@ class SliderAnimation extends IndexedAnimation {
         final Animation animation = this.animationInterfaceArray[4]!;
         if (SWTUtil.isSWT) {
             final int h = this.dxhack();
-            animation.setDy(-h ~/ 3 * 2);
+            animation.setDy(jint(-h) ~/ 3 * 2);
         } else {
             final int h = this.dxhack();
-            animation.setDy(-h + (h ~/ 10));
+            animation.setDy(jint(-h + (h ~/ 10)));
         }
     }
     
 
     int dxhack() {
         if (J2MEUtil.isHTML()) {
-            return this.height * 2 ~/ 3;
+            return jint(this.height * 2) ~/ 3;
         } else {
             return this.height;
         }
@@ -151,11 +151,11 @@ class SliderAnimation extends IndexedAnimation {
     void setValue(int value) {
         if (value >= 0 && value < 101) {
             this.value = value;
-            final int newDx = this.dx + (value * this.width ~/ 100);
+            final int newDx = jint(this.dx + (jint(value * this.width) ~/ 100));
             this.animationInterfaceArray[3]!.setDx(newDx);
-            final CustomTextAnimation customTextAnimation = ((this.animationInterfaceArray[4]! as CustomTextAnimation));
+            final CustomTextAnimation customTextAnimation = (((this.animationInterfaceArray[4] as dynamic) as CustomTextAnimation));
             customTextAnimation.setText(jstr(this.value));
-            customTextAnimation.setDx((newDx + (this.getThumbWidth() ~/ 2) - (customTextAnimation.getWidth() ~/ 2)).toInt());
+            customTextAnimation.setDx(jint(newDx + ((this.getThumbWidth() ~/ 2) as int) - ((customTextAnimation.getWidth() ~/ 2) as int)));
         }
     }
     
@@ -163,13 +163,13 @@ class SliderAnimation extends IndexedAnimation {
     void setValue2(int thumbX) {
         int usedThumbX = thumbX;
         final int maxX = this.width;
-        if (thumbX >= this.dx && thumbX < this.dx + this.width) {
+        if (thumbX >= this.dx && thumbX < jint(this.dx + this.width)) {
         } else if (thumbX < 0) {
             usedThumbX = 0;
         } else if (thumbX > maxX) {
             usedThumbX = maxX;
         }
-        int value = (100 * usedThumbX ~/ this.width);
+        int value = jint((jint(100 * usedThumbX) ~/ this.width));
         if (value > 100) {
             value = 100;
         }

@@ -16,7 +16,7 @@ class GDImageResource : GDResource
     {
         this.jinit_GDResource(kind, jsonObject);
         GDProjectStrings@ gdProjectStrings = GDProjectStrings::getInstance();
-        this.smooth = jsonObject.getBoolean(gdProjectStrings.SMOOTHED);
+        this.smooth = jsonObject.optBoolean(gdProjectStrings.SMOOTHED, false);
         return this;
     }
 }

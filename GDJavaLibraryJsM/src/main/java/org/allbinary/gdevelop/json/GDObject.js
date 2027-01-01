@@ -11,6 +11,7 @@ const StringUtil = globalThis.org.allbinary.logic.string.StringUtil;
 const BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
 //not plain js import { BasicArrayListD } 
 const BasicArrayListD = globalThis.org.allbinary.util.BasicArrayListD;
+import { JSONArray } from '../../../../org/json/JSONArray.js';
 //not GWT import const JSONObject
 //Current folder imports from return types, extended types, and scope (deduplicated)
 import { GDProjectStrings } from './GDProjectStrings.js';
@@ -38,7 +39,7 @@ export class GDObject extends Object {
         else {
             this.tags = StringUtil.getInstance().EMPTY_STRING;
         }
-        let variableJSONArray = jsonObject.getJSONArray(gdProjectStrings.VARIABLES);
+        let variableJSONArray = (jsonObject.has(gdProjectStrings.VARIABLES) ? jsonObject.getJSONArray(gdProjectStrings.VARIABLES) : new JSONArray());
         ;
         let size = variableJSONArray.length();
         ;
@@ -53,7 +54,7 @@ export class GDObject extends Object {
                 this.effectsList.add(new GDEffect(effectsJSONArray.getJSONObject(index)));
             }
         }
-        let behaviorsJSONArray = jsonObject.getJSONArray(gdProjectStrings.BEHAVIORS);
+        let behaviorsJSONArray = (jsonObject.has(gdProjectStrings.BEHAVIORS) ? jsonObject.getJSONArray(gdProjectStrings.BEHAVIORS) : new JSONArray());
         ;
         size = behaviorsJSONArray.length();
         for (let index = 0; index < size; index++) {

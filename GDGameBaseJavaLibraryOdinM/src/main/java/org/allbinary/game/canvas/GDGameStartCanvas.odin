@@ -42,62 +42,90 @@ package allbinary
 // jfield GDGameStartCanvas WAIT
 GDGameStartCanvas__sinit: i64 = 0;
 GDGameStartCanvas__clinit :: proc() -> i64 {
-    if GDGameStartCanvas__sinit != 0 { return 0; }
+    if GDGameStartCanvas__sinit != 0 { return jr_classInitAgain(GDGameStartCanvas__sinit, "org.allbinary.game.canvas.GDGameStartCanvas"); }
     GDGameStartCanvas__sinit = 1;
     DemoCanvas__clinit();
+    if jexc != 0 { GDGameStartCanvas__sinit = 2; }
     return 0;
 }
 GDGameStartCanvas__initFields :: proc(this: i64) -> i64 {
-    GDGameStartCanvas__uset_WAIT(this, (jishr((ji(jm_getDelay_0(GameSpeed__s_getInstance_0()) * 3)), 1)));
+    jfm := jr_enter();
+    jbody: {
+    GDGameStartCanvas__uset_WAIT(this, (jishr((ji(jm_getDelay_0((jx(GameSpeed__s_getInstance_0()) or_break jbody)) * 3)), 1)));
+    jr_tpop(jfm);
     if jexc != 0 { return 0; }
+    }
     return 0;
 }
 GDGameStartCanvas__init_2 :: proc(this: i64, p_abeClientInformation: i64, p_commandListener: i64) -> i64 {
     l_abeClientInformation: i64 = p_abeClientInformation;
     l_commandListener: i64 = p_commandListener;
-        DemoCanvas__init_7(this, l_abeClientInformation, l_commandListener, BasicHighScoresFactory__new_2(l_abeClientInformation, GDGameSoftwareInfo__s_getInstance_0()), NullPaintable__s_getInstance_0(), NullInitUpdatePaintable__s_getInstance_0(), GDGameStaticInitializerFactory__new_0(), 0);
+    jfm := jr_enter();
+    jbody: {
+        DemoCanvas__init_7(this, l_abeClientInformation, l_commandListener, (jx(BasicHighScoresFactory__new_2(l_abeClientInformation, (jx(GDGameSoftwareInfo__s_getInstance_0()) or_break jbody))) or_break jbody), (jx(NullPaintable__s_getInstance_0()) or_break jbody), (jx(NullInitUpdatePaintable__s_getInstance_0()) or_break jbody), (jx(GDGameStaticInitializerFactory__new_0()) or_break jbody), 0);
         if jexc != 0 { return 0; }
         GDGameStartCanvas__initFields(this);
+        if jexc != 0 { return 0; }
+        jr_tpop(jfm);
         jm_setWait_1(this, GDGameStartCanvas__uget_WAIT(this));
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
-        GD0SpecialAnimation__s_getInstance_2(this, AllBinaryGameLayerManager__s_getNullInstance_0());
+        GD0SpecialAnimation__s_getInstance_2(this, (jx(AllBinaryGameLayerManager__s_getNullInstance_0()) or_break jbody));
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
+    }
     return 0;
 }
 GDGameStartCanvas__new_2 :: proc(p_abeClientInformation: i64, p_commandListener: i64) -> i64 {
-    GDGameStartCanvas__clinit();
+    if GDGameStartCanvas__sinit != 1 { GDGameStartCanvas__clinit(); if jexc != 0 { return 0; } }
     this := jnew(jcid_GDGameStartCanvas, jsize_GDGameStartCanvas);
     GDGameStartCanvas__init_2(this, p_abeClientInformation, p_commandListener);
     if jexc != 0 { return 0; }
     return this;
 }
 GDGameStartCanvas__m_initPostPaint_0 :: proc(this: i64) -> i64 {
-        jm_setBasicGameDemoPaintable_1(this, GDGameMenuPaintable__new_1(FormPaintable__new_1(jm_getMenuForm_0(this))));
+    jfm := jr_enter();
+    jbody: {
+        jm_setBasicGameDemoPaintable_1(this, (jx(GDGameMenuPaintable__new_1((jx(FormPaintable__new_1((jx(jm_getMenuForm_0(this)) or_break jbody))) or_break jbody))) or_break jbody));
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
-        jm_setSpecialAnimationInterface_1(this, GD0SpecialAnimation__s_getInstance_0());
+        jm_setSpecialAnimationInterface_1(this, (jx(GD0SpecialAnimation__s_getInstance_0()) or_break jbody));
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
-        jm_setDefaultPaintableInterface_1(this, jm_getInstance_2(ColorFillPaintableFactory__s_getInstance_0(), jgetf_RED(BasicColorFactory__s_getInstance_0()), 0));
+        jm_setDefaultPaintableInterface_1(this, (jx(jm_getInstance_2((jx(ColorFillPaintableFactory__s_getInstance_0()) or_break jbody), (jx(jgetf_RED(BasicColorFactory__s_getInstance_0())) or_break jbody), 0)) or_break jbody));
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
+    }
     return 0;
 }
 GDGameStartCanvas__m_getNextRandom_0 :: proc(this: i64) -> i64 {
+    jfm := jr_enter();
         PreLogUtil__s_put_3(jr_str("******************Demo Next Random Is Always 1"), this, jr_str("getNextRandom"));
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
         { return 1; }
     return 0;
 }
 GDGameStartCanvas__m_createGameLayerManager_1 :: proc(this: i64, p_randomValue: i64) -> i64 {
     l_randomValue: i64 = p_randomValue;
-        l_gameInfo: i64 = GameInfo__new_5(jgetf_BOT(GameTypeFactory__s_getInstance_0()), GameMode__sget_SERVER(), jgetf_PLAYER_TYPE_ONE(PlayerTypesFactory__s_getInstance_0()), GDGameLayerManager__sget_MAX_LEVEL(), l_randomValue);
+    jfm := jr_enter();
+    jbody: {
+        l_gameInfo: i64 = jr_own(GameInfo__new_5((jx(jgetf_BOT(GameTypeFactory__s_getInstance_0())) or_break jbody), (jx(GameMode__sget_SERVER()) or_break jbody), (jx(jgetf_PLAYER_TYPE_ONE(PlayerTypesFactory__s_getInstance_0())) or_break jbody), (jx(GDGameLayerManager__sget_MAX_LEVEL()) or_break jbody), l_randomValue)); defer jr_ldrop(&l_gameInfo);
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
-        l_basicColorFactory: i64 = BasicColorFactory__s_getInstance_0();
+        l_basicColorFactory: i64 = jr_own(BasicColorFactory__s_getInstance_0()); defer jr_ldrop(&l_basicColorFactory);
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
-        { return GDGameLayerManager__new_3(jgetf_NULL_COLOR(l_basicColorFactory), jgetf_NULL_COLOR(l_basicColorFactory), l_gameInfo); }
+        { return jr_ret(GDGameLayerManager__new_3(jgetf_NULL_COLOR(l_basicColorFactory), (jx(jgetf_NULL_COLOR(l_basicColorFactory)) or_break jbody), l_gameInfo), jfm); }
+    }
     return 0;
 }
 GDGameStartCanvas__m_createRunnable_1 :: proc(this: i64, p_randomValue: i64) -> i64 {
     l_randomValue: i64 = p_randomValue;
-        { return GDGameGameCanvas__new_3(GDGameStartCanvas__uget_abeClientInformation(this), NullCommandListener__sget_NULL_COMMAND_LISTENER(), jm_createGameLayerManager_1(this, jm_getNextRandom_0(this))); }
+    jfm := jr_enter();
+    jbody: {
+        { return jr_ret(GDGameGameCanvas__new_3(GDGameStartCanvas__uget_abeClientInformation(this), (jx(NullCommandListener__sget_NULL_COMMAND_LISTENER()) or_break jbody), (jx(jm_createGameLayerManager_1(this, (jx(jm_getNextRandom_0(this)) or_break jbody))) or_break jbody)), jfm); }
+    }
     return 0;
 }
 

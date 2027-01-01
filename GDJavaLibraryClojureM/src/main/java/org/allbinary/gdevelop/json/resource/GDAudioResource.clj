@@ -28,8 +28,8 @@
   (let [ l_kind p_kind l_jsonObject p_jsonObject l_gdProjectStrings (volatile! nil)]
         (GDResource/jinit_2 this l_kind l_jsonObject) (jinitfields this)
         (vreset! l_gdProjectStrings (JR/scall 'GDProjectStrings :jm_getInstance_0))
-        (JR/fset this :preloadAsSound (JR/invoke l_jsonObject :jm_getBoolean_1 (JR/fget @l_gdProjectStrings :PRELOAD_AS_SOUND)))
-        (JR/fset this :preloadAsMusic (JR/invoke l_jsonObject :jm_getBoolean_1 (JR/fget @l_gdProjectStrings :PRELOAD_AS_MUSIC))))
+        (JR/fset this :preloadAsSound (and (JR/invoke l_jsonObject :jm_has_1 (JR/fget @l_gdProjectStrings :PRELOAD_AS_SOUND)) (JR/invoke l_jsonObject :jm_getBoolean_1 (JR/fget @l_gdProjectStrings :PRELOAD_AS_SOUND))))
+        (JR/fset this :preloadAsMusic (and (JR/invoke l_jsonObject :jm_has_1 (JR/fget @l_gdProjectStrings :PRELOAD_AS_MUSIC)) (JR/invoke l_jsonObject :jm_getBoolean_1 (JR/fget @l_gdProjectStrings :PRELOAD_AS_MUSIC)))))
   this)
 
 (defn jnew_2 [p_kind p_jsonObject ]

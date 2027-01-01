@@ -55,12 +55,12 @@ class GeographicMapTopViewMaskGameLayerBehavior : org_allbinary_game_behavior_to
     alias ViewPositionBase = org_allbinary_view_ViewPositionBase.ViewPositionBase;
     alias GeographicMapTopViewLayerBehavior = org_allbinary_game_behavior_topview_GeographicMapTopViewLayerBehavior.GeographicMapTopViewLayerBehavior;
     alias TopViewCharacterInterface = org_allbinary_game_behavior_topview_TopViewCharacterInterface.TopViewCharacterInterface;
-    LogUtil logUtil;
-    private GravityUtil gravityUtil;
-    private MultiGeographicMapBehavior geographicMapBehavior;
-    BasicArrayList unsafeGeographicMapCellPositionList;
-    BasicArrayList unsafePossibleGeographicMapCellPositionList;
-    private bool autoStepBlocks;
+    LogUtil logUtil; alias logUtil_jfield = logUtil;
+    private GravityUtil gravityUtil; alias gravityUtil_jfield = gravityUtil;
+    private MultiGeographicMapBehavior geographicMapBehavior; alias geographicMapBehavior_jfield = geographicMapBehavior;
+    BasicArrayList unsafeGeographicMapCellPositionList; alias unsafeGeographicMapCellPositionList_jfield = unsafeGeographicMapCellPositionList;
+    BasicArrayList unsafePossibleGeographicMapCellPositionList; alias unsafePossibleGeographicMapCellPositionList_jfield = unsafePossibleGeographicMapCellPositionList;
+    private bool autoStepBlocks; alias autoStepBlocks_jfield = autoStepBlocks;
 
 // Java field initializers and instance initializer blocks run after the super constructor
 private void jfields_GeographicMapTopViewMaskGameLayerBehavior()

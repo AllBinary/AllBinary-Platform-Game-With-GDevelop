@@ -57,22 +57,25 @@ static synchronized void jclinit()
         GDProjectStrings gdProjectStrings = GDProjectStrings.getInstance();
         GDEventTypeFactory eventTypeFactory = GDEventTypeFactory.getInstance();
         string type = jsonObject.getString(gdProjectStrings.TYPE);
+        if (jstring_equals("BuiltinCommonInstructions::JsCode", type)) {
+            return new GDEvent(type, jsonObject);
+        }
         type = eventTypeFactory.get(type);
-        if (type is eventTypeFactory.COMMENT) {
+        if (type == eventTypeFactory.COMMENT) {
             return new GDCommentEvent(type, jsonObject);
-        } else if (type is eventTypeFactory.FOR_EACH) {
+        } else if (type == eventTypeFactory.FOR_EACH) {
             return new GDForEachEvent(type, jsonObject);
-        } else if (type is eventTypeFactory.FOR_EACH_CHILD) {
+        } else if (type == eventTypeFactory.FOR_EACH_CHILD) {
             return new GDForEachChildVariableEvent(type, jsonObject);
-        } else if (type is eventTypeFactory.GROUP) {
+        } else if (type == eventTypeFactory.GROUP) {
             return new GDGroupEvent(type, jsonObject);
-        } else if (type is eventTypeFactory.LINK) {
+        } else if (type == eventTypeFactory.LINK) {
             return new GDLinkEvent(type, jsonObject);
-        } else if (type is eventTypeFactory.REPEAT) {
+        } else if (type == eventTypeFactory.REPEAT) {
             return new GDRepeatEvent(type, jsonObject);
-        } else if (type is eventTypeFactory.STANDARD) {
+        } else if (type == eventTypeFactory.STANDARD) {
             return new GDStandardEvent(type, jsonObject);
-        } else if (type is eventTypeFactory.WHILE) {
+        } else if (type == eventTypeFactory.WHILE) {
             return new GDWhileEvent(type, jsonObject);
         }
         return GDEvent.NULL_GDEVENT;

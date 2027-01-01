@@ -1,6 +1,5 @@
 // Generated Code Do Not Modify
 // package org.allbinary.game.canvas
-#allow-switch-statement
 
 // Property conversion between GDevelop pixels/degrees and JBox2D metres/radians. 
 ::GDPhysicsJointSettings <- class(::JObject) {
@@ -36,188 +35,212 @@
     function read_5(joints, joint, property, scale, inverseDt) {
         if (::jinstanceof(joint, "DistanceJoint")) {
             local current = joint;
-            switch (property) {
-            case "DistanceJointDampingRatio":
-                    return current.getDampingRatio_0();
-            case "DistanceJointFrequency":
-                    return current.getFrequency_0();
-            case "DistanceJointLength":
-                    return (current.getLength_0() * scale);
-            default:
-                    return 0.0;
+            if (::jcall("DistanceJointDampingRatio", "equals_1", property)) {
+                return current.getDampingRatio_0();
             }
+            if (::jcall("DistanceJointFrequency", "equals_1", property)) {
+                return current.getFrequency_0();
+            }
+            if (::jcall("DistanceJointLength", "equals_1", property)) {
+                return ::jtofloat(current.getLength_0() * scale);
+            }
+            return 0.0;
         }
         if (::jinstanceof(joint, "RevoluteJoint")) {
             local current = joint;
-            switch (property) {
-            case "RevoluteJointReferenceAngle":
-                    return ::Math.toDegrees_1(current.getReferenceAngle_0());
-            case "RevoluteJointAngle":
-                    return ::Math.toDegrees_1(current.getJointAngle_0());
-            case "RevoluteJointSpeed":
-                    return ::Math.toDegrees_1(current.getJointSpeed_0());
-            case "RevoluteJointMinAngle":
-                    return ::Math.toDegrees_1(current.getLowerLimit_0());
-            case "RevoluteJointMaxAngle":
-                    return ::Math.toDegrees_1(current.getUpperLimit_0());
-            case "RevoluteJointMaxMotorTorque":
-                    return current.getMaxMotorTorque_0();
-            case "RevoluteJointMotorTorque":
-                    return current.getMotorTorque_1(inverseDt);
-            case "RevoluteJointMotorSpeed":
-                    return ::Math.toDegrees_1(current.getMotorSpeed_0());
-            case "RevoluteJointMotorEnabled":
-                    return ((current.isMotorEnabled_0() ? 1 : 0)).tofloat();
-            case "RevoluteJointLimitsEnabled":
-                    return ((current.isLimitEnabled_0() ? 1 : 0)).tofloat();
-            default:
-                    return 0.0;
+            if (::jcall("RevoluteJointReferenceAngle", "equals_1", property)) {
+                return ::Math.toDegrees_1(current.getReferenceAngle_0());
             }
+            if (::jcall("RevoluteJointAngle", "equals_1", property)) {
+                return ::Math.toDegrees_1(current.getJointAngle_0());
+            }
+            if (::jcall("RevoluteJointSpeed", "equals_1", property)) {
+                return ::Math.toDegrees_1(current.getJointSpeed_0());
+            }
+            if (::jcall("RevoluteJointMinAngle", "equals_1", property)) {
+                return ::Math.toDegrees_1(current.getLowerLimit_0());
+            }
+            if (::jcall("RevoluteJointMaxAngle", "equals_1", property)) {
+                return ::Math.toDegrees_1(current.getUpperLimit_0());
+            }
+            if (::jcall("RevoluteJointMaxMotorTorque", "equals_1", property)) {
+                return current.getMaxMotorTorque_0();
+            }
+            if (::jcall("RevoluteJointMotorTorque", "equals_1", property)) {
+                return current.getMotorTorque_1(inverseDt);
+            }
+            if (::jcall("RevoluteJointMotorSpeed", "equals_1", property)) {
+                return ::Math.toDegrees_1(current.getMotorSpeed_0());
+            }
+            if (::jcall("RevoluteJointMotorEnabled", "equals_1", property)) {
+                return ((current.isMotorEnabled_0() ? 1 : 0)).tofloat();
+            }
+            if (::jcall("RevoluteJointLimitsEnabled", "equals_1", property)) {
+                return ((current.isLimitEnabled_0() ? 1 : 0)).tofloat();
+            }
+            return 0.0;
         }
         if (::jinstanceof(joint, "PrismaticJoint")) {
             local current = joint;
-            switch (property) {
-            case "PrismaticJointAxisAngle":
-                    return ::GDPhysicsJointSettings.axisAngle_1(current.getLocalAxisA_0());
-            case "PrismaticJointSpeed":
-                    return (current.getJointSpeed_0() * scale);
-            case "PrismaticJointTranslation":
-                    return (current.getJointTranslation_0() * scale);
-            case "PrismaticJointReferenceAngle":
-                    return ::Math.toDegrees_1(current.getReferenceAngle_0());
-            case "PrismaticJointMinTranslation":
-                    return (current.getLowerLimit_0() * scale);
-            case "PrismaticJointMaxTranslation":
-                    return (current.getUpperLimit_0() * scale);
-            case "PrismaticJointMotorForce":
-                    return current.getMotorForce_1(inverseDt);
-            case "PrismaticJointMotorSpeed":
-                    return (current.getMotorSpeed_0() * scale);
-            case "PrismaticJointMaxMotorForce":
-                    return current.getMaxMotorForce_0();
-            case "PrismaticJointMotorEnabled":
-                    return ((current.isMotorEnabled_0() ? 1 : 0)).tofloat();
-            case "PrismaticJointLimitsEnabled":
-                    return ((current.isLimitEnabled_0() ? 1 : 0)).tofloat();
-            default:
-                    return 0.0;
+            if (::jcall("PrismaticJointAxisAngle", "equals_1", property)) {
+                return ::GDPhysicsJointSettings.axisAngle_1(current.getLocalAxisA_0());
             }
+            if (::jcall("PrismaticJointSpeed", "equals_1", property)) {
+                return ::jtofloat(current.getJointSpeed_0() * scale);
+            }
+            if (::jcall("PrismaticJointTranslation", "equals_1", property)) {
+                return ::jtofloat(current.getJointTranslation_0() * scale);
+            }
+            if (::jcall("PrismaticJointReferenceAngle", "equals_1", property)) {
+                return ::Math.toDegrees_1(current.getReferenceAngle_0());
+            }
+            if (::jcall("PrismaticJointMinTranslation", "equals_1", property)) {
+                return ::jtofloat(current.getLowerLimit_0() * scale);
+            }
+            if (::jcall("PrismaticJointMaxTranslation", "equals_1", property)) {
+                return ::jtofloat(current.getUpperLimit_0() * scale);
+            }
+            if (::jcall("PrismaticJointMotorForce", "equals_1", property)) {
+                return current.getMotorForce_1(inverseDt);
+            }
+            if (::jcall("PrismaticJointMotorSpeed", "equals_1", property)) {
+                return ::jtofloat(current.getMotorSpeed_0() * scale);
+            }
+            if (::jcall("PrismaticJointMaxMotorForce", "equals_1", property)) {
+                return current.getMaxMotorForce_0();
+            }
+            if (::jcall("PrismaticJointMotorEnabled", "equals_1", property)) {
+                return ((current.isMotorEnabled_0() ? 1 : 0)).tofloat();
+            }
+            if (::jcall("PrismaticJointLimitsEnabled", "equals_1", property)) {
+                return ((current.isLimitEnabled_0() ? 1 : 0)).tofloat();
+            }
+            return 0.0;
         }
         if (::jinstanceof(joint, "PulleyJoint")) {
             local current = joint;
-            switch (property) {
-            case "PulleyJointFirstLength":
-                    return (current.getLengthA_0() * scale);
-            case "PulleyJointSecondLength":
-                    return (current.getLengthB_0() * scale);
-            case "PulleyJointFirstGroundAnchorX":
-                    return (current.getGroundAnchorA_0().x * scale);
-            case "PulleyJointFirstGroundAnchorY":
-                    return (current.getGroundAnchorA_0().y * scale);
-            case "PulleyJointSecondGroundAnchorX":
-                    return (current.getGroundAnchorB_0().x * scale);
-            case "PulleyJointSecondGroundAnchorY":
-                    return (current.getGroundAnchorB_0().y * scale);
-            case "PulleyJointRatio":
-                    return current.getRatio_0();
-            default:
-                    return 0.0;
+            if (::jcall("PulleyJointFirstLength", "equals_1", property)) {
+                return ::jtofloat(current.getLengthA_0() * scale);
             }
+            if (::jcall("PulleyJointSecondLength", "equals_1", property)) {
+                return ::jtofloat(current.getLengthB_0() * scale);
+            }
+            if (::jcall("PulleyJointFirstGroundAnchorX", "equals_1", property)) {
+                return ::jtofloat(current.getGroundAnchorA_0().x * scale);
+            }
+            if (::jcall("PulleyJointFirstGroundAnchorY", "equals_1", property)) {
+                return ::jtofloat(current.getGroundAnchorA_0().y * scale);
+            }
+            if (::jcall("PulleyJointSecondGroundAnchorX", "equals_1", property)) {
+                return ::jtofloat(current.getGroundAnchorB_0().x * scale);
+            }
+            if (::jcall("PulleyJointSecondGroundAnchorY", "equals_1", property)) {
+                return ::jtofloat(current.getGroundAnchorB_0().y * scale);
+            }
+            if (::jcall("PulleyJointRatio", "equals_1", property)) {
+                return current.getRatio_0();
+            }
+            return 0.0;
         }
         if (::jinstanceof(joint, "GearJoint")) {
             local current = joint;
-            switch (property) {
-            case "GearJointRatio":
-                    return current.getRatio_0();
-            case "GearJointFirstJoint":
-                    return ::GDPhysicsJointSettings.id_2(joints, current.getJoint1_0());
-            case "GearJointSecondJoint":
-                    return ::GDPhysicsJointSettings.id_2(joints, current.getJoint2_0());
-            default:
-                    return 0.0;
+            if (::jcall("GearJointRatio", "equals_1", property)) {
+                return current.getRatio_0();
             }
+            if (::jcall("GearJointFirstJoint", "equals_1", property)) {
+                return ::GDPhysicsJointSettings.id_2(joints, current.getJoint1_0());
+            }
+            if (::jcall("GearJointSecondJoint", "equals_1", property)) {
+                return ::GDPhysicsJointSettings.id_2(joints, current.getJoint2_0());
+            }
+            return 0.0;
         }
         if (::jinstanceof(joint, "MouseJoint")) {
             local current = joint;
-            switch (property) {
-            case "MouseJointTargetX":
-                    return (current.getTarget_0().x * scale);
-            case "MouseJointTargetY":
-                    return (current.getTarget_0().y * scale);
-            case "MouseJointMaxForce":
-                    return current.getMaxForce_0();
-            case "MouseJointFrequency":
-                    return current.getFrequency_0();
-            case "MouseJointDampingRatio":
-                    return current.getDampingRatio_0();
-            default:
-                    return 0.0;
+            if (::jcall("MouseJointTargetX", "equals_1", property)) {
+                return ::jtofloat(current.getTarget_0().x * scale);
             }
+            if (::jcall("MouseJointTargetY", "equals_1", property)) {
+                return ::jtofloat(current.getTarget_0().y * scale);
+            }
+            if (::jcall("MouseJointMaxForce", "equals_1", property)) {
+                return current.getMaxForce_0();
+            }
+            if (::jcall("MouseJointFrequency", "equals_1", property)) {
+                return current.getFrequency_0();
+            }
+            if (::jcall("MouseJointDampingRatio", "equals_1", property)) {
+                return current.getDampingRatio_0();
+            }
+            return 0.0;
         }
         if (::jinstanceof(joint, "WheelJoint")) {
             local current = joint;
-            switch (property) {
-            case "WheelJointAxisAngle":
-                    return ::GDPhysicsJointSettings.axisAngle_1(current.getLocalAxisA_0());
-            case "WheelJointTranslation":
-                    return (current.getJointTranslation_0() * scale);
-            case "WheelJointSpeed":
-                    return ::Math.toDegrees_1(current.getJointSpeed_0());
-            case "WheelJointMaxMotorTorque":
-                    return current.getMaxMotorTorque_0();
-            case "WheelJointMotorTorque":
-                    return current.getMotorTorque_1(inverseDt);
-            case "WheelJointMotorSpeed":
-                    return ::Math.toDegrees_1(current.getMotorSpeed_0());
-            case "WheelJointFrequency":
-                    return current.getSpringFrequencyHz_0();
-            case "WheelJointDampingRatio":
-                    return current.getSpringDampingRatio_0();
-            case "WheelJointMotorEnabled":
-                    return ((current.isMotorEnabled_0() ? 1 : 0)).tofloat();
-            default:
-                    return 0.0;
+            if (::jcall("WheelJointAxisAngle", "equals_1", property)) {
+                return ::GDPhysicsJointSettings.axisAngle_1(current.getLocalAxisA_0());
             }
+            if (::jcall("WheelJointTranslation", "equals_1", property)) {
+                return ::jtofloat(current.getJointTranslation_0() * scale);
+            }
+            if (::jcall("WheelJointSpeed", "equals_1", property)) {
+                return ::Math.toDegrees_1(current.getJointSpeed_0());
+            }
+            if (::jcall("WheelJointMaxMotorTorque", "equals_1", property)) {
+                return current.getMaxMotorTorque_0();
+            }
+            if (::jcall("WheelJointMotorTorque", "equals_1", property)) {
+                return current.getMotorTorque_1(inverseDt);
+            }
+            if (::jcall("WheelJointMotorSpeed", "equals_1", property)) {
+                return ::Math.toDegrees_1(current.getMotorSpeed_0());
+            }
+            if (::jcall("WheelJointFrequency", "equals_1", property)) {
+                return current.getSpringFrequencyHz_0();
+            }
+            if (::jcall("WheelJointDampingRatio", "equals_1", property)) {
+                return current.getSpringDampingRatio_0();
+            }
+            if (::jcall("WheelJointMotorEnabled", "equals_1", property)) {
+                return ((current.isMotorEnabled_0() ? 1 : 0)).tofloat();
+            }
+            return 0.0;
         }
         if (::jinstanceof(joint, "FrictionJoint")) {
             local current = joint;
-            switch (property) {
-            case "FrictionJointMaxForce":
-                    return current.getMaxForce_0();
-            case "FrictionJointMaxTorque":
-                    return current.getMaxTorque_0();
-            default:
-                    return 0.0;
+            if (::jcall("FrictionJointMaxForce", "equals_1", property)) {
+                return current.getMaxForce_0();
             }
+            if (::jcall("FrictionJointMaxTorque", "equals_1", property)) {
+                return current.getMaxTorque_0();
+            }
+            return 0.0;
         }
         if (::jinstanceof(joint, "RopeJoint")) {
             local current = joint;
-            switch (property) {
-            case "RopeJointMaxLength":
-                    return (current.getMaxLength_0() * scale);
-            default:
-                    return 0.0;
+            if (::jcall("RopeJointMaxLength", "equals_1", property)) {
+                return ::jtofloat(current.getMaxLength_0() * scale);
             }
+            return 0.0;
         }
         if (::jinstanceof(joint, "WeldJoint")) {
             local current = joint;
-            switch (property) {
-            case "WeldJointReferenceAngle":
-                    return ::Math.toDegrees_1(current.getReferenceAngle_0());
-            case "WeldJointFrequency":
-                    return current.getFrequency_0();
-            case "WeldJointDampingRatio":
-                    return current.getDampingRatio_0();
-            default:
-                    return 0.0;
+            if (::jcall("WeldJointReferenceAngle", "equals_1", property)) {
+                return ::Math.toDegrees_1(current.getReferenceAngle_0());
             }
+            if (::jcall("WeldJointFrequency", "equals_1", property)) {
+                return current.getFrequency_0();
+            }
+            if (::jcall("WeldJointDampingRatio", "equals_1", property)) {
+                return current.getDampingRatio_0();
+            }
+            return 0.0;
         }
         return 0.0;
     }
     
 
     function update_4(joint, property, value, scale) {
-        if (!::Double.isFinite_1(value)) {
+        if ((::Double.isNaN_1(value) || ::Double.isInfinite_1(value))) {
             return;
         }
         local v = ::jtofloat(value);

@@ -108,3 +108,12 @@ javax/microedition/lcdui/DateField.dart
 javax/microedition/lcdui/Gauge.dart
 javax/microedition/lcdui/StringItem.dart
 javax/microedition/lcdui/TextField.dart
+org/allbinary/game/layer/pickup/IconLayer.dart
+org/allbinary/graphics/form/ScrollCurrentSelectionForm.dart
+org/jbox2d/dynamics/World.dart
+org/jbox2d/common/MathUtils.dart
+org/jbox2d/pooling/normal/DefaultWorldPool.dart
+org/allbinary/media/audio/PCClipWavPlayer.dart
+org/microemu/device/swt/SwtSystemFont.dart
+org/jbox2d/common/PlatformMathUtils.dart
+org/allbinary/media/image/ImageModifierUtil.dart

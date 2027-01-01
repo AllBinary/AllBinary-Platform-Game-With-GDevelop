@@ -32,8 +32,8 @@ class GDAudioResource is GDResource {
         super(kind, jsonObject)
         initFields_GDAudioResource()
         var gdProjectStrings = GDProjectStrings.getInstance()
-        _preloadAsSound = jsonObject.getBoolean(gdProjectStrings.PRELOAD_AS_SOUND)
-        _preloadAsMusic = jsonObject.getBoolean(gdProjectStrings.PRELOAD_AS_MUSIC)
+        _preloadAsSound = (jsonObject.has(gdProjectStrings.PRELOAD_AS_SOUND) && jsonObject.getBoolean(gdProjectStrings.PRELOAD_AS_SOUND))
+        _preloadAsMusic = (jsonObject.has(gdProjectStrings.PRELOAD_AS_MUSIC) && jsonObject.getBoolean(gdProjectStrings.PRELOAD_AS_MUSIC))
     }
 }
 

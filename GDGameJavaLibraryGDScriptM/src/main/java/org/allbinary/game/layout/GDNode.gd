@@ -9,6 +9,7 @@ var logUtil = null
 var commonStrings = null
 var nodeStatsFactory_pGDNode = null
 var currentRunnable = null
+var matchedForElse = false
 var name_pGDNode = 0
 
 func jfields_GDNode():
@@ -23,15 +24,17 @@ func jinit_GDNode_1(name):
     self.jfields_GDNode()
     self.name_pGDNode = name
     init_0()
-    if JThrowable.any_pending and JThrowable.pending != null: return self
+    if jexc_pending[0] and JThrowable.pending != null: return self
     return self
 
 func init_0():
     pass
 
 func reset_0():
-    self.currentRunnable = NullRunnable.getInstance_0()
-    if JThrowable.any_pending and JThrowable.pending != null: return
+    var jcN110451 = NullRunnable.getInstance_0()
+    if jexc_pending[0] and JThrowable.pending != null: return
+    self.currentRunnable = jcN110451
+    if jexc_pending[0] and JThrowable.pending != null: return
 
 func process_0():
     return true
@@ -41,20 +44,20 @@ func processExtensionParams_4(objecArray, intArray, longArray, floatArray):
 
 func processStats_0():
     self.nodeStatsFactory_pGDNode.push_2(2, self.name_pGDNode)
-    if JThrowable.any_pending and JThrowable.pending != null: return
+    if jexc_pending[0] and JThrowable.pending != null: return
 
 func processStatsE_0():
     self.nodeStatsFactory_pGDNode.push_2(3, self.name_pGDNode)
-    if JThrowable.any_pending and JThrowable.pending != null: return
+    if jexc_pending[0] and JThrowable.pending != null: return
 
 func processReleased_0():
     processReleasedStats_0()
-    if JThrowable.any_pending and JThrowable.pending != null: return false
+    if jexc_pending[0] and JThrowable.pending != null: return false
     return true
 
 func processReleasedStats_0():
     self.nodeStatsFactory_pGDNode.push_2(4, self.name_pGDNode)
-    if JThrowable.any_pending and JThrowable.pending != null: return
+    if jexc_pending[0] and JThrowable.pending != null: return
 
 func processGameKey_1(gameKeyEvent):
     return false
@@ -76,14 +79,14 @@ func processScrolling_2(motionGestureEvent, lastMotionGestureInput):
 
 func processMotionStats_1(motionGestureEvent):
     self.nodeStatsFactory_pGDNode.push_2(5, self.name_pGDNode)
-    if JThrowable.any_pending and JThrowable.pending != null: return
+    if jexc_pending[0] and JThrowable.pending != null: return
 
 func processIndex_1(index):
     return false
 
 func processIndexStats_1(index):
     self.nodeStatsFactory_pGDNode.push_2(6, self.name_pGDNode)
-    if JThrowable.any_pending and JThrowable.pending != null: return
+    if jexc_pending[0] and JThrowable.pending != null: return
 
 func processEnd_0():
     pass
@@ -93,52 +96,52 @@ func processIndexEnd_2(index, createIndex):
 
 func processEndStats_0():
     self.nodeStatsFactory_pGDNode.push_2(7, self.name_pGDNode)
-    if JThrowable.any_pending and JThrowable.pending != null: return
+    if jexc_pending[0] and JThrowable.pending != null: return
 
 func processCreate_0():
     if true:
         JThrowable.jraise(RuntimeException.new().jinit_RuntimeException_0())
         return false
-    if JThrowable.any_pending and JThrowable.pending != null: return false
+    if jexc_pending[0] and JThrowable.pending != null: return false
     return true
 
 func processCreateWithGDObject_1(gdObject):
     if true:
         JThrowable.jraise(RuntimeException.new().jinit_RuntimeException_0())
         return false
-    if JThrowable.any_pending and JThrowable.pending != null: return false
+    if jexc_pending[0] and JThrowable.pending != null: return false
     return true
 
 func processCreateByName_3(gdObject, createString, createIndex):
     if true:
         JThrowable.jraise(RuntimeException.new().jinit_RuntimeException_0())
         return false
-    if JThrowable.any_pending and JThrowable.pending != null: return false
+    if jexc_pending[0] and JThrowable.pending != null: return false
     return true
 
 func processCreateGD_1(gameLayerArray):
     if true:
         JThrowable.jraise(RuntimeException.new().jinit_RuntimeException_0())
         return false
-    if JThrowable.any_pending and JThrowable.pending != null: return false
+    if jexc_pending[0] and JThrowable.pending != null: return false
     return true
 
 func processCreateStats_1(gdObject):
     self.nodeStatsFactory_pGDNode.push_2(10, self.name_pGDNode)
-    if JThrowable.any_pending and JThrowable.pending != null: return
+    if jexc_pending[0] and JThrowable.pending != null: return
 
 func processReleasedStats_1(gdObject):
     self.nodeStatsFactory_pGDNode.push_2(11, self.name_pGDNode)
-    if JThrowable.any_pending and JThrowable.pending != null: return
+    if jexc_pending[0] and JThrowable.pending != null: return
 
 func processGD_1(gameLayerArray):
     processGDStats_1(gameLayerArray)
-    if JThrowable.any_pending and JThrowable.pending != null: return false
+    if jexc_pending[0] and JThrowable.pending != null: return false
     return false
 
 func processGDStats_1(gameLayerArray):
     self.nodeStatsFactory_pGDNode.push_2(14, self.name_pGDNode)
-    if JThrowable.any_pending and JThrowable.pending != null: return
+    if jexc_pending[0] and JThrowable.pending != null: return
 
 func processGDGameLayer_3(gameLayer, x, y):
     JThrowable.jraise(RuntimeException.new().jinit_RuntimeException_0())

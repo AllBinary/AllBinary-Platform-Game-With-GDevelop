@@ -13,6 +13,9 @@ class GDResourceFactory : JObjectBase
     string KIND;
     string IMAGE;
     string AUDIO;
+    string ATLAS;
+    string SPINE;
+    string MODEL_3D;
     string FONT;
     string VIDEO;
     string JSON;
@@ -27,6 +30,9 @@ class GDResourceFactory : JObjectBase
     this.KIND = "kind";
     this.IMAGE = "image";
     this.AUDIO = "audio";
+    this.ATLAS = "atlas";
+    this.SPINE = "spine";
+    this.MODEL_3D = "model3D";
     this.FONT = "font";
     this.VIDEO = "video";
     this.JSON = "json";
@@ -44,6 +50,15 @@ class GDResourceFactory : JObjectBase
 
     string get(string kind)
     {
+        if ((this.ATLAS == kind)) {
+            return this.ATLAS;
+        }
+        if ((this.SPINE == kind)) {
+            return this.SPINE;
+        }
+        if ((this.MODEL_3D == kind)) {
+            return this.MODEL_3D;
+        }
         if (String::compareTo(kind, this.IMAGE) == 0) {
             return this.IMAGE;
         } else if (String::compareTo(kind, this.AUDIO) == 0) {
@@ -72,6 +87,9 @@ class GDResourceFactory : JObjectBase
     GDResource@ create(JSONObject@ jsonObject)
     {
         string kind = this.get(jsonObject.getString(this.KIND));
+        if (kind == this.ATLAS || kind == this.SPINE || kind == this.MODEL_3D) {
+            return GDResource().jinit_GDResource(kind, jsonObject);
+        }
         if (kind == this.IMAGE) {
             return GDImageResource().jinit_GDImageResource(kind, jsonObject);
         } else if (kind == this.AUDIO) {

@@ -31,6 +31,8 @@
 (defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
+  (JR/fdefault this :fingerControls false)
+  (JR/fdefault this :exactText false)
   this)
 
 (defn jinit_0 [this]
@@ -104,6 +106,29 @@
                 (do
                 l_j2seScale))))))
 (JR/signature 'GDConfig :jm_getGameScale_3 "FFF" 'jm_getGameScale_3)
+
+    
+(defn jm_setFingerControls_1 [this p_fingerControls]
+  (let [ l_fingerControls p_fingerControls]
+        (JR/fset this :fingerControls l_fingerControls)))
+(JR/signature 'GDConfig :jm_setFingerControls_1 "Z" 'jm_setFingerControls_1)
+
+    
+(defn jm_isFingerControls_0 [this]
+  (let []
+        (JR/fget this :fingerControls)))
+
+    
+(defn jm_setExactText_1 [this p_exactText]
+  (let [ l_exactText p_exactText]
+        (JR/fset this :exactText l_exactText)))
+(JR/signature 'GDConfig :jm_setExactText_1 "Z" 'jm_setExactText_1)
+
+    
+(defn jm_getTextScale_1 [this p_layoutScale]
+  (let [ l_layoutScale p_layoutScale]
+        (if (JR/fget this :exactText) 1.0 (JR/invoke this :jm_getScaleThreed_1 l_layoutScale))))
+(JR/signature 'GDConfig :jm_getTextScale_1 "F" 'jm_getTextScale_1)
 
     
 (defn jm_getScaleThreed_1 [this p_layoutScale]

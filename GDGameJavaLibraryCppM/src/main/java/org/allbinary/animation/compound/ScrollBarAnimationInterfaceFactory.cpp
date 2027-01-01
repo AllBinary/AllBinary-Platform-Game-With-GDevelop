@@ -27,7 +27,6 @@
         
         #include "org/allbinary/animation/compound/ScrollBarAnimationInterfaceFactory.h"
         
-#include <org/allbinary/animation/IndexedAnimationBehaviorFactory.h>
 
             #include <vector>
         
@@ -89,10 +88,20 @@
 #endif
 
 
-ScrollBarAnimationInterfaceFactory::ScrollBarAnimationInterfaceFactory(std::vector<AnimationInterfaceFactoryInterface*> basicAnimationInterfaceFactoryInterfaceArray, int32_t width, int32_t height, AnimationBehaviorFactory* animationBehaviorFactory) : CompoundAnimationInterfaceFactory(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory), scaleProperties(ScaleProperties::instance){
+ScrollBarAnimationInterfaceFactory::ScrollBarAnimationInterfaceFactory(JavaBlank javaBlank) : CompoundAnimationInterfaceFactory(javaBlank) {
+            (void) javaBlank;
+        }
 
-                        //super/this constructor call is in the constructor initializer list.
-                        
+        
+ScrollBarAnimationInterfaceFactory::ScrollBarAnimationInterfaceFactory(JavaArray<AnimationInterfaceFactoryInterface*> basicAnimationInterfaceFactoryInterfaceArray, int32_t width, int32_t height, AnimationBehaviorFactory* animationBehaviorFactory) : ScrollBarAnimationInterfaceFactory(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct(basicAnimationInterfaceFactoryInterfaceArray, width, height, animationBehaviorFactory));
+        }
+        
+auto ScrollBarAnimationInterfaceFactory::javaConstruct(JavaArray<AnimationInterfaceFactoryInterface*> basicAnimationInterfaceFactoryInterfaceArray, int32_t width, int32_t height, AnimationBehaviorFactory* animationBehaviorFactory) -> void
+            {
+        (JavaTemps(), JavaSuper<CompoundAnimationInterfaceFactory>{this, basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory});
+        (JavaTemps(), this->javaFields());
+
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -103,30 +112,36 @@ this->height= height;
 }
 
 
-    auto ScrollBarAnimationInterfaceFactory::createArray(int32_t size) -> std::vector<Animation*>{
+    auto ScrollBarAnimationInterfaceFactory::createArray(int32_t size) -> JavaArray<Animation*>{
 
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return JavaBoxes::arrayCast<std::vector<Animation*>>(std::vector<IndexedAnimation*>(size));
+                        return JavaTemps().keep(JavaBoxes::arrayCast<JavaArray<Animation*>>(JavaTemps().keep(JavaArray<IndexedAnimation*>(size))));
 }
 
 
-    auto ScrollBarAnimationInterfaceFactory::createAnimation(std::vector<Animation*> animationInterfaceArray) -> Animation*{
+    auto ScrollBarAnimationInterfaceFactory::createAnimation(JavaArray<Animation*> animationInterfaceArray) -> Animation*{
 
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new ScrollBarAnimation(JavaBoxes::unbox<std::vector<IndexedAnimation*>>(animationInterfaceArray), this->scaleProperties->scaleWidth, this->scaleProperties->scaleHeight, ([](auto* receiver, auto&&... values) -> decltype(receiver->getOrCreateInstance(values...)) { if (auto* widget = dynamic_cast<IndexedAnimationBehaviorFactory*>(receiver)) return widget->IndexedAnimationBehaviorFactory::getOrCreateInstance(values...); return receiver->getOrCreateInstance(values...); }(this->animationBehaviorFactory)));
+                        return JavaTemps().keep(JavaNew<ScrollBarAnimation>{JavaTemps().keep(JavaBoxes::unbox<JavaArray<IndexedAnimation*>>(animationInterfaceArray)), JavaTemps().keep(javaHere(this->scaleProperties)->scaleWidth), JavaTemps().keep(javaHere(this->scaleProperties)->scaleHeight), JavaTemps().keep(javaHere(this->animationBehaviorFactory)->getOrCreateInstance())}.get());
 }
 
 
     auto ScrollBarAnimationInterfaceFactory::setInitialScale(ScaleProperties* scaleProperties) -> void{
 this->scaleProperties= scaleProperties;
+    
+}
+
+
+    auto ScrollBarAnimationInterfaceFactory::javaFields() -> void{
+this->scaleProperties= ScaleProperties::instance;
     
 }
 

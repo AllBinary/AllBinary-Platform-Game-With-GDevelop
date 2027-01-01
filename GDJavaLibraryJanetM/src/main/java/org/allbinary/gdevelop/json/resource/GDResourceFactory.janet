@@ -9,6 +9,7 @@
 (def- jfile (dyn :current-file))
 (defn- CommonStrings/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/string/CommonStrings" "jm_getInstance" args))
 (defn- LogUtil/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/logic/communication/log/LogUtil" "jm_getInstance" args))
+(defn- GDResource/jnew_2 [& args] (JR/call jfile "./GDResource" "jnew_2" args))
 (defn- GDBitmapFontResource/jnew_2 [& args] (JR/call jfile "./GDBitmapFontResource" "jnew_2" args))
 (defn- GDJsonResource/jnew_2 [& args] (JR/call jfile "./GDJsonResource" "jnew_2" args))
 (defn- GDVideoResource/jnew_2 [& args] (JR/call jfile "./GDVideoResource" "jnew_2" args))
@@ -32,11 +33,14 @@
 (set jsetstatic_instance (fn jsetstatic_instance [value] (set jcell_instance value)))
 
 (set jnew_0 (fn jnew_0 []
-    (var this (JR/constructorTable @{:jclass "GDResourceFactory" :jname "org.allbinary.gdevelop.json.resource.GDResourceFactory" :f_logUtil nil :f_KIND nil :f_IMAGE nil :f_AUDIO nil :f_FONT nil :f_VIDEO nil :f_JSON nil :f_BITMAP_FONT nil :f_TILE_MAP nil :f_TILE_SET nil} jproto))
+    (var this (JR/constructorTable @{:jclass "GDResourceFactory" :jname "org.allbinary.gdevelop.json.resource.GDResourceFactory" :f_logUtil nil :f_KIND nil :f_IMAGE nil :f_AUDIO nil :f_ATLAS nil :f_SPINE nil :f_MODEL_3D nil :f_FONT nil :f_VIDEO nil :f_JSON nil :f_BITMAP_FONT nil :f_TILE_MAP nil :f_TILE_SET nil} jproto))
     (put this :f_logUtil (LogUtil/jm_getInstance))
     (put this :f_KIND "kind")
     (put this :f_IMAGE "image")
     (put this :f_AUDIO "audio")
+    (put this :f_ATLAS "atlas")
+    (put this :f_SPINE "spine")
+    (put this :f_MODEL_3D "model3D")
     (put this :f_FONT "font")
     (put this :f_VIDEO "video")
     (put this :f_JSON "json")
@@ -50,6 +54,15 @@
         (jstatic_instance)))
     
 (set jm_get (fn jm_get [this _kind]
+        (if (= (this :f_ATLAS) _kind)
+            (do
+            (break (this :f_ATLAS))))
+        (if (= (this :f_SPINE) _kind)
+            (do
+            (break (this :f_SPINE))))
+        (if (= (this :f_MODEL_3D) _kind)
+            (do
+            (break (this :f_MODEL_3D))))
         (if (= (JR/compareTo _kind (this :f_IMAGE)) 0)
             (do
             (break (this :f_IMAGE)))
@@ -81,6 +94,9 @@
     
 (set jm_create (fn jm_create [this _jsonObject]
         (var _kind (JR/invoke this :jm_get (JR/invoke _jsonObject :jm_getString (this :f_KIND))))
+        (if (or (or (= _kind (this :f_ATLAS)) (= _kind (this :f_SPINE))) (= _kind (this :f_MODEL_3D)))
+            (do
+            (break (GDResource/jnew_2 _kind _jsonObject))))
         (if (= _kind (this :f_IMAGE))
             (do
             (break (GDImageResource/jnew_2 _kind _jsonObject)))

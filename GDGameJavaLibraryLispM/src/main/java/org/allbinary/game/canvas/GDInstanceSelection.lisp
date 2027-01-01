@@ -133,7 +133,7 @@
                 (setf _dx (- (+ (coerce (jm_X_0 _target) 'double-float) (* (coerce (slot-value _target 'f_width) 'double-float) 0.5d0)) _x))
                 (setf _dy (- (+ (coerce (jm_Y_0 _target) 'double-float) (* (coerce (slot-value _target 'f_height) 'double-float) 0.5d0)) _y))
                 (setf _angle (JR.toDegrees (atan _dy _dx)))
-                (setf _delta (IEEEremainder (- (coerce (jm_Angle_0 _subject) 'double-float) _angle) 360.0d0))
+                (setf _delta (JR.IEEEremainder (- (coerce (jm_Angle_0 _subject) 'double-float) _angle) 360.0d0))
                 (if (<= (abs _delta) (* _tolerance 0.5d0))
                     (progn
                     (setf _any t)

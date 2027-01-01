@@ -1,4 +1,3 @@
-workerlang/j2me/GDGameDesktopCompatibilityErlM/src/main/java
 AllBinary-Platform-Integrationerlang/graphics/swt/org.eclipse.swt.win32.win32.x86_64-4.4.2_allbinaryErl/src/main/java/org/eclipse/swt/graphics/Rectangle.erl
 AllBinary-Platform-Integrationerlang/graphics/swt/org.eclipse.swt.win32.win32.x86_64-4.4.2_allbinaryErl/src/main/java/org/eclipse/swt/widgets/Text.erl
 AllBinary-Platform-Integrationerlang/graphics/swt/org.eclipse.swt.win32.win32.x86_64-4.4.2_allbinaryErl/src/main/java/org/eclipse/swt/graphics/Font.erl
@@ -595,3 +594,8 @@ workingerlang/j2me/media/graphics/GraphicsBasicImageJavaLibraryErlM/src/main/jav
 workerlang/j2me/media/graphics/animation/sprite/AllBinaryQuarterSpriteAnimationJavaLibraryErlM/src/main/java
 workingerlang/j2me/input/platform/pc/GameInputSwtJavaLibraryErlM/src/main/java
 AllBinary-Platform-Integrationerlang/graphics/layer/TiledJSONJavaLibraryErlM/src/main/java
+working_thirdpartyerlang/physics/jbox2d/jbox2d-libraryErl/src/main/java
+workerlang/j2me/media/graphics/effects/snow/SnowJavaLibraryErlM/src/main/java
+workingerlang/j2me/media/graphics/ImageCacheJ2MEJavaLibraryErlM/src/main/java
+workingerlang/j2me/ProgressJ2MEJavaLibraryErlM/src/main/java
+workerlang/j2me/GDGameDesktopCompatibilityErlM/src/main/java/ActualRotationAnimation.erl

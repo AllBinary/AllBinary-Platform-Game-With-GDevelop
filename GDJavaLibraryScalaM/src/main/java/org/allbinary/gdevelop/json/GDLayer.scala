@@ -46,7 +46,7 @@ class GDLayer(param_jsonObject : JSONObject) {
         }
         this.isVisible = isVisible
         var isLightingLayer : Boolean = false
-        if (jsonObject.has(gdProjectStrings.VISIBILITY)) {
+        if (jsonObject.has(gdProjectStrings.IS_LIGHTING_LAYER)) {
             isLightingLayer = jsonObject.getBoolean(gdProjectStrings.IS_LIGHTING_LAYER)
         } else {
             isLightingLayer = false

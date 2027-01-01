@@ -75,32 +75,45 @@ class GDAnimationBehaviorBase
             : public virtual Object
              {
 
-    private: static GDAnimationBehaviorBase* instance_owner();
-    private: static GDAnimationBehaviorBase* instance;
+    private: static JavaVar<GDAnimationBehaviorBase*>& instance_owner();
+    private: static /*final*/JavaFin<GDAnimationBehaviorBase*> instance;
 
     public: static GDAnimationBehaviorBase* getInstance();
 
 
             
     public: GDAnimationBehaviorBase();
+    public: void javaConstruct();
         
-    /*protected*/ public: LogUtil* logUtil;
+    public: using JavaTwoStep = void;
+    public: explicit GDAnimationBehaviorBase(JavaBlank javaBlank);
+        
+    /*protected*/ public: /*final*/JavaFin<LogUtil*> logUtil = {};
 
-    public: std::vector<IndexedAnimation*> init(GDObject* gdObject, std::vector<AnimationInterfaceFactoryInterface*> animationInterfaceFactoryInterfaceArray);
+    public: JavaArray<IndexedAnimation*> init(GDObject* gdObject, JavaArray<AnimationInterfaceFactoryInterface*> animationInterfaceFactoryInterfaceArray);
+    public: //array parameters by reference: temporaries
 
-    public: void setAnimationArray(std::vector<IndexedAnimation*> rotationAnimationInterfaceArray);
+    public: virtual void setAnimationArray(JavaArray<IndexedAnimation*> rotationAnimationInterfaceArray);
+    public: //array parameters by reference: temporaries
 
-    public: void add(GDGameLayer* gameLayer);
+    public: virtual bool hasFocus();
+
+    public: virtual void setFocus(bool focused);
+
+    public: virtual void add(GDGameLayer* gameLayer);
 
                 //@Throws(Exception.constructor)
             
-    public: void set(GDGameLayer* gameLayer, GDObject* gdObject);
+    public: virtual void set(GDGameLayer* gameLayer, GDObject* gdObject);
 
-    public: void setRotation(GDGameLayer* gameLayer, int16_t angleAdjustment);
+    public: virtual void setRotation(GDGameLayer* gameLayer, int16_t angleAdjustment);
 
-    public: void animate(GDObject* gdObject, std::vector<IndexedAnimation*> initIndexedAnimationInterfaceArray, int64_t timeDelta);
+    public: virtual void animate(GDObject* gdObject, JavaArray<IndexedAnimation*> initIndexedAnimationInterfaceArray, int64_t timeDelta);
+    public: //array parameters by reference: temporaries
 
-    public: void toString(GDObject* gdObject, StringMaker* stringBuffer);
+    public: virtual void toString(GDObject* gdObject, StringMaker* stringBuffer);
+
+    private: void javaFields();
 
 };
 

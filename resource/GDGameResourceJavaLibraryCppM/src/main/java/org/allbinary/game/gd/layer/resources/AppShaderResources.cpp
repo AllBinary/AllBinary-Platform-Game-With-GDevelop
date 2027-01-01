@@ -58,18 +58,22 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-AppShaderResources::AppShaderResources() : VERTEX_ARRAY(
-                                                        {
-                                                            this->LIKE2_FIXED_PIPLINE_LIGHTING_VERTEX_SHADER
-                                                        }), FRAGMENT_ARRAY(
-                                                        {
-                                                            this->LIKE2_FIXED_PIPLINE_LIGHTING_FRAGMENT_SHADER
-                                                        }) {
+AppShaderResources::AppShaderResources() : AppShaderResources(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
-        auto AppShaderResources::instance_owner() -> AppShaderResources* { static std::unique_ptr<AppShaderResources> value(new AppShaderResources()); return value.get(); }
-AppShaderResources* AppShaderResources::instance = nullptr;
+        
+auto AppShaderResources::javaConstruct() -> void {
+        (JavaTemps(), this->javaFields());
+        }
+        
+AppShaderResources::AppShaderResources(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
 
-    auto AppShaderResources::getInstance() -> AppShaderResources* { return instance_owner(); }
+        auto AppShaderResources::instance_owner() -> JavaVar<AppShaderResources*>& { static JavaOnce<JavaVar<AppShaderResources*>> value; return value.get([](JavaVar<AppShaderResources*>& made) { made = (JavaTemps(), javaFresh(JavaNew<AppShaderResources>().get())); }); }
+/*final*/JavaFin<AppShaderResources*> AppShaderResources::instance = std::move(AppShaderResources::instance_owner());
+
+    auto AppShaderResources::getInstance() -> AppShaderResources* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 
 
     auto AppShaderResources::getVertexShader(int32_t shaderIndex) -> std::string{
@@ -79,7 +83,7 @@ AppShaderResources* AppShaderResources::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->VERTEX_ARRAY[shaderIndex];
+                        return JavaTemps().keep(this->VERTEX_ARRAY[shaderIndex]);
 }
 
 
@@ -90,7 +94,21 @@ AppShaderResources* AppShaderResources::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->FRAGMENT_ARRAY[shaderIndex];
+                        return JavaTemps().keep(this->FRAGMENT_ARRAY[shaderIndex]);
+}
+
+
+    auto AppShaderResources::javaFields() -> void{
+this->VERTEX_ARRAY= 
+                                                {
+                                                    javaRaw(this->LIKE2_FIXED_PIPLINE_LIGHTING_VERTEX_SHADER)
+                                                };
+    
+this->FRAGMENT_ARRAY= 
+                                                {
+                                                    javaRaw(this->LIKE2_FIXED_PIPLINE_LIGHTING_FRAGMENT_SHADER)
+                                                };
+    
 }
 
 

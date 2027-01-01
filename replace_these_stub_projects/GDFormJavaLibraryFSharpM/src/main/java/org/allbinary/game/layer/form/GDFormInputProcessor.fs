@@ -20,18 +20,24 @@ namespace rec AllBinary
 type GDFormInputProcessor =
     [<DefaultValue(false)>] static val mutable private jcell_instance : GDFormInputProcessor
     static member instance with get() : GDFormInputProcessor = (GDFormInputProcessor.jclinit(); GDFormInputProcessor.jcell_instance) and set (jvalue: GDFormInputProcessor) = (GDFormInputProcessor.jclinit(); GDFormInputProcessor.jcell_instance <- jvalue)
+    [<DefaultValue(false)>] static val mutable private jcell_gdForm : GDForm
+    static member gdForm with get() : GDForm = (GDFormInputProcessor.jclinit(); GDFormInputProcessor.jcell_gdForm) and set (jvalue: GDForm) = (GDFormInputProcessor.jclinit(); GDFormInputProcessor.jcell_gdForm <- jvalue)
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not GDFormInputProcessor.jclinitDone then
-            GDFormInputProcessor.jclinitDone <- true
-            GDFormInputProcessor.jclinitBody()
+        if not GDFormInputProcessor.jclinitDone then GDFormInputProcessor.jclinitRun()
+    static member private jclinitRun() : unit =
+        GDFormInputProcessor.jclinitDone <- true
+        try GDFormInputProcessor.jclinitBody() with jex -> JR.clinitFailed(jex)
     static member private jclinitBody() : unit =
         GDFormInputProcessor.jcell_instance <- (new GDFormInputProcessor())
+        GDFormInputProcessor.jcell_gdForm <- (new GDForm())
         ()
     new () =
+        GDFormInputProcessor.jclinit()
         {  }
     
     static member getInstance() : GDFormInputProcessor =
+        GDFormInputProcessor.jclinit()
         GDFormInputProcessor.instance
     
     abstract append : gdFormInput: GDFormInput -> unit

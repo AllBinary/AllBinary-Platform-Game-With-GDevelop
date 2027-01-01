@@ -64,16 +64,22 @@ class GDGameGameInputMappingFactory
             : public virtual Object
              {
 
-    private: static GDGameGameInputMappingFactory* SINGLETON_owner();
-    private: static GDGameGameInputMappingFactory* SINGLETON;
+    private: static JavaVar<GDGameGameInputMappingFactory*>& SINGLETON_owner();
+    private: static /*final*/JavaFin<GDGameGameInputMappingFactory*> SINGLETON;
 
     public: static GDGameGameInputMappingFactory* getInstance();
 
-    private: std::vector<GameInputMapping*> gameInputMappingArray;
+    public: using JavaTwoStep = void;
+    public: explicit GDGameGameInputMappingFactory(JavaBlank javaBlank);
+        
+    private: JavaArray<GameInputMapping*> gameInputMappingArray = {};
 
 public: GDGameGameInputMappingFactory();
+public: void javaConstruct();
 
-    public: std::vector<GameInputMapping*>& get();
+    public: JavaArray<GameInputMapping*> get();
+
+    private: void javaFields();
 
 };
 

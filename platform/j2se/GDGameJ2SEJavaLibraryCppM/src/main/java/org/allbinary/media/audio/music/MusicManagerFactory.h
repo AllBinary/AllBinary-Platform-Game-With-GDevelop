@@ -68,6 +68,10 @@ class MusicManagerFactory
 
             
     public: MusicManagerFactory();
+    public: void javaConstruct();
+        
+    public: using JavaTwoStep = void;
+    public: explicit MusicManagerFactory(JavaBlank javaBlank);
         
 };
 

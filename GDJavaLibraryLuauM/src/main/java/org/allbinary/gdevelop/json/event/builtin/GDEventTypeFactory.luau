@@ -79,7 +79,7 @@ function GDEventTypeFactory:get(type)
             return self.COMMENT
         elseif ((type < self.FOR_EACH and -1) or (type > self.FOR_EACH and 1) or 0) == 0 then
             return self.FOR_EACH
-        elseif ((type < self.FOR_EACH_CHILD and -1) or (type > self.FOR_EACH_CHILD and 1) or 0) == 0 then
+        elseif (self.FOR_EACH_CHILD == type) or (("BuiltinCommonInstructions::ForEachChildVariable") == type) then
             return self.FOR_EACH_CHILD
         elseif ((type < self.GROUP and -1) or (type > self.GROUP and 1) or 0) == 0 then
             return self.GROUP

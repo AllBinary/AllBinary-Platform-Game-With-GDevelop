@@ -20,15 +20,19 @@ package allbinary
 
 // jclass GDRGameInputProcessor extends GameInputProcessor
 // jfield GDRGameInputProcessor releasedGameInputProcessor
+// jref GDRGameInputProcessor releasedGameInputProcessor
 GDRGameInputProcessor__sinit: i64 = 0;
 GDRGameInputProcessor__clinit :: proc() -> i64 {
-    if GDRGameInputProcessor__sinit != 0 { return 0; }
+    if GDRGameInputProcessor__sinit != 0 { return jr_classInitAgain(GDRGameInputProcessor__sinit, "org.allbinary.game.input.GDRGameInputProcessor"); }
     GDRGameInputProcessor__sinit = 1;
     GameInputProcessor__clinit();
+    if jexc != 0 { GDRGameInputProcessor__sinit = 2; }
     return 0;
 }
 GDRGameInputProcessor__initFields :: proc(this: i64) -> i64 {
+    jfm := jr_enter();
     GDRGameInputProcessor__uset_releasedGameInputProcessor(this, GameInputProcessor__s_getInstance_0());
+    jr_tpop(jfm);
     if jexc != 0 { return 0; }
     return 0;
 }
@@ -38,7 +42,7 @@ GDRGameInputProcessor__init_0 :: proc(this: i64) -> i64 {
     return GDRGameInputProcessor__initFields(this);
 }
 GDRGameInputProcessor__new_0 :: proc() -> i64 {
-    GDRGameInputProcessor__clinit();
+    if GDRGameInputProcessor__sinit != 1 { GDRGameInputProcessor__clinit(); if jexc != 0 { return 0; } }
     this := jnew(jcid_GDRGameInputProcessor, jsize_GDRGameInputProcessor);
     GDRGameInputProcessor__init_0(this);
     if jexc != 0 { return 0; }

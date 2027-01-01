@@ -41,6 +41,7 @@ typedef struct GDGameJ2MEAnimationInterfaceFactoryResourceInitialization GDGameJ
 struct GDGameJ2MEAnimationInterfaceFactoryResourceInitialization {
     ResourceInitialization base;
 };
+extern const JavaRefs GDGameJ2MEAnimationInterfaceFactoryResourceInitialization_refs;
 
 
 GDGameJ2MEAnimationInterfaceFactoryResourceInitialization* GDGameJ2MEAnimationInterfaceFactoryResourceInitialization_new(void);

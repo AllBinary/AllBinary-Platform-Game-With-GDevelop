@@ -2,27 +2,31 @@
 #include "org/allbinary/game/resource/GDGameJ2MEResourceInitialization.h"
 
 
+JAVA_REFS_OF(GDGameJ2MEResourceInitialization, &GDGameResourceInitialization_refs, -1);
 
+
+
+static void GDGameJ2MEResourceInitialization_staticInitBody(void) {
+    GDGameResourceInitialization_staticInit();
+}
 
 void GDGameJ2MEResourceInitialization_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.game.resource.GDGameJ2MEResourceInitialization", GDGameJ2MEResourceInitialization_staticInitBody);
 }
 
 void GDGameJ2MEResourceInitialization_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("GDGameJ2MEResourceInitialization", "GDGameResourceInitialization");
+    java_register_class_name("GDGameJ2MEResourceInitialization", "org.allbinary.game.resource.GDGameJ2MEResourceInitialization");
     java_register_method("GDGameJ2MEResourceInitialization", "<new>", (void*) GDGameJ2MEResourceInitialization_new);
     java_register_method("GDGameJ2MEResourceInitialization", "init", (void*) GDGameJ2MEResourceInitialization_initMethod);
     java_register_method("GDGameJ2MEResourceInitialization", "init()", (void*) GDGameJ2MEResourceInitialization_initMethod);
     java_register_method("GDGameJ2MEResourceInitialization", "init@1", (void*) GDGameJ2MEResourceInitialization_initMethod);
+    registered = true;
 }
 
 void GDGameJ2MEResourceInitialization_init(GDGameJ2MEResourceInitialization* this) {
@@ -32,7 +36,7 @@ void GDGameJ2MEResourceInitialization_init(GDGameJ2MEResourceInitialization* thi
 }
 
 GDGameJ2MEResourceInitialization* GDGameJ2MEResourceInitialization_new(void) {
-    GDGameJ2MEResourceInitialization* this = java_object_alloc(sizeof(GDGameJ2MEResourceInitialization), "GDGameJ2MEResourceInitialization");
+    GDGameJ2MEResourceInitialization* this = JAVA_NEW(GDGameJ2MEResourceInitialization);
     GDGameJ2MEResourceInitialization_init(this);
     return this;
 }
@@ -40,6 +44,6 @@ GDGameJ2MEResourceInitialization* GDGameJ2MEResourceInitialization_new(void) {
 
 // throws Exception
 void GDGameJ2MEResourceInitialization_initMethod(GDGameJ2MEResourceInitialization* this) {
-        GDGameResourceInitialization_initMethod((&this->base));
+        J_S(GDGameResourceInitialization_initMethod((&this->base)));
 }
 

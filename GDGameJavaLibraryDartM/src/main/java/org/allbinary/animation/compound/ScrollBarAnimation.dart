@@ -55,7 +55,7 @@ class ScrollBarAnimation extends IndexedAnimation {
 
     int dxhack() {
         if (J2MEUtil.isHTML()) {
-            return this.height * 2 ~/ 3;
+            return jint(this.height * 2) ~/ 3;
         } else {
             return this.height;
         }
@@ -140,7 +140,7 @@ class ScrollBarAnimation extends IndexedAnimation {
     void setValue(int value) {
         if (value >= 0 && value < 101) {
             this.value = value;
-            final int newDy = this.dy + (value * this.height ~/ 100);
+            final int newDy = jint(this.dy + (jint(value * this.height) ~/ 100));
             this.animationInterfaceArray[3]!.setDy(newDy);
         }
     }
@@ -149,13 +149,13 @@ class ScrollBarAnimation extends IndexedAnimation {
     void setValue2(int thumbY) {
         int usedThumbX = thumbY;
         final int maxY = this.height;
-        if (thumbY >= this.dy && thumbY < this.dy + this.height) {
+        if (thumbY >= this.dy && thumbY < jint(this.dy + this.height)) {
         } else if (thumbY < 0) {
             usedThumbX = 0;
         } else if (thumbY > maxY) {
             usedThumbX = maxY;
         }
-        int value = (100 * usedThumbX ~/ this.height);
+        int value = jint((jint(100 * usedThumbX) ~/ this.height));
         if (value > 100) {
             value = 100;
         }

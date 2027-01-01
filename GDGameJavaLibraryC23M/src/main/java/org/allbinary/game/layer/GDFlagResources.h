@@ -28,6 +28,7 @@ typedef struct GDFlagResources GDFlagResources;
 struct GDFlagResources {
     FlagGameResources base;
 };
+extern const JavaRefs GDFlagResources_refs;
 
 
 GDFlagResources* GDFlagResources_new(void);

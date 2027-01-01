@@ -54,8 +54,8 @@ class GDAnimationBehaviorBase {
                 {
                     final dynamic e = jcaught;
                 final CommonStrings commonStrings = CommonStrings.getInstance();
-                this.logUtil.put(StringMaker().append(animationInterfaceFactoryInterfaceArray[index]!.toString()).append(" index: ").appendint(index).toString(), this, commonStrings.CONSTRUCTOR, e);
-                this.logUtil.put(gdObject.toString(), this, commonStrings.CONSTRUCTOR, e);
+                this.logUtil.put(jToString(StringMaker().append(jToString(animationInterfaceFactoryInterfaceArray[index]!)).append(" index: ").appendint(index)), this, commonStrings.CONSTRUCTOR, e);
+                this.logUtil.put(jToString(gdObject), this, commonStrings.CONSTRUCTOR, e);
                 }
             }
         }
@@ -64,6 +64,15 @@ class GDAnimationBehaviorBase {
     
 
     void setAnimationArray(List<IndexedAnimation?> rotationAnimationInterfaceArray) {
+    }
+    
+
+    bool hasFocus() {
+        return false;
+    }
+    
+
+    void setFocus(bool focused) {
     }
     
 
@@ -83,7 +92,7 @@ class GDAnimationBehaviorBase {
     }
     
 
-    void toString2(dynamic gdObject, StringMaker stringBuffer) {
+    void toString2(dynamic gdObject, dynamic stringBuffer) {
     }
 }
 

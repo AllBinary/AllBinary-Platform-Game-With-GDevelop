@@ -11,13 +11,16 @@
 -module('GDEventFactory').
 -allbinary_package('org.allbinary.gdevelop.json.event.builtin').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_rc(1).
 
 static_init() ->
-    erlang:put({?MODULE, instance}, 'GDEventFactory':new()),
+    allbinary_java:rput({?MODULE, instance}, 'GDEventFactory':new()),
     ok.
 
 init_fields(This) ->
     ok.
+
+'$fields'() -> [].
 
 new() ->
     allbinary_java:class_init(?MODULE),
@@ -37,7 +40,12 @@ create(This, JsonObject) ->
         try
         GdProjectStrings = 'GDProjectStrings':getInstance(),
         EventTypeFactory = 'GDEventTypeFactory':getInstance(),
-        erlang:put({local, ?MODULE, 'N65790', type}, (erlang:get({JsonObject, '$class'})):getString(JsonObject, erlang:get({GdProjectStrings, 'TYPE'}))),
+        erlang:put({local, ?MODULE, 'N65790', type}, (erlang:get({JsonObject, '$class'})):getString(JsonObject, allbinary_java:handout({GdProjectStrings, 'TYPE'}))),
+        case ("BuiltinCommonInstructions::JsCode" =:= erlang:get({local, ?MODULE, 'N65790', type})) of
+            true ->
+            throw({'$return', 'GDEvent':new(erlang:get({local, ?MODULE, 'N65790', type}), JsonObject)});
+            false -> ok
+        end,
         erlang:put({local, ?MODULE, 'N65790', type}, (erlang:get({EventTypeFactory, '$class'})):get(EventTypeFactory, erlang:get({local, ?MODULE, 'N65790', type}))),
         case (erlang:get({local, ?MODULE, 'N65790', type}) =:= erlang:get({EventTypeFactory, 'COMMENT'})) of
             true ->
@@ -79,6 +87,6 @@ create(This, JsonObject) ->
         end
         end
         end,
-        erlang:get(allbinary_java:static_key('GDEvent', 'NULL_GDEVENT'))
+        allbinary_java:handout(allbinary_java:static_key('GDEvent', 'NULL_GDEVENT'))
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

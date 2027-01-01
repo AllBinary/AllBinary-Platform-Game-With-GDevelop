@@ -33,7 +33,7 @@ export class GDAnimationBehaviorBase extends Object {
     init(gdObject, animationInterfaceFactoryInterfaceArray) {
         let size = animationInterfaceFactoryInterfaceArray.length;
         ;
-        let initIndexedAnimationInterfaceArray = new Array(size);
+        let initIndexedAnimationInterfaceArray = new Array(size).fill(null);
         ;
         for (let index = 0; index < size; index++) {
             try {
@@ -53,6 +53,12 @@ export class GDAnimationBehaviorBase extends Object {
         return initIndexedAnimationInterfaceArray;
     }
     setAnimationArray(rotationAnimationInterfaceArray) {
+    }
+    hasFocus() {
+        //if statement needs to be on the same line and ternary does not work the same way.
+        return false;
+    }
+    setFocus(focused) {
     }
     add(gameLayer) {
     }

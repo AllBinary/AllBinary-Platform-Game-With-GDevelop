@@ -27,6 +27,7 @@
 #include "allbinary_java.h"
 typedef struct AbFileSystem AbFileSystem;
 typedef struct FilePathData FilePathData;
+typedef struct GDScreenshot GDScreenshot;
 typedef struct LogUtil LogUtil;
 typedef struct AbPathData AbPathData;
 typedef struct StringMaker StringMaker;
@@ -43,10 +44,13 @@ typedef struct FileSystem FileSystem;
 struct FileSystem {
     char unused;
 };
+extern const JavaRefs FileSystem_refs;
 
 
 FileSystem* FileSystem_new(void);
 void FileSystem_init(FileSystem* this);
+#define FileSystem_new0 FileSystem_new
+#define FileSystem_init0 FileSystem_init
 
 bool FileSystem_PathExists(const char* path);
 
@@ -56,6 +60,8 @@ const char* FileSystem_DirectoryName(const char* currentDirPath);
 
 const char** FileSystem_ReadDirectory(const char* currentDirPath, const char** fileList);
 
+
+const char* FileSystem_DesktopPath(void);
 
 const char* FileSystem_UserHomePath(void);
 

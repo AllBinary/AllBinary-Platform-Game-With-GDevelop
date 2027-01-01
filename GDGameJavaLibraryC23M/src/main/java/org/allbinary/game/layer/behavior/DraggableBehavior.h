@@ -38,6 +38,7 @@ typedef struct DraggableBehavior DraggableBehavior;
 struct DraggableBehavior {
     GDBehavior base;
 };
+extern const JavaRefs DraggableBehavior_refs;
 
 
 DraggableBehavior* DraggableBehavior_new(void);

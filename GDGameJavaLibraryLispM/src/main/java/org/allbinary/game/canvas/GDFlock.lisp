@@ -152,7 +152,7 @@
             (jm_setY_1 _anyType (JR.i32 (JR.round (JR.lexicalField this 'f_y))))
             (if (and (JR.lexicalField this 'f_rotate) (> _length 0.0d0))
                 (progn
-                (setf _heading (JR.i16 (floorMod (JR.i32 (JR.round (JR.toDegrees (atan (JR.lexicalField this 'f_vy) (JR.lexicalField this 'f_vx))))) 360)))
+                (setf _heading (JR.i16 (JR.floorMod (JR.i32 (JR.round (JR.toDegrees (atan (JR.lexicalField this 'f_vy) (JR.lexicalField this 'f_vx))))) 360)))
                 (if (> (length (slot-value _layer 'f_worldImage)) 0)
                     (progn
                     (jm_setAngle_1 _anyType _heading))

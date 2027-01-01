@@ -870,7 +870,7 @@ class GDExtensionExpression_Frame extends ::GDInstructionOperands {
         function paintColor_3(drawing, color, alpha) {
             local first = color.indexOf_1(';');
             local last = color.lastIndexOf_1(';');
-            local rgb = (((::Integer.parseInt_1(color.substring_2(0, first)) * 65536) + (::Integer.parseInt_1(color.substring_2(jint(first + 1), last)) * 256)) + ::Integer.parseInt_1(color.substring_1(jint(last + 1))));
+            local rgb = jint(jint(jint(::Integer.parseInt_1(color.substring_2(0, first)) * 65536) + jint(::Integer.parseInt_1(color.substring_2(jint(first + 1), last)) * 256)) + ::Integer.parseInt_1(color.substring_1(jint(last + 1))));
             drawing.addFillColor_1(::BasicColorFactory.getInstance_0().createInstanceA_2(jint(alpha << (24 & 31)), rgb));
         }
         
@@ -1037,6 +1037,9 @@ class GDExtensionExpression_Frame extends ::GDInstructionOperands {
                         return;
                     }
                     break;
+            case "PlaySound":
+                    this.game.playExtensionSound_1(parameters[1]);
+                    return;
             case "SceneVariablePushNumber":
             case "SceneVariableRemoveAt":
             case "GlobalVariableRemoveAt":
@@ -1046,9 +1049,6 @@ class GDExtensionExpression_Frame extends ::GDInstructionOperands {
             case "CopyVariableToArgument2":
             case "CopyArgumentToVariable":
             case "CopyArgumentToVariable2":
-            case "PlaySound":
-                    this.game.playExtensionSound_1(parameters[1]);
-                    return;
             case "SetZOrder":
             case "VariableRemoveChild":
                     local operation = ("CopyArgumentToVariable".equals_1(type) ? "CopyArgumentToVariable2" : type);

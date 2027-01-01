@@ -8,8 +8,6 @@
         
             import { RuntimeException } from '../../../../../java/lang/RuntimeException.js';
         
-            import { Integer } from '../../../../../java/lang/Integer.js';
-        
 import { AllBinaryTiledLayer } from '../../../../../org/allbinary/game/layer/AllBinaryTiledLayer.js';
 //not GWT import const AllBinaryTiledLayer
 
@@ -277,7 +275,7 @@ super.initRange(weaponRange);
     
 this.closeRange= weaponRange;
     
-this.sensorRange= weaponRange *4;
+this.sensorRange= weaponRange *4 | 0;
     
 this.associatedAdvancedRTSGameLayer!.getWaypoint2LogHelper()!.initRange(this.associatedAdvancedRTSGameLayer, this.closeRange, this.sensorRange);
     
@@ -534,7 +532,7 @@ this.setTargetWithDistance(layerInterface, anotherTargetDistance);
                         
                                     {
                                     
-    let geographicMapCellPosition: GeographicMapCellPosition = this.currentGeographicMapCellHistoryP!.getTracked()!.get(this.currentGeographicMapCellHistoryP!.getSize() -1) as GeographicMapCellPosition;;
+    let geographicMapCellPosition: GeographicMapCellPosition = this.currentGeographicMapCellHistoryP!.getTracked()!.get((this.currentGeographicMapCellHistoryP!.getSize() -1 | 0)) as GeographicMapCellPosition;;
     
 this.associatedAdvancedRTSGameLayer!.teleportTo(geographicMapCellPosition);
     
@@ -922,7 +920,7 @@ this.associatedAdvancedRTSGameLayer!.trackTo(this.unitWaypointStrings!.NEXT_PATH
                         
                                     {
                                     
-                        if(unitLayer!.getXP() +unitLayer!.getHalfWidth() < point.getX())
+                        if((unitLayer!.getXP() +unitLayer!.getHalfWidth() | 0) < point.getX())
                         
                                     {
                                     beyondMidPoint= false;
@@ -935,7 +933,7 @@ this.associatedAdvancedRTSGameLayer!.trackTo(this.unitWaypointStrings!.NEXT_PATH
                                 
                         else {
                             
-                        if(unitLayer!.getXP() +unitLayer!.getHalfWidth() > point.getX())
+                        if((unitLayer!.getXP() +unitLayer!.getHalfWidth() | 0) > point.getX())
                         
                                     {
                                     beyondMidPoint= false;
@@ -958,7 +956,7 @@ this.associatedAdvancedRTSGameLayer!.trackTo(this.unitWaypointStrings!.NEXT_PATH
                         
                                     {
                                     
-                        if(unitLayer!.getYP() +unitLayer!.getHalfHeight() < point.getY())
+                        if((unitLayer!.getYP() +unitLayer!.getHalfHeight() | 0) < point.getY())
                         
                                     {
                                     beyondMidPoint= false;
@@ -971,7 +969,7 @@ this.associatedAdvancedRTSGameLayer!.trackTo(this.unitWaypointStrings!.NEXT_PATH
                                 
                         else {
                             
-                        if(unitLayer!.getYP() +unitLayer!.getHalfHeight() > point.getY())
+                        if((unitLayer!.getYP() +unitLayer!.getHalfHeight() | 0) > point.getY())
                         
                                     {
                                     beyondMidPoint= false;
@@ -1015,7 +1013,7 @@ this.associatedAdvancedRTSGameLayer!.trackTo(this.unitWaypointStrings!.NEXT_PATH
 
 
                         for (
-    let index: number = this.getPossibleTargetList()!.size() -1;index >= 0; index--)
+    let index: number = this.getPossibleTargetList()!.size() -1 | 0;index >= 0; index--)
         {
 
     let layerInterface: PathFindingLayerInterface = this.getPossibleTargetList()!.get(index) as PathFindingLayerInterface;;
@@ -1110,9 +1108,9 @@ this.clearTarget();
 
     let tiledLayer: AllBinaryTiledLayer = geographicMapInterface!.getAllBinaryTiledLayer()!;;
     
-dx= associatedAdvancedRTSGameLayer2!.getXP() +associatedAdvancedRTSGameLayer2!.getHalfWidth() -point.getX() +tiledLayer!.getXP();
+dx= associatedAdvancedRTSGameLayer2!.getXP() +associatedAdvancedRTSGameLayer2!.getHalfWidth() -point.getX() +tiledLayer!.getXP() | 0;
     
-dy= associatedAdvancedRTSGameLayer2!.getYP() +associatedAdvancedRTSGameLayer2!.getHalfHeight() -point.getY() +tiledLayer!.getYP();
+dy= associatedAdvancedRTSGameLayer2!.getYP() +associatedAdvancedRTSGameLayer2!.getHalfHeight() -point.getY() +tiledLayer!.getYP() | 0;
     
 this.associatedAdvancedRTSGameLayer!.getWaypoint2LogHelper()!.processTargeting(this.associatedAdvancedRTSGameLayer, dx, dy);
     
@@ -1122,9 +1120,9 @@ this.associatedAdvancedRTSGameLayer!.getWaypoint2LogHelper()!.processTargeting(t
                         else {
                             this.associatedAdvancedRTSGameLayer!.getWaypoint2LogHelper()!.processTargetingNonWayPoint(this.associatedAdvancedRTSGameLayer, dx, dy);
     
-dx= (associatedAdvancedRTSGameLayer2!.getXP() +associatedAdvancedRTSGameLayer2!.getHalfWidth()) -(this.currentTargetLayerInterfaceP!.getXP() +this.currentTargetLayerInterfaceP!.getHalfWidth());
+dx= (associatedAdvancedRTSGameLayer2!.getXP() +associatedAdvancedRTSGameLayer2!.getHalfWidth()) -(this.currentTargetLayerInterfaceP!.getXP() +this.currentTargetLayerInterfaceP!.getHalfWidth()) | 0;
     
-dy= (associatedAdvancedRTSGameLayer2!.getYP() +associatedAdvancedRTSGameLayer2!.getHalfHeight()) -(this.currentTargetLayerInterfaceP!.getYP() +this.currentTargetLayerInterfaceP!.getHalfHeight());
+dy= (associatedAdvancedRTSGameLayer2!.getYP() +associatedAdvancedRTSGameLayer2!.getHalfHeight()) -(this.currentTargetLayerInterfaceP!.getYP() +this.currentTargetLayerInterfaceP!.getHalfHeight()) | 0;
     
 
                         }
@@ -1184,7 +1182,7 @@ this.afterNextUnvisitedPathGeographicMapCellPosition= this.currentGeographicMapC
                                     {
                                     this.setCurrentTargetLayerInterface(waypointLayer as CollidableDestroyableDamageableLayer);
     
-this.setCurrentTargetDistance(.MAX_VALUE());
+this.setCurrentTargetDistance(2.147483647E9);
     
 this.setRandomGeographicMapCellHistory(this.waypointPathsListP);
     
@@ -1264,7 +1262,7 @@ this.setCurrentTargetLayerInterface(CollidableDestroyableDamageableLayer.getNull
     
 this.setTrackingWaypoint(false);
     
-this.setCurrentTargetDistance(.MAX_VALUE());
+this.setCurrentTargetDistance(2.147483647E9);
     
 TrackingEventHandler.getInstance()!.fireEvent(this.associatedAdvancedRTSGameLayer!.getTrackingEvent());
     
@@ -1293,7 +1291,7 @@ TrackingEventHandler.getInstance()!.fireEvent(this.associatedAdvancedRTSGameLaye
 
 
                         for (
-    let index: number = list.size() -1;index >= 0; index--)
+    let index: number = list.size() -1 | 0;index >= 0; index--)
         {
 
     let layerInterface: PathFindingLayerInterface = list.get(index) as PathFindingLayerInterface;;
@@ -1327,7 +1325,7 @@ TrackingEventHandler.getInstance()!.fireEvent(this.associatedAdvancedRTSGameLaye
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return targetDistance < this.closeRange +layerInterface!.getHalfHeight();
+                        return targetDistance < (this.closeRange +layerInterface!.getHalfHeight() | 0);
     
 }
 
@@ -1337,7 +1335,7 @@ TrackingEventHandler.getInstance()!.fireEvent(this.associatedAdvancedRTSGameLaye
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return targetDistance < this.sensorRange +layerInterface!.getHalfHeight();
+                        return targetDistance < (this.sensorRange +layerInterface!.getHalfHeight() | 0);
     
 }
 

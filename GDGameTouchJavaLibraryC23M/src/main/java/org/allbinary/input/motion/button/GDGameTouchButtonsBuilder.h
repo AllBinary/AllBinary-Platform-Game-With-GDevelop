@@ -40,10 +40,13 @@ typedef struct GDGameTouchButtonsBuilder GDGameTouchButtonsBuilder;
 struct GDGameTouchButtonsBuilder {
     char unused;
 };
+extern const JavaRefs GDGameTouchButtonsBuilder_refs;
 
 
 GDGameTouchButtonsBuilder* GDGameTouchButtonsBuilder_new(void);
 void GDGameTouchButtonsBuilder_init(GDGameTouchButtonsBuilder* this);
+#define GDGameTouchButtonsBuilder_new0 GDGameTouchButtonsBuilder_new
+#define GDGameTouchButtonsBuilder_init0 GDGameTouchButtonsBuilder_init
 
 BaseTouchInput* GDGameTouchButtonsBuilder_getInstance(SensorGameUpdateProcessor* sensorGameUpdateProcessor);
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.

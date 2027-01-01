@@ -25,31 +25,45 @@ package allbinary
 // jclass GDGameInputMappingHelpPaintable extends InputMappingHelpPaintable implements AnimationInterface
 GDGameInputMappingHelpPaintable__sinit: i64 = 0;
 GDGameInputMappingHelpPaintable__sv_SINGLETON: i64 = 0;
-GDGameInputMappingHelpPaintable__sget_SINGLETON :: proc() -> i64 { GDGameInputMappingHelpPaintable__clinit(); return GDGameInputMappingHelpPaintable__sv_SINGLETON; }
-GDGameInputMappingHelpPaintable__sset_SINGLETON :: proc(v: i64) -> i64 { GDGameInputMappingHelpPaintable__clinit(); GDGameInputMappingHelpPaintable__sv_SINGLETON = v; return v; }
+GDGameInputMappingHelpPaintable__sget_SINGLETON :: proc() -> i64 { if GDGameInputMappingHelpPaintable__sinit != 1 { GDGameInputMappingHelpPaintable__clinit(); if jexc != 0 { return 0; } } return jr_hold(GDGameInputMappingHelpPaintable__sv_SINGLETON); }
+GDGameInputMappingHelpPaintable__sset_SINGLETON :: proc(v: i64) -> i64 { if GDGameInputMappingHelpPaintable__sinit != 1 { GDGameInputMappingHelpPaintable__clinit(); if jexc != 0 { return 0; } } jr_sset(&GDGameInputMappingHelpPaintable__sv_SINGLETON, v); return v; }
+GDGameInputMappingHelpPaintable__sbody :: proc() -> i64 {
+    jfm := jr_enter();
+    jr_sset(&GDGameInputMappingHelpPaintable__sv_SINGLETON, GDGameInputMappingHelpPaintable__new_0());
+    jr_tpop(jfm);
+    if jexc != 0 { return 0; }
+    return 0;
+}
 GDGameInputMappingHelpPaintable__clinit :: proc() -> i64 {
-    if GDGameInputMappingHelpPaintable__sinit != 0 { return 0; }
+    if GDGameInputMappingHelpPaintable__sinit != 0 { return jr_classInitAgain(GDGameInputMappingHelpPaintable__sinit, "org.allbinary.game.canvas.GDGameInputMappingHelpPaintable"); }
     GDGameInputMappingHelpPaintable__sinit = 1;
     InputMappingHelpPaintable__clinit();
-    GDGameInputMappingHelpPaintable__sv_SINGLETON = GDGameInputMappingHelpPaintable__new_0();
+    if jexc != 0 { GDGameInputMappingHelpPaintable__sinit = 2; return 0; }
+    GDGameInputMappingHelpPaintable__sbody();
+    if jexc != 0 { GDGameInputMappingHelpPaintable__sinit = 2; jr_classInitFailed(); }
     return 0;
 }
 GDGameInputMappingHelpPaintable__initFields :: proc(this: i64) -> i64 {
     return 0;
 }
 GDGameInputMappingHelpPaintable__s_getInstance_0 :: proc() -> i64 {
-    GDGameInputMappingHelpPaintable__clinit();
-        { return GDGameInputMappingHelpPaintable__sget_SINGLETON(); }
+    if GDGameInputMappingHelpPaintable__sinit != 1 { GDGameInputMappingHelpPaintable__clinit(); if jexc != 0 { return 0; } }
+    jfm := jr_enter();
+        { return jr_ret(GDGameInputMappingHelpPaintable__sget_SINGLETON(), jfm); }
     return 0;
 }
 GDGameInputMappingHelpPaintable__init_0 :: proc(this: i64) -> i64 {
-        InputMappingHelpPaintable__init_3(this, jm_get_0(GDGameGameInputMappingFactory__s_getInstance_0()), jgetf_BLACK(BasicColorFactory__s_getInstance_0()), jgetf_YELLOW(BasicColorFactory__s_getInstance_0()));
+    jfm := jr_enter();
+    jbody: {
+        InputMappingHelpPaintable__init_3(this, (jx(jm_get_0((jx(GDGameGameInputMappingFactory__s_getInstance_0()) or_break jbody))) or_break jbody), (jx(jgetf_BLACK(BasicColorFactory__s_getInstance_0())) or_break jbody), (jx(jgetf_YELLOW(BasicColorFactory__s_getInstance_0())) or_break jbody));
         if jexc != 0 { return 0; }
         GDGameInputMappingHelpPaintable__initFields(this);
+        jr_tpop(jfm);
+    }
     return 0;
 }
 GDGameInputMappingHelpPaintable__new_0 :: proc() -> i64 {
-    GDGameInputMappingHelpPaintable__clinit();
+    if GDGameInputMappingHelpPaintable__sinit != 1 { GDGameInputMappingHelpPaintable__clinit(); if jexc != 0 { return 0; } }
     this := jnew(jcid_GDGameInputMappingHelpPaintable, jsize_GDGameInputMappingHelpPaintable);
     GDGameInputMappingHelpPaintable__init_0(this);
     if jexc != 0 { return 0; }

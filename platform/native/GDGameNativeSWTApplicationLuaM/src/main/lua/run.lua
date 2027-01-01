@@ -1,3 +1,6 @@
+-- image loading makes large short lived tables: with the default pause (200) the heap passed 4 GB
+collectgarbage("setpause", 110)
+collectgarbage("setstepmul", 400)
 local Display = require("org.eclipse.swt.widgets.Display")
 require("org.eclipse.swt.graphics.GCAlphaBlendFastPath")
 require("org.microemu.app.ui.swt.SwtDeviceComponentFastPath")

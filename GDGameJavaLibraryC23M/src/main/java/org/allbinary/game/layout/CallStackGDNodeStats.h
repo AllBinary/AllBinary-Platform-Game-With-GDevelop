@@ -41,10 +41,13 @@ struct CallStackGDNodeStats {
     int32_t** callStack;
     int32_t total;
 };
+extern const JavaRefs CallStackGDNodeStats_refs;
 
 
 CallStackGDNodeStats* CallStackGDNodeStats_new(void);
 void CallStackGDNodeStats_init(CallStackGDNodeStats* this);
+#define CallStackGDNodeStats_new0 CallStackGDNodeStats_new
+#define CallStackGDNodeStats_init0 CallStackGDNodeStats_init
 
 void CallStackGDNodeStats_reset(CallStackGDNodeStats* this);
 

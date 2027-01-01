@@ -35,10 +35,13 @@ typedef struct TempMovementBehaviorFactory TempMovementBehaviorFactory;
 struct TempMovementBehaviorFactory {
     TempMovementBehavior* movementBehavior;
 };
+extern const JavaRefs TempMovementBehaviorFactory_refs;
 
 
 TempMovementBehaviorFactory* TempMovementBehaviorFactory_new(void);
 void TempMovementBehaviorFactory_init(TempMovementBehaviorFactory* this);
+#define TempMovementBehaviorFactory_new0 TempMovementBehaviorFactory_new
+#define TempMovementBehaviorFactory_init0 TempMovementBehaviorFactory_init
 
 TempMovementBehaviorFactory* TempMovementBehaviorFactory_getInstance(void);
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.

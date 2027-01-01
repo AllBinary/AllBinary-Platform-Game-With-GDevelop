@@ -30,7 +30,6 @@
 // import org.allbinary.logic.NullUtil
 // import org.allbinary.string.CommonStrings
 // import org.allbinary.util.ArrayUtil
-// import java.util.function.Predicate
 
 @global export class GDGlobals extends JObject {
 
@@ -239,7 +238,7 @@
     prepareAudio(sound: Sound | null): PlayerComposite | null {
         if (JThrowable.pending !== null) return null;
         this.loadedSounds!.add1(sound); if (JThrowable.pending !== null) return null;
-        if (sound!.getPlayerP() == NoPlayer.NO_PLAYER) { if (JThrowable.pending !== null) return null;
+        if (changetype<Object | null>(sound!.getPlayerP()) == changetype<Object | null>(NoPlayer.NO_PLAYER)) { if (JThrowable.pending !== null) return null;
             sound!.init(); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<PlayerComposite | null>(sound!.getPlayerP());
@@ -276,15 +275,35 @@
     }
     
 
+    static removeChannels(channels: JHashMap | null, player: Player | null): void {
+        if (JThrowable.pending !== null) return;
+        let matching: JHashSet | null = new JHashSet().jinit_JHashSet_0(); if (JThrowable.pending !== null) return;
+        const jiterable_9 = channels!.keySet(); if (JThrowable.pending !== null) return;
+        const jiterator_9 = jiterable_9!.iterator()!;
+        while (jiterator_9.hasNext()) {
+            let index: JInteger | null = changetype<JInteger | null>(jiterator_9.next());
+            if (jnp(channels!.get(index)).player == player) { if (JThrowable.pending !== null) return;
+                matching!.add1(index); if (JThrowable.pending !== null) return;
+            } if (JThrowable.pending !== null) return;
+        } if (JThrowable.pending !== null) return;
+        const jiterable_10 = matching;
+        const jiterator_10 = jiterable_10!.iterator()!;
+        while (jiterator_10.hasNext()) {
+            let index: JInteger | null = changetype<JInteger | null>(jiterator_10.next());
+            channels!.remove1(index); if (JThrowable.pending !== null) return;
+        } if (JThrowable.pending !== null) return;
+    }
+    
+
     unloadAudio(sound: Sound | null): void {
         if (JThrowable.pending !== null) return;
         this.loadedSounds!.remove1(sound); if (JThrowable.pending !== null) return;
-        if (sound!.getPlayerP() == NoPlayer.NO_PLAYER) { if (JThrowable.pending !== null) return;
+        if (changetype<Object | null>(sound!.getPlayerP()) == changetype<Object | null>(NoPlayer.NO_PLAYER)) { if (JThrowable.pending !== null) return;
             return;
         } if (JThrowable.pending !== null) return;
         let player: Player | null = sound!.getPlayerP(); if (JThrowable.pending !== null) return;
-        jnp(this.soundChannels!.values()).removeIf(new GDGlobals_Anon_unloadAudio_1().jinit_GDGlobals_Anon_unloadAudio_1_1(player)); if (JThrowable.pending !== null) return;
-        jnp(this.musicChannels!.values()).removeIf(new GDGlobals_Anon_unloadAudio_2().jinit_GDGlobals_Anon_unloadAudio_2_1(player)); if (JThrowable.pending !== null) return;
+        GDGlobals.removeChannels(this.soundChannels, player); if (JThrowable.pending !== null) return;
+        GDGlobals.removeChannels(this.musicChannels, player); if (JThrowable.pending !== null) return;
         this.songVolumes!.remove1(player); if (JThrowable.pending !== null) return;
         player!.stop(); if (JThrowable.pending !== null) return;
         player!.deallocate(); if (JThrowable.pending !== null) return;
@@ -386,7 +405,7 @@
         if (JThrowable.pending !== null) return;
         let control: Control | null = player!.getControl("RateControl"); if (JThrowable.pending !== null) return;
         if ((control instanceof RateControl)) {
-            (changetype<RateControl | null>(control))!.setRate((<i32>(JMath.round(JMath.max(0.5, JMath.min(4, pitch)) * 100000)))); if (JThrowable.pending !== null) return;
+            (changetype<RateControl | null>(control))!.setRate((<i32>(JMath.round(JMath.max(0.5, JMath.min(4, pitch)) * 100000.0)))); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
@@ -453,7 +472,7 @@
             let distance: f64 = JMath.sqrt(dx * dx + dy * dy + dz * dz); if (JThrowable.pending !== null) return;
             let horizontal: f64 = JMath.hypot(dx, dz); if (JThrowable.pending !== null) return;
             let pan: f64 = (horizontal == 0.0 ? 0 : dx / horizontal); if (JThrowable.pending !== null) return;
-            let level: f64 = volume * this.jouter_Channel!.masterVolume_f * this.jouter_Channel!.soundShare / (10000 * JMath.max(1, distance)); if (JThrowable.pending !== null) return;
+            let level: f64 = volume * this.jouter_Channel!.masterVolume_f * this.jouter_Channel!.soundShare / (10000.0 * JMath.max(1, distance)); if (JThrowable.pending !== null) return;
             let angle: f64 = (pan + 1.0) * JMath.PI / 4.0; if (JThrowable.pending !== null) return;
             this.player!.setVolume((<i32>(JMath.round(level * JMath.cos(angle)))), (<i32>(JMath.round(level * JMath.sin(angle))))); if (JThrowable.pending !== null) return;
         }
@@ -466,58 +485,6 @@
             this.player = player;
             this.volume = volume;
             return this;
-        }
-}
-
-@global export class GDGlobals_Anon_unloadAudio_1 extends JObject implements Predicate<Channel | null> {
-
-    jclassName(): string {
-        return "org.allbinary.game.canvas.GDGlobals_Anon_unloadAudio_1";
-    }
-    player: Player | null = null;
-
-    jfields_GDGlobals_Anon_unloadAudio_1(): void {
-        
-    }
-        
-
-        jinit_GDGlobals_Anon_unloadAudio_1_1(player: Player | null): GDGlobals_Anon_unloadAudio_1 {
-            if (JThrowable.pending !== null) return this;
-            super.jinit_JObject_0();
-            this.jfields_GDGlobals_Anon_unloadAudio_1();
-            this.player = player;
-            return this;
-        }
-        
-
-        test(channel: Channel | null): bool {
-            return channel!.player == this.player;
-        }
-}
-
-@global export class GDGlobals_Anon_unloadAudio_2 extends JObject implements Predicate<Channel | null> {
-
-    jclassName(): string {
-        return "org.allbinary.game.canvas.GDGlobals_Anon_unloadAudio_2";
-    }
-    player: Player | null = null;
-
-    jfields_GDGlobals_Anon_unloadAudio_2(): void {
-        
-    }
-        
-
-        jinit_GDGlobals_Anon_unloadAudio_2_1(player: Player | null): GDGlobals_Anon_unloadAudio_2 {
-            if (JThrowable.pending !== null) return this;
-            super.jinit_JObject_0();
-            this.jfields_GDGlobals_Anon_unloadAudio_2();
-            this.player = player;
-            return this;
-        }
-        
-
-        test(channel: Channel | null): bool {
-            return channel!.player == this.player;
         }
 }
 

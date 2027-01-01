@@ -64,13 +64,24 @@
 #include "GDBehavior.h"
 #endif
 
-auto DraggableBehavior::instance_owner() -> DraggableBehavior* { static std::unique_ptr<DraggableBehavior> value(new DraggableBehavior()); return value.get(); }
-DraggableBehavior* DraggableBehavior::instance = nullptr;
 
-    auto DraggableBehavior::getInstance() -> DraggableBehavior* { return instance_owner(); }
+DraggableBehavior::DraggableBehavior(JavaBlank javaBlank) : GDBehavior(javaBlank) {
+            (void) javaBlank;
+        }
+
+        auto DraggableBehavior::instance_owner() -> JavaVar<DraggableBehavior*>& { static JavaOnce<JavaVar<DraggableBehavior*>> value; return value.get([](JavaVar<DraggableBehavior*>& made) { made = (JavaTemps(), javaFresh(JavaNew<DraggableBehavior>().get())); }); }
+/*final*/JavaFin<DraggableBehavior*> DraggableBehavior::instance = std::move(DraggableBehavior::instance_owner());
+
+    auto DraggableBehavior::getInstance() -> DraggableBehavior* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 
 
-DraggableBehavior::DraggableBehavior(){
+DraggableBehavior::DraggableBehavior() : DraggableBehavior(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
+        }
+        
+auto DraggableBehavior::javaConstruct() -> void
+            {
+        (JavaTemps(), JavaSuper<GDBehavior>{this});
 }
 
 

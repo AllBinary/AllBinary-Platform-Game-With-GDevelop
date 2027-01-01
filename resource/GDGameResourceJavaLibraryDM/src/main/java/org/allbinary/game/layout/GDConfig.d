@@ -29,6 +29,8 @@ class GDConfig : JObjectBase
     alias Features = org_allbinary_game_configuration_feature_Features.Features;
     alias SWTUtil = org_allbinary_game_layer_SWTUtil.SWTUtil;
     alias OpenGLFeatureFactory = org_allbinary_graphics_opengles_OpenGLFeatureFactory.OpenGLFeatureFactory;
+    private bool fingerControls; alias fingerControls_jfield = fingerControls;
+    private bool exactText; alias exactText_jfield = exactText;
     private static __gshared GDConfig jcell_instance;
     private static ref GDConfig instance() { jclinit(); return jcell_instance; }
 private static __gshared bool jclinitDone;
@@ -113,6 +115,30 @@ static synchronized void jclinit()
             }
         }
         return 0.0f;
+    }
+    
+
+    void setFingerControls(bool fingerControls)
+    {
+        this.fingerControls = fingerControls;
+    }
+    
+
+    bool isFingerControls()
+    {
+        return this.fingerControls;
+    }
+    
+
+    void setExactText(bool exactText)
+    {
+        this.exactText = exactText;
+    }
+    
+
+    float getTextScale(float layoutScale)
+    {
+        return (this.exactText ? 1.0f : this.getScaleThreed(layoutScale));
     }
     
 

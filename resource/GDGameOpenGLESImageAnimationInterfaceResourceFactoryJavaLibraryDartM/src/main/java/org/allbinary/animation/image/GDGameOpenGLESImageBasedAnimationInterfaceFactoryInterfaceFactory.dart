@@ -32,7 +32,7 @@ class GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory extends 
     
 
     @override
-    void init(int level) {
+    void init([dynamic level = jnone]) {
         super.initImageCache(OpenGLImageCacheFactory.getInstance(), level);
     }
     

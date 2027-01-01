@@ -19,8 +19,6 @@
         
         #include "org/allbinary/gdevelop/json/resource/GDResourceFactory.h"
         
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <cstdint>
             #include <memory>
@@ -62,7 +60,12 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #if __has_include("org/allbinary/gdevelop/json/resource/GDBitmapFontResource.h")
+        #if __has_include("org/allbinary/gdevelop/json/resource/GDResource.h")
+#include "org/allbinary/gdevelop/json/resource/GDResource.h"
+#elif __has_include("GDResource.h")
+#include "GDResource.h"
+#endif
+#if __has_include("org/allbinary/gdevelop/json/resource/GDBitmapFontResource.h")
 #include "org/allbinary/gdevelop/json/resource/GDBitmapFontResource.h"
 #elif __has_include("GDBitmapFontResource.h")
 #include "GDBitmapFontResource.h"
@@ -92,24 +95,71 @@
 #elif __has_include("GDImageResource.h")
 #include "GDImageResource.h"
 #endif
-#if __has_include("org/allbinary/gdevelop/json/resource/GDResource.h")
-#include "org/allbinary/gdevelop/json/resource/GDResource.h"
-#elif __has_include("GDResource.h")
-#include "GDResource.h"
-#endif
 
 
-GDResourceFactory::GDResourceFactory() : logUtil(LogUtil::getInstance()) {
+GDResourceFactory::GDResourceFactory() : GDResourceFactory(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
-        auto GDResourceFactory::instance_owner() -> GDResourceFactory* { static std::unique_ptr<GDResourceFactory> value(new GDResourceFactory()); return value.get(); }
-GDResourceFactory* GDResourceFactory::instance = nullptr;
+        
+auto GDResourceFactory::javaConstruct() -> void {
+        (JavaTemps(), this->javaFields());
+        }
+        
+GDResourceFactory::GDResourceFactory(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
 
-    auto GDResourceFactory::getInstance() -> GDResourceFactory* { return instance_owner(); }
+        auto GDResourceFactory::instance_owner() -> JavaVar<GDResourceFactory*>& { static JavaOnce<JavaVar<GDResourceFactory*>> value; return value.get([](JavaVar<GDResourceFactory*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDResourceFactory>().get())); }); }
+/*final*/JavaFin<GDResourceFactory*> GDResourceFactory::instance = std::move(GDResourceFactory::instance_owner());
+
+    auto GDResourceFactory::getInstance() -> GDResourceFactory* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 
 
     auto GDResourceFactory::get(std::string kind) -> std::string{
 
-                        if(kind.compare(this->IMAGE) == 0)
+                        if((JavaTemps(), JavaObjects::equals(javaRaw(this->ATLAS), kind)))
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return this->ATLAS;
+
+                                    }
+                                
+
+                        if((JavaTemps(), JavaObjects::equals(javaRaw(this->SPINE), kind)))
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return this->SPINE;
+
+                                    }
+                                
+
+                        if((JavaTemps(), JavaObjects::equals(javaRaw(this->MODEL_3D), kind)))
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return this->MODEL_3D;
+
+                                    }
+                                
+
+                        if((JavaTemps(), kind.compare(javaRaw(this->IMAGE)) == 0))
                         
                                     {
                                     
@@ -123,7 +173,7 @@ GDResourceFactory* GDResourceFactory::instance = nullptr;
                                     }
                                 
                              else 
-                        if(kind.compare(this->AUDIO) == 0)
+                        if((JavaTemps(), kind.compare(javaRaw(this->AUDIO)) == 0))
                         
                                     {
                                     
@@ -137,7 +187,7 @@ GDResourceFactory* GDResourceFactory::instance = nullptr;
                                     }
                                 
                              else 
-                        if(kind.compare(this->FONT) == 0)
+                        if((JavaTemps(), kind.compare(javaRaw(this->FONT)) == 0))
                         
                                     {
                                     
@@ -151,7 +201,7 @@ GDResourceFactory* GDResourceFactory::instance = nullptr;
                                     }
                                 
                              else 
-                        if(kind.compare(this->VIDEO) == 0)
+                        if((JavaTemps(), kind.compare(javaRaw(this->VIDEO)) == 0))
                         
                                     {
                                     
@@ -165,7 +215,7 @@ GDResourceFactory* GDResourceFactory::instance = nullptr;
                                     }
                                 
                              else 
-                        if(kind.compare(this->JSON) == 0)
+                        if((JavaTemps(), kind.compare(javaRaw(this->JSON)) == 0))
                         
                                     {
                                     
@@ -179,7 +229,7 @@ GDResourceFactory* GDResourceFactory::instance = nullptr;
                                     }
                                 
                              else 
-                        if(kind.compare(this->TILE_MAP) == 0)
+                        if((JavaTemps(), kind.compare(javaRaw(this->TILE_MAP)) == 0))
                         
                                     {
                                     
@@ -193,7 +243,7 @@ GDResourceFactory* GDResourceFactory::instance = nullptr;
                                     }
                                 
                              else 
-                        if(kind.compare(this->TILE_SET) == 0)
+                        if((JavaTemps(), kind.compare(javaRaw(this->TILE_SET)) == 0))
                         
                                     {
                                     
@@ -207,7 +257,7 @@ GDResourceFactory* GDResourceFactory::instance = nullptr;
                                     }
                                 
                              else 
-                        if(kind.compare(this->BITMAP_FONT) == 0)
+                        if((JavaTemps(), kind.compare(javaRaw(this->BITMAP_FONT)) == 0))
                         
                                     {
                                     
@@ -222,15 +272,11 @@ GDResourceFactory* GDResourceFactory::instance = nullptr;
                                 
                         else {
                             
-    CommonStrings* commonStrings = CommonStrings::getInstance();;
+    JavaFin<CommonStrings*> commonStrings = (JavaTemps(), javaFresh(CommonStrings::getInstance()));;
     
-this->logUtil->putF(kind, this, commonStrings->CONSTRUCTOR);
+(JavaTemps(), javaHere(this->logUtil)->putF(kind, this, JavaTemps().keep(commonStrings->CONSTRUCTOR)));
     
-
-
-
-                            throw RuntimeException(kind);
-                    
+throw (JavaTemps(), RuntimeException(kind));
 
                         }
                             
@@ -239,8 +285,22 @@ this->logUtil->putF(kind, this, commonStrings->CONSTRUCTOR);
 
     auto GDResourceFactory::create(JSONObject* jsonObject) -> GDResource*{
 
-    std::string kind = this->get(jsonObject->getString(this->KIND));;
+    std::string kind = (JavaTemps(), this->get(JavaTemps().keep(javaHere(jsonObject)->getString(javaRaw(this->KIND)))));;
     
+
+                        if(kind == this->ATLAS || kind == this->SPINE || kind == this->MODEL_3D)
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(JavaNew<GDResource>(kind, jsonObject).get());
+
+                                    }
+                                
 
                         if(kind == this->IMAGE)
                         
@@ -251,7 +311,7 @@ this->logUtil->putF(kind, this, commonStrings->CONSTRUCTOR);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new GDImageResource(kind, jsonObject);
+                        return JavaTemps().keep(JavaNew<GDImageResource>(kind, jsonObject).get());
 
                                     }
                                 
@@ -265,7 +325,7 @@ this->logUtil->putF(kind, this, commonStrings->CONSTRUCTOR);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new GDAudioResource(kind, jsonObject);
+                        return JavaTemps().keep(JavaNew<GDAudioResource>(kind, jsonObject).get());
 
                                     }
                                 
@@ -279,7 +339,7 @@ this->logUtil->putF(kind, this, commonStrings->CONSTRUCTOR);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new GDFontResource(kind, jsonObject);
+                        return JavaTemps().keep(JavaNew<GDFontResource>(kind, jsonObject).get());
 
                                     }
                                 
@@ -293,7 +353,7 @@ this->logUtil->putF(kind, this, commonStrings->CONSTRUCTOR);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new GDVideoResource(kind, jsonObject);
+                        return JavaTemps().keep(JavaNew<GDVideoResource>(kind, jsonObject).get());
 
                                     }
                                 
@@ -307,7 +367,7 @@ this->logUtil->putF(kind, this, commonStrings->CONSTRUCTOR);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new GDJsonResource(kind, jsonObject);
+                        return JavaTemps().keep(JavaNew<GDJsonResource>(kind, jsonObject).get());
 
                                     }
                                 
@@ -321,7 +381,7 @@ this->logUtil->putF(kind, this, commonStrings->CONSTRUCTOR);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new GDJsonResource(kind, jsonObject);
+                        return JavaTemps().keep(JavaNew<GDJsonResource>(kind, jsonObject).get());
 
                                     }
                                 
@@ -335,7 +395,7 @@ this->logUtil->putF(kind, this, commonStrings->CONSTRUCTOR);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new GDJsonResource(kind, jsonObject);
+                        return JavaTemps().keep(JavaNew<GDJsonResource>(kind, jsonObject).get());
 
                                     }
                                 
@@ -349,19 +409,21 @@ this->logUtil->putF(kind, this, commonStrings->CONSTRUCTOR);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new GDBitmapFontResource(kind, jsonObject);
+                        return JavaTemps().keep(JavaNew<GDBitmapFontResource>(kind, jsonObject).get());
 
                                     }
                                 
                         else {
-                            
-
-
-                            throw RuntimeException(kind);
-                    
+                            throw (JavaTemps(), RuntimeException(kind));
 
                         }
                             
+}
+
+
+    auto GDResourceFactory::javaFields() -> void{
+(JavaTemps(), this->logUtil= javaFresh(LogUtil::getInstance()));
+    
 }
 
 

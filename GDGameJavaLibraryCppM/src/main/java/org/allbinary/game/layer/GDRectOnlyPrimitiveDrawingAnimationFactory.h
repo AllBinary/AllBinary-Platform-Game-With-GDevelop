@@ -74,16 +74,20 @@ class GDRectOnlyPrimitiveDrawingAnimationFactory
 
             
     public: GDRectOnlyPrimitiveDrawingAnimationFactory();
+    public: void javaConstruct();
+        
+    public: using JavaTwoStep = void;
+    public: explicit GDRectOnlyPrimitiveDrawingAnimationFactory(JavaBlank javaBlank);
         
                 //@Throws(Exception.constructor)
             
-    public: Animation* getInstance(int32_t instanceId);
+    public: virtual Animation* getInstance(int32_t instanceId);
 
                 //@Throws(Exception.constructor)
             
-    public: Animation* getInstanceAnimation(Animation* animationInterface);
+    public: virtual Animation* getInstanceAnimation(Animation* animationInterface);
 
-    public: void setInitialScale(ScaleProperties* scaleProperties);
+    public: virtual void setInitialScale(ScaleProperties* scaleProperties);
 
 };
 

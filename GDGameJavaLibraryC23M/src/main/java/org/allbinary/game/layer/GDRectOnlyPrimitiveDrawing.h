@@ -44,10 +44,13 @@ struct GDRectOnlyPrimitiveDrawing {
     int32_t x;
     int32_t y;
 };
+extern const JavaRefs GDRectOnlyPrimitiveDrawing_refs;
 
 
 GDRectOnlyPrimitiveDrawing* GDRectOnlyPrimitiveDrawing_new(void);
 void GDRectOnlyPrimitiveDrawing_init(GDRectOnlyPrimitiveDrawing* this);
+#define GDRectOnlyPrimitiveDrawing_new0 GDRectOnlyPrimitiveDrawing_new
+#define GDRectOnlyPrimitiveDrawing_init0 GDRectOnlyPrimitiveDrawing_init
 
 void GDRectOnlyPrimitiveDrawing_nextFrame(GDRectOnlyPrimitiveDrawing* this);
 

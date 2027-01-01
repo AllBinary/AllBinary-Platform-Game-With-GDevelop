@@ -48,7 +48,7 @@
             ::jclinit(::GDPathMotion);
             if (!("GDPathMotion.GRID" in ::jstatic)) {
                 ::jstatic["GDPathMotion.GRID"] <- null;
-                ::jstatic["GDPathMotion.GRID"] <- ::jlambda(this, function(x, y, tx, ty) { return ::jnewarray(0, 0.0); });
+                ::jstatic["GDPathMotion.GRID"] <- ::GDPathMotion_GridNavigation().jinit_GDPathMotion_GridNavigation_0();
             }
         }
         return ::jstatic["GDPathMotion.GRID"];
@@ -63,7 +63,7 @@
             ::jclinit(::GDPathMotion);
             if (!("GDPathMotion.factory" in ::jstatic)) {
                 ::jstatic["GDPathMotion.factory"] <- null;
-                ::jstatic["GDPathMotion.factory"] <- ::jlambda(this, function(cells, columns, rows) { return ::GDPathMotion.staticGet_GRID(); });
+                ::jstatic["GDPathMotion.factory"] <- ::GDPathMotion_GridNavigationFactory().jinit_GDPathMotion_GridNavigationFactory_0();
             }
         }
         return ::jstatic["GDPathMotion.factory"];
@@ -477,6 +477,47 @@
         return this;
     }
         
+}
+
+// No mesh provider: the cells are searched here. 
+::GDPathMotion_GridNavigation <- class(::JObject) {
+    static jclassname = "GDPathMotion_GridNavigation";
+    static jpackage = "org.allbinary.game.canvas";
+    static jinterfaces = " GDPathMotion_Navigation ";
+
+    function initFields_GDPathMotion_GridNavigation() {
+    }
+
+    function jinit_GDPathMotion_GridNavigation_0() {
+        ::JObject.jinit_JObject_0.call(this);
+        this.initFields_GDPathMotion_GridNavigation();
+        return this;
+    }
+        
+
+        function findPath_4(startX, startY, endX, endY) {
+            return ::jnewarray(0, 0.0);
+        }
+}
+
+::GDPathMotion_GridNavigationFactory <- class(::JObject) {
+    static jclassname = "GDPathMotion_GridNavigationFactory";
+    static jpackage = "org.allbinary.game.canvas";
+    static jinterfaces = " GDPathMotion_NavigationFactory ";
+
+    function initFields_GDPathMotion_GridNavigationFactory() {
+    }
+
+    function jinit_GDPathMotion_GridNavigationFactory_0() {
+        ::JObject.jinit_JObject_0.call(this);
+        this.initFields_GDPathMotion_GridNavigationFactory();
+        return this;
+    }
+        
+
+        function bake_3(cells, columns, rows) {
+            return ::GDPathMotion.staticGet_GRID();
+        }
 }
 
 ::GDPathMotion_Obstacle <- class(::JObject) {

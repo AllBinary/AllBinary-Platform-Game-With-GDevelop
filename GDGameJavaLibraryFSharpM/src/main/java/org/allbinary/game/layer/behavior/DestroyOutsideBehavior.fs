@@ -19,7 +19,7 @@ namespace rec AllBinary
 [<AllowNullLiteral>]
 type DestroyOutsideBehavior =
     inherit GDBehavior
-    [<DefaultValue(false)>] val mutable gameTickDisplayInfoSingleton : GameTickDisplayInfoSingleton
+    [<DefaultValue(false)>] val mutable gdUtil : GDUtil
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
         if not DestroyOutsideBehavior.jclinitDone then
@@ -32,10 +32,18 @@ type DestroyOutsideBehavior =
         then
             this.jfields_DestroyOutsideBehavior()
     member this.jfields_DestroyOutsideBehavior() : unit =
-        this.gameTickDisplayInfoSingleton <- GameTickDisplayInfoSingleton.getInstance()
+        this.gdUtil <- GDUtil.getInstance()
         ()
     
     override this.process_(gameLayerList: BasicArrayList, index: int, graphics: Graphics) : bool =
+        this.process_(gameLayerList, index, graphics, 0.0)
+    
+    abstract process_ : gameLayerList: BasicArrayList * index: int * graphics: Graphics * border: float -> bool
+    default this.process_(gameLayerList: BasicArrayList, index: int, graphics: Graphics, border: float) : bool =
+        this.process_(gameLayerList, index, graphics, border, this.SceneWindowWidth(), this.SceneWindowHeight())
+    
+    abstract process_ : gameLayerList: BasicArrayList * index: int * graphics: Graphics * border: float * sceneWidth: int * sceneHeight: int -> bool
+    default this.process_(gameLayerList: BasicArrayList, index: int, graphics: Graphics, border: float, sceneWidth: int, sceneHeight: int) : bool =
         let mutable jflow = 0
         let mutable jret : bool = Unchecked.defaultof<bool>
         let mutable gameLayer : GDGameLayer = (box (gameLayerList.get(index)) :?> GDGameLayer)
@@ -44,19 +52,19 @@ type DestroyOutsideBehavior =
             jret <- false
             jflow <- 1
         if jflow = 0 then
-            if gdObject.xP > (this.SceneWindowWidth() + gdObject.Width(graphics)) then
+            if float (float (gdObject.xP)) > (float (float (sceneWidth + gdObject.Width(graphics))) + border) then
                 jret <- true
                 jflow <- 1
             if jflow = 0 then
-                if gdObject.yP > (this.SceneWindowHeight() + gdObject.Width(graphics)) then
+                if float (float (gdObject.yP)) > (float (float (sceneHeight + gdObject.Height(graphics))) + border) then
                     jret <- true
                     jflow <- 1
                 if jflow = 0 then
-                    if gdObject.yP < (-(gdObject.Width(graphics))) then
+                    if float (float (gdObject.yP + gdObject.Height(graphics))) < (-(border)) then
                         jret <- true
                         jflow <- 1
                     if jflow = 0 then
-                        if gdObject.xP < (-(gdObject.Height(graphics))) then
+                        if float (float (gdObject.xP + gdObject.Width(graphics))) < (-(border)) then
                             jret <- true
                             jflow <- 1
                         if jflow = 0 then
@@ -66,10 +74,10 @@ type DestroyOutsideBehavior =
     
     abstract SceneWindowWidth : unit -> int
     default this.SceneWindowWidth() : int =
-        this.gameTickDisplayInfoSingleton.getLastWidth()
+        this.gdUtil.SceneWindowWidth()
     
     abstract SceneWindowHeight : unit -> int
     default this.SceneWindowHeight() : int =
-        this.gameTickDisplayInfoSingleton.getLastHeight()
+        this.gdUtil.SceneWindowHeight()
 
 

@@ -90,8 +90,11 @@
         (var _draggableGameLayer nil)
         (do
             (var _index 0)
-            (while (< _index _size)
+            (while (< (let [jv _index] jv) _size)
+                (while true
+            (if (not (JR/instanceOf (JR/invoke _allBinaryGameLayerManager :jm_getLayerAt _index) "CollidableDestroyableDamageableLayer"))
                 (do
+                (break)))
             (set _draggableGameLayer (JR/invoke _allBinaryGameLayerManager :jm_getLayerAt _index))
             (if (= (JR/invoke (this :f_gameLayerDraggedList) :jm_size) 0)
                 (do
@@ -101,7 +104,7 @@
                         (do
                         (set (_draggableGameLayer :f_isDropped) false)
                         (set (_draggableGameLayer :f_isDragged) true)
-                        (JR/invoke (this :f_gameLayerDraggedList) :jm_add _draggableGameLayer))))))))
+                        (JR/invoke (this :f_gameLayerDraggedList) :jm_add _draggableGameLayer))))))) (break))
                 (do (set _index (JR/i32 (+ _index 1))))))))
     
 (set jm_released (fn jm_released [this _ev]
@@ -111,18 +114,19 @@
             (var _draggableGameLayer nil)
             (do
                 (var _index 0)
-                (while (< _index _size)
+                (while (< (let [jv _index] jv) _size)
                     (do
                 (set _draggableGameLayer (JR/invoke (this :f_gameLayerDraggedList) :jm_get _index))
                 (set (_draggableGameLayer :f_isDragged) false)
                 (set (_draggableGameLayer :f_isDropped) true))
                     (do (set _index (JR/i32 (+ _index 1))))))
             (JR/invoke (this :f_gameLayerDraggedList) :jm_clear))
-            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            ([jerror jfiber] (do (def jexception (JR/javaException jerror)) (cond (or (JR/exceptionIs jexception "Exception"))
+            (do (var _e jexception)
             (var _stringBuffer (StringMaker/jnew_0))
             (JR/invoke _stringBuffer :jm_append ((this :f_commonStrings) :f_EXCEPTION_LABEL))
             (JR/invoke _stringBuffer :jm_append (JR/invoke (StringUtil/jm_getInstance) :jm_toString (JR/invoke _ev :jm_getMotionGesture)))
-            (JR/invoke (this :f_logUtil) :jm_put (JR/invoke _stringBuffer :jm_toString) this "release" _e))))))
+            (JR/invoke (this :f_logUtil) :jm_put (JR/invoke _stringBuffer :jm_toString) this "release" _e)) (propagate jerror jfiber)))))))
     
 (set jm_onMotionGestureEvent (fn jm_onMotionGestureEvent [this _ev]
         (try
@@ -134,11 +138,12 @@
                 (if (= _motionGestureInput ((TouchMotionGestureFactory/jm_getInstance) :f_RELEASED))
                 (do
                 (JR/invoke this :jm_released _ev)))))
-            ([_e jfiber] (do (unless (and (table? _e) (get _e :jclass)) (propagate _e jfiber))
+            ([jerror jfiber] (do (def jexception (JR/javaException jerror)) (cond (or (JR/exceptionIs jexception "Exception"))
+            (do (var _e jexception)
             (var _stringBuffer (StringMaker/jnew_0))
             (JR/invoke _stringBuffer :jm_append ((this :f_commonStrings) :f_EXCEPTION_LABEL))
             (JR/invoke _stringBuffer :jm_append (JR/invoke (StringUtil/jm_getInstance) :jm_toString (JR/invoke _ev :jm_getMotionGesture)))
-            (JR/invoke (this :f_logUtil) :jm_put (JR/invoke _stringBuffer :jm_toString) this "onMotionGestureEvent" _e))))))
+            (JR/invoke (this :f_logUtil) :jm_put (JR/invoke _stringBuffer :jm_toString) this "onMotionGestureEvent" _e)) (propagate jerror jfiber)))))))
 
 (set jproto @{:java-type "GDGameMotionGestureListener" :java-interfaces ["MotionGestureEventListener" ] :jm_onEvent jm_onEvent :types_jm_onEvent_1 ["Any" "AllBinaryEventObject" ]  :jm_onEvent_1 jm_onEvent :jm_onUpMotionGestureEvent jm_onUpMotionGestureEvent :types_jm_onUpMotionGestureEvent_1 ["Any" "MotionGestureEvent" ]  :jm_onUpMotionGestureEvent_1 jm_onUpMotionGestureEvent :jm_onDownMotionGestureEvent jm_onDownMotionGestureEvent :types_jm_onDownMotionGestureEvent_1 ["Any" "MotionGestureEvent" ]  :jm_onDownMotionGestureEvent_1 jm_onDownMotionGestureEvent :jm_onLeftMotionGestureEvent jm_onLeftMotionGestureEvent :types_jm_onLeftMotionGestureEvent_1 ["Any" "MotionGestureEvent" ]  :jm_onLeftMotionGestureEvent_1 jm_onLeftMotionGestureEvent :jm_onRightMotionGestureEvent jm_onRightMotionGestureEvent :types_jm_onRightMotionGestureEvent_1 ["Any" "MotionGestureEvent" ]  :jm_onRightMotionGestureEvent_1 jm_onRightMotionGestureEvent :jm_onDiagonalDownRightMotionGestureEvent jm_onDiagonalDownRightMotionGestureEvent :types_jm_onDiagonalDownRightMotionGestureEvent_1 ["Any" "MotionGestureEvent" ]  :jm_onDiagonalDownRightMotionGestureEvent_1 jm_onDiagonalDownRightMotionGestureEvent :jm_onDiagonalDownLeftMotionGestureEvent jm_onDiagonalDownLeftMotionGestureEvent :types_jm_onDiagonalDownLeftMotionGestureEvent_1 ["Any" "MotionGestureEvent" ]  :jm_onDiagonalDownLeftMotionGestureEvent_1 jm_onDiagonalDownLeftMotionGestureEvent :jm_onDiagonalUpRightMotionGestureEvent jm_onDiagonalUpRightMotionGestureEvent :types_jm_onDiagonalUpRightMotionGestureEvent_1 ["Any" "MotionGestureEvent" ]  :jm_onDiagonalUpRightMotionGestureEvent_1 jm_onDiagonalUpRightMotionGestureEvent :jm_onDiagonalUpLeftMotionGestureEvent jm_onDiagonalUpLeftMotionGestureEvent :types_jm_onDiagonalUpLeftMotionGestureEvent_1 ["Any" "MotionGestureEvent" ]  :jm_onDiagonalUpLeftMotionGestureEvent_1 jm_onDiagonalUpLeftMotionGestureEvent :jm_onScrolledMotionGestureEvent jm_onScrolledMotionGestureEvent :types_jm_onScrolledMotionGestureEvent_1 ["Any" "MotionGestureEvent" ]  :jm_onScrolledMotionGestureEvent_1 jm_onScrolledMotionGestureEvent :jm_onPressedMotionGestureEvent jm_onPressedMotionGestureEvent :types_jm_onPressedMotionGestureEvent_1 ["Any" "MotionGestureEvent" ]  :jm_onPressedMotionGestureEvent_1 jm_onPressedMotionGestureEvent :jm_released jm_released :types_jm_released_1 ["Any" "MotionGestureEvent" ]  :jm_released_1 jm_released :jm_onMotionGestureEvent jm_onMotionGestureEvent :types_jm_onMotionGestureEvent_1 ["Any" "MotionGestureEvent" ]  :jm_onMotionGestureEvent_1 jm_onMotionGestureEvent})
 

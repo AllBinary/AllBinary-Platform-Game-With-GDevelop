@@ -532,7 +532,7 @@
         if (layer!.hasPathOrigin()) { if (JThrowable.pending !== null) return false;
             return layer!.pathContains(x, y);
         } if (JThrowable.pending !== null) return false;
-        return jnp(RectangleCollisionUtil.getInstance()).isInside(layer!.getXP(), layer!.hitTop(), layer!.getX2(), layer!.hitBottom(), layer!.sliderCoordinate(x, y, true), layer!.sliderCoordinate(x, y, false));
+        return jnp<RectangleCollisionUtil | null>(RectangleCollisionUtil.getInstance()).isInside(layer!.getXP(), layer!.hitTop(), layer!.getX2(), layer!.hitBottom(), layer!.sliderCoordinate(x, y, true), layer!.sliderCoordinate(x, y, false));
     }
     
 
@@ -842,8 +842,8 @@
         if (point == this.idlePoint) {
             return (angle ? this.stickAngles!.getOrDefault(layer, 0.0) : 0);
         } if (JThrowable.pending !== null) return 0.0;
-        let x: f64 = point!.getX() - layer!.gdObject!.CenterX(); if (JThrowable.pending !== null) return 0.0;
-        let y: f64 = point!.getY() - layer!.gdObject!.CenterY(); if (JThrowable.pending !== null) return 0.0;
+        let x: f64 = (<f64>(point!.getX() - layer!.gdObject!.CenterX())); if (JThrowable.pending !== null) return 0.0;
+        let y: f64 = (<f64>(point!.getY() - layer!.gdObject!.CenterY())); if (JThrowable.pending !== null) return 0.0;
         let radius: f64 = JMath.max(1, JMath.min(layer!.gdObject!.width, layer!.gdObject!.height) * 0.5); if (JThrowable.pending !== null) return 0.0;
         if (x != 0.0 || y != 0.0) {
             this.stickAngles!.put(layer, jbox(JMath.toDegrees(JMath.atan2(y, x)))); if (JThrowable.pending !== null) return 0.0;
@@ -943,7 +943,7 @@
         if (layer!.hasPathOrigin()) { if (JThrowable.pending !== null) return false;
             return layer!.pathContains(x, y);
         } if (JThrowable.pending !== null) return false;
-        return jnp(RectangleCollisionUtil.getInstance()).isInside(layer!.getXP(), layer!.hitTop(), layer!.getX2(), layer!.hitBottom(), x, y);
+        return jnp<RectangleCollisionUtil | null>(RectangleCollisionUtil.getInstance()).isInside(layer!.getXP(), layer!.hitTop(), layer!.getX2(), layer!.hitBottom(), x, y);
     }
     
 
@@ -964,7 +964,10 @@
         if (!this.clickEnds!.isEmpty()) { if (JThrowable.pending !== null) return;
             let last: i32 = this.clickEnds!.size() - 1; if (JThrowable.pending !== null) return;
             let focused: bool = layer!.isVisible() && layer!.sceneLayerVisible && this.inside_2(layer, this.clickStarts!.get(last)) && this.inside_2(layer, this.clickEnds!.get(last)); if (JThrowable.pending !== null) return;
-            jnp<GDAnimationBehaviorBase | null>(jnp<GDTwodBehavior | null>(layer!.getDimensionalBehavior()).getAnimationBehavior()).setFocus(focused); if (JThrowable.pending !== null) return;
+            jnp<GDTextInputFocus | null>(GDTextInputFocus.getInstance()).click(layer, focused); if (JThrowable.pending !== null) return;
+            if (focused) {
+                jnp<GDTextInputFocus | null>(GDTextInputFocus.getInstance()).press(layer, jnp(this.clickEnds!.get(last)).getX() - layer!.getXP()); if (JThrowable.pending !== null) return;
+            } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
@@ -1361,7 +1364,7 @@
         const jiterator_12 = jiterable_12!.iterator()!;
         while (jiterator_12.hasNext()) {
             let point: GPoint | null = changetype<GPoint | null>(jiterator_12.next());
-            { const jt = (horizontal ? point!.getX() : point!.getY()); if (JThrowable.pending !== null) return 0.0; sum += jt; }; if (JThrowable.pending !== null) return 0.0;
+            { const jt = (<f64>((horizontal ? point!.getX() : point!.getY()))); if (JThrowable.pending !== null) return 0.0; sum += jt; }; if (JThrowable.pending !== null) return 0.0;
         } if (JThrowable.pending !== null) return 0.0;
         return sum / 2.0 + (<f64>(((horizontal ? this.cameraLeft(layer) : this.cameraTop(layer)))));
     }
@@ -1384,7 +1387,7 @@
         if (index < 0 || index >= this.touchStarts!.size()) { if (JThrowable.pending !== null) return 0;
             return -1;
         } if (JThrowable.pending !== null) return 0;
-        return JMath.toInt(this.touchStarts!.get(index));
+        return this.touchStarts!.get(index);
     }
     
 
@@ -1476,8 +1479,8 @@
         } if (JThrowable.pending !== null) return false;
         let copy: GDStrokeSurface | null = source!.strokeSurface!.snapshot(); if (JThrowable.pending !== null) return false;
         target!.strokeSurface = copy;
-        target!.gdObject!.setX_1_double(source!.getXP() + source!.strokeSurface!.left()); if (JThrowable.pending !== null) return false;
-        target!.gdObject!.setY_1_double(source!.getYP() + source!.strokeSurface!.top()); if (JThrowable.pending !== null) return false;
+        target!.gdObject!.setX_1_int(source!.getXP() + source!.strokeSurface!.left()); if (JThrowable.pending !== null) return false;
+        target!.gdObject!.setY_1_int(source!.getYP() + source!.strokeSurface!.top()); if (JThrowable.pending !== null) return false;
         target!.gdObject!.updateSize(copy!.width(), copy!.height()); if (JThrowable.pending !== null) return false;
         target!.updateSize(); if (JThrowable.pending !== null) return false;
         target!.updatePosition(); if (JThrowable.pending !== null) return false;
@@ -1645,7 +1648,7 @@
         if (spin != 0 || roll != 0 || pitch != 0) {
             this.orientationAvailable = true;
         }
-        { const jt = (this.alpha + 360.0 + spin * JMath.min((<i64>100), elapsed) * 0.12) % 360; if (JThrowable.pending !== null) return; this.alpha = jt; }; if (JThrowable.pending !== null) return;
+        { const jt = (this.alpha + 360.0 + (<f64>((<i64>(spin)) * JMath.min((<i64>100), elapsed))) * 0.12) % 360.0; if (JThrowable.pending !== null) return; this.alpha = jt; }; if (JThrowable.pending !== null) return;
         this.beta = (<f64>(20 * pitch));
         this.gamma = (<f64>(20 * roll));
     }
@@ -1866,7 +1869,7 @@
         while ((!this.frameTimes!.isEmpty() && this.frameTimes!.getFirst() < now - (<i64>1000)) && JThrowable.pending === null) {
             this.frameTimes!.removeFirst(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
-        this.frameTimes!.addLast(now); if (JThrowable.pending !== null) return;
+        this.frameTimes!.addLast(jbox(now)); if (JThrowable.pending !== null) return;
     }
     
 
@@ -1878,7 +1881,7 @@
     showFrameRate(labels: BasicArrayList | null, prefix: string | null, decimals: i32): void {
         if (JThrowable.pending !== null) return;
         let factor: f64 = JMath.pow(10, JMath.max(0, decimals)); if (JThrowable.pending !== null) return;
-        let rounded: f64 = JMath.round(this.framesPerSecond * factor) / factor; if (JThrowable.pending !== null) return;
+        let rounded: f64 = (<f64>((<f64>(JMath.round(this.framesPerSecond * factor))))) / factor; if (JThrowable.pending !== null) return;
         let value: string | null = (decimals <= 0 ? JLong.toString1(JMath.toLong(rounded)) : JDouble.toString1(rounded)); if (JThrowable.pending !== null) return;
         if (decimals > 0 && JString.indexOf1(value, (<u16>0x2E)) >= 0) { if (JThrowable.pending !== null) return;
             while ((JString.length0(value) - JString.indexOf1(value, (<u16>0x2E)) - 1 < decimals) && JThrowable.pending === null) {
@@ -1909,7 +1912,7 @@
     beginFrame_2(elapsed: i64, minimumFPS: i32): i64 {
         if (JThrowable.pending !== null) return 0;
         this.frameIndex_f++;
-        { const jt = JMath.max(0, JMath.min(elapsed, 100)) / 1000.0; if (JThrowable.pending !== null) return 0; this.dialogueDelta = jt; }; if (JThrowable.pending !== null) return 0;
+        { const jt = (<f64>((<f64>(JMath.max(0, JMath.min(elapsed, 100)))))) / 1000.0; if (JThrowable.pending !== null) return 0; this.dialogueDelta = jt; }; if (JThrowable.pending !== null) return 0;
         const jiterable_15 = this.viewControls;
         const jiterator_15 = jiterable_15!.iterator()!;
         while (jiterator_15.hasNext()) {
@@ -1936,12 +1939,12 @@
             return elapsed;
         } if (JThrowable.pending !== null) return 0;
         if (!this.layerDeltas!.containsKey(layer)) { if (JThrowable.pending !== null) return 0;
-            let scaled: f64 = (<f64>(elapsed)) * this.layerTimeScale!.get(layer) + this.layerRemainders!.getOrDefault(layer, 0.0); if (JThrowable.pending !== null) return 0;
+            let scaled: f64 = elapsed * this.layerTimeScale!.get(layer) + this.layerRemainders!.getOrDefault(layer, 0.0); if (JThrowable.pending !== null) return 0;
             let delta: i64 = JMath.toLong(scaled);
             this.layerRemainders!.put(layer, jbox(scaled - (<f64>(delta)))); if (JThrowable.pending !== null) return 0;
             this.layerDeltas!.put(layer, jbox(delta)); if (JThrowable.pending !== null) return 0;
         } if (JThrowable.pending !== null) return 0;
-        return JMath.toLong(this.layerDeltas!.get(layer));
+        return this.layerDeltas!.get(layer);
     }
     
 
@@ -2049,9 +2052,9 @@
             { const jt = (<i32>(JMath.round(this.readDecimal(scene, game, y)))); if (JThrowable.pending !== null) break; this.externalY = jt; }; if (JThrowable.pending !== null) break;
             layout!.process(); if (JThrowable.pending !== null) break;
         } while (false);
-        { const jfin_N147607 = JThrowable.take();
+        { const jfin_N191184 = JThrowable.take();
             this.externalX = priorX;
-            this.externalY = priorY; if (JThrowable.pending === null) JThrowable.pending = jfin_N147607;
+            this.externalY = priorY; if (JThrowable.pending === null) JThrowable.pending = jfin_N191184;
         } if (JThrowable.pending === JThrowable.RETURN_SIGNAL) { JThrowable.pending = null; return; } if (JThrowable.pending !== null) return; }
     }
     
@@ -2423,7 +2426,7 @@
         if (this.lastPressedCode == 32) {
             return "Space";
         }
-        if (jnp(ABToGBUtil.getInstance()).abCanvas != null) { if (JThrowable.pending !== null) return null;
+        if (jnp<ABToGBUtil | null>(ABToGBUtil.getInstance()).abCanvas != null) { if (JThrowable.pending !== null) return null;
             do {
                 { const jrv = jnn(jnn(ABToGBUtil.getInstance()).abCanvas).getKeyName(this.lastPressedCode); if (JThrowable.pending !== null) break; return jrv; }
             } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
@@ -2438,7 +2441,7 @@
         if (JThrowable.pending !== null) return;
         if (held) {
             this.gamepadButton_5(player, controller, layout, button, id); if (JThrowable.pending !== null) return;
-        } else if (this.controllerDown!.containsKey(jbox(player)) && jnp(this.controllerDown!.get(jbox(player))).remove(id)) { if (JThrowable.pending !== null) return;
+        } else if (this.controllerDown!.containsKey(jbox(player)) && jnp(this.controllerDown!.get(jbox(player))).remove(jbox(id))) { if (JThrowable.pending !== null) return;
             this.releasedControllers!.add1(jbox(player)); if (JThrowable.pending !== null) return;
             jnp<JHashSet | null>(changetype<JHashSet | null>(this.heldButtons!.get(jbox(player)))).remove(button); if (JThrowable.pending !== null) return;
             if (!this.controllerReleases!.containsKey(jbox(player))) { if (JThrowable.pending !== null) return;
@@ -2494,7 +2497,7 @@
         if (!this.controllerDown!.containsKey(jbox(player))) { if (JThrowable.pending !== null) return;
             this.controllerDown!.put(jbox(player), new JHashSet().jinit_JHashSet_0()); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
-        if (jnp(this.controllerDown!.get(jbox(player))).add(id)) { if (JThrowable.pending !== null) return;
+        if (jnp(this.controllerDown!.get(jbox(player))).add(jbox(id))) { if (JThrowable.pending !== null) return;
             if (!this.heldButtons!.containsKey(jbox(player))) { if (JThrowable.pending !== null) return;
                 this.heldButtons!.put(jbox(player), new JHashSet().jinit_JHashSet_0()); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
@@ -2709,16 +2712,16 @@
             return keys!.contains(jbox(32));
         } if (JThrowable.pending !== null) return false;
         if (JString.equalsIgnoreCase1("Up", name)) { if (JThrowable.pending !== null) return false;
-            return keys!.contains(jbox(Canvas.UP));
+            return keys!.contains(Canvas.UP);
         } if (JThrowable.pending !== null) return false;
         if (JString.equalsIgnoreCase1("Down", name)) { if (JThrowable.pending !== null) return false;
-            return keys!.contains(jbox(Canvas.DOWN));
+            return keys!.contains(Canvas.DOWN);
         } if (JThrowable.pending !== null) return false;
         if (JString.equalsIgnoreCase1("Left", name)) { if (JThrowable.pending !== null) return false;
-            return keys!.contains(jbox(Canvas.LEFT));
+            return keys!.contains(Canvas.LEFT);
         } if (JThrowable.pending !== null) return false;
         if (JString.equalsIgnoreCase1("Right", name)) { if (JThrowable.pending !== null) return false;
-            return keys!.contains(jbox(Canvas.RIGHT));
+            return keys!.contains(Canvas.RIGHT);
         } if (JThrowable.pending !== null) return false;
         if (JString.equalsIgnoreCase1("Return", name) || JString.equalsIgnoreCase1("NumpadReturn", name) || JString.equalsIgnoreCase1("Fire", name)) { if (JThrowable.pending !== null) return false;
             return keys!.contains(jbox(Canvas.KEY_NUM0));
@@ -3058,7 +3061,7 @@
         anyType!.placementDepthBase = offset;
         this.depthOffsets!.put(layer, jbox(offset)); if (JThrowable.pending !== null) return;
         let next: i32 = (zeroDefault ? offset : (anyType!.zOrder == JInteger.MAX_VALUE ? JInteger.MAX_VALUE : anyType!.zOrder + 1));
-        if (!this.creationDepths!.containsKey(layer) || (<f64>(next)) > this.creationDepths!.get(layer)) { if (JThrowable.pending !== null) return;
+        if (!this.creationDepths!.containsKey(layer) || next > this.creationDepths!.get(layer)) { if (JThrowable.pending !== null) return;
             this.creationDepths!.put(layer, jbox(next)); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
@@ -3405,9 +3408,9 @@
                 case "EndY":
                     return (this.active ? 0 : this.lastY);
                 case "DistanceX":
-                    return JMath.abs(dx);
+                    return (<f64>(JMath.abs(dx)));
                 case "DistanceY":
-                    return JMath.abs(dy);
+                    return (<f64>(JMath.abs(dy)));
                 case "Distance":
                     return JMath.sqrt((<f64>(dx)) * (<f64>(dx)) + (<f64>(dy)) * (<f64>(dy)));
                 case "Angle":
@@ -3908,15 +3911,20 @@
                 { do {
                     jnn(connection).setConnectTimeout(10000); if (JThrowable.pending !== null) break;
                     jnn(connection).setReadTimeout(15000); if (JThrowable.pending !== null) break;
-                    { const jarg1 = (JString.isEmpty0(jsnn(this.method)) ? "GET" : this.method); if (JThrowable.pending !== null) break; jnn(connection).setRequestMethod(jarg1); } if (JThrowable.pending !== null) break;
-                    { const jarg1 = (JString.isEmpty0(jsnn(this.contentType)) ? "application/x-www-form-urlencoded" : this.contentType); if (JThrowable.pending !== null) break; jnn(connection).setRequestProperty("Content-Type", jarg1); } if (JThrowable.pending !== null) break;
-                    if (!JString.isEmpty0(jsnn(this.body)) && !JString.equalsIgnoreCase1(jsnn("GET"), jnn(connection).getRequestMethod())) { if (JThrowable.pending !== null) break;
+                    { const jarg1 = (JString.length0(jsnn(this.method)) == 0 ? "GET" : this.method); if (JThrowable.pending !== null) break; jnn(connection).setRequestMethod(jarg1); } if (JThrowable.pending !== null) break;
+                    { const jarg1 = (JString.length0(jsnn(this.contentType)) == 0 ? "application/x-www-form-urlencoded" : this.contentType); if (JThrowable.pending !== null) break; jnn(connection).setRequestProperty("Content-Type", jarg1); } if (JThrowable.pending !== null) break;
+                    if (JString.length0(jsnn(this.body)) != 0 && !JString.equalsIgnoreCase1(jsnn("GET"), jnn(connection).getRequestMethod())) { if (JThrowable.pending !== null) break;
                         jnn(connection).setDoOutput(true); if (JThrowable.pending !== null) break;
-                        do {
+                        let output: JOutputStream | null = jnn(connection).getOutputStream(); if (JThrowable.pending !== null) break;
+                        { do {
                             { const jarg1 = JString.getBytes1(jsnn(this.body), "UTF-8"); if (JThrowable.pending !== null) break; jnn(output).write1(jarg1); } if (JThrowable.pending !== null) break;
-                        } while (false); if (JThrowable.pending !== null) break;
+                        } while (false);
+                        { const jfin_N233963 = JThrowable.take();
+                            jnn(output).close(); if (JThrowable.pending !== null) break; if (JThrowable.pending === null) JThrowable.pending = jfin_N233963;
+                        } if (JThrowable.pending === JThrowable.RETURN_SIGNAL) { JThrowable.pending = null; { if (JThrowable.pending === null) JThrowable.pending = JThrowable.RETURN_SIGNAL; break; } } if (JThrowable.pending !== null) break; }
                     } if (JThrowable.pending !== null) break;
-                    do {
+                    let input: JInputStream | null = jnn(connection).getInputStream(); if (JThrowable.pending !== null) break;
+                    { do {
                         let data: JByteArrayOutputStream | null = new JByteArrayOutputStream().jinit_JByteArrayOutputStream_0(); if (JThrowable.pending !== null) break;
                         let buffer: StaticArray<i8> | null = new StaticArray<i8>(4096);
                         let length: i32 = 0;
@@ -3924,10 +3932,13 @@
                             jnn(data).write3(buffer, 0, length); if (JThrowable.pending !== null) break;
                         } if (JThrowable.pending !== null) break;
                         jnn(jnn(this.jouter).responses).add(new Response().jinit_Response_4(this.token, this.result, jnn(data).toString1("UTF-8"), this.continuation)); if (JThrowable.pending !== null) break;
-                    } while (false); if (JThrowable.pending !== null) break;
+                    } while (false);
+                    { const jfin_N234100 = JThrowable.take();
+                        jnn(input).close(); if (JThrowable.pending !== null) break; if (JThrowable.pending === null) JThrowable.pending = jfin_N234100;
+                    } if (JThrowable.pending === JThrowable.RETURN_SIGNAL) { JThrowable.pending = null; { if (JThrowable.pending === null) JThrowable.pending = JThrowable.RETURN_SIGNAL; break; } } if (JThrowable.pending !== null) break; }
                 } while (false);
-                { const jfin_N190014 = JThrowable.take();
-                    jnn(connection).disconnect(); if (JThrowable.pending !== null) break; if (JThrowable.pending === null) JThrowable.pending = jfin_N190014;
+                { const jfin_N233591 = JThrowable.take();
+                    jnn(connection).disconnect(); if (JThrowable.pending !== null) break; if (JThrowable.pending === null) JThrowable.pending = jfin_N233591;
                 } if (JThrowable.pending === JThrowable.RETURN_SIGNAL) { JThrowable.pending = null; return; } if (JThrowable.pending !== null) break; }
             } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
                 let problem: JException | null = changetype<JException | null>(JThrowable.take());

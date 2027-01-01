@@ -29,6 +29,7 @@ end
 const GDAnimationBehaviorBase_instanceValue = Ref{Any}(nothing)
 const GDAnimationBehaviorBase_instanceSet = Ref(false)
 function staticGet_instance(::Type{GDAnimationBehaviorBase})
+    initializeJavaClass(GDAnimationBehaviorBase)
     if !GDAnimationBehaviorBase_instanceSet[]
         GDAnimationBehaviorBase_instanceSet[] = true
         GDAnimationBehaviorBase_instanceValue[] = AllBinary.newGDAnimationBehaviorBase()
@@ -36,9 +37,21 @@ function staticGet_instance(::Type{GDAnimationBehaviorBase})
     GDAnimationBehaviorBase_instanceValue[]
 end
 function staticSet_instance(::Type{GDAnimationBehaviorBase}, value)
+    initializeJavaClass(GDAnimationBehaviorBase)
     GDAnimationBehaviorBase_instanceSet[] = true
     GDAnimationBehaviorBase_instanceValue[] = value
 end
+const GDAnimationBehaviorBase_javaInit = JClassInit()
+function initializeJavaClass(::Type{GDAnimationBehaviorBase})
+    GDAnimationBehaviorBase_javaInit.state[] == 2 && return nothing
+    jInitialize!(GDAnimationBehaviorBase_javaInit, GDAnimationBehaviorBase) do
+        GDAnimationBehaviorBase_instanceValue[] = nothing
+        GDAnimationBehaviorBase_instanceSet[] = true
+        GDAnimationBehaviorBase_instanceValue[] = AllBinary.newGDAnimationBehaviorBase()
+    end
+    nothing
+end
+
 
 function initFieldsGDAnimationBehaviorBase(this::GDAnimationBehaviorBase)
     this.logUtil = AllBinary.getInstance(LogUtil)
@@ -50,6 +63,7 @@ function initGDAnimationBehaviorBase(this::GDAnimationBehaviorBase)
 end
 
 function newGDAnimationBehaviorBase()
+    initializeJavaClass(GDAnimationBehaviorBase)
     this = GDAnimationBehaviorBase()
     initGDAnimationBehaviorBase(this)
     this
@@ -57,6 +71,7 @@ end
 
 
 function getInstance(::Type{GDAnimationBehaviorBase})
+        initializeJavaClass(GDAnimationBehaviorBase)
         return staticGet_instance(GDAnimationBehaviorBase)
 end
 
@@ -68,16 +83,14 @@ function init(this::GDAnimationBehaviorBase, gdObject::jOverloadType(:GDObject),
             local index::Int32 = (0 % Int32)
             while index < size
             try
-            try
                 initIndexedAnimationInterfaceArray[index + 1] = (AllBinary.getInstance(animationInterfaceFactoryInterfaceArray[index + 1], AllBinary.hashCode(gdObject)))
-            catch e
+            catch jError
+                local e = jCaught(jError)
                 local commonStrings = AllBinary.getInstance(CommonStrings)
                 AllBinary.put(this.logUtil, AllBinary.toString(AllBinary.appendint(AllBinary.append(AllBinary.append(AllBinary.newStringMaker(), AllBinary.toString(animationInterfaceFactoryInterfaceArray[index + 1])), " index: "), index)), this, commonStrings.CONSTRUCTOR, e)
                 AllBinary.put(this.logUtil, AllBinary.toString(gdObject), this, commonStrings.CONSTRUCTOR, e)
             end
-            finally
                 index += Int32(1)
-            end
             end
         end
         return initIndexedAnimationInterfaceArray
@@ -85,6 +98,17 @@ end
 
 
 function setAnimationArray(this::GDAnimationBehaviorBase, rotationAnimationInterfaceArray)
+        nothing
+        nothing
+end
+
+
+function hasFocus(this::GDAnimationBehaviorBase)
+        return false
+end
+
+
+function setFocus(this::GDAnimationBehaviorBase, focused)
         nothing
         nothing
 end

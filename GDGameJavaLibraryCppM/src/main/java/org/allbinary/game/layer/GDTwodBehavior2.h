@@ -62,9 +62,13 @@ class GDAnimationBehaviorBase;
         
 class GDTwodBehavior2: public GDTwodBehavior {
 
-    private: float rotationRemainder= 0.0;
+    public: using JavaTwoStep = void;
+    public: explicit GDTwodBehavior2(JavaBlank javaBlank);
+        
+    private: float rotationRemainder = {};
 
 public: GDTwodBehavior2(GDAnimationBehaviorBase* animationBehavior);
+public: void javaConstruct(GDAnimationBehaviorBase* animationBehavior);
 
 
 };

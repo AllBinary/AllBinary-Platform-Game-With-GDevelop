@@ -1,4 +1,3 @@
-workluau/j2me/GDGameDesktopCompatibilityLuauM/src/main/java
 GDGamesP/platform/j2se/GDGameJ2SEWithSWTLuauM/src/main/java
 GDGamesP/platform/j2se/GDGameJ2SEJavaLibraryLuauM/src/main/java
 GDGamesP/platform/j2se/GDGamePCClientInfoJavaLibraryLuauM/src/main/java
@@ -259,3 +258,14 @@ workingluau/j2me/media/graphics/geography/map/GeographicMapLibraryLuauM/src/main
 workingluau/j2me/media/graphics/layer/AllBinaryTiledLayerJavaLibraryLuauM/src/main/java
 workingluau/j2me/media/graphics/GraphicsBasicImageJavaLibraryLuauM/src/main/java
 workingluau/j2me/input/platform/pc/GameInputSwtJavaLibraryLuauM/src/main/java
+working_thirdpartyluau/physics/jbox2d/jbox2d-libraryLuau/src/main/java
+AllBinary-Platform-Integrationluau/embedded/j2me/microemulator/custom/GDFormJavaLibraryLuauM/src/main/java
+working_thirdpartyluau/graphics/map/TileMapGeneratorJavaLibraryLuauM/src/main/java
+working_thirdpartyluau/graphics/map/dungeon/DungeonGeneratorJavaLibraryLuauM/src/main/java
+workingluau/j2me/ProgressJ2MEJavaLibraryLuauM/src/main/java
+workingluau/j2me/ProgressLazyJ2MEJavaLibraryLuauM/src/main/java
+workingluau/j2me/media/graphics/ImageCacheLazyJ2MEJavaLibraryLuauM/src/main/java
+workingluau/j2me/media/graphics/animation/image/AllBinaryJ2SEImageAnimationRotationJavaLibraryLuauM/src/main/java
+workingluau/j2me/media/sound/MusicJ2MEJavaLibraryLuauM/src/main/java
+workluau/j2me/games/arcade/platformer/PlatformerGameBehaviorJavaLibraryLuauM/src/main/java
+workluau/j2me/media/graphics/animation/sprite/AllBinaryQuarterSpriteAnimationJavaLibraryLuauM/src/main/java

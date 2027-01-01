@@ -90,12 +90,22 @@
 #endif
 
 
-GDGameStaticInitializerFactory::GDGameStaticInitializerFactory() {
+GDGameStaticInitializerFactory::GDGameStaticInitializerFactory() : GDGameStaticInitializerFactory(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
-        decltype(GDGameStaticInitializerFactory::STATIC) GDGameStaticInitializerFactory::STATIC = new J2MEGDGameStaticInitializer(std::vector<ResourceInitialization*>
+        
+auto GDGameStaticInitializerFactory::javaConstruct() -> void {
+        (JavaTemps(), JavaSuper<BasicBuildGameInitializerFactory>{this});
+        }
+        
+GDGameStaticInitializerFactory::GDGameStaticInitializerFactory(JavaBlank javaBlank) : BasicBuildGameInitializerFactory(javaBlank) {
+            (void) javaBlank;
+        }
+
+        decltype(GDGameStaticInitializerFactory::STATIC) GDGameStaticInitializerFactory::STATIC = (JavaTemps(), JavaNew<J2MEGDGameStaticInitializer>(JavaTemps().keep((JavaArray<ResourceInitialization*>
                                                 {
-                                                    new GDGameJ2MEEarlyResourceInitialization(),new GDGameResourceInitialization(),new GDGameJ2MEAnimationInterfaceFactoryEarlyResourceInitialization(),new GDGameJ2MEAnimationInterfaceFactoryResourceInitialization()
-                                                }, 15);
+                                                    JavaTemps().keep(JavaNew<GDGameJ2MEEarlyResourceInitialization>().get()),JavaTemps().keep(JavaNew<GDGameResourceInitialization>().get()),JavaTemps().keep(JavaNew<GDGameJ2MEAnimationInterfaceFactoryEarlyResourceInitialization>().get()),JavaTemps().keep(JavaNew<GDGameJ2MEAnimationInterfaceFactoryResourceInitialization>().get())
+                                                })), 15).get());
 
     auto GDGameStaticInitializerFactory::getInstance() -> GameInitializationInterface*{
 

@@ -39,6 +39,7 @@ struct GDDestroyableSimpleBehavior {
     DestroyableSimpleBehavior base;
     LogUtil* logUtil;
 };
+extern const JavaRefs GDDestroyableSimpleBehavior_refs;
 
 
 GDDestroyableSimpleBehavior* GDDestroyableSimpleBehavior_new(CollidableCompositeLayer* ownerLayer);

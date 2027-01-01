@@ -36,10 +36,13 @@ typedef struct TouchButtonAndroidResources TouchButtonAndroidResources;
 struct TouchButtonAndroidResources {
     Init base;
 };
+extern const JavaRefs TouchButtonAndroidResources_refs;
 
 
 TouchButtonAndroidResources* TouchButtonAndroidResources_new(void);
 void TouchButtonAndroidResources_init(TouchButtonAndroidResources* this);
+#define TouchButtonAndroidResources_new0 TouchButtonAndroidResources_new
+#define TouchButtonAndroidResources_init0 TouchButtonAndroidResources_init
 
 void TouchButtonAndroidResources_initMethod(TouchButtonAndroidResources* this);
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.

@@ -20,6 +20,7 @@ static import org_allbinary_animation_Animation;
 static import org_allbinary_animation_AnimationInterfaceFactoryInterface;
 static import org_allbinary_animation_IndexedAnimation;
 static import org_allbinary_animation_compound_SimultaneousCompoundIndexedAnimation;
+static import org_allbinary_game_layout_GDConfig;
 static import org_allbinary_game_layout_GDObject;
 static import org_allbinary_graphics_GPoint;
 static import org_allbinary_graphics_PointFactory;
@@ -34,6 +35,7 @@ class GDSoftJoystickAnimationBehavior : org_allbinary_game_layer_GDAnimationBeha
     alias AnimationInterfaceFactoryInterface = org_allbinary_animation_AnimationInterfaceFactoryInterface.AnimationInterfaceFactoryInterface;
     alias IndexedAnimation = org_allbinary_animation_IndexedAnimation.IndexedAnimation;
     alias SimultaneousCompoundIndexedAnimation = org_allbinary_animation_compound_SimultaneousCompoundIndexedAnimation.SimultaneousCompoundIndexedAnimation;
+    alias GDConfig = org_allbinary_game_layout_GDConfig.GDConfig;
     alias GDObject = org_allbinary_game_layout_GDObject.GDObject;
     alias GPoint = org_allbinary_graphics_GPoint.GPoint;
     alias PointFactory = org_allbinary_graphics_PointFactory.PointFactory;
@@ -41,9 +43,9 @@ class GDSoftJoystickAnimationBehavior : org_allbinary_game_layer_GDAnimationBeha
     alias GDAnimationBehaviorBase = org_allbinary_game_layer_GDAnimationBehaviorBase.GDAnimationBehaviorBase;
     alias SoftJoystickInterface = org_allbinary_game_layer_SoftJoystickInterface.SoftJoystickInterface;
     alias GDGameLayer = org_allbinary_game_layer_GDGameLayer.GDGameLayer;
-    private TouchMotionGestureFactory touchMotionGestureFactory;
-    private int initialX;
-    private int initialY;
+    private TouchMotionGestureFactory touchMotionGestureFactory; alias touchMotionGestureFactory_jfield = touchMotionGestureFactory;
+    private int initialX; alias initialX_jfield = initialX;
+    private int initialY; alias initialY_jfield = initialY;
 
 // Java field initializers and instance initializer blocks run after the super constructor
 private void jfields_GDSoftJoystickAnimationBehavior()
@@ -64,6 +66,10 @@ this()
         IndexedAnimation[] indexedAnimationArray = super.init_(gdObject, animationInterfaceFactoryInterfaceArray);
         SimultaneousCompoundIndexedAnimation simultaneousCompoundIndexedAnimation = jcast!(SimultaneousCompoundIndexedAnimation)(indexedAnimationArray[0]);
         Animation animation = simultaneousCompoundIndexedAnimation.getAnimationInterfaceArray()[1];
+        if (GDConfig.getInstance().isFingerControls()) {
+            animation.setDx(gdObject.width_jfield >> 2);
+            animation.setDy(gdObject.height_jfield >> 2);
+        }
         this.initialX = animation.getDx();
         this.initialY = animation.getDy();
         return indexedAnimationArray;

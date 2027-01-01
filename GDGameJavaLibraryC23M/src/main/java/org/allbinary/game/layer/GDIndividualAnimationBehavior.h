@@ -33,6 +33,7 @@ typedef struct CommonStrings CommonStrings;
 #pragma push_macro("C23_STRUCT_ONLY")
 #undef C23_STRUCT_ONLY
 #define C23_STRUCT_ONLY 1
+#include "java/lang/Long.h"
 #include "org/allbinary/game/layer/GDAnimationBehaviorBase.h"
 #pragma pop_macro("C23_STRUCT_ONLY")
 
@@ -40,16 +41,27 @@ typedef struct GDIndividualAnimationBehavior GDIndividualAnimationBehavior;
 struct GDIndividualAnimationBehavior {
     GDAnimationBehaviorBase base;
 };
+extern const JavaRefs GDIndividualAnimationBehavior_refs;
 
 
 GDIndividualAnimationBehavior* GDIndividualAnimationBehavior_new(void);
 void GDIndividualAnimationBehavior_init(GDIndividualAnimationBehavior* this);
+#define GDIndividualAnimationBehavior_new0 GDIndividualAnimationBehavior_new
+#define GDIndividualAnimationBehavior_init0 GDIndividualAnimationBehavior_init
 
 GDIndividualAnimationBehavior* GDIndividualAnimationBehavior_getInstance(void);
+
+bool GDIndividualAnimationBehavior_hasAnimationEnded(IndexedAnimation* current);
 
 void GDIndividualAnimationBehavior_animate(GDIndividualAnimationBehavior* this, GDObject* gdObject, IndexedAnimation** initIndexedAnimationInterfaceArray, int64_t timeDelta);
 #ifndef GDIndividualAnimationBehavior_setAnimationArray
 #define GDIndividualAnimationBehavior_setAnimationArray GDAnimationBehaviorBase_setAnimationArray
+#endif
+#ifndef GDIndividualAnimationBehavior_hasFocus
+#define GDIndividualAnimationBehavior_hasFocus GDAnimationBehaviorBase_hasFocus
+#endif
+#ifndef GDIndividualAnimationBehavior_setFocus
+#define GDIndividualAnimationBehavior_setFocus GDAnimationBehaviorBase_setFocus
 #endif
 #ifndef GDIndividualAnimationBehavior_add
 #define GDIndividualAnimationBehavior_add GDAnimationBehaviorBase_add
@@ -74,6 +86,7 @@ void GDIndividualAnimationBehavior_register(void);
 #ifndef ORG_ALLBINARY_GAME_LAYER_GDINDIVIDUALANIMATIONBEHAVIOR_H_AFTER_STRUCT
 #define ORG_ALLBINARY_GAME_LAYER_GDINDIVIDUALANIMATIONBEHAVIOR_H_AFTER_STRUCT
 
+#include "java/lang/Long.h"
 #include "org/allbinary/game/layer/GDAnimationBehaviorBase.h"
 
 

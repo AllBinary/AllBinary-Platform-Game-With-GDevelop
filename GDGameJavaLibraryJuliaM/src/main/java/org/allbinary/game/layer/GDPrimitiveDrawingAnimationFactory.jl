@@ -21,32 +21,95 @@
 # java-interfaces GDPrimitiveDrawingAnimationFactory AnimationInterfaceFactoryInterface ProceduralAnimationInterfaceFactoryInterface
 
 mutable struct GDPrimitiveDrawingAnimationFactory <: JObject
-    GDPrimitiveDrawingAnimationFactory() = new()
+    clearBetweenFrames_pGDPrimitiveDrawingAnimationFactory::Bool
+    absolute_pGDPrimitiveDrawingAnimationFactory::Bool
+    filled_pGDPrimitiveDrawingAnimationFactory::Bool
+    outlineSize_pGDPrimitiveDrawingAnimationFactory::Int32
+    outlineColor_pGDPrimitiveDrawingAnimationFactory::Int32
+    fillColor_pGDPrimitiveDrawingAnimationFactory::Int32
+    GDPrimitiveDrawingAnimationFactory() = new(false, false, false, Int32(0), Int32(0), Int32(0))
 end
 
 
 function initFieldsGDPrimitiveDrawingAnimationFactory(this::GDPrimitiveDrawingAnimationFactory)
+    
+    
+    
+    
+    
+    
     nothing
 end
 
+
 function initGDPrimitiveDrawingAnimationFactory(this::GDPrimitiveDrawingAnimationFactory)
-    initFieldsGDPrimitiveDrawingAnimationFactory(this)
+        jInitBase(:GDPrimitiveDrawingAnimationFactory, this, false, true, (1 % Int32), (0 % Int32), (0xffffff % Int32))
+        nothing
 end
 
 function newGDPrimitiveDrawingAnimationFactory()
+    initializeJavaClass(GDPrimitiveDrawingAnimationFactory)
     this = GDPrimitiveDrawingAnimationFactory()
     initGDPrimitiveDrawingAnimationFactory(this)
     this
 end
 
 
+function initGDPrimitiveDrawingAnimationFactory(this::GDPrimitiveDrawingAnimationFactory, absolute, filled, outlineSize, outlineColor, fillColor)
+        outlineSize = jAs(Int32, outlineSize)
+        outlineColor = jAs(Int32, outlineColor)
+        fillColor = jAs(Int32, fillColor)
+        jInitBase(:GDPrimitiveDrawingAnimationFactory, this, absolute, filled, outlineSize, outlineColor, fillColor, true)
+        nothing
+end
+
+function newGDPrimitiveDrawingAnimationFactory(absolute, filled, outlineSize, outlineColor, fillColor)
+    initializeJavaClass(GDPrimitiveDrawingAnimationFactory)
+    this = GDPrimitiveDrawingAnimationFactory()
+    initGDPrimitiveDrawingAnimationFactory(this, absolute, filled, outlineSize, outlineColor, fillColor)
+    this
+end
+
+
+function initGDPrimitiveDrawingAnimationFactory(this::GDPrimitiveDrawingAnimationFactory, absolute, filled, outlineSize, outlineColor, fillColor, clearBetweenFrames)
+        outlineSize = jAs(Int32, outlineSize)
+        initFieldsGDPrimitiveDrawingAnimationFactory(this)
+        this.clearBetweenFrames_pGDPrimitiveDrawingAnimationFactory = clearBetweenFrames
+        this.absolute_pGDPrimitiveDrawingAnimationFactory = absolute
+        this.filled_pGDPrimitiveDrawingAnimationFactory = filled
+        this.outlineSize_pGDPrimitiveDrawingAnimationFactory = Base.max((0 % Int32), outlineSize)
+        this.outlineColor_pGDPrimitiveDrawingAnimationFactory = outlineColor
+        this.fillColor_pGDPrimitiveDrawingAnimationFactory = fillColor
+        nothing
+end
+
+function newGDPrimitiveDrawingAnimationFactory(absolute, filled, outlineSize, outlineColor, fillColor, clearBetweenFrames)
+    initializeJavaClass(GDPrimitiveDrawingAnimationFactory)
+    this = GDPrimitiveDrawingAnimationFactory()
+    initGDPrimitiveDrawingAnimationFactory(this, absolute, filled, outlineSize, outlineColor, fillColor, clearBetweenFrames)
+    this
+end
+
+
+function drawing(this::GDPrimitiveDrawingAnimationFactory)
+        local drawing = AllBinary.newGDPrimitiveDrawing()
+        drawing.clearBetweenFrames = this.clearBetweenFrames_pGDPrimitiveDrawingAnimationFactory
+        drawing.absolute = this.absolute_pGDPrimitiveDrawingAnimationFactory
+        drawing.filled = this.filled_pGDPrimitiveDrawingAnimationFactory
+        drawing.outlineSize = this.outlineSize_pGDPrimitiveDrawingAnimationFactory
+        AllBinary.color(drawing, false, this.outlineColor_pGDPrimitiveDrawingAnimationFactory)
+        AllBinary.color(drawing, true, this.fillColor_pGDPrimitiveDrawingAnimationFactory)
+        return drawing
+end
+
+
 function getInstance(this::GDPrimitiveDrawingAnimationFactory, instanceId)
-        return AllBinary.newGDPrimitiveDrawing()
+        return AllBinary.drawing(this)
 end
 
 
 function getInstanceAnimation(this::GDPrimitiveDrawingAnimationFactory, animationInterface::jOverloadType(:Animation))
-        return AllBinary.newGDPrimitiveDrawing()
+        return AllBinary.drawing(this)
 end
 
 

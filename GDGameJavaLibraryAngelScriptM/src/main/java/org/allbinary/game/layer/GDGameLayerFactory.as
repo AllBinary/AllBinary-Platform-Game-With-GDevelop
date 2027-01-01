@@ -69,9 +69,9 @@ class GDGameLayerFactory : JObjectBase
             string animationName = (int(this.animationInterfaceFactoryInterfaceArray.length()) > 0 ? this.animationInterfaceFactoryInterfaceArray[0].toString() : "empty");
             this.logUtil.put(StringMaker().jinit_StringMaker().append(name).append(" GDObject name: ").append(gdObject.name).append(" animationInterfaceFactoryInterfaceArray size: ").appendint(int(this.animationInterfaceFactoryInterfaceArray.length())).append(" animationInterfaceFactoryInterfaceArray[0]: ").append(animationName).toString(), this, "create", Exception().jinit_Exception());
         }
-        Rectangle@ rectangle = Rectangle().jinit_Rectangle(PointFactory::getInstance().ZERO_ZERO, int((this.layerInfo.getWidth() * scaleX)), int((this.layerInfo.getHeight() * scaleY)));
+        Rectangle@ rectangle = Rectangle().jinit_Rectangle(PointFactory::getInstance().ZERO_ZERO, int(jdoubleToInt((float(this.layerInfo.getWidth()) * scaleX))), int(jdoubleToInt((float(this.layerInfo.getHeight()) * scaleY))));
         gdObject.updateScale(scaleX, scaleY);
-        GDGameLayer@ gameLayer = GDGameLayer().jinit_GDGameLayer(NullAnimationFactory::getFactoryInstance().getInstance(0), this.gameLayerList, this.gameLayerDestroyedList, this.behaviorList, VelocityProperties().jinit_VelocityProperties(9600, 9600), RemoteInfo::REMOTE_INFO, this.groupInterface, name, this.animationInterfaceFactoryInterfaceArray, this.proceduralAnimationInterfaceFactoryInterfaceArray, rectangle, this.rectangleArrayOfArrays, ViewPosition::getInstanceD(), gdObject, this.animationBehaviorFactory.create(), this.resetAnimationBehavior);
+        auto jo1 = VelocityProperties().jinit_VelocityProperties(9600, 9600); auto jo2 = this.groupInterface; auto jo3 = ViewPosition::getInstanceD(); GDGameLayer@ gameLayer = GDGameLayer().jinit_GDGameLayer(NullAnimationFactory::getFactoryInstance().getInstance(0), this.gameLayerList, this.gameLayerDestroyedList, this.behaviorList, jo1, RemoteInfo::REMOTE_INFO, jo2, name, this.animationInterfaceFactoryInterfaceArray, this.proceduralAnimationInterfaceFactoryInterfaceArray, rectangle, this.rectangleArrayOfArrays, jo3, gdObject, this.animationBehaviorFactory.create(), this.resetAnimationBehavior);
         return gameLayer;
     }
 }

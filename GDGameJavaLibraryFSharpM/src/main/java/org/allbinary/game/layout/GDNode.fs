@@ -22,6 +22,7 @@ type GDNode =
     [<DefaultValue(false)>] val mutable commonStrings : CommonStrings
     [<DefaultValue(false)>] val mutable nodeStatsFactory : BaseGDNodeStats
     [<DefaultValue(false)>] val mutable currentRunnable : Runnable
+    [<DefaultValue(false)>] val mutable matchedForElse : bool
     [<DefaultValue(false)>] val mutable name : int
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =

@@ -51,11 +51,13 @@ package allbinary
 
 // jclass GDGeographicMap extends RaceTrackGeographicMap
 // jfield GDGeographicMap map animationTileIndexArray startTimeFrameArray currentFrameArray animationArray
+// jref GDGeographicMap map animationTileIndexArray startTimeFrameArray currentFrameArray animationArray
 GDGeographicMap__sinit: i64 = 0;
 GDGeographicMap__clinit :: proc() -> i64 {
-    if GDGeographicMap__sinit != 0 { return 0; }
+    if GDGeographicMap__sinit != 0 { return jr_classInitAgain(GDGeographicMap__sinit, "org.allbinary.game.map.GDGeographicMap"); }
     GDGeographicMap__sinit = 1;
     RaceTrackGeographicMap__clinit();
+    if jexc != 0 { GDGeographicMap__sinit = 2; }
     return 0;
 }
 GDGeographicMap__initFields :: proc(this: i64) -> i64 {
@@ -72,206 +74,265 @@ GDGeographicMap__init_10 :: proc(this: i64, p_tiledLayerFactoryInterface: i64, p
     l_backgroundColor: i64 = p_backgroundColor;
     l_debugColor: i64 = p_debugColor;
     l_customMapGeneratorBaseFactory: i64 = p_customMapGeneratorBaseFactory;
-        RaceTrackGeographicMap__init_7(this, RaceTrackInfo__new_8(jm_getAt_1(SmallIntegerSingletonFactory__s_getInstance_0(), jm_getId_0(l_tileLayer)), jm_toString_0(jm_getAt_1(SmallIntegerSingletonFactory__s_getInstance_0(), jm_getId_0(l_tileLayer))), RaceTrackFrictionProperties__new_2(0, 0), l_foregroundColor, l_backgroundColor, 0, 0, 0), RaceTrackData__new_7(jm_getAt_1(SmallIntegerSingletonFactory__s_getInstance_0(), 0), jm_getTileWidth_0(l_map), jm_getTileHeight_0(l_map), jidiv(jm_getTileWidth_0(l_map), 4), jidiv(jm_getTileHeight_0(l_map), 4), l_cellTypeIdToGeographicMapCellType, jm_getMapArray_0(l_tileLayer)), l_tiledLayerFactoryInterface, SimpleGeographicMapCellPositionFactory__new_0(), GeographicMapCellPositionBaseFactory__new_0(), l_geographicMapCellTypeFactory, l_customMapGeneratorBaseFactory);
+    jfm := jr_enter();
+    jbody: {
+        RaceTrackGeographicMap__init_7(this, (jx(RaceTrackInfo__new_8((jx(jm_getAt_1((jx(SmallIntegerSingletonFactory__s_getInstance_0()) or_break jbody), (jx(jm_getId_0(l_tileLayer)) or_break jbody))) or_break jbody), (jx(jm_toString_0((jx(jm_getAt_1((jx(SmallIntegerSingletonFactory__s_getInstance_0()) or_break jbody), (jx(jm_getId_0(l_tileLayer)) or_break jbody))) or_break jbody))) or_break jbody), (jx(RaceTrackFrictionProperties__new_2(0, 0)) or_break jbody), l_foregroundColor, l_backgroundColor, 0, 0, 0)) or_break jbody), (jx(RaceTrackData__new_7((jx(jm_getAt_1((jx(SmallIntegerSingletonFactory__s_getInstance_0()) or_break jbody), 0)) or_break jbody), (jx(jm_getTileWidth_0(l_map)) or_break jbody), (jx(jm_getTileHeight_0(l_map)) or_break jbody), jidiv((jx(jm_getTileWidth_0(l_map)) or_break jbody), 4), jidiv((jx(jm_getTileHeight_0(l_map)) or_break jbody), 4), l_cellTypeIdToGeographicMapCellType, (jx(jm_getMapArray_0(l_tileLayer)) or_break jbody))) or_break jbody), l_tiledLayerFactoryInterface, (jx(SimpleGeographicMapCellPositionFactory__new_0()) or_break jbody), (jx(GeographicMapCellPositionBaseFactory__new_0()) or_break jbody), l_geographicMapCellTypeFactory, l_customMapGeneratorBaseFactory);
         if jexc != 0 { return 0; }
         GDGeographicMap__initFields(this);
+        jr_tpop(jfm);
         GDGeographicMap__uset_map(this, l_map);
-        l_tileList: i64 = BasicArrayListD__new_0();
+        jr_tpop(jfm);
+        l_tileList: i64 = jr_own(BasicArrayListD__new_0()); defer jr_ldrop(&l_tileList);
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
         jm_createAnimationTiles_1(this, l_tileList);
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
         l_size: i64 = jm_size_0(l_tileList);
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
-        GDGeographicMap__uset_animationTileIndexArray(this, jr_newArray(l_size));
-        if jexc != 0 { return 0; }
-        GDGeographicMap__uset_startTimeFrameArray(this, jr_newArray(l_size));
-        if jexc != 0 { return 0; }
-        GDGeographicMap__uset_currentFrameArray(this, jr_newArray(l_size));
-        if jexc != 0 { return 0; }
-        GDGeographicMap__uset_animationArray(this, jr_newArray(l_size));
-        if jexc != 0 { return 0; }
+        GDGeographicMap__uset_animationTileIndexArray(this, (jx(jr_newArray(l_size)) or_break jbody));
+        jr_tpop(jfm);
+        GDGeographicMap__uset_startTimeFrameArray(this, (jx(jr_newArray(l_size)) or_break jbody));
+        jr_tpop(jfm);
+        GDGeographicMap__uset_currentFrameArray(this, (jx(jr_newArray(l_size)) or_break jbody));
+        jr_tpop(jfm);
+        GDGeographicMap__uset_animationArray(this, (jx(jr_newArrayR(l_size)) or_break jbody));
+        jr_tpop(jfm);
         jm_setAnimations_1(this, l_tileList);
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
+    }
     return 0;
 }
 GDGeographicMap__new_10 :: proc(p_tiledLayerFactoryInterface: i64, p_tileLayer: i64, p_cellTypeIdToGeographicMapCellType: i64, p_map: i64, p_tileSetImage: i64, p_geographicMapCellTypeFactory: i64, p_foregroundColor: i64, p_backgroundColor: i64, p_debugColor: i64, p_customMapGeneratorBaseFactory: i64) -> i64 {
-    GDGeographicMap__clinit();
+    if GDGeographicMap__sinit != 1 { GDGeographicMap__clinit(); if jexc != 0 { return 0; } }
     this := jnew(jcid_GDGeographicMap, jsize_GDGeographicMap);
     GDGeographicMap__init_10(this, p_tiledLayerFactoryInterface, p_tileLayer, p_cellTypeIdToGeographicMapCellType, p_map, p_tileSetImage, p_geographicMapCellTypeFactory, p_foregroundColor, p_backgroundColor, p_debugColor, p_customMapGeneratorBaseFactory);
     if jexc != 0 { return 0; }
     return this;
 }
 GDGeographicMap__m_getMap_0 :: proc(this: i64) -> i64 {
-        { return GDGeographicMap__uget_map(this); }
+    jfm := jr_enter();
+        { return jr_ret(GDGeographicMap__uget_map(this), jfm); }
     return 0;
 }
 GDGeographicMap__m_createAnimationTiles_1 :: proc(this: i64, p_tileList: i64) -> i64 {
     l_tileList: i64 = p_tileList;
-        l_tileSetList: i64 = jm_getTileSets_0(GDGeographicMap__uget_map(this));
+    jfm := jr_enter();
+    jbody: {
+        l_tileSetList: i64 = jr_own(jm_getTileSets_0(GDGeographicMap__uget_map(this))); defer jr_ldrop(&l_tileSetList);
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
         l_size: i64 = jm_size_0(l_tileSetList);
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
-        if jt(jb(l_size > 0)) {
-            l_tileSet: i64 = 0;
-            l_tile: i64 = 0;
-            l_animation: i64 = 0;
+        if jr_tv(jt(jb(l_size > 0)), jfm) {
+            l_tileSet: i64 = 0; defer jr_ldrop(&l_tileSet);
+            l_tile: i64 = 0; defer jr_ldrop(&l_tile);
+            l_animation: i64 = 0; defer jr_ldrop(&l_animation);
             l_tileCount: i64 = 0;
             if true {
-                l_index: i64 = 0;
-                jfirst_N68035 := true;
+                l_index: i64 = 0; jr_tpop(jfm);
+                jfirst_1 := true;
                 for {
-                    if !jfirst_N68035 {
-                        l_index = ji(l_index + 1);
+                    if !jfirst_1 {
+                        l_index = ji(l_index + 1); jr_tpop(jfm);
                     }
-                    jfirst_N68035 = false;
-                    if !jt(jb(l_index < l_size)) { break; }
-                l_tileSet = jm_get_1(l_tileSetList, l_index);
-                if jexc != 0 { break; }
+                    jfirst_1 = false;
+                    if !jr_tv(jt(jb(l_index < l_size)), jfm) { break; }
+                jr_lset(&l_tileSet, jm_get_1(l_tileSetList, l_index));
+                jr_tpop(jfm);
+                if jexc != 0 { return 0; }
                 l_tileCount = jm_getTilecount_0(l_tileSet);
-                if jexc != 0 { break; }
+                jr_tpop(jfm);
+                if jexc != 0 { return 0; }
                 if true {
-                    l_index2: i64 = 0;
-                    jfirst_N68132 := true;
+                    l_index2: i64 = 0; jr_tpop(jfm);
+                    jfirst_2 := true;
                     for {
-                        if !jfirst_N68132 {
-                            l_index2 = ji(l_index2 + 1);
+                        if !jfirst_2 {
+                            l_index2 = ji(l_index2 + 1); jr_tpop(jfm);
                         }
-                        jfirst_N68132 = false;
-                        if !jt(jb(l_index2 < l_tileCount)) { break; }
-                    l_tile = jm_getTile_1(l_tileSet, l_index2);
-                    if jexc != 0 { break; }
-                    l_animation = jm_getAnimation_0(l_tile);
-                    if jexc != 0 { break; }
-                    if jt(jb(l_animation != Animation__sget_NULL_ANIMATION())) {
+                        jfirst_2 = false;
+                        if !jr_tv(jt(jb(l_index2 < l_tileCount)), jfm) { break; }
+                    jr_lset(&l_tile, jm_getTile_1(l_tileSet, l_index2));
+                    jr_tpop(jfm);
+                    if jexc != 0 { return 0; }
+                    jr_lset(&l_animation, jm_getAnimation_0(l_tile));
+                    jr_tpop(jfm);
+                    if jexc != 0 { return 0; }
+                    if jr_tv(jt(jb(l_animation != (jx(Animation__sget_NULL_ANIMATION()) or_break jbody))), jfm) {
                         jm_add_1(l_tileList, l_tile);
-                        if jexc != 0 { break; }
+                        jr_tpop(jfm);
+                        if jexc != 0 { return 0; }
                     }
                     }
                 }
-                if jexc != 0 { break; }
                 }
             }
-            if jexc != 0 { return 0; }
         }
+    }
     return 0;
 }
 GDGeographicMap__m_setAnimations_1 :: proc(this: i64, p_tileList: i64) -> i64 {
     l_tileList: i64 = p_tileList;
-        l_features: i64 = Features__s_getInstance_0();
+    jfm := jr_enter();
+    jbody: {
+        l_features: i64 = jr_own(Features__s_getInstance_0()); defer jr_ldrop(&l_features);
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
-        l_openGLFeatureFactory: i64 = OpenGLFeatureFactory__s_getInstance_0();
+        l_openGLFeatureFactory: i64 = jr_own(OpenGLFeatureFactory__s_getInstance_0()); defer jr_ldrop(&l_openGLFeatureFactory);
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
-        if jt(jb(jt(jm_isFeature_1(l_features, jgetf_OPENGL_2D_AND_3D(l_openGLFeatureFactory))) || jt(jm_isFeature_1(l_features, jgetf_OPENGL_3D(l_openGLFeatureFactory))))) {
+        if jr_tv(jt(jb(jt((jx(jm_isFeature_1(l_features, (jx(jgetf_OPENGL_2D_AND_3D(l_openGLFeatureFactory)) or_break jbody))) or_break jbody)) || jt((jx(jm_isFeature_1(l_features, (jx(jgetf_OPENGL_3D(l_openGLFeatureFactory)) or_break jbody))) or_break jbody)))), jfm) {
             { return 0; }
         }
         l_size: i64 = jm_size_0(l_tileList);
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
         l_animationTileIndex: i64 = 0;
-        l_CREATING_ANIMATION_TILE: i64 = jr_str("Creating AnimationTile: ");
-        l_tile: i64 = 0;
-        l_animation: i64 = 0;
-        l_allBinaryJ2METiledLayer: i64 = jm_getAllBinaryTiledLayer_0(this);
+        l_CREATING_ANIMATION_TILE: i64 = jr_own(jr_str("Creating AnimationTile: ")); defer jr_ldrop(&l_CREATING_ANIMATION_TILE);
+        l_tile: i64 = 0; defer jr_ldrop(&l_tile);
+        l_animation: i64 = 0; defer jr_ldrop(&l_animation);
+        l_allBinaryJ2METiledLayer: i64 = jr_own(jm_getAllBinaryTiledLayer_0(this)); defer jr_ldrop(&l_allBinaryJ2METiledLayer);
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
-        l_tiledLayer: i64 = jm_getTiledLayer_0(l_allBinaryJ2METiledLayer);
+        l_tiledLayer: i64 = jr_own(jm_getTiledLayer_0(l_allBinaryJ2METiledLayer)); defer jr_ldrop(&l_tiledLayer);
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
         if true {
-            l_index: i64 = 0;
-            jfirst_N68932 := true;
+            l_index: i64 = 0; jr_tpop(jfm);
+            jfirst_3 := true;
             for {
-                if !jfirst_N68932 {
-                    l_index = ji(l_index + 1);
+                if !jfirst_3 {
+                    l_index = ji(l_index + 1); jr_tpop(jfm);
                 }
-                jfirst_N68932 = false;
-                if !jt(jb(l_index < l_size)) { break; }
-            l_tile = jm_get_1(l_tileList, l_index);
-            if jexc != 0 { break; }
-            l_animationTileIndex = jm_createAnimatedTile_1(l_tiledLayer, jm_getId_0(l_tile));
-            if jexc != 0 { break; }
-            jm_putF_3(GDGeographicMap__uget_logUtil(this), jr_concat(l_CREATING_ANIMATION_TILE, jr_strOfLong(l_animationTileIndex)), this, jgetf_PROCESS(GDGeographicMap__uget_commonStrings(this)));
-            if jexc != 0 { break; }
-            l_animation = jm_getAnimation_0(l_tile);
-            jr_aset(GDGeographicMap__uget_animationArray(this), l_index, l_animation);
-            if jexc != 0 { break; }
+                jfirst_3 = false;
+                if !jr_tv(jt(jb(l_index < l_size)), jfm) { break; }
+            jr_lset(&l_tile, jm_get_1(l_tileList, l_index));
+            jr_tpop(jfm);
+            if jexc != 0 { return 0; }
+            l_animationTileIndex = jm_createAnimatedTile_1(l_tiledLayer, (jx(jm_getId_0(l_tile)) or_break jbody));
+            jr_tpop(jfm);
+            if jexc != 0 { return 0; }
+            jm_putF_3(GDGeographicMap__uget_logUtil(this), jr_concat(l_CREATING_ANIMATION_TILE, jr_strOfLong(l_animationTileIndex)), this, (jx(jgetf_PROCESS(GDGeographicMap__uget_commonStrings(this))) or_break jbody));
+            jr_tpop(jfm);
+            if jexc != 0 { return 0; }
+            jr_aset(GDGeographicMap__uget_animationArray(this), l_index, jr_lset(&l_animation, (jx(jm_getAnimation_0(l_tile)) or_break jbody)));
+            jr_tpop(jfm);
+            if jexc != 0 { return 0; }
             jr_aset(GDGeographicMap__uget_animationTileIndexArray(this), l_index, l_animationTileIndex);
-            if jexc != 0 { break; }
-            jm_updateCells_3(l_allBinaryJ2METiledLayer, jm_getMapArray_0((jm_getLayer_1(GDGeographicMap__uget_map(this), 0))), jm_getTileid_0((jm_get_1(jm_getFrame_0(l_animation), 0))), l_animationTileIndex);
-            if jexc != 0 { break; }
+            jr_tpop(jfm);
+            if jexc != 0 { return 0; }
+            jm_updateCells_3(l_allBinaryJ2METiledLayer, (jx(jm_getMapArray_0(((jx(jm_getLayer_1(GDGeographicMap__uget_map(this), 0)) or_break jbody)))) or_break jbody), (jx(jm_getTileid_0(((jx(jm_get_1((jx(jm_getFrame_0(l_animation)) or_break jbody), 0)) or_break jbody)))) or_break jbody), l_animationTileIndex);
+            jr_tpop(jfm);
+            if jexc != 0 { return 0; }
             }
         }
-        if jexc != 0 { return 0; }
+    }
     return 0;
 }
 GDGeographicMap__m_update_0 :: proc(this: i64) -> i64 {
-        l_features: i64 = Features__s_getInstance_0();
+    jfm := jr_enter();
+    jbody: {
+        l_features: i64 = jr_own(Features__s_getInstance_0()); defer jr_ldrop(&l_features);
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
-        l_openGLFeatureFactory: i64 = OpenGLFeatureFactory__s_getInstance_0();
+        l_openGLFeatureFactory: i64 = jr_own(OpenGLFeatureFactory__s_getInstance_0()); defer jr_ldrop(&l_openGLFeatureFactory);
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
-        if jt(jb(jt(jm_isFeature_1(l_features, jgetf_OPENGL_2D_AND_3D(l_openGLFeatureFactory))) || jt(jm_isFeature_1(l_features, jgetf_OPENGL_3D(l_openGLFeatureFactory))))) {
+        if jr_tv(jt(jb(jt((jx(jm_isFeature_1(l_features, (jx(jgetf_OPENGL_2D_AND_3D(l_openGLFeatureFactory)) or_break jbody))) or_break jbody)) || jt((jx(jm_isFeature_1(l_features, (jx(jgetf_OPENGL_3D(l_openGLFeatureFactory)) or_break jbody))) or_break jbody)))), jfm) {
             { return 0; }
         }
         l_startTime: i64 = jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0());
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
         l_size: i64 = jr_alen(GDGeographicMap__uget_animationArray(this));
-        l_animation: i64 = 0;
-        l_frame: i64 = 0;
-        l_tiledLayer: i64 = jm_getTiledLayer_0((jm_getAllBinaryTiledLayer_0(this)));
+        jr_tpop(jfm);
+        if jexc != 0 { return 0; }
+        l_animation: i64 = 0; defer jr_ldrop(&l_animation);
+        l_frame: i64 = 0; defer jr_ldrop(&l_frame);
+        l_tiledLayer: i64 = jr_own(jm_getTiledLayer_0(((jx(jm_getAllBinaryTiledLayer_0(this)) or_break jbody)))); defer jr_ldrop(&l_tiledLayer);
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
         if true {
-            l_index: i64 = 0;
-            jfirst_N69887 := true;
+            l_index: i64 = 0; jr_tpop(jfm);
+            jfirst_4 := true;
             for {
-                if !jfirst_N69887 {
-                    l_index = ji(l_index + 1);
+                if !jfirst_4 {
+                    l_index = ji(l_index + 1); jr_tpop(jfm);
                 }
-                jfirst_N69887 = false;
-                if !jt(jb(l_index < l_size)) { break; }
-            l_animation = jr_aget(GDGeographicMap__uget_animationArray(this), l_index);
-            if jexc != 0 { break; }
-            l_frame = jm_get_1(jm_getFrame_0(l_animation), jr_aget(GDGeographicMap__uget_currentFrameArray(this), l_index));
-            if jexc != 0 { break; }
-            if jt(jb(jlsub(l_startTime, jr_aget(GDGeographicMap__uget_startTimeFrameArray(this), l_index)) > jm_getDuration_0(l_frame))) {
+                jfirst_4 = false;
+                if !jr_tv(jt(jb(l_index < l_size)), jfm) { break; }
+            jr_lset(&l_animation, jr_aget(GDGeographicMap__uget_animationArray(this), l_index));
+            jr_tpop(jfm);
+            if jexc != 0 { return 0; }
+            jr_lset(&l_frame, jm_get_1(jm_getFrame_0(l_animation), (jx(jr_aget(GDGeographicMap__uget_currentFrameArray(this), l_index)) or_break jbody)));
+            jr_tpop(jfm);
+            if jexc != 0 { return 0; }
+            if jr_tv(jt(jb(jlsub(l_startTime, (jx(jr_aget(GDGeographicMap__uget_startTimeFrameArray(this), l_index)) or_break jbody)) > (jx(jm_getDuration_0(l_frame)) or_break jbody))), jfm) {
                 jr_aset(GDGeographicMap__uget_startTimeFrameArray(this), l_index, l_startTime);
-                if jexc != 0 { break; }
-                jm_setAnimatedTile_2(l_tiledLayer, jr_aget(GDGeographicMap__uget_animationTileIndexArray(this), l_index), jm_getTileid_0(l_frame));
-                if jexc != 0 { break; }
-                if jt(jb(ji(jr_aget(GDGeographicMap__uget_currentFrameArray(this), l_index) + 1) < jm_size_0(jm_getFrame_0(l_animation)))) {
+                jr_tpop(jfm);
+                if jexc != 0 { return 0; }
+                jm_setAnimatedTile_2(l_tiledLayer, (jx(jr_aget(GDGeographicMap__uget_animationTileIndexArray(this), l_index)) or_break jbody), (jx(jm_getTileid_0(l_frame)) or_break jbody));
+                jr_tpop(jfm);
+                if jexc != 0 { return 0; }
+                if jr_tv(jt(jb(ji((jx(jr_aget(GDGeographicMap__uget_currentFrameArray(this), l_index)) or_break jbody) + 1) < (jx(jm_size_0((jx(jm_getFrame_0(l_animation)) or_break jbody))) or_break jbody))), jfm) {
                     jr_aset(GDGeographicMap__uget_currentFrameArray(this), l_index, ji(jr_aget(GDGeographicMap__uget_currentFrameArray(this), l_index) + 1));
-                    if jexc != 0 { break; }
+                    jr_tpop(jfm);
+                    if jexc != 0 { return 0; }
                 } else {
                     jr_aset(GDGeographicMap__uget_currentFrameArray(this), l_index, 0);
-                    if jexc != 0 { break; }
+                    jr_tpop(jfm);
+                    if jexc != 0 { return 0; }
                 }
             }
             }
         }
-        if jexc != 0 { return 0; }
+    }
     return 0;
 }
 GDGeographicMap__m_reset_0 :: proc(this: i64) -> i64 {
-        l_allBinaryTiledLayer: i64 = jm_getAllBinaryTiledLayer_0(this);
+    jfm := jr_enter();
+    jbody: {
+        l_allBinaryTiledLayer: i64 = jr_own(jm_getAllBinaryTiledLayer_0(this)); defer jr_ldrop(&l_allBinaryTiledLayer);
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
-        l_lastHeight: i64 = jm_getLastHeight_0(GameTickDisplayInfoSingleton__s_getInstance_0());
+        l_lastHeight: i64 = jm_getLastHeight_0((jx(GameTickDisplayInfoSingleton__s_getInstance_0()) or_break jbody));
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
         l_y: i64 = ji(ji(0 - l_lastHeight) + jm_getHeight_0(l_allBinaryTiledLayer));
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
-        jm_setPosition_3(l_allBinaryTiledLayer, 0, ji(0 - l_y), jm_getZP_0(l_allBinaryTiledLayer));
+        jm_setPosition_3(l_allBinaryTiledLayer, 0, ji(0 - l_y), (jx(jm_getZP_0(l_allBinaryTiledLayer)) or_break jbody));
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
+    }
     return 0;
 }
 GDGeographicMap__m_getCellPositionAtXY_2 :: proc(this: i64, p_x: i64, p_y: i64) -> i64 {
     l_x: i64 = p_x;
     l_y: i64 = p_y;
-        l_allBinaryTiledLayer: i64 = jm_getAllBinaryTiledLayer_0(this);
+    jfm := jr_enter();
+    jbody: {
+        l_allBinaryTiledLayer: i64 = jr_own(jm_getAllBinaryTiledLayer_0(this)); defer jr_ldrop(&l_allBinaryTiledLayer);
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
-        { return RaceTrackGeographicMap__m_getCellPositionAtXY_2(this, ji(l_x + jm_getXP_0(l_allBinaryTiledLayer)), ji(l_y + jm_getYP_0(l_allBinaryTiledLayer))); }
+        { return jr_ret(RaceTrackGeographicMap__m_getCellPositionAtXY_2(this, ji(l_x + (jx(jm_getXP_0(l_allBinaryTiledLayer)) or_break jbody)), ji(l_y + (jx(jm_getYP_0(l_allBinaryTiledLayer)) or_break jbody))), jfm); }
+    }
     return 0;
 }
 GDGeographicMap__m_getCellPositionAtXYNoThrow_2 :: proc(this: i64, p_x: i64, p_y: i64) -> i64 {
     l_x: i64 = p_x;
     l_y: i64 = p_y;
-        l_allBinaryTiledLayer: i64 = jm_getAllBinaryTiledLayer_0(this);
+    jfm := jr_enter();
+    jbody: {
+        l_allBinaryTiledLayer: i64 = jr_own(jm_getAllBinaryTiledLayer_0(this)); defer jr_ldrop(&l_allBinaryTiledLayer);
+        jr_tpop(jfm);
         if jexc != 0 { return 0; }
-        { return RaceTrackGeographicMap__m_getCellPositionAtXYNoThrow_2(this, ji(l_x + jm_getXP_0(l_allBinaryTiledLayer)), ji(l_y + jm_getYP_0(l_allBinaryTiledLayer))); }
+        { return jr_ret(RaceTrackGeographicMap__m_getCellPositionAtXYNoThrow_2(this, ji(l_x + (jx(jm_getXP_0(l_allBinaryTiledLayer)) or_break jbody)), ji(l_y + (jx(jm_getYP_0(l_allBinaryTiledLayer)) or_break jbody))), jfm); }
+    }
     return 0;
 }
 

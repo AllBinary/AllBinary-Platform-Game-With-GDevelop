@@ -44,12 +44,12 @@ class AppShaderResources {
     
 
     String getVertexShader(int shaderIndex) {
-        return this.VERTEX_ARRAY[shaderIndex]!;
+        return (this.VERTEX_ARRAY[shaderIndex] as dynamic);
     }
     
 
     String getFragmentShader(int shaderIndex) {
-        return this.FRAGMENT_ARRAY[shaderIndex]!;
+        return (this.FRAGMENT_ARRAY[shaderIndex] as dynamic);
     }
 }
 

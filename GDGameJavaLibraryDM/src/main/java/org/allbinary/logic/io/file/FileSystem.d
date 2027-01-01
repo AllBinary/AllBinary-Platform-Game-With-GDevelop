@@ -16,6 +16,7 @@
 module org_allbinary_logic_io_file_FileSystem;
 
 import jall;
+static import org_allbinary_game_layout_GDScreenshot;
 static import org_allbinary_logic_communication_log_LogUtil;
 static import org_allbinary_logic_io_path_AbPathData;
 static import org_allbinary_logic_string_StringMaker;
@@ -28,6 +29,7 @@ static import org_allbinary_logic_io_file_FilePathData;
 
 class FileSystem : JObjectBase
 {
+    alias GDScreenshot = org_allbinary_game_layout_GDScreenshot.GDScreenshot;
     alias LogUtil = org_allbinary_logic_communication_log_LogUtil.LogUtil;
     alias AbPathData = org_allbinary_logic_io_path_AbPathData.AbPathData;
     alias StringMaker = org_allbinary_logic_string_StringMaker.StringMaker;
@@ -70,10 +72,10 @@ class FileSystem : JObjectBase
         string path = FileSystem.FixPath(currentDirPath);
         string[] realFilePathAsStringArray = AbFileSystem.getInstance().getFilesAsStringArrayForPath(path);
         if (realFilePathAsStringArray is null) {
-            return new string[](PAGE_SIZE);
+            return jnewArray!(string[])(PAGE_SIZE);
         }
-        int totalPages = (cast(int) realFilePathAsStringArray.length / PAGE_SIZE) + 1;
-        fileList = new string[](totalPages * PAGE_SIZE);
+        int totalPages = (jdiv(cast(int) realFilePathAsStringArray.length, PAGE_SIZE)) + 1;
+        fileList = jnewArray!(string[])(totalPages * PAGE_SIZE);
         int size = cast(int) realFilePathAsStringArray.length;
         logUtil.putF(jstr(new StringMaker().append("FileSystem::ReadDirectory - total files: ").appendint(size)), jbox(currentDirPath), commonStrings.PROCESS);
         int remainingPageSize = cast(int) fileList.length - cast(int) realFilePathAsStringArray.length;
@@ -90,9 +92,15 @@ class FileSystem : JObjectBase
     static string FixPath(string path)
     {
         if (jstring_endsWith(path, CommonSeps.getInstance().COLON)) {
-            return path ~ jstr(FilePathData.getInstance().SEPARATORCHAR);
+            return jstr(path) ~ jstr(FilePathData.getInstance().SEPARATORCHAR);
         }
         return path;
+    }
+    
+
+    static string DesktopPath()
+    {
+        return GDScreenshot.getInstance().desktopPath();
     }
     
 

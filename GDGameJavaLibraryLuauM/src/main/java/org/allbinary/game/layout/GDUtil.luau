@@ -28,6 +28,10 @@ local Long = JR.java_lazy("java.lang.Long")
 local Float = JR.java_lazy("java.lang.Float")
 local Math = JR.java_lazy("java.lang.Math")
 local System = JR.java_lazy("java.lang.System")
+local Date = java_lazy("java.util.Date")
+local GDSceneGlobals = java_lazy("org.allbinary.game.canvas.GDSceneGlobals")
+local BasicColor = java_lazy("org.allbinary.graphics.color.BasicColor")
+local BasicColorFactory = java_lazy("org.allbinary.graphics.color.BasicColorFactory")
 local GameGlobalsFactory = java_lazy("org.allbinary.canvas.GameGlobalsFactory")
 local GDStructure = java_lazy("org.allbinary.game.configuration.persistance.GDStructure")
 local MyRandomFactory = java_lazy("org.allbinary.game.rand.MyRandomFactory")
@@ -109,6 +113,8 @@ local function java_int(value)
     return math.tointeger(math.floor(value))
 end
 
+local luau_idiv, luau_ldiv, luau_irem, luau_imul = JR.idiv, JR.ldiv, JR.irem, JR.imul
+
 -- class table GDUtil is declared before the requires
 GDUtil.__index = GDUtil
 GDUtil.className = "GDUtil"
@@ -121,6 +127,11 @@ function GDUtil:_init_fields()
     self.gameGlobalsFactory_pGDUtil = GameGlobalsFactory.getInstance()
     self.gameTickDisplayInfoSingleton_pGDUtil = GameTickDisplayInfoSingleton.getInstance()
     self.globalsGameTickTimeDelayHelper = GameTickTimeDelayHelper.new(require("java.lang.System").currentTimeMillis())
+    if self.adaptResolution_pGDUtil == nil then self.adaptResolution_pGDUtil = false end
+    self.resizeMode_pGDUtil = ""
+    if self.resolutionWidth_pGDUtil == nil then self.resolutionWidth_pGDUtil = 0 end
+    if self.resolutionHeight_pGDUtil == nil then self.resolutionHeight_pGDUtil = 0 end
+    self.currentSceneName_pGDUtil = ""
     self.fStringMaker_pGDUtil = StringMaker.new()
 end
 
@@ -140,27 +151,290 @@ end
 
 
 function GDUtil:TimeDelta()
-        return self.globalsGameTickTimeDelayHelper.timeDelta * .001
+        return (self.globalsGameTickTimeDelayHelper.timeDelta + 0.0) * .001
 end
 
 
-function GDUtil:SceneWindowWidth()
+function GDUtil:setAdaptResolution(enabled, projectWidth, projectHeight)
+        if enabled and self.resolutionWidth_pGDUtil == 0 then
+            self:setResolution(projectWidth, projectHeight)
+        end
+        self.adaptResolution_pGDUtil = enabled
+end
+
+
+function GDUtil:setResizeMode(mode)
+        self.resizeMode_pGDUtil = mode
+end
+
+
+function GDUtil:mouseInsideCanvas()
+        local x = self:MouseX()
+        local y = self:MouseY()
+        return x >= 0 and y >= 0 and x < self:ScreenWidth() and y < self.gameTickDisplayInfoSingleton_pGDUtil:getLastHeight()
+end
+
+
+function GDUtil:setResolution(width, height)
+        if width > 0 and height > 0 then
+            self.resolutionWidth_pGDUtil = width
+            self.resolutionHeight_pGDUtil = height
+        end
+end
+
+
+function GDUtil:resetResolution()
+        self.adaptResolution_pGDUtil = false
+        self.resizeMode_pGDUtil = ""
+        self.resolutionWidth_pGDUtil = 0
+        self.resolutionHeight_pGDUtil = 0
+end
+
+
+function GDUtil:ScreenWidth()
         return self.gameTickDisplayInfoSingleton_pGDUtil:getLastWidth()
 end
 
 
-function GDUtil:SceneWindowHeight()
-        return self.gameTickDisplayInfoSingleton_pGDUtil:getLastHeight()
+function GDUtil:setCurrentSceneName(name)
+        self.currentSceneName_pGDUtil = name
 end
 
 
+function GDUtil:CurrentSceneName()
+        return self.currentSceneName_pGDUtil
+end
+
+
+function GDUtil:SceneWindowWidth()
+        local physical = self.gameTickDisplayInfoSingleton_pGDUtil:getLastWidth()
+        local other = self.gameTickDisplayInfoSingleton_pGDUtil:getLastHeight()
+        if self.adaptResolution_pGDUtil and self.resolutionHeight_pGDUtil > 0 and physical > 0 and other > 0 and ((("adaptWidth") == self.resizeMode_pGDUtil) or ((("scaleOuter") == self.resizeMode_pGDUtil) and physical * self.resolutionHeight_pGDUtil > other * self.resolutionWidth_pGDUtil)) then
+            return ((((luau_ldiv(self.resolutionHeight_pGDUtil * physical, other))) + 2147483648) % 4294967296 - 2147483648)
+        end
+        return (function() if self.resolutionWidth_pGDUtil > 0 then return self.resolutionWidth_pGDUtil else return physical end end)()
+end
+
+
+function GDUtil:getWindowHeightScale(designHeight)
+        local height = self.gameTickDisplayInfoSingleton_pGDUtil:getLastHeight()
+        return (function() if height > 0 then return ((height + 0.0)) / (designHeight + 0.0) else return 1.0 end end)()
+end
+
+
+function GDUtil:SceneWindowHeight()
+        local physical = self.gameTickDisplayInfoSingleton_pGDUtil:getLastHeight()
+        local other = self.gameTickDisplayInfoSingleton_pGDUtil:getLastWidth()
+        if self.adaptResolution_pGDUtil and self.resolutionWidth_pGDUtil > 0 and physical > 0 and other > 0 and ((("adaptHeight") == self.resizeMode_pGDUtil) or ((("scaleOuter") == self.resizeMode_pGDUtil) and physical * self.resolutionWidth_pGDUtil > other * self.resolutionHeight_pGDUtil)) then
+            return ((((luau_ldiv(self.resolutionWidth_pGDUtil * physical, other))) + 2147483648) % 4294967296 - 2147483648)
+        end
+        return (function() if self.resolutionHeight_pGDUtil > 0 then return self.resolutionHeight_pGDUtil else return physical end end)()
+end
+
+
+function GDUtil:createTint(argb)
+        return BasicColorFactory.getInstance():createInstanceA(JR.band(argb, (0xff000000 - 0x100000000)), JR.band(argb, 0xffffff))
+end
+
+
+function GDUtil:RandomInRange(a, b)
+        return (((JR.add(math.min(a, b), self:Random(((math.abs((((b - a) + 2147483648) % 4294967296 - 2147483648)) + 2147483648) % 4294967296 - 2147483648)))) + 2147483648) % 4294967296 - 2147483648)
+end
+
+
+function GDUtil:CameraBorderLeft_j0()
+        return (((self:CameraX("", 0) - luau_idiv(self:SceneWindowWidth(), 2)) + 2147483648) % 4294967296 - 2147483648)
+end
+
+
+function GDUtil:CameraBorderLeft_j1(layer)
+        return self:CameraBorderLeft(layer, 0)
+end
+
+
+function GDUtil:CameraBorderTop_j1(layer)
+        return self:CameraBorderTop(layer, 0)
+end
+
+
+function GDUtil:CameraBorderBottom_j1(layer)
+        return self:CameraBorderBottom(layer, 0)
+end
+
+
+function GDUtil:CameraZoom(layer, camera)
+        return (function() if GDSceneGlobals.hasCurrent() then return GDSceneGlobals.current().instructions:cameraZoom(layer) else return 1.0 end end)()
+end
+
+
+function GDUtil:CameraBorderLeft_j2(layer, camera)
+        return (((self:CameraX(layer, camera) - luau_idiv(self:SceneWindowWidth(), 2)) + 2147483648) % 4294967296 - 2147483648)
+end
+function GDUtil:CameraBorderLeft(...)
+    local count = select("#", ...)
+    if count == 0 then return self:CameraBorderLeft_j0(...) end
+    if count == 1 then return self:CameraBorderLeft_j1(...) end
+    if count == 2 then return self:CameraBorderLeft_j2(...) end
+    error("No method CameraBorderLeft takes " .. count .. " arguments")
+end
+GDUtil.CameraBorderLeft__jdispatcher = GDUtil.CameraBorderLeft
+
+
+function GDUtil:CameraBorderTop_j2(layer, camera)
+        return (((self:CameraY(layer, camera) - luau_idiv(self:SceneWindowHeight(), 2)) + 2147483648) % 4294967296 - 2147483648)
+end
+
+
+function GDUtil:CameraBorderRight_j2(layer, camera)
+        return (((self:CameraBorderLeft(layer, camera) + self:SceneWindowWidth()) + 2147483648) % 4294967296 - 2147483648)
+end
+
+
+function GDUtil:CameraBorderBottom_j2(layer, camera)
+        return (((self:CameraBorderTop(layer, camera) + self:SceneWindowHeight()) + 2147483648) % 4294967296 - 2147483648)
+end
+
+
+function GDUtil:CameraBorderTop_j0()
+        return (((self:CameraY("", 0) - luau_idiv(self:SceneWindowHeight(), 2)) + 2147483648) % 4294967296 - 2147483648)
+end
+function GDUtil:CameraBorderTop(...)
+    local count = select("#", ...)
+    if count == 1 then return self:CameraBorderTop_j1(...) end
+    if count == 2 then return self:CameraBorderTop_j2(...) end
+    if count == 0 then return self:CameraBorderTop_j0(...) end
+    error("No method CameraBorderTop takes " .. count .. " arguments")
+end
+GDUtil.CameraBorderTop__jdispatcher = GDUtil.CameraBorderTop
+
+
+function GDUtil:CameraBorderRight_j0()
+        return (((self:CameraBorderLeft() + self:SceneWindowWidth()) + 2147483648) % 4294967296 - 2147483648)
+end
+
+
+function GDUtil:CameraBorderRight_j1(layer)
+        local width = self:SceneWindowWidth()
+        return (((self:CameraX(layer, 0) - luau_idiv(width, 2) + width) + 2147483648) % 4294967296 - 2147483648)
+end
+function GDUtil:CameraBorderRight(...)
+    local count = select("#", ...)
+    if count == 2 then return self:CameraBorderRight_j2(...) end
+    if count == 0 then return self:CameraBorderRight_j0(...) end
+    if count == 1 then return self:CameraBorderRight_j1(...) end
+    error("No method CameraBorderRight takes " .. count .. " arguments")
+end
+GDUtil.CameraBorderRight__jdispatcher = GDUtil.CameraBorderRight
+
+
+function GDUtil:CameraBorderBottom_j0()
+        return (((self:CameraBorderTop() + self:SceneWindowHeight()) + 2147483648) % 4294967296 - 2147483648)
+end
+function GDUtil:CameraBorderBottom(...)
+    local count = select("#", ...)
+    if count == 1 then return self:CameraBorderBottom_j1(...) end
+    if count == 2 then return self:CameraBorderBottom_j2(...) end
+    if count == 0 then return self:CameraBorderBottom_j0(...) end
+    error("No method CameraBorderBottom takes " .. count .. " arguments")
+end
+GDUtil.CameraBorderBottom__jdispatcher = GDUtil.CameraBorderBottom
+
+
+function GDUtil:CursorX_j0()
+        return (((self:MouseX() + self:CameraBorderLeft()) + 2147483648) % 4294967296 - 2147483648)
+end
+
+
+function GDUtil:CursorY_j0()
+        return (((self:MouseY() + self:CameraBorderTop()) + 2147483648) % 4294967296 - 2147483648)
+end
+
+
+function GDUtil:CursorX_j2(layer, camera)
+        return (((self:MouseX() + self:CameraBorderLeft(layer, camera)) + 2147483648) % 4294967296 - 2147483648)
+end
+function GDUtil:CursorX(...)
+    local count = select("#", ...)
+    if count == 0 then return self:CursorX_j0(...) end
+    if count == 2 then return self:CursorX_j2(...) end
+    error("No method CursorX takes " .. count .. " arguments")
+end
+GDUtil.CursorX__jdispatcher = GDUtil.CursorX
+
+
+function GDUtil:CursorY_j2(layer, camera)
+        return (((self:MouseY() + self:CameraBorderTop(layer, camera)) + 2147483648) % 4294967296 - 2147483648)
+end
+function GDUtil:CursorY(...)
+    local count = select("#", ...)
+    if count == 0 then return self:CursorY_j0(...) end
+    if count == 2 then return self:CursorY_j2(...) end
+    error("No method CursorY takes " .. count .. " arguments")
+end
+GDUtil.CursorY__jdispatcher = GDUtil.CursorY
+
+
 function GDUtil:Random_j1_1(range)
-        return self.randomFactory_pGDUtil:getAbsoluteNextInt(range + 1)
+        return self.randomFactory_pGDUtil:getAbsoluteNextInt((((range + 1) + 2147483648) % 4294967296 - 2147483648))
+end
+
+
+function GDUtil:DistanceBetweenPositions(x, y, otherX, otherY)
+        local dx = otherX - x
+        local dy = otherY - y
+        return math.sqrt(dx * dx + dy * dy)
+end
+
+
+function GDUtil:lerp(start, end_, fraction)
+        return JR.toint(math.floor((start + 0.0) + ((end_ + 0.0) - (start + 0.0)) * fraction + 0.5))
+end
+
+
+function GDUtil:RandomWithStep_j3_1(min, max, step)
+        if max <= min or step <= 0.0 then
+            return min
+        end
+        local intervals = (max - min) / step
+        local choices = math.floor(JR.add(intervals, require("java.lang.Math").ulp(intervals))) + 1.0
+        return math.min(max, min + math.floor(math.random() * choices) * step)
+end
+
+
+function GDUtil:RandomWithStep_j3_2(min, max, step)
+        if max <= min then
+            return min
+        end
+        local stride = math.max(1, step)
+        local choices = luau_ldiv((max - min), stride) + 1
+        if choices <= require("java.lang.Integer").MAX_VALUE then
+            return JR.toint((JR.add(min, self:Random(((((((choices) + 2147483648) % 4294967296 - 2147483648) - 1) + 2147483648) % 4294967296 - 2147483648)) * stride)))
+        end
+        return ((((min + JR.d2l((math.random() * (choices + 0.0))) * stride)) + 2147483648) % 4294967296 - 2147483648)
+end
+function GDUtil:RandomWithStep(...)
+    local count = select("#", ...)
+    if count == 3 then return self:RandomWithStep_j3(...) end
+    error("No method RandomWithStep takes " .. count .. " arguments")
+end
+GDUtil.RandomWithStep__jdispatcher = GDUtil.RandomWithStep
+function GDUtil:RandomWithStep_j3(...)
+    local java_a1, java_a2, java_a3 = ...
+    if true and math.type(java_a1) == "integer" and math.type(java_a2) == "integer" and math.type(java_a3) == "integer" then return GDUtil.RandomWithStep_j3_2(self, ...) end
+    return GDUtil.RandomWithStep_j3_1(self, ...)
+end
+
+
+function GDUtil:RandomFloat(range)
+        if range <= 0.0 then
+            return 0.0
+        end
+        return self:Random(range)
 end
 
 
 function GDUtil:Random_j1_2(range)
-        return ((self.randomFactory_pGDUtil:getAbsoluteNextInt(java_int((range * 1000.0))) + 0.0)) / 1000.0
+        return ((self.randomFactory_pGDUtil:getAbsoluteNextInt(JR.d2i((range * 1000.0))) + 0.0)) / 1000.0
 end
 function GDUtil:Random(...)
     local count = select("#", ...)
@@ -321,8 +595,30 @@ function GDUtil:GlobalVariable_j1(...)
 end
 
 
-function GDUtil:GlobalVariableString(value)
+function GDUtil:GlobalVariableString_j1_1(value)
+        return tostring(value)
+end
+
+
+function GDUtil:GlobalVariableString_j1_2(value)
+        return tostring(value)
+end
+
+
+function GDUtil:GlobalVariableString_j1_3(value)
         return value
+end
+function GDUtil:GlobalVariableString(...)
+    local count = select("#", ...)
+    if count == 1 then return self:GlobalVariableString_j1(...) end
+    error("No method GlobalVariableString takes " .. count .. " arguments")
+end
+GDUtil.GlobalVariableString__jdispatcher = GDUtil.GlobalVariableString
+function GDUtil:GlobalVariableString_j1(...)
+    local java_a1 = ...
+    if true and math.type(java_a1) == "integer" then return GDUtil.GlobalVariableString_j1_1(self, ...) end
+    if true and math.type(java_a1) == "integer" then return GDUtil.GlobalVariableString_j1_2(self, ...) end
+    return GDUtil.GlobalVariableString_j1_3(self, ...)
 end
 
 
@@ -433,8 +729,10 @@ function GDUtil:MouseY_j0()
 end
 
 
-function GDUtil:MouseX_j2(string_, value)
-        return self.gameGlobalsFactory_pGDUtil.point:getX()
+function GDUtil:MouseX_j2(layer, camera)
+        local zoom = (function() if GDSceneGlobals.hasCurrent() then return GDSceneGlobals.current().instructions:cameraZoom(layer) else return 1.0 end end)()
+        local offset = (((self:MouseX() - luau_idiv(self:SceneWindowWidth(), 2)) + 2147483648) % 4294967296 - 2147483648)
+        return (((self:CameraX(layer, camera) + JR.toint(math.floor((offset + 0.0) / zoom + 0.5))) + 2147483648) % 4294967296 - 2147483648)
 end
 function GDUtil:MouseX(...)
     local count = select("#", ...)
@@ -445,8 +743,10 @@ end
 GDUtil.MouseX__jdispatcher = GDUtil.MouseX
 
 
-function GDUtil:MouseY_j2(string_, value)
-        return self.gameGlobalsFactory_pGDUtil.point:getY()
+function GDUtil:MouseY_j2(layer, camera)
+        local zoom = (function() if GDSceneGlobals.hasCurrent() then return GDSceneGlobals.current().instructions:cameraZoom(layer) else return 1.0 end end)()
+        local offset = (((self:MouseY() - luau_idiv(self:SceneWindowHeight(), 2)) + 2147483648) % 4294967296 - 2147483648)
+        return (((self:CameraY(layer, camera) + JR.toint(math.floor((offset + 0.0) / zoom + 0.5))) + 2147483648) % 4294967296 - 2147483648)
 end
 function GDUtil:MouseY(...)
     local count = select("#", ...)
@@ -457,23 +757,120 @@ end
 GDUtil.MouseY__jdispatcher = GDUtil.MouseY
 
 
-function GDUtil:CameraX(string_, value)
-        return 0
+function GDUtil:CameraCenterX_j0()
+        return self:CameraX("", 0)
 end
 
 
-function GDUtil:CameraY(string_, value)
-        return 0
+function GDUtil:CameraCenterY_j0()
+        return self:CameraY("", 0)
 end
 
 
-function GDUtil:CameraWidth(string_, value)
-        return self.gameTickDisplayInfoSingleton_pGDUtil:getLastWidth()
+function GDUtil:CameraCenterX_j1(layer)
+        return self:CameraX(layer, 0)
 end
+
+
+function GDUtil:CameraCenterY_j1(layer)
+        return self:CameraY(layer, 0)
+end
+
+
+function GDUtil:CameraCenterX_j2(layer, camera)
+        return self:CameraX(layer, camera)
+end
+function GDUtil:CameraCenterX(...)
+    local count = select("#", ...)
+    if count == 0 then return self:CameraCenterX_j0(...) end
+    if count == 1 then return self:CameraCenterX_j1(...) end
+    if count == 2 then return self:CameraCenterX_j2(...) end
+    error("No method CameraCenterX takes " .. count .. " arguments")
+end
+GDUtil.CameraCenterX__jdispatcher = GDUtil.CameraCenterX
+
+
+function GDUtil:CameraCenterY_j2(layer, camera)
+        return self:CameraY(layer, camera)
+end
+function GDUtil:CameraCenterY(...)
+    local count = select("#", ...)
+    if count == 0 then return self:CameraCenterY_j0(...) end
+    if count == 1 then return self:CameraCenterY_j1(...) end
+    if count == 2 then return self:CameraCenterY_j2(...) end
+    error("No method CameraCenterY takes " .. count .. " arguments")
+end
+GDUtil.CameraCenterY__jdispatcher = GDUtil.CameraCenterY
+
+
+function GDUtil:CameraX_j0()
+        return self:CameraX("", 0)
+end
+
+
+function GDUtil:CameraX_j2(layer, camera)
+        return (((JR.add(((function() if GDSceneGlobals.hasCurrent() then return GDSceneGlobals.current().instructions:cameraLeft(layer) else return 0 end end)()), luau_idiv(self:SceneWindowWidth(), 2))) + 2147483648) % 4294967296 - 2147483648)
+end
+function GDUtil:CameraX(...)
+    local count = select("#", ...)
+    if count == 0 then return self:CameraX_j0(...) end
+    if count == 2 then return self:CameraX_j2(...) end
+    error("No method CameraX takes " .. count .. " arguments")
+end
+GDUtil.CameraX__jdispatcher = GDUtil.CameraX
+
+
+function GDUtil:CameraY(layer, camera)
+        return (((JR.add(((function() if GDSceneGlobals.hasCurrent() then return GDSceneGlobals.current().instructions:cameraTop(layer) else return 0 end end)()), luau_idiv(self:SceneWindowHeight(), 2))) + 2147483648) % 4294967296 - 2147483648)
+end
+
+
+function GDUtil:CameraWidth_j0()
+        return self:CameraWidth("", 0)
+end
+
+
+function GDUtil:CameraHeight_j0()
+        return self:CameraHeight("", 0)
+end
+
+
+function GDUtil:CameraWidth_j2(layer, camera)
+        return self:SceneWindowWidth()
+end
+function GDUtil:CameraWidth(...)
+    local count = select("#", ...)
+    if count == 0 then return self:CameraWidth_j0(...) end
+    if count == 2 then return self:CameraWidth_j2(...) end
+    error("No method CameraWidth takes " .. count .. " arguments")
+end
+GDUtil.CameraWidth__jdispatcher = GDUtil.CameraWidth
+
+
+function GDUtil:CameraHeight_j2(layer, camera)
+        return self:SceneWindowHeight()
+end
+function GDUtil:CameraHeight(...)
+    local count = select("#", ...)
+    if count == 0 then return self:CameraHeight_j0(...) end
+    if count == 2 then return self:CameraHeight_j2(...) end
+    error("No method CameraHeight takes " .. count .. " arguments")
+end
+GDUtil.CameraHeight__jdispatcher = GDUtil.CameraHeight
 
 
 function GDUtil:TimerElapsedTime(timeDelayHelper)
-        return java_idiv(timeDelayHelper:getElapsed(self.globalsGameTickTimeDelayHelper.lastStartTime), 1000)
+        return luau_ldiv(timeDelayHelper:getElapsed(self.globalsGameTickTimeDelayHelper.lastStartTime), 1000)
+end
+
+
+function GDUtil:GetArgumentAsNumber(value)
+        return value
+end
+
+
+function GDUtil:trunc(value)
+        return JR.d2i(value)
 end
 
 
@@ -488,7 +885,12 @@ end
 
 
 function GDUtil:floor_j1_3(value)
-        return (math.floor(value) + 0.0)
+        return math.floor(value)
+end
+
+
+function GDUtil:floor_j1_4(value)
+        return JR.d2i(math.floor(value))
 end
 function GDUtil:floor(...)
     local count = select("#", ...)
@@ -500,12 +902,54 @@ function GDUtil:floor_j1(...)
     local java_a1 = ...
     if true and math.type(java_a1) == "integer" then return GDUtil.floor_j1_1(self, ...) end
     if true and math.type(java_a1) == "integer" then return GDUtil.floor_j1_2(self, ...) end
-    return GDUtil.floor_j1_3(self, ...)
+    if true and type(java_a1) == "number" then return GDUtil.floor_j1_3(self, ...) end
+    return GDUtil.floor_j1_4(self, ...)
 end
 
 
-function GDUtil:mod(value, mod)
-        return math.fmod(value, mod)
+function GDUtil:mod_j2_1(value, mod)
+        return (math.fmod(value, mod))
+end
+
+
+function GDUtil:mod_j2_2(value, mod)
+        return luau_irem(value, mod)
+end
+function GDUtil:mod(...)
+    local count = select("#", ...)
+    if count == 2 then return self:mod_j2(...) end
+    error("No method mod takes " .. count .. " arguments")
+end
+GDUtil.mod__jdispatcher = GDUtil.mod
+function GDUtil:mod_j2(...)
+    local java_a1, java_a2 = ...
+    if true and math.type(java_a1) == "integer" and math.type(java_a2) == "integer" then return GDUtil.mod_j2_2(self, ...) end
+    return GDUtil.mod_j2_1(self, ...)
+end
+
+
+function GDUtil:XFromAngleAndDistance(degrees, distance)
+        return distance * math.cos(math.rad(degrees))
+end
+
+
+function GDUtil:YFromAngleAndDistance(degrees, distance)
+        return distance * math.sin(math.rad(degrees))
+end
+
+
+function GDUtil:AngleDifference(first, second)
+        return require("java.lang.Math").IEEEremainder(first - second, 360.0)
+end
+
+
+function GDUtil:AngleBetweenPositions(x1, y1, x2, y2)
+        return math.deg(math.atan(y2 - y1, x2 - x1))
+end
+
+
+function GDUtil:clamp(value, minimum, maximum)
+        return math.min(maximum, math.max(minimum, value))
 end
 
 
@@ -520,6 +964,11 @@ end
 
 
 function GDUtil:round_j1_3(value)
+        return math.floor(value + 0.5)
+end
+
+
+function GDUtil:round_j1_4(value)
         return (math.floor(value + 0.5) + 0.0)
 end
 function GDUtil:round(...)
@@ -532,16 +981,22 @@ function GDUtil:round_j1(...)
     local java_a1 = ...
     if true and math.type(java_a1) == "integer" then return GDUtil.round_j1_1(self, ...) end
     if true and math.type(java_a1) == "integer" then return GDUtil.round_j1_2(self, ...) end
-    return GDUtil.round_j1_3(self, ...)
+    if true and type(java_a1) == "number" then return GDUtil.round_j1_3(self, ...) end
+    return GDUtil.round_j1_4(self, ...)
 end
 
 
 function GDUtil:abs_j1_1(value)
-        return math.abs(value)
+        return ((math.abs(value) + 2147483648) % 4294967296 - 2147483648)
 end
 
 
 function GDUtil:abs_j1_2(value)
+        return math.abs(value)
+end
+
+
+function GDUtil:abs_j1_3(value)
         return math.abs(value)
 end
 function GDUtil:abs(...)
@@ -553,12 +1008,18 @@ GDUtil.abs__jdispatcher = GDUtil.abs
 function GDUtil:abs_j1(...)
     local java_a1 = ...
     if true and math.type(java_a1) == "integer" then return GDUtil.abs_j1_1(self, ...) end
-    return GDUtil.abs_j1_2(self, ...)
+    if true and type(java_a1) == "number" then return GDUtil.abs_j1_2(self, ...) end
+    return GDUtil.abs_j1_3(self, ...)
 end
 
 
 function GDUtil:log2(value)
         return math.log((value + 0.0))
+end
+
+
+function GDUtil:sqrt(value)
+        return math.sqrt(value)
 end
 
 
@@ -572,18 +1033,50 @@ function GDUtil:cos(angle)
 end
 
 
-function GDUtil:min(min, max)
-        return math.min(min, max)
+function GDUtil:min_j2_1(first, second)
+        return math.min(first, second)
 end
 
 
-function GDUtil:max(min, max)
+function GDUtil:max_j2_1(first, second)
+        return math.max(first, second)
+end
+
+
+function GDUtil:min_j2_2(min, max)
+        return math.min(min, max)
+end
+function GDUtil:min(...)
+    local count = select("#", ...)
+    if count == 2 then return self:min_j2(...) end
+    error("No method min takes " .. count .. " arguments")
+end
+GDUtil.min__jdispatcher = GDUtil.min
+function GDUtil:min_j2(...)
+    local java_a1, java_a2 = ...
+    if true and math.type(java_a1) == "integer" and math.type(java_a2) == "integer" then return GDUtil.min_j2_2(self, ...) end
+    return GDUtil.min_j2_1(self, ...)
+end
+
+
+function GDUtil:max_j2_2(min, max)
         return math.max(min, max)
+end
+function GDUtil:max(...)
+    local count = select("#", ...)
+    if count == 2 then return self:max_j2(...) end
+    error("No method max takes " .. count .. " arguments")
+end
+GDUtil.max__jdispatcher = GDUtil.max
+function GDUtil:max_j2(...)
+    local java_a1, java_a2 = ...
+    if true and math.type(java_a1) == "integer" and math.type(java_a2) == "integer" then return GDUtil.max_j2_2(self, ...) end
+    return GDUtil.max_j2_1(self, ...)
 end
 
 
 function GDUtil:ceil(value)
-        return java_int(math.ceil(value))
+        return JR.d2i(math.ceil(value))
 end
 
 
@@ -592,8 +1085,37 @@ function GDUtil:ToRad(angdeg)
 end
 
 
+function GDUtil:Time(field)
+        local now = Date.new()
+        do
+            local switch_value = field
+            if switch_value == "timestamp" then
+                return now:getTime()
+            elseif switch_value == "hour" then
+                return now:getHours()
+            elseif switch_value == "min" then
+                return now:getMinutes()
+            elseif switch_value == "sec" then
+                return now:getSeconds()
+            elseif switch_value == "mday" then
+                return now:getDate()
+            elseif switch_value == "mon" then
+                return now:getMonth()
+            elseif switch_value == "year" then
+                return now:getYear()
+            elseif switch_value == "wday" then
+                return now:getDay()
+            elseif switch_value == "yday" then
+                return luau_ldiv((now:getTime() - Date.new(now:getYear(), 0, 0):getTime()), 86400000)
+            else
+                return 0
+            end
+        end
+end
+
+
 function GDUtil:TimeFromStart()
-        return java_idiv(self.globalsGameTickTimeDelayHelper:getTimeFromStart(), 100)
+        return luau_ldiv(self.globalsGameTickTimeDelayHelper:getTimeFromStart(), 100)
 end
 
 
@@ -612,14 +1134,48 @@ function GDUtil:LastEndedTouchId()
 end
 
 
-function GDUtil:TouchX(touchId, name, unknown)
-        return 0
+function GDUtil:StartedTouchCount()
+        return GDSceneGlobals.current().instructions:startedTouches()
 end
 
 
-function GDUtil:TouchY(touchId, name, unknown)
-        return 0
+function GDUtil:StartedTouchId(index)
+        return GDSceneGlobals.current().instructions:startedId(index)
 end
+
+
+function GDUtil:TouchX_j1(touchId)
+        return GDSceneGlobals.current().instructions:touchCoordinate(touchId, true)
+end
+
+
+function GDUtil:TouchY_j1(touchId)
+        return GDSceneGlobals.current().instructions:touchCoordinate(touchId, false)
+end
+
+
+function GDUtil:TouchX_j3(touchId, name, unknown)
+        return (((JR.add(self:TouchX(touchId), GDSceneGlobals.current().instructions:cameraLeft(name))) + 2147483648) % 4294967296 - 2147483648)
+end
+function GDUtil:TouchX(...)
+    local count = select("#", ...)
+    if count == 1 then return self:TouchX_j1(...) end
+    if count == 3 then return self:TouchX_j3(...) end
+    error("No method TouchX takes " .. count .. " arguments")
+end
+GDUtil.TouchX__jdispatcher = GDUtil.TouchX
+
+
+function GDUtil:TouchY_j3(touchId, name, unknown)
+        return (((JR.add(self:TouchY(touchId), GDSceneGlobals.current().instructions:cameraTop(name))) + 2147483648) % 4294967296 - 2147483648)
+end
+function GDUtil:TouchY(...)
+    local count = select("#", ...)
+    if count == 1 then return self:TouchY_j1(...) end
+    if count == 3 then return self:TouchY_j3(...) end
+    error("No method TouchY takes " .. count .. " arguments")
+end
+GDUtil.TouchY__jdispatcher = GDUtil.TouchY
 
 
 function GDUtil:ToNumber(string_)
@@ -672,7 +1228,7 @@ end
 
 
 function GDUtil:LargeNumberToString_j1_2(value)
-        return tostring(java_int(value))
+        return tostring(JR.d2l(value))
 end
 function GDUtil:LargeNumberToString(...)
     local count = select("#", ...)

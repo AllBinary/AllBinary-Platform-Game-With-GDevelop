@@ -64,7 +64,7 @@ class GDPhysicsPool extends ::JObject {
     }
     
 
-    function popVec2_1(count) {
+    function popVec2Array_1(count) {
         local values = jnewarray(count, null);
         for (local index = 0; (index < count); index++) {
             values[index] = this.popVec2_0();
@@ -121,8 +121,8 @@ class GDPhysicsPool extends ::JObject {
     }
     
 
-    function popVec3_1(count) {
-        return this.pool.popVec3_1(count);
+    function popVec3Array_1(count) {
+        return this.pool.popVec3Array_1(count);
     }
     
 
@@ -136,8 +136,8 @@ class GDPhysicsPool extends ::JObject {
     }
     
 
-    function popMat22_1(count) {
-        return this.pool.popMat22_1(count);
+    function popMat22Array_1(count) {
+        return this.pool.popMat22Array_1(count);
     }
     
 
@@ -161,8 +161,8 @@ class GDPhysicsPool extends ::JObject {
     }
     
 
-    function popAABB_1(count) {
-        return this.pool.popAABB_1(count);
+    function popAABBArray_1(count) {
+        return this.pool.popAABBArray_1(count);
     }
     
 

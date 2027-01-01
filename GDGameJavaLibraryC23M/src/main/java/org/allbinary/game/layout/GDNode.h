@@ -49,8 +49,10 @@ struct GDNode {
     CommonStrings* commonStrings;
     BaseGDNodeStats* nodeStatsFactory;
     Runnable* currentRunnable;
+    bool matchedForElse;
     int32_t name;
 };
+extern const JavaRefs GDNode_refs;
 
 
 GDNode* GDNode_new(int32_t name);
@@ -129,7 +131,7 @@ void* GDNode_getReturnValue(GDNode* this);
 
 int64_t GDNode_getName(GDNode* this);
 #define GDNode_processReleased(...) JAVA_OVERLOADED(GDNode_processReleased, __VA_ARGS__)
-#define GDNode_processReleased2(a1, a2) _Generic((a2), GameKeyEvent*: GDNode_processReleased2_1, default: GDNode_processReleased2_1, nullptr_t: GDNode_processReleased2_1, int32_t: GDNode_processReleased2_2, int8_t: GDNode_processReleased2_2, int16_t: GDNode_processReleased2_2, int64_t: GDNode_processReleased2_2, uint16_t: GDNode_processReleased2_2, bool: GDNode_processReleased2_2, float: GDNode_processReleased2_2, double: GDNode_processReleased2_2, long long: GDNode_processReleased2_2)(a1, a2)
+#define GDNode_processReleased2(a1, a2) _Generic((a2), GameKeyEvent*: GDNode_processReleased2_1, default: GDNode_processReleased2_1, nullptr_t: GDNode_processReleased2_1, int32_t: GDNode_processReleased2_2, int8_t: GDNode_processReleased2_2, int16_t: GDNode_processReleased2_2, long: GDNode_processReleased2_2, uint16_t: GDNode_processReleased2_2, bool: GDNode_processReleased2_2, float: GDNode_processReleased2_2, double: GDNode_processReleased2_2, long long: GDNode_processReleased2_2)(a1, a2)
 #define GDNode_processReleasedStats(...) JAVA_OVERLOADED(GDNode_processReleasedStats, __VA_ARGS__)
 #define GDNode_new1 GDNode_new
 #define GDNode_init1 GDNode_init

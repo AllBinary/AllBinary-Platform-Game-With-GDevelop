@@ -132,7 +132,9 @@ function onPressedMotionGestureEvent(this::GDGameMotionGestureListener, ev::jOve
         let
             local index::Int32 = (0 % Int32)
             while index < size
-            try
+            if !(Base.isa(AllBinary.getLayerAt(allBinaryGameLayerManager, index), CollidableDestroyableDamageableLayer))
+                @goto jNext1
+            end
             draggableGameLayer = (AllBinary.getLayerAt(allBinaryGameLayerManager, index))
             if AllBinary.size(this.gameLayerDraggedList_pGDGameMotionGestureListener) == (0 % Int32)
                 if draggableGameLayer.isDraggable
@@ -143,9 +145,8 @@ function onPressedMotionGestureEvent(this::GDGameMotionGestureListener, ev::jOve
                     end
                 end
             end
-            finally
+                @label jNext1
                 index += Int32(1)
-            end
             end
         end
         nothing
@@ -159,17 +160,15 @@ function released(this::GDGameMotionGestureListener, ev::jOverloadType(:MotionGe
             let
                 local index::Int32 = (0 % Int32)
                 while index < size
-                try
                 draggableGameLayer = (AllBinary.get(this.gameLayerDraggedList_pGDGameMotionGestureListener, index))
                 draggableGameLayer.isDragged = false
                 draggableGameLayer.isDropped = true
-                finally
                     index += Int32(1)
-                end
                 end
             end
             AllBinary.clear(this.gameLayerDraggedList_pGDGameMotionGestureListener)
-        catch e
+        catch jError
+            local e = jCaught(jError)
             local stringBuffer = AllBinary.newStringMaker()
             AllBinary.append(stringBuffer, this.commonStrings_pGDGameMotionGestureListener.EXCEPTION_LABEL)
             AllBinary.append(stringBuffer, AllBinary.toString(AllBinary.getInstance(StringUtil), AllBinary.getMotionGesture(ev)))
@@ -187,7 +186,8 @@ function onMotionGestureEvent(this::GDGameMotionGestureListener, ev::jOverloadTy
             elseif motionGestureInput === AllBinary.getInstance(TouchMotionGestureFactory).RELEASED
                 AllBinary.released(this, ev)
             end
-        catch e
+        catch jError
+            local e = jCaught(jError)
             local stringBuffer = AllBinary.newStringMaker()
             AllBinary.append(stringBuffer, this.commonStrings_pGDGameMotionGestureListener.EXCEPTION_LABEL)
             AllBinary.append(stringBuffer, AllBinary.toString(AllBinary.getInstance(StringUtil), AllBinary.getMotionGesture(ev)))

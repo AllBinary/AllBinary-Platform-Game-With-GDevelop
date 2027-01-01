@@ -1,4 +1,4 @@
-{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules #-}
+{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules, BangPatterns #-}
 {-# LANGUAGE TypeOperators, FlexibleInstances, FlexibleContexts, DataKinds, TypeApplications, MultiParamTypeClasses, UndecidableInstances #-}
 {-# OPTIONS_GHC -fno-cse -fno-full-laziness #-}
 -- 
@@ -33,6 +33,7 @@ import Numeric (showHex)
 import System.IO
 import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
+import qualified GDForm -- same package or java.lang
 import qualified GDFormInput -- same package or java.lang
 
 default (Int, Int64, Double)
@@ -58,6 +59,10 @@ instance JavaObjectClass GDFormInputProcessor where
 instance_ :: GDFormInputProcessor
 {-# NOINLINE instance_ #-}
 instance_ = unsafePerformIO ((new_))
+
+gdForm :: GDForm.GDForm
+{-# NOINLINE gdForm #-}
+gdForm = unsafePerformIO ((GDForm.new_))
 
 toString :: (JavaObjectClass this_) => this_ -> IO (String)
 toString object_ = jmethod object_ "toString" (\() -> jobjectToString object_) ()

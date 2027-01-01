@@ -66,16 +66,20 @@ class ScalableBaseProcessor
             : public virtual Object
              {
 
-    private: static ScalableBaseProcessor* instance_owner();
-    private: static ScalableBaseProcessor* instance;
+    private: static JavaVar<ScalableBaseProcessor*>& instance_owner();
+    private: static /*final*/JavaFin<ScalableBaseProcessor*> instance;
 
     public: static ScalableBaseProcessor* getInstance();
 
 
             
     public: ScalableBaseProcessor();
+    public: void javaConstruct();
         
-    public: void process(GDGameLayer* gameLayer, IndexedAnimation* initIndexedAnimationInterface);
+    public: using JavaTwoStep = void;
+    public: explicit ScalableBaseProcessor(JavaBlank javaBlank);
+        
+    public: virtual void process(GDGameLayer* gameLayer, IndexedAnimation* initIndexedAnimationInterface);
 
 };
 

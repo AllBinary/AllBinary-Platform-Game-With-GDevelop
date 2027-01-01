@@ -45,7 +45,7 @@ class StartRunnable : JObjectBase, Runnable
     void run()
     {
         try {
-            this.logUtil.putF(jstr(CommonLabels::getInstance().START_LABEL) + "GameCanvasRunnableInterface", this, this.commonStrings_StartRunnable.RUN);
+            this.logUtil.putF(CommonLabels::getInstance().START_LABEL + "GameCanvasRunnableInterface", this, this.commonStrings_StartRunnable.RUN);
             this.demoGameMidlet_StartRunnable.commandAction(MyCommandsFactory::getInstance().SET_DISPLAYABLE, ProgressCanvasFactory::getInstance());
             this.demoGameMidlet_StartRunnable.setGameCanvasRunnableInterface(this.demoGameMidlet_StartRunnable.createDemoGameCanvasRunnableInterface());
             this.demoGameMidlet_StartRunnable.demoSetup();

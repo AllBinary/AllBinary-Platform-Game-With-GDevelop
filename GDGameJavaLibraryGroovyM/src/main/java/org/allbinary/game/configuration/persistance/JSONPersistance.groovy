@@ -24,6 +24,20 @@ public class JSONPersistance extends BasicPersitance {
         super(recordId);
     }
 
+    @Override
+    public String getRecordId(final AbeClientInformationInterface client) {
+        return JSONPersistance.recordName(super.getRecordId(client));
+    }
+
+    // name but writes by the shortened name inside its store. Bound both up front.
+    @groovy.transform.PackageScope static String recordName(final String fullName) {
+        if (fullName.length() <= 32) {
+            return fullName;
+        }
+        final String suffix = Integer.toHexString(fullName.hashCode());
+        return fullName.substring(0, 31 - suffix.length()) + '_' + suffix;
+    }
+
     public void loadAll(final AbeClientInformationInterface abeClientInformation) throws Exception {
         this.loadAll(abeClientInformation, 1);
     }
@@ -31,7 +45,7 @@ public class JSONPersistance extends BasicPersitance {
     public void loadAll(final AbeClientInformationInterface abeClientInformation, int size) throws Exception {
         final RecordStore recordStore = RecordStore.openRecordStore(this.getRecordId(abeClientInformation), true);
         final RecordEnumeration recordEnum = recordStore.enumerateRecords(NullRecordFilter.NULL_RECORD_FILTER, NullRecordComparator.NULL_RECORD_COMPARATOR, true);
-        this.@logUtil.putF(new StringMaker().append(this.@persistanceStrings.NUMBER_OF_RECORDS).appendint(recordEnum.numRecords()).toString(), this, this.@persistanceStrings.LOAD_ALL);
+        this.@logUtil.putF(new StringMaker().append(this.@persistanceStrings.@NUMBER_OF_RECORDS).appendint(recordEnum.numRecords()).toString(), this, this.@persistanceStrings.@LOAD_ALL);
         final SmallIntegerSingletonFactory smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance();
         final StringMaker stringBuffer = new StringMaker();
         ByteArrayInputStream byteArrayInputStream;
@@ -41,12 +55,12 @@ public class JSONPersistance extends BasicPersitance {
         while (recordEnum.hasNextElement()) {
             id = recordEnum.nextRecordId();
             stringBuffer.delete(0, stringBuffer.length());
-            this.@logUtil.putF(stringBuffer.append(JSONPersistance.JSON_).append(this.@persistanceStrings.LOADING_ID).appendint(id).toString(), this, this.@persistanceStrings.LOAD_ALL);
+            this.@logUtil.putF(stringBuffer.append(JSONPersistance.JSON_).append(this.@persistanceStrings.@LOADING_ID).appendint(id).toString(), this, this.@persistanceStrings.@LOAD_ALL);
             byteArrayInputStream = new ByteArrayInputStream(this.tsUtil.getRecord(recordStore, id));
             inputStream = new DataInputStream(byteArrayInputStream);
             for (int index = 0; index < size; index++) {
                 value = inputStream.readUTF();
-                this.@logUtil.putF(value, this, this.@persistanceStrings.LOAD_ALL);
+                this.@logUtil.putF(value, this, this.@persistanceStrings.@LOAD_ALL);
                 this.@valueList.add(value);
             }
             this.@idList.add(smallIntegerSingletonFactory.getAt(id));
@@ -55,15 +69,28 @@ public class JSONPersistance extends BasicPersitance {
     }
 
     public void save(final AbeClientInformationInterface abeClientInformation, final String stringAsJSON) throws Exception {
-        this.@logUtil.putF(new StringMaker().append(JSONPersistance.JSON_).append(this.@persistanceStrings.SAVING).append(stringAsJSON).toString(), this, this.@commonStrings.SAVE);
+        this.@logUtil.putF(new StringMaker().append(JSONPersistance.JSON_).append(this.@persistanceStrings.@SAVING).append(stringAsJSON).toString(), this, this.@commonStrings.@SAVE);
         final RecordStore recordStore = RecordStore.openRecordStore(this.getRecordId(abeClientInformation), true);
         final ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         final DataOutputStream outputStream = new DataOutputStream(byteArrayOutputStream);
         outputStream.writeUTF(((String) stringAsJSON));
         //final byte[] savedGameBytes = byteArrayOutputStream.toString().getBytes();
         final byte[] savedGameBytes = byteArrayOutputStream.toByteArray();
-        recordStore.addRecord(savedGameBytes, 0, savedGameBytes.length);
-        recordStore.closeRecordStore();
+        // Reads return the first record, so update it in place when the storage already exists.
+        try {
+            final RecordEnumeration records = recordStore.enumerateRecords(NullRecordFilter.NULL_RECORD_FILTER, NullRecordComparator.NULL_RECORD_COMPARATOR, false);
+            try {
+                if (records.hasNextElement()) {
+                    recordStore.setRecord(records.nextRecordId(), savedGameBytes, 0, savedGameBytes.length);
+                } else {
+                    recordStore.addRecord(savedGameBytes, 0, savedGameBytes.length);
+                }
+            } finally {
+                records.destroy();
+            }
+        } finally {
+            recordStore.closeRecordStore();
+        }
     }
 
     public String getJSONAsString() {

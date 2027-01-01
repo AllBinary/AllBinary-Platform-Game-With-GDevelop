@@ -75,8 +75,17 @@
 #endif
 
 
-GDRectOnlyPrimitiveDrawingAnimationFactory::GDRectOnlyPrimitiveDrawingAnimationFactory() {
+GDRectOnlyPrimitiveDrawingAnimationFactory::GDRectOnlyPrimitiveDrawingAnimationFactory() : GDRectOnlyPrimitiveDrawingAnimationFactory(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
+        
+auto GDRectOnlyPrimitiveDrawingAnimationFactory::javaConstruct() -> void {
+        }
+        
+GDRectOnlyPrimitiveDrawingAnimationFactory::GDRectOnlyPrimitiveDrawingAnimationFactory(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
+
         
                 //@Throws(Exception.constructor)
             
@@ -87,7 +96,7 @@ GDRectOnlyPrimitiveDrawingAnimationFactory::GDRectOnlyPrimitiveDrawingAnimationF
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new GDRectOnlyPrimitiveDrawing();
+                        return JavaTemps().keep(JavaNew<GDRectOnlyPrimitiveDrawing>().get());
 }
 
 
@@ -100,7 +109,7 @@ GDRectOnlyPrimitiveDrawingAnimationFactory::GDRectOnlyPrimitiveDrawingAnimationF
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new GDRectOnlyPrimitiveDrawing();
+                        return JavaTemps().keep(JavaNew<GDRectOnlyPrimitiveDrawing>().get());
 }
 
 

@@ -57,7 +57,7 @@ class GDGameLayerManager : AllBinaryGameLayerManager, GeographicMapCompositeInte
     void setGeographicMapInterface(BasicGeographicMap@[]@ geographicMapInterfaceArray)
     {
         CommonStrings@ commonStrings = CommonStrings::getInstance();
-        this.logUtil.putF(commonStrings.START + this.toString(), this, commonStrings.PROCESS);
+        this.logUtil.putF(commonStrings.START + jstr(this), this, commonStrings.PROCESS);
         @this.geographicMapInterfaceArray_GDGameLayerManager = geographicMapInterfaceArray;
         @this.geographicMapCellTypeArray_GDGameLayerManager = array<GeographicMapCellType@>(int(this.geographicMapInterfaceArray_GDGameLayerManager.length()));
         GeographicMapEventHandler@ geographicMapEventHandler = GeographicMapEventHandler::getInstance();

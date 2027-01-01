@@ -35,6 +35,8 @@
         
             #include "java/lang/Exception.h"
         
+            #include "java/lang/Integer.h"
+        
 #include <java/io/ByteArrayInputStream.h>
 #include <java/io/ByteArrayOutputStream.h>
 #include <java/io/DataInputStream.h>
@@ -82,25 +84,35 @@ class NullRecordComparator;
         
 class JSONPersistance: public BasicPersitance {
 
-    private: static inline const std::string JSON_ = "JSON ";
+    private: static inline const /*final*/std::string JSON_ = "JSON ";
 
-    private: TsUtil* tsUtil;
+    public: static std::string recordName(std::string fullName);
+
+    public: using JavaTwoStep = void;
+    public: explicit JSONPersistance(JavaBlank javaBlank);
+        
+    private: /*final*/JavaFin<TsUtil*> tsUtil = {};
 
 public: JSONPersistance(std::string recordId);
+public: void javaConstruct(std::string recordId);
+
+    public: virtual std::string getRecordId(AbeClientInformationInterface* client);
 
                 //@Throws(Exception.constructor)
             
-    public: void loadAll(AbeClientInformationInterface* abeClientInformation);
+    public: virtual void loadAll(AbeClientInformationInterface* abeClientInformation);
 
                 //@Throws(Exception.constructor)
             
-    public: void loadAll(AbeClientInformationInterface* abeClientInformation, int32_t size);
+    public: virtual void loadAll(AbeClientInformationInterface* abeClientInformation, int32_t size);
 
                 //@Throws(Exception.constructor)
             
-    public: void save(AbeClientInformationInterface* abeClientInformation, std::string stringAsJSON);
+    public: virtual void save(AbeClientInformationInterface* abeClientInformation, std::string stringAsJSON);
 
-    public: std::string getJSONAsString();
+    public: virtual std::string getJSONAsString();
+
+    private: void javaFields();
 
 
 };

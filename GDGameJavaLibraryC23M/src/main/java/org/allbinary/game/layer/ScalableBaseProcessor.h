@@ -36,10 +36,13 @@ typedef struct ScalableBaseProcessor ScalableBaseProcessor;
 struct ScalableBaseProcessor {
     char unused;
 };
+extern const JavaRefs ScalableBaseProcessor_refs;
 
 
 ScalableBaseProcessor* ScalableBaseProcessor_new(void);
 void ScalableBaseProcessor_init(ScalableBaseProcessor* this);
+#define ScalableBaseProcessor_new0 ScalableBaseProcessor_new
+#define ScalableBaseProcessor_init0 ScalableBaseProcessor_init
 
 ScalableBaseProcessor* ScalableBaseProcessor_getInstance(void);
 

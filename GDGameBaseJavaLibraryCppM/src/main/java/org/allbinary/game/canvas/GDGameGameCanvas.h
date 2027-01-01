@@ -106,6 +106,31 @@ class TimeDelayHelper;
 #else
 class GDGameSoftwareInfo;
 #endif
+#if !__has_include("org/allbinary/game/canvas/InitUpdatePaintable.h") && __has_include("InitUpdatePaintable.h")
+#include "InitUpdatePaintable.h"
+#else
+class InitUpdatePaintable;
+#endif
+#if !__has_include("org/allbinary/game/canvas/SensorGameUpdateProcessor.h") && __has_include("SensorGameUpdateProcessor.h")
+#include "SensorGameUpdateProcessor.h"
+#else
+class SensorGameUpdateProcessor;
+#endif
+#if !__has_include("org/allbinary/game/canvas/IntermissionInterface.h") && __has_include("IntermissionInterface.h")
+#include "IntermissionInterface.h"
+#else
+class IntermissionInterface;
+#endif
+#if !__has_include("org/allbinary/game/canvas/Processor.h") && __has_include("Processor.h")
+#include "Processor.h"
+#else
+class Processor;
+#endif
+#if !__has_include("org/allbinary/game/canvas/Paintable.h") && __has_include("Paintable.h")
+#include "Paintable.h"
+#else
+class Paintable;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -113,13 +138,17 @@ class GDGameSoftwareInfo;
         
 class GDGameGameCanvas: public AllBinaryGameCanvas {
 
-    private: const int32_t WAIT;
+    public: using JavaTwoStep = void;
+    public: explicit GDGameGameCanvas(JavaBlank javaBlank);
+        
+    private: /*final*/int32_t WAIT = {};
 
-    private: const int32_t portion = 4;
+    private: const /*final*/int32_t portion = 4;
 
-    private: AbeClientInformationInterface* abeClientInformation = {};
+    private: /*final*/JavaFin<AbeClientInformationInterface*> abeClientInformation = {};
 
 public: GDGameGameCanvas(AbeClientInformationInterface* abeClientInformation, CommandListener* commandListener, AllBinaryGameLayerManager* allBinaryGameLayerManager);
+public: void javaConstruct(AbeClientInformationInterface* abeClientInformation, CommandListener* commandListener, AllBinaryGameLayerManager* allBinaryGameLayerManager);
 
     /*protected*/ public: void initSpecialPaint();
 
@@ -132,7 +161,7 @@ public: GDGameGameCanvas(AbeClientInformationInterface* abeClientInformation, Co
     /*protected*/ public: void updateTouch();
 
                 //@Throws(Exception.constructor)
-            //@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.
+            //@Synchronized
 
     /*protected*/ public: void initConfigurable(AbeClientInformationInterface* abeClientInformation);
 
@@ -148,27 +177,69 @@ public: GDGameGameCanvas(AbeClientInformationInterface* abeClientInformation, Co
             
     public: void setGameState(GameState* gameState);
 
-    private: GamePerformanceInitUpdatePaintable* gamePerformanceInitUpdatePaintable;
+    private: /*final*/JavaFin<GamePerformanceInitUpdatePaintable*> gamePerformanceInitUpdatePaintable = {};
 
-    private: AllBinaryOrientationSensor* gyroOrientationSensor;
+    private: /*final*/JavaFin<AllBinaryOrientationSensor*> gyroOrientationSensor = {};
 
-    private: AllBinaryOrientationSensor* accelerometerOrientationSensor;
+    private: /*final*/JavaFin<AllBinaryOrientationSensor*> accelerometerOrientationSensor = {};
 
     public: void draw(Graphics* graphics);
 
-    private: TimeDelayHelper* playerTimeDelayHelper;
+    private: JavaVar<TimeDelayHelper*> playerTimeDelayHelper = {};
 
-    private: PlayerQueue* primaryPlayerQueue;
+    private: /*final*/JavaFin<PlayerQueue*> primaryPlayerQueue = {};
 
-    private: PlayerQueue* secondaryPlayerQueue;
+    private: /*final*/JavaFin<PlayerQueue*> secondaryPlayerQueue = {};
 
-    private: Features* features;
+    private: /*final*/JavaFin<Features*> features = {};
 
-    private: GameFeature* soundGameFeature;
+    private: /*final*/JavaFin<GameFeature*> soundGameFeature = {};
 
                 //@Throws(Exception.constructor)
             
     /*protected*/ public: void processGame();
+
+    private: void javaFields();
+
+    /*protected*/ public: void setStartIntermissionPaintable_construct(InitUpdatePaintable* startIntermissionPaintable);
+
+    /*protected*/ public: SensorGameUpdateProcessor* getSensorGameUpdateProcessor_construct();
+
+    /*protected*/ public: int32_t getStartLevel_construct();
+
+    /*protected*/ public: void updateCurrentTouchInputFactory_construct(BaseTouchInput* nextTouchInput);
+
+    /*protected*/ public: bool isRunning_construct();
+
+    /*protected*/ public: bool isInitialized_construct();
+
+    /*protected*/ public: void setWait_construct(int32_t wait);
+
+    /*protected*/ public: void loadState_construct();
+
+    /*protected*/ public: void buildGameInit_construct(bool isProgress);
+
+    /*protected*/ public: void loadResources_construct(int32_t level);
+
+    /*protected*/ public: bool isMainCanvas_construct();
+
+    /*protected*/ public: CommandListener* getCustomCommandListener_construct();
+
+    /*protected*/ public: IntermissionInterface* getStartIntermissionInterface_construct();
+
+    /*protected*/ public: IntermissionInterface* getEndLevelIntermissionInterface_construct();
+
+    /*protected*/ public: void setGameState_construct(GameState* gameState);
+
+    /*protected*/ public: GameState* getGameState_construct();
+
+    /*protected*/ public: void setMainStateProcessor_construct(Processor* mainStateProcessor);
+
+    /*protected*/ public: Processor* getProcessGameProcessor_construct();
+
+    /*protected*/ public: void clear_construct(Graphics* graphics);
+
+    /*protected*/ public: Paintable* getTouchPaintableP_construct();
 
 
 };
@@ -327,6 +398,21 @@ public: GDGameGameCanvas(AbeClientInformationInterface* abeClientInformation, Co
 #endif
 #if __has_include("org/allbinary/game/canvas/GDGameSoftwareInfo.h")
 #include "org/allbinary/game/canvas/GDGameSoftwareInfo.h"
+#endif
+#if __has_include("org/allbinary/game/canvas/InitUpdatePaintable.h")
+#include "org/allbinary/game/canvas/InitUpdatePaintable.h"
+#endif
+#if __has_include("org/allbinary/game/canvas/SensorGameUpdateProcessor.h")
+#include "org/allbinary/game/canvas/SensorGameUpdateProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/canvas/IntermissionInterface.h")
+#include "org/allbinary/game/canvas/IntermissionInterface.h"
+#endif
+#if __has_include("org/allbinary/game/canvas/Processor.h")
+#include "org/allbinary/game/canvas/Processor.h"
+#endif
+#if __has_include("org/allbinary/game/canvas/Paintable.h")
+#include "org/allbinary/game/canvas/Paintable.h"
 #endif
 
         #endif

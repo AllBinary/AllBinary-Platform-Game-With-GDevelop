@@ -13,6 +13,8 @@ const CommonStrings = globalThis.org.allbinary.string.CommonStrings;
 const LogUtil = globalThis.org.allbinary.logic.communication.log.LogUtil;
 //not GWT import const JSONObject
 //Current folder imports from return types, extended types, and scope (deduplicated)
+import { GDResource } from './GDResource.js';
+//sameFolderImports - not GWT import - same folder const GDResource
 import { GDBitmapFontResource } from './GDBitmapFontResource.js';
 //sameFolderImports - not GWT import - same folder const GDBitmapFontResource
 import { GDJsonResource } from './GDJsonResource.js';
@@ -24,7 +26,12 @@ import { GDFontResource } from './GDFontResource.js';
 import { GDAudioResource } from './GDAudioResource.js';
 //sameFolderImports - not GWT import - same folder const GDAudioResource
 import { GDImageResource } from './GDImageResource.js';
-//sameFolderImports - not GWT import - same folder const GDResource
+//sameFolderImports - not GWT import - same folder const GDImageResource
+function jr$scmp(a, b) { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) {
+    const c = a.charCodeAt(i) - b.charCodeAt(i);
+    if (c !== 0)
+        return c;
+} return a.length - b.length; }
 export class GDResourceFactory extends Object {
     constructor() {
         super(...arguments);
@@ -32,6 +39,9 @@ export class GDResourceFactory extends Object {
         this.KIND = "kind";
         this.IMAGE = "image";
         this.AUDIO = "audio";
+        this.ATLAS = "atlas";
+        this.SPINE = "spine";
+        this.MODEL_3D = "model3D";
         this.FONT = "font";
         this.VIDEO = "video";
         this.JSON = "json";
@@ -44,35 +54,47 @@ export class GDResourceFactory extends Object {
         return GDResourceFactory.instance;
     }
     get(kind) {
-        if (kind.compareTo(this.IMAGE) == 0) {
+        if ((this.ATLAS === kind)) {
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return this.ATLAS;
+        }
+        if ((this.SPINE === kind)) {
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return this.SPINE;
+        }
+        if ((this.MODEL_3D === kind)) {
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return this.MODEL_3D;
+        }
+        if (jr$scmp(kind, this.IMAGE) == 0) {
             //if statement needs to be on the same line and ternary does not work the same way.
             return this.IMAGE;
         }
-        else if (kind.compareTo(this.AUDIO) == 0) {
+        else if (jr$scmp(kind, this.AUDIO) == 0) {
             //if statement needs to be on the same line and ternary does not work the same way.
             return this.AUDIO;
         }
-        else if (kind.compareTo(this.FONT) == 0) {
+        else if (jr$scmp(kind, this.FONT) == 0) {
             //if statement needs to be on the same line and ternary does not work the same way.
             return this.FONT;
         }
-        else if (kind.compareTo(this.VIDEO) == 0) {
+        else if (jr$scmp(kind, this.VIDEO) == 0) {
             //if statement needs to be on the same line and ternary does not work the same way.
             return this.VIDEO;
         }
-        else if (kind.compareTo(this.JSON) == 0) {
+        else if (jr$scmp(kind, this.JSON) == 0) {
             //if statement needs to be on the same line and ternary does not work the same way.
             return this.JSON;
         }
-        else if (kind.compareTo(this.TILE_MAP) == 0) {
+        else if (jr$scmp(kind, this.TILE_MAP) == 0) {
             //if statement needs to be on the same line and ternary does not work the same way.
             return this.TILE_MAP;
         }
-        else if (kind.compareTo(this.TILE_SET) == 0) {
+        else if (jr$scmp(kind, this.TILE_SET) == 0) {
             //if statement needs to be on the same line and ternary does not work the same way.
             return this.TILE_SET;
         }
-        else if (kind.compareTo(this.BITMAP_FONT) == 0) {
+        else if (jr$scmp(kind, this.BITMAP_FONT) == 0) {
             //if statement needs to be on the same line and ternary does not work the same way.
             return this.BITMAP_FONT;
         }
@@ -86,6 +108,10 @@ export class GDResourceFactory extends Object {
     create(jsonObject) {
         let kind = this.get(jsonObject.getString(this.KIND));
         ;
+        if (kind == this.ATLAS || kind == this.SPINE || kind == this.MODEL_3D) {
+            //if statement needs to be on the same line and ternary does not work the same way.
+            return new GDResource(kind, jsonObject);
+        }
         if (kind == this.IMAGE) {
             //if statement needs to be on the same line and ternary does not work the same way.
             return new GDImageResource(kind, jsonObject);

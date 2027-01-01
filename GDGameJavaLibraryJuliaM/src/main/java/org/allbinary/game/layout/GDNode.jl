@@ -28,8 +28,9 @@ mutable struct GDNode <: JObject
     commonStrings::Any
     nodeStatsFactory_pGDNode::Any
     currentRunnable::Any
+    matchedForElse::Bool
     name_pGDNode::Int32
-    GDNode() = new(nothing, nothing, nothing, nothing, Int32(0))
+    GDNode() = new(nothing, nothing, nothing, nothing, false, Int32(0))
 end
 
 
@@ -38,6 +39,7 @@ function initFieldsGDNode(this::GDNode)
     this.commonStrings = AllBinary.getInstance(CommonStrings)
     this.nodeStatsFactory_pGDNode = AllBinary.getInstance(GDNodeStatsFactory)
     this.currentRunnable = AllBinary.getInstance(NullRunnable)
+    
     
     nothing
 end
@@ -171,7 +173,7 @@ end
 
 function processCreate(this::GDNode)
         if true
-            throw(jNewException("RuntimeException", ""))
+            throw(jNewException("RuntimeException"))
         end
         return true
 end
@@ -179,7 +181,7 @@ end
 
 function processCreateWithGDObject(this::GDNode, gdObject::jOverloadType(:GDObject))
         if true
-            throw(jNewException("RuntimeException", ""))
+            throw(jNewException("RuntimeException"))
         end
         return true
 end
@@ -187,7 +189,7 @@ end
 
 function processCreateByName(this::GDNode, gdObject::jOverloadType(:GDObject), createString, createIndex)
         if true
-            throw(jNewException("RuntimeException", ""))
+            throw(jNewException("RuntimeException"))
         end
         return true
 end
@@ -195,7 +197,7 @@ end
 
 function processCreateGD(this::GDNode, gameLayerArray)
         if true
-            throw(jNewException("RuntimeException", ""))
+            throw(jNewException("RuntimeException"))
         end
         return true
 end
@@ -226,37 +228,37 @@ end
 
 
 function processGDGameLayer(this::GDNode, gameLayer::jOverloadType(:GDGameLayer), x, y)
-        throw(jNewException("RuntimeException", ""))
+        throw(jNewException("RuntimeException"))
         nothing
 end
 
 
 function processGDObject(this::GDNode, gdObject::jOverloadType(:GDObject), x, y)
-        throw(jNewException("RuntimeException", ""))
+        throw(jNewException("RuntimeException"))
         nothing
 end
 
 
 function processSub(this::GDNode)
-        throw(jNewException("RuntimeException", ""))
+        throw(jNewException("RuntimeException"))
         nothing
 end
 
 
 function processMotionSub(this::GDNode, motionGestureEvent::jOverloadType(:MotionGestureEvent), lastMotionGestureInput::jOverloadType(:MotionGestureInput))
-        throw(jNewException("RuntimeException", ""))
+        throw(jNewException("RuntimeException"))
         nothing
 end
 
 
 function processArraySub(this::GDNode, gameLayerArray)
-        throw(jNewException("RuntimeException", ""))
+        throw(jNewException("RuntimeException"))
         nothing
 end
 
 
 function processC(this::GDNode)
-        throw(jNewException("RuntimeException", ""))
+        throw(jNewException("RuntimeException"))
 end
 
 

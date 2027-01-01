@@ -97,9 +97,9 @@ function load(this::GDProject, gameAsConfiguration::jOverloadType(:JSONObject))
         this.minFPS = AllBinary.getInt(properties, gdProjectStrings.MIN_FPS)
         this.verticalSyncActivatedByDefault = AllBinary.getBoolean(properties, gdProjectStrings.VERTICAL_SYNC)
         this.scaleMode = AllBinary.getString(properties, gdProjectStrings.SCALE_MODE)
-        this.adaptGameResolutionAtRuntime = AllBinary.getBoolean(properties, gdProjectStrings.ADAPT_GAME_RESOLUTION_AT_RUNTIME)
+        this.adaptGameResolutionAtRuntime = AllBinary.has(properties, gdProjectStrings.ADAPT_GAME_RESOLUTION_AT_RUNTIME) && AllBinary.getBoolean(properties, gdProjectStrings.ADAPT_GAME_RESOLUTION_AT_RUNTIME)
         this.sizeOnStartupMode = AllBinary.getString(properties, gdProjectStrings.SIZE_ON_STARTUP_MODE)
-        this.projectUuid = AllBinary.getString(properties, gdProjectStrings.PROJECT_UUID)
+        this.projectUuid = (AllBinary.has(properties, gdProjectStrings.PROJECT_UUID) ? AllBinary.getString(properties, gdProjectStrings.PROJECT_UUID) : AllBinary.getInstance(StringUtil).EMPTY_STRING)
         local resourceJSONObject = AllBinary.getJSONObject(gameAsConfiguration, gdProjectStrings.RESOURCES)
         this.resourcesManager = AllBinary.newGDResourcesManager(resourceJSONObject)
         local objectFactory = AllBinary.getInstance(GDObjectFactory)
@@ -109,12 +109,9 @@ function load(this::GDProject, gameAsConfiguration::jOverloadType(:JSONObject))
         let
             local index::Int32 = (0 % Int32)
             while index < size
-            try
             objectJSONObject = AllBinary.getJSONObject(objectJSONArray, index)
             AllBinary.add(this.objectList, AllBinary.create(objectFactory, objectJSONObject))
-            finally
                 index += Int32(1)
-            end
             end
         end
         AllBinary.putF(this.logUtil, jstr(this.OBJECTS_pGDProject) * jstr(AllBinary.size(this.objectList)), this, this.LOAD_pGDProject)
@@ -123,11 +120,8 @@ function load(this::GDProject, gameAsConfiguration::jOverloadType(:JSONObject))
         let
             index = (0 % Int32)
             while index < size
-            try
             AllBinary.add(this.variableList, AllBinary.newGDVariable(AllBinary.getJSONObject(variableJSONArray, index)))
-            finally
                 index += Int32(1)
-            end
             end
         end
         AllBinary.putF(this.logUtil, jstr(this.VARIABLES_pGDProject) * jstr(AllBinary.size(this.variableList)), this, this.LOAD_pGDProject)
@@ -136,12 +130,9 @@ function load(this::GDProject, gameAsConfiguration::jOverloadType(:JSONObject))
         let
             index = (0 % Int32)
             while index < size
-            try
             objectJSONObject = AllBinary.getJSONObject(layoutsJSONArray, index)
             AllBinary.add(this.layoutList, AllBinary.newGDLayout(objectJSONObject))
-            finally
                 index += Int32(1)
-            end
             end
         end
         AllBinary.putF(this.logUtil, jstr(this.LAYOUTS_pGDProject) * jstr(AllBinary.size(this.layoutList)), this, this.LOAD_pGDProject)
@@ -150,12 +141,9 @@ function load(this::GDProject, gameAsConfiguration::jOverloadType(:JSONObject))
         let
             index = (0 % Int32)
             while index < size
-            try
             objectJSONObject = AllBinary.getJSONObject(externalLayoutsJSONArray, index)
             AllBinary.add(this.externalLayoutList, AllBinary.newGDExternalLayout(objectJSONObject))
-            finally
                 index += Int32(1)
-            end
             end
         end
         AllBinary.putF(this.logUtil, jstr(this.EXTERNAL_LAYOUT_pGDProject) * jstr(AllBinary.size(this.externalLayoutList)), this, this.LOAD_pGDProject)

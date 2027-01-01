@@ -2,7 +2,8 @@
 // package org.allbinary.game.layer.waypoint
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -60,81 +61,87 @@ pub const GDWaypointBehavior2 = struct {
     waitingOnWaypointPath: bool = false,
     targetWithoutCachedPathLayerInterface: ?*CollidableDestroyableDamageableLayer = null,
     buildingSteeringVisitor: ?*BuildingSteeringVisitor = null,
-    const TARGET_DISTANCE: ?*String = String.literal("Target Distance");
-    const TARGET_LAYER: ?*String = String.literal("Target Layer");
-    var runningWaypointPathList: ?*BasicArrayList = null;
+    pub const TARGET_DISTANCE: ?*String = String.literal("Target Distance");
+    pub const TARGET_LAYER: ?*String = String.literal("Target Layer");
+    pub var runningWaypointPathList: ?*BasicArrayList = null;
 
     // Static fields with runtime initializers: call staticInit once at startup
     pub fn staticInit() void {
-        runningWaypointPathList = Inheritance.upcast(?*BasicArrayList, BasicArrayListD.create());
+        JavaRc.store(&runningWaypointPathList, Inheritance.upcast(?*BasicArrayList, (Inheritance.jx(BasicArrayListD.create()) orelse return)));
     }
 
     var jclinit_state: u8 = 0;
-    pub fn jclinit() void {
-        if (@atomicLoad(u8, &jclinit_state, .acquire) == 2) return;
+    pub fn jclinit() bool {
+        const jclinit_now = @atomicLoad(u8, &jclinit_state, .acquire);
+        if (jclinit_now == 2) return false;
+        if (jclinit_now == 3) return Inheritance.classInitFailed("org.allbinary.game.layer.waypoint.GDWaypointBehavior2");
         Inheritance.classInitEnter();
         if (jclinit_state != 0) {
             Inheritance.classInitExit();
-            return;
+            return jclinit_state == 3 and Inheritance.classInitFailed("org.allbinary.game.layer.waypoint.GDWaypointBehavior2");
         }
         jclinit_state = 1;
         defer {
-            @atomicStore(u8, &jclinit_state, 2, .release);
+            @atomicStore(u8, &jclinit_state, if (Inheritance.thrown()) 3 else 2, .release);
             Inheritance.classInitExit();
         }
-        Inheritance.clinit(GDWaypointBehavior);
+        if (Inheritance.initialize(GDWaypointBehavior)) return true;
         staticInit();
+        if (Inheritance.thrown()) return Inheritance.initializerFailed();
+        return false;
     }
 
     fn initFields(this: *Self) void {
-        this.unitWaypointStrings = Inheritance.upcast(?*UnitWaypointStrings, UnitWaypointStrings.getInstance());
-        this.layerDistanceUtil = Inheritance.upcast(?*LayerDistanceUtil, LayerDistanceUtil.getInstance());
-        this.pathFindingThreadPool = Inheritance.upcast(?*ThreadPool, PathFindingThreadPool.getInstance());
+        JavaRc.store(&this.unitWaypointStrings, Inheritance.upcast(?*UnitWaypointStrings, (Inheritance.jx(UnitWaypointStrings.getInstance()) orelse return)));
+        JavaRc.store(&this.layerDistanceUtil, Inheritance.upcast(?*LayerDistanceUtil, (Inheritance.jx(LayerDistanceUtil.getInstance()) orelse return)));
+        JavaRc.store(&this.pathFindingThreadPool, Inheritance.upcast(?*ThreadPool, (Inheritance.jx(PathFindingThreadPool.getInstance()) orelse return)));
         this.targetWithoutSensors = true;
         this.sensorRange = 0;
         this.closeRange = 0;
         
-        this.nextUnvisitedPathGeographicMapCellPositionP = Inheritance.upcast(?*GeographicMapCellPosition, (jclinit_N66806: { Inheritance.clinit(SimpleGeographicMapCellPositionFactory); break :jclinit_N66806 Inheritance.Declaring(SimpleGeographicMapCellPositionFactory, "NULL_GEOGRAPHIC_MAP_CELL_POSITION").NULL_GEOGRAPHIC_MAP_CELL_POSITION; }));
-        this.afterNextUnvisitedPathGeographicMapCellPosition = Inheritance.upcast(?*GeographicMapCellPosition, (jclinit_N66852: { Inheritance.clinit(SimpleGeographicMapCellPositionFactory); break :jclinit_N66852 Inheritance.Declaring(SimpleGeographicMapCellPositionFactory, "NULL_GEOGRAPHIC_MAP_CELL_POSITION").NULL_GEOGRAPHIC_MAP_CELL_POSITION; }));
+        JavaRc.store(&this.nextUnvisitedPathGeographicMapCellPositionP, Inheritance.upcast(?*GeographicMapCellPosition, (jclinit_N66843: { if (Inheritance.initialize(SimpleGeographicMapCellPositionFactory)) return; break :jclinit_N66843 Inheritance.Declaring(SimpleGeographicMapCellPositionFactory, "NULL_GEOGRAPHIC_MAP_CELL_POSITION").NULL_GEOGRAPHIC_MAP_CELL_POSITION; })));
+        JavaRc.store(&this.afterNextUnvisitedPathGeographicMapCellPosition, Inheritance.upcast(?*GeographicMapCellPosition, (jclinit_N66893: { if (Inheritance.initialize(SimpleGeographicMapCellPositionFactory)) return; break :jclinit_N66893 Inheritance.Declaring(SimpleGeographicMapCellPositionFactory, "NULL_GEOGRAPHIC_MAP_CELL_POSITION").NULL_GEOGRAPHIC_MAP_CELL_POSITION; })));
         
         
-        this.waitingOnTargetPath = false;
-        this.waitingOnWaypointPath = false;
-        this.targetWithoutCachedPathLayerInterface = Inheritance.upcast(?*CollidableDestroyableDamageableLayer, CollidableDestroyableDamageableLayer.getNullInstance());
-        this.buildingSteeringVisitor = Inheritance.createInner(BuildingSteeringVisitor, "create", .{  }, this);
+        
+        
+        JavaRc.store(&this.targetWithoutCachedPathLayerInterface, Inheritance.upcast(?*CollidableDestroyableDamageableLayer, (Inheritance.jx(CollidableDestroyableDamageableLayer.getNullInstance()) orelse return)));
+        JavaRc.store(&this.buildingSteeringVisitor, (Inheritance.jx(Inheritance.createInner(BuildingSteeringVisitor, "create", .{  }, this)) orelse return));
     }
     
 
     pub fn create2(ownerAdvancedRTSGameLayer: ?*PathFindingLayerInterface, fakeWaypoint: ?*CollidableDestroyableDamageableLayer) *Self {
-        Self.jclinit();
+        if (Self.jclinit()) return Inheritance.none(*Self);
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit2(ownerAdvancedRTSGameLayer, fakeWaypoint);
         return this;
     }
 
     pub fn jinit2(this: *Self, ownerAdvancedRTSGameLayer: ?*PathFindingLayerInterface, fakeWaypoint: ?*CollidableDestroyableDamageableLayer) void {
         _ = &this;
-        Inheritance.construct(&this.base, "create2", .{ ownerAdvancedRTSGameLayer, fakeWaypoint });
-        this.initFields();
-        this.progressTimeDelayHelper = Inheritance.callStatic(TimeDelayHelper, "create1", .{ 5000 });
-        this.wanderPathsList = Inheritance.upcast(@TypeOf(this.wanderPathsList), BasicArrayListD.create());
-        this.waypointPathRunnable = Inheritance.upcast(@TypeOf(this.waypointPathRunnable), WaypointPathRunnable.create());
+        Inheritance.construct(&this.base, "create2", .{ ownerAdvancedRTSGameLayer, fakeWaypoint }); if (Inheritance.thrown()) return;
+        this.initFields(); if (Inheritance.thrown()) return;
+        JavaRc.store(&this.progressTimeDelayHelper, (Inheritance.jx(TimeDelayHelper.create1(5000)) orelse return));
+        JavaRc.store(&this.wanderPathsList, Inheritance.upcast(@TypeOf(this.wanderPathsList), (Inheritance.jx(BasicArrayListD.create()) orelse return)));
+        JavaRc.store(&this.waypointPathRunnable, Inheritance.upcast(@TypeOf(this.waypointPathRunnable), (Inheritance.jx(WaypointPathRunnable.create()) orelse return)));
         Inheritance.bindOverrides(this);
     }
     
 
     pub fn initRange(self: *Self, weaponRange: i32) void {
-        _ = Inheritance.callSuper(&self.base, "initRange", .{ weaponRange });
+        _ = (Inheritance.jx(self.base.initRange(weaponRange)) orelse return);
         self.closeRange = weaponRange;
-        self.sensorRange = weaponRange * 4;
-        _ = Inheritance.call(Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getWaypoint2LogHelper", .{  }).?, "initRange", .{ Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*, self.closeRange, self.sensorRange });
+        self.sensorRange = (weaponRange *% @as(i32, 4));
+        _ = Inheritance.call(((Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getWaypoint2LogHelper", .{  })) orelse return) orelse { Inheritance.raiseNull(); return; }), "initRange", .{ JavaRc.rd(self.base.associatedAdvancedRTSGameLayer), self.closeRange, self.sensorRange });
     }
     
 
     pub fn isRunning(self: *Self) bool {
-        if (Inheritance.call(self.waypointPathRunnable.?, "isRunning", .{  })) {
+        const JReturn_3 = bool;
+        if ((Inheritance.jx((JavaRc.rd(self.waypointPathRunnable) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_3); }).isRunning()) orelse return Inheritance.none(JReturn_3))) {
             return true;
         } else {
             return false;
@@ -145,40 +152,40 @@ pub const GDWaypointBehavior2 = struct {
     // throws Exception
     pub fn processTick(self: *Self, allBinaryLayerManager: ?*AllBinaryLayerManager) void {
         _ = allBinaryLayerManager;
-        if (Object.same(Inheritance.fieldPointer(self, "waypointPathsListP").*, (jclinit_N67594: { Inheritance.clinit(GDWaypointBehavior); break :jclinit_N67594 Inheritance.Declaring(GDWaypointBehavior, "DEFAULT").DEFAULT; }))) {
+        if (Object.same(JavaRc.rd(self.base.waypointPathsListP), JavaRc.rd(Inheritance.Declaring(GDWaypointBehavior, "DEFAULT").DEFAULT))) {
             return;
         }
-        if (!Object.same(Inheritance.fieldPointer(self, "currentTargetLayerInterfaceP").*, CollidableDestroyableDamageableLayer.getNullInstance()) and Inheritance.arithmetic(.greater, Inheritance.call(Inheritance.call(self, "getCurrentGeographicMapCellHistory", .{  }).?, "getTotalVisited", .{  }), Inheritance.call(Inheritance.call(self, "getCurrentGeographicMapCellHistory", .{  }).?, "getTotalNotVisited", .{  }))) {
-            _ = Inheritance.call(self, "updatePathOnTargetMove", .{ Inheritance.fieldPointer(self.unitWaypointStrings.?, "VISITED_MOST_OF_THE_PATH").* });
+        if ((!Object.same(JavaRc.rd(self.base.currentTargetLayerInterfaceP), (Inheritance.jx(CollidableDestroyableDamageableLayer.getNullInstance()) orelse return)) and ((Inheritance.jx(((Inheritance.jx(self.base.getCurrentGeographicMapCellHistory()) orelse return) orelse { Inheritance.raiseNull(); return; }).getTotalVisited()) orelse return) > (Inheritance.jx(((Inheritance.jx(self.base.getCurrentGeographicMapCellHistory()) orelse return) orelse { Inheritance.raiseNull(); return; }).getTotalNotVisited()) orelse return)))) {
+            _ = (Inheritance.jx(self.updatePathOnTargetMove(JavaRc.rd(Inheritance.fieldPointer((self.unitWaypointStrings orelse { Inheritance.raiseNull(); return; }), "VISITED_MOST_OF_THE_PATH").*))) orelse return);
         }
-        if (Inheritance.call(self.waypointPathRunnable.?, "isRunning", .{  })) {
-            if (!Object.same(Inheritance.fieldPointer(self, "waypointPathsListP").*, GDWaypointBehavior2.runningWaypointPathList)) {
-                _ = Inheritance.call(self.waypointPathRunnable.?, "setRunning", .{ false });
+        if ((Inheritance.jx((JavaRc.rd(self.waypointPathRunnable) orelse { Inheritance.raiseNull(); return; }).isRunning()) orelse return)) {
+            if (!Object.same(JavaRc.rd(self.base.waypointPathsListP), JavaRc.rd(GDWaypointBehavior2.runningWaypointPathList))) {
+                _ = (Inheritance.jx(Inheritance.call((JavaRc.rd(self.waypointPathRunnable) orelse { Inheritance.raiseNull(); return; }), "setRunning", .{ false })) orelse return);
                 if (self.waitingOnTargetPath) {
-                    _ = Inheritance.call(self, "setTargetPath", .{  });
+                    _ = (Inheritance.jx(self.setTargetPath()) orelse return);
                 } else if (self.waitingOnWaypointPath) {
-                    _ = Inheritance.call(self, "setWaypointPath", .{ Inheritance.call(self.waypointPathRunnable.?, "getTargetLayer", .{  }) });
+                    _ = (Inheritance.jx(self.setWaypointPath((Inheritance.jx((JavaRc.rd(self.waypointPathRunnable) orelse { Inheritance.raiseNull(); return; }).getTargetLayer()) orelse return))) orelse return);
                 } else {
-                    { std.debug.print("java.lang.Exception: {s}\n", .{String.text(String.literal("Should not happen"))}); return; }
+                    { Inheritance.throwObject((Inheritance.jx(Inheritance.callStatic(Exception, "create1", .{ String.literal("Should not happen") })) orelse return)); return; }
                 }
             } else {
-                _ = Inheritance.call(self, "updatePathOnTargetMove", .{ Inheritance.fieldPointer(self.unitWaypointStrings.?, "RETURNING_AS_WAYPOINT_PATH_LIST").* });
+                _ = (Inheritance.jx(self.updatePathOnTargetMove(JavaRc.rd(Inheritance.fieldPointer((self.unitWaypointStrings orelse { Inheritance.raiseNull(); return; }), "RETURNING_AS_WAYPOINT_PATH_LIST").*))) orelse return);
                 return;
             }
         }
-        _ = Inheritance.call(self, "processTargetList", .{  });
-        if (!Inheritance.call(self.waypointPathRunnable.?, "isRunning", .{  })) {
-            _ = Inheritance.call(self, "processWaypoint", .{  });
+        _ = (Inheritance.jx(self.processTargetList()) orelse return);
+        if (!(Inheritance.jx((JavaRc.rd(self.waypointPathRunnable) orelse { Inheritance.raiseNull(); return; }).isRunning()) orelse return)) {
+            _ = (Inheritance.jx(self.processWaypoint()) orelse return);
         } else {
             return;
         }
-        if (!Inheritance.call(self.waypointPathRunnable.?, "isRunning", .{  })) {
-            _ = Inheritance.call(self, "processTargeting", .{  });
+        if (!(Inheritance.jx((JavaRc.rd(self.waypointPathRunnable) orelse { Inheritance.raiseNull(); return; }).isRunning()) orelse return)) {
+            _ = (Inheritance.jx(self.processTargeting()) orelse return);
         } else {
             return;
         }
-        if (!Inheritance.call(self.waypointPathRunnable.?, "isRunning", .{  })) {
-            _ = Inheritance.call(self, "teleportIfNoProgress", .{  });
+        if (!(Inheritance.jx((JavaRc.rd(self.waypointPathRunnable) orelse { Inheritance.raiseNull(); return; }).isRunning()) orelse return)) {
+            _ = (Inheritance.jx(self.teleportIfNoProgress()) orelse return);
         } else {
             return;
         }
@@ -187,39 +194,39 @@ pub const GDWaypointBehavior2 = struct {
 
     // throws Exception
     pub fn onEnemyMovement(self: *Self, layerInterface: ?*PathFindingLayerInterface) void {
-        const anotherTargetDistance: i32 = Inheritance.call(self.layerDistanceUtil.?, "getDistance", .{ Inheritance.cast(?*CollidableDestroyableDamageableLayer, Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*), Inheritance.cast(?*CollidableDestroyableDamageableLayer, layerInterface) });
-        if (Object.same(layerInterface, Inheritance.fieldPointer(self, "currentTargetLayerInterfaceP").*)) {
-            _ = Inheritance.call(self, "setCurrentTargetDistance", .{ anotherTargetDistance });
+        const anotherTargetDistance: i32 = (Inheritance.jx(Inheritance.call((JavaRc.rd(self.layerDistanceUtil) orelse { Inheritance.raiseNull(); return; }), "getDistance", .{ (Inheritance.jx(Inheritance.cast(?*CollidableDestroyableDamageableLayer, JavaRc.rd(self.base.associatedAdvancedRTSGameLayer))) orelse return), (Inheritance.jx(Inheritance.cast(?*CollidableDestroyableDamageableLayer, layerInterface)) orelse return) })) orelse return);
+        if (Object.same(layerInterface, JavaRc.rd(self.base.currentTargetLayerInterfaceP))) {
+            _ = (Inheritance.jx(self.base.setCurrentTargetDistance(anotherTargetDistance)) orelse return);
         } else {
-            _ = Inheritance.call(self, "processPossibleTarget", .{ layerInterface, anotherTargetDistance });
+            _ = (Inheritance.jx(self.processPossibleTarget(layerInterface, anotherTargetDistance)) orelse return);
         }
     }
     
 
     // throws Exception
     pub fn processPossibleTarget(self: *Self, layerInterface: ?*PathFindingLayerInterface, anotherTargetDistance: i32) void {
-        const isShorterThanCurrentTargetDistance: bool = Inheritance.arithmetic(.greater, Inheritance.call(self, "getCurrentTargetDistance", .{  }), anotherTargetDistance);
-        const isCurrentTargetDestroyed: bool = !Object.same(Inheritance.fieldPointer(self, "currentTargetLayerInterfaceP").*, CollidableDestroyableDamageableLayer.getNullInstance()) and Inheritance.call(Inheritance.fieldPointer(self, "currentTargetLayerInterfaceP").*.?, "isDestroyed", .{  });
-        _ = Inheritance.call(Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getWaypoint2LogHelper", .{  }).?, "processPossibleTarget", .{ Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*, self, layerInterface, anotherTargetDistance, isShorterThanCurrentTargetDistance, isCurrentTargetDestroyed });
-        if (Inheritance.call(self, "isWaypointListEmptyOrOnlyTargets", .{  }) and Inheritance.call(self, "isInSensorRange", .{ Inheritance.cast(?*CollidableDestroyableDamageableLayer, layerInterface), anotherTargetDistance }) and (isShorterThanCurrentTargetDistance or isCurrentTargetDestroyed)) {
-            _ = Inheritance.call(Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getWaypoint2LogHelper", .{  }).?, "processSetTarget", .{ Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*, self, layerInterface, anotherTargetDistance });
-            _ = Inheritance.call(self, "setTargetWithDistance", .{ layerInterface, anotherTargetDistance });
-        } else if (Inheritance.call(self, "isCloseRange", .{ Inheritance.cast(?*CollidableDestroyableDamageableLayer, layerInterface), anotherTargetDistance }) and (isShorterThanCurrentTargetDistance or isCurrentTargetDestroyed)) {
-            _ = Inheritance.call(Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getWaypoint2LogHelper", .{  }).?, "processPossibleTargetCloser", .{ Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*, self, layerInterface, anotherTargetDistance });
-            _ = Inheritance.call(self, "setTargetWithDistance", .{ layerInterface, anotherTargetDistance });
+        const isShorterThanCurrentTargetDistance: bool = ((Inheritance.jx(self.base.getCurrentTargetDistance()) orelse return) > anotherTargetDistance);
+        const isCurrentTargetDestroyed: bool = (!Object.same(JavaRc.rd(self.base.currentTargetLayerInterfaceP), (Inheritance.jx(CollidableDestroyableDamageableLayer.getNullInstance()) orelse return)) and (Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.currentTargetLayerInterfaceP) orelse { Inheritance.raiseNull(); return; }), "isDestroyed", .{  })) orelse return));
+        _ = (Inheritance.jx(Inheritance.call(((Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getWaypoint2LogHelper", .{  })) orelse return) orelse { Inheritance.raiseNull(); return; }), "processPossibleTarget", .{ JavaRc.rd(self.base.associatedAdvancedRTSGameLayer), self, layerInterface, anotherTargetDistance, isShorterThanCurrentTargetDistance, isCurrentTargetDestroyed })) orelse return);
+        if ((((Inheritance.jx(self.isWaypointListEmptyOrOnlyTargets()) orelse return) and (Inheritance.jx(self.isInSensorRange((Inheritance.jx(Inheritance.cast(?*CollidableDestroyableDamageableLayer, layerInterface)) orelse return), anotherTargetDistance)) orelse return)) and ((isShorterThanCurrentTargetDistance or isCurrentTargetDestroyed)))) {
+            _ = (Inheritance.jx(Inheritance.call(((Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getWaypoint2LogHelper", .{  })) orelse return) orelse { Inheritance.raiseNull(); return; }), "processSetTarget", .{ JavaRc.rd(self.base.associatedAdvancedRTSGameLayer), self, layerInterface, anotherTargetDistance })) orelse return);
+            _ = (Inheritance.jx(self.setTargetWithDistance(layerInterface, anotherTargetDistance)) orelse return);
+        } else if (((Inheritance.jx(self.isCloseRange((Inheritance.jx(Inheritance.cast(?*CollidableDestroyableDamageableLayer, layerInterface)) orelse return), anotherTargetDistance)) orelse return) and ((isShorterThanCurrentTargetDistance or isCurrentTargetDestroyed)))) {
+            _ = (Inheritance.jx(Inheritance.call(((Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getWaypoint2LogHelper", .{  })) orelse return) orelse { Inheritance.raiseNull(); return; }), "processPossibleTargetCloser", .{ JavaRc.rd(self.base.associatedAdvancedRTSGameLayer), self, layerInterface, anotherTargetDistance })) orelse return);
+            _ = (Inheritance.jx(self.setTargetWithDistance(layerInterface, anotherTargetDistance)) orelse return);
         }
     }
     
 
     // throws Exception
     pub fn teleportIfNoProgress(self: *Self) void {
-        if (Inheritance.call(self, "isTrackingWaypoint", .{  })) {
-            if (Inheritance.call(self.progressTimeDelayHelper.?, "isTimeTNT", .{  }) and !Object.same(self.nextUnvisitedPathGeographicMapCellPositionP, (jclinit_N69346: { Inheritance.clinit(SimpleGeographicMapCellPositionFactory); break :jclinit_N69346 Inheritance.Declaring(SimpleGeographicMapCellPositionFactory, "NULL_GEOGRAPHIC_MAP_CELL_POSITION").NULL_GEOGRAPHIC_MAP_CELL_POSITION; }))) {
-                _ = Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "teleportTo", .{ self.nextUnvisitedPathGeographicMapCellPositionP });
+        if ((Inheritance.jx(self.base.isTrackingWaypoint()) orelse return)) {
+            if (((Inheritance.jx(Inheritance.call((JavaRc.rd(self.progressTimeDelayHelper) orelse { Inheritance.raiseNull(); return; }), "isTimeTNT", .{  })) orelse return) and !Object.same(JavaRc.rd(self.nextUnvisitedPathGeographicMapCellPositionP), JavaRc.rd((jclinit_N70102: { if (Inheritance.initialize(SimpleGeographicMapCellPositionFactory)) return; break :jclinit_N70102 Inheritance.Declaring(SimpleGeographicMapCellPositionFactory, "NULL_GEOGRAPHIC_MAP_CELL_POSITION").NULL_GEOGRAPHIC_MAP_CELL_POSITION; }))))) {
+                _ = (Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "teleportTo", .{ JavaRc.rd(self.nextUnvisitedPathGeographicMapCellPositionP) })) orelse return);
             }
-            if (Inheritance.call(Inheritance.call(self, "getCompleteTimeDelayHelper", .{  }).?, "isTimeTNT", .{  })) {
-                const geographicMapCellPosition: ?*GeographicMapCellPosition = Inheritance.upcast(?*GeographicMapCellPosition, Inheritance.cast(?*GeographicMapCellPosition, Inheritance.call(Inheritance.call(Inheritance.fieldPointer(self, "currentGeographicMapCellHistoryP").*.?, "getTracked", .{  }).?, "get", .{ Inheritance.arithmetic(.subtract, Inheritance.call(Inheritance.fieldPointer(self, "currentGeographicMapCellHistoryP").*.?, "getSize", .{  }), 1) })));
-                _ = Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "teleportTo", .{ geographicMapCellPosition });
+            if ((Inheritance.jx(Inheritance.call(((Inheritance.jx(self.base.getCompleteTimeDelayHelper()) orelse return) orelse { Inheritance.raiseNull(); return; }), "isTimeTNT", .{  })) orelse return)) {
+                const geographicMapCellPosition: ?*GeographicMapCellPosition = Inheritance.upcast(?*GeographicMapCellPosition, (Inheritance.jx(Inheritance.cast(?*GeographicMapCellPosition, (Inheritance.jx(jcall_N70254: { const jcall_N70254_jo = (Inheritance.jx((JavaRc.rd(self.base.currentGeographicMapCellHistoryP) orelse { Inheritance.raiseNull(); return; }).getTracked()) orelse return); const jcall_N70254_ja = .{ ((Inheritance.jx((JavaRc.rd(self.base.currentGeographicMapCellHistoryP) orelse { Inheritance.raiseNull(); return; }).getSize()) orelse return) -% @as(i32, 1)) }; break :jcall_N70254 (jcall_N70254_jo orelse { Inheritance.raiseNull(); return; }).get(jcall_N70254_ja[0]); }) orelse return))) orelse return));
+                _ = (Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "teleportTo", .{ geographicMapCellPosition })) orelse return);
             }
         }
     }
@@ -228,53 +235,53 @@ pub const GDWaypointBehavior2 = struct {
     // throws Exception
     pub fn updatePathOnTargetMove(self: *Self, reason: ?*String) void {
         _ = reason;
-        const currentTargetLayerInterface: ?*CollidableDestroyableDamageableLayer = Inheritance.upcast(?*CollidableDestroyableDamageableLayer, Inheritance.fieldPointer(self, "currentTargetLayerInterfaceP").*);
-        if (!Object.same(currentTargetLayerInterface, CollidableDestroyableDamageableLayer.getNullInstance())) {
-            const geographicMapCellPosition: ?*GeographicMapCellPosition = Inheritance.upcast(?*GeographicMapCellPosition, Inheritance.call((Inheritance.cast(?*PathFindingLayerInterface, currentTargetLayerInterface)).?, "getCurrentGeographicMapCellPosition", .{  }));
-            if (Object.same(geographicMapCellPosition, (jclinit_N69810: { Inheritance.clinit(SimpleGeographicMapCellPositionFactory); break :jclinit_N69810 Inheritance.Declaring(SimpleGeographicMapCellPositionFactory, "NULL_GEOGRAPHIC_MAP_CELL_POSITION").NULL_GEOGRAPHIC_MAP_CELL_POSITION; }))) {
+        const currentTargetLayerInterface: ?*CollidableDestroyableDamageableLayer = Inheritance.upcast(?*CollidableDestroyableDamageableLayer, JavaRc.rd(self.base.currentTargetLayerInterfaceP));
+        if (!Object.same(currentTargetLayerInterface, (Inheritance.jx(CollidableDestroyableDamageableLayer.getNullInstance()) orelse return))) {
+            const geographicMapCellPosition: ?*GeographicMapCellPosition = Inheritance.upcast(?*GeographicMapCellPosition, (Inheritance.jx(Inheritance.call((((Inheritance.jx(Inheritance.cast(?*PathFindingLayerInterface, currentTargetLayerInterface)) orelse return)) orelse { Inheritance.raiseNull(); return; }), "getCurrentGeographicMapCellPosition", .{  })) orelse return));
+            if (Object.same(geographicMapCellPosition, JavaRc.rd((jclinit_N70697: { if (Inheritance.initialize(SimpleGeographicMapCellPositionFactory)) return; break :jclinit_N70697 Inheritance.Declaring(SimpleGeographicMapCellPositionFactory, "NULL_GEOGRAPHIC_MAP_CELL_POSITION").NULL_GEOGRAPHIC_MAP_CELL_POSITION; })))) {
                 return;
             }
-            if (!Object.same(Inheritance.fieldPointer(self, "currentTargetGeographicMapCellPosition").*, geographicMapCellPosition)) {
-                _ = Inheritance.call(Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getWaypoint2LogHelper", .{  }).?, "targetMovedSoRetarget", .{ Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").* });
-                _ = Inheritance.call(self, "setWaypointPathsList", .{ (jclinit_N69937: { Inheritance.clinit(GDWaypointBehavior); break :jclinit_N69937 Inheritance.Declaring(GDWaypointBehavior, "DEFAULT").DEFAULT; }) });
-                _ = Inheritance.call(self, "setTarget", .{ Inheritance.cast(?*PathFindingLayerInterface, currentTargetLayerInterface) });
+            if (!Object.same(JavaRc.rd(self.base.currentTargetGeographicMapCellPosition), geographicMapCellPosition)) {
+                _ = (Inheritance.jx(Inheritance.call(((Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getWaypoint2LogHelper", .{  })) orelse return) orelse { Inheritance.raiseNull(); return; }), "targetMovedSoRetarget", .{ JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) })) orelse return);
+                _ = (Inheritance.jx(self.base.setWaypointPathsList(JavaRc.rd(Inheritance.Declaring(GDWaypointBehavior, "DEFAULT").DEFAULT))) orelse return);
+                _ = (Inheritance.jx(self.setTarget((Inheritance.jx(Inheritance.cast(?*PathFindingLayerInterface, currentTargetLayerInterface)) orelse return))) orelse return);
             } else {
             }
         } else {
-            std.debug.panic("{any}", .{error.RuntimeException});
+            { Inheritance.throwObject((Inheritance.jx(RuntimeException.create()) orelse return)); return; }
         }
     }
     
 
     // throws Exception
     pub fn setTarget(self: *Self, layerInterface: ?*PathFindingLayerInterface) void {
-        const anotherTargetDistance: i32 = Inheritance.call(self.layerDistanceUtil.?, "getDistance", .{ Inheritance.cast(?*AllBinaryLayer, Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*), Inheritance.cast(?*AllBinaryLayer, layerInterface) });
-        _ = Inheritance.call(self, "setTargetWithDistance", .{ layerInterface, anotherTargetDistance });
+        const anotherTargetDistance: i32 = (Inheritance.jx((JavaRc.rd(self.layerDistanceUtil) orelse { Inheritance.raiseNull(); return; }).getDistance((Inheritance.jx(Inheritance.cast(?*AllBinaryLayer, JavaRc.rd(self.base.associatedAdvancedRTSGameLayer))) orelse return), (Inheritance.jx(Inheritance.cast(?*AllBinaryLayer, layerInterface)) orelse return))) orelse return);
+        _ = self.setTargetWithDistance(layerInterface, anotherTargetDistance);
     }
     
 
     // throws Exception
     pub fn setTargetWithDistance(self: *Self, layerInterface: ?*PathFindingLayerInterface, anotherTargetDistance: i32) void {
-        _ = Inheritance.call(Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getWaypoint2LogHelper", .{  }).?, "setTarget", .{ Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*, self, layerInterface, anotherTargetDistance });
-        _ = Inheritance.call(Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getCaptionAnimationHelper", .{  }).?, "update", .{ Inheritance.fieldPointer(self.unitWaypointStrings.?, "TARGET").*, Inheritance.fieldPointer(BasicColorFactory.getInstance().?, "GREEN").* });
-        _ = Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "setLoad", .{ 0 });
-        _ = Inheritance.call(self, "setCurrentTargetDistance", .{ anotherTargetDistance });
-        _ = Inheritance.call(self, "setCurrentTargetLayerInterface", .{ Inheritance.cast(?*CollidableDestroyableDamageableLayer, layerInterface) });
-        _ = Inheritance.call(self, "setTrackingWaypoint", .{ false });
-        _ = Inheritance.call(Inheritance.fieldPointer(self, "targetListP").*.?, "clear", .{  });
-        if (!Inheritance.call(self, "isCloseRange", .{ Inheritance.cast(?*CollidableDestroyableDamageableLayer, layerInterface), anotherTargetDistance }) and Inheritance.call(self, "canInsertWaypoint", .{ 0, Inheritance.fieldPointer(self, "currentTargetLayerInterfaceP").* })) {
-            const geographicMapCellPosition: ?*GeographicMapCellPosition = Inheritance.upcast(?*GeographicMapCellPosition, Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getCurrentGeographicMapCellPosition", .{  }));
-            if (Object.same(geographicMapCellPosition, (jclinit_N70730: { Inheritance.clinit(SimpleGeographicMapCellPositionFactory); break :jclinit_N70730 Inheritance.Declaring(SimpleGeographicMapCellPositionFactory, "NULL_GEOGRAPHIC_MAP_CELL_POSITION").NULL_GEOGRAPHIC_MAP_CELL_POSITION; }))) {
+        _ = (Inheritance.jx(Inheritance.call(((Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getWaypoint2LogHelper", .{  })) orelse return) orelse { Inheritance.raiseNull(); return; }), "setTarget", .{ JavaRc.rd(self.base.associatedAdvancedRTSGameLayer), self, layerInterface, anotherTargetDistance })) orelse return);
+        _ = (Inheritance.jx(jcall_N71368: { const jcall_N71368_jo = (Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getCaptionAnimationHelper", .{  })) orelse return); const jcall_N71368_ja = .{ JavaRc.rd(Inheritance.fieldPointer((self.unitWaypointStrings orelse { Inheritance.raiseNull(); return; }), "TARGET").*), JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(BasicColorFactory.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }), "GREEN").*) }; break :jcall_N71368 Inheritance.call((jcall_N71368_jo orelse { Inheritance.raiseNull(); return; }), "update", jcall_N71368_ja); }) orelse return);
+        _ = (Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "setLoad", .{ 0 })) orelse return);
+        _ = (Inheritance.jx(self.base.setCurrentTargetDistance(anotherTargetDistance)) orelse return);
+        _ = (Inheritance.jx(self.base.setCurrentTargetLayerInterface((Inheritance.jx(Inheritance.cast(?*CollidableDestroyableDamageableLayer, layerInterface)) orelse return))) orelse return);
+        _ = (Inheritance.jx(self.base.setTrackingWaypoint(false)) orelse return);
+        _ = (Inheritance.jx((JavaRc.rd(self.base.targetListP) orelse { Inheritance.raiseNull(); return; }).clear()) orelse return);
+        if ((!(Inheritance.jx(self.isCloseRange((Inheritance.jx(Inheritance.cast(?*CollidableDestroyableDamageableLayer, layerInterface)) orelse return), anotherTargetDistance)) orelse return) and (Inheritance.jx(self.base.canInsertWaypoint(0, JavaRc.rd(self.base.currentTargetLayerInterfaceP))) orelse return))) {
+            const geographicMapCellPosition: ?*GeographicMapCellPosition = Inheritance.upcast(?*GeographicMapCellPosition, (Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getCurrentGeographicMapCellPosition", .{  })) orelse return));
+            if (Object.same(geographicMapCellPosition, JavaRc.rd((jclinit_N71900: { if (Inheritance.initialize(SimpleGeographicMapCellPositionFactory)) return; break :jclinit_N71900 Inheritance.Declaring(SimpleGeographicMapCellPositionFactory, "NULL_GEOGRAPHIC_MAP_CELL_POSITION").NULL_GEOGRAPHIC_MAP_CELL_POSITION; })))) {
                 return;
             }
-            const pathFindingLayerInterface: ?*PathFindingLayerInterface = Inheritance.upcast(?*PathFindingLayerInterface, (Inheritance.cast(?*PathFindingLayerInterface, Inheritance.fieldPointer(self, "currentTargetLayerInterfaceP").*)));
-            const waypoint: ?*WaypointBase = Inheritance.upcast(?*WaypointBase, Inheritance.call(Inheritance.call(pathFindingLayerInterface.?, "getWaypointBehavior", .{  }).?, "getWaypoint", .{  }));
-            const list: ?*BasicArrayList = Inheritance.upcast(?*BasicArrayList, Inheritance.call(waypoint.?, "getPathsListFromCacheOnly", .{ geographicMapCellPosition }));
-            _ = Inheritance.call(self, "setWaypointPathsList", .{ list });
-            if (Object.same(Inheritance.fieldPointer(self, "waypointPathsListP").*, Inheritance.call(BasicArrayListUtil.getInstance().?, "getImmutableInstance", .{  }))) {
-                self.targetWithoutCachedPathLayerInterface = Inheritance.upcast(@TypeOf(self.targetWithoutCachedPathLayerInterface), Inheritance.fieldPointer(self, "currentTargetLayerInterfaceP").*);
-            } else if (Inheritance.call(Inheritance.fieldPointer(self, "waypointPathsListP").*.?, "size", .{  }) != 0) {
-                _ = Inheritance.call(self, "setTargetPath", .{  });
+            const pathFindingLayerInterface: ?*PathFindingLayerInterface = Inheritance.upcast(?*PathFindingLayerInterface, ((Inheritance.jx(Inheritance.cast(?*PathFindingLayerInterface, JavaRc.rd(self.base.currentTargetLayerInterfaceP))) orelse return)));
+            const waypoint: ?*WaypointBase = Inheritance.upcast(?*WaypointBase, (Inheritance.jx(((Inheritance.jx(Inheritance.call((pathFindingLayerInterface orelse { Inheritance.raiseNull(); return; }), "getWaypointBehavior", .{  })) orelse return) orelse { Inheritance.raiseNull(); return; }).getWaypoint()) orelse return));
+            const list: ?*BasicArrayList = Inheritance.upcast(?*BasicArrayList, (Inheritance.jx(Inheritance.call((waypoint orelse { Inheritance.raiseNull(); return; }), "getPathsListFromCacheOnly", .{ geographicMapCellPosition })) orelse return));
+            _ = (Inheritance.jx(self.base.setWaypointPathsList(list)) orelse return);
+            if (Object.same(JavaRc.rd(self.base.waypointPathsListP), (Inheritance.jx(((Inheritance.jx(BasicArrayListUtil.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }).getImmutableInstance()) orelse return))) {
+                JavaRc.store(&self.targetWithoutCachedPathLayerInterface, Inheritance.upcast(@TypeOf(self.targetWithoutCachedPathLayerInterface), self.base.currentTargetLayerInterfaceP));
+            } else if (((Inheritance.jx((JavaRc.rd(self.base.waypointPathsListP) orelse { Inheritance.raiseNull(); return; }).size()) orelse return) != @as(i32, 0))) {
+                _ = (Inheritance.jx(self.setTargetPath()) orelse return);
             }
         }
     }
@@ -282,17 +289,17 @@ pub const GDWaypointBehavior2 = struct {
 
     // throws Exception
     pub fn setTargetPath(self: *Self) void {
-        if (!Object.same(Inheritance.fieldPointer(self, "currentTargetLayerInterfaceP").*, CollidableDestroyableDamageableLayer.getNullInstance())) {
-            if (Inheritance.call(Inheritance.fieldPointer(self, "currentTargetLayerInterfaceP").*.?, "isDestroyed", .{  })) {
-                _ = Inheritance.call(Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getWaypoint2LogHelper", .{  }).?, "setTargetPath", .{ Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").* });
-                _ = Inheritance.call(Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getCaptionAnimationHelper", .{  }).?, "update", .{ Inheritance.fieldPointer(self.unitWaypointStrings.?, "KILL").*, Inheritance.fieldPointer(BasicColorFactory.getInstance().?, "ORANGE").* });
-                _ = Inheritance.call(self, "clearTarget", .{  });
+        if (!Object.same(JavaRc.rd(self.base.currentTargetLayerInterfaceP), (Inheritance.jx(CollidableDestroyableDamageableLayer.getNullInstance()) orelse return))) {
+            if ((Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.currentTargetLayerInterfaceP) orelse { Inheritance.raiseNull(); return; }), "isDestroyed", .{  })) orelse return)) {
+                _ = (Inheritance.jx(Inheritance.call(((Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getWaypoint2LogHelper", .{  })) orelse return) orelse { Inheritance.raiseNull(); return; }), "setTargetPath", .{ JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) })) orelse return);
+                _ = (Inheritance.jx(jcall_N72641: { const jcall_N72641_jo = (Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getCaptionAnimationHelper", .{  })) orelse return); const jcall_N72641_ja = .{ JavaRc.rd(Inheritance.fieldPointer((self.unitWaypointStrings orelse { Inheritance.raiseNull(); return; }), "KILL").*), JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(BasicColorFactory.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }), "ORANGE").*) }; break :jcall_N72641 Inheritance.call((jcall_N72641_jo orelse { Inheritance.raiseNull(); return; }), "update", jcall_N72641_ja); }) orelse return);
+                _ = (Inheritance.jx(self.clearTarget()) orelse return);
                 return;
             }
-            if (Object.same(Inheritance.fieldPointer(self, "currentTargetLayerInterfaceP").*, Inheritance.call(self.waypointPathRunnable.?, "getTargetLayer", .{  }))) {
-                _ = Inheritance.call(Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getWaypoint2LogHelper", .{  }).?, "setTargetPathIgnoreNewPath", .{ Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*, self });
-                _ = Inheritance.call(self, "insertWaypoint", .{ 0, Inheritance.fieldPointer(self, "currentTargetLayerInterfaceP").* });
-                _ = Inheritance.call(self, "setRandomGeographicMapCellHistory", .{ Inheritance.fieldPointer(self, "waypointPathsListP").* });
+            if (Object.same(JavaRc.rd(self.base.currentTargetLayerInterfaceP), (Inheritance.jx((JavaRc.rd(self.waypointPathRunnable) orelse { Inheritance.raiseNull(); return; }).getTargetLayer()) orelse return))) {
+                _ = (Inheritance.jx(Inheritance.call(((Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getWaypoint2LogHelper", .{  })) orelse return) orelse { Inheritance.raiseNull(); return; }), "setTargetPathIgnoreNewPath", .{ JavaRc.rd(self.base.associatedAdvancedRTSGameLayer), self })) orelse return);
+                _ = (Inheritance.jx(self.base.insertWaypoint(0, JavaRc.rd(self.base.currentTargetLayerInterfaceP))) orelse return);
+                _ = (Inheritance.jx(self.base.setRandomGeographicMapCellHistory(JavaRc.rd(self.base.waypointPathsListP))) orelse return);
             }
         }
     }
@@ -300,47 +307,47 @@ pub const GDWaypointBehavior2 = struct {
 
     // throws Exception
     pub fn setGeographicMapCellHistoryPath(self: *Self, geographicMapCellPositionBasicArrayList: ?*BasicArrayList) void {
-        _ = Inheritance.call(self, "setCurrentPathGeographicMapCellPosition", .{ (jclinit_N71618: { Inheritance.clinit(SimpleGeographicMapCellPositionFactory); break :jclinit_N71618 Inheritance.Declaring(SimpleGeographicMapCellPositionFactory, "NULL_GEOGRAPHIC_MAP_CELL_POSITION").NULL_GEOGRAPHIC_MAP_CELL_POSITION; }) });
-        _ = Inheritance.call(self, "setNextUnvisitedPathGeographicMapCellPosition", .{ (jclinit_N71652: { Inheritance.clinit(SimpleGeographicMapCellPositionFactory); break :jclinit_N71652 Inheritance.Declaring(SimpleGeographicMapCellPositionFactory, "NULL_GEOGRAPHIC_MAP_CELL_POSITION").NULL_GEOGRAPHIC_MAP_CELL_POSITION; }) });
-        _ = Inheritance.callSuper(&self.base, "setGeographicMapCellHistoryPath", .{ geographicMapCellPositionBasicArrayList });
+        _ = (Inheritance.jx(self.base.setCurrentPathGeographicMapCellPosition(JavaRc.rd((jclinit_N73078: { if (Inheritance.initialize(SimpleGeographicMapCellPositionFactory)) return; break :jclinit_N73078 Inheritance.Declaring(SimpleGeographicMapCellPositionFactory, "NULL_GEOGRAPHIC_MAP_CELL_POSITION").NULL_GEOGRAPHIC_MAP_CELL_POSITION; })))) orelse return);
+        _ = (Inheritance.jx(self.setNextUnvisitedPathGeographicMapCellPosition(JavaRc.rd((jclinit_N73125: { if (Inheritance.initialize(SimpleGeographicMapCellPositionFactory)) return; break :jclinit_N73125 Inheritance.Declaring(SimpleGeographicMapCellPositionFactory, "NULL_GEOGRAPHIC_MAP_CELL_POSITION").NULL_GEOGRAPHIC_MAP_CELL_POSITION; })))) orelse return);
+        _ = self.base.setGeographicMapCellHistoryPath(geographicMapCellPositionBasicArrayList);
     }
     
 
     // throws Exception
     pub fn processWaypoint(self: *Self) void {
-        const size: i32 = Inheritance.call(Inheritance.fieldPointer(self, "targetListP").*.?, "size", .{  });
-        if (size > 0) {
-            const targetLayer: ?*PathFindingLayerInterface = Inheritance.upcast(?*PathFindingLayerInterface, Inheritance.cast(?*PathFindingLayerInterface, Inheritance.call(Inheritance.fieldPointer(self, "targetListP").*.?, "get", .{ 0 })));
-            _ = Inheritance.call(Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getWaypoint2LogHelper", .{  }).?, "processWaypoint", .{ Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*, self, targetLayer, size });
-            if (Inheritance.call(targetLayer.?, "isDestroyed", .{  })) {
-                _ = Inheritance.call(Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getCaptionAnimationHelper", .{  }).?, "update", .{ Inheritance.fieldPointer(self.unitWaypointStrings.?, "WAYPOINT_DESTROYED_SHORT").*, Inheritance.fieldPointer(BasicColorFactory.getInstance().?, "YELLOW").* });
-                _ = Inheritance.call(self, "removeWaypoint", .{ targetLayer, Inheritance.fieldPointer(self.unitWaypointStrings.?, "WAYPOINT_DESTROYED").* });
+        const size: i32 = (Inheritance.jx((JavaRc.rd(self.base.targetListP) orelse { Inheritance.raiseNull(); return; }).size()) orelse return);
+        if ((size > @as(i32, 0))) {
+            const targetLayer: ?*PathFindingLayerInterface = Inheritance.upcast(?*PathFindingLayerInterface, (Inheritance.jx(Inheritance.cast(?*PathFindingLayerInterface, (Inheritance.jx((JavaRc.rd(self.base.targetListP) orelse { Inheritance.raiseNull(); return; }).get(0)) orelse return))) orelse return));
+            _ = (Inheritance.jx(Inheritance.call(((Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getWaypoint2LogHelper", .{  })) orelse return) orelse { Inheritance.raiseNull(); return; }), "processWaypoint", .{ JavaRc.rd(self.base.associatedAdvancedRTSGameLayer), self, targetLayer, size })) orelse return);
+            if ((Inheritance.jx(Inheritance.call((targetLayer orelse { Inheritance.raiseNull(); return; }), "isDestroyed", .{  })) orelse return)) {
+                _ = (Inheritance.jx(jcall_N74864: { const jcall_N74864_jo = (Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getCaptionAnimationHelper", .{  })) orelse return); const jcall_N74864_ja = .{ JavaRc.rd(Inheritance.fieldPointer((self.unitWaypointStrings orelse { Inheritance.raiseNull(); return; }), "WAYPOINT_DESTROYED_SHORT").*), JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(BasicColorFactory.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }), "YELLOW").*) }; break :jcall_N74864 Inheritance.call((jcall_N74864_jo orelse { Inheritance.raiseNull(); return; }), "update", jcall_N74864_ja); }) orelse return);
+                _ = (Inheritance.jx(self.removeWaypoint(targetLayer, JavaRc.rd(Inheritance.fieldPointer((self.unitWaypointStrings orelse { Inheritance.raiseNull(); return; }), "WAYPOINT_DESTROYED").*))) orelse return);
             } else {
-                const geographicMapCellPosition: ?*GeographicMapCellPosition = Inheritance.upcast(?*GeographicMapCellPosition, Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getCurrentGeographicMapCellPosition", .{  }));
-                if (Object.same(geographicMapCellPosition, (jclinit_N72085: { Inheritance.clinit(SimpleGeographicMapCellPositionFactory); break :jclinit_N72085 Inheritance.Declaring(SimpleGeographicMapCellPositionFactory, "NULL_GEOGRAPHIC_MAP_CELL_POSITION").NULL_GEOGRAPHIC_MAP_CELL_POSITION; }))) {
+                const geographicMapCellPosition: ?*GeographicMapCellPosition = Inheritance.upcast(?*GeographicMapCellPosition, (Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getCurrentGeographicMapCellPosition", .{  })) orelse return));
+                if (Object.same(geographicMapCellPosition, JavaRc.rd((jclinit_N73667: { if (Inheritance.initialize(SimpleGeographicMapCellPositionFactory)) return; break :jclinit_N73667 Inheritance.Declaring(SimpleGeographicMapCellPositionFactory, "NULL_GEOGRAPHIC_MAP_CELL_POSITION").NULL_GEOGRAPHIC_MAP_CELL_POSITION; })))) {
                     return;
                 }
-                if (Inheritance.call(self, "isTrackingWaypoint", .{  })) {
-                    _ = Inheritance.call(Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getWaypoint2LogHelper", .{  }).?, "processWaypointTracked", .{ Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*, self });
-                    if (Inheritance.call(self, "visitIfAtMidPoint", .{ geographicMapCellPosition })) {
-                        _ = Inheritance.call(Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getWaypoint2LogHelper", .{  }).?, "processWaypointTrackedVisit", .{ Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*, geographicMapCellPosition });
+                if ((Inheritance.jx(self.base.isTrackingWaypoint()) orelse return)) {
+                    _ = (Inheritance.jx(Inheritance.call(((Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getWaypoint2LogHelper", .{  })) orelse return) orelse { Inheritance.raiseNull(); return; }), "processWaypointTracked", .{ JavaRc.rd(self.base.associatedAdvancedRTSGameLayer), self })) orelse return);
+                    if ((Inheritance.jx(self.visitIfAtMidPoint(geographicMapCellPosition)) orelse return)) {
+                        _ = (Inheritance.jx(Inheritance.call(((Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getWaypoint2LogHelper", .{  })) orelse return) orelse { Inheritance.raiseNull(); return; }), "processWaypointTrackedVisit", .{ JavaRc.rd(self.base.associatedAdvancedRTSGameLayer), geographicMapCellPosition })) orelse return);
                     }
-                    if (Inheritance.call(Inheritance.fieldPointer(self, "currentGeographicMapCellHistoryP").*.?, "isAllVisited2", .{  }) and !Object.same(Inheritance.fieldPointer(self, "currentTargetLayerInterfaceP").*, CollidableDestroyableDamageableLayer.getNullInstance())) {
-                        const oldWaypointLayer: ?*PathFindingLayerInterface = Inheritance.upcast(?*PathFindingLayerInterface, Inheritance.cast(?*PathFindingLayerInterface, Inheritance.fieldPointer(self, "currentTargetLayerInterfaceP").*));
-                        _ = Inheritance.call(Inheritance.call(Inheritance.call(oldWaypointLayer.?, "getWaypointBehavior", .{  }).?, "getWaypoint", .{  }).?, "visit", .{ Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").* });
-                        _ = Inheritance.call(Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getCaptionAnimationHelper", .{  }).?, "update", .{ Inheritance.fieldPointer(self.unitWaypointStrings.?, "ALL_VISITED_SHORT").*, Inheritance.fieldPointer(BasicColorFactory.getInstance().?, "GREEN").* });
-                        _ = Inheritance.call(self, "updatePathOnTargetMove", .{ Inheritance.fieldPointer(self.unitWaypointStrings.?, "_ALL_VISITED_SHORT").* });
+                    if (((Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.currentGeographicMapCellHistoryP) orelse { Inheritance.raiseNull(); return; }), "isAllVisited2", .{  })) orelse return) and !Object.same(JavaRc.rd(self.base.currentTargetLayerInterfaceP), (Inheritance.jx(CollidableDestroyableDamageableLayer.getNullInstance()) orelse return)))) {
+                        const oldWaypointLayer: ?*PathFindingLayerInterface = Inheritance.upcast(?*PathFindingLayerInterface, (Inheritance.jx(Inheritance.cast(?*PathFindingLayerInterface, JavaRc.rd(self.base.currentTargetLayerInterfaceP))) orelse return));
+                        _ = (Inheritance.jx(Inheritance.call(((Inheritance.jx(((Inheritance.jx(Inheritance.call((oldWaypointLayer orelse { Inheritance.raiseNull(); return; }), "getWaypointBehavior", .{  })) orelse return) orelse { Inheritance.raiseNull(); return; }).getWaypoint()) orelse return) orelse { Inheritance.raiseNull(); return; }), "visit", .{ JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) })) orelse return);
+                        _ = (Inheritance.jx(jcall_N74688: { const jcall_N74688_jo = (Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getCaptionAnimationHelper", .{  })) orelse return); const jcall_N74688_ja = .{ JavaRc.rd(Inheritance.fieldPointer((self.unitWaypointStrings orelse { Inheritance.raiseNull(); return; }), "ALL_VISITED_SHORT").*), JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(BasicColorFactory.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }), "GREEN").*) }; break :jcall_N74688 Inheritance.call((jcall_N74688_jo orelse { Inheritance.raiseNull(); return; }), "update", jcall_N74688_ja); }) orelse return);
+                        _ = (Inheritance.jx(self.updatePathOnTargetMove(JavaRc.rd(Inheritance.fieldPointer((self.unitWaypointStrings orelse { Inheritance.raiseNull(); return; }), "_ALL_VISITED_SHORT").*))) orelse return);
                     }
-                } else if (Object.same(Inheritance.fieldPointer(self, "currentTargetLayerInterfaceP").*, CollidableDestroyableDamageableLayer.getNullInstance()) or Inheritance.fieldPointer(self, "waypointOverridesAttacking").*) {
-                    const list: ?*BasicArrayList = Inheritance.upcast(?*BasicArrayList, Inheritance.call(Inheritance.call(Inheritance.call(targetLayer.?, "getWaypointBehavior", .{  }).?, "getWaypoint", .{  }).?, "getPathsListFromCacheOnly", .{ geographicMapCellPosition }));
-                    _ = Inheritance.call(self, "setWaypointPathsList", .{ list });
-                    if (Object.same(Inheritance.fieldPointer(self, "waypointPathsListP").*, Inheritance.call(BasicArrayListUtil.getInstance().?, "getImmutableInstance", .{  }))) {
+                } else if ((Object.same(JavaRc.rd(self.base.currentTargetLayerInterfaceP), (Inheritance.jx(CollidableDestroyableDamageableLayer.getNullInstance()) orelse return)) or self.base.base.waypointOverridesAttacking)) {
+                    const list: ?*BasicArrayList = Inheritance.upcast(?*BasicArrayList, (Inheritance.jx(Inheritance.call(((Inheritance.jx(((Inheritance.jx(Inheritance.call((targetLayer orelse { Inheritance.raiseNull(); return; }), "getWaypointBehavior", .{  })) orelse return) orelse { Inheritance.raiseNull(); return; }).getWaypoint()) orelse return) orelse { Inheritance.raiseNull(); return; }), "getPathsListFromCacheOnly", .{ geographicMapCellPosition })) orelse return));
+                    _ = (Inheritance.jx(self.base.setWaypointPathsList(list)) orelse return);
+                    if (Object.same(JavaRc.rd(self.base.waypointPathsListP), (Inheritance.jx(((Inheritance.jx(BasicArrayListUtil.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }).getImmutableInstance()) orelse return))) {
                         self.waitingOnWaypointPath = true;
-                        _ = Inheritance.call(Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getCaptionAnimationHelper", .{  }).?, "update", .{ Inheritance.fieldPointer(self.unitWaypointStrings.?, "THINKING").*, Inheritance.fieldPointer(BasicColorFactory.getInstance().?, "GREEN").* });
-                        _ = Inheritance.call(self, "runWaypointPathTask", .{ targetLayer });
+                        _ = (Inheritance.jx(jcall_N74051: { const jcall_N74051_jo = (Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getCaptionAnimationHelper", .{  })) orelse return); const jcall_N74051_ja = .{ JavaRc.rd(Inheritance.fieldPointer((self.unitWaypointStrings orelse { Inheritance.raiseNull(); return; }), "THINKING").*), JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(BasicColorFactory.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }), "GREEN").*) }; break :jcall_N74051 Inheritance.call((jcall_N74051_jo orelse { Inheritance.raiseNull(); return; }), "update", jcall_N74051_ja); }) orelse return);
+                        _ = (Inheritance.jx(self.runWaypointPathTask(targetLayer)) orelse return);
                         return;
                     }
-                    _ = Inheritance.call(self, "setWaypointPath", .{ targetLayer });
+                    _ = (Inheritance.jx(self.setWaypointPath(targetLayer)) orelse return);
                 }
             }
         }
@@ -349,47 +356,48 @@ pub const GDWaypointBehavior2 = struct {
 
     // throws Exception
     pub fn wander(self: *Self) void {
-        if (Inheritance.call(Inheritance.fieldPointer(self, "currentGeographicMapCellHistoryP").*.?, "isAllVisited2", .{  })) {
-            _ = Inheritance.call(Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getWaypoint2LogHelper", .{  }).?, "wander", .{ Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").* });
-            _ = Inheritance.call(Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getCaptionAnimationHelper", .{  }).?, "update", .{ Inheritance.fieldPointer(self.unitWaypointStrings.?, "WANDERING").*, Inheritance.fieldPointer(BasicColorFactory.getInstance().?, "RED").* });
-            _ = Inheritance.call(self.wanderPathsList.?, "clear", .{  });
-            _ = Inheritance.call(self.wanderPathsList.?, "add", .{ Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getSurroundingGeographicMapCellPositionList", .{  }) });
-            _ = Inheritance.call(self, "setRandomGeographicMapCellHistory", .{ self.wanderPathsList });
+        if ((Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.currentGeographicMapCellHistoryP) orelse { Inheritance.raiseNull(); return; }), "isAllVisited2", .{  })) orelse return)) {
+            _ = (Inheritance.jx(Inheritance.call(((Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getWaypoint2LogHelper", .{  })) orelse return) orelse { Inheritance.raiseNull(); return; }), "wander", .{ JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) })) orelse return);
+            _ = (Inheritance.jx(jcall_N75188: { const jcall_N75188_jo = (Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getCaptionAnimationHelper", .{  })) orelse return); const jcall_N75188_ja = .{ JavaRc.rd(Inheritance.fieldPointer((self.unitWaypointStrings orelse { Inheritance.raiseNull(); return; }), "WANDERING").*), JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(BasicColorFactory.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }), "RED").*) }; break :jcall_N75188 Inheritance.call((jcall_N75188_jo orelse { Inheritance.raiseNull(); return; }), "update", jcall_N75188_ja); }) orelse return);
+            _ = (Inheritance.jx((JavaRc.rd(self.wanderPathsList) orelse { Inheritance.raiseNull(); return; }).clear()) orelse return);
+            _ = (Inheritance.jx(jcall_N75332: { const jcall_N75332_jo = JavaRc.rd(self.wanderPathsList); const jcall_N75332_ja = .{ (Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getSurroundingGeographicMapCellPositionList", .{  })) orelse return) }; break :jcall_N75332 Inheritance.call((jcall_N75332_jo orelse { Inheritance.raiseNull(); return; }), "add", jcall_N75332_ja); }) orelse return);
+            _ = (Inheritance.jx(self.base.setRandomGeographicMapCellHistory(JavaRc.rd(self.wanderPathsList))) orelse return);
         }
-        _ = Inheritance.call(self, "visitIfAtMidPoint", .{ Inheritance.call(self, "getCurrentPathGeographicMapCellPosition", .{  }) });
-        _ = Inheritance.call(self, "updateCurrentPathGeographicMapCellPosition", .{  });
-        _ = Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "trackTo", .{ Inheritance.fieldPointer(self.unitWaypointStrings.?, "NEXT_PATH_NODE").* });
+        _ = (Inheritance.jx(self.visitIfAtMidPoint((Inheritance.jx(self.base.getCurrentPathGeographicMapCellPosition()) orelse return))) orelse return);
+        _ = (Inheritance.jx(self.updateCurrentPathGeographicMapCellPosition()) orelse return);
+        _ = Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "trackTo", .{ JavaRc.rd(Inheritance.fieldPointer((self.unitWaypointStrings orelse { Inheritance.raiseNull(); return; }), "NEXT_PATH_NODE").*) });
     }
     
 
     pub fn visitIfAtMidPoint(self: *Self, geographicMapCellPosition: ?*GeographicMapCellPosition) bool {
-        const unitLayer: ?*CollidableDestroyableDamageableLayer = Inheritance.upcast(?*CollidableDestroyableDamageableLayer, Inheritance.cast(?*CollidableDestroyableDamageableLayer, Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*));
-        if (!Object.same(geographicMapCellPosition, (jclinit_N73575: { Inheritance.clinit(SimpleGeographicMapCellPositionFactory); break :jclinit_N73575 Inheritance.Declaring(SimpleGeographicMapCellPositionFactory, "NULL_GEOGRAPHIC_MAP_CELL_POSITION").NULL_GEOGRAPHIC_MAP_CELL_POSITION; })) and Object.same(self.nextUnvisitedPathGeographicMapCellPositionP, geographicMapCellPosition)) {
-            const point: ?*GPoint = Inheritance.upcast(?*GPoint, Inheritance.call(geographicMapCellPosition.?, "getMidPoint", .{  }));
-            const afterNextPoint: ?*GPoint = Inheritance.upcast(?*GPoint, Inheritance.call(self.afterNextUnvisitedPathGeographicMapCellPosition.?, "getMidPoint", .{  }));
+        const JReturn_15 = bool;
+        const unitLayer: ?*CollidableDestroyableDamageableLayer = Inheritance.upcast(?*CollidableDestroyableDamageableLayer, (Inheritance.jx(Inheritance.cast(?*CollidableDestroyableDamageableLayer, JavaRc.rd(self.base.associatedAdvancedRTSGameLayer))) orelse return Inheritance.none(JReturn_15)));
+        if ((!Object.same(geographicMapCellPosition, JavaRc.rd((jclinit_N75707: { if (Inheritance.initialize(SimpleGeographicMapCellPositionFactory)) return Inheritance.none(JReturn_15); break :jclinit_N75707 Inheritance.Declaring(SimpleGeographicMapCellPositionFactory, "NULL_GEOGRAPHIC_MAP_CELL_POSITION").NULL_GEOGRAPHIC_MAP_CELL_POSITION; }))) and Object.same(JavaRc.rd(self.nextUnvisitedPathGeographicMapCellPositionP), geographicMapCellPosition))) {
+            const point: ?*GPoint = Inheritance.upcast(?*GPoint, (Inheritance.jx((geographicMapCellPosition orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_15); }).getMidPoint()) orelse return Inheritance.none(JReturn_15)));
+            const afterNextPoint: ?*GPoint = Inheritance.upcast(?*GPoint, (Inheritance.jx((JavaRc.rd(self.afterNextUnvisitedPathGeographicMapCellPosition) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_15); }).getMidPoint()) orelse return Inheritance.none(JReturn_15)));
             var beyondMidPoint: bool = true;
-            if (Object.same(Inheritance.call(geographicMapCellPosition.?, "getColumn", .{  }), Inheritance.call(self.afterNextUnvisitedPathGeographicMapCellPosition.?, "getColumn", .{  }))) {
-            } else if (Inheritance.arithmetic(.less, Inheritance.call(point.?, "getX", .{  }), Inheritance.call(afterNextPoint.?, "getX", .{  }))) {
-                if (Inheritance.arithmetic(.less, Inheritance.plus(Inheritance.call(unitLayer.?, "getXP", .{  }), Inheritance.call(unitLayer.?, "getHalfWidth", .{  })), Inheritance.call(point.?, "getX", .{  }))) {
+            if (((Inheritance.jx((geographicMapCellPosition orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_15); }).base.getColumn()) orelse return Inheritance.none(JReturn_15)) == (Inheritance.jx((JavaRc.rd(self.afterNextUnvisitedPathGeographicMapCellPosition) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_15); }).base.getColumn()) orelse return Inheritance.none(JReturn_15)))) {
+            } else if (((Inheritance.jx(Inheritance.call((point orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_15); }), "getX", .{  })) orelse return Inheritance.none(JReturn_15)) < (Inheritance.jx(Inheritance.call((afterNextPoint orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_15); }), "getX", .{  })) orelse return Inheritance.none(JReturn_15)))) {
+                if ((((Inheritance.jx((unitLayer orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_15); }).base.base.base.getXP()) orelse return Inheritance.none(JReturn_15)) +% (Inheritance.jx((unitLayer orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_15); }).base.base.base.getHalfWidth()) orelse return Inheritance.none(JReturn_15))) < (Inheritance.jx(Inheritance.call((point orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_15); }), "getX", .{  })) orelse return Inheritance.none(JReturn_15)))) {
                     beyondMidPoint = false;
                 }
             } else {
-                if (Inheritance.arithmetic(.greater, Inheritance.plus(Inheritance.call(unitLayer.?, "getXP", .{  }), Inheritance.call(unitLayer.?, "getHalfWidth", .{  })), Inheritance.call(point.?, "getX", .{  }))) {
+                if ((((Inheritance.jx((unitLayer orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_15); }).base.base.base.getXP()) orelse return Inheritance.none(JReturn_15)) +% (Inheritance.jx((unitLayer orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_15); }).base.base.base.getHalfWidth()) orelse return Inheritance.none(JReturn_15))) > (Inheritance.jx(Inheritance.call((point orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_15); }), "getX", .{  })) orelse return Inheritance.none(JReturn_15)))) {
                     beyondMidPoint = false;
                 }
             }
-            if (Object.same(Inheritance.call(geographicMapCellPosition.?, "getRow", .{  }), Inheritance.call(self.afterNextUnvisitedPathGeographicMapCellPosition.?, "getRow", .{  }))) {
-            } else if (Inheritance.arithmetic(.less, Inheritance.call(point.?, "getY", .{  }), Inheritance.call(afterNextPoint.?, "getY", .{  }))) {
-                if (Inheritance.arithmetic(.less, Inheritance.plus(Inheritance.call(unitLayer.?, "getYP", .{  }), Inheritance.call(unitLayer.?, "getHalfHeight", .{  })), Inheritance.call(point.?, "getY", .{  }))) {
+            if (((Inheritance.jx((geographicMapCellPosition orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_15); }).base.getRow()) orelse return Inheritance.none(JReturn_15)) == (Inheritance.jx((JavaRc.rd(self.afterNextUnvisitedPathGeographicMapCellPosition) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_15); }).base.getRow()) orelse return Inheritance.none(JReturn_15)))) {
+            } else if (((Inheritance.jx(Inheritance.call((point orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_15); }), "getY", .{  })) orelse return Inheritance.none(JReturn_15)) < (Inheritance.jx(Inheritance.call((afterNextPoint orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_15); }), "getY", .{  })) orelse return Inheritance.none(JReturn_15)))) {
+                if ((((Inheritance.jx((unitLayer orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_15); }).base.base.base.getYP()) orelse return Inheritance.none(JReturn_15)) +% (Inheritance.jx((unitLayer orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_15); }).base.base.base.getHalfHeight()) orelse return Inheritance.none(JReturn_15))) < (Inheritance.jx(Inheritance.call((point orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_15); }), "getY", .{  })) orelse return Inheritance.none(JReturn_15)))) {
                     beyondMidPoint = false;
                 }
             } else {
-                if (Inheritance.arithmetic(.greater, Inheritance.plus(Inheritance.call(unitLayer.?, "getYP", .{  }), Inheritance.call(unitLayer.?, "getHalfHeight", .{  })), Inheritance.call(point.?, "getY", .{  }))) {
+                if ((((Inheritance.jx((unitLayer orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_15); }).base.base.base.getYP()) orelse return Inheritance.none(JReturn_15)) +% (Inheritance.jx((unitLayer orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_15); }).base.base.base.getHalfHeight()) orelse return Inheritance.none(JReturn_15))) > (Inheritance.jx(Inheritance.call((point orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_15); }), "getY", .{  })) orelse return Inheritance.none(JReturn_15)))) {
                     beyondMidPoint = false;
                 }
             }
             if (beyondMidPoint) {
-                return Inheritance.call(Inheritance.fieldPointer(self, "currentGeographicMapCellHistoryP").*.?, "visit", .{ geographicMapCellPosition });
+                return (JavaRc.rd(self.base.currentGeographicMapCellHistoryP) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_15); }).visit(geographicMapCellPosition);
             }
         }
         return false;
@@ -399,133 +407,136 @@ pub const GDWaypointBehavior2 = struct {
     // throws Exception
     pub fn processTargetList(self: *Self) void {
         {
-            var index: i32 = Inheritance.call(Inheritance.call(self, "getPossibleTargetList", .{  }).?, "size", .{  }) - 1;
-            while (index >= 0) : (index -= 1) {
-            const layerInterface: ?*PathFindingLayerInterface = Inheritance.upcast(?*PathFindingLayerInterface, Inheritance.cast(?*PathFindingLayerInterface, Inheritance.call(Inheritance.call(self, "getPossibleTargetList", .{  }).?, "get", .{ index })));
-            if (Inheritance.call(layerInterface.?, "isDestroyed", .{  })) {
-                _ = Inheritance.call(Inheritance.call(self, "getPossibleTargetList", .{  }).?, "remove", .{ layerInterface });
+            var index: i32 = ((Inheritance.jx(((Inheritance.jx(self.base.getPossibleTargetList()) orelse return) orelse { Inheritance.raiseNull(); return; }).size()) orelse return) -% @as(i32, 1));
+            while ((index >= @as(i32, 0))) : (index -%= 1) {
+            const jrcl_N76857 = JavaRc.enter(); defer JavaRc.leave(jrcl_N76857);
+            const layerInterface: ?*PathFindingLayerInterface = Inheritance.upcast(?*PathFindingLayerInterface, (Inheritance.jx(Inheritance.cast(?*PathFindingLayerInterface, (Inheritance.jx(((Inheritance.jx(self.base.getPossibleTargetList()) orelse return) orelse { Inheritance.raiseNull(); return; }).get(index)) orelse return))) orelse return));
+            if ((Inheritance.jx(Inheritance.call((layerInterface orelse { Inheritance.raiseNull(); return; }), "isDestroyed", .{  })) orelse return)) {
+                _ = (Inheritance.jx(Inheritance.call(((Inheritance.jx(self.base.getPossibleTargetList()) orelse return) orelse { Inheritance.raiseNull(); return; }), "remove", .{ layerInterface })) orelse return);
             } else {
-                _ = Inheritance.call(self, "onEnemyMovement", .{ layerInterface });
+                _ = (Inheritance.jx(self.onEnemyMovement(layerInterface)) orelse return);
             }
             }
         }
-        if (!Object.same(self.targetWithoutCachedPathLayerInterface, CollidableDestroyableDamageableLayer.getNullInstance())) {
+        if (!Object.same(JavaRc.rd(self.targetWithoutCachedPathLayerInterface), (Inheritance.jx(CollidableDestroyableDamageableLayer.getNullInstance()) orelse return))) {
             self.waitingOnTargetPath = true;
-            _ = Inheritance.call(Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getCaptionAnimationHelper", .{  }).?, "update", .{ Inheritance.fieldPointer(self.unitWaypointStrings.?, "THINKING_ABOUT_TARGET").*, Inheritance.fieldPointer(BasicColorFactory.getInstance().?, "GREEN").* });
-            _ = Inheritance.call(self, "runWaypointPathTask", .{ Inheritance.cast(?*PathFindingLayerInterface, Inheritance.fieldPointer(self, "currentTargetLayerInterfaceP").*) });
-            self.targetWithoutCachedPathLayerInterface = Inheritance.upcast(@TypeOf(self.targetWithoutCachedPathLayerInterface), CollidableDestroyableDamageableLayer.getNullInstance());
+            _ = (Inheritance.jx(jcall_N77317: { const jcall_N77317_jo = (Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getCaptionAnimationHelper", .{  })) orelse return); const jcall_N77317_ja = .{ JavaRc.rd(Inheritance.fieldPointer((self.unitWaypointStrings orelse { Inheritance.raiseNull(); return; }), "THINKING_ABOUT_TARGET").*), JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(BasicColorFactory.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }), "GREEN").*) }; break :jcall_N77317 Inheritance.call((jcall_N77317_jo orelse { Inheritance.raiseNull(); return; }), "update", jcall_N77317_ja); }) orelse return);
+            _ = (Inheritance.jx(self.runWaypointPathTask((Inheritance.jx(Inheritance.cast(?*PathFindingLayerInterface, JavaRc.rd(self.base.currentTargetLayerInterfaceP))) orelse return))) orelse return);
+            JavaRc.store(&self.targetWithoutCachedPathLayerInterface, Inheritance.upcast(@TypeOf(self.targetWithoutCachedPathLayerInterface), (Inheritance.jx(CollidableDestroyableDamageableLayer.getNullInstance()) orelse return)));
         }
-        _ = Inheritance.call(Inheritance.call(self, "getPossibleTargetList", .{  }).?, "clear", .{  });
+        _ = ((Inheritance.jx(self.base.getPossibleTargetList()) orelse return) orelse { Inheritance.raiseNull(); return; }).clear();
     }
     
 
     // throws Exception
     pub fn processTargeting(self: *Self) void {
-        if (!Object.same(Inheritance.fieldPointer(self, "currentTargetLayerInterfaceP").*, CollidableDestroyableDamageableLayer.getNullInstance()) and (Inheritance.call(self, "isInSensorRange", .{ Inheritance.fieldPointer(self, "currentTargetLayerInterfaceP").*, Inheritance.call(self, "getCurrentTargetDistance", .{  }) }) or Inheritance.call(self, "isTrackingWaypoint", .{  }) or self.targetWithoutSensors)) {
-            if (Inheritance.call(Inheritance.fieldPointer(self, "currentTargetLayerInterfaceP").*.?, "isDestroyed", .{  })) {
-                _ = Inheritance.call(Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getWaypoint2LogHelper", .{  }).?, "targetDestroyed", .{ Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").* });
-                _ = Inheritance.call(Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getCaptionAnimationHelper", .{  }).?, "update", .{ Inheritance.fieldPointer(self.unitWaypointStrings.?, "KILL").*, Inheritance.fieldPointer(BasicColorFactory.getInstance().?, "ORANGE").* });
-                _ = Inheritance.call(self, "clearTarget", .{  });
+        if ((!Object.same(JavaRc.rd(self.base.currentTargetLayerInterfaceP), (Inheritance.jx(CollidableDestroyableDamageableLayer.getNullInstance()) orelse return)) and ((((Inheritance.jx(self.isInSensorRange(JavaRc.rd(self.base.currentTargetLayerInterfaceP), (Inheritance.jx(self.base.getCurrentTargetDistance()) orelse return))) orelse return) or (Inheritance.jx(self.base.isTrackingWaypoint()) orelse return)) or self.targetWithoutSensors)))) {
+            if ((Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.currentTargetLayerInterfaceP) orelse { Inheritance.raiseNull(); return; }), "isDestroyed", .{  })) orelse return)) {
+                _ = (Inheritance.jx(Inheritance.call(((Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getWaypoint2LogHelper", .{  })) orelse return) orelse { Inheritance.raiseNull(); return; }), "targetDestroyed", .{ JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) })) orelse return);
+                _ = (Inheritance.jx(jcall_N78103: { const jcall_N78103_jo = (Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getCaptionAnimationHelper", .{  })) orelse return); const jcall_N78103_ja = .{ JavaRc.rd(Inheritance.fieldPointer((self.unitWaypointStrings orelse { Inheritance.raiseNull(); return; }), "KILL").*), JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(BasicColorFactory.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }), "ORANGE").*) }; break :jcall_N78103 Inheritance.call((jcall_N78103_jo orelse { Inheritance.raiseNull(); return; }), "update", jcall_N78103_ja); }) orelse return);
+                _ = (Inheritance.jx(self.clearTarget()) orelse return);
                 return;
             }
             var dx: i32 = 0;
             var dy: i32 = 0;
-            const associatedAdvancedRTSGameLayer2: ?*CollidableDestroyableDamageableLayer = Inheritance.upcast(?*CollidableDestroyableDamageableLayer, Inheritance.cast(?*CollidableDestroyableDamageableLayer, Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*));
-            if (Inheritance.call(self, "isTrackingWaypoint", .{  })) {
-                _ = Inheritance.call(self, "updateCurrentPathGeographicMapCellPosition", .{  });
-                const point: ?*GPoint = Inheritance.upcast(?*GPoint, Inheritance.call(self.nextUnvisitedPathGeographicMapCellPositionP.?, "getMidPoint", .{  }));
-                const geographicMapCompositeInterface: ?*GeographicMapCompositeInterface = Inheritance.upcast(?*GeographicMapCompositeInterface, Inheritance.cast(?*GeographicMapCompositeInterface, Inheritance.fieldPointer(associatedAdvancedRTSGameLayer2.?, "allBinaryGameLayerManagerP").*));
-                const geographicMapInterface: ?*BasicGeographicMap = Inheritance.upcast(?*BasicGeographicMap, Inheritance.call(geographicMapCompositeInterface.?, "getGeographicMapInterface", .{  })[@intCast(0)]);
-                const tiledLayer: ?*AllBinaryTiledLayer = Inheritance.upcast(?*AllBinaryTiledLayer, Inheritance.call(geographicMapInterface.?, "getAllBinaryTiledLayer", .{  }));
-                dx = Inheritance.plus(Inheritance.arithmetic(.subtract, Inheritance.plus(Inheritance.call(associatedAdvancedRTSGameLayer2.?, "getXP", .{  }), Inheritance.call(associatedAdvancedRTSGameLayer2.?, "getHalfWidth", .{  })), Inheritance.call(point.?, "getX", .{  })), Inheritance.call(tiledLayer.?, "getXP", .{  }));
-                dy = Inheritance.plus(Inheritance.arithmetic(.subtract, Inheritance.plus(Inheritance.call(associatedAdvancedRTSGameLayer2.?, "getYP", .{  }), Inheritance.call(associatedAdvancedRTSGameLayer2.?, "getHalfHeight", .{  })), Inheritance.call(point.?, "getY", .{  })), Inheritance.call(tiledLayer.?, "getYP", .{  }));
-                _ = Inheritance.call(Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getWaypoint2LogHelper", .{  }).?, "processTargeting", .{ Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*, dx, dy });
+            const associatedAdvancedRTSGameLayer2: ?*CollidableDestroyableDamageableLayer = Inheritance.upcast(?*CollidableDestroyableDamageableLayer, (Inheritance.jx(Inheritance.cast(?*CollidableDestroyableDamageableLayer, JavaRc.rd(self.base.associatedAdvancedRTSGameLayer))) orelse return));
+            if ((Inheritance.jx(self.base.isTrackingWaypoint()) orelse return)) {
+                _ = (Inheritance.jx(self.updateCurrentPathGeographicMapCellPosition()) orelse return);
+                const point: ?*GPoint = Inheritance.upcast(?*GPoint, (Inheritance.jx((JavaRc.rd(self.nextUnvisitedPathGeographicMapCellPositionP) orelse { Inheritance.raiseNull(); return; }).getMidPoint()) orelse return));
+                const geographicMapCompositeInterface: ?*GeographicMapCompositeInterface = Inheritance.upcast(?*GeographicMapCompositeInterface, (Inheritance.jx(Inheritance.cast(?*GeographicMapCompositeInterface, JavaRc.rd(Inheritance.fieldPointer((associatedAdvancedRTSGameLayer2 orelse { Inheritance.raiseNull(); return; }), "allBinaryGameLayerManagerP").*))) orelse return));
+                const geographicMapInterface: ?*BasicGeographicMap = Inheritance.upcast(?*BasicGeographicMap, JavaRc.rd((Inheritance.at((Inheritance.jx(Inheritance.call((geographicMapCompositeInterface orelse { Inheritance.raiseNull(); return; }), "getGeographicMapInterface", .{  })) orelse return), 0) orelse return).*));
+                const tiledLayer: ?*AllBinaryTiledLayer = Inheritance.upcast(?*AllBinaryTiledLayer, (Inheritance.jx(Inheritance.call((geographicMapInterface orelse { Inheritance.raiseNull(); return; }), "getAllBinaryTiledLayer", .{  })) orelse return));
+                dx = ((((Inheritance.jx((associatedAdvancedRTSGameLayer2 orelse { Inheritance.raiseNull(); return; }).base.base.base.getXP()) orelse return) +% (Inheritance.jx((associatedAdvancedRTSGameLayer2 orelse { Inheritance.raiseNull(); return; }).base.base.base.getHalfWidth()) orelse return)) -% (Inheritance.jx(Inheritance.call((point orelse { Inheritance.raiseNull(); return; }), "getX", .{  })) orelse return)) +% (Inheritance.jx((tiledLayer orelse { Inheritance.raiseNull(); return; }).base.getXP()) orelse return));
+                dy = ((((Inheritance.jx((associatedAdvancedRTSGameLayer2 orelse { Inheritance.raiseNull(); return; }).base.base.base.getYP()) orelse return) +% (Inheritance.jx((associatedAdvancedRTSGameLayer2 orelse { Inheritance.raiseNull(); return; }).base.base.base.getHalfHeight()) orelse return)) -% (Inheritance.jx(Inheritance.call((point orelse { Inheritance.raiseNull(); return; }), "getY", .{  })) orelse return)) +% (Inheritance.jx((tiledLayer orelse { Inheritance.raiseNull(); return; }).base.getYP()) orelse return));
+                _ = (Inheritance.jx(Inheritance.call(((Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getWaypoint2LogHelper", .{  })) orelse return) orelse { Inheritance.raiseNull(); return; }), "processTargeting", .{ JavaRc.rd(self.base.associatedAdvancedRTSGameLayer), dx, dy })) orelse return);
             } else {
-                _ = Inheritance.call(Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getWaypoint2LogHelper", .{  }).?, "processTargetingNonWayPoint", .{ Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*, dx, dy });
-                dx = Inheritance.arithmetic(.subtract, (Inheritance.plus(Inheritance.call(associatedAdvancedRTSGameLayer2.?, "getXP", .{  }), Inheritance.call(associatedAdvancedRTSGameLayer2.?, "getHalfWidth", .{  }))), (Inheritance.plus(Inheritance.call(Inheritance.fieldPointer(self, "currentTargetLayerInterfaceP").*.?, "getXP", .{  }), Inheritance.call(Inheritance.fieldPointer(self, "currentTargetLayerInterfaceP").*.?, "getHalfWidth", .{  }))));
-                dy = Inheritance.arithmetic(.subtract, (Inheritance.plus(Inheritance.call(associatedAdvancedRTSGameLayer2.?, "getYP", .{  }), Inheritance.call(associatedAdvancedRTSGameLayer2.?, "getHalfHeight", .{  }))), (Inheritance.plus(Inheritance.call(Inheritance.fieldPointer(self, "currentTargetLayerInterfaceP").*.?, "getYP", .{  }), Inheritance.call(Inheritance.fieldPointer(self, "currentTargetLayerInterfaceP").*.?, "getHalfHeight", .{  }))));
+                _ = (Inheritance.jx(Inheritance.call(((Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getWaypoint2LogHelper", .{  })) orelse return) orelse { Inheritance.raiseNull(); return; }), "processTargetingNonWayPoint", .{ JavaRc.rd(self.base.associatedAdvancedRTSGameLayer), dx, dy })) orelse return);
+                dx = ((((Inheritance.jx((associatedAdvancedRTSGameLayer2 orelse { Inheritance.raiseNull(); return; }).base.base.base.getXP()) orelse return) +% (Inheritance.jx((associatedAdvancedRTSGameLayer2 orelse { Inheritance.raiseNull(); return; }).base.base.base.getHalfWidth()) orelse return))) -% (((Inheritance.jx((JavaRc.rd(self.base.currentTargetLayerInterfaceP) orelse { Inheritance.raiseNull(); return; }).base.base.base.getXP()) orelse return) +% (Inheritance.jx((JavaRc.rd(self.base.currentTargetLayerInterfaceP) orelse { Inheritance.raiseNull(); return; }).base.base.base.getHalfWidth()) orelse return))));
+                dy = ((((Inheritance.jx((associatedAdvancedRTSGameLayer2 orelse { Inheritance.raiseNull(); return; }).base.base.base.getYP()) orelse return) +% (Inheritance.jx((associatedAdvancedRTSGameLayer2 orelse { Inheritance.raiseNull(); return; }).base.base.base.getHalfHeight()) orelse return))) -% (((Inheritance.jx((JavaRc.rd(self.base.currentTargetLayerInterfaceP) orelse { Inheritance.raiseNull(); return; }).base.base.base.getYP()) orelse return) +% (Inheritance.jx((JavaRc.rd(self.base.currentTargetLayerInterfaceP) orelse { Inheritance.raiseNull(); return; }).base.base.base.getHalfHeight()) orelse return))));
             }
-            _ = Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "trackToDXY", .{ dx, dy });
+            _ = (Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "trackToDXY", .{ dx, dy })) orelse return);
         } else {
-            if (Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "isShowMoreCaptionStates", .{  })) {
-                _ = Inheritance.call(Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getCaptionAnimationHelper", .{  }).?, "update", .{ Inheritance.fieldPointer(self.unitWaypointStrings.?, "STOP").*, Inheritance.fieldPointer(BasicColorFactory.getInstance().?, "YELLOW").* });
+            if ((Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "isShowMoreCaptionStates", .{  })) orelse return)) {
+                _ = (Inheritance.jx(jcall_N77845: { const jcall_N77845_jo = (Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getCaptionAnimationHelper", .{  })) orelse return); const jcall_N77845_ja = .{ JavaRc.rd(Inheritance.fieldPointer((self.unitWaypointStrings orelse { Inheritance.raiseNull(); return; }), "STOP").*), JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(BasicColorFactory.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }), "YELLOW").*) }; break :jcall_N77845 Inheritance.call((jcall_N77845_jo orelse { Inheritance.raiseNull(); return; }), "update", jcall_N77845_ja); }) orelse return);
             }
-            _ = Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "allStop", .{  });
+            _ = (Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "allStop", .{  })) orelse return);
         }
     }
     
 
     // throws Exception
     pub fn updateCurrentPathGeographicMapCellPosition(self: *Self) void {
-        _ = Inheritance.call(self, "setLastPathGeographicMapCellPosition", .{ Inheritance.call(self, "getCurrentPathGeographicMapCellPosition", .{  }) });
-        _ = Inheritance.call(self, "setCurrentPathGeographicMapCellPosition", .{ Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getCurrentGeographicMapCellPosition", .{  }) });
-        _ = Inheritance.call(self, "setNextUnvisitedPathGeographicMapCellPosition", .{ Inheritance.call(Inheritance.fieldPointer(self, "currentGeographicMapCellHistoryP").*.?, "getFirstUnvisited", .{  }) });
-        self.afterNextUnvisitedPathGeographicMapCellPosition = Inheritance.upcast(@TypeOf(self.afterNextUnvisitedPathGeographicMapCellPosition), Inheritance.call(Inheritance.fieldPointer(self, "currentGeographicMapCellHistoryP").*.?, "getAfterIfNotLast", .{ self.nextUnvisitedPathGeographicMapCellPositionP }));
-        if (!Object.same(Inheritance.call(self, "getCurrentPathGeographicMapCellPosition", .{  }), self.nextUnvisitedPathGeographicMapCellPositionP)) {
-            _ = Inheritance.call(self.progressTimeDelayHelper.?, "setStartTimeTNT", .{  });
+        _ = (Inheritance.jx(self.base.setLastPathGeographicMapCellPosition((Inheritance.jx(self.base.getCurrentPathGeographicMapCellPosition()) orelse return))) orelse return);
+        _ = (Inheritance.jx(self.base.setCurrentPathGeographicMapCellPosition((Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getCurrentGeographicMapCellPosition", .{  })) orelse return))) orelse return);
+        _ = (Inheritance.jx(self.setNextUnvisitedPathGeographicMapCellPosition((Inheritance.jx((JavaRc.rd(self.base.currentGeographicMapCellHistoryP) orelse { Inheritance.raiseNull(); return; }).getFirstUnvisited()) orelse return))) orelse return);
+        JavaRc.store(&self.afterNextUnvisitedPathGeographicMapCellPosition, Inheritance.upcast(@TypeOf(self.afterNextUnvisitedPathGeographicMapCellPosition), (Inheritance.jx((JavaRc.rd(self.base.currentGeographicMapCellHistoryP) orelse { Inheritance.raiseNull(); return; }).getAfterIfNotLast(JavaRc.rd(self.nextUnvisitedPathGeographicMapCellPositionP))) orelse return)));
+        if (!Object.same((Inheritance.jx(self.base.getCurrentPathGeographicMapCellPosition()) orelse return), JavaRc.rd(self.nextUnvisitedPathGeographicMapCellPositionP))) {
+            _ = (Inheritance.jx((JavaRc.rd(self.progressTimeDelayHelper) orelse { Inheritance.raiseNull(); return; }).setStartTimeTNT()) orelse return);
         }
     }
     
 
     // throws Exception
     pub fn setWaypointPath(self: *Self, waypointLayer: ?*PathFindingLayerInterface) void {
-        if (Inheritance.call(Inheritance.fieldPointer(self, "waypointPathsListP").*.?, "size", .{  }) != 0) {
-            _ = Inheritance.call(self, "setCurrentTargetLayerInterface", .{ Inheritance.cast(?*CollidableDestroyableDamageableLayer, waypointLayer) });
-            _ = Inheritance.call(self, "setCurrentTargetDistance", .{ @as(i32, std.math.maxInt(i32)) });
-            _ = Inheritance.call(self, "setRandomGeographicMapCellHistory", .{ Inheritance.fieldPointer(self, "waypointPathsListP").* });
+        if (((Inheritance.jx((JavaRc.rd(self.base.waypointPathsListP) orelse { Inheritance.raiseNull(); return; }).size()) orelse return) != @as(i32, 0))) {
+            _ = (Inheritance.jx(self.base.setCurrentTargetLayerInterface((Inheritance.jx(Inheritance.cast(?*CollidableDestroyableDamageableLayer, waypointLayer)) orelse return))) orelse return);
+            _ = (Inheritance.jx(self.base.setCurrentTargetDistance(@as(i32, std.math.maxInt(i32)))) orelse return);
+            _ = (Inheritance.jx(self.base.setRandomGeographicMapCellHistory(JavaRc.rd(self.base.waypointPathsListP))) orelse return);
         } else {
-            _ = Inheritance.call(Inheritance.call(Inheritance.call(waypointLayer.?, "getWaypointBehavior", .{  }).?, "getWaypoint", .{  }).?, "visit", .{ Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").* });
-            _ = Inheritance.call(Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getCaptionAnimationHelper", .{  }).?, "update", .{ Inheritance.fieldPointer(self.unitWaypointStrings.?, "ALREADY_THERE_SHORT").*, Inheritance.fieldPointer(BasicColorFactory.getInstance().?, "YELLOW").* });
-            _ = Inheritance.call(self, "updatePathOnTargetMove", .{ Inheritance.fieldPointer(self.unitWaypointStrings.?, "_ALREADY_THERE_SHORT").* });
+            _ = (Inheritance.jx(Inheritance.call(((Inheritance.jx(((Inheritance.jx(Inheritance.call((waypointLayer orelse { Inheritance.raiseNull(); return; }), "getWaypointBehavior", .{  })) orelse return) orelse { Inheritance.raiseNull(); return; }).getWaypoint()) orelse return) orelse { Inheritance.raiseNull(); return; }), "visit", .{ JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) })) orelse return);
+            _ = (Inheritance.jx(jcall_N80118: { const jcall_N80118_jo = (Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getCaptionAnimationHelper", .{  })) orelse return); const jcall_N80118_ja = .{ JavaRc.rd(Inheritance.fieldPointer((self.unitWaypointStrings orelse { Inheritance.raiseNull(); return; }), "ALREADY_THERE_SHORT").*), JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(BasicColorFactory.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }), "YELLOW").*) }; break :jcall_N80118 Inheritance.call((jcall_N80118_jo orelse { Inheritance.raiseNull(); return; }), "update", jcall_N80118_ja); }) orelse return);
+            _ = (Inheritance.jx(self.updatePathOnTargetMove(JavaRc.rd(Inheritance.fieldPointer((self.unitWaypointStrings orelse { Inheritance.raiseNull(); return; }), "_ALREADY_THERE_SHORT").*))) orelse return);
         }
     }
     
 
     // throws Exception
     pub fn runWaypointPathTask(self: *Self, waypointLayer: ?*PathFindingLayerInterface) void {
-        _ = Inheritance.call(self, "setWaypointPathsList", .{ GDWaypointBehavior2.runningWaypointPathList });
-        if (Inheritance.call(self.waypointPathRunnable.?, "isRunning", .{  })) {
-            { std.debug.print("java.lang.Exception: {s}\n", .{String.text(String.literal("Should never be running here"))}); return; }
+        _ = (Inheritance.jx(self.base.setWaypointPathsList(JavaRc.rd(GDWaypointBehavior2.runningWaypointPathList))) orelse return);
+        if ((Inheritance.jx((JavaRc.rd(self.waypointPathRunnable) orelse { Inheritance.raiseNull(); return; }).isRunning()) orelse return)) {
+            { Inheritance.throwObject((Inheritance.jx(Inheritance.callStatic(Exception, "create1", .{ String.literal("Should never be running here") })) orelse return)); return; }
         }
-        _ = Inheritance.call(self.waypointPathRunnable.?, "setRunning", .{ true });
-        _ = Inheritance.call(self.waypointPathRunnable.?, "setUnitLayer", .{ Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").* });
-        _ = Inheritance.call(self.waypointPathRunnable.?, "setTargetLayer", .{ waypointLayer });
-        _ = Inheritance.call(self.pathFindingThreadPool.?, "runTaskWithPriority", .{ self.waypointPathRunnable });
+        _ = (Inheritance.jx(Inheritance.call((JavaRc.rd(self.waypointPathRunnable) orelse { Inheritance.raiseNull(); return; }), "setRunning", .{ true })) orelse return);
+        _ = (Inheritance.jx((JavaRc.rd(self.waypointPathRunnable) orelse { Inheritance.raiseNull(); return; }).setUnitLayer(JavaRc.rd(self.base.associatedAdvancedRTSGameLayer))) orelse return);
+        _ = (Inheritance.jx((JavaRc.rd(self.waypointPathRunnable) orelse { Inheritance.raiseNull(); return; }).setTargetLayer(waypointLayer)) orelse return);
+        _ = Inheritance.call((JavaRc.rd(self.pathFindingThreadPool) orelse { Inheritance.raiseNull(); return; }), "runTaskWithPriority", .{ JavaRc.rd(self.waypointPathRunnable) });
     }
     
 
     // throws Exception
     pub fn removeWaypoint(self: *Self, waypointLayer: ?*PathFindingLayerInterface, reason: ?*String) void {
-        _ = Inheritance.call(Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getWaypoint2LogHelper", .{  }).?, "removeWaypoint", .{ Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*, self, waypointLayer, reason });
-        _ = Inheritance.call(Inheritance.fieldPointer(self, "targetListP").*.?, "remove", .{ waypointLayer });
-        _ = Inheritance.call(Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getWaypoint2LogHelper", .{  }).?, "removeWaypointList", .{ Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*, self, Inheritance.fieldPointer(self, "targetListP").* });
-        if (Object.same(Inheritance.fieldPointer(self, "currentTargetLayerInterfaceP").*, waypointLayer)) {
-            _ = Inheritance.call(Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getWaypoint2LogHelper", .{  }).?, "removeWaypointClear", .{ Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").* });
-            _ = Inheritance.call(self, "clearTarget", .{  });
+        _ = (Inheritance.jx(Inheritance.call(((Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getWaypoint2LogHelper", .{  })) orelse return) orelse { Inheritance.raiseNull(); return; }), "removeWaypoint", .{ JavaRc.rd(self.base.associatedAdvancedRTSGameLayer), self, waypointLayer, reason })) orelse return);
+        _ = (Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.targetListP) orelse { Inheritance.raiseNull(); return; }), "remove", .{ waypointLayer })) orelse return);
+        _ = (Inheritance.jx(Inheritance.call(((Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getWaypoint2LogHelper", .{  })) orelse return) orelse { Inheritance.raiseNull(); return; }), "removeWaypointList", .{ JavaRc.rd(self.base.associatedAdvancedRTSGameLayer), self, JavaRc.rd(self.base.targetListP) })) orelse return);
+        if (Object.same(JavaRc.rd(self.base.currentTargetLayerInterfaceP), waypointLayer)) {
+            _ = (Inheritance.jx(Inheritance.call(((Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getWaypoint2LogHelper", .{  })) orelse return) orelse { Inheritance.raiseNull(); return; }), "removeWaypointClear", .{ JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) })) orelse return);
+            _ = (Inheritance.jx(self.clearTarget()) orelse return);
         }
     }
     
 
     // throws Exception
     pub fn clearTarget(self: *Self) void {
-        _ = Inheritance.call(Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getWaypoint2LogHelper", .{  }).?, "clearTarget", .{ Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").* });
-        _ = Inheritance.call(self, "setCurrentTargetLayerInterface", .{ CollidableDestroyableDamageableLayer.getNullInstance() });
-        _ = Inheritance.call(self, "setTrackingWaypoint", .{ false });
-        _ = Inheritance.call(self, "setCurrentTargetDistance", .{ @as(i32, std.math.maxInt(i32)) });
-        _ = Inheritance.call(TrackingEventHandler.getInstance().?, "fireEvent", .{ Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getTrackingEvent", .{  }) });
+        _ = (Inheritance.jx(Inheritance.call(((Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getWaypoint2LogHelper", .{  })) orelse return) orelse { Inheritance.raiseNull(); return; }), "clearTarget", .{ JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) })) orelse return);
+        _ = (Inheritance.jx(self.base.setCurrentTargetLayerInterface((Inheritance.jx(CollidableDestroyableDamageableLayer.getNullInstance()) orelse return))) orelse return);
+        _ = (Inheritance.jx(self.base.setTrackingWaypoint(false)) orelse return);
+        _ = (Inheritance.jx(self.base.setCurrentTargetDistance(@as(i32, std.math.maxInt(i32)))) orelse return);
+        _ = jcall_N81588: { const jcall_N81588_jo = (Inheritance.jx(TrackingEventHandler.getInstance()) orelse return); const jcall_N81588_ja = .{ (Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getTrackingEvent", .{  })) orelse return) }; break :jcall_N81588 Inheritance.call((jcall_N81588_jo orelse { Inheritance.raiseNull(); return; }), "fireEvent", jcall_N81588_ja); };
     }
     
 
     pub fn isWaypointListEmptyOrOnlyTargets(self: *Self) bool {
-        const list: ?*BasicArrayList = Inheritance.upcast(?*BasicArrayList, Inheritance.fieldPointer(self, "targetListP").*);
-        if (Inheritance.call(list.?, "size", .{  }) == 0) {
+        const JReturn_24 = bool;
+        const list: ?*BasicArrayList = Inheritance.upcast(?*BasicArrayList, JavaRc.rd(self.base.targetListP));
+        if (((Inheritance.jx((list orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_24); }).size()) orelse return Inheritance.none(JReturn_24)) == @as(i32, 0))) {
             return true;
         }
         {
-            var index: i32 = Inheritance.call(list.?, "size", .{  }) - 1;
-            while (index >= 0) : (index -= 1) {
-            const layerInterface: ?*PathFindingLayerInterface = Inheritance.upcast(?*PathFindingLayerInterface, Inheritance.cast(?*PathFindingLayerInterface, Inheritance.call(list.?, "get", .{ index })));
-            if (Inheritance.call(layerInterface.?, "isWaypointListEmptyOrOnlyTargets", .{  })) {
+            var index: i32 = ((Inheritance.jx((list orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_24); }).size()) orelse return Inheritance.none(JReturn_24)) -% @as(i32, 1));
+            while ((index >= @as(i32, 0))) : (index -%= 1) {
+            const jrcl_N81824 = JavaRc.enter(); defer JavaRc.leave(jrcl_N81824);
+            const layerInterface: ?*PathFindingLayerInterface = Inheritance.upcast(?*PathFindingLayerInterface, (Inheritance.jx(Inheritance.cast(?*PathFindingLayerInterface, (Inheritance.jx((list orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_24); }).get(index)) orelse return Inheritance.none(JReturn_24)))) orelse return Inheritance.none(JReturn_24)));
+            if ((Inheritance.jx(Inheritance.call((layerInterface orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_24); }), "isWaypointListEmptyOrOnlyTargets", .{  })) orelse return Inheritance.none(JReturn_24))) {
                 return false;
             }
             }
@@ -535,26 +546,29 @@ pub const GDWaypointBehavior2 = struct {
     
 
     pub fn isCloseRange(self: *Self, layerInterface: ?*CollidableDestroyableDamageableLayer, targetDistance: i32) bool {
-        return Inheritance.arithmetic(.less, targetDistance, self.closeRange + Inheritance.call(layerInterface.?, "getHalfHeight", .{  }));
+        const JReturn_26 = bool;
+        return (targetDistance < (self.closeRange +% (Inheritance.jx((layerInterface orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_26); }).base.base.base.getHalfHeight()) orelse return Inheritance.none(JReturn_26))));
     }
     
 
     pub fn isInSensorRange(self: *Self, layerInterface: ?*CollidableDestroyableDamageableLayer, targetDistance: i32) bool {
-        return Inheritance.arithmetic(.less, targetDistance, self.sensorRange + Inheritance.call(layerInterface.?, "getHalfHeight", .{  }));
+        const JReturn_27 = bool;
+        return (targetDistance < (self.sensorRange +% (Inheritance.jx((layerInterface orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_27); }).base.base.base.getHalfHeight()) orelse return Inheritance.none(JReturn_27))));
     }
     
 
     pub fn getCurrentTargetingStateString(self: *Self) ?*String {
-        const stringBuffer: ?*StringMaker = StringMaker.create();
-        if (!Object.same(Inheritance.fieldPointer(self, "currentTargetLayerInterfaceP").*, CollidableDestroyableDamageableLayer.getNullInstance())) {
-            _ = Inheritance.call(stringBuffer.?, "append", .{ GDWaypointBehavior2.TARGET_LAYER });
-            _ = Inheritance.call(stringBuffer.?, "append", .{ Inheritance.fieldPointer(CommonSeps.getInstance().?, "SPACE").* });
-            _ = Inheritance.call(stringBuffer.?, "append", .{ Inheritance.call(Inheritance.fieldPointer(self, "currentTargetLayerInterfaceP").*.?, "getName", .{  }) });
-            _ = Inheritance.call(stringBuffer.?, "append", .{ String.literal(" with") });
-            _ = Inheritance.call(stringBuffer.?, "append", .{ Inheritance.fieldPointer(CommonSeps.getInstance().?, "SPACE").* });
-            _ = Inheritance.call(stringBuffer.?, "append", .{ GDWaypointBehavior2.TARGET_DISTANCE });
-            _ = Inheritance.call(stringBuffer.?, "append", .{ Inheritance.fieldPointer(CommonSeps.getInstance().?, "SPACE").* });
-            _ = Inheritance.call(stringBuffer.?, "appendint", .{ Inheritance.number(i32, Inheritance.call(self, "getCurrentTargetDistance", .{  })) });
+        const JReturn_28 = ?*String;
+        const stringBuffer: ?*StringMaker = (Inheritance.jx(StringMaker.create()) orelse return Inheritance.none(JReturn_28));
+        if (!Object.same(JavaRc.rd(self.base.currentTargetLayerInterfaceP), (Inheritance.jx(CollidableDestroyableDamageableLayer.getNullInstance()) orelse return Inheritance.none(JReturn_28)))) {
+            _ = (Inheritance.jx((stringBuffer orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_28); }).append(JavaRc.rd(GDWaypointBehavior2.TARGET_LAYER))) orelse return Inheritance.none(JReturn_28));
+            _ = (Inheritance.jx(jcall_N82596: { const jcall_N82596_jo = stringBuffer; const jcall_N82596_ja = .{ JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(CommonSeps.getInstance()) orelse return Inheritance.none(JReturn_28)) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_28); }), "SPACE").*) }; break :jcall_N82596 (jcall_N82596_jo orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_28); }).append(jcall_N82596_ja[0]); }) orelse return Inheritance.none(JReturn_28));
+            _ = (Inheritance.jx(jcall_N82663: { const jcall_N82663_jo = stringBuffer; const jcall_N82663_ja = .{ (Inheritance.jx((JavaRc.rd(self.base.currentTargetLayerInterfaceP) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_28); }).base.base.base.getName()) orelse return Inheritance.none(JReturn_28)) }; break :jcall_N82663 (jcall_N82663_jo orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_28); }).append(jcall_N82663_ja[0]); }) orelse return Inheritance.none(JReturn_28));
+            _ = (Inheritance.jx((stringBuffer orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_28); }).append(String.literal(" with"))) orelse return Inheritance.none(JReturn_28));
+            _ = (Inheritance.jx(jcall_N82767: { const jcall_N82767_jo = stringBuffer; const jcall_N82767_ja = .{ JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(CommonSeps.getInstance()) orelse return Inheritance.none(JReturn_28)) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_28); }), "SPACE").*) }; break :jcall_N82767 (jcall_N82767_jo orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_28); }).append(jcall_N82767_ja[0]); }) orelse return Inheritance.none(JReturn_28));
+            _ = (Inheritance.jx((stringBuffer orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_28); }).append(JavaRc.rd(GDWaypointBehavior2.TARGET_DISTANCE))) orelse return Inheritance.none(JReturn_28));
+            _ = (Inheritance.jx(jcall_N82885: { const jcall_N82885_jo = stringBuffer; const jcall_N82885_ja = .{ JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(CommonSeps.getInstance()) orelse return Inheritance.none(JReturn_28)) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_28); }), "SPACE").*) }; break :jcall_N82885 (jcall_N82885_jo orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_28); }).append(jcall_N82885_ja[0]); }) orelse return Inheritance.none(JReturn_28));
+            _ = (Inheritance.jx(jcall_N82952: { const jcall_N82952_jo = stringBuffer; const jcall_N82952_ja = .{ (Inheritance.jx(self.base.getCurrentTargetDistance()) orelse return Inheritance.none(JReturn_28)) }; break :jcall_N82952 (jcall_N82952_jo orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_28); }).appendint(jcall_N82952_ja[0]); }) orelse return Inheritance.none(JReturn_28));
         }
         return Inheritance.upcast(?*String, Object.toString(Object.of(stringBuffer)));
     }
@@ -562,42 +576,43 @@ pub const GDWaypointBehavior2 = struct {
 
     // throws Exception
     pub fn addWaypointFromUser(self: *Self, advancedRTSGameLayer: ?*PathFindingLayerInterface) void {
-        if (Inheritance.call(advancedRTSGameLayer.?, "isDestroyed", .{  })) {
-            std.debug.panic("{any}", .{exception: { _ = .{ String.plus(String.literal("Trying to add a dead: "), advancedRTSGameLayer) }; break :exception error.Exception; }});
+        if ((Inheritance.jx(Inheritance.call((advancedRTSGameLayer orelse { Inheritance.raiseNull(); return; }), "isDestroyed", .{  })) orelse return)) {
+            { Inheritance.throwObject((Inheritance.jx(Inheritance.callStatic(Exception, "create1", .{ (Inheritance.jx(String.plus(String.literal("Trying to add a dead: "), advancedRTSGameLayer)) orelse return) })) orelse return)); return; }
         }
-        _ = Inheritance.call(Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getWaypoint2LogHelper", .{  }).?, "addWaypointFromUser", .{ Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*, advancedRTSGameLayer });
-        _ = Inheritance.call(Inheritance.fieldPointer(self, "targetListP").*.?, "clear", .{  });
-        _ = Inheritance.call(Inheritance.fieldPointer(self, "targetListP").*.?, "add", .{ advancedRTSGameLayer });
-        _ = Inheritance.call(self, "clearTarget", .{  });
+        _ = (Inheritance.jx(Inheritance.call(((Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getWaypoint2LogHelper", .{  })) orelse return) orelse { Inheritance.raiseNull(); return; }), "addWaypointFromUser", .{ JavaRc.rd(self.base.associatedAdvancedRTSGameLayer), advancedRTSGameLayer })) orelse return);
+        _ = (Inheritance.jx((JavaRc.rd(self.base.targetListP) orelse { Inheritance.raiseNull(); return; }).clear()) orelse return);
+        _ = (Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.targetListP) orelse { Inheritance.raiseNull(); return; }), "add", .{ advancedRTSGameLayer })) orelse return);
+        _ = self.clearTarget();
     }
     
 
     // throws Exception
     pub fn addBuildingChase(self: *Self, allbinaryLayer: ?*AllBinaryLayer, cellPosition: ?*GeographicMapCellPosition) void {
-        if (!Inheritance.call(Inheritance.call(self.buildingSteeringVisitor.?, "getList", .{  }).?, "contains", .{ allbinaryLayer })) {
-            _ = Inheritance.call(Inheritance.call(self.buildingSteeringVisitor.?, "getList", .{  }).?, "add", .{ allbinaryLayer });
-            _ = Inheritance.call(Inheritance.call(self.buildingSteeringVisitor.?, "getPositionList", .{  }).?, "add", .{ cellPosition });
+        if (!(Inheritance.jx(Inheritance.call(((Inheritance.jx((JavaRc.rd(self.buildingSteeringVisitor) orelse { Inheritance.raiseNull(); return; }).base.getList()) orelse return) orelse { Inheritance.raiseNull(); return; }), "contains", .{ allbinaryLayer })) orelse return)) {
+            _ = (Inheritance.jx(Inheritance.call(((Inheritance.jx((JavaRc.rd(self.buildingSteeringVisitor) orelse { Inheritance.raiseNull(); return; }).base.getList()) orelse return) orelse { Inheritance.raiseNull(); return; }), "add", .{ allbinaryLayer })) orelse return);
+            _ = (Inheritance.jx(Inheritance.call(((Inheritance.jx((JavaRc.rd(self.buildingSteeringVisitor) orelse { Inheritance.raiseNull(); return; }).getPositionList()) orelse return) orelse { Inheritance.raiseNull(); return; }), "add", .{ cellPosition })) orelse return);
         }
-        if (!Inheritance.call(Inheritance.call(self, "getSteeringVisitorList", .{  }).?, "contains", .{ self.buildingSteeringVisitor })) {
-            _ = Inheritance.call(Inheritance.call(self, "getSteeringVisitorList", .{  }).?, "add", .{ self.buildingSteeringVisitor });
+        if (!(Inheritance.jx(Inheritance.call(((Inheritance.jx(self.base.base.getSteeringVisitorList()) orelse return) orelse { Inheritance.raiseNull(); return; }), "contains", .{ JavaRc.rd(self.buildingSteeringVisitor) })) orelse return)) {
+            _ = (Inheritance.jx(Inheritance.call(((Inheritance.jx(self.base.base.getSteeringVisitorList()) orelse return) orelse { Inheritance.raiseNull(); return; }), "add", .{ JavaRc.rd(self.buildingSteeringVisitor) })) orelse return);
         }
     }
     
 
     // throws Exception
     pub fn buildingChase(self: *Self, allbinaryLayer: ?*AllBinaryLayer, cellPosition: ?*GeographicMapCellPosition) bool {
-        return Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "buildingChase", .{ allbinaryLayer, cellPosition });
+        const JReturn_34 = bool;
+        return Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_34); }), "buildingChase", .{ allbinaryLayer, cellPosition });
     }
     
 
     pub fn getNextUnvisitedPathGeographicMapCellPosition(self: *Self) ?*GeographicMapCellPosition {
-        return Inheritance.upcast(?*GeographicMapCellPosition, self.nextUnvisitedPathGeographicMapCellPositionP);
+        return Inheritance.upcast(?*GeographicMapCellPosition, JavaRc.rd(self.nextUnvisitedPathGeographicMapCellPositionP));
     }
     
 
     pub fn setNextUnvisitedPathGeographicMapCellPosition(self: *Self, nextUnvisitedPathGeographicMapCellPosition: ?*GeographicMapCellPosition) void {
-        _ = Inheritance.call(Inheritance.call(Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*.?, "getWaypointLogHelper", .{  }).?, "setNextUnvisitedPathGeographicMapCellPosition", .{ Inheritance.fieldPointer(self, "associatedAdvancedRTSGameLayer").*, self.nextUnvisitedPathGeographicMapCellPositionP, nextUnvisitedPathGeographicMapCellPosition });
-        self.nextUnvisitedPathGeographicMapCellPositionP = nextUnvisitedPathGeographicMapCellPosition;
+        _ = (Inheritance.jx(Inheritance.call(((Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.associatedAdvancedRTSGameLayer) orelse { Inheritance.raiseNull(); return; }), "getWaypointLogHelper", .{  })) orelse return) orelse { Inheritance.raiseNull(); return; }), "setNextUnvisitedPathGeographicMapCellPosition", .{ JavaRc.rd(self.base.associatedAdvancedRTSGameLayer), JavaRc.rd(self.nextUnvisitedPathGeographicMapCellPositionP), nextUnvisitedPathGeographicMapCellPosition })) orelse return);
+        JavaRc.store(&self.nextUnvisitedPathGeographicMapCellPositionP, nextUnvisitedPathGeographicMapCellPosition);
     }
     pub const BuildingSteeringVisitor = struct {
         const Self1 = @This();
@@ -607,13 +622,14 @@ pub const GDWaypointBehavior2 = struct {
         positionList: ?*BasicArrayList = null,
 
     fn initFields(this: *Self1) void {
-            this.positionList = Inheritance.upcast(?*BasicArrayList, BasicArrayListD.create());
+            JavaRc.store(&this.positionList, Inheritance.upcast(?*BasicArrayList, (Inheritance.jx(BasicArrayListD.create()) orelse return)));
     }
 
     pub fn create() *Self1 {
         const this = allocator.create(Self1) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit();
         return this;
     }
@@ -628,30 +644,38 @@ pub const GDWaypointBehavior2 = struct {
 
         pub fn visit(self: *Self1, anyType: ?Object) ?Object {
             _ = anyType;
+            const JReturn_30 = ?Object;
             { // try
-                if (Inheritance.call(Inheritance.call(self, "getList", .{  }).?, "size", .{  }) > 0) {
-                    const allbinaryLayer: ?*AllBinaryLayer = Inheritance.upcast(?*AllBinaryLayer, Inheritance.cast(?*AllBinaryLayer, Inheritance.call(Inheritance.call(self, "getList", .{  }).?, "get", .{ 0 })));
-                    const cellPosition: ?*GeographicMapCellPosition = Inheritance.upcast(?*GeographicMapCellPosition, Inheritance.cast(?*GeographicMapCellPosition, Inheritance.call(Inheritance.call(self, "getPositionList", .{  }).?, "get", .{ 0 })));
-                    const clear: bool = Inheritance.call(self.jouter.?, "buildingChase", .{ allbinaryLayer, cellPosition });
+                jtry_31: {
+                if (((Inheritance.jx(((Inheritance.jx(Inheritance.call(self, "getList", .{  })) orelse break :jtry_31) orelse { Inheritance.raiseNull(); break :jtry_31; }).size()) orelse break :jtry_31) > @as(i32, 0))) {
+                    const allbinaryLayer: ?*AllBinaryLayer = Inheritance.upcast(?*AllBinaryLayer, (Inheritance.jx(Inheritance.cast(?*AllBinaryLayer, (Inheritance.jx(((Inheritance.jx(Inheritance.call(self, "getList", .{  })) orelse break :jtry_31) orelse { Inheritance.raiseNull(); break :jtry_31; }).get(0)) orelse break :jtry_31))) orelse break :jtry_31));
+                    const cellPosition: ?*GeographicMapCellPosition = Inheritance.upcast(?*GeographicMapCellPosition, (Inheritance.jx(Inheritance.cast(?*GeographicMapCellPosition, (Inheritance.jx(((Inheritance.jx(Inheritance.call(self, "getPositionList", .{  })) orelse break :jtry_31) orelse { Inheritance.raiseNull(); break :jtry_31; }).get(0)) orelse break :jtry_31))) orelse break :jtry_31));
+                    const clear: bool = (Inheritance.jx(Inheritance.call(self.jouter.?, "buildingChase", .{ allbinaryLayer, cellPosition })) orelse break :jtry_31);
                     if (clear) {
-                        _ = Inheritance.call(Inheritance.call(self, "getList", .{  }).?, "clear", .{  });
-                        _ = Inheritance.call(self.positionList.?, "clear", .{  });
-                        return Inheritance.upcast(?Object, Inheritance.upcast(?Object, Inheritance.fieldPointer(NullUtil.getInstance().?, "NULL_OBJECT").*));
+                        _ = (Inheritance.jx(((Inheritance.jx(Inheritance.call(self, "getList", .{  })) orelse break :jtry_31) orelse { Inheritance.raiseNull(); break :jtry_31; }).clear()) orelse break :jtry_31);
+                        _ = (Inheritance.jx((JavaRc.rd(self.positionList) orelse { Inheritance.raiseNull(); break :jtry_31; }).clear()) orelse break :jtry_31);
+                        return Inheritance.upcast(?Object, Inheritance.upcast(?Object, JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(NullUtil.getInstance()) orelse break :jtry_31) orelse { Inheritance.raiseNull(); break :jtry_31; }), "NULL_OBJECT").*)));
                     }
-                    return Inheritance.upcast(?Object, Inheritance.upcast(?Object, (jclinit_N79752: { Inheritance.clinit(Boolean); break :jclinit_N79752 Inheritance.Declaring(Boolean, "FALSE").FALSE; })));
+                    return Inheritance.upcast(?Object, Inheritance.upcast(?Object, JavaRc.rd(Inheritance.Declaring(Boolean, "FALSE").FALSE)));
                 }
-                return Inheritance.upcast(?Object, Inheritance.upcast(?Object, Inheritance.fieldPointer(NullUtil.getInstance().?, "NULL_OBJECT").*));
+                return Inheritance.upcast(?Object, Inheritance.upcast(?Object, JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(NullUtil.getInstance()) orelse break :jtry_31) orelse { Inheritance.raiseNull(); break :jtry_31; }), "NULL_OBJECT").*)));
+                }
+                if (Inheritance.thrown()) {
+                if (Inheritance.caught(Exception)) |e| {
+                const commonStrings: ?*CommonStrings = Inheritance.upcast(?*CommonStrings, (Inheritance.jx(CommonStrings.getInstance()) orelse return Inheritance.none(JReturn_30)));
+                const logUtil: ?*LogUtil = Inheritance.upcast(?*LogUtil, (Inheritance.jx(LogUtil.getInstance()) orelse return Inheritance.none(JReturn_30)));
+                _ = (Inheritance.jx(Inheritance.call((logUtil orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_30); }), "put", .{ JavaRc.rd(Inheritance.fieldPointer((commonStrings orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_30); }), "EXCEPTION").*), self, String.literal("visit"), e })) orelse return Inheritance.none(JReturn_30));
+                return Inheritance.upcast(?Object, Inheritance.upcast(?Object, JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(NullUtil.getInstance()) orelse return Inheritance.none(JReturn_30)) orelse { Inheritance.raiseNull(); return Inheritance.none(JReturn_30); }), "NULL_OBJECT").*)));
+                }
+                }
+                if (Inheritance.thrown()) return Inheritance.none(JReturn_30);
+                unreachable;
             }
-            // catch (Exception e):
-//                 const commonStrings: ?*CommonStrings = Inheritance.upcast(?*CommonStrings, CommonStrings.getInstance()); _ = commonStrings;
-//                 const logUtil: ?*LogUtil = Inheritance.upcast(?*LogUtil, LogUtil.getInstance()); _ = logUtil;
-//                 _ = Inheritance.call(logUtil.?, "put", .{ Inheritance.fieldPointer(commonStrings.?, "EXCEPTION").*, self, String.literal("visit"), e });
-//                 return Inheritance.upcast(?Object, Inheritance.upcast(?Object, Inheritance.fieldPointer(NullUtil.getInstance().?, "NULL_OBJECT").*));
         }
         
 
         pub fn getPositionList(self: *Self1) ?*BasicArrayList {
-            return Inheritance.upcast(?*BasicArrayList, self.positionList);
+            return Inheritance.upcast(?*BasicArrayList, JavaRc.rd(self.positionList));
         }
     };
 };

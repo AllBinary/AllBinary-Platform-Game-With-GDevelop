@@ -38,7 +38,7 @@ class GDObject(param_type : String, param_jsonObject : JSONObject) {
         } else {
             this.tags = StringUtil.getInstance().EMPTY_STRING
         }
-        val variableJSONArray : JSONArray = jsonObject.getJSONArray(gdProjectStrings.VARIABLES)
+        val variableJSONArray : JSONArray = (if (jsonObject.has(gdProjectStrings.VARIABLES)) jsonObject.getJSONArray(gdProjectStrings.VARIABLES) else new JSONArray())
         var size : Int = variableJSONArray.length()
 
         {
@@ -60,7 +60,7 @@ class GDObject(param_type : String, param_jsonObject : JSONObject) {
                 }
             }
         }
-        val behaviorsJSONArray : JSONArray = jsonObject.getJSONArray(gdProjectStrings.BEHAVIORS)
+        val behaviorsJSONArray : JSONArray = (if (jsonObject.has(gdProjectStrings.BEHAVIORS)) jsonObject.getJSONArray(gdProjectStrings.BEHAVIORS) else new JSONArray())
         size = behaviorsJSONArray.length()
 
         {

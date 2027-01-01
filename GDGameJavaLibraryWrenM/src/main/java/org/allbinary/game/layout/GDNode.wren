@@ -28,6 +28,8 @@ class GDNode is JObject {
   nodeStatsFactory=(value) { _nodeStatsFactory = value }
   currentRunnable { _currentRunnable }
   currentRunnable=(value) { _currentRunnable = value }
+  matchedForElse { _matchedForElse }
+  matchedForElse=(value) { _matchedForElse = value }
   name { _name }
   name=(value) { _name = value }
 
@@ -36,6 +38,7 @@ class GDNode is JObject {
     _commonStrings = null
     _nodeStatsFactory = null
     _currentRunnable = null
+    _matchedForElse = false
     _name = 0
   }
   initFields_GDNode() {
@@ -43,6 +46,7 @@ class GDNode is JObject {
         _commonStrings = CommonStrings.getInstance()
         _nodeStatsFactory = GDNodeStatsFactory.getInstance()
         _currentRunnable = NullRunnable.getInstance()
+        
         
   }
     
@@ -101,7 +105,7 @@ class GDNode is JObject {
     
 
     processReleased(jp1) {
-        if ((true)) return this.processReleased_jo1(jp1)
+        if ((JR.matchesType(jp1, "GameKeyEvent"))) return this.processReleased_jo1(jp1)
         return this.processReleased_jo2(jp1)
     }
 
@@ -160,7 +164,7 @@ class GDNode is JObject {
 
     processCreate() {
         if (true) {
-            Fiber.abort(JR.exception("RuntimeException", ""))
+            Fiber.abort(JR.exception("RuntimeException", null))
         }
         return true
     }
@@ -168,7 +172,7 @@ class GDNode is JObject {
 
     processCreateWithGDObject(gdObject) {
         if (true) {
-            Fiber.abort(JR.exception("RuntimeException", ""))
+            Fiber.abort(JR.exception("RuntimeException", null))
         }
         return true
     }
@@ -176,7 +180,7 @@ class GDNode is JObject {
 
     processCreateByName(gdObject, createString, createIndex) {
         if (true) {
-            Fiber.abort(JR.exception("RuntimeException", ""))
+            Fiber.abort(JR.exception("RuntimeException", null))
         }
         return true
     }
@@ -184,7 +188,7 @@ class GDNode is JObject {
 
     processCreateGD(gameLayerArray) {
         if (true) {
-            Fiber.abort(JR.exception("RuntimeException", ""))
+            Fiber.abort(JR.exception("RuntimeException", null))
         }
         return true
     }
@@ -212,32 +216,32 @@ class GDNode is JObject {
     
 
     processGDGameLayer(gameLayer, x, y) {
-        Fiber.abort(JR.exception("RuntimeException", ""))
+        Fiber.abort(JR.exception("RuntimeException", null))
     }
     
 
     processGDObject(gdObject, x, y) {
-        Fiber.abort(JR.exception("RuntimeException", ""))
+        Fiber.abort(JR.exception("RuntimeException", null))
     }
     
 
     processSub() {
-        Fiber.abort(JR.exception("RuntimeException", ""))
+        Fiber.abort(JR.exception("RuntimeException", null))
     }
     
 
     processMotionSub(motionGestureEvent, lastMotionGestureInput) {
-        Fiber.abort(JR.exception("RuntimeException", ""))
+        Fiber.abort(JR.exception("RuntimeException", null))
     }
     
 
     processArraySub(gameLayerArray) {
-        Fiber.abort(JR.exception("RuntimeException", ""))
+        Fiber.abort(JR.exception("RuntimeException", null))
     }
     
 
     processC() {
-        Fiber.abort(JR.exception("RuntimeException", ""))
+        Fiber.abort(JR.exception("RuntimeException", null))
     }
     
 
@@ -251,6 +255,7 @@ class GDNode is JObject {
     }
 }
 
+import "../../../../org/allbinary/game/input/event/GameKeyEvent" for GameKeyEvent
 import "../../../../org/allbinary/logic/NullUtil" for NullUtil
 import "../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../org/allbinary/string/CommonStrings" for CommonStrings

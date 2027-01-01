@@ -6,27 +6,30 @@
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 
 
+JAVA_REFS_OF(GDRectOnlyPrimitiveDrawing, &Animation_refs, JAVA_FIELD_OFFSET(GDRectOnlyPrimitiveDrawing, logUtil), JAVA_FIELD_OFFSET(GDRectOnlyPrimitiveDrawing, rectangleFilledAnimation), JAVA_FIELD_OFFSET(GDRectOnlyPrimitiveDrawing, x), JAVA_FIELD_OFFSET(GDRectOnlyPrimitiveDrawing, y), -1);
 
 
 
 
 
+
+
+static void GDRectOnlyPrimitiveDrawing_staticInitBody(void) {
+    Animation_staticInit();
+}
 
 void GDRectOnlyPrimitiveDrawing_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.game.layer.GDRectOnlyPrimitiveDrawing", GDRectOnlyPrimitiveDrawing_staticInitBody);
 }
 
 void GDRectOnlyPrimitiveDrawing_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("GDRectOnlyPrimitiveDrawing", "Animation");
+    java_register_class_name("GDRectOnlyPrimitiveDrawing", "org.allbinary.game.layer.GDRectOnlyPrimitiveDrawing");
     java_register_method("GDRectOnlyPrimitiveDrawing", "<new>", (void*) GDRectOnlyPrimitiveDrawing_new);
     java_register_method("GDRectOnlyPrimitiveDrawing", "nextFrame", (void*) GDRectOnlyPrimitiveDrawing_nextFrame);
     java_register_method("GDRectOnlyPrimitiveDrawing", "nextFrame()", (void*) GDRectOnlyPrimitiveDrawing_nextFrame);
@@ -43,11 +46,12 @@ void GDRectOnlyPrimitiveDrawing_register(void) {
     java_register_method("GDRectOnlyPrimitiveDrawing", "paintThreedXYZ", (void*) GDRectOnlyPrimitiveDrawing_paintThreedXYZ);
     java_register_method("GDRectOnlyPrimitiveDrawing", "paintThreedXYZ(Graphics|int|int|int|)", (void*) GDRectOnlyPrimitiveDrawing_paintThreedXYZ);
     java_register_method("GDRectOnlyPrimitiveDrawing", "paintThreedXYZ@5", (void*) GDRectOnlyPrimitiveDrawing_paintThreedXYZ);
+    registered = true;
 }
 
 static void GDRectOnlyPrimitiveDrawing_initFields(GDRectOnlyPrimitiveDrawing* this) {
-    this->logUtil = LogUtil_getInstance();
-    this->rectangleFilledAnimation = ARectangleFilledAnimation_new();
+    J_S(J_SET(this->logUtil, J_X(LogUtil_getInstance())));
+    J_S(J_SET(this->rectangleFilledAnimation, J_X(ARectangleFilledAnimation_new())));
     
     
 }
@@ -60,7 +64,7 @@ void GDRectOnlyPrimitiveDrawing_init(GDRectOnlyPrimitiveDrawing* this) {
 }
 
 GDRectOnlyPrimitiveDrawing* GDRectOnlyPrimitiveDrawing_new(void) {
-    GDRectOnlyPrimitiveDrawing* this = java_object_alloc(sizeof(GDRectOnlyPrimitiveDrawing), "GDRectOnlyPrimitiveDrawing");
+    GDRectOnlyPrimitiveDrawing* this = JAVA_NEW(GDRectOnlyPrimitiveDrawing);
     GDRectOnlyPrimitiveDrawing_init(this);
     return this;
 }
@@ -71,20 +75,20 @@ void GDRectOnlyPrimitiveDrawing_nextFrame(GDRectOnlyPrimitiveDrawing* this) {
 
 
 void GDRectOnlyPrimitiveDrawing_addFillColor(GDRectOnlyPrimitiveDrawing* this, BasicColor* basicColor) {
-        ({ void* c23_receiver = (void*) (this->rectangleFilledAnimation); ((typeof(&RectangleFilledAnimation_setBasicColorP)) java_virtual_method(c23_receiver, "setBasicColorP", "setBasicColorP(BasicColor|)", (void*) &RectangleFilledAnimation_setBasicColorP))(c23_receiver, basicColor); });
+        J_S(({ void* c23_receiver = (void*) (J_F(this->rectangleFilledAnimation)); ((typeof(&RectangleFilledAnimation_setBasicColorP)) java_virtual_method(c23_receiver, "setBasicColorP", "setBasicColorP(BasicColor|)", (void*) &RectangleFilledAnimation_setBasicColorP))(c23_receiver, basicColor); }));
 }
 
 
 void GDRectOnlyPrimitiveDrawing_addFillRectangle(GDRectOnlyPrimitiveDrawing* this, int32_t x, int32_t y, int32_t x2, int32_t y2) {
-        this->rectangleFilledAnimation->x = x;
-        this->rectangleFilledAnimation->y = y;
-        ({ void* c23_receiver = (void*) (this->rectangleFilledAnimation); ((typeof(&RectangleFilledAnimation_setWidth)) java_virtual_method(c23_receiver, "setWidth", "setWidth(int|)", (void*) &RectangleFilledAnimation_setWidth))(c23_receiver, x2 - x); });
-        ({ void* c23_receiver = (void*) (this->rectangleFilledAnimation); ((typeof(&RectangleFilledAnimation_setHeight)) java_virtual_method(c23_receiver, "setHeight", "setHeight(int|)", (void*) &RectangleFilledAnimation_setHeight))(c23_receiver, y2 - y); });
+        J_S(J_SET(J_F(this->rectangleFilledAnimation)->x, x));
+        J_S(J_SET(J_F(this->rectangleFilledAnimation)->y, y));
+        J_S(({ void* c23_receiver = (void*) (J_F(this->rectangleFilledAnimation)); ((typeof(&RectangleFilledAnimation_setWidth)) java_virtual_method(c23_receiver, "setWidth", "setWidth(int|)", (void*) &RectangleFilledAnimation_setWidth))(c23_receiver, x2 - x); }));
+        J_S(({ void* c23_receiver = (void*) (J_F(this->rectangleFilledAnimation)); ((typeof(&RectangleFilledAnimation_setHeight)) java_virtual_method(c23_receiver, "setHeight", "setHeight(int|)", (void*) &RectangleFilledAnimation_setHeight))(c23_receiver, y2 - y); }));
 }
 
 
 void GDRectOnlyPrimitiveDrawing_paintXY(GDRectOnlyPrimitiveDrawing* this, Graphics* graphics, int32_t x, int32_t y) {
-        ({ void* c23_receiver = (void*) (this->rectangleFilledAnimation); ((typeof(&ARectangleFilledAnimation_paintXY)) java_virtual_method(c23_receiver, "paintXY", "paintXY(Graphics|int|int|)", (void*) &ARectangleFilledAnimation_paintXY))(c23_receiver, graphics, this->x, this->y); });
+        J_S(({ void* c23_receiver = (void*) (J_F(this->rectangleFilledAnimation)); ((typeof(&ARectangleFilledAnimation_paintXY)) java_virtual_method(c23_receiver, "paintXY", "paintXY(Graphics|int|int|)", (void*) &ARectangleFilledAnimation_paintXY))(c23_receiver, graphics, J_F(this->x), J_F(this->y)); }));
 }
 
 

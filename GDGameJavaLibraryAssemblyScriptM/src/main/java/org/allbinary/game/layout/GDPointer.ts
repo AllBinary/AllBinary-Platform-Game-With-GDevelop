@@ -31,10 +31,12 @@
     }
     visible: bool = false;
     latestButton_f: i32 = 0;
+    rightPresses_f: i32 = 0;
 
     jfields_GDPointer(): void {
     this.visible = true;
     this.latestButton_f = 1;
+    this.rightPresses_f = 0;
     }
 
     jinit_GDPointer_0(): GDPointer {
@@ -50,7 +52,15 @@
 
     recordButton(button: i32): void {
         if (JThrowable.pending !== null) return;
+        if (button == 3) {
+            this.rightPresses_f = this.rightPresses_f + 1;
+        }
         this.latestButton_f = button;
+    }
+    
+
+    rightPresses(): i32 {
+        return this.rightPresses_f;
     }
     
 

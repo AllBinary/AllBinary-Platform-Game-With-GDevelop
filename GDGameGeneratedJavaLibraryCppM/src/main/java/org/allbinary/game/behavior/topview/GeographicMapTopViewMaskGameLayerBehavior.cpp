@@ -27,82 +27,6 @@
         
         #include "org/allbinary/game/behavior/topview/GeographicMapTopViewMaskGameLayerBehavior.h"
         
-#include <org/allbinary/game/map/GDGeographicMap.h>
-#include <org/allbinary/animation/compound/AutoCompoundRotationAnimation.h>
-#include <org/allbinary/animation/compound/CompoundRotationAnimation.h>
-#include <org/allbinary/animation/compound/SimultaneousCompoundRotationAnimation.h>
-#include <org/allbinary/animation/image/ImageBaseRotationAnimation.h>
-#include <org/allbinary/animation/image/ImageSegmentAnimation.h>
-#include <org/allbinary/animation/image/sprite/HackRotationSpriteIndexedAnimation.h>
-#include <org/allbinary/animation/special/TitleAnimation.h>
-#include <org/allbinary/animation/text/CustomTextAnimation.h>
-#include <org/allbinary/animation/VectorBaseRotationAnimation.h>
-#include <org/allbinary/game/behavior/topview/GeographicMapTopViewMaskGameLayerBehavior.h>
-#include <org/allbinary/game/view/StaticTileLayerIntoPositionViewPosition.h>
-#include <org/allbinary/game/view/TileLayerPositionIntoViewPosition.h>
-#include <org/allbinary/graphics/form/PaintableForm.h>
-#include <org/allbinary/view/StaticViewPosition.h>
-#include <org/allbinary/animation/caption/CaptionIndexedAnimation.h>
-#include <org/allbinary/animation/compound/CompoundIndexedAnimation.h>
-#include <org/allbinary/animation/compound/ScrollBarAnimation.h>
-#include <org/allbinary/animation/compound/SimultaneousCompoundIndexedAnimation.h>
-#include <org/allbinary/animation/compound/SliderAnimation.h>
-#include <org/allbinary/animation/image/ImageAnimation.h>
-#include <org/allbinary/animation/image/ImageArrayAnimation.h>
-#include <org/allbinary/animation/image/sprite/SpriteIndexedAnimation.h>
-#include <org/allbinary/animation/image/TweenedImageAnimation.h>
-#include <org/allbinary/animation/RotationAnimation.h>
-#include <org/allbinary/animation/text/CustomTextBoxIndexedAnimation.h>
-#include <org/allbinary/animation/VectorAnimation.h>
-#include <org/allbinary/canvas/GameStatisticsFactory.h>
-#include <org/allbinary/game/ag/layer/hud/basic/PlayerGameNotificationHud.h>
-#include <org/allbinary/game/combat/damage/AnimationDamageFloaters.h>
-#include <org/allbinary/game/combat/damage/PtsDamageFloaters.h>
-#include <org/allbinary/game/input/PlayerInput.h>
-#include <org/allbinary/game/layer/AllBinaryJ2METiledLayer.h>
-#include <org/allbinary/graphics/displayable/MyCanvas.h>
-#include <org/allbinary/logic/util/cache/KeylessBasicArrayListCache.h>
-#include <org/allbinary/util/ImmutableBasicArrayList.h>
-#include <org/allbinary/view/ViewPosition.h>
-#include <org/allbinary/android/input/motion/AllAnalogControllerVisitor.h>
-#include <org/allbinary/android/input/motion/event/AnalogControllerConfigurationEventHandler.h>
-#include <org/allbinary/android/input/motion/SingleAnalogControllerVisitor.h>
-#include <org/allbinary/game/combat/destroy/event/DestroyedEventHandler.h>
-#include <org/allbinary/game/configuration/event/GameFeatureEventHandler.h>
-#include <org/allbinary/game/configuration/event/GameInitializedEventHandler.h>
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/game/input/CompleteMotionGestureInputEventHandler.h>
-#include <org/allbinary/game/input/event/DownGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/PressGameKeyEventHandler.h>
-#include <org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/mapping/event/InputMappingEventHandler.h>
-#include <org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h>
-#include <org/allbinary/game/layer/ScalableProcessor.h>
-#include <org/allbinary/game/midlet/DemoGameMidletEventHandler.h>
-#include <org/allbinary/game/midlet/GameMidletEventHandler.h>
-#include <org/allbinary/game/terrain/TerrainEventHandler.h>
-#include <org/allbinary/game/tracking/TrackingEventHandler.h>
-#include <org/allbinary/graphics/CustomGPoint.h>
-#include <org/allbinary/graphics/displayable/event/DisplayChangeEventHandler.h>
-#include <org/allbinary/graphics/displayable/event/LastDisplayChangeEventHandler.h>
-#include <org/allbinary/graphics/opengles/shader/UniformCameraPositionOpenGLProcessor.h>
-#include <org/allbinary/graphics/opengles/shader/UniformLightColorOpenGLProcessor.h>
-#include <org/allbinary/graphics/opengles/shader/UniformLightPositionOpenGLProcessor.h>
-#include <org/allbinary/input/DirectionalAnalogLocationInputProcessor.h>
-#include <org/allbinary/input/event/VirtualKeyboardEventHandler.h>
-#include <org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingletonDebug.h>
-#include <org/allbinary/input/motion/gesture/observer/BasicMotionGesturesHandler.h>
-#include <org/allbinary/input/motion/gesture/observer/MovedMotionGesturesHandler.h>
-#include <org/allbinary/input/motion/gesture/observer/ScrolledMotionGesturesHandler.h>
-#include <org/allbinary/layer/AllBinaryLayer.h>
-#include <org/allbinary/layer/event/LayerManagerEventHandler.h>
-#include <org/allbinary/layer/event/ScrollMapEventHandler.h>
-#include <org/allbinary/layer/LayerManagerLogging.h>
-#include <org/allbinary/layer/relationship/RelativeLayerRelationship.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
-#include <org/allbinary/media/graphics/geography/map/BasicGeographicMap.h>
-#include <org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEventHandler.h>
-#include <org/allbinary/view/event/ViewPositionEventHandler.h>
 
             #include <vector>
         
@@ -192,10 +116,20 @@
 #endif
 
 
-GeographicMapTopViewMaskGameLayerBehavior::GeographicMapTopViewMaskGameLayerBehavior(int32_t maxGravityActionIndex, bool autoStepBlocks, int32_t offsetY) : GeographicMapTopViewLayerBehavior(maxGravityActionIndex), logUtil(LogUtil::getInstance()), gravityUtil(GravityUtil::getInstance()), geographicMapBehavior(new MultiGeographicMapBehavior()), unsafeGeographicMapCellPositionList(new BasicArrayListD()), unsafePossibleGeographicMapCellPositionList(new BasicArrayListD()){
+GeographicMapTopViewMaskGameLayerBehavior::GeographicMapTopViewMaskGameLayerBehavior(JavaBlank javaBlank) : GeographicMapTopViewLayerBehavior(javaBlank) {
+            (void) javaBlank;
+        }
 
-                        //super/this constructor call is in the constructor initializer list.
-                        
+        
+GeographicMapTopViewMaskGameLayerBehavior::GeographicMapTopViewMaskGameLayerBehavior(int32_t maxGravityActionIndex, bool autoStepBlocks, int32_t offsetY) : GeographicMapTopViewMaskGameLayerBehavior(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct(maxGravityActionIndex, autoStepBlocks, offsetY));
+        }
+        
+auto GeographicMapTopViewMaskGameLayerBehavior::javaConstruct(int32_t maxGravityActionIndex, bool autoStepBlocks, int32_t offsetY) -> void
+            {
+        (JavaTemps(), JavaSuper<GeographicMapTopViewLayerBehavior>{this, maxGravityActionIndex});
+        (JavaTemps(), this->javaFields());
+
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -206,25 +140,25 @@ this->autoStepBlocks= autoStepBlocks;
 
                 //@Throws(Exception.constructor)
             
-    auto GeographicMapTopViewMaskGameLayerBehavior::gravity(VelocityProperties* velocityProperties, std::vector<BasicGeographicMap*> geographicMapInterfaceArray, std::vector<GeographicMapCellType*> geographicMapCellTypeArray, GeographicMapCellPosition* geographicMapCellPosition) -> void{
+    auto GeographicMapTopViewMaskGameLayerBehavior::gravity(VelocityProperties* velocityProperties, JavaArray<BasicGeographicMap*> geographicMapInterfaceArray, JavaArray<GeographicMapCellType*> geographicMapCellTypeArray, GeographicMapCellPosition* geographicMapCellPosition) -> void{
 
-                        if((dynamic_cast<const void*>(geographicMapCellPosition) != dynamic_cast<const void*>(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
+                        if((JavaTemps(), (dynamic_cast<const void*>(javaRaw(geographicMapCellPosition)) != dynamic_cast<const void*>(javaRaw(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)))))
                         
                                     {
-                                    this->geographicMapBehavior->getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition);
+                                    (JavaTemps(), javaHere(this->geographicMapBehavior)->getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, javaRaw(geographicMapCellPosition)));
     
 
-    bool hasSolidBlock = this->hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray);;
+    bool hasSolidBlock = (JavaTemps(), this->hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray));;
     
 
                         if(!hasSolidBlock)
                         
                                     {
-                                    this->gravityUtil->process(velocityProperties, this->gravityUtil->GAME_GRAVITY_VELOCITY);
+                                    (JavaTemps(), javaHere(this->gravityUtil)->process(velocityProperties, JavaTemps().keep(javaHere(this->gravityUtil)->GAME_GRAVITY_VELOCITY)));
     
-velocityProperties->limitXYToForwardAndReverseMaxVelocity();
+(JavaTemps(), javaHere(velocityProperties)->limitXYToForwardAndReverseMaxVelocity());
     
-this->GeographicMapTopViewLayerBehavior::gravity();
+(JavaTemps(), this->GeographicMapTopViewLayerBehavior::gravity());
     
 
                                     }
@@ -241,79 +175,39 @@ this->GeographicMapTopViewLayerBehavior::gravity();
 
                 //@Throws(Exception.constructor)
             
-    auto GeographicMapTopViewMaskGameLayerBehavior::get(std::vector<BasicGeographicMap*> geographicMapInterfaceArray, BasicArrayList* geographicMapCellPositionList, AllBinaryLayer* layer, int32_t x, int32_t y) -> BasicArrayList*{
+    auto GeographicMapTopViewMaskGameLayerBehavior::get(JavaArray<BasicGeographicMap*> geographicMapInterfaceArray, BasicArrayList* geographicMapCellPositionList, AllBinaryLayer* layer, int32_t x, int32_t y) -> BasicArrayList*{
 
-    GDCustomGameLayer* customGameLayer = dynamic_cast<GDCustomGameLayer*>(layer);;
+    JavaFin<GDCustomGameLayer*> customGameLayer = (JavaTemps(), javaFresh(javaCast<GDCustomGameLayer*>(javaRaw(layer))));;
     
 
-    int32_t frame = customGameLayer->getIndexedAnimationInterface()->getFrame();;
+    int32_t frame = (JavaTemps(), javaHere(JavaTemps().keep(customGameLayer->getIndexedAnimationInterface()))->getFrame());;
     
 
-    Rectangle* maskRectangle = customGameLayer->rectangleArrayOfArrays[customGameLayer->gdObject->animation][frame];;
+    JavaFin<Rectangle*> maskRectangle = (JavaTemps(), javaFresh(customGameLayer->rectangleArrayOfArrays[javaHere(JavaTemps().keep(customGameLayer->gdObject))->animation][frame]));;
     
 
-    GPoint* maskPoint = maskRectangle->getPoint();;
+    JavaFin<GPoint*> maskPoint = (JavaTemps(), javaFresh(maskRectangle->getPoint()));;
     
 
-    ViewPositionBase* viewPosition = customGameLayer->getViewPosition();;
+    JavaFin<ViewPositionBase*> viewPosition = (JavaTemps(), javaFresh(customGameLayer->getViewPosition()));;
     
 
-    int32_t viewX = ([](auto* receiver, auto&&... values) -> decltype(receiver->getX(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getX(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getX(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getX(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getX(values...); return receiver->getX(values...); }(viewPosition));;
+    int32_t viewX = (JavaTemps(), viewPosition->getX());;
     
 
-    int32_t viewY = ([](auto* receiver, auto&&... values) -> decltype(receiver->getY(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getY(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getY(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getY(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getY(values...); return receiver->getY(values...); }(viewPosition));;
+    int32_t viewY = (JavaTemps(), viewPosition->getY());;
     
 
-    int32_t xCellPosition = viewX +([](auto* receiver, auto&&... values) -> decltype(receiver->getX(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getX(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getX(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getX(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getX(values...); if (auto* widget = dynamic_cast<CustomGPoint*>(receiver)) return widget->CustomGPoint::getX(values...); return receiver->getX(values...); }(maskPoint)) + -x;;
+    int32_t xCellPosition = (JavaTemps(), viewX +maskPoint->getX() + -x);;
     
 
-    int32_t yCellPosition = viewY +([](auto* receiver, auto&&... values) -> decltype(receiver->getY(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getY(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getY(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getY(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getY(values...); if (auto* widget = dynamic_cast<CustomGPoint*>(receiver)) return widget->CustomGPoint::getY(values...); return receiver->getY(values...); }(maskPoint)) + -y;;
+    int32_t yCellPosition = (JavaTemps(), viewY +maskPoint->getY() + -y);;
     
 
-    int32_t x2CellPosition = viewX +([](auto* receiver, auto&&... values) -> decltype(receiver->getX(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getX(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getX(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getX(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getX(values...); if (auto* widget = dynamic_cast<CustomGPoint*>(receiver)) return widget->CustomGPoint::getX(values...); return receiver->getX(values...); }(maskPoint)) + -x +maskRectangle->getWidth();;
+    int32_t x2CellPosition = (JavaTemps(), viewX +maskPoint->getX() + -x +maskRectangle->getWidth());;
     
 
-    int32_t y2CellPosition = viewY +([](auto* receiver, auto&&... values) -> decltype(receiver->getY(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getY(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getY(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getY(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getY(values...); if (auto* widget = dynamic_cast<CustomGPoint*>(receiver)) return widget->CustomGPoint::getY(values...); return receiver->getY(values...); }(maskPoint)) + -y +maskRectangle->getHeight();;
-    
-
-
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        
-                        
-                        return geographicMapInterfaceArray[0]->getCellPositionAtNoThrow(xCellPosition, yCellPosition, x2CellPosition, y2CellPosition, geographicMapCellPositionList);;
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    auto GeographicMapTopViewMaskGameLayerBehavior::getLeftPosition(std::vector<BasicGeographicMap*> geographicMapInterfaceArray, AllBinaryLayer* layer) -> GeographicMapCellPosition*{
-
-    GDCustomGameLayer* customGameLayer = dynamic_cast<GDCustomGameLayer*>(layer);;
-    
-
-    int32_t frame = customGameLayer->getIndexedAnimationInterface()->getFrame();;
-    
-
-    Rectangle* maskRectangle = customGameLayer->rectangleArrayOfArrays[customGameLayer->gdObject->animation][frame];;
-    
-
-    GPoint* maskPoint = maskRectangle->getPoint();;
-    
-
-    ViewPositionBase* viewPosition = customGameLayer->getViewPosition();;
-    
-
-    int32_t viewX = ([](auto* receiver, auto&&... values) -> decltype(receiver->getX(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getX(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getX(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getX(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getX(values...); return receiver->getX(values...); }(viewPosition));;
-    
-
-    int32_t viewY = ([](auto* receiver, auto&&... values) -> decltype(receiver->getY(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getY(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getY(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getY(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getY(values...); return receiver->getY(values...); }(viewPosition));;
-    
-
-    int32_t xCellPosition = viewX +([](auto* receiver, auto&&... values) -> decltype(receiver->getX(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getX(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getX(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getX(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getX(values...); if (auto* widget = dynamic_cast<CustomGPoint*>(receiver)) return widget->CustomGPoint::getX(values...); return receiver->getX(values...); }(maskPoint));;
-    
-
-    int32_t yCellPosition = viewY +([](auto* receiver, auto&&... values) -> decltype(receiver->getY(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getY(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getY(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getY(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getY(values...); if (auto* widget = dynamic_cast<CustomGPoint*>(receiver)) return widget->CustomGPoint::getY(values...); return receiver->getY(values...); }(maskPoint)) +maskRectangle->getHeight();;
+    int32_t y2CellPosition = (JavaTemps(), viewY +maskPoint->getY() + -y +maskRectangle->getHeight());;
     
 
 
@@ -321,39 +215,39 @@ this->GeographicMapTopViewLayerBehavior::gravity();
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return ([](auto* receiver, auto&&... values) -> decltype(receiver->getCellPositionAtXYNoThrow(values...)) { if (auto* widget = dynamic_cast<GDGeographicMap*>(receiver)) return widget->GDGeographicMap::getCellPositionAtXYNoThrow(values...); return receiver->getCellPositionAtXYNoThrow(values...); }(geographicMapInterfaceArray[0], xCellPosition, yCellPosition));;
+                        return JavaTemps().keep(javaHere(JavaTemps().keep(geographicMapInterfaceArray[0]))->getCellPositionAtNoThrow(xCellPosition, yCellPosition, x2CellPosition, y2CellPosition, javaRaw(geographicMapCellPositionList)));;
 }
 
 
                 //@Throws(Exception.constructor)
             
-    auto GeographicMapTopViewMaskGameLayerBehavior::getRightPosition(std::vector<BasicGeographicMap*> geographicMapInterfaceArray, AllBinaryLayer* layer) -> GeographicMapCellPosition*{
+    auto GeographicMapTopViewMaskGameLayerBehavior::getLeftPosition(JavaArray<BasicGeographicMap*> geographicMapInterfaceArray, AllBinaryLayer* layer) -> GeographicMapCellPosition*{
 
-    GDCustomGameLayer* customGameLayer = dynamic_cast<GDCustomGameLayer*>(layer);;
+    JavaFin<GDCustomGameLayer*> customGameLayer = (JavaTemps(), javaFresh(javaCast<GDCustomGameLayer*>(javaRaw(layer))));;
     
 
-    int32_t frame = customGameLayer->getIndexedAnimationInterface()->getFrame();;
+    int32_t frame = (JavaTemps(), javaHere(JavaTemps().keep(customGameLayer->getIndexedAnimationInterface()))->getFrame());;
     
 
-    Rectangle* maskRectangle = customGameLayer->rectangleArrayOfArrays[customGameLayer->gdObject->animation][frame];;
+    JavaFin<Rectangle*> maskRectangle = (JavaTemps(), javaFresh(customGameLayer->rectangleArrayOfArrays[javaHere(JavaTemps().keep(customGameLayer->gdObject))->animation][frame]));;
     
 
-    GPoint* maskPoint = maskRectangle->getPoint();;
+    JavaFin<GPoint*> maskPoint = (JavaTemps(), javaFresh(maskRectangle->getPoint()));;
     
 
-    ViewPositionBase* viewPosition = customGameLayer->getViewPosition();;
+    JavaFin<ViewPositionBase*> viewPosition = (JavaTemps(), javaFresh(customGameLayer->getViewPosition()));;
     
 
-    int32_t viewX = ([](auto* receiver, auto&&... values) -> decltype(receiver->getX(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getX(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getX(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getX(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getX(values...); return receiver->getX(values...); }(viewPosition));;
+    int32_t viewX = (JavaTemps(), viewPosition->getX());;
     
 
-    int32_t viewY = ([](auto* receiver, auto&&... values) -> decltype(receiver->getY(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getY(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getY(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getY(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getY(values...); return receiver->getY(values...); }(viewPosition));;
+    int32_t viewY = (JavaTemps(), viewPosition->getY());;
     
 
-    int32_t xCellPosition = viewX +([](auto* receiver, auto&&... values) -> decltype(receiver->getX(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getX(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getX(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getX(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getX(values...); if (auto* widget = dynamic_cast<CustomGPoint*>(receiver)) return widget->CustomGPoint::getX(values...); return receiver->getX(values...); }(maskPoint)) +maskRectangle->getWidth();;
+    int32_t xCellPosition = (JavaTemps(), viewX +maskPoint->getX());;
     
 
-    int32_t yCellPosition = viewY +([](auto* receiver, auto&&... values) -> decltype(receiver->getY(values...)) { if (auto* widget = dynamic_cast<StaticTileLayerIntoPositionViewPosition*>(receiver)) return widget->StaticTileLayerIntoPositionViewPosition::getY(values...); if (auto* widget = dynamic_cast<TileLayerPositionIntoViewPosition*>(receiver)) return widget->TileLayerPositionIntoViewPosition::getY(values...); if (auto* widget = dynamic_cast<StaticViewPosition*>(receiver)) return widget->StaticViewPosition::getY(values...); if (auto* widget = dynamic_cast<ViewPosition*>(receiver)) return widget->ViewPosition::getY(values...); if (auto* widget = dynamic_cast<CustomGPoint*>(receiver)) return widget->CustomGPoint::getY(values...); return receiver->getY(values...); }(maskPoint)) +maskRectangle->getHeight();;
+    int32_t yCellPosition = (JavaTemps(), viewY +maskPoint->getY() +maskRectangle->getHeight());;
     
 
 
@@ -361,23 +255,63 @@ this->GeographicMapTopViewLayerBehavior::gravity();
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return ([](auto* receiver, auto&&... values) -> decltype(receiver->getCellPositionAtXYNoThrow(values...)) { if (auto* widget = dynamic_cast<GDGeographicMap*>(receiver)) return widget->GDGeographicMap::getCellPositionAtXYNoThrow(values...); return receiver->getCellPositionAtXYNoThrow(values...); }(geographicMapInterfaceArray[0], xCellPosition, yCellPosition));;
+                        return JavaTemps().keep(javaHere(JavaTemps().keep(geographicMapInterfaceArray[0]))->getCellPositionAtXYNoThrow(xCellPosition, yCellPosition));;
 }
 
 
                 //@Throws(Exception.constructor)
             
-    auto GeographicMapTopViewMaskGameLayerBehavior::getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(std::vector<BasicGeographicMap*> geographicMapInterfaceArray, std::vector<GeographicMapCellType*> geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer, int32_t x, int32_t y) -> GeographicMapCellPosition*{
+    auto GeographicMapTopViewMaskGameLayerBehavior::getRightPosition(JavaArray<BasicGeographicMap*> geographicMapInterfaceArray, AllBinaryLayer* layer) -> GeographicMapCellPosition*{
 
-    BasicArrayList* geographicMapCellPositionList = this->unsafeGeographicMapCellPositionList;;
-    
-this->get(geographicMapInterfaceArray, geographicMapCellPositionList, layer, x, y);
+    JavaFin<GDCustomGameLayer*> customGameLayer = (JavaTemps(), javaFresh(javaCast<GDCustomGameLayer*>(javaRaw(layer))));;
     
 
-    GeographicMapCellPosition* geographicMapCellPosition = this->getGeographicMapCellPositionFromListIfNotSolidBlockOrOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPositionList, velocityProperties, layer);;
+    int32_t frame = (JavaTemps(), javaHere(JavaTemps().keep(customGameLayer->getIndexedAnimationInterface()))->getFrame());;
     
 
-                        if((dynamic_cast<const void*>(geographicMapCellPosition) == dynamic_cast<const void*>(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
+    JavaFin<Rectangle*> maskRectangle = (JavaTemps(), javaFresh(customGameLayer->rectangleArrayOfArrays[javaHere(JavaTemps().keep(customGameLayer->gdObject))->animation][frame]));;
+    
+
+    JavaFin<GPoint*> maskPoint = (JavaTemps(), javaFresh(maskRectangle->getPoint()));;
+    
+
+    JavaFin<ViewPositionBase*> viewPosition = (JavaTemps(), javaFresh(customGameLayer->getViewPosition()));;
+    
+
+    int32_t viewX = (JavaTemps(), viewPosition->getX());;
+    
+
+    int32_t viewY = (JavaTemps(), viewPosition->getY());;
+    
+
+    int32_t xCellPosition = (JavaTemps(), viewX +maskPoint->getX() +maskRectangle->getWidth());;
+    
+
+    int32_t yCellPosition = (JavaTemps(), viewY +maskPoint->getY() +maskRectangle->getHeight());;
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(javaHere(JavaTemps().keep(geographicMapInterfaceArray[0]))->getCellPositionAtXYNoThrow(xCellPosition, yCellPosition));;
+}
+
+
+                //@Throws(Exception.constructor)
+            
+    auto GeographicMapTopViewMaskGameLayerBehavior::getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(JavaArray<BasicGeographicMap*> geographicMapInterfaceArray, JavaArray<GeographicMapCellType*> geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer, int32_t x, int32_t y) -> GeographicMapCellPosition*{
+
+    JavaFin<BasicArrayList*> geographicMapCellPositionList = this->unsafeGeographicMapCellPositionList;;
+    
+(JavaTemps(), this->get(geographicMapInterfaceArray, javaRaw(geographicMapCellPositionList), layer, x, y));
+    
+
+    JavaFin<GeographicMapCellPosition*> geographicMapCellPosition = (JavaTemps(), javaFresh(this->getGeographicMapCellPositionFromListIfNotSolidBlockOrOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray, javaRaw(geographicMapCellPositionList), velocityProperties, layer)));;
+    
+
+                        if((JavaTemps(), (dynamic_cast<const void*>(javaRaw(geographicMapCellPosition)) == dynamic_cast<const void*>(javaRaw(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)))))
                         
                                     {
                                     
@@ -400,21 +334,21 @@ this->get(geographicMapInterfaceArray, geographicMapCellPositionList, layer, x, 
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return geographicMapCellPosition;
+                        return JavaTemps().keep(geographicMapCellPosition);
 }
 
 
                 //@Throws(Exception.constructor)
             
-    auto GeographicMapTopViewMaskGameLayerBehavior::getGeographicMapCellPositionFromListIfNotSolidBlockOrOffMap(std::vector<BasicGeographicMap*> geographicMapInterfaceArray, std::vector<GeographicMapCellType*> geographicMapCellTypeArray, BasicArrayList* geographicMapCellPositionList, VelocityProperties* velocityProperties, AllBinaryLayer* layer) -> GeographicMapCellPosition*{
-this->unsafePossibleGeographicMapCellPositionList->clear();
+    auto GeographicMapTopViewMaskGameLayerBehavior::getGeographicMapCellPositionFromListIfNotSolidBlockOrOffMap(JavaArray<BasicGeographicMap*> geographicMapInterfaceArray, JavaArray<GeographicMapCellType*> geographicMapCellTypeArray, BasicArrayList* geographicMapCellPositionList, VelocityProperties* velocityProperties, AllBinaryLayer* layer) -> GeographicMapCellPosition*{
+(JavaTemps(), javaHere(this->unsafePossibleGeographicMapCellPositionList)->clear());
     
 
-                        if(geographicMapCellPositionList->size() > 0)
+                        if((JavaTemps(), javaHere(geographicMapCellPositionList)->size() > 0))
                         
                                     {
                                     
-    int32_t size = geographicMapCellPositionList->size();;
+    int32_t size = (JavaTemps(), javaHere(geographicMapCellPositionList)->size());;
     
 
 
@@ -424,22 +358,22 @@ this->unsafePossibleGeographicMapCellPositionList->clear();
     int32_t index = 0;index < size; index++)
         {
 
-    GeographicMapCellPosition* possibleStepGeographicMapCellPosition = dynamic_cast<GeographicMapCellPosition*>(geographicMapCellPositionList->get(index));;
+    JavaFin<GeographicMapCellPosition*> possibleStepGeographicMapCellPosition = (JavaTemps(), javaFresh(javaCast<GeographicMapCellPosition*>(JavaTemps().keep(javaHere(geographicMapCellPositionList)->get(index)))));;
     
 
-    AllBinaryTiledLayer* tiledLayer = geographicMapInterfaceArray[0]->getAllBinaryTiledLayer();;
+    JavaFin<AllBinaryTiledLayer*> tiledLayer = (JavaTemps(), javaFresh(javaHere(JavaTemps().keep(geographicMapInterfaceArray[0]))->getAllBinaryTiledLayer()));;
     
 
-                        if(possibleStepGeographicMapCellPosition->getColumn() > 0 && possibleStepGeographicMapCellPosition->getRow() > 0 && possibleStepGeographicMapCellPosition->getColumn() < ([](auto* receiver, auto&&... values) -> decltype(receiver->getColumns(values...)) { if (auto* widget = dynamic_cast<AllBinaryJ2METiledLayer*>(receiver)) return widget->AllBinaryJ2METiledLayer::getColumns(values...); return receiver->getColumns(values...); }(tiledLayer)) && possibleStepGeographicMapCellPosition->getRow() < ([](auto* receiver, auto&&... values) -> decltype(receiver->getRows(values...)) { if (auto* widget = dynamic_cast<AllBinaryJ2METiledLayer*>(receiver)) return widget->AllBinaryJ2METiledLayer::getRows(values...); return receiver->getRows(values...); }(tiledLayer)))
+                        if((JavaTemps(), possibleStepGeographicMapCellPosition->getColumn() > 0 && possibleStepGeographicMapCellPosition->getRow() > 0 && possibleStepGeographicMapCellPosition->getColumn() < tiledLayer->getColumns() && possibleStepGeographicMapCellPosition->getRow() < tiledLayer->getRows()))
                         
                                     {
-                                    this->geographicMapBehavior->getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, possibleStepGeographicMapCellPosition);
+                                    (JavaTemps(), javaHere(this->geographicMapBehavior)->getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, javaRaw(possibleStepGeographicMapCellPosition)));
     
 
-    bool hasSolidBlock = this->hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray);;
+    bool hasSolidBlock = (JavaTemps(), this->hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray));;
     
 
-    bool hasOffMap = this->isOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray);;
+    bool hasOffMap = (JavaTemps(), this->isOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray));;
     
 
                         if(hasSolidBlock || hasOffMap)
@@ -456,7 +390,7 @@ this->unsafePossibleGeographicMapCellPositionList->clear();
                                     }
                                 
                         else {
-                            ([](auto* receiver, auto&&... values) -> decltype(receiver->add(values...)) { if (auto* widget = dynamic_cast<ImmutableBasicArrayList*>(receiver)) return widget->ImmutableBasicArrayList::add(values...); return receiver->add(values...); }(this->unsafePossibleGeographicMapCellPositionList, possibleStepGeographicMapCellPosition));;
+                            (JavaTemps(), javaHere(this->unsafePossibleGeographicMapCellPositionList)->add(javaRaw(possibleStepGeographicMapCellPosition)));
     
 
                         }
@@ -467,7 +401,7 @@ this->unsafePossibleGeographicMapCellPositionList->clear();
 }
 
 
-                        if(this->unsafePossibleGeographicMapCellPositionList->size() > 0)
+                        if((JavaTemps(), javaHere(this->unsafePossibleGeographicMapCellPositionList)->size() > 0))
                         
                                     {
                                     
@@ -476,7 +410,7 @@ this->unsafePossibleGeographicMapCellPositionList->clear();
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return dynamic_cast<GeographicMapCellPosition*>(this->unsafePossibleGeographicMapCellPositionList->get(int32_t(0)));
+                        return JavaTemps().keep(javaCast<GeographicMapCellPosition*>(JavaTemps().keep(javaHere(this->unsafePossibleGeographicMapCellPositionList)->get(int32_t(0)))));
 
                                     }
                                 
@@ -499,15 +433,15 @@ this->unsafePossibleGeographicMapCellPositionList->clear();
 
                 //@Throws(Exception.constructor)
             
-    auto GeographicMapTopViewMaskGameLayerBehavior::moveAndLand(std::vector<BasicGeographicMap*> geographicMapInterfaceArray, std::vector<GeographicMapCellType*> geographicMapCellTypeArray, GeographicMapCellPosition* geographicMapCellPosition, VelocityProperties* velocityProperties, AllBinaryLayer* layer, int32_t x, int32_t y) -> void{
+    auto GeographicMapTopViewMaskGameLayerBehavior::moveAndLand(JavaArray<BasicGeographicMap*> geographicMapInterfaceArray, JavaArray<GeographicMapCellType*> geographicMapCellTypeArray, GeographicMapCellPosition* geographicMapCellPosition, VelocityProperties* velocityProperties, AllBinaryLayer* layer, int32_t x, int32_t y) -> void{
 
-                        if((dynamic_cast<const void*>(geographicMapCellPosition) != dynamic_cast<const void*>(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
+                        if((JavaTemps(), (dynamic_cast<const void*>(javaRaw(geographicMapCellPosition)) != dynamic_cast<const void*>(javaRaw(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)))))
                         
                                     {
                                     
-    TopViewCharacterInterface* topViewCharacterInterface = (dynamic_cast<TopViewCharacterInterface*>(layer));;
+    JavaFin<TopViewCharacterInterface*> topViewCharacterInterface = (JavaTemps(), javaFresh((javaCast<TopViewCharacterInterface*>(javaRaw(layer)))));;
     
-topViewCharacterInterface->terrainMove(geographicMapInterfaceArray, geographicMapCellTypeArray, x, y);
+(JavaTemps(), topViewCharacterInterface->terrainMove(geographicMapInterfaceArray, geographicMapCellTypeArray, x, y));
     
 
                                     }
@@ -521,14 +455,14 @@ topViewCharacterInterface->terrainMove(geographicMapInterfaceArray, geographicMa
 
                 //@Throws(Exception.constructor)
             
-    auto GeographicMapTopViewMaskGameLayerBehavior::move(std::vector<BasicGeographicMap*> geographicMapInterfaceArray, std::vector<GeographicMapCellType*> geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer, int32_t x, int32_t y) -> bool{
+    auto GeographicMapTopViewMaskGameLayerBehavior::move(JavaArray<BasicGeographicMap*> geographicMapInterfaceArray, JavaArray<GeographicMapCellType*> geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer, int32_t x, int32_t y) -> bool{
 
-    GeographicMapCellPosition* geographicMapCellPosition = this->getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(geographicMapInterfaceArray, geographicMapCellTypeArray, velocityProperties, layer, x, y);;
+    JavaFin<GeographicMapCellPosition*> geographicMapCellPosition = (JavaTemps(), javaFresh(this->getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(geographicMapInterfaceArray, geographicMapCellTypeArray, velocityProperties, layer, x, y)));;
     
-this->moveAndLand(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition, velocityProperties, layer, x, y);
+(JavaTemps(), this->moveAndLand(geographicMapInterfaceArray, geographicMapCellTypeArray, javaRaw(geographicMapCellPosition), velocityProperties, layer, x, y));
     
 
-                        if((dynamic_cast<const void*>(geographicMapCellPosition) == dynamic_cast<const void*>(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
+                        if((JavaTemps(), (dynamic_cast<const void*>(javaRaw(geographicMapCellPosition)) == dynamic_cast<const void*>(javaRaw(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)))))
                         
                                     {
                                     
@@ -557,24 +491,24 @@ this->moveAndLand(geographicMapInterfaceArray, geographicMapCellTypeArray, geogr
 
                 //@Throws(Exception.constructor)
             
-    auto GeographicMapTopViewMaskGameLayerBehavior::left(std::vector<BasicGeographicMap*> geographicMapInterfaceArray, std::vector<GeographicMapCellType*> geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer) -> void{
+    auto GeographicMapTopViewMaskGameLayerBehavior::left(JavaArray<BasicGeographicMap*> geographicMapInterfaceArray, JavaArray<GeographicMapCellType*> geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer) -> void{
 
-    GeographicMapCellPosition* geographicMapCellPosition = this->getLeftPosition(geographicMapInterfaceArray, layer);;
+    JavaFin<GeographicMapCellPosition*> geographicMapCellPosition = (JavaTemps(), javaFresh(this->getLeftPosition(geographicMapInterfaceArray, layer)));;
     
 
-                        if((dynamic_cast<const void*>(geographicMapCellPosition) != dynamic_cast<const void*>(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
+                        if((JavaTemps(), (dynamic_cast<const void*>(javaRaw(geographicMapCellPosition)) != dynamic_cast<const void*>(javaRaw(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)))))
                         
                                     {
                                     
-    GeographicMapCellPosition* possibleStepGeographicMapCellPosition = geographicMapInterfaceArray[0]->getGeographicMapCellPositionFactory()->getAt(geographicMapCellPosition->getColumn(), geographicMapCellPosition->getRow() -1);;
+    JavaFin<GeographicMapCellPosition*> possibleStepGeographicMapCellPosition = (JavaTemps(), javaFresh(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(geographicMapInterfaceArray[0]))->getGeographicMapCellPositionFactory()))->getAt(JavaTemps().keep(javaHere(geographicMapCellPosition)->getColumn()), JavaTemps().keep(javaHere(geographicMapCellPosition)->getRow() -1))));;
     
-this->geographicMapBehavior->getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, possibleStepGeographicMapCellPosition);
-    
-
-    bool hasSolidBlock = this->hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray);;
+(JavaTemps(), javaHere(this->geographicMapBehavior)->getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, javaRaw(possibleStepGeographicMapCellPosition)));
     
 
-    TopViewCharacterInterface* topViewCharacterInterface = (dynamic_cast<TopViewCharacterInterface*>(layer));;
+    bool hasSolidBlock = (JavaTemps(), this->hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray));;
+    
+
+    JavaFin<TopViewCharacterInterface*> topViewCharacterInterface = (JavaTemps(), javaFresh((javaCast<TopViewCharacterInterface*>(javaRaw(layer)))));;
     
 
                         if(hasSolidBlock)
@@ -584,13 +518,13 @@ this->geographicMapBehavior->getCellTypeAt(geographicMapInterfaceArray, geograph
                         if(this->autoStepBlocks)
                         
                                     {
-                                    topViewCharacterInterface->leftp();
+                                    (JavaTemps(), topViewCharacterInterface->leftp());
     
 
                                     }
                                 
                         else {
-                            velocityProperties->getVelocityXBasicDecimalP()->setint(int32_t(0));
+                            (JavaTemps(), javaHere(JavaTemps().keep(javaHere(velocityProperties)->getVelocityXBasicDecimalP()))->setint(int32_t(0)));
     
 
                         }
@@ -599,7 +533,7 @@ this->geographicMapBehavior->getCellTypeAt(geographicMapInterfaceArray, geograph
                                     }
                                 
                         else {
-                            topViewCharacterInterface->leftp();
+                            (JavaTemps(), topViewCharacterInterface->leftp());
     
 
                         }
@@ -612,24 +546,24 @@ this->geographicMapBehavior->getCellTypeAt(geographicMapInterfaceArray, geograph
 
                 //@Throws(Exception.constructor)
             
-    auto GeographicMapTopViewMaskGameLayerBehavior::right(std::vector<BasicGeographicMap*> geographicMapInterfaceArray, std::vector<GeographicMapCellType*> geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer) -> void{
+    auto GeographicMapTopViewMaskGameLayerBehavior::right(JavaArray<BasicGeographicMap*> geographicMapInterfaceArray, JavaArray<GeographicMapCellType*> geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer) -> void{
 
-    GeographicMapCellPosition* geographicMapCellPosition = this->getRightPosition(geographicMapInterfaceArray, layer);;
+    JavaFin<GeographicMapCellPosition*> geographicMapCellPosition = (JavaTemps(), javaFresh(this->getRightPosition(geographicMapInterfaceArray, layer)));;
     
 
-                        if((dynamic_cast<const void*>(geographicMapCellPosition) != dynamic_cast<const void*>(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
+                        if((JavaTemps(), (dynamic_cast<const void*>(javaRaw(geographicMapCellPosition)) != dynamic_cast<const void*>(javaRaw(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)))))
                         
                                     {
                                     
-    GeographicMapCellPosition* possibleStepGeographicMapCellPosition = geographicMapInterfaceArray[0]->getGeographicMapCellPositionFactory()->getAt(geographicMapCellPosition->getColumn(), geographicMapCellPosition->getRow() -1);;
+    JavaFin<GeographicMapCellPosition*> possibleStepGeographicMapCellPosition = (JavaTemps(), javaFresh(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(geographicMapInterfaceArray[0]))->getGeographicMapCellPositionFactory()))->getAt(JavaTemps().keep(javaHere(geographicMapCellPosition)->getColumn()), JavaTemps().keep(javaHere(geographicMapCellPosition)->getRow() -1))));;
     
-this->geographicMapBehavior->getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, possibleStepGeographicMapCellPosition);
-    
-
-    bool hasSolidBlock = this->hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray);;
+(JavaTemps(), javaHere(this->geographicMapBehavior)->getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, javaRaw(possibleStepGeographicMapCellPosition)));
     
 
-    TopViewCharacterInterface* topViewCharacterInterface = (dynamic_cast<TopViewCharacterInterface*>(layer));;
+    bool hasSolidBlock = (JavaTemps(), this->hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray));;
+    
+
+    JavaFin<TopViewCharacterInterface*> topViewCharacterInterface = (JavaTemps(), javaFresh((javaCast<TopViewCharacterInterface*>(javaRaw(layer)))));;
     
 
                         if(hasSolidBlock)
@@ -639,13 +573,13 @@ this->geographicMapBehavior->getCellTypeAt(geographicMapInterfaceArray, geograph
                         if(this->autoStepBlocks)
                         
                                     {
-                                    topViewCharacterInterface->rightp();
+                                    (JavaTemps(), topViewCharacterInterface->rightp());
     
 
                                     }
                                 
                         else {
-                            velocityProperties->getVelocityXBasicDecimalP()->setint(int32_t(0));
+                            (JavaTemps(), javaHere(JavaTemps().keep(javaHere(velocityProperties)->getVelocityXBasicDecimalP()))->setint(int32_t(0)));
     
 
                         }
@@ -654,7 +588,7 @@ this->geographicMapBehavior->getCellTypeAt(geographicMapInterfaceArray, geograph
                                     }
                                 
                         else {
-                            topViewCharacterInterface->rightp();
+                            (JavaTemps(), topViewCharacterInterface->rightp());
     
 
                         }
@@ -662,6 +596,20 @@ this->geographicMapBehavior->getCellTypeAt(geographicMapInterfaceArray, geograph
 
                                     }
                                 
+}
+
+
+    auto GeographicMapTopViewMaskGameLayerBehavior::javaFields() -> void{
+(JavaTemps(), this->logUtil= javaFresh(LogUtil::getInstance()));
+    
+(JavaTemps(), this->gravityUtil= javaFresh(GravityUtil::getInstance()));
+    
+(JavaTemps(), this->geographicMapBehavior= javaFresh(JavaNew<MultiGeographicMapBehavior>().get()));
+    
+(JavaTemps(), this->unsafeGeographicMapCellPositionList= javaFresh(JavaNew<BasicArrayListD>().get()));
+    
+(JavaTemps(), this->unsafePossibleGeographicMapCellPositionList= javaFresh(JavaNew<BasicArrayListD>().get()));
+    
 }
 
 

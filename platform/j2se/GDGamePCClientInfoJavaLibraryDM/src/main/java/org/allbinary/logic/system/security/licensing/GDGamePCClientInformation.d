@@ -39,7 +39,7 @@ static synchronized void jclinit()
 
     this()
     {
-        super(GDGameSoftwareInfo.getInstance().getName() ~ GDGamePCClientInformation.PC_DESC, GDGameSoftwareInfo.getInstance().getVersion(), GDGameSoftwareInfo.getInstance().getName() ~ GDGamePCClientInformation.PC_DESC ~ CommonSeps.getInstance().SPACE ~ GDGameSoftwareInfo.getInstance().getVersion(), GDGameSoftwareInfo.getInstance().toShortString());
+        super(jnonNull(jstr(GDGameSoftwareInfo.getInstance().getName()) ~ jstr(GDGamePCClientInformation.PC_DESC)), GDGameSoftwareInfo.getInstance().getVersion(), jnonNull(jstr(GDGameSoftwareInfo.getInstance().getName()) ~ jstr(GDGamePCClientInformation.PC_DESC) ~ jstr(CommonSeps.getInstance().SPACE) ~ jstr(GDGameSoftwareInfo.getInstance().getVersion())), GDGameSoftwareInfo.getInstance().toShortString());
     }
 }
 

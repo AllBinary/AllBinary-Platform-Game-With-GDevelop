@@ -63,20 +63,26 @@ class TempGameLayerUtil
             : public virtual Object
              {
 
-    private: static TempGameLayerUtil* instance_owner();
-    private: static TempGameLayerUtil* instance;
+    private: static JavaVar<TempGameLayerUtil*>& instance_owner();
+    private: static /*final*/JavaFin<TempGameLayerUtil*> instance;
 
     public: static TempGameLayerUtil* getInstance();
 
 
             
     public: TempGameLayerUtil();
+    public: void javaConstruct();
         
-    public: std::vector<CollidableCompositeLayer*> gameLayerArray;
+    public: using JavaTwoStep = void;
+    public: explicit TempGameLayerUtil(JavaBlank javaBlank);
+        
+    public: /*final*/JavaFin<JavaArray<CollidableCompositeLayer*>> gameLayerArray = {};
 
-    public: void clear();
+    public: virtual void clear();
 
-    public: void clear2();
+    public: virtual void clear2();
+
+    private: void javaFields();
 
 };
 

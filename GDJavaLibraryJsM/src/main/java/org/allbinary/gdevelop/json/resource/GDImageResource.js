@@ -15,6 +15,6 @@ export class GDImageResource extends GDResource {
         //For kotlin this is before the body of the constructor.
         let gdProjectStrings = GDProjectStrings.getInstance();
         ;
-        this.smooth = jsonObject.getBoolean(gdProjectStrings.SMOOTHED);
+        this.smooth = jsonObject.optBoolean$overload2(gdProjectStrings.SMOOTHED, false);
     }
 }

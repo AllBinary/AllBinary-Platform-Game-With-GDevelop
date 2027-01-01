@@ -46,7 +46,7 @@ export class GDLayer extends Object {
         this.isVisible = isVisible;
         let isLightingLayer;
         ;
-        if (jsonObject.has(gdProjectStrings.VISIBILITY)) {
+        if (jsonObject.has(gdProjectStrings.IS_LIGHTING_LAYER)) {
             isLightingLayer = jsonObject.getBoolean(gdProjectStrings.IS_LIGHTING_LAYER);
         }
         else {

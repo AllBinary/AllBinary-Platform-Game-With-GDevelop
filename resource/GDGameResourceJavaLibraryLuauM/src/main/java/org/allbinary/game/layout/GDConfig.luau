@@ -54,12 +54,20 @@ local function java_int(value)
     return math.tointeger(math.floor(value))
 end
 
+local luau_idiv, luau_ldiv, luau_irem, luau_imul = JR.idiv, JR.ldiv, JR.irem, JR.imul
+
 -- class table GDConfig is declared before the requires
 GDConfig.__index = GDConfig
 GDConfig.className = "GDConfig"
 GDConfig.javaClassName = "org.allbinary.game.layout.GDConfig"
 
+function GDConfig:_init_fields()
+    if self.fingerControls_pGDConfig == nil then self.fingerControls_pGDConfig = false end
+    if self.exactText_pGDConfig == nil then self.exactText_pGDConfig = false end
+end
+
 function GDConfig._jinit(self)
+    GDConfig._init_fields(self)
     return self
 end
 
@@ -128,6 +136,26 @@ function GDConfig:getGameScale(androidScale, htmlScale, j2seScale)
                 return j2seScale
             end
         end
+end
+
+
+function GDConfig:setFingerControls(fingerControls)
+        self.fingerControls_pGDConfig = fingerControls
+end
+
+
+function GDConfig:isFingerControls()
+        return self.fingerControls_pGDConfig
+end
+
+
+function GDConfig:setExactText(exactText)
+        self.exactText_pGDConfig = exactText
+end
+
+
+function GDConfig:getTextScale(layoutScale)
+        return (function() if self.exactText_pGDConfig then return 1.0 else return self:getScaleThreed(layoutScale) end end)()
 end
 
 

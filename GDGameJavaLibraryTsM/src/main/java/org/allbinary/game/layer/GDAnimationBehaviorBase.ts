@@ -89,7 +89,7 @@ export class GDAnimationBehaviorBase
                 ;;
     
 
-    let initIndexedAnimationInterfaceArray: IndexedAnimation[] = new Array(size);;
+    let initIndexedAnimationInterfaceArray: IndexedAnimation[] = new Array(size).fill(null);;
     
 
 
@@ -129,6 +129,20 @@ this.logUtil!.put(gdObject!.toString(), this, commonStrings!.CONSTRUCTOR, e);
 
 
     public setAnimationArray(rotationAnimationInterfaceArray: IndexedAnimation[]){
+}
+
+
+    public hasFocus(): boolean{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return false;
+    
+}
+
+
+    public setFocus(focused: boolean){
 }
 
 

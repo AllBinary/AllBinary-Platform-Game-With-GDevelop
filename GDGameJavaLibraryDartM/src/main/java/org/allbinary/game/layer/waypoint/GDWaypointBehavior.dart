@@ -117,7 +117,7 @@ class GDWaypointBehavior extends WaypointBehaviorBase implements WaypointEventLi
     
 
     void addWaypointFromBuilding(PathFindingLayerInterface advancedRTSGameLayer) {
-        if (advancedRTSGameLayer == PrimaryWaypointHelper.getInstance().getWaypointLayer() || advancedRTSGameLayer.getParentLayer() == this.associatedAdvancedRTSGameLayer.getParentLayer()) {
+        if (identical(advancedRTSGameLayer, PrimaryWaypointHelper.getInstance().getWaypointLayer()) || identical(advancedRTSGameLayer.getParentLayer(), this.associatedAdvancedRTSGameLayer.getParentLayer())) {
             if (!this.targetListP.contains(advancedRTSGameLayer)) {
                 this.associatedAdvancedRTSGameLayer.getWaypointLogHelper().addWaypointFromBuilding(this.associatedAdvancedRTSGameLayer, advancedRTSGameLayer);
                 if (advancedRTSGameLayer.isDestroyed()) {
@@ -161,7 +161,7 @@ class GDWaypointBehavior extends WaypointBehaviorBase implements WaypointEventLi
     
 
     void setRandomGeographicMapCellHistory(BasicArrayList pathsList) {
-        if (pathsList == BasicArrayListUtil.getInstance().getImmutableInstance()) {
+        if (identical(pathsList, BasicArrayListUtil.getInstance().getImmutableInstance())) {
             this.associatedAdvancedRTSGameLayer.getWaypointLogHelper().setRandomGeographicMapCellHistory(this.associatedAdvancedRTSGameLayer);
             return;
         }
@@ -202,7 +202,7 @@ class GDWaypointBehavior extends WaypointBehaviorBase implements WaypointEventLi
 
     void moveAwayFromBuilding(PathFindingLayerInterface buildingLayer) {
         final GeographicMapCellPosition geographicMapCellPosition = this.associatedAdvancedRTSGameLayer.getCurrentGeographicMapCellPosition();
-        if (geographicMapCellPosition == SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
+        if (identical(geographicMapCellPosition, SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)) {
             return;
         }
         final BasicArrayList list = buildingLayer.getGeographicMapCellPositionArea().getOccupyingGeographicMapCellPositionList();
@@ -220,12 +220,12 @@ class GDWaypointBehavior extends WaypointBehaviorBase implements WaypointEventLi
     @override
     bool needToMove() {
         this.associatedAdvancedRTSGameLayer.getWaypointLogHelper().needToMove(this.associatedAdvancedRTSGameLayer, this);
-        if (this.isTrackingWaypoint() || this.sensorAction == SensorActionFactory.getInstance().EVADE || (this.currentTargetLayerInterfaceP != CollidableDestroyableDamageableLayer.getNullInstance() && this.getCurrentTargetDistance() >= this.longWeaponRange + this.currentTargetLayerInterfaceP.getHalfHeight())) {
+        if (this.isTrackingWaypoint() || identical(this.sensorAction, SensorActionFactory.getInstance().EVADE) || (!identical(this.currentTargetLayerInterfaceP, CollidableDestroyableDamageableLayer.getNullInstance()) && this.getCurrentTargetDistance() >= jint(this.longWeaponRange + (this.currentTargetLayerInterfaceP.getHalfHeight() as int)))) {
             this.repeatedToLong.setStartTimeTNT();
             return true;
         }
         if (this.repeatedToLong.isTimeTNT()) {
-            final String message = "Repeating too long: " + this.getMovementLogicAsString();
+            final String message = "Repeating too long: " + jstr(this.getMovementLogicAsString());
             ForcedLogUtil.log(message, this.associatedAdvancedRTSGameLayer);
         }
         return false;
@@ -241,13 +241,13 @@ class GDWaypointBehavior extends WaypointBehaviorBase implements WaypointEventLi
         stringBuffer.append(this.sensorAction.name);
         stringBuffer.append(" getCurrentTargetLayerInterface: ");
         stringBuffer.append(StringUtil.getInstance().toString1(this.currentTargetLayerInterfaceP));
-        if (this.currentTargetLayerInterfaceP != CollidableDestroyableDamageableLayer.getNullInstance()) {
+        if (!identical(this.currentTargetLayerInterfaceP, CollidableDestroyableDamageableLayer.getNullInstance())) {
             stringBuffer.append(" Target Range: ");
             stringBuffer.appendint(this.getCurrentTargetDistance());
             stringBuffer.append(" >= ");
-            stringBuffer.appendint((this.longWeaponRange + this.currentTargetLayerInterfaceP.getHalfHeight()).toInt());
+            stringBuffer.appendint(jint(this.longWeaponRange + (this.currentTargetLayerInterfaceP.getHalfHeight() as int)));
         }
-        return stringBuffer.toString();
+        return jToString(stringBuffer);
     }
     
 
@@ -333,7 +333,7 @@ class GDWaypointBehavior extends WaypointBehaviorBase implements WaypointEventLi
 
     void setCurrentTargetLayerInterface(CollidableDestroyableDamageableLayer currentTargetLayerInterface) {
         this.currentTargetLayerInterfaceP = currentTargetLayerInterface;
-        if (this.currentTargetLayerInterfaceP != CollidableDestroyableDamageableLayer.getNullInstance()) {
+        if (!identical(this.currentTargetLayerInterfaceP, CollidableDestroyableDamageableLayer.getNullInstance())) {
             this.currentTargetGeographicMapCellPosition = ((this.currentTargetLayerInterfaceP as PathFindingLayerInterface)).getCurrentGeographicMapCellPosition();
         } else {
             this.currentTargetGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;

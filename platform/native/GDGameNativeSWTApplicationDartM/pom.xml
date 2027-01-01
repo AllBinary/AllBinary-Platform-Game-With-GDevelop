@@ -108,7 +108,7 @@
                         <configuration><target>
                             <mkdir dir="${dart.converter.classes}"/>
                             <javac srcdir="${converter}/src/main/java" sourcepath="${dart.converter.classes}" destdir="${dart.converter.classes}" includeantruntime="false"
-                                   encoding="UTF-8" includes="org/allbinary/converter/dart/DartNullArgumentIndex.java">
+                                   encoding="UTF-8" includes="org/allbinary/converter/dart/*.java">
                                 <classpath refid="maven.compile.classpath"/>
                                 <compilerarg value="-proc:none"/>
 

@@ -34,10 +34,13 @@ struct GDEventTypeFactory {
     const char* STANDARD;
     const char* WHILE;
 };
+extern const JavaRefs GDEventTypeFactory_refs;
 
 
 GDEventTypeFactory* GDEventTypeFactory_new(void);
 void GDEventTypeFactory_init(GDEventTypeFactory* this);
+#define GDEventTypeFactory_new0 GDEventTypeFactory_new
+#define GDEventTypeFactory_init0 GDEventTypeFactory_init
 
 GDEventTypeFactory* GDEventTypeFactory_getInstance(void);
 

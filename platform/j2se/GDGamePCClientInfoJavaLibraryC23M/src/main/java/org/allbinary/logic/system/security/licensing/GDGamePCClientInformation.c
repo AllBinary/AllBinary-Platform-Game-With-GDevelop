@@ -72,36 +72,40 @@
 
 GDGamePCClientInformation* GDGamePCClientInformation_instance;
 static const char* GDGamePCClientInformation_PC_DESC = "PC";
+JAVA_REFS_OF(GDGamePCClientInformation, &AbeClientInformation_refs, -1);
 
+
+
+static void GDGamePCClientInformation_staticInitBody(void) {
+    AbeClientInformation_staticInit();
+    J_S(J_SET(GDGamePCClientInformation_instance, J_X(GDGamePCClientInformation_new())));
+}
 
 void GDGamePCClientInformation_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
-    GDGamePCClientInformation_instance = GDGamePCClientInformation_new();
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.logic.system.security.licensing.GDGamePCClientInformation", GDGamePCClientInformation_staticInitBody);
 }
 
 void GDGamePCClientInformation_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("GDGamePCClientInformation", "AbeClientInformation");
+    java_register_class_name("GDGamePCClientInformation", "org.allbinary.logic.system.security.licensing.GDGamePCClientInformation");
     java_register_method("GDGamePCClientInformation", "<new>", (void*) GDGamePCClientInformation_new);
+    registered = true;
 }
 
 
 void GDGamePCClientInformation_init(GDGamePCClientInformation* this) {
     GDGamePCClientInformation_register();
     GDGamePCClientInformation_staticInit();
-        AbeClientInformation_init(&this->base, java_concat(({ void* c23_receiver = (void*) (GDGameSoftwareInfo_getInstance()); ((typeof(&SoftwareInformation_getName)) java_virtual_method(c23_receiver, "getName", "getName()", (void*) &SoftwareInformation_getName))(c23_receiver); }), GDGamePCClientInformation_PC_DESC), ({ void* c23_receiver = (void*) (GDGameSoftwareInfo_getInstance()); ((typeof(&SoftwareInformation_getVersion)) java_virtual_method(c23_receiver, "getVersion", "getVersion()", (void*) &SoftwareInformation_getVersion))(c23_receiver); }), java_concat(java_concat(java_concat(({ void* c23_receiver = (void*) (GDGameSoftwareInfo_getInstance()); ((typeof(&SoftwareInformation_getName)) java_virtual_method(c23_receiver, "getName", "getName()", (void*) &SoftwareInformation_getName))(c23_receiver); }), GDGamePCClientInformation_PC_DESC), CommonSeps_getInstance()->SPACE), ({ void* c23_receiver = (void*) (GDGameSoftwareInfo_getInstance()); ((typeof(&SoftwareInformation_getVersion)) java_virtual_method(c23_receiver, "getVersion", "getVersion()", (void*) &SoftwareInformation_getVersion))(c23_receiver); })), ({ void* c23_receiver = (void*) (GDGameSoftwareInfo_getInstance()); ((typeof(&SoftwareInformation_toShortString)) java_virtual_method(c23_receiver, "toShortString", "toShortString()", (void*) &SoftwareInformation_toShortString))(c23_receiver); }));
+        J_S(({ auto jo1 = J_X(J_X(java_concat(J_X(({ void* c23_receiver = (void*) (J_X(GDGameSoftwareInfo_getInstance())); ((typeof(&SoftwareInformation_getName)) java_virtual_method(c23_receiver, "getName", "getName()", (void*) &SoftwareInformation_getName))(c23_receiver); })), J_F(GDGamePCClientInformation_PC_DESC)))); auto jo2 = J_X(J_X(({ void* c23_receiver = (void*) (J_X(GDGameSoftwareInfo_getInstance())); ((typeof(&SoftwareInformation_getVersion)) java_virtual_method(c23_receiver, "getVersion", "getVersion()", (void*) &SoftwareInformation_getVersion))(c23_receiver); }))); auto jo3 = J_X(J_X(({ auto jo4 = J_X(J_X(({ auto jo5 = J_X(J_X(java_concat(J_X(({ void* c23_receiver = (void*) (J_X(GDGameSoftwareInfo_getInstance())); ((typeof(&SoftwareInformation_getName)) java_virtual_method(c23_receiver, "getName", "getName()", (void*) &SoftwareInformation_getName))(c23_receiver); })), J_F(GDGamePCClientInformation_PC_DESC)))); java_concat(jo5, J_L(J_X(CommonSeps_getInstance())->SPACE)); }))); java_concat(jo4, J_X(({ void* c23_receiver = (void*) (J_X(GDGameSoftwareInfo_getInstance())); ((typeof(&SoftwareInformation_getVersion)) java_virtual_method(c23_receiver, "getVersion", "getVersion()", (void*) &SoftwareInformation_getVersion))(c23_receiver); }))); }))); AbeClientInformation_init(&this->base, jo1, jo2, jo3, J_X(({ void* c23_receiver = (void*) (J_X(GDGameSoftwareInfo_getInstance())); ((typeof(&SoftwareInformation_toShortString)) java_virtual_method(c23_receiver, "toShortString", "toShortString()", (void*) &SoftwareInformation_toShortString))(c23_receiver); }))); }));
 }
 
 GDGamePCClientInformation* GDGamePCClientInformation_new(void) {
-    GDGamePCClientInformation* this = java_object_alloc(sizeof(GDGamePCClientInformation), "GDGamePCClientInformation");
+    GDGamePCClientInformation* this = JAVA_NEW(GDGamePCClientInformation);
     GDGamePCClientInformation_init(this);
     return this;
 }

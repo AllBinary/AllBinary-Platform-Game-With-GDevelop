@@ -8350,6 +8350,15 @@ f_GDInstructionOperands__m_digits_2__pLI: ; jsig III>I
 ; jstr 262328437d79b9e0fd98 24 70 105 108 101 83 121 115 116 101 109 46 80 97 116 104 68 101 108 105 109 105 116 101 114
 ; jstr 589869e12cd25db6252d 25 70 105 108 101 83 121 115 116 101 109 58 58 80 97 116 104 68 101 108 105 109 105 116 101 114
 ; jstr 317bdefe4fa8c090eb94 37 70 105 108 101 83 121 115 116 101 109 58 58 116 104 105 115 46 103 100 85 116 105 108 46 80 97 116 104 68 101 108 105 109 105 116 101 114
+; jstr 4fd214f0ce0a9d3c36c6 23 70 105 108 101 83 121 115 116 101 109 46 85 115 101 114 72 111 109 101 80 97 116 104
+; jstr 70a6a6965da6cfed5d5a 24 70 105 108 101 83 121 115 116 101 109 58 58 85 115 101 114 72 111 109 101 80 97 116 104
+; jstr b720417bf915a24858b5 36 70 105 108 101 83 121 115 116 101 109 58 58 116 104 105 115 46 103 100 85 116 105 108 46 85 115 101 114 72 111 109 101 80 97 116 104
+; jstr 242f6bdca849e1afa438 24 70 105 108 101 83 121 115 116 101 109 46 68 105 114 101 99 116 111 114 121 78 97 109 101
+; jstr cc8986e4cf29d1faa9b7 25 70 105 108 101 83 121 115 116 101 109 58 58 68 105 114 101 99 116 111 114 121 78 97 109 101
+; jstr 028b1334f2c6ed78053d 37 70 105 108 101 83 121 115 116 101 109 58 58 116 104 105 115 46 103 100 85 116 105 108 46 68 105 114 101 99 116 111 114 121 78 97 109 101
+; jstr 04bf88b4c37fc49e818b 24 70 105 108 101 83 121 115 116 101 109 46 69 120 116 101 110 115 105 111 110 78 97 109 101
+; jstr f25fe3914815141afa6b 25 70 105 108 101 83 121 115 116 101 109 58 58 69 120 116 101 110 115 105 111 110 78 97 109 101
+; jstr 5b3e9a08e492d6b09ec8 37 70 105 108 101 83 121 115 116 101 109 58 58 116 104 105 115 46 103 100 85 116 105 108 46 69 120 116 101 110 115 105 111 110 78 97 109 101
 ; jstr 29683c1d0a60c0d57c92 14 76 97 115 116 80 114 101 115 115 101 100 75 101 121
 ; jstr 2eadffaa534d8afda11a 21 84 111 111 108 98 97 114 58 58 83 101 108 101 99 116 101 100 84 111 111 108
 ; jstr 681d3f1564b8dac7c18b 33 84 111 111 108 98 97 114 58 58 116 104 105 115 46 103 100 85 116 105 108 46 83 101 108 101 99 116 101 100 84 111 111 108
@@ -8366,6 +8375,8 @@ f_GDInstructionOperands__m_digits_2__pLI: ; jsig III>I
 ; jstr 4f44385dae4f347ff631 16 65 114 114 97 121 84 111 111 108 115 58 58 74 111 105 110
 ; jstr c9ece6be0bbdf3fec7f6 28 65 114 114 97 121 84 111 111 108 115 58 58 116 104 105 115 46 103 100 85 116 105 108 46 74 111 105 110
 ; jstr 13edf26cbccaba686359 1 44
+; jstr 7287d1830ffcd230bb01 13 83 116 114 82 101 112 108 97 99 101 65 108 108
+; jstr f74c1c7bc62c4c09c6ab 13 83 116 114 82 101 112 108 97 99 101 79 110 101
 ; jstr 7b06a924bc38fd40039b 6 83 117 98 83 116 114
 ; jstr b52e02c447a4d4a174c2 32 86 111 105 99 101 82 101 99 111 103 110 105 116 105 111 110 58 58 82 101 116 114 105 101 118 101 83 116 97 116 117 115
 ; jstr e95e099b5a39ca2d9c26 44 86 111 105 99 101 82 101 99 111 103 110 105 116 105 111 110 58 58 116 104 105 115 46 103 100 85 116 105 108 46 82 101 116 114 105 101 118 101 83 116 97 116 117 115
@@ -8407,7 +8418,7 @@ f_GDInstructionOperands__m_digits_2__pLI: ; jsig III>I
 f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     push rbp
     mov rbp, rsp
-    sub rsp, 128
+    sub rsp, 160
     cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
@@ -9909,13 +9920,124 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     jmp .L121
 .L119:
     push qword [rbp-80]
-    lea rax, [jlso_29683c1d0a60c0d57c92]
+    lea rax, [jlso_4fd214f0ce0a9d3c36c6]
+    shr rax, 3
+    push rax
+    call f_jr_seq ; jsig II>I
+    add rsp, 16
+    test rax, rax
+    jnz .L123
+    push qword [rbp-80]
+    lea rax, [jlso_70a6a6965da6cfed5d5a]
+    shr rax, 3
+    push rax
+    call f_jr_seq ; jsig II>I
+    add rsp, 16
+    test rax, rax
+    jnz .L123
+    push qword [rbp-80]
+    lea rax, [jlso_b720417bf915a24858b5]
     shr rax, 3
     push rax
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
     jz .L122
+.L123:
+    push qword [rbp-8]
+    call f_FileSystem__s_UserHomePath_0 ; jsig >I
+    push rax
+    call f_jr_fret ; jsig II>I
+    add rsp, 16
+    jmp .ret
+    jmp .L124
+.L122:
+    push qword [rbp-80]
+    lea rax, [jlso_242f6bdca849e1afa438]
+    shr rax, 3
+    push rax
+    call f_jr_seq ; jsig II>I
+    add rsp, 16
+    test rax, rax
+    jnz .L126
+    push qword [rbp-80]
+    lea rax, [jlso_cc8986e4cf29d1faa9b7]
+    shr rax, 3
+    push rax
+    call f_jr_seq ; jsig II>I
+    add rsp, 16
+    test rax, rax
+    jnz .L126
+    push qword [rbp-80]
+    lea rax, [jlso_028b1334f2c6ed78053d]
+    shr rax, 3
+    push rax
+    call f_jr_seq ; jsig II>I
+    add rsp, 16
+    test rax, rax
+    jz .L125
+.L126:
+    push qword [rbp-8]
+    push qword [rbp+24]
+    push qword [rbp-64]
+    call f_jm_text_1__hS__xString ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_FileSystem__s_DirectoryName_1__hS__xString ; jsig I>I
+    add rsp, 8
+    push rax
+    call f_jr_fret ; jsig II>I
+    add rsp, 16
+    jmp .ret
+    jmp .L127
+.L125:
+    push qword [rbp-80]
+    lea rax, [jlso_04bf88b4c37fc49e818b]
+    shr rax, 3
+    push rax
+    call f_jr_seq ; jsig II>I
+    add rsp, 16
+    test rax, rax
+    jnz .L129
+    push qword [rbp-80]
+    lea rax, [jlso_f25fe3914815141afa6b]
+    shr rax, 3
+    push rax
+    call f_jr_seq ; jsig II>I
+    add rsp, 16
+    test rax, rax
+    jnz .L129
+    push qword [rbp-80]
+    lea rax, [jlso_5b3e9a08e492d6b09ec8]
+    shr rax, 3
+    push rax
+    call f_jr_seq ; jsig II>I
+    add rsp, 16
+    test rax, rax
+    jz .L128
+.L129:
+    push qword [rbp-8]
+    push qword [rbp+24]
+    push qword [rbp-64]
+    call f_jm_text_1__hS__xString ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_FileSystem__s_ExtensionName_1__hS__xString ; jsig I>I
+    add rsp, 8
+    push rax
+    call f_jr_fret ; jsig II>I
+    add rsp, 16
+    jmp .ret
+    jmp .L130
+.L128:
+    push qword [rbp-80]
+    lea rax, [jlso_29683c1d0a60c0d57c92]
+    shr rax, 3
+    push rax
+    call f_jr_seq ; jsig II>I
+    add rsp, 16
+    test rax, rax
+    jz .L131
     push qword [rbp-8]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_state ; jsig I>I
@@ -9927,8 +10049,8 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L123
-.L122:
+    jmp .L132
+.L131:
     push qword [rbp-80]
     lea rax, [jlso_2eadffaa534d8afda11a]
     shr rax, 3
@@ -9936,7 +10058,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jnz .L125
+    jnz .L134
     push qword [rbp-80]
     lea rax, [jlso_681d3f1564b8dac7c18b]
     shr rax, 3
@@ -9944,8 +10066,8 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L124
-.L125:
+    jz .L133
+.L134:
     push qword [rbp-8]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_state ; jsig I>I
@@ -9957,8 +10079,8 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L126
-.L124:
+    jmp .L135
+.L133:
     push qword [rbp-80]
     lea rax, [jlso_b38f35bae958272e5410]
     shr rax, 3
@@ -9966,7 +10088,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L127
+    jz .L136
     push qword [rbp-8]
     lea rax, [jlso_8f7cbbbe0e8f898a6fa9]
     shr rax, 3
@@ -9974,8 +10096,8 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L128
-.L127:
+    jmp .L137
+.L136:
     push qword [rbp-80]
     lea rax, [jlso_cb001c030227fe465418]
     shr rax, 3
@@ -9983,7 +10105,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L129
+    jz .L138
     push qword [rbp-8]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_arguments ; jsig I>I
@@ -10005,8 +10127,8 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L130
-.L129:
+    jmp .L139
+.L138:
     push qword [rbp-80]
     lea rax, [jlso_7dd3bf99e78e9da9130f]
     shr rax, 3
@@ -10014,7 +10136,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L131
+    jz .L140
     push qword [rbp-8]
     push qword [rbp+24]
     push qword [rbp+24]
@@ -10029,17 +10151,17 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jm_contains_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L132
+    jz .L141
     push qword [rbp+24]
     push qword [rbp-64]
     call f_jm_structurePath_1__hS__xString ; jsig II>I
     add rsp, 16
-    jmp .L133
-.L132:
+    jmp .L142
+.L141:
     push qword [rbp-64]
     call f_GDInstructionOperands__s_path_1__hS__xString ; jsig I>I
     add rsp, 8
-.L133:
+.L142:
     push rax
     call f_jm_variableText_2__hOS__of_org_dallbinary_dgame_dcanvas_dGDInstructionOperands ; jsig III>I
     add rsp, 24
@@ -10047,8 +10169,8 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L134
-.L131:
+    jmp .L143
+.L140:
     push qword [rbp-80]
     lea rax, [jlso_3be2a67bf24e2471c1b3]
     shr rax, 3
@@ -10056,7 +10178,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L135
+    jz .L144
     push qword [rbp-64]
     lea rax, [jlso_acd4c065f9f3b51182e3]
     shr rax, 3
@@ -10064,7 +10186,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jm_contains_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jnz .L138
+    jnz .L147
     push qword [rbp-64]
     lea rax, [jlso_270628ab0d80ee428b35]
     shr rax, 3
@@ -10072,18 +10194,18 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jm_contains_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L136
-.L138:
+    jz .L145
+.L147:
     push qword [rbp+24]
     push qword [rbp-64]
     call f_jm_structurePath_1__hS__xString ; jsig II>I
     add rsp, 16
-    jmp .L137
-.L136:
+    jmp .L146
+.L145:
     push qword [rbp-64]
     call f_GDInstructionOperands__s_path_1__hS__xString ; jsig I>I
     add rsp, 8
-.L137:
+.L146:
     mov [rbp-96], rax
     push qword [rbp-96]
     call f_jr_lin ; jsig I>I
@@ -10093,13 +10215,13 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L139
+    jz .L148
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L139:
+.L148:
     push qword [rbp-8]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_game ; jsig I>I
@@ -10115,7 +10237,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L140
+    jz .L149
     push qword [rbp-8]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_game ; jsig I>I
@@ -10131,17 +10253,17 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L141
-.L140:
+    jmp .L150
+.L149:
     cmp qword [g_jexc], 0
-    je .L142
+    je .L151
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L142:
-.L141:
+.L151:
+.L150:
     push qword [rbp-8]
     push qword [rbp+24]
     push qword [rbp+24]
@@ -10155,8 +10277,8 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L143
-.L135:
+    jmp .L152
+.L144:
     push qword [rbp-80]
     lea rax, [jlso_02f44aa75dc964c7e56a]
     shr rax, 3
@@ -10164,7 +10286,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jnz .L145
+    jnz .L154
     push qword [rbp-80]
     lea rax, [jlso_0fa9ce01c58c675a156c]
     shr rax, 3
@@ -10172,8 +10294,8 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L144
-.L145:
+    jz .L153
+.L154:
     push qword [rbp-8]
     push qword [rbp+24]
     push qword [rbp-64]
@@ -10183,8 +10305,8 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L146
-.L144:
+    jmp .L155
+.L153:
     push qword [rbp-80]
     lea rax, [jlso_4f44385dae4f347ff631]
     shr rax, 3
@@ -10192,7 +10314,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jnz .L148
+    jnz .L157
     push qword [rbp-80]
     lea rax, [jlso_c9ece6be0bbdf3fec7f6]
     shr rax, 3
@@ -10200,8 +10322,8 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L147
-.L148:
+    jz .L156
+.L157:
     push qword [rbp-64]
     lea rax, [jlso_13edf26cbccaba686359]
     shr rax, 3
@@ -10213,13 +10335,13 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L149
+    jz .L158
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L149:
+.L158:
     push qword [rbp-64]
     push 0
     push qword [rbp-96]
@@ -10237,13 +10359,13 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L150
+    jz .L159
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L150:
+.L159:
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_variables ; jsig I>I
     add rsp, 8
@@ -10268,13 +10390,13 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L151
+    jz .L160
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L151:
+.L160:
     push qword [rbp-120]
     call f_jclass ; jsig I>I
     add rsp, 8
@@ -10283,7 +10405,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jisa ; jsig II>I
     add rsp, 16
     test rax, rax
-    jnz .L152
+    jnz .L161
     push qword [rbp-8]
     lea rax, [jlso_d41d8cd98f00b204e980]
     shr rax, 3
@@ -10291,7 +10413,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-.L152:
+.L161:
     push qword [rbp-8]
     push qword [rbp+24]
     push qword [rbp-64]
@@ -10315,16 +10437,25 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L153
-.L147:
+    jmp .L162
+.L156:
     push qword [rbp-80]
-    lea rax, [jlso_7b06a924bc38fd40039b]
+    lea rax, [jlso_7287d1830ffcd230bb01]
     shr rax, 3
     push rax
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L154
+    jnz .L164
+    push qword [rbp-80]
+    lea rax, [jlso_f74c1c7bc62c4c09c6ab]
+    shr rax, 3
+    push rax
+    call f_jr_seq ; jsig II>I
+    add rsp, 16
+    test rax, rax
+    jz .L163
+.L164:
     push qword [rbp-64]
     lea rax, [jlso_13edf26cbccaba686359]
     shr rax, 3
@@ -10336,13 +10467,13 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L155
+    jz .L165
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L155:
+.L165:
     push qword [rbp-64]
     push 0
     push qword [rbp-96]
@@ -10359,13 +10490,13 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L156
+    jz .L166
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L156:
+.L166:
     push qword [rbp+24]
     push qword [rbp-64]
     push 0
@@ -10384,13 +10515,230 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L157
+    jz .L167
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L157:
+.L167:
+    push qword [rbp+24]
+    push qword [rbp-64]
+    mov rax, [rbp-104]
+    add rax, 1
+    movsxd rax, eax
+    push rax
+    push qword [rbp-96]
+    call f_jm_substring_2__hII ; jsig III>I
+    add rsp, 24
+    push rax
+    call f_jm_text_1__hS__xString ; jsig II>I
+    add rsp, 16
+    mov [rbp-128], rax
+    push qword [rbp-128]
+    call f_jr_lin ; jsig I>I
+    add rsp, 8
+    mov [rbp-136], rax
+    push qword [rbp-8]
+    call f_jr_st ; jsig I>I
+    add rsp, 8
+    test rax, rax
+    jz .L168
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L168:
+    push qword [rbp+24]
+    push qword [rbp-64]
+    mov rax, [rbp-96]
+    add rax, 1
+    movsxd rax, eax
+    push rax
+    call f_jm_substring_1__hI ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jm_text_1__hS__xString ; jsig II>I
+    add rsp, 16
+    mov [rbp-144], rax
+    push qword [rbp-144]
+    call f_jr_lin ; jsig I>I
+    add rsp, 8
+    mov [rbp-152], rax
+    push qword [rbp-8]
+    call f_jr_st ; jsig I>I
+    add rsp, 8
+    test rax, rax
+    jz .L169
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L169:
+    push qword [rbp-8]
+    push qword [rbp-56]
+    lea rax, [jlso_7287d1830ffcd230bb01]
+    shr rax, 3
+    push rax
+    call f_jm_equals_1__hS ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_cond ; jsig II>I
+    add rsp, 16
+    test rax, rax
+    jz .L170
+    push qword [rbp-8]
+    push qword [rbp-112]
+    push qword [rbp-128]
+    push qword [rbp-144]
+    call f_jm_replace_2__hSS ; jsig III>I
+    add rsp, 24
+    push rax
+    call f_jr_fret ; jsig II>I
+    add rsp, 16
+    jmp .ret
+    jmp .L171
+.L170:
+    cmp qword [g_jexc], 0
+    je .L172
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L172:
+.L171:
+    push qword [rbp-112]
+    push qword [rbp-128]
+    call f_jm_indexOf_1__hS ; jsig II>I
+    add rsp, 16
+    mov [rbp-160], rax
+    push qword [rbp-8]
+    call f_jr_st ; jsig I>I
+    add rsp, 8
+    test rax, rax
+    jz .L173
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L173:
+    push qword [rbp-8]
+    cmp qword [rbp-160], 0
+    jge .L174
+    mov rax, [rbp-112]
+    jmp .L175
+.L174:
+    push qword [rbp-112]
+    push 0
+    push qword [rbp-160]
+    call f_jm_substring_2__hII ; jsig III>I
+    add rsp, 24
+    push rax
+    push qword [rbp-144]
+    call f_jr_concat ; jsig II>I
+    add rsp, 16
+    push rax
+    push qword [rbp-112]
+    mov rax, [rbp-160]
+    push rax
+    push qword [rbp-128]
+    call f_jm_length_0 ; jsig I>I
+    add rsp, 8
+    mov rcx, rax
+    pop rax
+    add rax, rcx
+    movsxd rax, eax
+    push rax
+    call f_jm_substring_1__hI ; jsig II>I
+    add rsp, 16
+    push rax
+    call f_jr_concat ; jsig II>I
+    add rsp, 16
+.L175:
+    push rax
+    call f_jr_fret ; jsig II>I
+    add rsp, 16
+    jmp .ret
+    jmp .L176
+.L163:
+    push qword [rbp-80]
+    lea rax, [jlso_7b06a924bc38fd40039b]
+    shr rax, 3
+    push rax
+    call f_jr_seq ; jsig II>I
+    add rsp, 16
+    test rax, rax
+    jz .L177
+    push qword [rbp-64]
+    lea rax, [jlso_13edf26cbccaba686359]
+    shr rax, 3
+    push rax
+    call f_GDInstructionOperands__s_operator_2__hSS__xString_String ; jsig II>I
+    add rsp, 16
+    mov [rbp-96], rax
+    push qword [rbp-8]
+    call f_jr_st ; jsig I>I
+    add rsp, 8
+    test rax, rax
+    jz .L178
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L178:
+    push qword [rbp-64]
+    push 0
+    push qword [rbp-96]
+    call f_jm_substring_2__hII ; jsig III>I
+    add rsp, 24
+    push rax
+    lea rax, [jlso_13edf26cbccaba686359]
+    shr rax, 3
+    push rax
+    call f_GDInstructionOperands__s_operator_2__hSS__xString_String ; jsig II>I
+    add rsp, 16
+    mov [rbp-104], rax
+    push qword [rbp-8]
+    call f_jr_st ; jsig I>I
+    add rsp, 8
+    test rax, rax
+    jz .L179
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L179:
+    push qword [rbp+24]
+    push qword [rbp-64]
+    push 0
+    push qword [rbp-104]
+    call f_jm_substring_2__hII ; jsig III>I
+    add rsp, 24
+    push rax
+    call f_jm_text_1__hS__xString ; jsig II>I
+    add rsp, 16
+    mov [rbp-112], rax
+    push qword [rbp-112]
+    call f_jr_lin ; jsig I>I
+    add rsp, 8
+    mov [rbp-120], rax
+    push qword [rbp-8]
+    call f_jr_st ; jsig I>I
+    add rsp, 8
+    test rax, rax
+    jz .L180
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L180:
     push qword [rbp-112]
     call f_jm_length_0 ; jsig I>I
     add rsp, 8
@@ -10422,13 +10770,13 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L158
+    jz .L181
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L158:
+.L181:
     push 0
     push qword [rbp+24]
     push qword [rbp-64]
@@ -10452,13 +10800,13 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L159
+    jz .L182
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L159:
+.L182:
     push qword [rbp-8]
     push qword [rbp-112]
     push qword [rbp-128]
@@ -10484,8 +10832,8 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L160
-.L154:
+    jmp .L183
+.L177:
     push qword [rbp-80]
     lea rax, [jlso_b52e02c447a4d4a174c2]
     shr rax, 3
@@ -10493,7 +10841,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jnz .L162
+    jnz .L185
     push qword [rbp-80]
     lea rax, [jlso_e95e099b5a39ca2d9c26]
     shr rax, 3
@@ -10501,8 +10849,8 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L161
-.L162:
+    jz .L184
+.L185:
     push qword [rbp-8]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_state ; jsig I>I
@@ -10517,8 +10865,8 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L163
-.L161:
+    jmp .L186
+.L184:
     push qword [rbp-80]
     lea rax, [jlso_970d6867eb19f1a542e7]
     shr rax, 3
@@ -10526,7 +10874,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jnz .L165
+    jnz .L188
     push qword [rbp-80]
     lea rax, [jlso_e17111bcaae83910085c]
     shr rax, 3
@@ -10534,8 +10882,8 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L164
-.L165:
+    jz .L187
+.L188:
     push qword [rbp-8]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_state ; jsig I>I
@@ -10550,8 +10898,8 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L166
-.L164:
+    jmp .L189
+.L187:
     push qword [rbp-80]
     lea rax, [jlso_4033feabb32bab264008]
     shr rax, 3
@@ -10559,7 +10907,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jnz .L168
+    jnz .L191
     push qword [rbp-80]
     lea rax, [jlso_0c4aab0a29b16e8b2668]
     shr rax, 3
@@ -10567,8 +10915,8 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L167
-.L168:
+    jz .L190
+.L191:
     push qword [rbp-8]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_state ; jsig I>I
@@ -10583,8 +10931,8 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L169
-.L167:
+    jmp .L192
+.L190:
     push qword [rbp-80]
     lea rax, [jlso_2df7b57ebedf8de5b2b8]
     shr rax, 3
@@ -10592,7 +10940,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L170
+    jz .L193
     push qword [rbp-8]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_state ; jsig I>I
@@ -10612,8 +10960,8 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L171
-.L170:
+    jmp .L194
+.L193:
     push qword [rbp-80]
     lea rax, [jlso_ce609166241cf1e57244]
     shr rax, 3
@@ -10621,7 +10969,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L172
+    jz .L195
     push qword [rbp-64]
     lea rax, [jlso_13edf26cbccaba686359]
     shr rax, 3
@@ -10633,13 +10981,13 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L173
+    jz .L196
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L173:
+.L196:
     push qword [rbp-8]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_state ; jsig I>I
@@ -10676,8 +11024,8 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L174
-.L172:
+    jmp .L197
+.L195:
     push qword [rbp-80]
     lea rax, [jlso_b4b49b98cc71e50082b7]
     shr rax, 3
@@ -10685,7 +11033,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L175
+    jz .L198
     push qword [rbp-8]
     call f_NumberFormat__s_getNumberInstance_0 ; jsig >I
     push rax
@@ -10700,8 +11048,8 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L176
-.L175:
+    jmp .L199
+.L198:
     push qword [rbp-80]
     lea rax, [jlso_58ec576f879d1b6b5555]
     shr rax, 3
@@ -10709,7 +11057,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jnz .L178
+    jnz .L201
     push qword [rbp-80]
     lea rax, [jlso_021987fb855e1d679599]
     shr rax, 3
@@ -10717,8 +11065,8 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L177
-.L178:
+    jz .L200
+.L201:
     call f_jr_lmark ; jsig >I
     mov [rbp-96], rax
     push 0
@@ -10737,13 +11085,13 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L179
+    jz .L202
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L179:
+.L202:
     push qword [rbp+24]
     push qword [rbp-104]
     push 60
@@ -10784,19 +11132,19 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L180
+    jz .L203
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L180:
+.L203:
     push qword [rbp-8]
     cmp qword [rbp-104], 3600
-    jge .L181
+    jge .L204
     mov rax, [rbp-112]
-    jmp .L182
-.L181:
+    jmp .L205
+.L204:
     push qword [rbp+24]
     push qword [rbp-104]
     push 3600
@@ -10816,13 +11164,13 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     push qword [rbp-112]
     call f_jr_concat ; jsig II>I
     add rsp, 16
-.L182:
+.L205:
     push rax
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L183
-.L177:
+    jmp .L206
+.L200:
     push qword [rbp-80]
     lea rax, [jlso_5cdc5c8a560ff71fc00f]
     shr rax, 3
@@ -10830,7 +11178,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L184
+    jz .L207
     push qword [rbp+24]
     push qword [rbp-64]
     call f_jm_number_1__hS__xString ; jsig II>I
@@ -10857,13 +11205,13 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L185
+    jz .L208
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L185:
+.L208:
     push qword [rbp+24]
     push qword [rbp-96]
     push 3600000
@@ -10947,30 +11295,30 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L186
+    jz .L209
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L186:
+.L209:
     push qword [rbp-8]
     cmp qword [rbp-96], 3600000
-    jge .L187
+    jge .L210
     push qword [rbp-104]
     push 3
     call f_jm_substring_1__hI ; jsig II>I
     add rsp, 16
-    jmp .L188
-.L187:
+    jmp .L211
+.L210:
     mov rax, [rbp-104]
-.L188:
+.L211:
     push rax
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L189
-.L184:
+    jmp .L212
+.L207:
     push qword [rbp-80]
     lea rax, [jlso_4799f59e64228033afbb]
     shr rax, 3
@@ -10978,7 +11326,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L190
+    jz .L213
     push qword [rbp-8]
     lea rax, [jlso_d41d8cd98f00b204e980]
     shr rax, 3
@@ -10986,8 +11334,8 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L191
-.L190:
+    jmp .L214
+.L213:
     push qword [rbp-80]
     lea rax, [jlso_903a4725878e2c9df44a]
     shr rax, 3
@@ -10995,7 +11343,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jnz .L193
+    jnz .L216
     push qword [rbp-80]
     lea rax, [jlso_9c99e977917df0a643c0]
     shr rax, 3
@@ -11003,8 +11351,8 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L192
-.L193:
+    jz .L215
+.L216:
     push qword [rbp-8]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_state ; jsig I>I
@@ -11019,8 +11367,8 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L194
-.L192:
+    jmp .L217
+.L215:
     push qword [rbp-80]
     lea rax, [jlso_b2c9388e88d1a9bd2d3c]
     shr rax, 3
@@ -11028,7 +11376,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jnz .L196
+    jnz .L219
     push qword [rbp-80]
     lea rax, [jlso_a465eb72db7c1bb652c9]
     shr rax, 3
@@ -11036,8 +11384,8 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L195
-.L196:
+    jz .L218
+.L219:
     push qword [rbp-8]
     push qword [rbp+24]
     push qword [rbp-64]
@@ -11053,8 +11401,8 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L197
-.L195:
+    jmp .L220
+.L218:
     push qword [rbp-80]
     lea rax, [jlso_d15ce9973fc4dc6f7f8a]
     shr rax, 3
@@ -11062,7 +11410,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jnz .L199
+    jnz .L222
     push qword [rbp-80]
     lea rax, [jlso_3b97431d55a952e52547]
     shr rax, 3
@@ -11070,8 +11418,8 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L198
-.L199:
+    jz .L221
+.L222:
     push qword [rbp-8]
     push qword [rbp+24]
     push qword [rbp-64]
@@ -11084,8 +11432,8 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L200
-.L198:
+    jmp .L223
+.L221:
     push qword [rbp-80]
     lea rax, [jlso_7c3fe8bbf183fb674741]
     shr rax, 3
@@ -11093,7 +11441,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jnz .L202
+    jnz .L225
     push qword [rbp-80]
     lea rax, [jlso_602c1007b18df10245a1]
     shr rax, 3
@@ -11101,8 +11449,8 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L201
-.L202:
+    jz .L224
+.L225:
     push qword [rbp-8]
     push qword [rbp+24]
     push qword [rbp-64]
@@ -11112,8 +11460,8 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L203
-.L201:
+    jmp .L226
+.L224:
     push qword [rbp-80]
     lea rax, [jlso_346c60845aac85947ec9]
     shr rax, 3
@@ -11121,7 +11469,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jnz .L205
+    jnz .L228
     push qword [rbp-80]
     lea rax, [jlso_c49700886c0374809483]
     shr rax, 3
@@ -11129,8 +11477,8 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L204
-.L205:
+    jz .L227
+.L228:
     push qword [rbp-8]
     push qword [rbp+24]
     push qword [rbp-64]
@@ -11140,8 +11488,8 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L206
-.L204:
+    jmp .L229
+.L227:
     push qword [rbp-8]
     push qword [rbp-56]
     lea rax, [jlso_65cd699948176eab5960]
@@ -11150,7 +11498,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jm_endsWith_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L208
+    jz .L231
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_selected ; jsig I>I
     add rsp, 8
@@ -11164,17 +11512,17 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     mov rcx, rax
     pop rax
     cmp rax, rcx
-    jge .L208
+    jge .L231
     mov eax, 1
-    jmp .L209
-.L208:
+    jmp .L232
+.L231:
     xor eax, eax
-.L209:
+.L232:
     push rax
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L207
+    jz .L230
     call f_jr_lmark ; jsig >I
     mov [rbp-96], rax
     push qword [rbp+24]
@@ -11198,13 +11546,13 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L210
+    jz .L233
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L210:
+.L233:
     push qword [rbp-8]
     push qword [rbp-56]
     push qword [rbp-104]
@@ -11223,7 +11571,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L211
+    jz .L234
     push qword [rbp-8]
     push qword [rbp+24]
     push qword [rbp-104]
@@ -11237,31 +11585,31 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L212
-.L211:
+    jmp .L235
+.L234:
     cmp qword [g_jexc], 0
-    je .L213
+    je .L236
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L213:
-.L212:
+.L236:
+.L235:
     push qword [rbp-96]
     call f_jr_lto ; jsig I>I
     add rsp, 8
-    jmp .L214
-.L207:
+    jmp .L237
+.L230:
     cmp qword [g_jexc], 0
-    je .L215
+    je .L238
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L215:
-.L214:
+.L238:
+.L237:
     push qword [rbp-8]
     push qword [rbp-56]
     lea rax, [jlso_da1ac2bdffa10e1c0c7e]
@@ -11273,7 +11621,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L216
+    jz .L239
     call f_jr_lmark ; jsig >I
     mov [rbp-96], rax
     push qword [rbp+24]
@@ -11306,13 +11654,13 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L217
+    jz .L240
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L217:
+.L240:
     push qword [rbp-8]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_other ; jsig I>I
@@ -11324,7 +11672,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L218
+    jz .L241
     push qword [rbp-8]
     lea rax, [jlso_d41d8cd98f00b204e980]
     shr rax, 3
@@ -11332,17 +11680,17 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L219
-.L218:
+    jmp .L242
+.L241:
     cmp qword [g_jexc], 0
-    je .L220
+    je .L243
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L220:
-.L219:
+.L243:
+.L242:
     push qword [rbp+24]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_other ; jsig I>I
@@ -11361,13 +11709,13 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L221
+    jz .L244
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L221:
+.L244:
     push qword [rbp-8]
     push qword [rbp-104]
     push qword [rbp-104]
@@ -11380,17 +11728,17 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L222
-.L216:
+    jmp .L245
+.L239:
     cmp qword [g_jexc], 0
-    je .L223
+    je .L246
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L223:
-.L222:
+.L246:
+.L245:
     push qword [rbp-8]
     push qword [rbp-56]
     lea rax, [jlso_b6438cd3d1cc7cb101e5]
@@ -11402,7 +11750,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L224
+    jz .L247
     push qword [rbp+24]
     push qword [rbp-56]
     push 0
@@ -11433,13 +11781,13 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L225
+    jz .L248
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L225:
+.L248:
     push qword [rbp-8]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_other ; jsig I>I
@@ -11448,11 +11796,11 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jm_isEmpty_0 ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L226
+    jz .L249
     lea rax, [jlso_d41d8cd98f00b204e980]
     shr rax, 3
-    jmp .L227
-.L226:
+    jmp .L250
+.L249:
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_other ; jsig I>I
     add rsp, 8
@@ -11466,22 +11814,22 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     push rax
     call f_jgetf_name__of_org_dallbinary_dgame_dlayout_dGDObject ; jsig I>I
     add rsp, 8
-.L227:
+.L250:
     push rax
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L228
-.L224:
+    jmp .L251
+.L247:
     cmp qword [g_jexc], 0
-    je .L229
+    je .L252
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L229:
-.L228:
+.L252:
+.L251:
     push qword [rbp-8]
     push qword [rbp-56]
     lea rax, [jlso_55927259026c8119245f]
@@ -11493,7 +11841,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L230
+    jz .L253
     push qword [rbp+24]
     push qword [rbp-56]
     push 0
@@ -11524,13 +11872,13 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L231
+    jz .L254
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L231:
+.L254:
     push qword [rbp-8]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_other ; jsig I>I
@@ -11539,11 +11887,11 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jm_isEmpty_0 ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L232
+    jz .L255
     lea rax, [jlso_d41d8cd98f00b204e980]
     shr rax, 3
-    jmp .L233
-.L232:
+    jmp .L256
+.L255:
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_other ; jsig I>I
     add rsp, 8
@@ -11554,22 +11902,22 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     push rax
     call f_jm_Text_0 ; jsig I>I
     add rsp, 8
-.L233:
+.L256:
     push rax
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L234
-.L230:
+    jmp .L257
+.L253:
     cmp qword [g_jexc], 0
-    je .L235
+    je .L258
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L235:
-.L234:
+.L258:
+.L257:
     push qword [rbp-8]
     push qword [rbp-56]
     lea rax, [jlso_9628a4e4c33aa5f79e5b]
@@ -11581,7 +11929,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L236
+    jz .L259
     push qword [rbp+24]
     push qword [rbp-56]
     push 0
@@ -11612,13 +11960,13 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L237
+    jz .L260
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L237:
+.L260:
     push qword [rbp-8]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_other ; jsig I>I
@@ -11627,11 +11975,11 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jm_isEmpty_0 ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L238
+    jz .L261
     lea rax, [jlso_d41d8cd98f00b204e980]
     shr rax, 3
-    jmp .L239
-.L238:
+    jmp .L262
+.L261:
     push qword [rbp+24]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_other ; jsig I>I
@@ -11642,22 +11990,22 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     push rax
     call f_jm_Text_0 ; jsig I>I
     add rsp, 8
-.L239:
+.L262:
     push rax
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L240
-.L236:
+    jmp .L263
+.L259:
     cmp qword [g_jexc], 0
-    je .L241
+    je .L264
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L241:
-.L240:
+.L264:
+.L263:
     push qword [rbp-8]
     push qword [rbp-56]
     lea rax, [jlso_65cd699948176eab5960]
@@ -11669,7 +12017,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L242
+    jz .L265
     push qword [rbp-8]
     push qword [rbp+24]
     push qword [rbp-56]
@@ -11689,17 +12037,17 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L243
-.L242:
+    jmp .L266
+.L265:
     cmp qword [g_jexc], 0
-    je .L244
+    je .L267
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L244:
-.L243:
+.L267:
+.L266:
     push qword [rbp-8]
     push qword [rbp-56]
     lea rax, [jlso_fe042e2f3d20d8b69893]
@@ -11708,7 +12056,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jm_endsWith_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jnz .L248
+    jnz .L271
     push qword [rbp-56]
     lea rax, [jlso_f31c34f4e624cf0b3e81]
     shr rax, 3
@@ -11716,18 +12064,18 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jm_endsWith_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L246
-.L248:
+    jz .L269
+.L271:
     mov eax, 1
-    jmp .L247
-.L246:
+    jmp .L270
+.L269:
     xor eax, eax
-.L247:
+.L270:
     push rax
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L245
+    jz .L268
     call f_jr_lmark ; jsig >I
     mov [rbp-96], rax
     push qword [rbp+24]
@@ -11751,13 +12099,13 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L249
+    jz .L272
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L249:
+.L272:
     push qword [rbp-8]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_other ; jsig I>I
@@ -11769,7 +12117,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L250
+    jz .L273
     push qword [rbp-8]
     lea rax, [jlso_d41d8cd98f00b204e980]
     shr rax, 3
@@ -11777,17 +12125,17 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L251
-.L250:
+    jmp .L274
+.L273:
     cmp qword [g_jexc], 0
-    je .L252
+    je .L275
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L252:
-.L251:
+.L275:
+.L274:
     push qword [rbp+24]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_other ; jsig I>I
@@ -11806,13 +12154,13 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L253
+    jz .L276
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L253:
+.L276:
     push qword [rbp-8]
     push qword [rbp-104]
     push qword [rbp-104]
@@ -11825,17 +12173,17 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L254
-.L245:
+    jmp .L277
+.L268:
     cmp qword [g_jexc], 0
-    je .L255
+    je .L278
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L255:
-.L254:
+.L278:
+.L277:
     push qword [rbp-8]
     push qword [rbp-56]
     lea rax, [jlso_da1ac2bdffa10e1c0c7e]
@@ -11847,7 +12195,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L256
+    jz .L279
     call f_jr_lmark ; jsig >I
     mov [rbp-96], rax
     push qword [rbp+24]
@@ -11880,13 +12228,13 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L257
+    jz .L280
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L257:
+.L280:
     push qword [rbp-8]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_other ; jsig I>I
@@ -11898,7 +12246,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L258
+    jz .L281
     push qword [rbp-8]
     lea rax, [jlso_d41d8cd98f00b204e980]
     shr rax, 3
@@ -11906,17 +12254,17 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L259
-.L258:
+    jmp .L282
+.L281:
     cmp qword [g_jexc], 0
-    je .L260
+    je .L283
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L260:
-.L259:
+.L283:
+.L282:
     push qword [rbp+24]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_other ; jsig I>I
@@ -11935,13 +12283,13 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L261
+    jz .L284
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L261:
+.L284:
     push qword [rbp-8]
     push qword [rbp-104]
     push qword [rbp-104]
@@ -11954,17 +12302,17 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L262
-.L256:
+    jmp .L285
+.L279:
     cmp qword [g_jexc], 0
-    je .L263
+    je .L286
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L263:
-.L262:
+.L286:
+.L285:
     push qword [rbp-8]
     push qword [rbp-56]
     lea rax, [jlso_b6438cd3d1cc7cb101e5]
@@ -11976,7 +12324,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L264
+    jz .L287
     push qword [rbp-8]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_state ; jsig I>I
@@ -11994,7 +12342,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L265
+    jz .L288
     push qword [rbp-8]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_state ; jsig I>I
@@ -12006,17 +12354,17 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L266
-.L265:
+    jmp .L289
+.L288:
     cmp qword [g_jexc], 0
-    je .L267
+    je .L290
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L267:
-.L266:
+.L290:
+.L289:
     push qword [rbp+24]
     push qword [rbp-56]
     push 0
@@ -12039,13 +12387,13 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L268
+    jz .L291
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L268:
+.L291:
     push qword [rbp-8]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_other ; jsig I>I
@@ -12054,11 +12402,11 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jm_isEmpty_0 ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L269
+    jz .L292
     lea rax, [jlso_d41d8cd98f00b204e980]
     shr rax, 3
-    jmp .L270
-.L269:
+    jmp .L293
+.L292:
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_other ; jsig I>I
     add rsp, 8
@@ -12072,22 +12420,22 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     push rax
     call f_jgetf_name__of_org_dallbinary_dgame_dlayout_dGDObject ; jsig I>I
     add rsp, 8
-.L270:
+.L293:
     push rax
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L271
-.L264:
+    jmp .L294
+.L287:
     cmp qword [g_jexc], 0
-    je .L272
+    je .L295
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L272:
-.L271:
+.L295:
+.L294:
     push qword [rbp-8]
     push qword [rbp-56]
     lea rax, [jlso_1ca6ae3082786650fc60]
@@ -12099,7 +12447,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L273
+    jz .L296
     call f_jr_lmark ; jsig >I
     mov [rbp-96], rax
     push qword [rbp-56]
@@ -12120,13 +12468,13 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L274
+    jz .L297
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L274:
+.L297:
     push qword [rbp-8]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_arguments ; jsig I>I
@@ -12146,7 +12494,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L275
+    jz .L298
     push qword [rbp-8]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_arguments ; jsig I>I
@@ -12168,17 +12516,17 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L276
-.L275:
+    jmp .L299
+.L298:
     cmp qword [g_jexc], 0
-    je .L277
+    je .L300
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L277:
-.L276:
+.L300:
+.L299:
     push qword [rbp-8]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_selected ; jsig I>I
@@ -12193,7 +12541,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     mov rcx, rax
     pop rax
     cmp rax, rcx
-    jge .L279
+    jge .L302
     push qword [rbp-104]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_selection ; jsig I>I
@@ -12215,17 +12563,17 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jm_equals_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L279
+    jz .L302
     mov eax, 1
-    jmp .L280
-.L279:
+    jmp .L303
+.L302:
     xor eax, eax
-.L280:
+.L303:
     push rax
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L278
+    jz .L301
     push qword [rbp-8]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_selection ; jsig I>I
@@ -12247,17 +12595,17 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L281
-.L278:
+    jmp .L304
+.L301:
     cmp qword [g_jexc], 0
-    je .L282
+    je .L305
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L282:
-.L281:
+.L305:
+.L304:
     push qword [rbp+24]
     push qword [rbp-104]
     push qword [rbp+24]
@@ -12270,13 +12618,13 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L283
+    jz .L306
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L283:
+.L306:
     push qword [rbp-8]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_other ; jsig I>I
@@ -12285,11 +12633,11 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jm_isEmpty_0 ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L284
+    jz .L307
     lea rax, [jlso_d41d8cd98f00b204e980]
     shr rax, 3
-    jmp .L285
-.L284:
+    jmp .L308
+.L307:
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_other ; jsig I>I
     add rsp, 8
@@ -12303,22 +12651,22 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     push rax
     call f_jgetf_gdLayerName__of_org_dallbinary_dgame_dlayout_dGDObject ; jsig I>I
     add rsp, 8
-.L285:
+.L308:
     push rax
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L286
-.L273:
+    jmp .L309
+.L296:
     cmp qword [g_jexc], 0
-    je .L287
+    je .L310
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L287:
-.L286:
+.L310:
+.L309:
     push qword [rbp-8]
     push qword [rbp+24]
     push qword [rbp-24]
@@ -12334,29 +12682,33 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
+.L229:
+.L226:
+.L223:
+.L220:
+.L217:
+.L214:
+.L212:
 .L206:
-.L203:
-.L200:
+.L199:
 .L197:
 .L194:
-.L191:
+.L192:
 .L189:
+.L186:
 .L183:
 .L176:
-.L174:
-.L171:
-.L169:
-.L166:
-.L163:
-.L160:
-.L153:
-.L146:
+.L162:
+.L155:
+.L152:
 .L143:
-.L134:
+.L139:
+.L137:
+.L135:
+.L132:
 .L130:
-.L128:
-.L126:
-.L123:
+.L127:
+.L124:
 .L121:
 .L118:
 .L115:
@@ -12373,17 +12725,17 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     push qword [rbp-48]
     call f_jr_lto ; jsig I>I
     add rsp, 8
-    jmp .L288
+    jmp .L311
 .L18:
     cmp qword [g_jexc], 0
-    je .L289
+    je .L312
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L289:
-.L288:
+.L312:
+.L311:
     push qword [rbp-8]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_state ; jsig I>I
@@ -12399,7 +12751,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L290
+    jz .L313
     push qword [rbp-8]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_state ; jsig I>I
@@ -12418,17 +12770,17 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L291
-.L290:
+    jmp .L314
+.L313:
     cmp qword [g_jexc], 0
-    je .L292
+    je .L315
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L292:
-.L291:
+.L315:
+.L314:
     push qword [rbp-8]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_arguments ; jsig I>I
@@ -12441,7 +12793,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L293
+    jz .L316
     push qword [rbp-8]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_arguments ; jsig I>I
@@ -12457,17 +12809,17 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L294
-.L293:
+    jmp .L317
+.L316:
     cmp qword [g_jexc], 0
-    je .L295
+    je .L318
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L295:
-.L294:
+.L318:
+.L317:
     push qword [rbp-24]
     call f_GDInstructionOperands__s_path_1__hS__xString ; jsig I>I
     add rsp, 8
@@ -12479,13 +12831,13 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L296
+    jz .L319
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L296:
+.L319:
     push qword [rbp-24]
     push 46
     call f_String__m_indexOfChar_1 ; jsig II>I
@@ -12495,16 +12847,16 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L297
+    jz .L320
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L297:
+.L320:
     push qword [rbp-8]
     cmp qword [rbp-56], 0
-    jle .L299
+    jle .L322
     push qword [rbp-24]
     lea rax, [jlso_e3b00e1e8da6db677c4c]
     shr rax, 3
@@ -12512,7 +12864,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jm_startsWith_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jnz .L299
+    jnz .L322
     push qword [rbp-24]
     lea rax, [jlso_d6f1b7a2401d405f52d0]
     shr rax, 3
@@ -12520,7 +12872,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jm_startsWith_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jnz .L299
+    jnz .L322
     push qword [rbp-24]
     lea rax, [jlso_ddb12b2adc4b35cbd93b]
     shr rax, 3
@@ -12528,17 +12880,17 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jm_startsWith_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jnz .L299
+    jnz .L322
     mov eax, 1
-    jmp .L300
-.L299:
+    jmp .L323
+.L322:
     xor eax, eax
-.L300:
+.L323:
     push rax
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L298
+    jz .L321
     push qword [rbp+24]
     push qword [rbp-24]
     push 0
@@ -12556,13 +12908,13 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L301
+    jz .L324
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L301:
+.L324:
     push qword [rbp-8]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_other ; jsig I>I
@@ -12577,7 +12929,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L302
+    jz .L325
     call f_jr_lmark ; jsig >I
     mov [rbp-64], rax
     push qword [rbp+24]
@@ -12598,13 +12950,13 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L303
+    jz .L326
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L303:
+.L326:
     push qword [rbp-24]
     mov rax, [rbp-56]
     add rax, 1
@@ -12620,13 +12972,13 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L304
+    jz .L327
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L304:
+.L327:
     push qword [rbp-80]
     push 91
     call f_String__m_indexOfChar_1 ; jsig II>I
@@ -12636,16 +12988,16 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L305
+    jz .L328
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L305:
+.L328:
     push qword [rbp-8]
     cmp qword [rbp-88], 0
-    jle .L307
+    jle .L330
     push qword [rbp-80]
     lea rax, [jlso_d368224758b103b0bb2e]
     shr rax, 3
@@ -12653,7 +13005,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jm_endsWith_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L307
+    jz .L330
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_variables ; jsig I>I
     add rsp, 8
@@ -12668,17 +13020,17 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jm_has_2__hOS__xGDObject_String ; jsig III>I
     add rsp, 24
     test rax, rax
-    jz .L307
+    jz .L330
     mov eax, 1
-    jmp .L308
-.L307:
+    jmp .L331
+.L330:
     xor eax, eax
-.L308:
+.L331:
     push rax
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L306
+    jz .L329
     push qword [rbp-8]
     push qword [rbp+24]
     push qword [rbp-72]
@@ -12689,17 +13041,17 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L309
-.L306:
+    jmp .L332
+.L329:
     cmp qword [g_jexc], 0
-    je .L310
+    je .L333
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L310:
-.L309:
+.L333:
+.L332:
     push qword [rbp-8]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_variables ; jsig I>I
@@ -12713,7 +13065,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L311
+    jz .L334
     push qword [rbp-8]
     push qword [rbp+24]
     push qword [rbp-72]
@@ -12724,42 +13076,42 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L312
-.L311:
+    jmp .L335
+.L334:
     cmp qword [g_jexc], 0
-    je .L313
+    je .L336
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L313:
-.L312:
+.L336:
+.L335:
     push qword [rbp-64]
     call f_jr_lto ; jsig I>I
     add rsp, 8
-    jmp .L314
-.L302:
+    jmp .L337
+.L325:
     cmp qword [g_jexc], 0
-    je .L315
+    je .L338
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L315:
-.L314:
-    jmp .L316
-.L298:
+.L338:
+.L337:
+    jmp .L339
+.L321:
     cmp qword [g_jexc], 0
-    je .L317
+    je .L340
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L317:
-.L316:
+.L340:
+.L339:
     push qword [rbp-48]
     push 91
     call f_String__m_indexOfChar_1 ; jsig II>I
@@ -12769,16 +13121,16 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L318
+    jz .L341
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L318:
+.L341:
     push qword [rbp-8]
     cmp qword [rbp-64], 0
-    jle .L320
+    jle .L343
     push qword [rbp-48]
     lea rax, [jlso_d368224758b103b0bb2e]
     shr rax, 3
@@ -12786,7 +13138,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jm_endsWith_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L320
+    jz .L343
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_variables ; jsig I>I
     add rsp, 8
@@ -12805,17 +13157,17 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jm_has_2__hOS ; jsig III>I
     add rsp, 24
     test rax, rax
-    jz .L320
+    jz .L343
     mov eax, 1
-    jmp .L321
-.L320:
+    jmp .L344
+.L343:
     xor eax, eax
-.L321:
+.L344:
     push rax
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L319
+    jz .L342
     push qword [rbp-8]
     push qword [rbp+24]
     push qword [rbp+24]
@@ -12830,17 +13182,17 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L322
-.L319:
+    jmp .L345
+.L342:
     cmp qword [g_jexc], 0
-    je .L323
+    je .L346
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L323:
-.L322:
+.L346:
+.L345:
     push qword [rbp-48]
     lea rax, [jlso_14bee653eb83b10db7a6]
     shr rax, 3
@@ -12856,18 +13208,18 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L324
+    jz .L347
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L324:
+.L347:
     cmp qword [rbp-64], 0
-    jle .L325
+    jle .L348
     mov rax, [rbp-72]
     cmp rax, [rbp-64]
-    jle .L325
+    jle .L348
     call f_jr_lmark ; jsig >I
     mov [rbp-80], rax
     push qword [rbp+24]
@@ -12890,13 +13242,13 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L326
+    jz .L349
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L326:
+.L349:
     push qword [rbp-48]
     push 0
     mov rax, [rbp-64]
@@ -12928,13 +13280,13 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L327
+    jz .L350
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L327:
+.L350:
     push qword [rbp-8]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_state ; jsig I>I
@@ -12950,7 +13302,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L328
+    jz .L351
     push qword [rbp-8]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_state ; jsig I>I
@@ -12966,17 +13318,17 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L329
-.L328:
+    jmp .L352
+.L351:
     cmp qword [g_jexc], 0
-    je .L330
+    je .L353
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L330:
-.L329:
+.L353:
+.L352:
     push qword [rbp+24]
     push qword [rbp-96]
     call f_jm_structurePath_1__hS__xString ; jsig II>I
@@ -12989,13 +13341,13 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L331
+    jz .L354
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L331:
+.L354:
     push qword [rbp+24]
     push qword [rbp-24]
     call f_jm_scope_1__hS__xString__of_org_dallbinary_dgame_dcanvas_dGDInstructionOperands ; jsig II>I
@@ -13008,13 +13360,13 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L332
+    jz .L355
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L332:
+.L355:
     push qword [rbp-8]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_variables ; jsig I>I
@@ -13028,7 +13380,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L333
+    jz .L356
     push qword [rbp-8]
     push qword [rbp+24]
     push qword [rbp-112]
@@ -13039,21 +13391,21 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L334
-.L333:
+    jmp .L357
+.L356:
     cmp qword [g_jexc], 0
-    je .L335
+    je .L358
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L335:
-.L334:
+.L358:
+.L357:
     push qword [rbp-80]
     call f_jr_lto ; jsig I>I
     add rsp, 8
-.L325:
+.L348:
     push qword [rbp+24]
     push qword [rbp-24]
     call f_jm_scope_1__hS__xString__of_org_dallbinary_dgame_dcanvas_dGDInstructionOperands ; jsig II>I
@@ -13066,13 +13418,13 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L336
+    jz .L359
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L336:
+.L359:
     push qword [rbp-8]
     push qword [rbp+24]
     call f_GDInstructionOperands__uget_variables ; jsig I>I
@@ -13086,7 +13438,7 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L337
+    jz .L360
     push qword [rbp-8]
     push qword [rbp+24]
     push qword [rbp-80]
@@ -13097,17 +13449,17 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L338
-.L337:
+    jmp .L361
+.L360:
     cmp qword [g_jexc], 0
-    je .L339
+    je .L362
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L339:
-.L338:
+.L362:
+.L361:
     push qword [rbp-24]
     push 46
     call f_String__m_indexOfChar_1 ; jsig II>I
@@ -13117,16 +13469,16 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L340
+    jz .L363
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L340:
+.L363:
     push qword [rbp-8]
     cmp qword [rbp-88], 0
-    jle .L342
+    jle .L365
     push qword [rbp-24]
     push 0
     call f_jm_charAt_1__hI ; jsig II>I
@@ -13135,17 +13487,17 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_Character__s_isJavaIdentifierStart_1__hC ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L342
+    jz .L365
     mov eax, 1
-    jmp .L343
-.L342:
+    jmp .L366
+.L365:
     xor eax, eax
-.L343:
+.L366:
     push rax
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L341
+    jz .L364
     push qword [rbp-8]
     push qword [rbp+24]
     push qword [rbp-24]
@@ -13168,17 +13520,17 @@ f_GDInstructionOperands__m_text_1__pS: ; jsig II>I
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L344
-.L341:
+    jmp .L367
+.L364:
     cmp qword [g_jexc], 0
-    je .L345
+    je .L368
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L345:
-.L344:
+.L368:
+.L367:
     push qword [rbp-8]
     push qword [rbp-24]
     call f_jr_fret ; jsig II>I
@@ -14764,8 +15116,10 @@ f_GDInstructionOperands__m_number_1__pS: ; jsig II>I
     call f_jgetf_globalsGameTickTimeDelayHelper__of_org_dallbinary_dgame_dlayout_dGDUtil ; jsig I>I
     add rsp, 8
     push rax
-    call f_jgetf_startTime ; jsig I>I
+    call f_jgetf_startTime__of_org_dallbinary_dtime_dGameTickTimeDelayHelper ; jsig I>I
     add rsp, 8
+    cvtsi2sd xmm0, rax
+    movq rax, xmm0
     push rax
     call f_jr_fretp ; jsig II>I
     add rsp, 16
@@ -20791,6 +21145,8 @@ f_GDInstructionOperands__m_number_1__pS: ; jsig II>I
     cmp qword [rbp-96], 0
     jne .L415
     xor eax, eax
+    cvtsi2sd xmm0, rax
+    movq rax, xmm0
     jmp .L416
 .L415:
     push qword [rbp-96]
@@ -20799,6 +21155,8 @@ f_GDInstructionOperands__m_number_1__pS: ; jsig II>I
     push rax
     call f_jm_getMediaTime_0 ; jsig I>I
     add rsp, 8
+    cvtsi2sd xmm0, rax
+    movq rax, xmm0
     push rax
     mov rax, 4696837146684686336 ; 1000000.0
     mov rcx, rax
@@ -25512,6 +25870,8 @@ f_GDInstructionOperands__m_number_1__pS: ; jsig II>I
     push rax
     call f_jm_getFrame_0 ; jsig I>I
     add rsp, 8
+    cvtsi2sd xmm0, rax
+    movq rax, xmm0
     push rax
     call f_jr_fretp ; jsig II>I
     add rsp, 16
@@ -26693,6 +27053,8 @@ f_GDInstructionOperands__m_number_1__pS: ; jsig II>I
     pop rax
     add rax, rcx
     movsxd rax, eax
+    cvtsi2sd xmm0, rax
+    movq rax, xmm0
     push rax
     call f_jr_fretp ; jsig II>I
     add rsp, 16

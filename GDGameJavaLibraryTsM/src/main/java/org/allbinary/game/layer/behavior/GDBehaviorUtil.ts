@@ -74,7 +74,13 @@ static getInstance(...args: any[]): any {
 
     public readonly DRAGGABLE_BEHAVIOR_INDEX: number = 1;
 
-    public readonly MAX: number = this.DRAGGABLE_BEHAVIOR_INDEX +1;
+    public readonly PHYSICS2_BEHAVIOR_INDEX: number = 2;
+
+    public readonly TOPDOWNMOVEMENT_BEHAVIOR_INDEX: number = this.PHYSICS2_BEHAVIOR_INDEX +1;
+
+    public readonly SPRITEPROJECTION_BEHAVIOR_INDEX: number = this.TOPDOWNMOVEMENT_BEHAVIOR_INDEX +1 | 0;
+
+    public readonly MAX: number = this.SPRITEPROJECTION_BEHAVIOR_INDEX +1 | 0;
 getInstance(...args: any[]): any {
    
    

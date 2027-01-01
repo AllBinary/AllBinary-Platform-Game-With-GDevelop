@@ -63,11 +63,20 @@
 #endif
 
 
-NativeBareMain::NativeBareMain() {
+NativeBareMain::NativeBareMain() : NativeBareMain(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
         
-    auto NativeBareMain::main(std::vector<std::string> args) -> void{
-BareMain::main2(args, "GDGameMIDlet", "/gd_icon.ico", 1280, 720, false, false);
+auto NativeBareMain::javaConstruct() -> void {
+        }
+        
+NativeBareMain::NativeBareMain(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
+
+        
+    auto NativeBareMain::main(JavaArray<std::string> args) -> void{
+(JavaTemps(), BareMain::main2(args, "GDGameMIDlet", "/gd_icon.ico", 1280, 720, false, false));
     
 }
 

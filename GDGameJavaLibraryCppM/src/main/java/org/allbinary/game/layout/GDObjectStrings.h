@@ -60,22 +60,26 @@ class GDObjectStrings
             : public virtual Object
              {
 
-    private: static GDObjectStrings* instance_owner();
-    private: static GDObjectStrings* instance;
+    private: static JavaVar<GDObjectStrings*>& instance_owner();
+    private: static /*final*/JavaFin<GDObjectStrings*> instance;
 
     public: static GDObjectStrings* getInstance();
 
 
             
     public: GDObjectStrings();
+    public: void javaConstruct();
         
-    public: const std::string GDOBJECT = "GDObject";
+    public: using JavaTwoStep = void;
+    public: explicit GDObjectStrings(JavaBlank javaBlank);
+        
+    public: const /*final*/std::string GDOBJECT = "GDObject";
 
-    public: const std::string NAME = "name";
+    public: const /*final*/std::string NAME = "name";
 
-    public: const std::string GD_GAME_LAYER_WAS_NULL = "GDGameLayer was null";
+    public: const /*final*/std::string GD_GAME_LAYER_WAS_NULL = "GDGameLayer was null";
 
-    public: const std::string CALLING_GDNODE = " calling GDNode: ";
+    public: const /*final*/std::string CALLING_GDNODE = " calling GDNode: ";
 
 };
 

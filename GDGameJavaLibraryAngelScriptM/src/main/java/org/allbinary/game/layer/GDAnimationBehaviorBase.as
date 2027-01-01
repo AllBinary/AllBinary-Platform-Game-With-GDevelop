@@ -38,13 +38,13 @@ class GDAnimationBehaviorBase : JObjectBase
         IndexedAnimation@[]@ initIndexedAnimationInterfaceArray = array<IndexedAnimation@>(size);
         for (int index = 0; index < size; index++) {
             try {
-                @initIndexedAnimationInterfaceArray[index] = cast<IndexedAnimation>(animationInterfaceFactoryInterfaceArray[index].getInstance(gdObject.hashCode()));
+                auto jo1 = animationInterfaceFactoryInterfaceArray[index]; @initIndexedAnimationInterfaceArray[index] = cast<IndexedAnimation>(jo1.getInstance(gdObject.hashCode()));
             } catch {
                 Throwable@ jex0 = jcatch();
                 if (cast<Exception>(jex0) !is null) {
                     Exception@ e = cast<Exception>(jex0);
                 CommonStrings@ commonStrings = CommonStrings::getInstance();
-                this.logUtil.put(StringMaker().jinit_StringMaker().append(animationInterfaceFactoryInterfaceArray[index].toString()).append(" index: ").appendint(index).toString(), this, commonStrings.CONSTRUCTOR, e);
+                auto jo2 = StringMaker().jinit_StringMaker(); this.logUtil.put(jo2.append(animationInterfaceFactoryInterfaceArray[index].toString()).append(" index: ").appendint(index).toString(), this, commonStrings.CONSTRUCTOR, e);
                 this.logUtil.put(gdObject.toString(), this, commonStrings.CONSTRUCTOR, e);
                 }
                 else { jthrow(jex0); }
@@ -55,6 +55,17 @@ class GDAnimationBehaviorBase : JObjectBase
     
 
     void setAnimationArray(IndexedAnimation@[]@ rotationAnimationInterfaceArray)
+    {
+    }
+    
+
+    bool hasFocus()
+    {
+        return false;
+    }
+    
+
+    void setFocus(bool focused)
     {
     }
     

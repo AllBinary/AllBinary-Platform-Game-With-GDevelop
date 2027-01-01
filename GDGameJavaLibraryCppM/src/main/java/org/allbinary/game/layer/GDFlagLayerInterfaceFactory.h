@@ -90,22 +90,28 @@ class GDFlagLayerInterfaceFactory
             : public virtual Object
             , public virtual LayerInterfaceFactoryInterface {
 
-    private: static GDFlagLayerInterfaceFactory* instance_owner();
-    private: static GDFlagLayerInterfaceFactory* instance;
+    private: static JavaVar<GDFlagLayerInterfaceFactory*>& instance_owner();
+    private: static /*final*/JavaFin<GDFlagLayerInterfaceFactory*> instance;
 
     public: static GDFlagLayerInterfaceFactory* getInstance();
 
-    private: static inline const std::string NAME = "GDFlagLayerInterfaceFactory";
+    private: static inline const /*final*/std::string NAME = "GDFlagLayerInterfaceFactory";
 
-    /*protected*/ public: LogUtil* logUtil;
+    public: using JavaTwoStep = void;
+    public: explicit GDFlagLayerInterfaceFactory(JavaBlank javaBlank);
+        
+    /*protected*/ public: /*final*/JavaFin<LogUtil*> logUtil = {};
 
-    private: int32_t index = 0;
+    private: int32_t index = {};
 
 private: GDFlagLayerInterfaceFactory();
+public: void javaConstruct();
 
                 //@Throws(Exception.constructor)
             
-    public: AllBinaryLayer* getNextInstance(ABHashtable<Object*, Object*>* hashtable, int32_t x, int32_t y, int32_t z);
+    public: virtual AllBinaryLayer* getNextInstance(ABHashtable<Object*, Object*>* hashtable, int32_t x, int32_t y, int32_t z);
+
+    private: void javaFields();
 
 };
 

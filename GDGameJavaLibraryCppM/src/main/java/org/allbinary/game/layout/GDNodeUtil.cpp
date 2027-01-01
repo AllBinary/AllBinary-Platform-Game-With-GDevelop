@@ -27,11 +27,6 @@
         
         #include "org/allbinary/game/layout/GDNodeUtil.h"
         
-#include <org/allbinary/canvas/GameStatisticsFactory.h>
-#include <org/allbinary/game/combat/damage/AnimationDamageFloaters.h>
-#include <org/allbinary/game/combat/damage/PtsDamageFloaters.h>
-#include <org/allbinary/util/ImmutableBasicArrayList.h>
-#include <org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingletonDebug.h>
 
             #include <cstdint>
             #include <memory>
@@ -79,19 +74,29 @@
 #endif
 
 
-GDNodeUtil::GDNodeUtil() : NULL_GDNODE(new GDNode(Integer.MIN_VALUE)), gdNodesList(new BasicArrayListD()) {
+GDNodeUtil::GDNodeUtil() : GDNodeUtil(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
-        auto GDNodeUtil::instance_owner() -> GDNodeUtil* { static std::unique_ptr<GDNodeUtil> value(new GDNodeUtil()); return value.get(); }
-GDNodeUtil* GDNodeUtil::instance = nullptr;
+        
+auto GDNodeUtil::javaConstruct() -> void {
+        (JavaTemps(), this->javaFields());
+        }
+        
+GDNodeUtil::GDNodeUtil(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
 
-    auto GDNodeUtil::getInstance() -> GDNodeUtil* { return instance_owner(); }
+        auto GDNodeUtil::instance_owner() -> JavaVar<GDNodeUtil*>& { static JavaOnce<JavaVar<GDNodeUtil*>> value; return value.get([](JavaVar<GDNodeUtil*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDNodeUtil>().get())); }); }
+/*final*/JavaFin<GDNodeUtil*> GDNodeUtil::instance = std::move(GDNodeUtil::instance_owner());
+
+    auto GDNodeUtil::getInstance() -> GDNodeUtil* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 
 
     auto GDNodeUtil::getOrCreateInstance(int32_t index) -> GDNodes*{
 
-        while(index > this->gdNodesList->size() -1)
+        while((JavaTemps(), index > javaHere(this->gdNodesList)->size() -1))
         {
-([](auto* receiver, auto&&... values) -> decltype(receiver->add(values...)) { if (auto* widget = dynamic_cast<ImmutableBasicArrayList*>(receiver)) return widget->ImmutableBasicArrayList::add(values...); return receiver->add(values...); }(this->gdNodesList, new GDNodes()));;
+(JavaTemps(), javaHere(this->gdNodesList)->add(JavaTemps().keep(JavaNew<GDNodes>().get())));
     
 }
 
@@ -101,7 +106,15 @@ GDNodeUtil* GDNodeUtil::instance = nullptr;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return dynamic_cast<GDNodes*>(this->gdNodesList->get(index));
+                        return JavaTemps().keep(javaCast<GDNodes*>(JavaTemps().keep(javaHere(this->gdNodesList)->get(index))));
+}
+
+
+    auto GDNodeUtil::javaFields() -> void{
+(JavaTemps(), this->NULL_GDNODE= javaFresh(JavaNew<GDNode>(javaRaw(Integer.MIN_VALUE)).get()));
+    
+(JavaTemps(), this->gdNodesList= javaFresh(JavaNew<BasicArrayListD>().get()));
+    
 }
 
 

@@ -74,7 +74,7 @@
         (JR/fset this :latestCompilationDirectory (JR/invoke @l_propertiesJSONObject :jm_getString_1 (JR/fget @l_gdProjectStrings :LATEST_COMPILATION_DIRECTORY)))
         (JR/fset this :platformSpecificAssets (JR/invoke @l_propertiesJSONObject :jm_getJSONObject_1 (JR/fget @l_gdProjectStrings :PLATFORM_SPECIFIC_ASSETS)))
         (JR/fset this :loadingScreen (JR/invoke @l_propertiesJSONObject :jm_getJSONObject_1 (JR/fget @l_gdProjectStrings :LOADING_SCREEN)))
-        (JR/fset this :extensionProperties (JR/invoke @l_propertiesJSONObject :jm_getJSONArray_1 (JR/fget @l_gdProjectStrings :EXTENSION_PROPERTIES)))
+        (JR/fset this :extensionProperties (if (JR/invoke @l_propertiesJSONObject :jm_has_1 (JR/fget @l_gdProjectStrings :EXTENSION_PROPERTIES)) (JR/invoke @l_propertiesJSONObject :jm_getJSONArray_1 (JR/fget @l_gdProjectStrings :EXTENSION_PROPERTIES)) (JR/sget 'JSONArray "NULL_JSONARRAY")))
         (JR/fset this :currentPlatformName (JR/invoke @l_propertiesJSONObject :jm_getString_1 (JR/fget @l_gdProjectStrings :CURRENT_PLATFORM)))
         (JR/fset this :platforms (JR/invoke @l_propertiesJSONObject :jm_getJSONArray_1 (JR/fget @l_gdProjectStrings :PLATFORMS)))
         (JR/fset this :objectsGroups (JR/invoke l_gameAsConfiguration :jm_getJSONArray_1 (JR/fget @l_gdProjectStrings :OBJECT_GROUPS)))

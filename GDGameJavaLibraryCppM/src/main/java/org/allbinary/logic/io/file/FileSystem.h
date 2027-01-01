@@ -35,6 +35,7 @@
         
             #include "java/lang/Object.h"
         
+class GDScreenshot;
 class LogUtil;
 class AbPathData;
 class StringMaker;
@@ -85,9 +86,12 @@ class FileSystem
 
     public: static std::string DirectoryName(std::string currentDirPath);
 
-    public: static std::vector<std::string> ReadDirectory(std::string currentDirPath, std::vector<std::string>& fileList);
+    public: static JavaArray<std::string> ReadDirectory(std::string currentDirPath, JavaArray<std::string> fileList);
+    public: //array parameters by reference: temporaries
 
     private: static std::string FixPath(std::string path);
+
+    public: static std::string DesktopPath();
 
     public: static std::string UserHomePath();
 
@@ -95,11 +99,16 @@ class FileSystem
 
     public: static std::string ExtensionName(std::string fullPath);
 
-    public: static void main(std::vector<std::string> args);
+    public: static void main(JavaArray<std::string> args);
+    public: //array parameters by reference: temporaries
 
 
             
     public: FileSystem();
+    public: void javaConstruct();
+        
+    public: using JavaTwoStep = void;
+    public: explicit FileSystem(JavaBlank javaBlank);
         
 };
 
@@ -111,7 +120,10 @@ class FileSystem
         
         #if defined(JAVA_COMPLETE_TYPES) && !defined(ORG_ALLBINARY_LOGIC_IO_FILE_FILESYSTEM_H_COMPLETE)
         #define ORG_ALLBINARY_LOGIC_IO_FILE_FILESYSTEM_H_COMPLETE
-        #if __has_include(<org/allbinary/logic/communication/log/LogUtil.h>)
+        #if __has_include(<org/allbinary/game/layout/GDScreenshot.h>)
+#include <org/allbinary/game/layout/GDScreenshot.h>
+#endif
+#if __has_include(<org/allbinary/logic/communication/log/LogUtil.h>)
 #include <org/allbinary/logic/communication/log/LogUtil.h>
 #endif
 #if __has_include(<org/allbinary/logic/io/path/AbPathData.h>)

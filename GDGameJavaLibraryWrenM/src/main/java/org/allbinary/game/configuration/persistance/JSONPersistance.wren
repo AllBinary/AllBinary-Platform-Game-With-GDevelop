@@ -39,6 +39,20 @@ class JSONPersistance is BasicPersitance {
     }
     
 
+    getRecordId(client) {
+        return JSONPersistance.recordName(super.getRecordId(client))
+    }
+    
+
+    static recordName(fullName) {
+        if ((JR.length(fullName) <= 32)) {
+            return fullName
+        }
+        var suffix = Integer.toHexString(JR.hashCode(fullName))
+        return JR.str(JR.str(JR.substring(fullName, 0, JR.i32(31 - JR.length(suffix)))) + "_") + JR.str(suffix)
+    }
+    
+
     loadAll(abeClientInformation) {
         this.loadAll(abeClientInformation, 1)
     }
@@ -47,7 +61,7 @@ class JSONPersistance is BasicPersitance {
     loadAll(abeClientInformation, size) {
         var recordStore = RecordStore.openRecordStore(this.getRecordId(abeClientInformation), true)
         var recordEnum = recordStore.enumerateRecords(NullRecordFilter.NULL_RECORD_FILTER, NullRecordComparator.NULL_RECORD_COMPARATOR, true)
-        this.logUtil.putF(JR.objectString(StringMaker.new().append(this.persistanceStrings.NUMBER_OF_RECORDS).appendint(JR.i32(recordEnum.numRecords()))), this, this.persistanceStrings.LOAD_ALL)
+        this.logUtil.putF(JR.objectString(StringMaker.new().append(this.persistanceStrings.NUMBER_OF_RECORDS).appendint(recordEnum.numRecords())), this, this.persistanceStrings.LOAD_ALL)
         var smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
         var stringBuffer = StringMaker.new()
         var byteArrayInputStream = null
@@ -87,8 +101,24 @@ class JSONPersistance is BasicPersitance {
         var outputStream = DataOutputStream.new(byteArrayOutputStream)
         outputStream.writeUTF(stringAsJSON)
         var savedGameBytes = byteArrayOutputStream.toByteArray()
-        recordStore.addRecord(savedGameBytes, 0, savedGameBytes.count)
-        recordStore.closeRecordStore()
+        var jerror0 = Fiber.new {
+            var records = recordStore.enumerateRecords(NullRecordFilter.NULL_RECORD_FILTER, NullRecordComparator.NULL_RECORD_COMPARATOR, false)
+            var jerror1 = Fiber.new {
+                if (records.hasNextElement()) {
+                    recordStore.setRecord(records.nextRecordId(), savedGameBytes, 0, savedGameBytes.count)
+                } else {
+                    recordStore.addRecord(savedGameBytes, 0, savedGameBytes.count)
+                }
+            }.try()
+            if (true) {
+                records.destroy()
+            }
+            if (jerror1 != null) Fiber.abort(jerror1)
+        }.try()
+        if (true) {
+            recordStore.closeRecordStore()
+        }
+        if (jerror0 != null) Fiber.abort(jerror0)
     }
     
 
@@ -109,6 +139,7 @@ import "../../../../../org/allbinary/TsUtil" for TsUtil
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker
 import "../../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory" for SmallIntegerSingletonFactory
 import "../../../../../org/allbinary/logic/string/StringUtil" for StringUtil
+import "../../../../../java/lang/Integer" for Integer
 import "./NullRecordFilter" for NullRecordFilter
 import "./NullRecordComparator" for NullRecordComparator
 

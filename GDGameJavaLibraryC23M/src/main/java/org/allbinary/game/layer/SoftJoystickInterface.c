@@ -4,11 +4,11 @@
 
 
 
+static void SoftJoystickInterface_staticInitBody(void) {
+}
+
 void SoftJoystickInterface_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.game.layer.SoftJoystickInterface", SoftJoystickInterface_staticInitBody);
 }
 

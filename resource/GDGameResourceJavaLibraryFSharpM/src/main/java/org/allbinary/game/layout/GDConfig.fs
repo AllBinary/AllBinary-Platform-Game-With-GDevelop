@@ -18,20 +18,25 @@ namespace rec AllBinary
 
 [<AllowNullLiteral>]
 type GDConfig =
+    [<DefaultValue(false)>] val mutable fingerControls : bool
+    [<DefaultValue(false)>] val mutable exactText : bool
     [<DefaultValue(false)>] static val mutable private jcell_instance : GDConfig
     static member instance with get() : GDConfig = (GDConfig.jclinit(); GDConfig.jcell_instance) and set (jvalue: GDConfig) = (GDConfig.jclinit(); GDConfig.jcell_instance <- jvalue)
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not GDConfig.jclinitDone then
-            GDConfig.jclinitDone <- true
-            GDConfig.jclinitBody()
+        if not GDConfig.jclinitDone then GDConfig.jclinitRun()
+    static member private jclinitRun() : unit =
+        GDConfig.jclinitDone <- true
+        try GDConfig.jclinitBody() with jex -> JR.clinitFailed(jex)
     static member private jclinitBody() : unit =
         GDConfig.jcell_instance <- (new GDConfig())
         ()
     new () =
+        GDConfig.jclinit()
         {  }
     
     static member getInstance() : GDConfig =
+        GDConfig.jclinit()
         GDConfig.instance
     
     abstract getScale : unit -> float32
@@ -109,6 +114,22 @@ type GDConfig =
                 jret <- j2seScale
                 jflow <- 1
         jret
+    
+    abstract setFingerControls : fingerControls: bool -> unit
+    default this.setFingerControls(fingerControls: bool) : unit =
+        this.fingerControls <- fingerControls
+    
+    abstract isFingerControls : unit -> bool
+    default this.isFingerControls() : bool =
+        this.fingerControls
+    
+    abstract setExactText : exactText: bool -> unit
+    default this.setExactText(exactText: bool) : unit =
+        this.exactText <- exactText
+    
+    abstract getTextScale : layoutScale: float32 -> float32
+    default this.getTextScale(layoutScale: float32) : float32 =
+        (if this.exactText then 1.0f else this.getScaleThreed(layoutScale))
     
     abstract getScaleThreed : layoutScale: float32 -> float32
     default this.getScaleThreed(layoutScale: float32) : float32 =

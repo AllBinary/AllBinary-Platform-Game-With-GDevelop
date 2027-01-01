@@ -39,11 +39,11 @@ class GDContent(param_jsonObject : JSONObject) {
         this.layerIndex = jsonObject.getInt(projectStrings.LAYER_INDEX)
         var levelIndex : Int = 0
         if (jsonObject.has(projectStrings.LEVEL_INDEX)) {
-            jsonObject.getInt(projectStrings.LEVEL_INDEX)
+            levelIndex = jsonObject.getInt(projectStrings.LEVEL_INDEX)
         }
         this.levelIndex = levelIndex
-        this.animationSpeedScale = jsonObject.getNumber(projectStrings.ANIMATION_SPEED_SCALE)
-        this.animationFps = jsonObject.getNumber(projectStrings.ANIMATION_FPS)
+        this.animationSpeedScale = _root_.java.lang.Double.valueOf(jsonObject.getDouble(projectStrings.ANIMATION_SPEED_SCALE))
+        this.animationFps = _root_.java.lang.Double.valueOf(jsonObject.getDouble(projectStrings.ANIMATION_FPS))
     }
 
 }

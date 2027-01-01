@@ -34,6 +34,7 @@ export class GDNode extends Object {
         this.commonStrings = CommonStrings.getInstance();
         this.nodeStatsFactory = GDNodeStatsFactory.getInstance();
         this.currentRunnable = NullRunnable.getInstance();
+        this.matchedForElse = false;
         this.name = name;
         this.init();
     }
@@ -72,7 +73,7 @@ export class GDNode extends Object {
     }
     //@Throws(Exception.constructor)
     processReleased$overload1() {
-        this.processReleasedStats();
+        this.processReleasedStats$overload1();
         //if statement needs to be on the same line and ternary does not work the same way.
         return true;
     }

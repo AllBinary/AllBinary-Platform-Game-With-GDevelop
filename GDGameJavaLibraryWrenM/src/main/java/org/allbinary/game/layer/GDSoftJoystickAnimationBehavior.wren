@@ -21,6 +21,8 @@ import "./GDAnimationBehaviorBase" for GDAnimationBehaviorBase
 class GDSoftJoystickAnimationBehavior is GDAnimationBehaviorBase {
   javaClassName { "org.allbinary.game.layer.GDSoftJoystickAnimationBehavior" }
 
+  static instance { GDAnimationBehaviorBase.instance }
+  static instance=(v) { GDAnimationBehaviorBase.instance = v }
   touchMotionGestureFactory { _touchMotionGestureFactory }
   touchMotionGestureFactory=(value) { _touchMotionGestureFactory = value }
   initialX { _initialX }
@@ -50,6 +52,10 @@ class GDSoftJoystickAnimationBehavior is GDAnimationBehaviorBase {
         var indexedAnimationArray = super.init(gdObject, animationInterfaceFactoryInterfaceArray)
         var simultaneousCompoundIndexedAnimation = indexedAnimationArray[0]
         var animation = simultaneousCompoundIndexedAnimation.getAnimationInterfaceArray()[1]
+        if (GDConfig.getInstance().isFingerControls()) {
+            animation.setDx(JR.shr(gdObject.width, 2))
+            animation.setDy(JR.shr(gdObject.height, 2))
+        }
         _initialX = animation.getDx()
         _initialY = animation.getDy()
         return indexedAnimationArray
@@ -65,12 +71,13 @@ class GDSoftJoystickAnimationBehavior is GDAnimationBehaviorBase {
             animation.setDx(_initialX)
             animation.setDy(_initialY)
         } else {
-            animation.setDx(((point.getX() - gameLayer.getXP()) - (JR.shr(gameLayer.getWidth(), 2))))
-            animation.setDy(((point.getY() - gameLayer.getYP()) - (JR.shr(gameLayer.getHeight(), 2))))
+            animation.setDx(JR.i32(JR.i32(point.getX() - gameLayer.getXP()) - (JR.shr(gameLayer.getWidth(), 2))))
+            animation.setDy(JR.i32(JR.i32(point.getY() - gameLayer.getYP()) - (JR.shr(gameLayer.getHeight(), 2))))
         }
     }
 }
 
+import "../../../../org/allbinary/game/layout/GDConfig" for GDConfig
 import "../../../../org/allbinary/graphics/PointFactory" for PointFactory
 import "../../../../org/allbinary/input/motion/gesture/TouchMotionGestureFactory" for TouchMotionGestureFactory
 

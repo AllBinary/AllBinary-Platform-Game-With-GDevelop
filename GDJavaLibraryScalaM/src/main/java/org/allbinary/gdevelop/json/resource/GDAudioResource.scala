@@ -17,8 +17,8 @@ class GDAudioResource(param_kind : String, param_jsonObject : JSONObject) extend
         val kind : String = param_kind
         val jsonObject : JSONObject = param_jsonObject
         val gdProjectStrings : GDProjectStrings = GDProjectStrings.getInstance()
-        this.preloadAsSound = jsonObject.getBoolean(gdProjectStrings.PRELOAD_AS_SOUND)
-        this.preloadAsMusic = jsonObject.getBoolean(gdProjectStrings.PRELOAD_AS_MUSIC)
+        this.preloadAsSound = jsonObject.has(gdProjectStrings.PRELOAD_AS_SOUND) && jsonObject.getBoolean(gdProjectStrings.PRELOAD_AS_SOUND)
+        this.preloadAsMusic = jsonObject.has(gdProjectStrings.PRELOAD_AS_MUSIC) && jsonObject.getBoolean(gdProjectStrings.PRELOAD_AS_MUSIC)
     }
 
 }

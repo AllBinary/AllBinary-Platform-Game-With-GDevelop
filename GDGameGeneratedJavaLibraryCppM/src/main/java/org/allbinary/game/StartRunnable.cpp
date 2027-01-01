@@ -27,20 +27,6 @@
         
         #include "org/allbinary/game/StartRunnable.h"
         
-#include <org/allbinary/game/GDGameMIDlet.h>
-#include <org/allbinary/game/midlet/GameMidlet.h>
-#include <org/allbinary/android/input/motion/event/AnalogControllerConfigurationEventHandler.h>
-#include <org/allbinary/game/combat/destroy/event/DestroyedEventHandler.h>
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/game/input/CompleteMotionGestureInputEventHandler.h>
-#include <org/allbinary/game/input/event/DownGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/PressGameKeyEventHandler.h>
-#include <org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/terrain/TerrainEventHandler.h>
-#include <org/allbinary/layer/event/LayerManagerEventHandler.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
-#include <org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEventHandler.h>
-#include <org/allbinary/view/event/ViewPositionEventHandler.h>
 
             #include <cstdint>
             #include <memory>
@@ -101,10 +87,21 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         //Similar to DemoRunnable
 
-StartRunnable::StartRunnable(DemoGameMidlet* demoGameMidlet) : logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()){
+StartRunnable::StartRunnable(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
+
+        
+StartRunnable::StartRunnable(DemoGameMidlet* demoGameMidlet) : StartRunnable(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct(demoGameMidlet));
+        }
+        
+auto StartRunnable::javaConstruct(DemoGameMidlet* demoGameMidlet) -> void
+            {
+        (JavaTemps(), this->javaFields());
 this->demoGameMidlet= demoGameMidlet;
     
-this->startDemoGameMidletEvent= new DemoGameMidletEvent(this->demoGameMidlet, DemoGameMidletStateFactory::getInstance()->START_DEMO);
+(JavaTemps(), this->startDemoGameMidletEvent= javaFresh(JavaNew<DemoGameMidletEvent>(javaOrdered(javaRaw(this->demoGameMidlet)), JavaTemps().keep(javaHere(JavaTemps().keep(DemoGameMidletStateFactory::getInstance()))->START_DEMO)).get()));
     
 }
 
@@ -112,30 +109,38 @@ this->startDemoGameMidletEvent= new DemoGameMidletEvent(this->demoGameMidlet, De
     auto StartRunnable::run() -> void{
 
         try {
-            this->logUtil->putF(JavaString::valueOf(CommonLabels::getInstance()->START_LABEL) +JavaString::valueOf("GameCanvasRunnableInterface"), this, this->commonStrings->RUN);
+            (JavaTemps(), javaHere(this->logUtil)->putF(JavaTemps().keep(JavaString::valueOf(JavaTemps().keep(javaHere(JavaTemps().keep(CommonLabels::getInstance()))->START_LABEL)) +JavaString::valueOf("GameCanvasRunnableInterface")), this, JavaTemps().keep(javaHere(this->commonStrings)->RUN)));
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->commandAction(values...)) { if (auto* widget = dynamic_cast<GDGameMIDlet*>(receiver)) return widget->GDGameMIDlet::commandAction(values...); return receiver->commandAction(values...); }(this->demoGameMidlet, MyCommandsFactory::getInstance()->SET_DISPLAYABLE, ProgressCanvasFactory::getInstance()));;
+(JavaTemps(), javaHere(this->demoGameMidlet)->commandAction(JavaTemps().keep(javaHere(JavaTemps().keep(MyCommandsFactory::getInstance()))->SET_DISPLAYABLE), JavaTemps().keep(ProgressCanvasFactory::getInstance())));
     
-this->demoGameMidlet->setGameCanvasRunnableInterface(([](auto* receiver, auto&&... values) -> decltype(receiver->createDemoGameCanvasRunnableInterface(values...)) { if (auto* widget = dynamic_cast<GDGameMIDlet*>(receiver)) return widget->GDGameMIDlet::createDemoGameCanvasRunnableInterface(values...); return receiver->createDemoGameCanvasRunnableInterface(values...); }(this->demoGameMidlet)));
+(JavaTemps(), javaHere(this->demoGameMidlet)->setGameCanvasRunnableInterface(JavaTemps().keep(javaHere(this->demoGameMidlet)->createDemoGameCanvasRunnableInterface())));
     
-this->demoGameMidlet->demoSetup();
+(JavaTemps(), javaHere(this->demoGameMidlet)->demoSetup());
     
-DemoGameMidletEventHandler::getInstance()->fireEvent(this->startDemoGameMidletEvent);
+(JavaTemps(), javaHere(JavaTemps().keep(DemoGameMidletEventHandler::getInstance()))->fireEvent(javaRaw(this->startDemoGameMidletEvent)));
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->startGameCanvasRunnableInterface(values...)) { if (auto* widget = dynamic_cast<GDGameMIDlet*>(receiver)) return widget->GDGameMIDlet::startGameCanvasRunnableInterface(values...); return receiver->startGameCanvasRunnableInterface(values...); }(this->demoGameMidlet));;
+(JavaTemps(), javaHere(this->demoGameMidlet)->startGameCanvasRunnableInterface());
     
-this->demoGameMidlet->postDemoSetup();
+(JavaTemps(), javaHere(this->demoGameMidlet)->postDemoSetup());
     
-this->logUtil->putF(this->commonStrings->END_RUNNABLE, this, this->commonStrings->RUN);
+(JavaTemps(), javaHere(this->logUtil)->putF(JavaTemps().keep(javaHere(this->commonStrings)->END_RUNNABLE), this, JavaTemps().keep(javaHere(this->commonStrings)->RUN)));
     
 
                 //: 
-} catch(Exception& e) 
-            {
-this->logUtil->put(this->commonStrings->EXCEPTION, this, this->commonStrings->RUN, &e);
+} catch(Exception& e_javaThrown)
+            { const auto e_javaHeld = javaCaught(e_javaThrown); Exception& e = *e_javaHeld.get(); (void) e;
+(JavaTemps(), javaHere(this->logUtil)->put(JavaTemps().keep(javaHere(this->commonStrings)->EXCEPTION), this, JavaTemps().keep(javaHere(this->commonStrings)->RUN), &e));
     
 }
 
+}
+
+
+    auto StartRunnable::javaFields() -> void{
+(JavaTemps(), this->logUtil= javaFresh(LogUtil::getInstance()));
+    
+(JavaTemps(), this->commonStrings= javaFresh(CommonStrings::getInstance()));
+    
 }
 
 

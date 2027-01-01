@@ -27,21 +27,6 @@
         
         #include "org/allbinary/animation/image/GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.h"
         
-#include <org/allbinary/animation/image/GDGameEarlyResourcesOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory.h>
-#include <org/allbinary/animation/image/GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory.h>
-#include <org/allbinary/input/motion/button/TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory.h>
-#include <org/allbinary/animation/image/GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.h>
-#include <org/allbinary/animation/image/GD0GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.h>
-#include <org/allbinary/animation/image/GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.h>
-#include <org/allbinary/animation/image/GD1GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.h>
-#include <org/allbinary/animation/image/GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.h>
-#include <org/allbinary/animation/image/GDGameGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.h>
-#include <org/allbinary/animation/image/GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory.h>
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/game/input/J2MEGameInputMapping.h>
-#include <org/allbinary/game/input/PCGameInputMapping.h>
-#include <org/allbinary/input/motion/button/TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <cstdint>
             #include <memory>
@@ -95,10 +80,19 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory::GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory(std::string name) : BaseResourceAnimationInterfaceFactoryInterfaceFactory(name, StdUtil::getInstance()->createHashtable(), StdUtil::getInstance()->createHashtable(), StdUtil::getInstance()->createHashtable()){
+GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory::GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory(JavaBlank javaBlank) : BaseResourceAnimationInterfaceFactoryInterfaceFactory(javaBlank) {
+            (void) javaBlank;
+        }
 
-                        //super/this constructor call is in the constructor initializer list.
-                        
+        
+GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory::GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory(std::string name) : GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct(name));
+        }
+        
+auto GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory::javaConstruct(std::string name) -> void
+            {
+        (JavaTemps(), JavaSuper<BaseResourceAnimationInterfaceFactoryInterfaceFactory>{this,javaOrdered( name), JavaTemps().keep(javaHere(JavaTemps().keep(StdUtil::getInstance()))->createHashtable()), JavaTemps().keep(javaHere(JavaTemps().keep(StdUtil::getInstance()))->createHashtable()), JavaTemps().keep(javaHere(JavaTemps().keep(StdUtil::getInstance()))->createHashtable())});
+
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -108,7 +102,7 @@ GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory::GDGameE
                 //@Throws(Exception.constructor)
             
     auto GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory::init(int32_t level) -> void{
-this->initImageCache(ImageCacheFactory::getInstance(), level);
+(JavaTemps(), this->initImageCache(JavaTemps().keep(ImageCacheFactory::getInstance()), level));
     
 }
 
@@ -117,7 +111,7 @@ this->initImageCache(ImageCacheFactory::getInstance(), level);
             
     auto GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory::initImageCache(ImageCache* imageCache, int32_t level) -> void{
 
-                        if(this->isInitialized())
+                        if((JavaTemps(), this->isInitialized()))
                         
                                     {
                                     
@@ -130,17 +124,17 @@ this->initImageCache(ImageCacheFactory::getInstance(), level);
 
                                     }
                                 
-BaseResourceAnimationInterfaceFactoryInterfaceFactory::init(level);
+(JavaTemps(), BaseResourceAnimationInterfaceFactoryInterfaceFactory::init(level));
     
 }
 
 
     auto GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory::isFeature() -> bool{
 
-    Features* features = Features::getInstance();;
+    JavaFin<Features*> features = (JavaTemps(), javaFresh(Features::getInstance()));;
     
 
-                        if(features->isFeature(GraphicsFeatureFactory::getInstance()->IMAGE_GRAPHICS) && features->isFeature(GraphicsFeatureFactory::getInstance()->IMAGE_TO_ARRAY_GRAPHICS) && !features->isDefault(OpenGLFeatureFactory::getInstance()->OPENGL))
+                        if((JavaTemps(), features->isFeature(JavaTemps().keep(javaHere(JavaTemps().keep(GraphicsFeatureFactory::getInstance()))->IMAGE_GRAPHICS)) && features->isFeature(JavaTemps().keep(javaHere(JavaTemps().keep(GraphicsFeatureFactory::getInstance()))->IMAGE_TO_ARRAY_GRAPHICS)) && !features->isDefault(JavaTemps().keep(javaHere(JavaTemps().keep(OpenGLFeatureFactory::getInstance()))->OPENGL))))
                         
                                     {
                                     
@@ -169,7 +163,7 @@ BaseResourceAnimationInterfaceFactoryInterfaceFactory::init(level);
 
     auto GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory::isLoadingLevel(int32_t level) -> bool{
 
-                        if(level == ResourceLoadingLevelFactory::getInstance()->LOAD_EARLY->getLevel())
+                        if((JavaTemps(), level == javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(ResourceLoadingLevelFactory::getInstance()))->LOAD_EARLY))->getLevel()))
                         
                                     {
                                     
@@ -189,7 +183,7 @@ BaseResourceAnimationInterfaceFactoryInterfaceFactory::init(level);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return BaseResourceAnimationInterfaceFactoryInterfaceFactory::isLoadingLevel(level);;
+                        return JavaTemps().keep(BaseResourceAnimationInterfaceFactoryInterfaceFactory::isLoadingLevel(level));;
 
                         }
                             

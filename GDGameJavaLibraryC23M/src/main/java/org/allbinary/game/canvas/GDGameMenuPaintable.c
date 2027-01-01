@@ -12,34 +12,38 @@
 #endif
 
 
+JAVA_REFS_OF(GDGameMenuPaintable, &GameScrollMenuPaintable_refs, -1);
 
+
+
+static void GDGameMenuPaintable_staticInitBody(void) {
+    GameScrollMenuPaintable_staticInit();
+}
 
 void GDGameMenuPaintable_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.game.canvas.GDGameMenuPaintable", GDGameMenuPaintable_staticInitBody);
 }
 
 void GDGameMenuPaintable_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("GDGameMenuPaintable", "GameScrollMenuPaintable");
+    java_register_class_name("GDGameMenuPaintable", "org.allbinary.game.canvas.GDGameMenuPaintable");
+    registered = true;
 }
 
 
 void GDGameMenuPaintable_init(GDGameMenuPaintable* this, Paintable* paintable) {
     GDGameMenuPaintable_register();
     GDGameMenuPaintable_staticInit();
-        GameScrollMenuPaintable_init(&this->base, MainGameDemoStatePaintable_new(OwnershipPaintable_getInstance(), paintable), OwnershipPaintable_getInstance(), GDGameHelpPaintable_getInstance(), BasicColorFactory_getInstance()->YELLOW);
+        J_S(({ auto jo1 = J_X(J_X(({ MainGameDemoStatePaintable_staticInit(); MainGameDemoStatePaintable_new(J_X(OwnershipPaintable_getInstance()), paintable); }))); auto jo2 = J_X(J_X(OwnershipPaintable_getInstance())); GameScrollMenuPaintable_init(&this->base, jo1, jo2, J_X(GDGameHelpPaintable_getInstance()), J_L(J_X(BasicColorFactory_getInstance())->YELLOW)); }));
 }
 
 GDGameMenuPaintable* GDGameMenuPaintable_new(Paintable* paintable) {
-    GDGameMenuPaintable* this = java_object_alloc(sizeof(GDGameMenuPaintable), "GDGameMenuPaintable");
+    GDGameMenuPaintable* this = JAVA_NEW(GDGameMenuPaintable);
     GDGameMenuPaintable_init(this, paintable);
     return this;
 }

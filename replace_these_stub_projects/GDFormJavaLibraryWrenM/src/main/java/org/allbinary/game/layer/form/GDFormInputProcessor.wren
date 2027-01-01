@@ -31,6 +31,17 @@ class GDFormInputProcessor is JObject {
     __instance_set = true
     __instance = value
   }
+    static gdForm {
+    if (__gdForm_set == null) {
+      __gdForm_set = true
+      __gdForm = GDForm.new()
+    }
+    return __gdForm
+  }
+  static gdForm=(value) {
+    __gdForm_set = true
+    __gdForm = value
+  }
 
   initZeroes_GDFormInputProcessor() {
   }
@@ -65,4 +76,5 @@ class GDFormInputProcessor is JObject {
     }
 }
 
+import "./GDForm" for GDForm
 

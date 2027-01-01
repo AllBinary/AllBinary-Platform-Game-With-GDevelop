@@ -19,13 +19,28 @@ package allbinary
 // jclass GDFormInputProcessor extends Object
 GDFormInputProcessor__sinit: i64 = 0;
 GDFormInputProcessor__sv_instance: i64 = 0;
-GDFormInputProcessor__sget_instance :: proc() -> i64 { GDFormInputProcessor__clinit(); return GDFormInputProcessor__sv_instance; }
-GDFormInputProcessor__sset_instance :: proc(v: i64) -> i64 { GDFormInputProcessor__clinit(); GDFormInputProcessor__sv_instance = v; return v; }
+GDFormInputProcessor__sget_instance :: proc() -> i64 { if GDFormInputProcessor__sinit != 1 { GDFormInputProcessor__clinit(); if jexc != 0 { return 0; } } return jr_hold(GDFormInputProcessor__sv_instance); }
+GDFormInputProcessor__sset_instance :: proc(v: i64) -> i64 { if GDFormInputProcessor__sinit != 1 { GDFormInputProcessor__clinit(); if jexc != 0 { return 0; } } jr_sset(&GDFormInputProcessor__sv_instance, v); return v; }
+GDFormInputProcessor__sv_gdForm: i64 = 0;
+GDFormInputProcessor__sget_gdForm :: proc() -> i64 { if GDFormInputProcessor__sinit != 1 { GDFormInputProcessor__clinit(); if jexc != 0 { return 0; } } return jr_hold(GDFormInputProcessor__sv_gdForm); }
+GDFormInputProcessor__sset_gdForm :: proc(v: i64) -> i64 { if GDFormInputProcessor__sinit != 1 { GDFormInputProcessor__clinit(); if jexc != 0 { return 0; } } jr_sset(&GDFormInputProcessor__sv_gdForm, v); return v; }
+GDFormInputProcessor__sbody :: proc() -> i64 {
+    jfm := jr_enter();
+    jr_sset(&GDFormInputProcessor__sv_instance, GDFormInputProcessor__new_0());
+    jr_tpop(jfm);
+    if jexc != 0 { return 0; }
+    jr_sset(&GDFormInputProcessor__sv_gdForm, GDForm__new_0());
+    jr_tpop(jfm);
+    if jexc != 0 { return 0; }
+    return 0;
+}
 GDFormInputProcessor__clinit :: proc() -> i64 {
-    if GDFormInputProcessor__sinit != 0 { return 0; }
+    if GDFormInputProcessor__sinit != 0 { return jr_classInitAgain(GDFormInputProcessor__sinit, "org.allbinary.game.layer.form.GDFormInputProcessor"); }
     GDFormInputProcessor__sinit = 1;
     Object__clinit();
-    GDFormInputProcessor__sv_instance = GDFormInputProcessor__new_0();
+    if jexc != 0 { GDFormInputProcessor__sinit = 2; return 0; }
+    GDFormInputProcessor__sbody();
+    if jexc != 0 { GDFormInputProcessor__sinit = 2; jr_classInitFailed(); }
     return 0;
 }
 GDFormInputProcessor__initFields :: proc(this: i64) -> i64 {
@@ -37,15 +52,16 @@ GDFormInputProcessor__init_0 :: proc(this: i64) -> i64 {
     return GDFormInputProcessor__initFields(this);
 }
 GDFormInputProcessor__new_0 :: proc() -> i64 {
-    GDFormInputProcessor__clinit();
+    if GDFormInputProcessor__sinit != 1 { GDFormInputProcessor__clinit(); if jexc != 0 { return 0; } }
     this := jnew(jcid_GDFormInputProcessor, jsize_GDFormInputProcessor);
     GDFormInputProcessor__init_0(this);
     if jexc != 0 { return 0; }
     return this;
 }
 GDFormInputProcessor__s_getInstance_0 :: proc() -> i64 {
-    GDFormInputProcessor__clinit();
-        { return GDFormInputProcessor__sget_instance(); }
+    if GDFormInputProcessor__sinit != 1 { GDFormInputProcessor__clinit(); if jexc != 0 { return 0; } }
+    jfm := jr_enter();
+        { return jr_ret(GDFormInputProcessor__sget_instance(), jfm); }
     return 0;
 }
 GDFormInputProcessor__m_append_1 :: proc(this: i64, p_gdFormInput: i64) -> i64 {

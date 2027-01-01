@@ -105,18 +105,31 @@ function GDAnimationBehaviorBase:init(gdObject, animationInterfaceFactoryInterfa
                 initIndexedAnimationInterfaceArray[index + 1] = animationInterfaceFactoryInterfaceArray[index + 1]:getInstance(require("allbinary_java").hash_code(gdObject))
             end)
             if not try_ok then
-                local e = try_error
-                if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+                try_error = JR.throwable(try_error)
+                if JR.catches(try_error, "Exception") then
+                    try_ok = true
+                    local e = try_error
                 local commonStrings = CommonStrings.getInstance()
                 self.logUtil:put(tostring(StringMaker.new():append(tostring(animationInterfaceFactoryInterfaceArray[index + 1])):append(" index: "):appendint(index)), self, commonStrings.CONSTRUCTOR, e)
                 self.logUtil:put(tostring(gdObject), self, commonStrings.CONSTRUCTOR, e)
+                end
             end
+            if not try_ok then error(try_error, 0) end
         end
         return initIndexedAnimationInterfaceArray
 end
 
 
 function GDAnimationBehaviorBase:setAnimationArray(rotationAnimationInterfaceArray)
+end
+
+
+function GDAnimationBehaviorBase:hasFocus()
+        return false
+end
+
+
+function GDAnimationBehaviorBase:setFocus(focused)
 end
 
 

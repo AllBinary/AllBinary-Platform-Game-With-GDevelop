@@ -44,7 +44,7 @@
             (JR/fset this :tags (JR/invoke l_jsonObject :jm_getString_1 (JR/fget @l_gdProjectStrings :TAGS))))
             (do
             (JR/fset this :tags (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))))
-        (vreset! l_variableJSONArray (JR/invoke l_jsonObject :jm_getJSONArray_1 (JR/fget @l_gdProjectStrings :VARIABLES)))
+        (vreset! l_variableJSONArray (if (JR/invoke l_jsonObject :jm_has_1 (JR/fget @l_gdProjectStrings :VARIABLES)) (JR/invoke l_jsonObject :jm_getJSONArray_1 (JR/fget @l_gdProjectStrings :VARIABLES)) (JSONArray/jnew_0)))
         (vreset! l_size (JR/invoke @l_variableJSONArray :jm_length_0))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
@@ -56,7 +56,7 @@
             (do (vreset! l_index 0)
                 (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
                 (JR/invoke (JR/fget this :effectsList) :jm_add_1 (GDEffect/jnew_1 (JR/invoke @l_effectsJSONArray :jm_getJSONObject_1 @l_index)))))))
-        (vreset! l_behaviorsJSONArray (JR/invoke l_jsonObject :jm_getJSONArray_1 (JR/fget @l_gdProjectStrings :BEHAVIORS)))
+        (vreset! l_behaviorsJSONArray (if (JR/invoke l_jsonObject :jm_has_1 (JR/fget @l_gdProjectStrings :BEHAVIORS)) (JR/invoke l_jsonObject :jm_getJSONArray_1 (JR/fget @l_gdProjectStrings :BEHAVIORS)) (JSONArray/jnew_0)))
         (vreset! l_size (JR/invoke @l_behaviorsJSONArray :jm_length_0))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))

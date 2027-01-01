@@ -44,9 +44,7 @@ import { JSONObject } from '../../../../../../org/json/JSONObject.js';
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        import { Number } from './Number.js';
-//sameFolderImports - not GWT import - same folder const Number
-
+        
 export class GDContent
             extends Object
          {
@@ -93,16 +91,16 @@ this.layerIndex= jsonObject!.getInt(projectStrings!.LAYER_INDEX);
                         if(jsonObject!.has(projectStrings!.LEVEL_INDEX))
                         
                                     {
-                                    jsonObject!.getInt(projectStrings!.LEVEL_INDEX);
+                                    levelIndex= jsonObject!.getInt(projectStrings!.LEVEL_INDEX);
     
 
                                     }
                                 
 this.levelIndex= levelIndex;
     
-this.animationSpeedScale= jsonObject!.getNumber(projectStrings!.ANIMATION_SPEED_SCALE);
+this.animationSpeedScale= (jsonObject!.getDouble(projectStrings!.ANIMATION_SPEED_SCALE));
     
-this.animationFps= jsonObject!.getNumber(projectStrings!.ANIMATION_FPS);
+this.animationFps= (jsonObject!.getDouble(projectStrings!.ANIMATION_FPS));
     
 }
 

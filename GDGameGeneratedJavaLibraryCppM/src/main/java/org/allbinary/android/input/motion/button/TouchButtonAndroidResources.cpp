@@ -57,8 +57,18 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-TouchButtonAndroidResources::TouchButtonAndroidResources() {
+TouchButtonAndroidResources::TouchButtonAndroidResources() : TouchButtonAndroidResources(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
+        
+auto TouchButtonAndroidResources::javaConstruct() -> void {
+        (JavaTemps(), JavaSuper<Init>{this});
+        }
+        
+TouchButtonAndroidResources::TouchButtonAndroidResources(JavaBlank javaBlank) : Init(javaBlank) {
+            (void) javaBlank;
+        }
+
         
     auto TouchButtonAndroidResources::init() -> void{
 }

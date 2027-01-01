@@ -39,11 +39,14 @@ struct GDMotionGestureEventListener {
     BaseMotionGestureEventListener BaseMotionGestureEventListener_interface;
     bool initialized;
 };
+extern const JavaRefs GDMotionGestureEventListener_refs;
 
 extern GDMotionGestureEventListener* GDMotionGestureEventListener_NULL_GD_MOTION_GESTURE_EVENT_LISTENER;
 
 GDMotionGestureEventListener* GDMotionGestureEventListener_new(void);
 void GDMotionGestureEventListener_init(GDMotionGestureEventListener* this);
+#define GDMotionGestureEventListener_new0 GDMotionGestureEventListener_new
+#define GDMotionGestureEventListener_init0 GDMotionGestureEventListener_init
 
 void GDMotionGestureEventListener_onEvent(GDMotionGestureEventListener* this, AllBinaryEventObject* eventObject);
 

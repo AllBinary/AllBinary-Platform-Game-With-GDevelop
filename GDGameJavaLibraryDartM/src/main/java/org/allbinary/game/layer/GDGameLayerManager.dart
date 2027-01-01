@@ -66,7 +66,7 @@ class GDGameLayerManager extends AllBinaryGameLayerManager implements Geographic
     @override
     void setGeographicMapInterface(covariant List<BasicGeographicMap?> geographicMapInterfaceArray) {
         final CommonStrings commonStrings = CommonStrings.getInstance();
-        this.logUtil.putF(commonStrings.START + jstr(this), this, commonStrings.PROCESS);
+        this.logUtil.putF(jfieldstr(() => commonStrings.START) + jstr(this), this, commonStrings.PROCESS);
         this.geographicMapInterfaceArray = geographicMapInterfaceArray;
         this.geographicMapCellTypeArray_jfield = List<GeographicMapCellType?>.filled(this.geographicMapInterfaceArray.length, null);
         final GeographicMapEventHandler geographicMapEventHandler = GeographicMapEventHandler.getInstance();

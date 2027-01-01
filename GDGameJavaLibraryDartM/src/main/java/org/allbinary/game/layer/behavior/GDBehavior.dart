@@ -23,7 +23,7 @@ import 'package:allbinary/org/allbinary/util/BasicArrayList.dart';
 class GDBehavior {
     
 
-    bool process(dynamic gameLayerList, int index, Graphics graphics) {
+    bool process([dynamic gameLayerList = jnone, dynamic index = jnone, dynamic graphics = jnone]) {
         return false;
     }
 }

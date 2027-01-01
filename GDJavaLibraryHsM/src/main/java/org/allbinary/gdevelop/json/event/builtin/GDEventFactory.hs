@@ -1,4 +1,4 @@
-{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules #-}
+{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules, BangPatterns #-}
 {-# LANGUAGE TypeOperators, FlexibleInstances, FlexibleContexts, DataKinds, TypeApplications, MultiParamTypeClasses, UndecidableInstances #-}
 {-# OPTIONS_GHC -fno-cse -fno-full-laziness #-}
 -- 
@@ -108,6 +108,8 @@ create_impl this jsonObject = do
         gdProjectStrings <- (GDProjectStrings.getInstance)
         eventTypeFactory <- (GDEventTypeFactory.getInstance)
         type_ <- newIORef =<< (JSONObject.getString jsonObject (jget (gdProjectStrings).tYPE))
+        when ("BuiltinCommonInstructions::JsCode" == (jget type_)) $ do
+            javaReturn =<< (GDEvent.new_2 (jget type_) jsonObject)
         assignedValue <- (GDEventTypeFactory.get eventTypeFactory (jget type_))
         jset type_ (assignedValue)
         readIORef type_ >>= \javaGuardValue_ -> if (javaGuardValue_ == (jget (eventTypeFactory).cOMMENT)) then do

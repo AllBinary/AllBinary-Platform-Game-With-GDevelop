@@ -23,26 +23,44 @@ func jinit_GDContent_1(jsonObject):
     super.jinit_JObject_0()
     self.jfields_GDContent()
     var projectStrings = GDProjectStrings.getInstance_0()
-    if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.tilemapJsonFile = jsonObject.getString_1(projectStrings.TILEMAP_JSON_FILE)
-    if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.tilesetJsonFile = jsonObject.getString_1(projectStrings.TILESET_JSON_FILE)
-    if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.tilemapAtlasImage = jsonObject.getString_1(projectStrings.TILEMAP_ATLAS_IMAGE)
-    if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.displayMode = jsonObject.getString_1(projectStrings.DISPLAY_MODE)
-    if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.layerIndex = jsonObject.getInt_1(projectStrings.LAYER_INDEX)
-    if JThrowable.any_pending and JThrowable.pending != null: return self
+    if jexc_pending[0] and JThrowable.pending != null: return self
+    var jcN85586 = jsonObject.getString_1(projectStrings.TILEMAP_JSON_FILE)
+    if jexc_pending[0] and JThrowable.pending != null: return self
+    self.tilemapJsonFile = jcN85586
+    if jexc_pending[0] and JThrowable.pending != null: return self
+    var jcN85641 = jsonObject.getString_1(projectStrings.TILESET_JSON_FILE)
+    if jexc_pending[0] and JThrowable.pending != null: return self
+    self.tilesetJsonFile = jcN85641
+    if jexc_pending[0] and JThrowable.pending != null: return self
+    var jcN85696 = jsonObject.getString_1(projectStrings.TILEMAP_ATLAS_IMAGE)
+    if jexc_pending[0] and JThrowable.pending != null: return self
+    self.tilemapAtlasImage = jcN85696
+    if jexc_pending[0] and JThrowable.pending != null: return self
+    var jcN85751 = jsonObject.getString_1(projectStrings.DISPLAY_MODE)
+    if jexc_pending[0] and JThrowable.pending != null: return self
+    self.displayMode = jcN85751
+    if jexc_pending[0] and JThrowable.pending != null: return self
+    var jcN85806 = jsonObject.getInt_1(projectStrings.LAYER_INDEX)
+    if jexc_pending[0] and JThrowable.pending != null: return self
+    self.layerIndex = jcN85806
+    if jexc_pending[0] and JThrowable.pending != null: return self
     var levelIndex = 0
     if jsonObject.has_1(projectStrings.LEVEL_INDEX):
-        jsonObject.getInt_1(projectStrings.LEVEL_INDEX)
-        if JThrowable.any_pending and JThrowable.pending != null: return self
-    if JThrowable.any_pending and JThrowable.pending != null: return self
+        levelIndex = jsonObject.getInt_1(projectStrings.LEVEL_INDEX)
+        if jexc_pending[0] and JThrowable.pending != null: return self
+    if jexc_pending[0] and JThrowable.pending != null: return self
     self.levelIndex = levelIndex
-    self.animationSpeedScale = jsonObject.getNumber_1(projectStrings.ANIMATION_SPEED_SCALE)
-    if JThrowable.any_pending and JThrowable.pending != null: return self
-    self.animationFps = jsonObject.getNumber_1(projectStrings.ANIMATION_FPS)
-    if JThrowable.any_pending and JThrowable.pending != null: return self
+    var jcN86031 = jsonObject.getDouble_1(projectStrings.ANIMATION_SPEED_SCALE)
+    if jexc_pending[0] and JThrowable.pending != null: return self
+    var jcN86014 = Double.valueOf_1(jcN86031)
+    if jexc_pending[0] and JThrowable.pending != null: return self
+    self.animationSpeedScale = jcN86014
+    if jexc_pending[0] and JThrowable.pending != null: return self
+    var jcN86105 = jsonObject.getDouble_1(projectStrings.ANIMATION_FPS)
+    if jexc_pending[0] and JThrowable.pending != null: return self
+    var jcN86088 = Double.valueOf_1(jcN86105)
+    if jexc_pending[0] and JThrowable.pending != null: return self
+    self.animationFps = jcN86088
+    if jexc_pending[0] and JThrowable.pending != null: return self
     return self
 

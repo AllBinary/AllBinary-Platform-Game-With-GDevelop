@@ -230,7 +230,7 @@ f_GDExtensionExpression__m_processExtensionParams_4__pAAAA__xAnyA_intA_longA_flo
     call f_GDExtensionExpression__uget_registry ; jsig I>I
     add rsp, 8
     push rax
-    call f_Frame__new_3 ; jsig III>I
+    call f_GDExtensionExpression_Frame__new_3 ; jsig III>I
     add rsp, 24
     mov [rbp-48], rax
     push qword [rbp-48]
@@ -741,7 +741,7 @@ f_GDExtensionExpression__m_processExtensionParams_4__pAAAA__xAnyA_intA_longA_flo
 .L48:
     push qword [rbp+48]
     push qword [rbp-48]
-    call f_jm_evaluate_1__hO__xFrame ; jsig II>I
+    call f_jm_evaluate_1__hO__xGDExtensionExpression_Frame ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -1176,7 +1176,7 @@ f_GDExtensionExpression__m_processBehavior_6__pOAAIAA__xGDSceneGlobals_StringA_S
     call f_GDExtensionExpression__uget_registry ; jsig I>I
     add rsp, 8
     push rax
-    call f_Frame__new_3 ; jsig III>I
+    call f_GDExtensionExpression_Frame__new_3 ; jsig III>I
     add rsp, 24
     mov [rbp-64], rax
     push qword [rbp-64]
@@ -2581,7 +2581,7 @@ f_GDExtensionExpression__m_numericParameter_1__pI: ; jsig II>I
     pop rbp
     ret
 ; jstr 4f020b1337ad658a4708 23 77 105 115 115 105 110 103 32 101 120 112 114 101 115 115 105 111 110 32 98 111 100 121
-f_GDExtensionExpression__m_evaluate_1__pO__xFrame: ; jsig II>I
+f_GDExtensionExpression__m_evaluate_1__pO__xGDExtensionExpression_Frame: ; jsig II>I
     push rbp
     mov rbp, rsp
     sub rsp, 16
@@ -2648,20 +2648,20 @@ f_GDExtensionExpression__m_getReturnValue_0: ; jsig I>I
     pop rbp
     ret
 
-; jclass Frame extends GDInstructionOperands
-; jfield Frame groups factories iterationCount result returned hasReturn receiverDeleted registry extension behaviorType opacity outlineOpacity outlineWidth fillColor outlineColor
-; jreflect Frame groups:18:HashMap factories:18:HashMap iterationCount:2:int result:2:double returned:2:Any hasReturn:2:boolean receiverDeleted:2:boolean registry:18:Any extension:1:String behaviorType:1:String opacity:2:int outlineOpacity:2:int outlineWidth:2:int fillColor:2:String outlineColor:2:String
-; jprim Frame iterationCount result hasReturn receiverDeleted opacity outlineOpacity outlineWidth
-; jfref Frame groups:HashMap factories:HashMap returned:Any registry:Any extension:String behaviorType:String fillColor:String outlineColor:String
-; jouter Frame GDExtensionExpression
+; jclass GDExtensionExpression_Frame extends GDInstructionOperands
+; jfield GDExtensionExpression_Frame groups factories iterationCount result returned hasReturn receiverDeleted registry extension behaviorType opacity outlineOpacity outlineWidth fillColor outlineColor
+; jreflect GDExtensionExpression_Frame groups:18:HashMap factories:18:HashMap iterationCount:2:int result:2:double returned:2:Any hasReturn:2:boolean receiverDeleted:2:boolean registry:18:Any extension:1:String behaviorType:1:String opacity:2:int outlineOpacity:2:int outlineWidth:2:int fillColor:2:String outlineColor:2:String
+; jprim GDExtensionExpression_Frame iterationCount result hasReturn receiverDeleted opacity outlineOpacity outlineWidth
+; jfref GDExtensionExpression_Frame groups:HashMap factories:HashMap returned:Any registry:Any extension:String behaviorType:String fillColor:String outlineColor:String
+; jouter GDExtensionExpression_Frame GDExtensionExpression
 section .data
-g_Frame__sinit: dq 0
+g_GDExtensionExpression_Frame__sinit: dq 0
 section .text
-f_Frame__clinit: ; jsig >I
+f_GDExtensionExpression_Frame__clinit: ; jsig >I
     push rbp
     mov rbp, rsp
     sub rsp, 8
-    cmp qword [g_Frame__sinit], 0
+    cmp qword [g_GDExtensionExpression_Frame__sinit], 0
     jne .L1
     cmp qword [g_jexc], 0
     je .L0
@@ -2669,7 +2669,7 @@ f_Frame__clinit: ; jsig >I
     xor eax, eax
     jmp .ret
 .L0:
-    mov qword [g_Frame__sinit], 1
+    mov qword [g_GDExtensionExpression_Frame__sinit], 1
     cmp qword [g_jexc], 0
     je .L2
     xor eax, eax
@@ -2702,7 +2702,7 @@ f_Frame__clinit: ; jsig >I
 ; jstr d41d8cd98f00b204e980 0
 ; jstr d55c049a98d64724743e 11 50 53 53 59 50 53 53 59 50 53 53
 ; jstr cc3579290c3c732db5e5 5 48 59 48 59 48
-f_Frame__initFields: ; jsig I>I
+f_GDExtensionExpression_Frame__initFields: ; jsig I>I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -2716,7 +2716,7 @@ f_Frame__initFields: ; jsig I>I
     push qword [rbp+16]
     call f_HashMap__new_0 ; jsig >I
     push rax
-    call f_Frame__uset_groups ; jsig II>I
+    call f_GDExtensionExpression_Frame__uset_groups ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -2732,7 +2732,7 @@ f_Frame__initFields: ; jsig I>I
     push qword [rbp+16]
     call f_HashMap__new_0 ; jsig >I
     push rax
-    call f_Frame__uset_factories ; jsig II>I
+    call f_GDExtensionExpression_Frame__uset_factories ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -2750,7 +2750,7 @@ f_Frame__initFields: ; jsig I>I
     call f_Integer__s_valueOf_1 ; jsig I>I
     add rsp, 8
     push rax
-    call f_Frame__uset_returned ; jsig II>I
+    call f_GDExtensionExpression_Frame__uset_returned ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -2767,7 +2767,7 @@ f_Frame__initFields: ; jsig I>I
     lea rax, [jlso_d41d8cd98f00b204e980]
     shr rax, 3
     push rax
-    call f_Frame__uset_extension ; jsig II>I
+    call f_GDExtensionExpression_Frame__uset_extension ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -2784,7 +2784,7 @@ f_Frame__initFields: ; jsig I>I
     lea rax, [jlso_d41d8cd98f00b204e980]
     shr rax, 3
     push rax
-    call f_Frame__uset_behaviorType ; jsig II>I
+    call f_GDExtensionExpression_Frame__uset_behaviorType ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -2799,7 +2799,7 @@ f_Frame__initFields: ; jsig I>I
 .L5:
     push qword [rbp+16]
     push 255
-    call f_Frame__uset_opacity ; jsig II>I
+    call f_GDExtensionExpression_Frame__uset_opacity ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -2814,7 +2814,7 @@ f_Frame__initFields: ; jsig I>I
 .L6:
     push qword [rbp+16]
     push 255
-    call f_Frame__uset_outlineOpacity ; jsig II>I
+    call f_GDExtensionExpression_Frame__uset_outlineOpacity ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -2831,7 +2831,7 @@ f_Frame__initFields: ; jsig I>I
     lea rax, [jlso_d55c049a98d64724743e]
     shr rax, 3
     push rax
-    call f_Frame__uset_fillColor ; jsig II>I
+    call f_GDExtensionExpression_Frame__uset_fillColor ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -2848,7 +2848,7 @@ f_Frame__initFields: ; jsig I>I
     lea rax, [jlso_cc3579290c3c732db5e5]
     shr rax, 3
     push rax
-    call f_Frame__uset_outlineColor ; jsig II>I
+    call f_GDExtensionExpression_Frame__uset_outlineColor ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -2872,7 +2872,7 @@ f_Frame__initFields: ; jsig I>I
     pop rbp
     ret
 ; jstr 36ada16c5332f4a324db 29 69 120 116 101 110 115 105 111 110 32 108 111 111 112 32 100 105 100 32 110 111 116 32 102 105 110 105 115 104
-f_Frame__m_canContinue_0: ; jsig I>I
+f_GDExtensionExpression_Frame__m_canContinue_0: ; jsig I>I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -2886,12 +2886,12 @@ f_Frame__m_canContinue_0: ; jsig I>I
     push qword [rbp-8]
     push qword [rbp+16]
     push qword [rbp+16]
-    call f_Frame__uget_iterationCount ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_iterationCount ; jsig I>I
     add rsp, 8
     add rax, 1
     movsxd rax, eax
     push rax
-    call f_Frame__uset_iterationCount ; jsig II>I
+    call f_GDExtensionExpression_Frame__uset_iterationCount ; jsig II>I
     add rsp, 16
     cmp rax, 1000000
     setg al
@@ -2931,7 +2931,7 @@ f_Frame__m_canContinue_0: ; jsig I>I
     mov rsp, rbp
     pop rbp
     ret
-f_Frame__m_repetitions_1__pS: ; jsig II>I
+f_GDExtensionExpression_Frame__m_repetitions_1__pS: ; jsig II>I
     push rbp
     mov rbp, rsp
     sub rsp, 16
@@ -2966,7 +2966,7 @@ f_Frame__m_repetitions_1__pS: ; jsig II>I
     pop rbp
     ret
 ; jstr 0fa27bfddda7840c8d4c 20 71 101 116 65 114 103 117 109 101 110 116 65 115 83 116 114 105 110 103 40
-f_Frame__m_indexedPath_1__pS: ; jsig II>I
+f_GDExtensionExpression_Frame__m_indexedPath_1__pS: ; jsig II>I
     push rbp
     mov rbp, rsp
     sub rsp, 72
@@ -3156,7 +3156,7 @@ f_Frame__m_indexedPath_1__pS: ; jsig II>I
 .L14:
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-72]
@@ -3183,7 +3183,7 @@ f_Frame__m_indexedPath_1__pS: ; jsig II>I
     add rsp, 16
     push rax
     push qword [rbp+24]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-72]
@@ -3327,7 +3327,7 @@ f_Frame__m_indexedPath_1__pS: ; jsig II>I
     mov rsp, rbp
     pop rbp
     ret
-f_Frame__init_3: ; jsig IIII>I
+f_GDExtensionExpression_Frame__init_3: ; jsig IIII>I
     push rbp
     mov rbp, rsp
     sub rsp, 32
@@ -3361,7 +3361,7 @@ f_Frame__init_3: ; jsig IIII>I
     jmp .ret
 .L1:
     push qword [rbp+40]
-    call f_Frame__initFields ; jsig I>I
+    call f_GDExtensionExpression_Frame__initFields ; jsig I>I
     add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -3376,7 +3376,7 @@ f_Frame__init_3: ; jsig IIII>I
 .L2:
     push qword [rbp+40]
     push qword [rbp-32]
-    call f_Frame__uset_registry ; jsig II>I
+    call f_GDExtensionExpression_Frame__uset_registry ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     push 0
@@ -3388,11 +3388,11 @@ f_Frame__init_3: ; jsig IIII>I
     mov rsp, rbp
     pop rbp
     ret
-f_Frame__new_3: ; jsig III>I
+f_GDExtensionExpression_Frame__new_3: ; jsig III>I
     push rbp
     mov rbp, rsp
     sub rsp, 16
-    call f_Frame__clinit ; jsig >I
+    call f_GDExtensionExpression_Frame__clinit ; jsig >I
     cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
@@ -3400,8 +3400,8 @@ f_Frame__new_3: ; jsig III>I
 .L0:
     call f_jr_enter ; jsig >I
     mov [rbp-8], rax
-    push jcid_Frame
-    push jsize_Frame
+    push jcid_GDExtensionExpression_Frame
+    push jsize_GDExtensionExpression_Frame
     call f_jnew ; jsig II>I
     add rsp, 16
     mov [rbp-16], rax
@@ -3409,7 +3409,7 @@ f_Frame__new_3: ; jsig III>I
     push qword [rbp+32]
     push qword [rbp+24]
     push qword [rbp+16]
-    call f_Frame__init_3 ; jsig IIII>I
+    call f_GDExtensionExpression_Frame__init_3 ; jsig IIII>I
     add rsp, 32
     cmp qword [g_jexc], 0
     je .L1
@@ -3429,7 +3429,7 @@ f_Frame__new_3: ; jsig III>I
     mov rsp, rbp
     pop rbp
     ret
-f_Frame__m_bind_2__pSO__xString_Any: ; jsig III>I
+f_GDExtensionExpression_Frame__m_bind_2__pSO__xString_Any: ; jsig III>I
     push rbp
     mov rbp, rsp
     sub rsp, 96
@@ -3498,7 +3498,7 @@ f_Frame__m_bind_2__pSO__xString_Any: ; jsig III>I
     jmp .ret
 .L3:
     push qword [rbp+32]
-    call f_Frame__uget_factories ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_factories ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-16]
@@ -3770,7 +3770,7 @@ f_Frame__m_bind_2__pSO__xString_Any: ; jsig III>I
     jmp .L27
 .L25:
     push qword [rbp+32]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-16]
@@ -3797,7 +3797,7 @@ f_Frame__m_bind_2__pSO__xString_Any: ; jsig III>I
 .L24:
 .L14:
     push qword [rbp+32]
-    call f_Frame__uget_groups ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_groups ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-16]
@@ -3869,7 +3869,7 @@ f_Frame__m_bind_2__pSO__xString_Any: ; jsig III>I
     pop rbp
     ret
 ; jstr 7658faf3af9884c412c5 19 78 111 32 111 98 106 101 99 116 32 97 114 103 117 109 101 110 116 32
-f_Frame__m_layers_1__pS: ; jsig II>I
+f_GDExtensionExpression_Frame__m_layers_1__pS: ; jsig II>I
     push rbp
     mov rbp, rsp
     sub rsp, 24
@@ -3888,7 +3888,7 @@ f_Frame__m_layers_1__pS: ; jsig II>I
     mov [rbp-24], rax
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_Frame__uget_groups ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_groups ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-16]
@@ -3938,7 +3938,7 @@ f_Frame__m_layers_1__pS: ; jsig II>I
 .L3:
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_Frame__uget_groups ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_groups ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-16]
@@ -3953,7 +3953,7 @@ f_Frame__m_layers_1__pS: ; jsig II>I
     mov rsp, rbp
     pop rbp
     ret
-f_Frame__m_snapshot_1__pS: ; jsig II>I
+f_GDExtensionExpression_Frame__m_snapshot_1__pS: ; jsig II>I
     push rbp
     mov rbp, rsp
     sub rsp, 24
@@ -3987,7 +3987,7 @@ f_Frame__m_snapshot_1__pS: ; jsig II>I
     mov rsp, rbp
     pop rbp
     ret
-f_Frame__m_select_2__pSO__xString_GDGameLayer: ; jsig III>I
+f_GDExtensionExpression_Frame__m_select_2__pSO__xString_GDGameLayer: ; jsig III>I
     push rbp
     mov rbp, rsp
     sub rsp, 40
@@ -4011,7 +4011,7 @@ f_Frame__m_select_2__pSO__xString_GDGameLayer: ; jsig III>I
     add rsp, 8
     mov [rbp-40], rax
     push qword [rbp+32]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-16]
@@ -4039,7 +4039,7 @@ f_Frame__m_select_2__pSO__xString_GDGameLayer: ; jsig III>I
     mov rsp, rbp
     pop rbp
     ret
-f_Frame__m_collect_2__pSO__xString_ArrayList: ; jsig III>I
+f_GDExtensionExpression_Frame__m_collect_2__pSO__xString_ArrayList: ; jsig III>I
     push rbp
     mov rbp, rsp
     sub rsp, 32
@@ -4060,7 +4060,7 @@ f_Frame__m_collect_2__pSO__xString_ArrayList: ; jsig III>I
     mov [rbp-32], rax
     push qword [rbp-8]
     push qword [rbp+32]
-    call f_Frame__uget_groups ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_groups ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-16]
@@ -4087,7 +4087,7 @@ f_Frame__m_collect_2__pSO__xString_ArrayList: ; jsig III>I
 .L2:
     push qword [rbp-8]
     push qword [rbp+32]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-16]
@@ -4107,7 +4107,7 @@ f_Frame__m_collect_2__pSO__xString_ArrayList: ; jsig III>I
     jz .L3
     push qword [rbp-32]
     push qword [rbp+32]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-16]
@@ -4180,7 +4180,7 @@ f_Frame__m_collect_2__pSO__xString_ArrayList: ; jsig III>I
     mov rsp, rbp
     pop rbp
     ret
-f_Frame__m_countInstances_2__pSZ: ; jsig III>I
+f_GDExtensionExpression_Frame__m_countInstances_2__pSZ: ; jsig III>I
     push rbp
     mov rbp, rsp
     sub rsp, 32
@@ -4201,7 +4201,7 @@ f_Frame__m_countInstances_2__pSZ: ; jsig III>I
     mov [rbp-32], rax
     push qword [rbp-8]
     push qword [rbp+32]
-    call f_Frame__uget_groups ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_groups ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-16]
@@ -4214,7 +4214,7 @@ f_Frame__m_countInstances_2__pSZ: ; jsig III>I
     jz .L1
     push qword [rbp-8]
     push qword [rbp+32]
-    call f_Frame__uget_groups ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_groups ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-16]
@@ -4253,7 +4253,7 @@ f_Frame__m_countInstances_2__pSZ: ; jsig III>I
     mov rsp, rbp
     pop rbp
     ret
-f_Frame__m_childKeys_1__pS: ; jsig II>I
+f_GDExtensionExpression_Frame__m_childKeys_1__pS: ; jsig II>I
     push rbp
     mov rbp, rsp
     sub rsp, 72
@@ -4283,11 +4283,11 @@ f_Frame__m_childKeys_1__pS: ; jsig II>I
     jmp .ret
 .L1:
     push qword [rbp+24]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+24]
-    call f_Frame__uget_scene ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_scene ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-16]
@@ -4519,7 +4519,7 @@ f_Frame__m_childKeys_1__pS: ; jsig II>I
     mov rsp, rbp
     pop rbp
     ret
-f_Frame__m_bindChild_4__pSSSS: ; jsig IIIII>I
+f_GDExtensionExpression_Frame__m_bindChild_4__pSSSS: ; jsig IIIII>I
     push rbp
     mov rbp, rsp
     sub rsp, 56
@@ -4539,11 +4539,11 @@ f_Frame__m_bindChild_4__pSSSS: ; jsig IIIII>I
     mov rax, [rbp+16]
     mov [rbp-40], rax
     push qword [rbp+48]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+48]
-    call f_Frame__uget_scene ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_scene ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-16]
@@ -4618,7 +4618,7 @@ f_Frame__m_bindChild_4__pSSSS: ; jsig IIIII>I
     test rax, rax
     jz .L5
     push qword [rbp+48]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-32]
@@ -4660,7 +4660,7 @@ f_Frame__m_bindChild_4__pSSSS: ; jsig IIIII>I
     test rax, rax
     jz .L9
     push qword [rbp+48]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-40]
@@ -4713,7 +4713,7 @@ f_Frame__m_bindChild_4__pSSSS: ; jsig IIIII>I
 ; jstr 7440326951b1f4384940 19 77 97 116 99 104 65 110 105 109 97 116 105 111 110 70 114 97 109 101
 ; jstr d95ab059af8cdaec7987 19 77 97 116 99 104 72 111 114 105 122 111 110 116 97 108 70 108 105 112
 ; jstr 70d533d71d0f0a2eb545 17 77 97 116 99 104 86 101 114 116 105 99 97 108 70 108 105 112
-f_Frame__m_animateClones_0: ; jsig I>I
+f_GDExtensionExpression_Frame__m_animateClones_0: ; jsig I>I
     push rbp
     mov rbp, rsp
     sub rsp, 32
@@ -4771,7 +4771,7 @@ f_Frame__m_animateClones_0: ; jsig I>I
 .L4:
 .L3:
     push qword [rbp+16]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     call f_jgetf_shadows__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig I>I
@@ -4819,7 +4819,7 @@ f_Frame__m_animateClones_0: ; jsig I>I
     jmp .ret
 .L7:
     push qword [rbp+16]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     call f_jgetf_shadows__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig I>I
@@ -4843,11 +4843,11 @@ f_Frame__m_animateClones_0: ; jsig I>I
 .L6:
     push qword [rbp-24]
     push qword [rbp+16]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+16]
-    call f_Frame__uget_factories ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_factories ; jsig I>I
     add rsp, 8
     push rax
     lea rax, [jlso_72479f2fea2a21bf4ede]
@@ -5009,7 +5009,7 @@ f_Frame__m_animateClones_0: ; jsig I>I
 ; jstr 7e11fe270e6fb2b3459a 7 79 102 102 115 101 116 88
 ; jstr 728dd7e8f146ed5a4799 7 79 102 102 115 101 116 89
 ; jstr cf09b780270de81b3335 6 79 98 106 101 99 116
-f_Frame__m_snapPointyGrid_0: ; jsig I>I
+f_GDExtensionExpression_Frame__m_snapPointyGrid_0: ; jsig I>I
     push rbp
     mov rbp, rsp
     sub rsp, 176
@@ -5562,7 +5562,7 @@ f_Frame__m_snapPointyGrid_0: ; jsig I>I
 ; jstr 885bf69dc0168f362443 1 47
 ; jstr 592c302e6d5e0a590462 4 78 97 109 101
 ; jstr d777d2a256f01cf5f6a2 9 70 114 101 113 117 101 110 99 121
-f_Frame__m_setNoiseFrequency_0: ; jsig I>I
+f_GDExtensionExpression_Frame__m_setNoiseFrequency_0: ; jsig I>I
     push rbp
     mov rbp, rsp
     sub rsp, 24
@@ -5574,7 +5574,7 @@ f_Frame__m_setNoiseFrequency_0: ; jsig I>I
     call f_jr_enter ; jsig >I
     mov [rbp-8], rax
     push qword [rbp+16]
-    call f_Frame__uget_extension ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_extension ; jsig I>I
     add rsp, 8
     push rax
     lea rax, [jlso_885bf69dc0168f362443]
@@ -5584,7 +5584,7 @@ f_Frame__m_setNoiseFrequency_0: ; jsig I>I
     add rsp, 16
     push rax
     push qword [rbp+16]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     lea rax, [jlso_592c302e6d5e0a590462]
@@ -5615,7 +5615,7 @@ f_Frame__m_setNoiseFrequency_0: ; jsig I>I
     jmp .ret
 .L1:
     push qword [rbp+16]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     call f_jgetf_noiseFrequencies__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig I>I
@@ -5623,7 +5623,7 @@ f_Frame__m_setNoiseFrequency_0: ; jsig I>I
     push rax
     push qword [rbp-16]
     push qword [rbp+16]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     lea rax, [jlso_d777d2a256f01cf5f6a2]
@@ -5666,7 +5666,7 @@ f_Frame__m_setNoiseFrequency_0: ; jsig I>I
     ret
 ; jstr 885bf69dc0168f362443 1 47
 ; jstr 592c302e6d5e0a590462 4 78 97 109 101
-f_Frame__m_readNoiseFrequency_0: ; jsig I>I
+f_GDExtensionExpression_Frame__m_readNoiseFrequency_0: ; jsig I>I
     push rbp
     mov rbp, rsp
     sub rsp, 24
@@ -5678,7 +5678,7 @@ f_Frame__m_readNoiseFrequency_0: ; jsig I>I
     call f_jr_enter ; jsig >I
     mov [rbp-8], rax
     push qword [rbp+16]
-    call f_Frame__uget_extension ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_extension ; jsig I>I
     add rsp, 8
     push rax
     lea rax, [jlso_885bf69dc0168f362443]
@@ -5688,7 +5688,7 @@ f_Frame__m_readNoiseFrequency_0: ; jsig I>I
     add rsp, 16
     push rax
     push qword [rbp+16]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     lea rax, [jlso_592c302e6d5e0a590462]
@@ -5720,7 +5720,7 @@ f_Frame__m_readNoiseFrequency_0: ; jsig I>I
 .L1:
     push qword [rbp+16]
     push qword [rbp+16]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     call f_jgetf_noiseFrequencies__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig I>I
@@ -5738,7 +5738,7 @@ f_Frame__m_readNoiseFrequency_0: ; jsig I>I
     call f_jr_unbox ; jsig I>I
     add rsp, 8
     push rax
-    call f_Frame__uset_result ; jsig II>I
+    call f_GDExtensionExpression_Frame__uset_result ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -5761,7 +5761,7 @@ f_Frame__m_readNoiseFrequency_0: ; jsig I>I
     mov rsp, rbp
     pop rbp
     ret
-f_Frame__m_assign_3__pSSS: ; jsig IIII>I
+f_GDExtensionExpression_Frame__m_assign_3__pSSS: ; jsig IIII>I
     push rbp
     mov rbp, rsp
     sub rsp, 40
@@ -5784,7 +5784,7 @@ f_Frame__m_assign_3__pSSS: ; jsig IIII>I
     mov [rbp-40], rax
     push qword [rbp+40]
     push qword [rbp+40]
-    call f_Frame__uget_scene ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_scene ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
@@ -5823,7 +5823,7 @@ f_Frame__m_assign_3__pSSS: ; jsig IIII>I
 ; jstr 198059bc3f390a853002 1 42
 ; jstr 885bf69dc0168f362443 1 47
 ; jstr 5b982e58c5578613458b 11 65 115 115 105 103 110 109 101 110 116 32
-f_Frame__m_assign_4__pOSSS__xAny_String_String_String: ; jsig IIIII>I
+f_GDExtensionExpression_Frame__m_assign_4__pOSSS__xAny_String_String_String: ; jsig IIIII>I
     push rbp
     mov rbp, rsp
     sub rsp, 80
@@ -5875,7 +5875,7 @@ f_Frame__m_assign_4__pOSSS__xAny_String_String_String: ; jsig IIIII>I
     test rax, rax
     jz .L2
     push qword [rbp+48]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-16]
@@ -5914,7 +5914,7 @@ f_Frame__m_assign_4__pOSSS__xAny_String_String_String: ; jsig IIIII>I
 .L5:
 .L4:
     push qword [rbp+48]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-16]
@@ -5924,7 +5924,7 @@ f_Frame__m_assign_4__pOSSS__xAny_String_String_String: ; jsig IIIII>I
     test rax, rax
     jz .L6
     push qword [rbp+48]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-16]
@@ -5985,7 +5985,7 @@ f_Frame__m_assign_4__pOSSS__xAny_String_String_String: ; jsig IIIII>I
     test rax, rax
     jz .L12
     push qword [rbp+48]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-16]
@@ -6025,7 +6025,7 @@ f_Frame__m_assign_4__pOSSS__xAny_String_String_String: ; jsig IIIII>I
     test rax, rax
     jz .L15
     push qword [rbp+48]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-16]
@@ -6065,7 +6065,7 @@ f_Frame__m_assign_4__pOSSS__xAny_String_String_String: ; jsig IIIII>I
     test rax, rax
     jz .L18
     push qword [rbp+48]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-16]
@@ -6105,7 +6105,7 @@ f_Frame__m_assign_4__pOSSS__xAny_String_String_String: ; jsig IIIII>I
     test rax, rax
     jz .L21
     push qword [rbp+48]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-16]
@@ -6185,7 +6185,7 @@ f_Frame__m_assign_4__pOSSS__xAny_String_String_String: ; jsig IIIII>I
 ; jstr cf09b780270de81b3335 6 79 98 106 101 99 116
 ; jstr 0088cfcb855ff3c47238 8 66 101 104 97 118 105 111 114
 ; jstr 84f0c5d038628639f46e 9 102 105 114 115 116 83 116 101 112
-f_Frame__m_firstStep_1__pS: ; jsig II>I
+f_GDExtensionExpression_Frame__m_firstStep_1__pS: ; jsig II>I
     push rbp
     mov rbp, rsp
     sub rsp, 40
@@ -6222,7 +6222,7 @@ f_Frame__m_firstStep_1__pS: ; jsig II>I
 .L1:
     push qword [rbp+24]
     push qword [rbp+24]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     lea rax, [jlso_0088cfcb855ff3c47238]
@@ -6260,7 +6260,7 @@ f_Frame__m_firstStep_1__pS: ; jsig II>I
 .L2:
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-24]
@@ -6292,7 +6292,7 @@ f_Frame__m_firstStep_1__pS: ; jsig II>I
 .L5:
 .L4:
     push qword [rbp+24]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-24]
@@ -6325,7 +6325,7 @@ f_Frame__m_firstStep_1__pS: ; jsig II>I
     mov rsp, rbp
     pop rbp
     ret
-f_Frame__m_timerSeconds_1__pA__xStringA: ; jsig II>I
+f_GDExtensionExpression_Frame__m_timerSeconds_1__pA__xStringA: ; jsig II>I
     push rbp
     mov rbp, rsp
     sub rsp, 16
@@ -6340,7 +6340,7 @@ f_Frame__m_timerSeconds_1__pA__xStringA: ; jsig II>I
     mov [rbp-16], rax
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+24]
@@ -6382,7 +6382,7 @@ f_Frame__m_timerSeconds_1__pA__xStringA: ; jsig II>I
 ; jstr 198059bc3f390a853002 1 42
 ; jstr 885bf69dc0168f362443 1 47
 ; jstr 49d8473bf678dcda34b0 21 85 110 115 117 112 112 111 114 116 101 100 32 111 112 101 114 97 116 111 114 32
-f_Frame__m_dispatch_2__pSA__xString_StringA: ; jsig III>I
+f_GDExtensionExpression_Frame__m_dispatch_2__pSA__xString_StringA: ; jsig III>I
     push rbp
     mov rbp, rsp
     sub rsp, 168
@@ -6398,7 +6398,7 @@ f_Frame__m_dispatch_2__pSA__xString_StringA: ; jsig III>I
     mov rax, [rbp+16]
     mov [rbp-24], rax
     push qword [rbp+32]
-    call f_Frame__uget_game ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_game ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-16]
@@ -6418,7 +6418,7 @@ f_Frame__m_dispatch_2__pSA__xString_StringA: ; jsig III>I
     add rsp, 16
     push rax
     push qword [rbp+32]
-    call f_Frame__uget_registry ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_registry ; jsig I>I
     add rsp, 8
     push rax
     call f_jm_extensionNode_2__hSO ; jsig III>I
@@ -6482,7 +6482,7 @@ f_Frame__m_dispatch_2__pSA__xString_StringA: ; jsig III>I
     cmp rax, rcx
     jle .L2
     push qword [rbp+32]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-24]
@@ -6652,7 +6652,7 @@ f_Frame__m_dispatch_2__pSA__xString_StringA: ; jsig III>I
 .L15:
     push qword [rbp-8]
     push qword [rbp+32]
-    call f_Frame__uget_factories ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_factories ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-104]
@@ -6671,7 +6671,7 @@ f_Frame__m_dispatch_2__pSA__xString_StringA: ; jsig III>I
     movsxd rax, eax
     push rax
     push qword [rbp+32]
-    call f_Frame__uget_factories ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_factories ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-104]
@@ -6706,7 +6706,7 @@ f_Frame__m_dispatch_2__pSA__xString_StringA: ; jsig III>I
     cmp qword [rbp-112], 0
     jle .L22
     push qword [rbp+32]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-104]
@@ -6744,11 +6744,11 @@ f_Frame__m_dispatch_2__pSA__xString_StringA: ; jsig III>I
     movsxd rax, eax
     push rax
     push qword [rbp+32]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+32]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-104]
@@ -6797,7 +6797,7 @@ f_Frame__m_dispatch_2__pSA__xString_StringA: ; jsig III>I
 .L26:
     push qword [rbp-8]
     push qword [rbp+32]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-104]
@@ -6816,7 +6816,7 @@ f_Frame__m_dispatch_2__pSA__xString_StringA: ; jsig III>I
     movsxd rax, eax
     push rax
     push qword [rbp+32]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-104]
@@ -7218,12 +7218,12 @@ f_Frame__m_dispatch_2__pSA__xString_StringA: ; jsig III>I
     call f_jr_lmark ; jsig >I
     mov [rbp-136], rax
     push qword [rbp+32]
-    call f_Frame__uget_game ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_game ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-88]
     push qword [rbp+32]
-    call f_Frame__uget_registry ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_registry ; jsig I>I
     add rsp, 8
     push rax
     call f_jm_extensionNode_2__hSO ; jsig III>I
@@ -7595,7 +7595,7 @@ f_Frame__m_dispatch_2__pSA__xString_StringA: ; jsig III>I
 ; jstr ff8b024ad42ad11d4fc2 8 86 97 114 83 99 101 110 101
 ; jstr d368224758b103b0bb2e 1 93
 ; jstr bd44cb9b95969428837a 5 65 110 103 108 101
-f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
+f_GDExtensionExpression_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     push rbp
     mov rbp, rsp
     sub rsp, 120
@@ -7614,7 +7614,7 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     mov [rbp-32], rax
     push qword [rbp-8]
     push qword [rbp+40]
-    call f_Frame__uget_receiverDeleted ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_receiverDeleted ; jsig I>I
     add rsp, 8
     push rax
     call f_jr_cond ; jsig II>I
@@ -7654,7 +7654,7 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     push rax
     push qword [rbp-16]
     push qword [rbp+40]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-32]
@@ -7716,7 +7716,7 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     mov rax, [rbp-24]
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_game ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_game ; jsig I>I
     add rsp, 8
     push rax
     call f_jm_masterVolume_0 ; jsig I>I
@@ -7790,7 +7790,7 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     mov rax, [rbp-24]
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
@@ -7877,19 +7877,19 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     test rax, rax
     jz .L16
     push qword [rbp+40]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-48]
     push qword [rbp+40]
-    call f_Frame__uget_util ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_util ; jsig I>I
     add rsp, 8
     push rax
     call f_jm_MouseX_0 ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_util ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_util ; jsig I>I
     add rsp, 8
     push rax
     call f_jm_MouseY_0 ; jsig I>I
@@ -8075,7 +8075,7 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     push rax
     push qword [rbp+40]
     push qword [rbp+40]
-    call f_Frame__uget_game ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_game ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
@@ -8185,7 +8185,7 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     mov rax, [rbp-24]
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
@@ -8198,7 +8198,7 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     add rsp, 16
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-32]
@@ -8251,7 +8251,7 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     mov rax, [rbp-24]
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     call f_jgetf_eventForces__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig I>I
@@ -8308,7 +8308,7 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     mov rax, [rbp-24]
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     call f_jm_pointerDown_0 ; jsig I>I
@@ -8336,7 +8336,7 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     mov rax, [rbp-24]
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
@@ -8349,14 +8349,14 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     add rsp, 16
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_util ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_util ; jsig I>I
     add rsp, 8
     push rax
     call f_jm_MouseX_0 ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_util ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_util ; jsig I>I
     add rsp, 8
     push rax
     call f_jm_MouseY_0 ; jsig I>I
@@ -8500,7 +8500,7 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     jmp .ret
 .L50:
     push qword [rbp+40]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-64]
@@ -8513,7 +8513,7 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     test rax, rax
     jz .L51
     push qword [rbp+40]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-64]
@@ -8634,7 +8634,7 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     jz .L59
     push qword [rbp-8]
     push qword [rbp+40]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-32]
@@ -8653,11 +8653,11 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     mov rax, [rbp-24]
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-32]
@@ -8732,11 +8732,11 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_Boolean__sget_TRUE ; jsig >I
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_scene ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_scene ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
@@ -8789,7 +8789,7 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
 .L66:
     push qword [rbp-8]
     push qword [rbp+40]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-32]
@@ -8809,7 +8809,7 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     push rax
     push qword [rbp+40]
     push qword [rbp+40]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-32]
@@ -8936,7 +8936,7 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     jz .L75
     push qword [rbp-8]
     push qword [rbp+40]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-32]
@@ -8972,7 +8972,7 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_lmark ; jsig >I
     mov [rbp-64], rax
     push qword [rbp+40]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-32]
@@ -8985,7 +8985,7 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     test rax, rax
     jz .L80
     push qword [rbp+40]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-32]
@@ -9085,7 +9085,7 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     test rax, rax
     jz .L86
     push qword [rbp+40]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
@@ -9228,11 +9228,11 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_Boolean__sget_TRUE ; jsig >I
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_scene ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_scene ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-32]
@@ -9282,7 +9282,7 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     mov rax, [rbp-24]
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     call f_jgetf_sceneStarted__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig I>I
@@ -9310,7 +9310,7 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     mov rax, [rbp-24]
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
@@ -9347,7 +9347,7 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     mov rax, [rbp-24]
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
@@ -9684,7 +9684,7 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     test rax, rax
     jz .L117
     push qword [rbp+40]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
@@ -10002,7 +10002,7 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     mov rax, [rbp-24]
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_scene ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_scene ; jsig I>I
     add rsp, 8
     push rax
     call f_jgetf_instructions__of_org_dallbinary_dgame_dcanvas_dGDSceneGlobals ; jsig I>I
@@ -10045,7 +10045,7 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     mov rax, [rbp-24]
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     call f_jgetf_platforms__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig I>I
@@ -10085,7 +10085,7 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     mov rax, [rbp-24]
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     call f_jgetf_platforms__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig I>I
@@ -10126,7 +10126,7 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     push rax
     push qword [rbp+40]
     push qword [rbp+40]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-32]
@@ -10393,14 +10393,14 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     test rax, rax
     jz .L151
     push qword [rbp+40]
-    call f_Frame__uget_util ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_util ; jsig I>I
     add rsp, 8
     push rax
     call f_jm_MouseX_0 ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-56]
@@ -10413,14 +10413,14 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     jmp .L152
 .L151:
     push qword [rbp+40]
-    call f_Frame__uget_util ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_util ; jsig I>I
     add rsp, 8
     push rax
     call f_jm_MouseY_0 ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-56]
@@ -10501,7 +10501,7 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     mov rax, [rbp-24]
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     call f_jgetf_touchStarted__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig I>I
@@ -10610,7 +10610,7 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     mov [rbp-56], rax
     push qword [rbp+40]
     push qword [rbp+40]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-32]
@@ -10651,7 +10651,7 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     jmp .ret
 .L164:
     push qword [rbp+40]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
@@ -10815,7 +10815,7 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     push qword [rbp-8]
     push qword [rbp-16]
     push qword [rbp+40]
-    call f_Frame__uget_extension ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_extension ; jsig I>I
     add rsp, 8
     push rax
     lea rax, [jlso_5eb445f26c7a13a09ad9]
@@ -10967,11 +10967,11 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     jmp .ret
 .L177:
     push qword [rbp+40]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_scene ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_scene ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-64]
@@ -10980,11 +10980,11 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     test rax, rax
     jz .L178
     push qword [rbp+40]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_scene ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_scene ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-64]
@@ -11072,7 +11072,7 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_lmark ; jsig >I
     mov [rbp-56], rax
     push qword [rbp+40]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-32]
@@ -11150,11 +11150,11 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
 .L186:
 .L185:
     push qword [rbp+40]
-    call f_Frame__uget_scene ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_scene ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_game ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_game ; jsig I>I
     add rsp, 8
     push rax
     push 0
@@ -11187,7 +11187,7 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     add rsp, 8
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     call f_jm_putAll_1__hO ; jsig II>I
@@ -11219,7 +11219,7 @@ f_Frame__m_condition_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
 ; jstr 9ca960a7ebf9165bd54f 4 116 114 117 101
 ; jstr 228ba5e0f938357f38f5 3 121 101 115
 ; jstr e4390eb627e0ef7a50aa 1 49
-f_Frame__m_truth_1__pS: ; jsig II>I
+f_GDExtensionExpression_Frame__m_truth_1__pS: ; jsig II>I
     push rbp
     mov rbp, rsp
     sub rsp, 24
@@ -11276,7 +11276,7 @@ f_Frame__m_truth_1__pS: ; jsig II>I
     mov rsp, rbp
     pop rbp
     ret
-f_Frame__m_overlap_2__pOO__xGDGameLayer_GDGameLayer: ; jsig III>I
+f_GDExtensionExpression_Frame__m_overlap_2__pOO__xGDGameLayer_GDGameLayer: ; jsig III>I
     push rbp
     mov rbp, rsp
     sub rsp, 24
@@ -11377,7 +11377,7 @@ f_Frame__m_overlap_2__pOO__xGDGameLayer_GDGameLayer: ; jsig III>I
     mov rsp, rbp
     pop rbp
     ret
-f_Frame__m_collides_2__pSS: ; jsig III>I
+f_GDExtensionExpression_Frame__m_collides_2__pSS: ; jsig III>I
     push rbp
     mov rbp, rsp
     sub rsp, 72
@@ -11394,7 +11394,7 @@ f_Frame__m_collides_2__pSS: ; jsig III>I
     mov [rbp-24], rax
     push qword [rbp-8]
     push qword [rbp+32]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-16]
@@ -11567,7 +11567,7 @@ f_Frame__m_collides_2__pSS: ; jsig III>I
     mov rsp, rbp
     pop rbp
     ret
-f_Frame__m_separate_2__pOO__xGDGameLayer_GDGameLayer: ; jsig III>I
+f_GDExtensionExpression_Frame__m_separate_2__pOO__xGDGameLayer_GDGameLayer: ; jsig III>I
     push rbp
     mov rbp, rsp
     sub rsp, 80
@@ -11857,7 +11857,7 @@ f_Frame__m_separate_2__pOO__xGDGameLayer_GDGameLayer: ; jsig III>I
     pop rbp
     ret
 ; jstr 19a07b109be0ec7ef7d2 15 77 105 115 115 105 110 103 32 111 98 106 101 99 116 32
-f_Frame__m_target_1__pS: ; jsig II>I
+f_GDExtensionExpression_Frame__m_target_1__pS: ; jsig II>I
     push rbp
     mov rbp, rsp
     sub rsp, 40
@@ -11875,7 +11875,7 @@ f_Frame__m_target_1__pS: ; jsig II>I
     add rsp, 8
     mov [rbp-24], rax
     push qword [rbp+24]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-16]
@@ -11945,7 +11945,7 @@ f_Frame__m_target_1__pS: ; jsig II>I
     ret
 ; jstr 01ae7d0ee83f7d0975e8 11 95 95 98 101 104 97 118 105 111 114 46
 ; jstr 270628ab0d80ee428b35 1 46
-f_Frame__m_propertyPath_2__pSS: ; jsig III>I
+f_GDExtensionExpression_Frame__m_propertyPath_2__pSS: ; jsig III>I
     push rbp
     mov rbp, rsp
     sub rsp, 24
@@ -11990,7 +11990,7 @@ f_Frame__m_propertyPath_2__pSS: ; jsig III>I
 ; jstr cf09b780270de81b3335 6 79 98 106 101 99 116
 ; jstr 02dee8f744e47e63772c 6 78 117 109 98 101 114
 ; jstr 129e89bc488590dc96ad 7 66 111 111 108 101 97 110
-f_Frame__m_defaultValue_3__pSSS: ; jsig IIII>I
+f_GDExtensionExpression_Frame__m_defaultValue_3__pSSS: ; jsig IIII>I
     push rbp
     mov rbp, rsp
     sub rsp, 88
@@ -12013,7 +12013,7 @@ f_Frame__m_defaultValue_3__pSSS: ; jsig IIII>I
     mov [rbp-40], rax
     push qword [rbp+40]
     push qword [rbp+40]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     lea rax, [jlso_0088cfcb855ff3c47238]
@@ -12067,7 +12067,7 @@ f_Frame__m_defaultValue_3__pSSS: ; jsig IIII>I
 .L2:
     push qword [rbp-8]
     push qword [rbp+40]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-64]
@@ -12207,7 +12207,7 @@ f_Frame__m_defaultValue_3__pSSS: ; jsig IIII>I
 .L10:
 .L8:
     push qword [rbp+40]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-64]
@@ -12254,7 +12254,7 @@ f_Frame__m_defaultValue_3__pSSS: ; jsig IIII>I
     pop rbp
     ret
 ; jstr 0088cfcb855ff3c47238 8 66 101 104 97 118 105 111 114
-f_Frame__m_fieldPath_1__pS: ; jsig II>I
+f_GDExtensionExpression_Frame__m_fieldPath_1__pS: ; jsig II>I
     push rbp
     mov rbp, rsp
     sub rsp, 16
@@ -12270,7 +12270,7 @@ f_Frame__m_fieldPath_1__pS: ; jsig II>I
     push qword [rbp-8]
     push qword [rbp+24]
     push qword [rbp+24]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     lea rax, [jlso_0088cfcb855ff3c47238]
@@ -12296,7 +12296,7 @@ f_Frame__m_fieldPath_1__pS: ; jsig II>I
     ret
 ; jstr 0088cfcb855ff3c47238 8 66 101 104 97 118 105 111 114
 ; jstr cf09b780270de81b3335 6 79 98 106 101 99 116
-f_Frame__m_hasBehaviorField_1__pS: ; jsig II>I
+f_GDExtensionExpression_Frame__m_hasBehaviorField_1__pS: ; jsig II>I
     push rbp
     mov rbp, rsp
     sub rsp, 16
@@ -12311,7 +12311,7 @@ f_Frame__m_hasBehaviorField_1__pS: ; jsig II>I
     mov [rbp-16], rax
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     lea rax, [jlso_0088cfcb855ff3c47238]
@@ -12322,7 +12322,7 @@ f_Frame__m_hasBehaviorField_1__pS: ; jsig II>I
     test rax, rax
     jz .L1
     push qword [rbp+24]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     lea rax, [jlso_cf09b780270de81b3335]
@@ -12340,7 +12340,7 @@ f_Frame__m_hasBehaviorField_1__pS: ; jsig II>I
     test rax, rax
     jz .L1
     push qword [rbp+24]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+24]
@@ -12377,7 +12377,7 @@ f_Frame__m_hasBehaviorField_1__pS: ; jsig II>I
     pop rbp
     ret
 ; jstr cf09b780270de81b3335 6 79 98 106 101 99 116
-f_Frame__m_behaviorField_1__pS: ; jsig II>I
+f_GDExtensionExpression_Frame__m_behaviorField_1__pS: ; jsig II>I
     push rbp
     mov rbp, rsp
     sub rsp, 16
@@ -12392,7 +12392,7 @@ f_Frame__m_behaviorField_1__pS: ; jsig II>I
     mov [rbp-16], rax
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+24]
@@ -12424,7 +12424,7 @@ f_Frame__m_behaviorField_1__pS: ; jsig II>I
 ; jstr 5eb445f26c7a13a09ad9 2 58 58
 ; jstr 89a38f5d376055a30069 2 40 41
 ; jstr 24008b64fab36e904c51 14 58 58 116 104 105 115 46 103 100 85 116 105 108 46
-f_Frame__m_text_1__pS: ; jsig II>I
+f_GDExtensionExpression_Frame__m_text_1__pS: ; jsig II>I
     push rbp
     mov rbp, rsp
     sub rsp, 48
@@ -12461,7 +12461,7 @@ f_Frame__m_text_1__pS: ; jsig II>I
 .L1:
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-32]
@@ -12601,7 +12601,7 @@ f_Frame__m_text_1__pS: ; jsig II>I
     cmp rax, rcx
     jne .L12
     push qword [rbp+24]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-32]
@@ -12699,7 +12699,7 @@ f_Frame__m_text_1__pS: ; jsig II>I
 ; jstr 921ef2aa4b258e47ddb2 8 80 114 111 112 101 114 116 121
 ; jstr 05dcb25e648069dd2f1a 2 95 95
 ; jstr a750da6c93b42332d267 6 71 68 78 111 100 101
-f_Frame__m_property_1__pS: ; jsig II>I
+f_GDExtensionExpression_Frame__m_property_1__pS: ; jsig II>I
     push rbp
     mov rbp, rsp
     sub rsp, 96
@@ -12771,7 +12771,7 @@ f_Frame__m_property_1__pS: ; jsig II>I
     jmp .ret
 .L3:
     push qword [rbp+24]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-40]
@@ -12869,7 +12869,7 @@ f_Frame__m_property_1__pS: ; jsig II>I
     shr rax, 3
     push rax
     push qword [rbp+24]
-    call f_Frame__uget_behaviorType ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_behaviorType ; jsig I>I
     add rsp, 8
     push rax
     call f_jm_equals_1__hS ; jsig II>I
@@ -12976,7 +12976,7 @@ f_Frame__m_property_1__pS: ; jsig II>I
     jz .L19
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     call f_jgetf_platforms__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig I>I
@@ -13017,7 +13017,7 @@ f_Frame__m_property_1__pS: ; jsig II>I
     jz .L22
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-64]
@@ -13060,7 +13060,7 @@ f_Frame__m_property_1__pS: ; jsig II>I
     test rax, rax
     jz .L25
     push qword [rbp+24]
-    call f_Frame__uget_behaviorType ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_behaviorType ; jsig I>I
     add rsp, 8
     push rax
     call f_jm_isEmpty_0 ; jsig I>I
@@ -13068,7 +13068,7 @@ f_Frame__m_property_1__pS: ; jsig II>I
     test rax, rax
     jnz .L25
     push qword [rbp+24]
-    call f_Frame__uget_behaviorType ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_behaviorType ; jsig I>I
     add rsp, 8
     jmp .L26
 .L25:
@@ -13090,11 +13090,11 @@ f_Frame__m_property_1__pS: ; jsig II>I
     jmp .ret
 .L27:
     push qword [rbp+24]
-    call f_Frame__uget_game ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_game ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+24]
-    call f_Frame__uget_extension ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_extension ; jsig I>I
     add rsp, 8
     push rax
     lea rax, [jlso_05dcb25e648069dd2f1a]
@@ -13124,7 +13124,7 @@ f_Frame__m_property_1__pS: ; jsig II>I
     add rsp, 16
     push rax
     push qword [rbp+24]
-    call f_Frame__uget_registry ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_registry ; jsig I>I
     add rsp, 8
     push rax
     call f_jm_extensionNode_2__hSO ; jsig III>I
@@ -13219,7 +13219,7 @@ f_Frame__m_property_1__pS: ; jsig II>I
 ; jstr 13edf26cbccaba686359 1 44
 ; jstr c9f399a865d68095f115 4 109 97 120 40
 ; jstr 89a38f5d376055a30069 2 40 41
-f_Frame__m_number_1__pS: ; jsig II>I
+f_GDExtensionExpression_Frame__m_number_1__pS: ; jsig II>I
     push rbp
     mov rbp, rsp
     sub rsp, 48
@@ -13528,7 +13528,7 @@ f_Frame__m_number_1__pS: ; jsig II>I
 .L22:
     push qword [rbp-8]
     push qword [rbp+24]
-    call f_Frame__uget_util ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_util ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+24]
@@ -13710,7 +13710,7 @@ f_Frame__m_number_1__pS: ; jsig II>I
     cmp rax, [rbp-32]
     jle .L34
     push qword [rbp+24]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-24]
@@ -13826,7 +13826,7 @@ f_Frame__m_number_1__pS: ; jsig II>I
     mov rsp, rbp
     pop rbp
     ret
-f_Frame__m_paintColor_3__pOSI__xGDPrimitiveDrawing_String_int: ; jsig IIII>I
+f_GDExtensionExpression_Frame__m_paintColor_3__pOSI__xGDPrimitiveDrawing_String_int: ; jsig IIII>I
     push rbp
     mov rbp, rsp
     sub rsp, 56
@@ -13939,10 +13939,10 @@ f_Frame__m_paintColor_3__pOSI__xGDPrimitiveDrawing_String_int: ; jsig IIII>I
     add rsp, 16
     push rax
     push qword [rbp-56]
-    call f_jm_createInstanceA_2__hII ; jsig III>I
+    call f_jm_createInstanceA_2__hII__xint_int ; jsig III>I
     add rsp, 24
     push rax
-    call f_jm_addFillColor_1__hU ; jsig II>I
+    call f_jm_addFillColor_1__hO ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -13973,7 +13973,7 @@ f_Frame__m_paintColor_3__pOSI__xGDPrimitiveDrawing_String_int: ; jsig IIII>I
 ; jstr 385a4ae912c2186c4015 9 82 101 99 116 97 110 103 108 101
 ; jstr f0031df98c5cd49f7222 6 67 105 114 99 108 101
 ; jstr d0694833b04c01120a8b 18 80 114 105 109 105 116 105 118 101 32 100 114 97 119 105 110 103 32
-f_Frame__m_draw_2__pSA__xString_StringA: ; jsig III>I
+f_GDExtensionExpression_Frame__m_draw_2__pSA__xString_StringA: ; jsig III>I
     push rbp
     mov rbp, rsp
     sub rsp, 96
@@ -14059,7 +14059,7 @@ f_Frame__m_draw_2__pSA__xString_StringA: ; jsig III>I
     call f_jr_d2i ; jsig I>I
     add rsp, 8
     push rax
-    call f_Frame__uset_opacity ; jsig II>I
+    call f_GDExtensionExpression_Frame__uset_opacity ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -14100,7 +14100,7 @@ f_Frame__m_draw_2__pSA__xString_StringA: ; jsig III>I
     call f_jr_d2i ; jsig I>I
     add rsp, 8
     push rax
-    call f_Frame__uset_outlineOpacity ; jsig II>I
+    call f_GDExtensionExpression_Frame__uset_outlineOpacity ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -14141,7 +14141,7 @@ f_Frame__m_draw_2__pSA__xString_StringA: ; jsig III>I
     call f_jr_d2i ; jsig I>I
     add rsp, 8
     push rax
-    call f_Frame__uset_outlineWidth ; jsig II>I
+    call f_GDExtensionExpression_Frame__uset_outlineWidth ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -14179,7 +14179,7 @@ f_Frame__m_draw_2__pSA__xString_StringA: ; jsig III>I
     call f_jm_color_1__hS__xString__of_org_dallbinary_dgame_dcanvas_dGDExtensionExpression_iFrame ; jsig II>I
     add rsp, 16
     push rax
-    call f_Frame__uset_fillColor ; jsig II>I
+    call f_GDExtensionExpression_Frame__uset_fillColor ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -14217,7 +14217,7 @@ f_Frame__m_draw_2__pSA__xString_StringA: ; jsig III>I
     call f_jm_color_1__hS__xString__of_org_dallbinary_dgame_dcanvas_dGDExtensionExpression_iFrame ; jsig II>I
     add rsp, 16
     push rax
-    call f_Frame__uset_outlineColor ; jsig II>I
+    call f_GDExtensionExpression_Frame__uset_outlineColor ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -14338,7 +14338,7 @@ f_Frame__m_draw_2__pSA__xString_StringA: ; jsig III>I
     jmp .ret
 .L24:
     push qword [rbp+32]
-    call f_Frame__uget_outlineWidth ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_outlineWidth ; jsig I>I
     add rsp, 8
     mov [rbp-88], rax
     push qword [rbp-8]
@@ -14349,11 +14349,11 @@ f_Frame__m_draw_2__pSA__xString_StringA: ; jsig III>I
     push qword [rbp+32]
     push qword [rbp-32]
     push qword [rbp+32]
-    call f_Frame__uget_outlineColor ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_outlineColor ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+32]
-    call f_Frame__uget_outlineOpacity ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_outlineOpacity ; jsig I>I
     add rsp, 8
     push rax
     call f_jm_paintColor_3__hOSI__xGDPrimitiveDrawing_String_int__of_org_dallbinary_dgame_dcanvas_dGDExtensionExpression_iFrame ; jsig IIII>I
@@ -14391,11 +14391,11 @@ f_Frame__m_draw_2__pSA__xString_StringA: ; jsig III>I
     push qword [rbp+32]
     push qword [rbp-32]
     push qword [rbp+32]
-    call f_Frame__uget_fillColor ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_fillColor ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+32]
-    call f_Frame__uget_opacity ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_opacity ; jsig I>I
     add rsp, 8
     push rax
     call f_jm_paintColor_3__hOSI__xGDPrimitiveDrawing_String_int__of_org_dallbinary_dgame_dcanvas_dGDExtensionExpression_iFrame ; jsig IIII>I
@@ -14528,11 +14528,11 @@ f_Frame__m_draw_2__pSA__xString_StringA: ; jsig III>I
     push qword [rbp+32]
     push qword [rbp-32]
     push qword [rbp+32]
-    call f_Frame__uget_fillColor ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_fillColor ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+32]
-    call f_Frame__uget_opacity ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_opacity ; jsig I>I
     add rsp, 8
     push rax
     call f_jm_paintColor_3__hOSI__xGDPrimitiveDrawing_String_int__of_org_dallbinary_dgame_dcanvas_dGDExtensionExpression_iFrame ; jsig IIII>I
@@ -14713,7 +14713,7 @@ f_Frame__m_draw_2__pSA__xString_StringA: ; jsig III>I
     ret
 ; jstr 5eb445f26c7a13a09ad9 2 58 58
 ; jstr 24008b64fab36e904c51 14 58 58 116 104 105 115 46 103 100 85 116 105 108 46
-f_Frame__m_color_1__pS: ; jsig II>I
+f_GDExtensionExpression_Frame__m_color_1__pS: ; jsig II>I
     push rbp
     mov rbp, rsp
     sub rsp, 16
@@ -14798,6 +14798,7 @@ f_Frame__m_color_1__pS: ; jsig II>I
 ; jstr 33f651fd5f739b9bb0f6 17 83 101 116 83 116 114 105 110 103 86 97 114 105 97 98 108 101
 ; jstr f83ba479f0a70ee12b70 1 61
 ; jstr d41d8cd98f00b204e980 0
+; jstr fe73a14e460d224716b6 9 80 108 97 121 83 111 117 110 100
 ; jstr 562ac32ae0760e805f6e 23 83 99 101 110 101 86 97 114 105 97 98 108 101 80 117 115 104 78 117 109 98 101 114
 ; jstr fb9d5f8d8d834ab5c4a1 21 83 99 101 110 101 86 97 114 105 97 98 108 101 82 101 109 111 118 101 65 116
 ; jstr 87c999a002b320d31aa7 22 71 108 111 98 97 108 86 97 114 105 97 98 108 101 82 101 109 111 118 101 65 116
@@ -14807,7 +14808,6 @@ f_Frame__m_color_1__pS: ; jsig II>I
 ; jstr 6998c2fa33b6c6b4654a 23 67 111 112 121 86 97 114 105 97 98 108 101 84 111 65 114 103 117 109 101 110 116 50
 ; jstr d549826baace0dccfa61 22 67 111 112 121 65 114 103 117 109 101 110 116 84 111 86 97 114 105 97 98 108 101
 ; jstr a9791a9f08ad9e88f5a0 23 67 111 112 121 65 114 103 117 109 101 110 116 84 111 86 97 114 105 97 98 108 101 50
-; jstr fe73a14e460d224716b6 9 80 108 97 121 83 111 117 110 100
 ; jstr 3fe6e62e5360c8013321 9 83 101 116 90 79 114 100 101 114
 ; jstr b57ea095bef0820b7190 19 86 97 114 105 97 98 108 101 82 101 109 111 118 101 67 104 105 108 100
 ; jstr 4b20d7c8b668a51e0d47 10 82 101 115 101 116 84 105 109 101 114
@@ -14859,7 +14859,7 @@ f_Frame__m_color_1__pS: ; jsig II>I
 ; jstr 05dcb25e648069dd2f1a 2 95 95
 ; jstr a750da6c93b42332d267 6 71 68 78 111 100 101
 ; jstr 166705714e8ea853b922 17 69 120 116 101 110 115 105 111 110 32 97 99 116 105 111 110 32
-f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
+f_GDExtensionExpression_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     push rbp
     mov rbp, rsp
     sub rsp, 136
@@ -14878,7 +14878,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     mov [rbp-32], rax
     push qword [rbp-8]
     push qword [rbp+40]
-    call f_Frame__uget_receiverDeleted ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_receiverDeleted ; jsig I>I
     add rsp, 8
     push rax
     call f_jr_cond ; jsig II>I
@@ -14937,7 +14937,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     add rsp, 16
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-32]
@@ -15003,7 +15003,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     jz .L8
 .L9:
     push qword [rbp+40]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     call f_jgetf_tweens__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig I>I
@@ -15053,7 +15053,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     add rsp, 16
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     call f_jm_sceneTime_0 ; jsig I>I
@@ -15769,11 +15769,11 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
 .L58:
 .L57:
     push qword [rbp+40]
-    call f_Frame__uget_scene ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_scene ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_game ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_game ; jsig I>I
     add rsp, 8
     push rax
     push 0
@@ -15806,7 +15806,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     add rsp, 8
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     call f_jm_putAll_1__hO ; jsig II>I
@@ -15956,7 +15956,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     mov rax, [rbp-96]
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_util ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_util ; jsig I>I
     add rsp, 8
     push rax
     call f_jm_TimeDelta_0 ; jsig I>I
@@ -15981,7 +15981,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     jmp .ret
 .L69:
     push qword [rbp+40]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     call f_jgetf_eventForces__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig I>I
@@ -16258,7 +16258,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     test rax, rax
     jz .L83
     push qword [rbp+40]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     call f_jgetf_eventForces__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig I>I
@@ -16360,7 +16360,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     mov rax, [rbp-120]
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_util ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_util ; jsig I>I
     add rsp, 8
     push rax
     call f_jm_TimeDelta_0 ; jsig I>I
@@ -16468,7 +16468,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     test rax, rax
     jz .L96
     push qword [rbp+40]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     call f_jgetf_eventForces__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig I>I
@@ -16539,7 +16539,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     jz .L99
 .L100:
     push qword [rbp+40]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     call f_jgetf_eventForces__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig I>I
@@ -16714,7 +16714,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     test rax, rax
     jz .L111
     push qword [rbp+40]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
@@ -16822,11 +16822,11 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     test rax, rax
     jz .L117
     push qword [rbp+40]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_scene ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_scene ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
@@ -16937,7 +16937,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     jmp .ret
 .L126:
     push qword [rbp+40]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
@@ -17005,78 +17005,6 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     jmp .L130
 .L116:
     push qword [rbp-48]
-    lea rax, [jlso_562ac32ae0760e805f6e]
-    shr rax, 3
-    push rax
-    call f_jr_seq ; jsig II>I
-    add rsp, 16
-    test rax, rax
-    jnz .L132
-    push qword [rbp-48]
-    lea rax, [jlso_fb9d5f8d8d834ab5c4a1]
-    shr rax, 3
-    push rax
-    call f_jr_seq ; jsig II>I
-    add rsp, 16
-    test rax, rax
-    jnz .L132
-    push qword [rbp-48]
-    lea rax, [jlso_87c999a002b320d31aa7]
-    shr rax, 3
-    push rax
-    call f_jr_seq ; jsig II>I
-    add rsp, 16
-    test rax, rax
-    jnz .L132
-    push qword [rbp-48]
-    lea rax, [jlso_019c2be0183a13323ae7]
-    shr rax, 3
-    push rax
-    call f_jr_seq ; jsig II>I
-    add rsp, 16
-    test rax, rax
-    jnz .L132
-    push qword [rbp-48]
-    lea rax, [jlso_c28101f1acd767f74a41]
-    shr rax, 3
-    push rax
-    call f_jr_seq ; jsig II>I
-    add rsp, 16
-    test rax, rax
-    jnz .L132
-    push qword [rbp-48]
-    lea rax, [jlso_4bdba0d4905a7c2b3e50]
-    shr rax, 3
-    push rax
-    call f_jr_seq ; jsig II>I
-    add rsp, 16
-    test rax, rax
-    jnz .L132
-    push qword [rbp-48]
-    lea rax, [jlso_6998c2fa33b6c6b4654a]
-    shr rax, 3
-    push rax
-    call f_jr_seq ; jsig II>I
-    add rsp, 16
-    test rax, rax
-    jnz .L132
-    push qword [rbp-48]
-    lea rax, [jlso_d549826baace0dccfa61]
-    shr rax, 3
-    push rax
-    call f_jr_seq ; jsig II>I
-    add rsp, 16
-    test rax, rax
-    jnz .L132
-    push qword [rbp-48]
-    lea rax, [jlso_a9791a9f08ad9e88f5a0]
-    shr rax, 3
-    push rax
-    call f_jr_seq ; jsig II>I
-    add rsp, 16
-    test rax, rax
-    jnz .L132
-    push qword [rbp-48]
     lea rax, [jlso_fe73a14e460d224716b6]
     shr rax, 3
     push rax
@@ -17084,9 +17012,8 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     add rsp, 16
     test rax, rax
     jz .L131
-.L132:
     push qword [rbp+40]
-    call f_Frame__uget_game ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_game ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-32]
@@ -17100,20 +17027,92 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L133
+    jz .L132
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L133:
+.L132:
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L134
+    jmp .L133
 .L131:
+    push qword [rbp-48]
+    lea rax, [jlso_562ac32ae0760e805f6e]
+    shr rax, 3
+    push rax
+    call f_jr_seq ; jsig II>I
+    add rsp, 16
+    test rax, rax
+    jnz .L135
+    push qword [rbp-48]
+    lea rax, [jlso_fb9d5f8d8d834ab5c4a1]
+    shr rax, 3
+    push rax
+    call f_jr_seq ; jsig II>I
+    add rsp, 16
+    test rax, rax
+    jnz .L135
+    push qword [rbp-48]
+    lea rax, [jlso_87c999a002b320d31aa7]
+    shr rax, 3
+    push rax
+    call f_jr_seq ; jsig II>I
+    add rsp, 16
+    test rax, rax
+    jnz .L135
+    push qword [rbp-48]
+    lea rax, [jlso_019c2be0183a13323ae7]
+    shr rax, 3
+    push rax
+    call f_jr_seq ; jsig II>I
+    add rsp, 16
+    test rax, rax
+    jnz .L135
+    push qword [rbp-48]
+    lea rax, [jlso_c28101f1acd767f74a41]
+    shr rax, 3
+    push rax
+    call f_jr_seq ; jsig II>I
+    add rsp, 16
+    test rax, rax
+    jnz .L135
+    push qword [rbp-48]
+    lea rax, [jlso_4bdba0d4905a7c2b3e50]
+    shr rax, 3
+    push rax
+    call f_jr_seq ; jsig II>I
+    add rsp, 16
+    test rax, rax
+    jnz .L135
+    push qword [rbp-48]
+    lea rax, [jlso_6998c2fa33b6c6b4654a]
+    shr rax, 3
+    push rax
+    call f_jr_seq ; jsig II>I
+    add rsp, 16
+    test rax, rax
+    jnz .L135
+    push qword [rbp-48]
+    lea rax, [jlso_d549826baace0dccfa61]
+    shr rax, 3
+    push rax
+    call f_jr_seq ; jsig II>I
+    add rsp, 16
+    test rax, rax
+    jnz .L135
+    push qword [rbp-48]
+    lea rax, [jlso_a9791a9f08ad9e88f5a0]
+    shr rax, 3
+    push rax
+    call f_jr_seq ; jsig II>I
+    add rsp, 16
+    test rax, rax
+    jnz .L135
     push qword [rbp-48]
     lea rax, [jlso_3fe6e62e5360c8013321]
     shr rax, 3
@@ -17121,7 +17120,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jnz .L136
+    jnz .L135
     push qword [rbp-48]
     lea rax, [jlso_b57ea095bef0820b7190]
     shr rax, 3
@@ -17129,8 +17128,8 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L135
-.L136:
+    jz .L134
+.L135:
     lea rax, [jlso_d549826baace0dccfa61]
     shr rax, 3
     push rax
@@ -17138,13 +17137,13 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jm_equals_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L137
+    jz .L136
     lea rax, [jlso_a9791a9f08ad9e88f5a0]
     shr rax, 3
-    jmp .L138
-.L137:
+    jmp .L137
+.L136:
     mov rax, [rbp-16]
-.L138:
+.L137:
     mov [rbp-72], rax
     push qword [rbp-72]
     call f_jr_lin ; jsig I>I
@@ -17154,13 +17153,13 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L139
+    jz .L138
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L139:
+.L138:
     push qword [rbp-16]
     lea rax, [jlso_4bdba0d4905a7c2b3e50]
     shr rax, 3
@@ -17168,7 +17167,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jm_equals_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jnz .L142
+    jnz .L141
     push qword [rbp-16]
     lea rax, [jlso_6998c2fa33b6c6b4654a]
     shr rax, 3
@@ -17176,27 +17175,27 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jm_equals_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L140
-.L142:
-    mov eax, 1
-    jmp .L141
-.L140:
-    xor eax, eax
+    jz .L139
 .L141:
+    mov eax, 1
+    jmp .L140
+.L139:
+    xor eax, eax
+.L140:
     mov [rbp-88], rax
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L143
+    jz .L142
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L143:
+.L142:
     cmp qword [rbp-88], 0
-    jz .L144
+    jz .L143
     push 2
     call f_jr_newArrayR ; jsig I>I
     add rsp, 8
@@ -17224,10 +17223,10 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_elementSet ; jsig III>I
     add rsp, 24
     mov rax, [rbp-96]
-    jmp .L145
-.L144:
+    jmp .L144
+.L143:
     mov rax, [rbp-32]
-.L145:
+.L144:
     mov [rbp-96], rax
     push qword [rbp-96]
     call f_jr_lin ; jsig I>I
@@ -17237,19 +17236,19 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L146
+    jz .L145
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L146:
+.L145:
     push qword [rbp+40]
-    call f_Frame__uget_scene ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_scene ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_game ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_game ; jsig I>I
     add rsp, 8
     push rax
     push 0
@@ -17270,6 +17269,27 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
+    jz .L146
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L146:
+    push qword [rbp-112]
+    call f_jgetf_arguments__of_org_dallbinary_dgame_dcanvas_dGDInstructionOperands ; jsig I>I
+    add rsp, 8
+    push rax
+    push qword [rbp+40]
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
+    add rsp, 8
+    push rax
+    call f_jm_putAll_1__hO ; jsig II>I
+    add rsp, 16
+    push qword [rbp-8]
+    call f_jr_st ; jsig I>I
+    add rsp, 8
+    test rax, rax
     jz .L147
     push qword [rbp-8]
     push 0
@@ -17278,15 +17298,8 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     jmp .ret
 .L147:
     push qword [rbp-112]
-    call f_jgetf_arguments__of_org_dallbinary_dgame_dcanvas_dGDInstructionOperands ; jsig I>I
+    call f_jm_execute_0 ; jsig I>I
     add rsp, 8
-    push rax
-    push qword [rbp+40]
-    call f_Frame__uget_arguments ; jsig I>I
-    add rsp, 8
-    push rax
-    call f_jm_putAll_1__hO ; jsig II>I
-    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
     add rsp, 8
@@ -17298,27 +17311,13 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     add rsp, 16
     jmp .ret
 .L148:
-    push qword [rbp-112]
-    call f_jm_execute_0 ; jsig I>I
-    add rsp, 8
-    push qword [rbp-8]
-    call f_jr_st ; jsig I>I
-    add rsp, 8
-    test rax, rax
-    jz .L149
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L149:
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-    jmp .L150
-.L135:
+    jmp .L149
+.L134:
     push qword [rbp-48]
     lea rax, [jlso_4b20d7c8b668a51e0d47]
     shr rax, 3
@@ -17326,9 +17325,9 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L151
+    jz .L150
     push qword [rbp+40]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
@@ -17346,20 +17345,20 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L152
+    jz .L151
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L152:
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-    jmp .L153
 .L151:
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+    jmp .L152
+.L150:
     push qword [rbp-48]
     lea rax, [jlso_628e03c3f1fae11dd712]
     shr rax, 3
@@ -17367,9 +17366,9 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L154
+    jz .L153
     push qword [rbp+40]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
@@ -17387,20 +17386,20 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L155
+    jz .L154
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L155:
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-    jmp .L156
 .L154:
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+    jmp .L155
+.L153:
     push qword [rbp-48]
     lea rax, [jlso_647327d7ab9744fa89be]
     shr rax, 3
@@ -17408,10 +17407,10 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L157
+    jz .L156
     push qword [rbp+40]
     push qword [rbp+40]
-    call f_Frame__uget_game ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_game ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
@@ -17439,20 +17438,20 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L158
+    jz .L157
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L158:
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-    jmp .L159
 .L157:
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+    jmp .L158
+.L156:
     push qword [rbp-48]
     lea rax, [jlso_e315186aa5a44ad07d0e]
     shr rax, 3
@@ -17460,7 +17459,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L160
+    jz .L159
     call f_jr_lmark ; jsig >I
     mov [rbp-72], rax
     push qword [rbp+40]
@@ -17480,13 +17479,13 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L161
+    jz .L160
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L161:
+.L160:
     lea rax, [jlso_737b90d3e23fc1f9df7c]
     shr rax, 3
     push rax
@@ -17498,26 +17497,26 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jm_equals_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L162
+    jz .L161
     push qword [rbp+40]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_game ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_game ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-80]
     call f_jm_has_2__hOS ; jsig III>I
     add rsp, 24
     test rax, rax
-    jz .L162
+    jz .L161
     push qword [rbp+40]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_game ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_game ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-80]
@@ -17526,11 +17525,11 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     push rax
     call f_jm_toString_0 ; jsig I>I
     add rsp, 8
-    jmp .L163
-.L162:
+    jmp .L162
+.L161:
     lea rax, [jlso_d41d8cd98f00b204e980]
     shr rax, 3
-.L163:
+.L162:
     mov [rbp-96], rax
     push qword [rbp-96]
     call f_jr_lin ; jsig I>I
@@ -17539,19 +17538,19 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L164
+    jz .L163
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L164:
+.L163:
     push qword [rbp+40]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_game ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_game ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-80]
@@ -17574,20 +17573,20 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L165
+    jz .L164
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L165:
+.L164:
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L166
-.L160:
+    jmp .L165
+.L159:
     push qword [rbp-48]
     lea rax, [jlso_70159c405eb49ce92abb]
     shr rax, 3
@@ -17595,13 +17594,13 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L167
+    jz .L166
     push qword [rbp+40]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_game ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_game ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
@@ -17631,20 +17630,20 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L168
+    jz .L167
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L168:
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-    jmp .L169
 .L167:
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+    jmp .L168
+.L166:
     push qword [rbp-48]
     lea rax, [jlso_2eb3f00dd04285d07ef1]
     shr rax, 3
@@ -17652,9 +17651,9 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L170
+    jz .L169
     push qword [rbp+40]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
@@ -17681,20 +17680,20 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L171
+    jz .L170
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L171:
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-    jmp .L172
 .L170:
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+    jmp .L171
+.L169:
     push qword [rbp-48]
     lea rax, [jlso_bf5ecdd538aa5e3b55db]
     shr rax, 3
@@ -17702,9 +17701,9 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L173
+    jz .L172
     push qword [rbp+40]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
@@ -17731,20 +17730,20 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L174
+    jz .L173
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L174:
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-    jmp .L175
 .L173:
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+    jmp .L174
+.L172:
     push qword [rbp-48]
     lea rax, [jlso_84e94f553969f76920bb]
     shr rax, 3
@@ -17752,7 +17751,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L176
+    jz .L175
     push qword [rbp+40]
     push qword [rbp+40]
     push qword [rbp-32]
@@ -17766,30 +17765,30 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_Boolean__s_valueOf_1 ; jsig I>I
     add rsp, 8
     push rax
-    call f_Frame__uset_returned ; jsig II>I
+    call f_GDExtensionExpression_Frame__uset_returned ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L177
+    jz .L176
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L177:
+.L176:
     push qword [rbp+40]
     push 1
-    call f_Frame__uset_hasReturn ; jsig II>I
+    call f_GDExtensionExpression_Frame__uset_hasReturn ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L178
-.L176:
+    jmp .L177
+.L175:
     push qword [rbp-48]
     lea rax, [jlso_101fd5defa9a947bf4b8]
     shr rax, 3
@@ -17797,7 +17796,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L179
+    jz .L178
     push qword [rbp+40]
     push qword [rbp+40]
     push qword [rbp-32]
@@ -17808,30 +17807,30 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jm_text_1__hS__xString ; jsig II>I
     add rsp, 16
     push rax
-    call f_Frame__uset_returned ; jsig II>I
+    call f_GDExtensionExpression_Frame__uset_returned ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L180
+    jz .L179
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L180:
+.L179:
     push qword [rbp+40]
     push 1
-    call f_Frame__uset_hasReturn ; jsig II>I
+    call f_GDExtensionExpression_Frame__uset_hasReturn ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L181
-.L179:
+    jmp .L180
+.L178:
     push qword [rbp-48]
     lea rax, [jlso_6824f0e1d2895e8800ea]
     shr rax, 3
@@ -17839,7 +17838,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jnz .L183
+    jnz .L182
     push qword [rbp-48]
     lea rax, [jlso_12d1c47baf2db270658d]
     shr rax, 3
@@ -17847,14 +17846,14 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L182
-.L183:
+    jz .L181
+.L182:
     push qword [rbp+40]
-    call f_Frame__uget_scene ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_scene ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_game ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_game ; jsig I>I
     add rsp, 8
     push rax
     push 0
@@ -17875,6 +17874,27 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
+    jz .L183
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L183:
+    push qword [rbp-72]
+    call f_jgetf_arguments__of_org_dallbinary_dgame_dcanvas_dGDInstructionOperands ; jsig I>I
+    add rsp, 8
+    push rax
+    push qword [rbp+40]
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
+    add rsp, 8
+    push rax
+    call f_jm_putAll_1__hO ; jsig II>I
+    add rsp, 16
+    push qword [rbp-8]
+    call f_jr_st ; jsig I>I
+    add rsp, 8
+    test rax, rax
     jz .L184
     push qword [rbp-8]
     push 0
@@ -17883,15 +17903,8 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     jmp .ret
 .L184:
     push qword [rbp-72]
-    call f_jgetf_arguments__of_org_dallbinary_dgame_dcanvas_dGDInstructionOperands ; jsig I>I
+    call f_jm_execute_0 ; jsig I>I
     add rsp, 8
-    push rax
-    push qword [rbp+40]
-    call f_Frame__uget_arguments ; jsig I>I
-    add rsp, 8
-    push rax
-    call f_jm_putAll_1__hO ; jsig II>I
-    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
     add rsp, 8
@@ -17903,27 +17916,13 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     add rsp, 16
     jmp .ret
 .L185:
-    push qword [rbp-72]
-    call f_jm_execute_0 ; jsig I>I
-    add rsp, 8
-    push qword [rbp-8]
-    call f_jr_st ; jsig I>I
-    add rsp, 8
-    test rax, rax
-    jz .L186
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L186:
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-    jmp .L187
-.L182:
+    jmp .L186
+.L181:
     push qword [rbp-48]
     lea rax, [jlso_fb2cef35f352ded2b000]
     shr rax, 3
@@ -17931,13 +17930,13 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L188
+    jz .L187
     push qword [rbp+40]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_scene ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_scene ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
@@ -17967,20 +17966,20 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L189
+    jz .L188
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L189:
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-    jmp .L190
 .L188:
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+    jmp .L189
+.L187:
     push qword [rbp-48]
     lea rax, [jlso_1a74a86b468ebe0e2837]
     shr rax, 3
@@ -17988,7 +17987,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L191
+    jz .L190
     push qword [rbp-32]
     push 1
     call f_jr_aget ; jsig II>I
@@ -18002,16 +18001,16 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L192
+    jz .L191
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L192:
+.L191:
     push qword [rbp-8]
     push qword [rbp+40]
-    call f_Frame__uget_factories ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_factories ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-72]
@@ -18024,7 +18023,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L193
+    jz .L192
     lea rax, [jlso_b6a502973f54c94607fd]
     shr rax, 3
     push rax
@@ -18041,26 +18040,26 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L194
+    jz .L193
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L194:
-    jmp .L195
 .L193:
+    jmp .L194
+.L192:
     cmp qword [g_jexc], 0
-    je .L196
+    je .L195
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L196:
 .L195:
+.L194:
     push qword [rbp+40]
-    call f_Frame__uget_factories ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_factories ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-72]
@@ -18068,7 +18067,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     add rsp, 16
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
@@ -18115,13 +18114,13 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L197
+    jz .L196
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L197:
+.L196:
     push qword [rbp+40]
     push qword [rbp-72]
     call f_jm_layers_1__hS__xString ; jsig II>I
@@ -18134,13 +18133,13 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L198
+    jz .L197
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L198:
+.L197:
     push qword [rbp+40]
     push qword [rbp-72]
     push qword [rbp-88]
@@ -18150,20 +18149,20 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L199
+    jz .L198
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L199:
+.L198:
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L200
-.L191:
+    jmp .L199
+.L190:
     push qword [rbp-48]
     lea rax, [jlso_ee084ebc7dde5788db2b]
     shr rax, 3
@@ -18171,7 +18170,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jnz .L202
+    jnz .L201
     push qword [rbp-48]
     lea rax, [jlso_c61c76ab28af473cac76]
     shr rax, 3
@@ -18179,8 +18178,8 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L201
-.L202:
+    jz .L200
+.L201:
     push qword [rbp-64]
     lea rax, [rbp-56]
     push rax
@@ -18199,13 +18198,13 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L203
+    jz .L202
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L203:
+.L202:
     push qword [rbp+40]
     push qword [rbp-32]
     push 2
@@ -18222,13 +18221,13 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L204
+    jz .L203
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L204:
+.L203:
     push qword [rbp-8]
     lea rax, [jlso_f83ba479f0a70ee12b70]
     shr rax, 3
@@ -18247,7 +18246,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L205
+    jz .L204
     push qword [rbp-16]
     lea rax, [jlso_9286618fe0b2c104a3fb]
     shr rax, 3
@@ -18272,24 +18271,24 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L206
+    jz .L205
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L206:
-    jmp .L207
 .L205:
+    jmp .L206
+.L204:
     cmp qword [g_jexc], 0
-    je .L208
+    je .L207
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L208:
 .L207:
+.L206:
     push qword [rbp-56]
     call f_jgetf_gdObject__of_org_dallbinary_dgame_dlayer_dGDGameLayer ; jsig I>I
     add rsp, 8
@@ -18301,17 +18300,17 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jm_equals_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L209
+    jz .L208
     mov rax, [rbp-72]
-    jmp .L210
-.L209:
+    jmp .L209
+.L208:
     push qword [rbp-56]
     call f_jgetf_gdObject__of_org_dallbinary_dgame_dlayer_dGDGameLayer ; jsig I>I
     add rsp, 8
     push rax
     call f_jgetf_width__of_org_dallbinary_dgame_dlayout_dGDObject ; jsig I>I
     add rsp, 8
-.L210:
+.L209:
     push rax
     push qword [rbp-16]
     lea rax, [jlso_c61c76ab28af473cac76]
@@ -18320,20 +18319,34 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jm_equals_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L211
+    jz .L210
     mov rax, [rbp-72]
-    jmp .L212
-.L211:
+    jmp .L211
+.L210:
     push qword [rbp-56]
     call f_jgetf_gdObject__of_org_dallbinary_dgame_dlayer_dGDGameLayer ; jsig I>I
     add rsp, 8
     push rax
     call f_jgetf_height__of_org_dallbinary_dgame_dlayout_dGDObject ; jsig I>I
     add rsp, 8
-.L212:
+.L211:
     push rax
     call f_jm_updateSize_2__hII__xint_int ; jsig III>I
     add rsp, 24
+    push qword [rbp-8]
+    call f_jr_st ; jsig I>I
+    add rsp, 8
+    test rax, rax
+    jz .L212
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L212:
+    push qword [rbp-56]
+    call f_jm_updateSize_0 ; jsig I>I
+    add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
     add rsp, 8
@@ -18345,27 +18358,13 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     add rsp, 16
     jmp .ret
 .L213:
-    push qword [rbp-56]
-    call f_jm_updateSize_0 ; jsig I>I
-    add rsp, 8
-    push qword [rbp-8]
-    call f_jr_st ; jsig I>I
-    add rsp, 8
-    test rax, rax
-    jz .L214
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L214:
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-    jmp .L215
-.L201:
+    jmp .L214
+.L200:
     push qword [rbp-48]
     lea rax, [jlso_c4e50c49ffe8a0dad2db]
     shr rax, 3
@@ -18373,7 +18372,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L216
+    jz .L215
     call f_jr_lmark ; jsig >I
     mov [rbp-72], rax
     push qword [rbp+40]
@@ -18392,13 +18391,13 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L217
+    jz .L216
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L217:
+.L216:
     push qword [rbp-80]
     call f_jm_iterator_0 ; jsig I>I
     add rsp, 8
@@ -18410,16 +18409,16 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L218
+    jz .L217
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L218:
+.L217:
     call f_jr_lmark ; jsig >I
     mov [rbp-96], rax
-.L219:
+.L218:
     push qword [rbp-96]
     call f_jr_lto ; jsig I>I
     add rsp, 8
@@ -18431,9 +18430,9 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jnz .L221
-    jmp .L220
-.L221:
+    jnz .L220
+    jmp .L219
+.L220:
     push qword [rbp-88]
     call f_jm_next_0 ; jsig I>I
     add rsp, 8
@@ -18445,13 +18444,13 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L222
+    jz .L221
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L222:
+.L221:
     push qword [rbp-8]
     push qword [rbp-104]
     call f_jm_isDestroyed_0 ; jsig I>I
@@ -18463,7 +18462,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L223
+    jz .L222
     push qword [rbp-104]
     push 1
     call f_jm_setDestroyed_1__hZ__xboolean ; jsig II>I
@@ -18472,15 +18471,29 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L224
+    jz .L223
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L224:
-    jmp .L225
 .L223:
+    jmp .L224
+.L222:
+    cmp qword [g_jexc], 0
+    je .L225
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L225:
+.L224:
+    jmp .L218
+.L219:
+    push qword [rbp-72]
+    call f_jr_lto ; jsig I>I
+    add rsp, 8
     cmp qword [g_jexc], 0
     je .L226
     push qword [rbp-8]
@@ -18489,20 +18502,6 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     add rsp, 16
     jmp .ret
 .L226:
-.L225:
-    jmp .L219
-.L220:
-    push qword [rbp-72]
-    call f_jr_lto ; jsig I>I
-    add rsp, 8
-    cmp qword [g_jexc], 0
-    je .L227
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-.L227:
     push qword [rbp+40]
     push qword [rbp-32]
     push 0
@@ -18518,13 +18517,13 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L228
+    jz .L227
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L228:
+.L227:
     push qword [rbp-8]
     lea rax, [jlso_cf09b780270de81b3335]
     shr rax, 3
@@ -18537,9 +18536,9 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jm_equals_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L230
+    jz .L229
     push qword [rbp+40]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     lea rax, [jlso_0088cfcb855ff3c47238]
@@ -18548,34 +18547,34 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jm_containsKey_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L230
+    jz .L229
     mov eax, 1
-    jmp .L231
-.L230:
+    jmp .L230
+.L229:
     xor eax, eax
-.L231:
+.L230:
     push rax
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L229
+    jz .L228
     push qword [rbp+40]
     push 1
-    call f_Frame__uset_receiverDeleted ; jsig II>I
+    call f_GDExtensionExpression_Frame__uset_receiverDeleted ; jsig II>I
     add rsp, 16
-    jmp .L232
-.L229:
+    jmp .L231
+.L228:
     cmp qword [g_jexc], 0
-    je .L233
+    je .L232
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L233:
 .L232:
+.L231:
     push qword [rbp+40]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-32]
@@ -18589,20 +18588,20 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L234
+    jz .L233
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L234:
+.L233:
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L235
-.L216:
+    jmp .L234
+.L215:
     push qword [rbp-48]
     lea rax, [jlso_a653ed12f0bcfa634e98]
     shr rax, 3
@@ -18610,7 +18609,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jnz .L237
+    jnz .L236
     push qword [rbp-48]
     lea rax, [jlso_ec00d5cfb19b01dd8f1a]
     shr rax, 3
@@ -18618,7 +18617,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jnz .L237
+    jnz .L236
     push qword [rbp-48]
     lea rax, [jlso_61a88e1fc523e801a92d]
     shr rax, 3
@@ -18626,7 +18625,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jnz .L237
+    jnz .L236
     push qword [rbp-48]
     lea rax, [jlso_6f051d193814776d5b2a]
     shr rax, 3
@@ -18634,10 +18633,10 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L236
-.L237:
+    jz .L235
+.L236:
     push qword [rbp+40]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     call f_jgetf_topDown__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig I>I
@@ -18677,20 +18676,20 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L238
+    jz .L237
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L238:
+.L237:
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L239
-.L236:
+    jmp .L238
+.L235:
     push qword [rbp-48]
     lea rax, [jlso_f25ad75d4bbaa7445001]
     shr rax, 3
@@ -18698,7 +18697,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jnz .L241
+    jnz .L240
     push qword [rbp-48]
     lea rax, [jlso_54949d201857288128d0]
     shr rax, 3
@@ -18706,10 +18705,10 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L240
-.L241:
+    jz .L239
+.L240:
     push qword [rbp+40]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     call f_jgetf_platforms__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig I>I
@@ -18731,14 +18730,14 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jm_endsWith_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L242
+    jz .L241
     lea rax, [jlso_f8241dd6e8e5f7836553]
     shr rax, 3
-    jmp .L243
-.L242:
+    jmp .L242
+.L241:
     lea rax, [jlso_6861eefc7e645ef24ca7]
     shr rax, 3
-.L243:
+.L242:
     push rax
     call f_jm_control_2__hOS ; jsig III>I
     add rsp, 24
@@ -18746,20 +18745,20 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L244
+    jz .L243
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L244:
+.L243:
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L245
-.L240:
+    jmp .L244
+.L239:
     push qword [rbp-48]
     lea rax, [jlso_dcabb2f817a7850e74cd]
     shr rax, 3
@@ -18767,9 +18766,9 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L246
+    jz .L245
     push qword [rbp+40]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     call f_jgetf_platforms__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig I>I
@@ -18799,20 +18798,20 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L247
+    jz .L246
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L247:
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-    jmp .L248
 .L246:
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+    jmp .L247
+.L245:
     push qword [rbp-48]
     lea rax, [jlso_6afad8def38820439c9c]
     shr rax, 3
@@ -18820,9 +18819,9 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L249
+    jz .L248
     push qword [rbp+40]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     call f_jgetf_platforms__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig I>I
@@ -18852,20 +18851,20 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L250
+    jz .L249
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L250:
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-    jmp .L251
 .L249:
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+    jmp .L250
+.L248:
     push qword [rbp-48]
     lea rax, [jlso_db5be27494e2b6fb7a8c]
     shr rax, 3
@@ -18873,9 +18872,9 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L252
+    jz .L251
     push qword [rbp+40]
-    call f_Frame__uget_state ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_state ; jsig I>I
     add rsp, 8
     push rax
     call f_jgetf_platforms__of_org_dallbinary_dgame_dcanvas_dGDInstructionState ; jsig I>I
@@ -18911,20 +18910,20 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L253
+    jz .L252
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L253:
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-    jmp .L254
 .L252:
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+    jmp .L253
+.L251:
     push qword [rbp-48]
     lea rax, [jlso_d4aebf13cbf7e8e6e9f6]
     shr rax, 3
@@ -18932,7 +18931,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jnz .L256
+    jnz .L255
     push qword [rbp-48]
     lea rax, [jlso_9cd14272bf9844536d57]
     shr rax, 3
@@ -18940,10 +18939,10 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L255
-.L256:
+    jz .L254
+.L255:
     push qword [rbp+40]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
@@ -18981,20 +18980,20 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L257
+    jz .L256
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L257:
+.L256:
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L258
-.L255:
+    jmp .L257
+.L254:
     push qword [rbp-48]
     lea rax, [jlso_7d7926a3a2cec281bd0b]
     shr rax, 3
@@ -19002,7 +19001,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L259
+    jz .L258
     call f_jr_lmark ; jsig >I
     mov [rbp-72], rax
     push qword [rbp+40]
@@ -19021,13 +19020,13 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L260
+    jz .L259
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L260:
+.L259:
     push qword [rbp-80]
     call f_jm_iterator_0 ; jsig I>I
     add rsp, 8
@@ -19039,16 +19038,16 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L261
+    jz .L260
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L261:
+.L260:
     call f_jr_lmark ; jsig >I
     mov [rbp-96], rax
-.L262:
+.L261:
     push qword [rbp-96]
     call f_jr_lto ; jsig I>I
     add rsp, 8
@@ -19060,9 +19059,9 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jnz .L264
-    jmp .L263
-.L264:
+    jnz .L263
+    jmp .L262
+.L263:
     push qword [rbp-88]
     call f_jm_next_0 ; jsig I>I
     add rsp, 8
@@ -19074,13 +19073,13 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L265
+    jz .L264
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L265:
+.L264:
     push qword [rbp+40]
     push qword [rbp+40]
     push qword [rbp-32]
@@ -19098,33 +19097,33 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L266
+    jz .L265
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L265:
+    jmp .L261
+.L262:
+    push qword [rbp-72]
+    call f_jr_lto ; jsig I>I
+    add rsp, 8
+    cmp qword [g_jexc], 0
+    je .L266
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
 .L266:
-    jmp .L262
-.L263:
-    push qword [rbp-72]
-    call f_jr_lto ; jsig I>I
-    add rsp, 8
-    cmp qword [g_jexc], 0
-    je .L267
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L267:
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-    jmp .L268
-.L259:
+    jmp .L267
+.L258:
     push qword [rbp-48]
     lea rax, [jlso_6075da03f393f96624b1]
     shr rax, 3
@@ -19132,7 +19131,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L269
+    jz .L268
     push qword [rbp+40]
     push qword [rbp-32]
     push 0
@@ -19150,13 +19149,13 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L270
+    jz .L269
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L270:
+.L269:
     push qword [rbp+40]
     push qword [rbp-32]
     push 1
@@ -19174,13 +19173,13 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L271
+    jz .L270
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L271:
+.L270:
     lea rax, [jlso_737b90d3e23fc1f9df7c]
     shr rax, 3
     push rax
@@ -19192,9 +19191,9 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jm_equals_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L272
+    jz .L271
     push qword [rbp+40]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-72]
@@ -19205,9 +19204,9 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jm_has_2__hOS ; jsig III>I
     add rsp, 24
     test rax, rax
-    jz .L272
+    jz .L271
     push qword [rbp+40]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-72]
@@ -19220,11 +19219,11 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     push rax
     call f_jr_strOf ; jsig I>I
     add rsp, 8
-    jmp .L273
-.L272:
+    jmp .L272
+.L271:
     lea rax, [jlso_d41d8cd98f00b204e980]
     shr rax, 3
-.L273:
+.L272:
     mov [rbp-104], rax
     push qword [rbp-104]
     call f_jr_lin ; jsig I>I
@@ -19234,15 +19233,15 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L274
+    jz .L273
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L274:
+.L273:
     push qword [rbp+40]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-72]
@@ -19269,20 +19268,20 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L275
+    jz .L274
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L275:
+.L274:
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L276
-.L269:
+    jmp .L275
+.L268:
     push qword [rbp-48]
     lea rax, [jlso_c5dfdad8c4980fd5194c]
     shr rax, 3
@@ -19290,7 +19289,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jnz .L278
+    jnz .L277
     push qword [rbp-48]
     lea rax, [jlso_c61bda1e76f6d60ab641]
     shr rax, 3
@@ -19298,8 +19297,8 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_seq ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L277
-.L278:
+    jz .L276
+.L277:
     push qword [rbp+40]
     push qword [rbp+40]
     push qword [rbp-32]
@@ -19334,46 +19333,46 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L279
+    jz .L278
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L279:
+.L278:
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L280
-.L277:
-    jmp .L3
-.L280:
+    jmp .L279
 .L276:
-.L268:
-.L258:
-.L254:
-.L251:
-.L248:
-.L245:
-.L239:
-.L235:
-.L215:
-.L200:
-.L190:
-.L187:
-.L181:
-.L178:
-.L175:
-.L172:
-.L169:
-.L166:
-.L159:
-.L156:
-.L153:
-.L150:
-.L134:
+    jmp .L3
+.L279:
+.L275:
+.L267:
+.L257:
+.L253:
+.L250:
+.L247:
+.L244:
+.L238:
+.L234:
+.L214:
+.L199:
+.L189:
+.L186:
+.L180:
+.L177:
+.L174:
+.L171:
+.L168:
+.L165:
+.L158:
+.L155:
+.L152:
+.L149:
+.L133:
 .L130:
 .L115:
 .L109:
@@ -19411,7 +19410,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L281
+    jz .L280
     push qword [rbp+40]
     push qword [rbp-16]
     lea rax, [jlso_62c7e3957324abe8ff1c]
@@ -19430,29 +19429,29 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L282
+    jz .L281
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L282:
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-    jmp .L283
 .L281:
-    cmp qword [g_jexc], 0
-    je .L284
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L284:
+    jmp .L282
+.L280:
+    cmp qword [g_jexc], 0
+    je .L283
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
 .L283:
+.L282:
     push qword [rbp-8]
     push qword [rbp-16]
     lea rax, [jlso_d3a30ff9e5c7d2afa951]
@@ -19461,7 +19460,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jm_equals_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jnz .L288
+    jnz .L287
     push qword [rbp-16]
     lea rax, [jlso_51f37cc46d0ce9bf664a]
     shr rax, 3
@@ -19469,7 +19468,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jm_equals_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jnz .L288
+    jnz .L287
     push qword [rbp-16]
     lea rax, [jlso_545817db22b07e45f6d7]
     shr rax, 3
@@ -19477,7 +19476,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jm_equals_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jnz .L288
+    jnz .L287
     push qword [rbp-16]
     lea rax, [jlso_951d6c0151f8c1a47df3]
     shr rax, 3
@@ -19485,18 +19484,18 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jm_equals_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L286
-.L288:
-    mov eax, 1
-    jmp .L287
-.L286:
-    xor eax, eax
+    jz .L285
 .L287:
+    mov eax, 1
+    jmp .L286
+.L285:
+    xor eax, eax
+.L286:
     push rax
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L285
+    jz .L284
     push qword [rbp+40]
     push qword [rbp-32]
     push 0
@@ -19513,7 +19512,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jm_equals_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jnz .L291
+    jnz .L290
     push qword [rbp-16]
     lea rax, [jlso_545817db22b07e45f6d7]
     shr rax, 3
@@ -19521,43 +19520,43 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jm_equals_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L289
-.L291:
-    mov eax, 1
-    jmp .L290
-.L289:
-    xor eax, eax
+    jz .L288
 .L290:
+    mov eax, 1
+    jmp .L289
+.L288:
+    xor eax, eax
+.L289:
     push rax
-    call f_jm_setVisible_1__hZ ; jsig II>I
+    call f_jm_setVisible_1__hZ__xboolean ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L292
+    jz .L291
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L292:
+.L291:
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L293
-.L285:
+    jmp .L292
+.L284:
     cmp qword [g_jexc], 0
-    je .L294
+    je .L293
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L294:
 .L293:
+.L292:
     push qword [rbp-16]
     lea rax, [jlso_5eb445f26c7a13a09ad9]
     shr rax, 3
@@ -19569,15 +19568,15 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L295
+    jz .L294
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L295:
+.L294:
     cmp qword [rbp-48], 0
-    jle .L296
+    jle .L295
     call f_jr_lmark ; jsig >I
     mov [rbp-56], rax
     push qword [rbp-16]
@@ -19595,13 +19594,13 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L297
+    jz .L296
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L297:
+.L296:
     push qword [rbp-8]
     push qword [rbp-64]
     lea rax, [jlso_6c020cb3be6925c6efa6]
@@ -19610,26 +19609,26 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jm_startsWith_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L299
+    jz .L298
     push qword [rbp-32]
     call f_jr_alen ; jsig I>I
     add rsp, 8
     cmp rax, 3
-    jne .L299
+    jne .L298
     mov eax, 1
-    jmp .L300
-.L299:
+    jmp .L299
+.L298:
     xor eax, eax
-.L300:
+.L299:
     push rax
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L298
+    jz .L297
     call f_jr_lmark ; jsig >I
     mov [rbp-72], rax
     push qword [rbp+40]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-32]
@@ -19655,13 +19654,13 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L301
+    jz .L300
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L301:
+.L300:
     push qword [rbp+40]
     push qword [rbp-80]
     push qword [rbp-64]
@@ -19685,15 +19684,15 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L302
+    jz .L301
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L302:
+.L301:
     push qword [rbp+40]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp+40]
@@ -19727,29 +19726,29 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L303
+    jz .L302
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L303:
+.L302:
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L304
-.L298:
+    jmp .L303
+.L297:
     cmp qword [g_jexc], 0
-    je .L305
+    je .L304
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L305:
 .L304:
+.L303:
     push qword [rbp-8]
     push qword [rbp-64]
     lea rax, [jlso_6c020cb3be6925c6efa6]
@@ -19758,26 +19757,26 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jm_startsWith_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L307
+    jz .L306
     push qword [rbp-32]
     call f_jr_alen ; jsig I>I
     add rsp, 8
     cmp rax, 4
-    jne .L307
+    jne .L306
     mov eax, 1
-    jmp .L308
-.L307:
+    jmp .L307
+.L306:
     xor eax, eax
-.L308:
+.L307:
     push rax
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L306
+    jz .L305
     call f_jr_lmark ; jsig >I
     mov [rbp-72], rax
     push qword [rbp+40]
-    call f_Frame__uget_arguments ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_arguments ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-32]
@@ -19803,13 +19802,13 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L309
+    jz .L308
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L309:
+.L308:
     push qword [rbp+40]
     push qword [rbp-80]
     push qword [rbp-64]
@@ -19833,13 +19832,13 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L310
+    jz .L309
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L310:
+.L309:
     push qword [rbp+40]
     push qword [rbp-32]
     push 0
@@ -19859,16 +19858,16 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L311
+    jz .L310
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L311:
+.L310:
     push qword [rbp-8]
     push qword [rbp+40]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-104]
@@ -19886,9 +19885,9 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L312
+    jz .L311
     push qword [rbp+40]
-    call f_Frame__uget_variables ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_variables ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-104]
@@ -19908,24 +19907,24 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L313
+    jz .L312
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L313:
-    jmp .L314
 .L312:
+    jmp .L313
+.L311:
     cmp qword [g_jexc], 0
-    je .L315
+    je .L314
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L316
-.L315:
+    jmp .L315
+.L314:
     push qword [rbp+40]
     push qword [rbp-104]
     push qword [rbp-88]
@@ -19945,37 +19944,37 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L317
+    jz .L316
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L317:
 .L316:
-.L314:
+.L315:
+.L313:
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L318
-.L306:
+    jmp .L317
+.L305:
     cmp qword [g_jexc], 0
-    je .L319
+    je .L318
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L319:
 .L318:
+.L317:
     push qword [rbp-8]
     push qword [rbp-32]
     call f_jr_alen ; jsig I>I
     add rsp, 8
     cmp rax, 4
-    jl .L321
+    jl .L320
     push qword [rbp-32]
     push 2
     call f_jr_aget ; jsig II>I
@@ -19987,21 +19986,21 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jm_equals_1__hS ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L321
+    jz .L320
     mov eax, 1
-    jmp .L322
-.L321:
+    jmp .L321
+.L320:
     xor eax, eax
-.L322:
+.L321:
     push rax
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L320
+    jz .L319
     call f_jr_lmark ; jsig >I
     mov [rbp-72], rax
     push qword [rbp+40]
-    call f_Frame__uget_game ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_game ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-16]
@@ -20021,7 +20020,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     add rsp, 16
     push rax
     push qword [rbp+40]
-    call f_Frame__uget_registry ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_registry ; jsig I>I
     add rsp, 8
     push rax
     call f_jm_extensionNode_2__hSO ; jsig III>I
@@ -20034,13 +20033,13 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L323
+    jz .L322
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L323:
+.L322:
     push 4
     call f_jr_newArrayR ; jsig I>I
     add rsp, 8
@@ -20098,13 +20097,13 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L324
+    jz .L323
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L324:
+.L323:
     push qword [rbp-80]
     push qword [rbp-88]
     push 4
@@ -20125,37 +20124,37 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L325
+    jz .L324
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L325:
+.L324:
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-    jmp .L326
-.L320:
+    jmp .L325
+.L319:
     cmp qword [g_jexc], 0
-    je .L327
+    je .L326
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L327:
 .L326:
+.L325:
     push qword [rbp-56]
     call f_jr_lto ; jsig I>I
     add rsp, 8
-.L296:
+.L295:
     push qword [rbp-8]
     push qword [rbp-16]
     push qword [rbp+40]
-    call f_Frame__uget_extension ; jsig I>I
+    call f_GDExtensionExpression_Frame__uget_extension ; jsig I>I
     add rsp, 8
     push rax
     lea rax, [jlso_5eb445f26c7a13a09ad9]
@@ -20170,7 +20169,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_cond ; jsig II>I
     add rsp, 16
     test rax, rax
-    jz .L328
+    jz .L327
     push qword [rbp+40]
     push qword [rbp-16]
     push qword [rbp-32]
@@ -20180,29 +20179,29 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L329
+    jz .L328
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L329:
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-    jmp .L330
 .L328:
-    cmp qword [g_jexc], 0
-    je .L331
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L331:
+    jmp .L329
+.L327:
+    cmp qword [g_jexc], 0
+    je .L330
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
 .L330:
+.L329:
     lea rax, [jlso_166705714e8ea853b922]
     shr rax, 3
     push rax
@@ -20219,13 +20218,13 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     call f_jr_st ; jsig I>I
     add rsp, 8
     test rax, rax
-    jz .L332
+    jz .L331
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
-.L332:
+.L331:
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II>I
@@ -20236,7 +20235,7 @@ f_Frame__m_action_3__pSZA__xString_boolean_StringA: ; jsig IIII>I
     mov rsp, rbp
     pop rbp
     ret
-f_Frame__m_setResult_1__pS: ; jsig II>I
+f_GDExtensionExpression_Frame__m_setResult_1__pS: ; jsig II>I
     push rbp
     mov rbp, rsp
     sub rsp, 16
@@ -20255,7 +20254,7 @@ f_Frame__m_setResult_1__pS: ; jsig II>I
     call f_jm_number_1__hS__xString ; jsig II>I
     add rsp, 16
     push rax
-    call f_Frame__uset_result ; jsig II>I
+    call f_GDExtensionExpression_Frame__uset_result ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I

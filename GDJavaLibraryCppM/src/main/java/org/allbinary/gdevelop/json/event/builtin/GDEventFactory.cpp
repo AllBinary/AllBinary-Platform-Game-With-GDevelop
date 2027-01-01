@@ -19,8 +19,6 @@
         
         #include "org/allbinary/gdevelop/json/event/builtin/GDEventFactory.h"
         
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <cstdint>
             #include <memory>
@@ -104,28 +102,35 @@
 #endif
 
 
-GDEventFactory::GDEventFactory() {
+GDEventFactory::GDEventFactory() : GDEventFactory(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
-        auto GDEventFactory::instance_owner() -> GDEventFactory* { static std::unique_ptr<GDEventFactory> value(new GDEventFactory()); return value.get(); }
-GDEventFactory* GDEventFactory::instance = nullptr;
+        
+auto GDEventFactory::javaConstruct() -> void {
+        }
+        
+GDEventFactory::GDEventFactory(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
 
-    auto GDEventFactory::getInstance() -> GDEventFactory* { return instance_owner(); }
+        auto GDEventFactory::instance_owner() -> JavaVar<GDEventFactory*>& { static JavaOnce<JavaVar<GDEventFactory*>> value; return value.get([](JavaVar<GDEventFactory*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDEventFactory>().get())); }); }
+/*final*/JavaFin<GDEventFactory*> GDEventFactory::instance = std::move(GDEventFactory::instance_owner());
+
+    auto GDEventFactory::getInstance() -> GDEventFactory* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 
 
     auto GDEventFactory::create(JSONObject* jsonObject) -> GDEvent*{
 
-    GDProjectStrings* gdProjectStrings = GDProjectStrings::getInstance();;
+    JavaFin<GDProjectStrings*> gdProjectStrings = (JavaTemps(), javaFresh(GDProjectStrings::getInstance()));;
     
 
-    GDEventTypeFactory* eventTypeFactory = GDEventTypeFactory::getInstance();;
+    JavaFin<GDEventTypeFactory*> eventTypeFactory = (JavaTemps(), javaFresh(GDEventTypeFactory::getInstance()));;
     
 
-    std::string type = jsonObject->getString(gdProjectStrings->TYPE);;
-    
-type= eventTypeFactory->get(type);
+    std::string type = (JavaTemps(), javaHere(jsonObject)->getString(JavaTemps().keep(gdProjectStrings->TYPE)));;
     
 
-                        if(type == eventTypeFactory->COMMENT)
+                        if((JavaTemps(), JavaObjects::equals("BuiltinCommonInstructions::JsCode", type)))
                         
                                     {
                                     
@@ -134,12 +139,28 @@ type= eventTypeFactory->get(type);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new GDCommentEvent(type, jsonObject);
+                        return JavaTemps().keep(JavaNew<GDEvent>(type, jsonObject).get());
+
+                                    }
+                                
+(JavaTemps(), type= eventTypeFactory->get(type));
+    
+
+                        if((JavaTemps(), type == eventTypeFactory->COMMENT))
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(JavaNew<GDCommentEvent>(type, jsonObject).get());
 
                                     }
                                 
                              else 
-                        if(type == eventTypeFactory->FOR_EACH)
+                        if((JavaTemps(), type == eventTypeFactory->FOR_EACH))
                         
                                     {
                                     
@@ -148,12 +169,12 @@ type= eventTypeFactory->get(type);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new GDForEachEvent(type, jsonObject);
+                        return JavaTemps().keep(JavaNew<GDForEachEvent>(type, jsonObject).get());
 
                                     }
                                 
                              else 
-                        if(type == eventTypeFactory->FOR_EACH_CHILD)
+                        if((JavaTemps(), type == eventTypeFactory->FOR_EACH_CHILD))
                         
                                     {
                                     
@@ -162,12 +183,12 @@ type= eventTypeFactory->get(type);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new GDForEachChildVariableEvent(type, jsonObject);
+                        return JavaTemps().keep(JavaNew<GDForEachChildVariableEvent>(type, jsonObject).get());
 
                                     }
                                 
                              else 
-                        if(type == eventTypeFactory->GROUP)
+                        if((JavaTemps(), type == eventTypeFactory->GROUP))
                         
                                     {
                                     
@@ -176,12 +197,12 @@ type= eventTypeFactory->get(type);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new GDGroupEvent(type, jsonObject);
+                        return JavaTemps().keep(JavaNew<GDGroupEvent>(type, jsonObject).get());
 
                                     }
                                 
                              else 
-                        if(type == eventTypeFactory->LINK)
+                        if((JavaTemps(), type == eventTypeFactory->LINK))
                         
                                     {
                                     
@@ -190,12 +211,12 @@ type= eventTypeFactory->get(type);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new GDLinkEvent(type, jsonObject);
+                        return JavaTemps().keep(JavaNew<GDLinkEvent>(type, jsonObject).get());
 
                                     }
                                 
                              else 
-                        if(type == eventTypeFactory->REPEAT)
+                        if((JavaTemps(), type == eventTypeFactory->REPEAT))
                         
                                     {
                                     
@@ -204,12 +225,12 @@ type= eventTypeFactory->get(type);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new GDRepeatEvent(type, jsonObject);
+                        return JavaTemps().keep(JavaNew<GDRepeatEvent>(type, jsonObject).get());
 
                                     }
                                 
                              else 
-                        if(type == eventTypeFactory->STANDARD)
+                        if((JavaTemps(), type == eventTypeFactory->STANDARD))
                         
                                     {
                                     
@@ -218,12 +239,12 @@ type= eventTypeFactory->get(type);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new GDStandardEvent(type, jsonObject);
+                        return JavaTemps().keep(JavaNew<GDStandardEvent>(type, jsonObject).get());
 
                                     }
                                 
                              else 
-                        if(type == eventTypeFactory->WHILE)
+                        if((JavaTemps(), type == eventTypeFactory->WHILE))
                         
                                     {
                                     
@@ -232,7 +253,7 @@ type= eventTypeFactory->get(type);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new GDWhileEvent(type, jsonObject);
+                        return JavaTemps().keep(JavaNew<GDWhileEvent>(type, jsonObject).get());
 
                                     }
                                 

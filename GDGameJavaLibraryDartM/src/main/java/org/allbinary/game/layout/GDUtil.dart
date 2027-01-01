@@ -17,6 +17,10 @@
 // package org.allbinary.game.layout
 
 import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/java/util/Date.dart';
+import 'package:allbinary/org/allbinary/game/canvas/GDSceneGlobals.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColor.dart';
+import 'package:allbinary/org/allbinary/graphics/color/BasicColorFactory.dart';
 import 'package:allbinary/org/allbinary/canvas/GameGlobalsFactory.dart';
 import 'package:allbinary/org/allbinary/game/configuration/persistance/GDStructure.dart';
 import 'package:allbinary/org/allbinary/game/rand/MyRandomFactory.dart';
@@ -35,6 +39,11 @@ class GDUtil {
     late GameGlobalsFactory gameGlobalsFactory;
     late GameTickDisplayInfoSingleton gameTickDisplayInfoSingleton;
     late GameTickTimeDelayHelper globalsGameTickTimeDelayHelper;
+    bool adaptResolution = false;
+    dynamic resizeMode;
+    int resolutionWidth = 0;
+    int resolutionHeight = 0;
+    late String currentSceneName;
     late StringMaker fStringMaker;
 
     // Java field initializers run after the base constructor
@@ -45,6 +54,11 @@ class GDUtil {
     this.gameGlobalsFactory = GameGlobalsFactory.getInstance();
     this.gameTickDisplayInfoSingleton = GameTickDisplayInfoSingleton.getInstance();
     this.globalsGameTickTimeDelayHelper = GameTickTimeDelayHelper(JSystem.currentTimeMillis());
+    this.adaptResolution = false;
+    this.resizeMode = "";
+    this.resolutionWidth = 0;
+    this.resolutionHeight = 0;
+    this.currentSceneName = "";
     this.fStringMaker = StringMaker();
     }
 
@@ -59,17 +73,252 @@ class GDUtil {
     
 
     double TimeDelta() {
-        return (this.globalsGameTickTimeDelayHelper.timeDelta).toDouble() * .001;
+        return (this.globalsGameTickTimeDelayHelper.timeDelta).toDouble() * 0.001;
     }
     
 
-    int SceneWindowWidth() {
+    void setAdaptResolution(bool enabled, int projectWidth, int projectHeight) {
+        if (enabled && this.resolutionWidth == 0) {
+            this.setResolution(projectWidth, projectHeight);
+        }
+        this.adaptResolution = enabled;
+    }
+    
+
+    void setResizeMode(dynamic mode) {
+        this.resizeMode = mode;
+    }
+    
+
+    bool mouseInsideCanvas() {
+        final int x = this.MouseX();
+        final int y = this.MouseY();
+        return x >= 0 && y >= 0 && x < this.ScreenWidth() && y < this.gameTickDisplayInfoSingleton.getLastHeight();
+    }
+    
+
+    void setResolution(int width, int height) {
+        if (width > 0 && height > 0) {
+            this.resolutionWidth = width;
+            this.resolutionHeight = height;
+        }
+    }
+    
+
+    void resetResolution() {
+        this.adaptResolution = false;
+        this.resizeMode = "";
+        this.resolutionWidth = 0;
+        this.resolutionHeight = 0;
+    }
+    
+
+    int ScreenWidth() {
         return this.gameTickDisplayInfoSingleton.getLastWidth();
     }
     
 
+    void setCurrentSceneName(String name) {
+        this.currentSceneName = name;
+    }
+    
+
+    String CurrentSceneName() {
+        return this.currentSceneName;
+    }
+    
+
+    int SceneWindowWidth() {
+        final int physical = this.gameTickDisplayInfoSingleton.getLastWidth();
+        final int other = this.gameTickDisplayInfoSingleton.getLastHeight();
+        if (this.adaptResolution && this.resolutionHeight > 0 && physical > 0 && other > 0 && (("adaptWidth" == this.resizeMode) || (("scaleOuter" == this.resizeMode) && physical * this.resolutionHeight > other * this.resolutionWidth))) {
+            return jint((this.resolutionHeight * physical ~/ other));
+        }
+        return (this.resolutionWidth > 0 ? this.resolutionWidth : physical);
+    }
+    
+
+    double getWindowHeightScale(int designHeight) {
+        final int height = this.gameTickDisplayInfoSingleton.getLastHeight();
+        return (height > 0 ? jfloat((jfloat((height).toDouble())) / jfloat((designHeight).toDouble())) : 1.0);
+    }
+    
+
     int SceneWindowHeight() {
-        return this.gameTickDisplayInfoSingleton.getLastHeight();
+        final int physical = this.gameTickDisplayInfoSingleton.getLastHeight();
+        final int other = this.gameTickDisplayInfoSingleton.getLastWidth();
+        if (this.adaptResolution && this.resolutionWidth > 0 && physical > 0 && other > 0 && (("adaptHeight" == this.resizeMode) || (("scaleOuter" == this.resizeMode) && physical * this.resolutionWidth > other * this.resolutionHeight))) {
+            return jint((this.resolutionWidth * physical ~/ other));
+        }
+        return (this.resolutionHeight > 0 ? this.resolutionHeight : physical);
+    }
+    
+
+    BasicColor createTint(int argb) {
+        return BasicColorFactory.getInstance().createInstanceA(argb & -16777216, argb & 0xffffff);
+    }
+    
+
+    int RandomInRange(int a, int b) {
+        return jint((a < b ? a : b) + (this.Random(jint((jint(b - a)).abs())) as int));
+    }
+    
+
+    int CameraBorderLeft([dynamic p0 = jnone, dynamic p1 = jnone]) {
+        if (identical(p0, jnone)) {
+            return this.CameraBorderLeft$0();
+        }
+        if (!identical(p0, jnone) && identical(p1, jnone) && jMatchesJavaReference<String>(p0)) {
+            return this.CameraBorderLeft$1(p0);
+        }
+        if (!identical(p1, jnone) && jMatchesJavaReference<String>(p0) && p1 is int) {
+            return this.CameraBorderLeft$2(p0, p1);
+        }
+        throw JException('NoSuchMethodError', 'CameraBorderLeft');
+    }
+
+    int CameraBorderLeft$0() {
+        return jint(this.CameraX("", 0) - (this.SceneWindowWidth() ~/ 2 as int));
+    }
+    
+
+    int CameraBorderLeft$1(String layer) {
+        return this.CameraBorderLeft(layer, 0);
+    }
+    
+
+    int CameraBorderTop([dynamic p0 = jnone, dynamic p1 = jnone]) {
+        if (!identical(p0, jnone) && identical(p1, jnone) && jMatchesJavaReference<String>(p0)) {
+            return this.CameraBorderTop$1(p0);
+        }
+        if (!identical(p1, jnone) && jMatchesJavaReference<String>(p0) && p1 is int) {
+            return this.CameraBorderTop$2(p0, p1);
+        }
+        if (identical(p0, jnone)) {
+            return this.CameraBorderTop$0();
+        }
+        throw JException('NoSuchMethodError', 'CameraBorderTop');
+    }
+
+    int CameraBorderTop$1(String layer) {
+        return this.CameraBorderTop(layer, 0);
+    }
+    
+
+    int CameraBorderBottom([dynamic p0 = jnone, dynamic p1 = jnone]) {
+        if (!identical(p0, jnone) && identical(p1, jnone) && jMatchesJavaReference<String>(p0)) {
+            return this.CameraBorderBottom$1(p0);
+        }
+        if (!identical(p1, jnone) && jMatchesJavaReference<String>(p0) && p1 is int) {
+            return this.CameraBorderBottom$2(p0, p1);
+        }
+        if (identical(p0, jnone)) {
+            return this.CameraBorderBottom$0();
+        }
+        throw JException('NoSuchMethodError', 'CameraBorderBottom');
+    }
+
+    int CameraBorderBottom$1(String layer) {
+        return this.CameraBorderBottom(layer, 0);
+    }
+    
+
+    double CameraZoom(String layer, int camera) {
+        return (GDSceneGlobals.hasCurrent() ? GDSceneGlobals.current().instructions.cameraZoom(layer) : 1.0);
+    }
+    
+
+    int CameraBorderLeft$2(String layer, int camera) {
+        return jint(this.CameraX(layer, camera) - (this.SceneWindowWidth() ~/ 2 as int));
+    }
+    
+
+    int CameraBorderTop$2(String layer, int camera) {
+        return jint(this.CameraY(layer, camera) - (this.SceneWindowHeight() ~/ 2 as int));
+    }
+    
+
+    int CameraBorderRight([dynamic p0 = jnone, dynamic p1 = jnone]) {
+        if (!identical(p1, jnone) && jMatchesJavaReference<String>(p0) && p1 is int) {
+            return this.CameraBorderRight$2(p0, p1);
+        }
+        if (identical(p0, jnone)) {
+            return this.CameraBorderRight$0();
+        }
+        if (!identical(p0, jnone) && identical(p1, jnone) && jMatchesJavaReference<String>(p0)) {
+            return this.CameraBorderRight$1(p0);
+        }
+        throw JException('NoSuchMethodError', 'CameraBorderRight');
+    }
+
+    int CameraBorderRight$2(String layer, int camera) {
+        return jint(this.CameraBorderLeft(layer, camera) + (this.SceneWindowWidth() as int));
+    }
+    
+
+    int CameraBorderBottom$2(String layer, int camera) {
+        return jint(this.CameraBorderTop(layer, camera) + (this.SceneWindowHeight() as int));
+    }
+    
+
+    int CameraBorderTop$0() {
+        return jint(this.CameraY("", 0) - (this.SceneWindowHeight() ~/ 2 as int));
+    }
+    
+
+    int CameraBorderRight$0() {
+        return jint(this.CameraBorderLeft() + (this.SceneWindowWidth() as int));
+    }
+    
+
+    int CameraBorderRight$1(String layer) {
+        final int width = this.SceneWindowWidth();
+        return jint(this.CameraX(layer, 0) - width ~/ 2 + width);
+    }
+    
+
+    int CameraBorderBottom$0() {
+        return jint(this.CameraBorderTop() + (this.SceneWindowHeight() as int));
+    }
+    
+
+    int CursorX([dynamic p0 = jnone, dynamic p1 = jnone]) {
+        if (identical(p0, jnone)) {
+            return this.CursorX$0();
+        }
+        if (!identical(p1, jnone) && jMatchesJavaReference<String>(p0) && p1 is int) {
+            return this.CursorX$2(p0, p1);
+        }
+        throw JException('NoSuchMethodError', 'CursorX');
+    }
+
+    int CursorX$0() {
+        return jint(this.MouseX() + (this.CameraBorderLeft() as int));
+    }
+    
+
+    int CursorY([dynamic p0 = jnone, dynamic p1 = jnone]) {
+        if (identical(p0, jnone)) {
+            return this.CursorY$0();
+        }
+        if (!identical(p1, jnone) && jMatchesJavaReference<String>(p0) && p1 is int) {
+            return this.CursorY$2(p0, p1);
+        }
+        throw JException('NoSuchMethodError', 'CursorY');
+    }
+
+    int CursorY$0() {
+        return jint(this.MouseY() + (this.CameraBorderTop() as int));
+    }
+    
+
+    int CursorX$2(String layer, int camera) {
+        return jint(this.MouseX() + (this.CameraBorderLeft(layer, camera) as int));
+    }
+    
+
+    int CursorY$2(String layer, int camera) {
+        return jint(this.MouseY() + (this.CameraBorderTop(layer, camera) as int));
     }
     
 
@@ -84,32 +333,85 @@ class GDUtil {
     }
 
     int Random$1$I(int range) {
-        return this.randomFactory.getAbsoluteNextInt(range + 1);
+        return this.randomFactory.getAbsoluteNextInt(jint(range + 1));
+    }
+    
+
+    double DistanceBetweenPositions(double x, double y, double otherX, double otherY) {
+        final double dx = otherX - x;
+        final double dy = otherY - y;
+        return JMath.sqrt(dx * dx + dy * dy);
+    }
+    
+
+    int lerp(int start, int end, double fraction) {
+        return jint(JMath.round((start).toDouble() + ((end).toDouble() - (start).toDouble()) * fraction));
+    }
+    
+
+    dynamic RandomWithStep([dynamic p0 = jnone, dynamic p1 = jnone, dynamic p2 = jnone]) {
+        if (!identical(p2, jnone) && p0 is double && p1 is double && p2 is double) {
+            return this.RandomWithStep$3$D_D_D(p0, p1, p2);
+        }
+        if (!identical(p2, jnone) && p0 is int && p1 is int && p2 is int) {
+            return this.RandomWithStep$3$I_I_I(p0, p1, p2);
+        }
+        throw JException('NoSuchMethodError', 'RandomWithStep');
+    }
+
+    double RandomWithStep$3$D_D_D(double min, double max, double step) {
+        if (max <= min || step <= 0.0) {
+            return min;
+        }
+        final double intervals = (max - min) / step;
+        final double choices = JMath.floor(intervals + JMath.ulp(intervals)) + 1.0;
+        return JMath.minDouble(max, min + JMath.floor(JMath.random() * choices) * step);
+    }
+    
+
+    int RandomWithStep$3$I_I_I(int min, int max, int step) {
+        if (max <= min) {
+            return min;
+        }
+        final int stride = (1 > step ? 1 : step);
+        final int choices = (max - min) ~/ stride + 1;
+        if (choices <= Integer.MAX_VALUE) {
+            return jint((min + (this.Random$1$I(jint(jint(choices) - 1)) * stride as int)));
+        }
+        return jint((min + JMath.toInt64((JMath.random() * (choices).toDouble())) * stride));
+    }
+    
+
+    double RandomFloat(double range) {
+        if (range <= 0.0) {
+            return 0.0;
+        }
+        return this.Random$1$D(range);
     }
     
 
     double Random$1$D(double range) {
-        return ((this.randomFactory.getAbsoluteNextInt(JMath.toInt32((range * 1000.0)))).toDouble()) / 1000.0;
+        return jfloat((jfloat((this.randomFactory.getAbsoluteNextInt(JMath.toInt32((range * 1000.0)))).toDouble())) / 1000.0);
     }
     
 
     double RandomFloatInRange(double min, double max) {
         final double next = (max - min);
-        final double nextF = next * 1000.0;
-        final int nextI = JMath.round(nextF);
+        final double nextF = jfloat(jfloat(next) * 1000.0);
+        final int nextI = jsaturate(JMath.round(nextF));
         final int random = this.randomFactory.getAbsoluteNextInt(nextI);
-        final double randomF = (random).toDouble();
-        final double result = min + (randomF / 1000.0);
+        final double randomF = jfloat((random).toDouble());
+        final double result = jfloat(jfloat(min) + (jfloat(randomF / 1000.0)));
         return result;
     }
     
 
     double RandomFloatInRange_2(double min, double max) {
-        final double nextF = (max - min) * 1000.0;
-        final int nextI = JMath.round(nextF);
+        final double nextF = jfloat((jfloat(max - min)) * 1000.0);
+        final int nextI = jsaturate(JMath.round(nextF));
         final int random = this.randomFactory.getAbsoluteNextInt(nextI);
-        final double randomF = (random).toDouble();
-        final double result = min + (randomF / 1000.0);
+        final double randomF = jfloat((random).toDouble());
+        final double result = jfloat(min + (jfloat(randomF / 1000.0)));
         return result;
     }
     
@@ -166,7 +468,7 @@ class GDUtil {
     
 
     String VariableString$1$O(dynamic anyType) {
-        return anyType.toString();
+        return jToString(anyType);
     }
     
 
@@ -218,7 +520,27 @@ class GDUtil {
     }
     
 
-    String GlobalVariableString(String value) {
+    String GlobalVariableString([dynamic p0 = jnone]) {
+        if (!identical(p0, jnone) && p0 is int) {
+            return this.GlobalVariableString$1$I(p0);
+        }
+        if (!identical(p0, jnone) && jMatchesJavaReference<String>(p0)) {
+            return this.GlobalVariableString$1$S(p0);
+        }
+        throw JException('NoSuchMethodError', 'GlobalVariableString');
+    }
+
+    String GlobalVariableString$1$I(int value) {
+        return jstr(value);
+    }
+    
+
+    String GlobalVariableString$1$I_2(int value) {
+        return jstr(value);
+    }
+    
+
+    dynamic GlobalVariableString$1$S(String value) {
         return value;
     }
     
@@ -336,33 +658,153 @@ class GDUtil {
     }
     
 
-    int MouseX$2(String string, int value) {
-        return this.gameGlobalsFactory.point.getX();
+    int MouseX$2(String layer, int camera) {
+        final double zoom = (GDSceneGlobals.hasCurrent() ? GDSceneGlobals.current().instructions.cameraZoom(layer) : 1.0);
+        final int offset = jint(this.MouseX() - (this.SceneWindowWidth() ~/ 2 as int));
+        return jint(this.CameraX(layer, camera) + jint(JMath.round((offset).toDouble() / zoom)));
     }
     
 
-    int MouseY$2(String string, int value) {
-        return this.gameGlobalsFactory.point.getY();
+    int MouseY$2(String layer, int camera) {
+        final double zoom = (GDSceneGlobals.hasCurrent() ? GDSceneGlobals.current().instructions.cameraZoom(layer) : 1.0);
+        final int offset = jint(this.MouseY() - (this.SceneWindowHeight() ~/ 2 as int));
+        return jint(this.CameraY(layer, camera) + jint(JMath.round((offset).toDouble() / zoom)));
     }
     
 
-    int CameraX(String string, int value) {
-        return 0;
+    int CameraCenterX([dynamic p0 = jnone, dynamic p1 = jnone]) {
+        if (identical(p0, jnone)) {
+            return this.CameraCenterX$0();
+        }
+        if (!identical(p0, jnone) && identical(p1, jnone) && jMatchesJavaReference<String>(p0)) {
+            return this.CameraCenterX$1(p0);
+        }
+        if (!identical(p1, jnone) && jMatchesJavaReference<String>(p0) && p1 is int) {
+            return this.CameraCenterX$2(p0, p1);
+        }
+        throw JException('NoSuchMethodError', 'CameraCenterX');
+    }
+
+    int CameraCenterX$0() {
+        return this.CameraX("", 0);
     }
     
 
-    int CameraY(String string, int value) {
-        return 0;
+    int CameraCenterY([dynamic p0 = jnone, dynamic p1 = jnone]) {
+        if (identical(p0, jnone)) {
+            return this.CameraCenterY$0();
+        }
+        if (!identical(p0, jnone) && identical(p1, jnone) && jMatchesJavaReference<String>(p0)) {
+            return this.CameraCenterY$1(p0);
+        }
+        if (!identical(p1, jnone) && jMatchesJavaReference<String>(p0) && p1 is int) {
+            return this.CameraCenterY$2(p0, p1);
+        }
+        throw JException('NoSuchMethodError', 'CameraCenterY');
+    }
+
+    int CameraCenterY$0() {
+        return this.CameraY("", 0);
     }
     
 
-    int CameraWidth(String string, int value) {
-        return this.gameTickDisplayInfoSingleton.getLastWidth();
+    int CameraCenterX$1(String layer) {
+        return this.CameraX(layer, 0);
+    }
+    
+
+    int CameraCenterY$1(String layer) {
+        return this.CameraY(layer, 0);
+    }
+    
+
+    int CameraCenterX$2(String layer, int camera) {
+        return this.CameraX(layer, camera);
+    }
+    
+
+    int CameraCenterY$2(String layer, int camera) {
+        return this.CameraY(layer, camera);
+    }
+    
+
+    int CameraX([dynamic p0 = jnone, dynamic p1 = jnone]) {
+        if (identical(p0, jnone)) {
+            return this.CameraX$0();
+        }
+        if (!identical(p1, jnone) && jMatchesJavaReference<String>(p0) && p1 is int) {
+            return this.CameraX$2(p0, p1);
+        }
+        throw JException('NoSuchMethodError', 'CameraX');
+    }
+
+    int CameraX$0() {
+        return this.CameraX("", 0);
+    }
+    
+
+    int CameraX$2(String layer, int camera) {
+        return jint(((GDSceneGlobals.hasCurrent() ? GDSceneGlobals.current().instructions.cameraLeft(layer) : 0)) + (this.SceneWindowWidth() ~/ 2 as int));
+    }
+    
+
+    int CameraY(String layer, int camera) {
+        return jint(((GDSceneGlobals.hasCurrent() ? GDSceneGlobals.current().instructions.cameraTop(layer) : 0)) + (this.SceneWindowHeight() ~/ 2 as int));
+    }
+    
+
+    int CameraWidth([dynamic p0 = jnone, dynamic p1 = jnone]) {
+        if (identical(p0, jnone)) {
+            return this.CameraWidth$0();
+        }
+        if (!identical(p1, jnone) && jMatchesJavaReference<String>(p0) && p1 is int) {
+            return this.CameraWidth$2(p0, p1);
+        }
+        throw JException('NoSuchMethodError', 'CameraWidth');
+    }
+
+    int CameraWidth$0() {
+        return this.CameraWidth("", 0);
+    }
+    
+
+    int CameraHeight([dynamic p0 = jnone, dynamic p1 = jnone]) {
+        if (identical(p0, jnone)) {
+            return this.CameraHeight$0();
+        }
+        if (!identical(p1, jnone) && jMatchesJavaReference<String>(p0) && p1 is int) {
+            return this.CameraHeight$2(p0, p1);
+        }
+        throw JException('NoSuchMethodError', 'CameraHeight');
+    }
+
+    int CameraHeight$0() {
+        return this.CameraHeight("", 0);
+    }
+    
+
+    int CameraWidth$2(String layer, int camera) {
+        return this.SceneWindowWidth();
+    }
+    
+
+    int CameraHeight$2(String layer, int camera) {
+        return this.SceneWindowHeight();
     }
     
 
     int TimerElapsedTime(TimeDelayHelper timeDelayHelper) {
         return timeDelayHelper.getElapsed(this.globalsGameTickTimeDelayHelper.lastStartTime) ~/ 1000;
+    }
+    
+
+    int GetArgumentAsNumber(int value) {
+        return value;
+    }
+    
+
+    int trunc(double value) {
+        return JMath.toInt32(value);
     }
     
 
@@ -382,17 +824,62 @@ class GDUtil {
     
 
     double floor$1$I_2(int value) {
-        return (value).toDouble();
+        return jfloat((value).toDouble());
     }
     
 
     double floor$1$D(double value) {
-        return JMath.floor(value);
+        return jfloat(JMath.floor(value));
     }
     
 
-    int mod(int value, int mod) {
+    int floor$1$D_2(double value) {
+        return JMath.toInt32(JMath.floor(value));
+    }
+    
+
+    dynamic mod([dynamic p0 = jnone, dynamic p1 = jnone]) {
+        if (!identical(p1, jnone) && p0 is double && p1 is double) {
+            return this.mod$2$D_D(p0, p1);
+        }
+        if (!identical(p1, jnone) && p0 is int && p1 is int) {
+            return this.mod$2$I_I(p0, p1);
+        }
+        throw JException('NoSuchMethodError', 'mod');
+    }
+
+    double mod$2$D_D(double value, double mod) {
+        return jfloat(((value).remainder(mod)));
+    }
+    
+
+    int mod$2$I_I(int value, int mod) {
         return (value).remainder(mod);
+    }
+    
+
+    double XFromAngleAndDistance(double degrees, double distance) {
+        return distance * JMath.cos(JMath.toRadians(degrees));
+    }
+    
+
+    double YFromAngleAndDistance(double degrees, double distance) {
+        return distance * JMath.sin(JMath.toRadians(degrees));
+    }
+    
+
+    double AngleDifference(double first, double second) {
+        return JMath.IEEEremainder(first - second, 360.0);
+    }
+    
+
+    double AngleBetweenPositions(double x1, double y1, double x2, double y2) {
+        return JMath.toDegrees(JMath.atan2(y2 - y1, x2 - x1));
+    }
+    
+
+    int clamp(int value, int minimum, int maximum) {
+        return JMath.minInt(maximum, (minimum > value ? minimum : value));
     }
     
 
@@ -416,8 +903,13 @@ class GDUtil {
     }
     
 
-    double round$1$D(double value) {
-        return (JMath.round(value)).toDouble();
+    int round$1$D(double value) {
+        return JMath.round(value);
+    }
+    
+
+    double round$1$D_2(double value) {
+        return jfloat((jsaturate(JMath.round(value))).toDouble());
     }
     
 
@@ -432,7 +924,7 @@ class GDUtil {
     }
 
     int abs$1$I(int value) {
-        return (value).abs();
+        return jint((value).abs());
     }
     
 
@@ -441,8 +933,18 @@ class GDUtil {
     }
     
 
+    double abs$1$D_2(double value) {
+        return (value).abs();
+    }
+    
+
     double log2(int value) {
         return JMath.log((value).toDouble());
+    }
+    
+
+    double sqrt(double value) {
+        return JMath.sqrt(value);
     }
     
 
@@ -456,12 +958,42 @@ class GDUtil {
     }
     
 
-    int min(int min, int max) {
+    dynamic min([dynamic p0 = jnone, dynamic p1 = jnone]) {
+        if (!identical(p1, jnone) && p0 is double && p1 is double) {
+            return this.min$2$D_D(p0, p1);
+        }
+        if (!identical(p1, jnone) && p0 is int && p1 is int) {
+            return this.min$2$I_I(p0, p1);
+        }
+        throw JException('NoSuchMethodError', 'min');
+    }
+
+    double min$2$D_D(double first, double second) {
+        return JMath.minDouble(first, second);
+    }
+    
+
+    dynamic max([dynamic p0 = jnone, dynamic p1 = jnone]) {
+        if (!identical(p1, jnone) && p0 is double && p1 is double) {
+            return this.max$2$D_D(p0, p1);
+        }
+        if (!identical(p1, jnone) && p0 is int && p1 is int) {
+            return this.max$2$I_I(p0, p1);
+        }
+        throw JException('NoSuchMethodError', 'max');
+    }
+
+    double max$2$D_D(double first, double second) {
+        return JMath.maxDouble(first, second);
+    }
+    
+
+    int min$2$I_I(int min, int max) {
         return (min < max ? min : max);
     }
     
 
-    int max(int min, int max) {
+    int max$2$I_I(int min, int max) {
         return (min > max ? min : max);
     }
     
@@ -473,6 +1005,33 @@ class GDUtil {
 
     double ToRad(double angdeg) {
         return angdeg;
+    }
+    
+
+    int Time(dynamic field) {
+        final Date now = Date();
+        switch (field) {
+            case "timestamp":
+                return now.getTime();
+            case "hour":
+                return now.getHours();
+            case "min":
+                return now.getMinutes();
+            case "sec":
+                return now.getSeconds();
+            case "mday":
+                return now.getDate();
+            case "mon":
+                return now.getMonth();
+            case "year":
+                return now.getYear();
+            case "wday":
+                return now.getDay();
+            case "yday":
+                return (now.getTime() - (Date(now.getYear(), 0, 0).getTime() as int)) ~/ 86400000;
+            default:
+                return 0;
+        }
     }
     
 
@@ -496,18 +1055,58 @@ class GDUtil {
     }
     
 
-    int TouchX(int touchId, String name, int unknown) {
-        return 0;
+    int StartedTouchCount() {
+        return GDSceneGlobals.current().instructions.startedTouches();
     }
     
 
-    int TouchY(int touchId, String name, int unknown) {
-        return 0;
+    int StartedTouchId(int index) {
+        return GDSceneGlobals.current().instructions.startedId(index);
+    }
+    
+
+    int TouchX([dynamic p0 = jnone, dynamic p1 = jnone, dynamic p2 = jnone]) {
+        if (!identical(p0, jnone) && identical(p1, jnone) && p0 is int) {
+            return this.TouchX$1(p0);
+        }
+        if (!identical(p2, jnone) && p0 is int && jMatchesJavaReference<String>(p1) && p2 is int) {
+            return this.TouchX$3(p0, p1, p2);
+        }
+        throw JException('NoSuchMethodError', 'TouchX');
+    }
+
+    int TouchX$1(int touchId) {
+        return GDSceneGlobals.current().instructions.touchCoordinate(touchId, true);
+    }
+    
+
+    int TouchY([dynamic p0 = jnone, dynamic p1 = jnone, dynamic p2 = jnone]) {
+        if (!identical(p0, jnone) && identical(p1, jnone) && p0 is int) {
+            return this.TouchY$1(p0);
+        }
+        if (!identical(p2, jnone) && p0 is int && jMatchesJavaReference<String>(p1) && p2 is int) {
+            return this.TouchY$3(p0, p1, p2);
+        }
+        throw JException('NoSuchMethodError', 'TouchY');
+    }
+
+    int TouchY$1(int touchId) {
+        return GDSceneGlobals.current().instructions.touchCoordinate(touchId, false);
+    }
+    
+
+    int TouchX$3(int touchId, String name, int unknown) {
+        return jint(this.TouchX(touchId) + (GDSceneGlobals.current().instructions.cameraLeft(name) as int));
+    }
+    
+
+    int TouchY$3(int touchId, String name, int unknown) {
+        return jint(this.TouchY(touchId) + (GDSceneGlobals.current().instructions.cameraTop(name) as int));
     }
     
 
     double ToNumber(String string) {
-        return double.parse(string);
+        return Float.parseFloat(string);
     }
     
 
@@ -585,7 +1184,7 @@ class GDUtil {
 
     String ToString$1$D(double value) {
         this.fStringMaker.delete(0, this.fStringMaker.length());
-        return this.fStringMaker.appendfloat(value).toString();
+        return jToString(this.fStringMaker.appendfloat(value));
     }
     
 

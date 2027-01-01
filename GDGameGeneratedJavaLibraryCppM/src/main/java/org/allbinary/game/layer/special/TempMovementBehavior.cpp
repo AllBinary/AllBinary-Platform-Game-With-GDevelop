@@ -56,10 +56,19 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-TempMovementBehavior::TempMovementBehavior() {
+TempMovementBehavior::TempMovementBehavior() : TempMovementBehavior(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
-        auto TempMovementBehavior::NULL_TEMP_MOVEMENT_BEHAVIOR_owner() -> TempMovementBehavior* { static std::unique_ptr<TempMovementBehavior> value(new TempMovementBehavior()); return value.get(); }
-TempMovementBehavior* TempMovementBehavior::NULL_TEMP_MOVEMENT_BEHAVIOR = TempMovementBehavior::NULL_TEMP_MOVEMENT_BEHAVIOR_owner();
+        
+auto TempMovementBehavior::javaConstruct() -> void {
+        }
+        
+TempMovementBehavior::TempMovementBehavior(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
+
+        auto TempMovementBehavior::NULL_TEMP_MOVEMENT_BEHAVIOR_owner() -> JavaVar<TempMovementBehavior*>& { static JavaOnce<JavaVar<TempMovementBehavior*>> value; return value.get([](JavaVar<TempMovementBehavior*>& made) { made = (JavaTemps(), javaFresh(JavaNew<TempMovementBehavior>().get())); }); }
+/*final*/JavaFin<TempMovementBehavior*> TempMovementBehavior::NULL_TEMP_MOVEMENT_BEHAVIOR = std::move(TempMovementBehavior::NULL_TEMP_MOVEMENT_BEHAVIOR_owner());
 
 
 

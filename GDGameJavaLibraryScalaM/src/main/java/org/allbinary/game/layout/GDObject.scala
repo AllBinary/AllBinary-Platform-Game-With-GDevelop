@@ -6,6 +6,7 @@ import _root_.javax.microedition.lcdui.Graphics
 import _root_.org.allbinary.AndroidUtil
 import _root_.org.allbinary.game.configuration.feature.Features
 import _root_.org.allbinary.game.layer.GDGameLayer
+import _root_.org.allbinary.game.layer.GDWorldImage
 import _root_.org.allbinary.game.layer.behavior.GDBehavior
 import _root_.org.allbinary.game.layer.behavior.GDBehaviorUtil
 import _root_.org.allbinary.graphics.GPoint
@@ -23,6 +24,8 @@ import _root_.org.allbinary.string.CommonLabels
 
 /**  *  * @author User  */
 class GDObject(param_width : Int, param_height : Int, param_name : String, param_type : String) {
+    import _root_.org.allbinary.game.layout.GDObject.{NO_SHARED_FRAME as _, *}
+    def NO_SHARED_FRAME : Array[GDWorldImage] = _root_.org.allbinary.game.layout.GDObject.NO_SHARED_FRAME
 
     val logUtil : LogUtil = LogUtil.getInstance()
 
@@ -51,6 +54,12 @@ class GDObject(param_width : Int, param_height : Int, param_name : String, param
 
     var zOrder : Int = scala.compiletime.uninitialized
 
+    var placementDepthBase : Int = scala.compiletime.uninitialized
+
+    var gdLayerName : String = ""
+
+    var sharedFrame : Array[GDWorldImage] = GDObject.NO_SHARED_FRAME
+
     var rotationP : Float = scala.compiletime.uninitialized
 
     var rotationZP : Float = scala.compiletime.uninitialized
@@ -69,9 +78,19 @@ class GDObject(param_width : Int, param_height : Int, param_name : String, param
 
     var customScale : Float = 1.0f
 
+    var maskAnchorX : Double = scala.compiletime.uninitialized
+
+    var maskAnchorY : Double = scala.compiletime.uninitialized
+
     var animation : Int = scala.compiletime.uninitialized
 
+    var video : GDVideoTimeline = GDVideoTimeline.EMPTY
+
+    private var turrets : Array[GDTurret] = GDObject.NO_TURRETS
+
     var timeScale : Float = 1.0f
+
+    var animationMixingDuration : Float = scala.compiletime.uninitialized
 
     var opacity : Float = 255
 
@@ -93,6 +112,22 @@ class GDObject(param_width : Int, param_height : Int, param_name : String, param
     var updateSinceSetAngle : Boolean = scala.compiletime.uninitialized
 
     var forceAngle : Int = 0
+
+    private var remainderX : Double = scala.compiletime.uninitialized
+
+    private var remainderY : Double = scala.compiletime.uninitialized
+
+    var centeredParts : Array[Array[Double]] = GDObject.NO_PARTS
+
+    var animationParts : Array[Array[Array[Double]]] = GDObject.NO_ANIMATION_PARTS
+
+    var orbitSurface : Boolean = scala.compiletime.uninitialized
+
+    var boxOriginX : Double = scala.compiletime.uninitialized
+
+    var boxOriginY : Double = scala.compiletime.uninitialized
+
+    private var centerAtOrigin : Boolean = scala.compiletime.uninitialized
 
     private val offsetX : Float = GDConfig.getInstance().getInverseScale()
 
@@ -116,10 +151,44 @@ class GDObject(param_width : Int, param_height : Int, param_name : String, param
         }
     }
 
+    def configureTurret(name : String, minimum : Double, maximum : Double, speedMax : Double, acceleration : Double, deceleration : Double, rotate : Boolean) : Unit = {
+        val configured : Array[GDTurret] = new Array[GDTurret](this.turrets.length + 1)
+        System.arraycopy(this.turrets, 0, configured, 0, this.turrets.length)
+        configured(this.turrets.length) = new GDTurret(name, minimum, maximum, speedMax, acceleration, deceleration, rotate)
+        this.turrets = configured
+    }
+
+    def turret(name : String) : GDTurret = {
+
+        {
+            val array_N84683 = this.turrets
+            var index_N84683 : Int = 0
+            while (index_N84683 < array_N84683.length) {
+                val turret : GDTurret = array_N84683(index_N84683)
+                index_N84683 += 1
+                if (turret.name.equals(name)) {
+                    return turret
+                }
+            }
+        }
+        throw new IllegalArgumentException("Unknown turret " + name)
+    }
+
+    def configureClip(frames : Int, strip : Int, rate : Double, loop : Boolean, volume : Double) : Unit = {
+        this.video = new GDVideoTimeline(frames, strip, rate, loop, volume)
+    }
+
+    def set(unknown : String, x : Double, y : Double, zOrder : Int) : Unit = {
+        this.set(unknown, x.toInt, y.toInt, zOrder)
+    }
+
     def set(unknown : String, x : Int, y : Int, zOrder : Int) : Unit = {
         this.xP = x
         this.yP = y
+        this.remainderX = 0
+        this.remainderY = 0
         this.zOrder = zOrder
+        this.placementDepthBase = 0
     }
 
     def updateScale(scaleX : Float, scaleY : Float) : Unit = {
@@ -135,8 +204,41 @@ class GDObject(param_width : Int, param_height : Int, param_name : String, param
         this.halfHeight = height / 2
     }
 
+    def hasEffect(name : String) : Boolean = {
+        return false
+    }
+
+    def usesMultipleDirections() : Boolean = {
+        return false
+    }
+
+    def Direction() : Int = {
+        return this.directionOrAngle()
+    }
+
+    def Animation() : Int = {
+        return this.animation
+    }
+
+    def directionOrAngle() : Int = {
+        val angle : Int = this.Angle()
+        if (this.usesMultipleDirections()) {
+            val normalized : Int = ((angle % 360) + 360) % 360
+            return ((normalized + 22) / 45) % 8
+        }
+        return angle
+    }
+
     def ForceAngle() : Int = {
         return this.forceAngle
+    }
+
+    def animationFrameCount() : Int = {
+        return 0
+    }
+
+    def setAnimationByIndex(index : Int) : Boolean = {
+        return this.setAnimation(this.getAnimationFromIndex(index))
     }
 
     def getAnimationFromIndex(index : Int) : String = {
@@ -161,6 +263,13 @@ class GDObject(param_width : Int, param_height : Int, param_name : String, param
         return this.height
     }
 
+    def addX(change : Double) : Unit = {
+        this.remainderX += change
+        val delta : Int = Math.round(this.remainderX).toInt
+        this.remainderX -= delta
+        this.xP += delta
+    }
+
     def setX(x : Double) : Unit = {
         this.setX(x.toInt)
     }
@@ -169,6 +278,13 @@ class GDObject(param_width : Int, param_height : Int, param_name : String, param
     def setX(x : Int) : Unit = {
         //        } else {
         this.xP = x
+    }
+
+    def addY(change : Double) : Unit = {
+        this.remainderY += change
+        val delta : Int = Math.round(this.remainderY).toInt
+        this.remainderY -= delta
+        this.yP += delta
     }
 
     def setY(y : Double) : Unit = {
@@ -186,6 +302,137 @@ class GDObject(param_width : Int, param_height : Int, param_name : String, param
 
     def Y() : Int = {
         return this.yP
+    }
+
+    def AngleToObject(other : GDObject) : Int = {
+        return this.AngleToPosition(other.CenterX(), other.CenterY())
+    }
+
+    def AngleToPosition(x : Int, y : Int) : Int = {
+        return Math.round(Math.toDegrees(Math.atan2(y - this.CenterY(), x - this.CenterX()))).toInt
+    }
+
+    def BoundingBoxLeft() : Int = {
+        return this.X()
+    }
+
+    def BoundingBoxBottom() : Int = {
+        return this.Y2()
+    }
+
+    def BoundingBoxTop() : Int = {
+        return this.Y()
+    }
+
+    def XFromAngleAndDistance(degrees : Double, distance : Double) : Double = {
+        return this.CenterX() + (distance * Math.cos(Math.toRadians(degrees)))
+    }
+
+    def YFromAngleAndDistance(degrees : Double, distance : Double) : Double = {
+        return this.CenterY() + (distance * Math.sin(Math.toRadians(degrees)))
+    }
+
+    def BoundingBoxCenterX() : Int = {
+        return this.CenterX()
+    }
+
+    def BoundingBoxCenterY() : Int = {
+        return this.CenterY()
+    }
+
+    def BoundingBoxRight() : Int = {
+        return this.X2()
+    }
+
+    def ScaleX() : Float = {
+        return this.scaleX
+    }
+
+    def ScaleY() : Float = {
+        return this.scaleY
+    }
+
+    def collisionParts() : Array[Array[Double]] = {
+        return (if ((this.animation >= 0) && (this.animation < this.animationParts.length)) this.animationParts(this.animation) else this.centeredParts)
+    }
+
+    // Test each convex part against the box axes and every edge normal in unscaled sprite space.
+    def intersectsCenteredParts(box : GDObject) : Boolean = {
+        if ((this.scaleX == 0) || (this.scaleY == 0)) {
+            return false
+        }
+        val cx : Double = (((box.X() + (box.width * 0.5)) - (box.boxOriginX * Math.abs(box.scaleX))) - this.X()) / this.scaleX
+        val cy : Double = (((box.Y() + (box.height * 0.5)) - (box.boxOriginY * Math.abs(box.scaleY))) - this.Y()) / this.scaleY
+        val halfWidth : Double = Math.abs((box.width * 0.5) / this.scaleX)
+        val halfHeight : Double = Math.abs((box.height * 0.5) / this.scaleY)
+
+        {
+            val array_N90525 = this.collisionParts()
+            var index_N90525 : Int = 0
+            while (index_N90525 < array_N90525.length) {
+                val vertices : Array[Double] = array_N90525(index_N90525)
+                index_N90525 += 1
+                var separated : Boolean = false
+
+                {
+                    var edge : Int = -4
+                    scala.util.boundary { (break_N90560 : scala.util.boundary.Label[Unit]) ?=>
+                        while (edge < vertices.length) {
+                            scala.util.boundary { (continue_N90560 : scala.util.boundary.Label[Unit]) ?=>
+                                val next : Int = (if ((edge + 2) == vertices.length) 0 else edge + 2)
+                                val nx : Double = (if (edge < 0) ((if (edge == -4) 1 else 0)) else vertices(next + 1) - vertices(edge + 1))
+                                val ny : Double = (if (edge < 0) ((if (edge == -2) 1 else 0)) else vertices(edge) - vertices(next))
+                                if ((nx == 0) && (ny == 0)) {
+                                    scala.util.boundary.break()(using continue_N90560)
+                                }
+                                val radius : Double = (halfWidth * Math.abs(nx)) + (halfHeight * Math.abs(ny))
+                                var min : Double = _root_.java.lang.Double.POSITIVE_INFINITY
+                                var max : Double = _root_.java.lang.Double.NEGATIVE_INFINITY
+
+                                {
+                                    var point : Int = 0
+                                    while (point < vertices.length) {
+                                        val distance : Double = ((vertices(point) - cx) * nx) + ((vertices(point + 1) - cy) * ny)
+                                        min = Math.min(min, distance)
+                                        max = Math.max(max, distance)
+                                        point += 2
+                                    }
+                                }
+                                if ((min > radius) || (max < -radius)) {
+                                    separated = true
+                                    scala.util.boundary.break()(using break_N90560)
+                                }
+                            }
+                            edge += 2
+                        }
+                    }
+                }
+                if (!separated) {
+                    return true
+                }
+            }
+        }
+        return false
+    }
+
+    // turns. GDWorldImage rotates about the middle, so offset its destination.
+    def rotateAboutOrigin(originX : Double, originY : Double) : Unit = {
+        this.centerAtOrigin = true
+        val radians : Double = Math.toRadians(this.Angle())
+        val cosine : Double = Math.cos(radians)
+        val sine : Double = Math.sin(radians)
+        val x : Double = (this.width * 0.5) - originX
+        val y : Double = (this.height * 0.5) - originY
+        this.boxOriginX = (this.width * 0.5) - ((x * cosine) - (y * sine))
+        this.boxOriginY = (this.height * 0.5) - ((x * sine) + (y * cosine))
+    }
+
+    def CenterX() : Int = {
+        return (if (this.centerAtOrigin) this.X() else (this.X() + (this.width / 2)) - (this.width * this.maskAnchorX).toInt)
+    }
+
+    def CenterY() : Int = {
+        return (if (this.centerAtOrigin) this.Y() else (this.Y() + (this.height / 2)) - (this.height * this.maskAnchorY).toInt)
     }
 
     def X2() : Int = {
@@ -261,10 +508,11 @@ class GDObject(param_width : Int, param_height : Int, param_name : String, param
                 adjustedAngle = (adjustedAngle + 360).toShort
             }
         }
-        //this.setAngle(adjustedAngle);
+        // The animation advances by a relative rotation, even when the event sets an absolute heading.
+        val change : Short = (adjustedAngle - this.angleP).toShort
         this.angleP = adjustedAngle
         //        if (gameLayer != CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER) {
-        gameLayer.setRotation(adjustedAngle)
+        gameLayer.setRotation(change)
     }
 
     def Angle(gameLayer : GDGameLayer) : Short = {
@@ -325,6 +573,14 @@ class GDObject(param_width : Int, param_height : Int, param_name : String, param
 }
 
 object GDObject {
+    val NO_SHARED_FRAME : Array[GDWorldImage] = new Array[GDWorldImage](0)
+
+    private val NO_TURRETS : Array[GDTurret] = new Array[GDTurret](0)
+
+    private val NO_PARTS : Array[Array[Double]] = new Array[Array[Double]](0)
+
+    private val NO_ANIMATION_PARTS : Array[Array[Array[Double]]] = new Array[Array[Array[Double]]](0)
+
 }
 
 

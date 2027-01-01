@@ -27,8 +27,6 @@
         
         #include "org/allbinary/game/canvas/GDSpecialAnimation.h"
         
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <cstdint>
             #include <memory>
@@ -69,10 +67,19 @@
 #endif
 
 
-GDSpecialAnimation::GDSpecialAnimation() : SpecialAnimation(AnimationBehavior::getInstance()){
+GDSpecialAnimation::GDSpecialAnimation(JavaBlank javaBlank) : SpecialAnimation(javaBlank) {
+            (void) javaBlank;
+        }
 
-                        //super/this constructor call is in the constructor initializer list.
-                        
+        
+GDSpecialAnimation::GDSpecialAnimation() : GDSpecialAnimation(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
+        }
+        
+auto GDSpecialAnimation::javaConstruct() -> void
+            {
+        (JavaTemps(), JavaSuper<SpecialAnimation>{this, JavaTemps().keep(AnimationBehavior::getInstance())});
+
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -80,11 +87,7 @@ GDSpecialAnimation::GDSpecialAnimation() : SpecialAnimation(AnimationBehavior::g
 
 
     auto GDSpecialAnimation::getGlobals() -> GDSceneGlobals*{
-
-
-
-                            throw RuntimeException();
-                    
+throw (JavaTemps(), RuntimeException());
 }
 
 

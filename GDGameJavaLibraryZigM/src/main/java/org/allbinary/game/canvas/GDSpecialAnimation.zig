@@ -14,7 +14,8 @@
 // package org.allbinary.game.canvas
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -33,20 +34,22 @@ pub const GDSpecialAnimation = struct {
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit();
         return this;
     }
 
     pub fn jinit(this: *Self) void {
         _ = &this;
-        Inheritance.construct(&this.base, "create1", .{ AnimationBehavior.getInstance() });
+        Inheritance.construct(&this.base, "create1", .{ (Inheritance.jx(AnimationBehavior.getInstance()) orelse return) }); if (Inheritance.thrown()) return;
         Inheritance.bindOverrides(this);
     }
     
 
     pub fn getGlobals(self: *Self) ?*GDSceneGlobals {
         _ = &self;
-        std.debug.panic("{any}", .{error.RuntimeException});
+        const JReturn_2 = ?*GDSceneGlobals;
+        { Inheritance.throwObject((Inheritance.jx(RuntimeException.create()) orelse return Inheritance.none(JReturn_2))); return Inheritance.none(JReturn_2); }
     }
 };
 

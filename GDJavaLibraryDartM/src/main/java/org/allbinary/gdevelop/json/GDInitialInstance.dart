@@ -20,7 +20,7 @@ import 'package:allbinary/org/allbinary/gdevelop/json/GDVariable.dart';
 class GDInitialInstance {
     late ABHashMap numberPropertiesMap;
     late ABHashMap stringPropertiesMap;
-    dynamic name;
+    late String name;
     double x = 0.0;
     double y = 0.0;
     double angle = 0.0;
@@ -60,9 +60,9 @@ class GDInitialInstance {
         this.zOrder = jsonObject.getInt(gdProjectStrings.Z_ORDER);
         this.personalizedSize = jsonObject.getBoolean(gdProjectStrings.CUSTOM_SIZE);
         this.layer = jsonObject.getString(gdProjectStrings.LAYER);
-        this.width = jsonObject.getDouble(gdProjectStrings.WIDTH);
-        this.height = jsonObject.getDouble(gdProjectStrings.HEIGHT);
-        this.persistentUuid = jsonObject.getString(gdProjectStrings.PERSISTED_UUID);
+        this.width = (this.personalizedSize || jsonObject.has(gdProjectStrings.WIDTH) ? jsonObject.getDouble(gdProjectStrings.WIDTH) : 0);
+        this.height = (this.personalizedSize || jsonObject.has(gdProjectStrings.HEIGHT) ? jsonObject.getDouble(gdProjectStrings.HEIGHT) : 0);
+        this.persistentUuid = (jsonObject.has(gdProjectStrings.PERSISTED_UUID) ? jsonObject.getString(gdProjectStrings.PERSISTED_UUID) : "");
         final JSONArray numberPropertiesJSONArray = jsonObject.getJSONArray(gdProjectStrings.NUMBER_PROPERTIES);
         int size = numberPropertiesJSONArray.length();
         late JSONObject nextJSONObject;

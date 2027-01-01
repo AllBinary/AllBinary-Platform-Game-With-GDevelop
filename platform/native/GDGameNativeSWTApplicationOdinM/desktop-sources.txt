@@ -1,4 +1,3 @@
-workodin/j2me/GDGameDesktopCompatibilityOdinM/src/main/java
 GDGamesP/platform/j2se/GDGameJ2SEWithSWTOdinM/src/main/java
 GDGamesP/platform/j2se/GDGameJ2SEJavaLibraryOdinM/src/main/java
 GDGamesP/platform/j2se/GDGamePCClientInfoJavaLibraryOdinM/src/main/java
@@ -274,3 +273,4 @@ workingodin/j2me/media/graphics/layer/AllBinaryTiledLayerJavaLibraryOdinM/src/ma
 workingodin/j2me/media/graphics/GraphicsBasicImageJavaLibraryOdinM/src/main/java
 xml workjavaparserxml/j2me/media/graphics/animation/sprite/AllBinaryQuarterSpriteAnimationJavaLibraryM/src/main/java
 workingodin/j2me/input/platform/pc/GameInputSwtJavaLibraryOdinM/src/main/java
+working_thirdpartyodin/physics/jbox2d/jbox2d-libraryOdin/src/main/java

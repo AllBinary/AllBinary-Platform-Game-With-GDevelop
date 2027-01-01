@@ -36,10 +36,13 @@ typedef struct OffsetBehavior OffsetBehavior;
 struct OffsetBehavior {
     BaseOffsetBehavior base;
 };
+extern const JavaRefs OffsetBehavior_refs;
 
 
 OffsetBehavior* OffsetBehavior_new(void);
 void OffsetBehavior_init(OffsetBehavior* this);
+#define OffsetBehavior_new0 OffsetBehavior_new
+#define OffsetBehavior_init0 OffsetBehavior_init
 
 OffsetBehavior* OffsetBehavior_getInstance(void);
 

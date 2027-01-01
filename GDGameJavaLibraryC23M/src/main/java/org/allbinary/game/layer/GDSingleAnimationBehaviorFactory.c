@@ -12,29 +12,33 @@
 
 
 static GDSingleAnimationBehaviorFactory* GDSingleAnimationBehaviorFactory_instance;
+JAVA_REFS_OF(GDSingleAnimationBehaviorFactory, &GDAnimationBehaviorBaseFactory_refs, -1);
 
 
+
+
+static void GDSingleAnimationBehaviorFactory_staticInitBody(void) {
+    GDAnimationBehaviorBaseFactory_staticInit();
+    J_S(J_SET(GDSingleAnimationBehaviorFactory_instance, J_X(GDSingleAnimationBehaviorFactory_new())));
+}
 
 void GDSingleAnimationBehaviorFactory_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
-    GDSingleAnimationBehaviorFactory_instance = GDSingleAnimationBehaviorFactory_new();
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.game.layer.GDSingleAnimationBehaviorFactory", GDSingleAnimationBehaviorFactory_staticInitBody);
 }
 
 void GDSingleAnimationBehaviorFactory_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("GDSingleAnimationBehaviorFactory", "GDAnimationBehaviorBaseFactory");
+    java_register_class_name("GDSingleAnimationBehaviorFactory", "org.allbinary.game.layer.GDSingleAnimationBehaviorFactory");
     java_register_method("GDSingleAnimationBehaviorFactory", "<new>", (void*) GDSingleAnimationBehaviorFactory_new);
     java_register_method("GDSingleAnimationBehaviorFactory", "create", (void*) GDSingleAnimationBehaviorFactory_create);
     java_register_method("GDSingleAnimationBehaviorFactory", "create()", (void*) GDSingleAnimationBehaviorFactory_create);
     java_register_method("GDSingleAnimationBehaviorFactory", "create@1", (void*) GDSingleAnimationBehaviorFactory_create);
+    registered = true;
 }
 
 void GDSingleAnimationBehaviorFactory_init(GDSingleAnimationBehaviorFactory* this) {
@@ -44,7 +48,7 @@ void GDSingleAnimationBehaviorFactory_init(GDSingleAnimationBehaviorFactory* thi
 }
 
 GDSingleAnimationBehaviorFactory* GDSingleAnimationBehaviorFactory_new(void) {
-    GDSingleAnimationBehaviorFactory* this = java_object_alloc(sizeof(GDSingleAnimationBehaviorFactory), "GDSingleAnimationBehaviorFactory");
+    GDSingleAnimationBehaviorFactory* this = JAVA_NEW(GDSingleAnimationBehaviorFactory);
     GDSingleAnimationBehaviorFactory_init(this);
     return this;
 }
@@ -52,11 +56,11 @@ GDSingleAnimationBehaviorFactory* GDSingleAnimationBehaviorFactory_new(void) {
 
 GDAnimationBehaviorBaseFactory* GDSingleAnimationBehaviorFactory_getInstance(void) {
     GDSingleAnimationBehaviorFactory_staticInit();
-        return (GDSingleAnimationBehaviorFactory_staticInit(), GDSingleAnimationBehaviorFactory_instance);
+        return J_X(J_LS(GDSingleAnimationBehaviorFactory_staticInit(), GDSingleAnimationBehaviorFactory_instance));
 }
 
 
 GDAnimationBehaviorBase* GDSingleAnimationBehaviorFactory_create(GDSingleAnimationBehaviorFactory* this) {
-        return GDSingleAnimationBehavior_new();
+        return J_X(J_X(GDSingleAnimationBehavior_new()));
 }
 

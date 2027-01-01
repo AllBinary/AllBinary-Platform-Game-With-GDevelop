@@ -6,7 +6,8 @@
 // package org.allbinary.gdevelop.json
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -24,7 +25,7 @@ pub const GDObject = struct {
     const Self = @This();
     pub const java_name = "org.allbinary.gdevelop.json.GDObject";
     pub const java_virtual = true;
-    jdynamic: ?Object = null,
+    jdynamic: ?Object = null, jrc: JavaRc.Rc = .{},
     jsonObject: ?*JSONObject = null,
     @"type": ?*String = null,
     name: ?*String = null,
@@ -37,10 +38,10 @@ pub const GDObject = struct {
         
         
         
-        this.tags = null;
-        this.variableList = Inheritance.upcast(?*BasicArrayList, BasicArrayListD.create());
-        this.effectsList = Inheritance.upcast(?*BasicArrayList, BasicArrayListD.create());
-        this.behaviorContentList = Inheritance.upcast(?*BasicArrayList, BasicArrayListD.create());
+        
+        JavaRc.store(&this.variableList, Inheritance.upcast(?*BasicArrayList, (Inheritance.jx(BasicArrayListD.create()) orelse return)));
+        JavaRc.store(&this.effectsList, Inheritance.upcast(?*BasicArrayList, (Inheritance.jx(BasicArrayListD.create()) orelse return)));
+        JavaRc.store(&this.behaviorContentList, Inheritance.upcast(?*BasicArrayList, (Inheritance.jx(BasicArrayListD.create()) orelse return)));
     }
     
 
@@ -48,46 +49,50 @@ pub const GDObject = struct {
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit2(@"type", jsonObject);
         return this;
     }
 
     pub fn jinit2(this: *Self, @"type": ?*String, jsonObject: ?*JSONObject) void {
         _ = &this;
-        this.initFields();
-        this.jsonObject = jsonObject;
-        const gdProjectStrings: ?*GDProjectStrings = Inheritance.upcast(?*GDProjectStrings, GDProjectStrings.getInstance());
-        this.@"type" = @"type";
-        this.name = Inheritance.upcast(@TypeOf(this.name), Inheritance.call(jsonObject.?, "getString", .{ Inheritance.fieldPointer(gdProjectStrings.?, "NAME").* }));
-        if (Inheritance.call(jsonObject.?, "has", .{ Inheritance.fieldPointer(gdProjectStrings.?, "TAGS").* })) {
-            this.tags = Inheritance.upcast(@TypeOf(this.tags), Inheritance.call(jsonObject.?, "getString", .{ Inheritance.fieldPointer(gdProjectStrings.?, "TAGS").* }));
+        this.initFields(); if (Inheritance.thrown()) return;
+        JavaRc.store(&this.jsonObject, jsonObject);
+        const gdProjectStrings: ?*GDProjectStrings = Inheritance.upcast(?*GDProjectStrings, (Inheritance.jx(GDProjectStrings.getInstance()) orelse return));
+        JavaRc.store(&this.@"type", @"type");
+        JavaRc.store(&this.name, Inheritance.upcast(@TypeOf(this.name), (Inheritance.jx((jsonObject orelse { Inheritance.raiseNull(); return; }).getString(JavaRc.rd(Inheritance.fieldPointer((gdProjectStrings orelse { Inheritance.raiseNull(); return; }), "NAME").*))) orelse return)));
+        if ((Inheritance.jx((jsonObject orelse { Inheritance.raiseNull(); return; }).has(JavaRc.rd(Inheritance.fieldPointer((gdProjectStrings orelse { Inheritance.raiseNull(); return; }), "TAGS").*))) orelse return)) {
+            JavaRc.store(&this.tags, Inheritance.upcast(@TypeOf(this.tags), (Inheritance.jx((jsonObject orelse { Inheritance.raiseNull(); return; }).getString(JavaRc.rd(Inheritance.fieldPointer((gdProjectStrings orelse { Inheritance.raiseNull(); return; }), "TAGS").*))) orelse return)));
         } else {
-            this.tags = Inheritance.upcast(@TypeOf(this.tags), Inheritance.fieldPointer(StringUtil.getInstance().?, "EMPTY_STRING").*);
+            JavaRc.store(&this.tags, Inheritance.upcast(@TypeOf(this.tags), Inheritance.fieldPointer(((Inheritance.jx(StringUtil.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }), "EMPTY_STRING").*));
         }
-        const variableJSONArray: ?*JSONArray = Inheritance.upcast(?*JSONArray, Inheritance.call(jsonObject.?, "getJSONArray", .{ Inheritance.fieldPointer(gdProjectStrings.?, "VARIABLES").* }));
-        var size: i32 = Inheritance.call(variableJSONArray.?, "length", .{  });
+        const variableJSONArray: ?*JSONArray = Inheritance.upcast(?*JSONArray, (if ((Inheritance.jx((jsonObject orelse { Inheritance.raiseNull(); return; }).has(JavaRc.rd(Inheritance.fieldPointer((gdProjectStrings orelse { Inheritance.raiseNull(); return; }), "VARIABLES").*))) orelse return)) Inheritance.toObject((Inheritance.jx((jsonObject orelse { Inheritance.raiseNull(); return; }).getJSONArray(JavaRc.rd(Inheritance.fieldPointer((gdProjectStrings orelse { Inheritance.raiseNull(); return; }), "VARIABLES").*))) orelse return)) else Inheritance.toObject((Inheritance.jx(JSONArray.create()) orelse return))));
+        var size: i32 = (Inheritance.jx((variableJSONArray orelse { Inheritance.raiseNull(); return; }).length()) orelse return);
         {
             var index: i32 = 0;
-            while (index < size) : (index += 1) {
-            _ = Inheritance.call(this.variableList.?, "add", .{ Inheritance.callStatic(GDVariable, "create1", .{ Inheritance.call(variableJSONArray.?, "getJSONObject", .{ index }) }) });
+            while ((index < size)) : (index +%= 1) {
+            const jrcl_N66632 = JavaRc.enter(); defer JavaRc.leave(jrcl_N66632);
+            _ = (Inheritance.jx(jcall_N66644: { const jcall_N66644_jo = JavaRc.rd(this.variableList); const jcall_N66644_ja = .{ (Inheritance.jx(GDVariable.create1((Inheritance.jx((variableJSONArray orelse { Inheritance.raiseNull(); return; }).getJSONObject(index)) orelse return))) orelse return) }; break :jcall_N66644 Inheritance.call((jcall_N66644_jo orelse { Inheritance.raiseNull(); return; }), "add", jcall_N66644_ja); }) orelse return);
             }
         }
-        if (Inheritance.call(jsonObject.?, "has", .{ Inheritance.fieldPointer(gdProjectStrings.?, "EFFECTS").* })) {
-            const effectsJSONArray: ?*JSONArray = Inheritance.upcast(?*JSONArray, Inheritance.call(jsonObject.?, "getJSONArray", .{ Inheritance.fieldPointer(gdProjectStrings.?, "EFFECTS").* }));
-            size = Inheritance.call(effectsJSONArray.?, "length", .{  });
+        if ((Inheritance.jx((jsonObject orelse { Inheritance.raiseNull(); return; }).has(JavaRc.rd(Inheritance.fieldPointer((gdProjectStrings orelse { Inheritance.raiseNull(); return; }), "EFFECTS").*))) orelse return)) {
+            const effectsJSONArray: ?*JSONArray = Inheritance.upcast(?*JSONArray, (Inheritance.jx((jsonObject orelse { Inheritance.raiseNull(); return; }).getJSONArray(JavaRc.rd(Inheritance.fieldPointer((gdProjectStrings orelse { Inheritance.raiseNull(); return; }), "EFFECTS").*))) orelse return));
+            size = (Inheritance.jx((effectsJSONArray orelse { Inheritance.raiseNull(); return; }).length()) orelse return);
             {
                 var index: i32 = 0;
-                while (index < size) : (index += 1) {
-                _ = Inheritance.call(this.effectsList.?, "add", .{ Inheritance.callStatic(GDEffect, "create1", .{ Inheritance.call(effectsJSONArray.?, "getJSONObject", .{ index }) }) });
+                while ((index < size)) : (index +%= 1) {
+                const jrcl_N67007 = JavaRc.enter(); defer JavaRc.leave(jrcl_N67007);
+                _ = (Inheritance.jx(jcall_N67019: { const jcall_N67019_jo = JavaRc.rd(this.effectsList); const jcall_N67019_ja = .{ (Inheritance.jx(GDEffect.create1((Inheritance.jx((effectsJSONArray orelse { Inheritance.raiseNull(); return; }).getJSONObject(index)) orelse return))) orelse return) }; break :jcall_N67019 Inheritance.call((jcall_N67019_jo orelse { Inheritance.raiseNull(); return; }), "add", jcall_N67019_ja); }) orelse return);
                 }
             }
         }
-        const behaviorsJSONArray: ?*JSONArray = Inheritance.upcast(?*JSONArray, Inheritance.call(jsonObject.?, "getJSONArray", .{ Inheritance.fieldPointer(gdProjectStrings.?, "BEHAVIORS").* }));
-        size = Inheritance.call(behaviorsJSONArray.?, "length", .{  });
+        const behaviorsJSONArray: ?*JSONArray = Inheritance.upcast(?*JSONArray, (if ((Inheritance.jx((jsonObject orelse { Inheritance.raiseNull(); return; }).has(JavaRc.rd(Inheritance.fieldPointer((gdProjectStrings orelse { Inheritance.raiseNull(); return; }), "BEHAVIORS").*))) orelse return)) Inheritance.toObject((Inheritance.jx((jsonObject orelse { Inheritance.raiseNull(); return; }).getJSONArray(JavaRc.rd(Inheritance.fieldPointer((gdProjectStrings orelse { Inheritance.raiseNull(); return; }), "BEHAVIORS").*))) orelse return)) else Inheritance.toObject((Inheritance.jx(JSONArray.create()) orelse return))));
+        size = (Inheritance.jx((behaviorsJSONArray orelse { Inheritance.raiseNull(); return; }).length()) orelse return);
         {
             var index: i32 = 0;
-            while (index < size) : (index += 1) {
-            _ = Inheritance.call(this.behaviorContentList.?, "add", .{ Inheritance.callStatic(GDBehavior, "create1", .{ Inheritance.call(behaviorsJSONArray.?, "getJSONObject", .{ index }) }) });
+            while ((index < size)) : (index +%= 1) {
+            const jrcl_N67400 = JavaRc.enter(); defer JavaRc.leave(jrcl_N67400);
+            _ = (Inheritance.jx(jcall_N67412: { const jcall_N67412_jo = JavaRc.rd(this.behaviorContentList); const jcall_N67412_ja = .{ (Inheritance.jx(GDBehavior.create1((Inheritance.jx((behaviorsJSONArray orelse { Inheritance.raiseNull(); return; }).getJSONObject(index)) orelse return))) orelse return) }; break :jcall_N67412 Inheritance.call((jcall_N67412_jo orelse { Inheritance.raiseNull(); return; }), "add", jcall_N67412_ja); }) orelse return);
             }
         }
     }

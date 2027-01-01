@@ -44,7 +44,7 @@ type GDObject =
             this.tags <- jsonObject.getString(gdProjectStrings.TAGS)
         else
             this.tags <- StringUtil.getInstance().EMPTY_STRING
-        let mutable variableJSONArray : JSONArray = jsonObject.getJSONArray(gdProjectStrings.VARIABLES)
+        let mutable variableJSONArray : JSONArray = (if jsonObject.has(gdProjectStrings.VARIABLES) then jsonObject.getJSONArray(gdProjectStrings.VARIABLES) else (new JSONArray()))
         let mutable size : int = variableJSONArray.length()
         let mutable index : int = 0
         while index < size do
@@ -57,7 +57,7 @@ type GDObject =
             while index < size do
                 ignore (this.effectsList.add((new GDEffect(effectsJSONArray.getJSONObject(index)))))
                 index <- index + 1
-        let mutable behaviorsJSONArray : JSONArray = jsonObject.getJSONArray(gdProjectStrings.BEHAVIORS)
+        let mutable behaviorsJSONArray : JSONArray = (if jsonObject.has(gdProjectStrings.BEHAVIORS) then jsonObject.getJSONArray(gdProjectStrings.BEHAVIORS) else (new JSONArray()))
         size <- behaviorsJSONArray.length()
         let mutable index : int = 0
         while index < size do

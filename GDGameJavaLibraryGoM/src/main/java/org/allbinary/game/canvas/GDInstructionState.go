@@ -467,9 +467,9 @@ func (this *GDInstructionState) InitiallyHidden(name string) {
 
 
 func (this *GDInstructionState) Inside_1(layer IGDGameLayer, point IGPoint) bool {
-point = JavaDesktopDynamic(point)
-
 layer = JavaDesktopDynamic(layer)
+
+point = JavaDesktopDynamic(point)
 
         return this.Inside(layer, this.GroupCoordinate(layer, point.GetX(), true), this.GroupCoordinate(layer, point.GetY(), false))
 }
@@ -965,15 +965,18 @@ layer = JavaDesktopDynamic(layer)
         if !this.ClickEnds.IsEmpty() {
             var last int = this.ClickEnds.Size() - 1; _ = last
             var focused bool = layer.IsVisible() && layer.GDGameLayer_().SceneLayerVisible && this.Inside(layer, Java_CollectionValue[IGPoint](this.ClickStarts.Get(last))) && this.Inside(layer, Java_CollectionValue[IGPoint](this.ClickEnds.Get(last))); _ = focused
-            layer.GetDimensionalBehavior().GetAnimationBehavior().SetFocus(focused)
+            GDTextInputFocus_GetInstance().Click(layer, focused)
+            if focused {
+                GDTextInputFocus_GetInstance().Press(layer, Java_CollectionValue[IGPoint](this.ClickEnds.Get(last)).GetX() - layer.GetXP())
+            }
         }
 }
 
 
 func GDInstructionState_InsideChoice(layer IGDGameLayer, point IGPoint, bounds []int, start int) bool {
-point = JavaDesktopDynamic(point)
-
 layer = JavaDesktopDynamic(layer)
+
+point = JavaDesktopDynamic(point)
 
 GDInstructionState_EnsureInitialized()
 
@@ -1068,11 +1071,11 @@ layer = JavaDesktopDynamic(layer)
 
 // throws Exception
 func (this *GDInstructionState) OverNamedObjects(scene IGDSceneGlobals, game IGDGlobals, name string, point IGPoint) bool {
-point = JavaDesktopDynamic(point)
-
 scene = JavaDesktopDynamic(scene)
 
 game = JavaDesktopDynamic(game)
+
+point = JavaDesktopDynamic(point)
 
         var members *ArrayList = NewArrayList(); _ = members
         this.Variables.Collect(scene, name, members)
@@ -2150,9 +2153,9 @@ func (this *GDInstructionState) Physics() *GDPhysicsWorld {
 
 
 func (this *GDInstructionState) PhysicsCoordinate(layer IGDGameLayer, point IGPoint, horizontal bool) float64 {
-point = JavaDesktopDynamic(point)
-
 layer = JavaDesktopDynamic(layer)
+
+point = JavaDesktopDynamic(point)
 
         var pixel int = func() int { if horizontal { return point.GetX() }; return point.GetY() }(); _ = pixel
         var origin int = func() int { if horizontal { return layer.GDGameLayer_().ViewOriginX }; return layer.GDGameLayer_().ViewOriginY }(); _ = origin

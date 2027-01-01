@@ -14,7 +14,8 @@
 // package org.allbinary.game.layer
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -42,18 +43,19 @@ pub const GDPrimitiveDrawingLinesOnly = struct {
     pointList: ?*BasicArrayList = null,
 
     fn initFields(this: *Self) void {
-        this.logUtil = Inheritance.upcast(?*LogUtil, LogUtil.getInstance());
-        this.pointFactory = Inheritance.upcast(?*PointFactory, PointFactory.getInstance());
-        this.NULL_ALLBINARY_LAYER = Inheritance.upcast(?*AllBinaryLayer, (jclinit_N65957: { Inheritance.clinit(AllBinaryLayer); break :jclinit_N65957 Inheritance.Declaring(AllBinaryLayer, "NULL_ALLBINARY_LAYER").NULL_ALLBINARY_LAYER; }));
-        this.colorAnimation = Animation.create();
-        this.linePathAnimation = LinePathAnimation.create();
-        this.pointList = Inheritance.upcast(?*BasicArrayList, BasicArrayListD.create());
+        JavaRc.store(&this.logUtil, Inheritance.upcast(?*LogUtil, (Inheritance.jx(LogUtil.getInstance()) orelse return)));
+        JavaRc.store(&this.pointFactory, Inheritance.upcast(?*PointFactory, (Inheritance.jx(PointFactory.getInstance()) orelse return)));
+        JavaRc.store(&this.NULL_ALLBINARY_LAYER, Inheritance.upcast(?*AllBinaryLayer, (jclinit_N65976: { if (Inheritance.initialize(AllBinaryLayer)) return; break :jclinit_N65976 Inheritance.Declaring(AllBinaryLayer, "NULL_ALLBINARY_LAYER").NULL_ALLBINARY_LAYER; })));
+        JavaRc.store(&this.colorAnimation, (Inheritance.jx(Animation.create()) orelse return));
+        JavaRc.store(&this.linePathAnimation, (Inheritance.jx(LinePathAnimation.create()) orelse return));
+        JavaRc.store(&this.pointList, Inheritance.upcast(?*BasicArrayList, (Inheritance.jx(BasicArrayListD.create()) orelse return)));
     }
 
     pub fn create() *Self {
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit();
         return this;
     }
@@ -72,33 +74,34 @@ pub const GDPrimitiveDrawingLinesOnly = struct {
     
 
     pub fn clear(self: *Self) void {
-        _ = Inheritance.call(self.pointList.?, "clear", .{  });
+        _ = (JavaRc.rd(self.pointList) orelse { Inheritance.raiseNull(); return; }).clear();
     }
     
 
     pub fn addFillColor(self: *Self, basicColor: ?*BasicColor) void {
-        _ = Inheritance.call(self.colorAnimation.?, "setBasicColorP", .{ basicColor });
+        _ = Inheritance.call((JavaRc.rd(self.colorAnimation) orelse { Inheritance.raiseNull(); return; }), "setBasicColorP", .{ basicColor });
     }
     
 
     pub fn addLineV2(self: *Self, x: i32, y: i32, x2: i32, y2: i32, thickness: i32) void {
         _ = thickness;
-        _ = Inheritance.call(self.pointList.?, "add", .{ Inheritance.call(self.pointFactory.?, "createXY", .{ x, y }) });
-        _ = Inheritance.call(self.pointList.?, "add", .{ Inheritance.call(self.pointFactory.?, "createXY", .{ x2, y2 }) });
+        _ = (Inheritance.jx(jcall_N66381: { const jcall_N66381_jo = JavaRc.rd(self.pointList); const jcall_N66381_ja = .{ (Inheritance.jx((JavaRc.rd(self.pointFactory) orelse { Inheritance.raiseNull(); return; }).createXY(x, y)) orelse return) }; break :jcall_N66381 Inheritance.call((jcall_N66381_jo orelse { Inheritance.raiseNull(); return; }), "add", jcall_N66381_ja); }) orelse return);
+        _ = jcall_N66470: { const jcall_N66470_jo = JavaRc.rd(self.pointList); const jcall_N66470_ja = .{ (Inheritance.jx((JavaRc.rd(self.pointFactory) orelse { Inheritance.raiseNull(); return; }).createXY(x2, y2)) orelse return) }; break :jcall_N66470 Inheritance.call((jcall_N66470_jo orelse { Inheritance.raiseNull(); return; }), "add", jcall_N66470_ja); };
     }
     
 
     pub fn paintXY(self: *Self, graphics: ?*Graphics, x: i32, y: i32) void {
-        _ = Inheritance.call(self.colorAnimation.?, "paintXY", .{ graphics, x, y });
-        const size: i32 = Inheritance.call(self.pointList.?, "size", .{  });
+        _ = (Inheritance.jx(Inheritance.call((JavaRc.rd(self.colorAnimation) orelse { Inheritance.raiseNull(); return; }), "paintXY", .{ graphics, x, y })) orelse return);
+        const size: i32 = (Inheritance.jx((JavaRc.rd(self.pointList) orelse { Inheritance.raiseNull(); return; }).size()) orelse return);
         var point: ?*GPoint = null;
         var nextPoint: ?*GPoint = null;
         {
             var index: i32 = 1;
-            while (index < size) : (index += 2) {
-            point = Inheritance.upcast(@TypeOf(point), Inheritance.cast(?*GPoint, Inheritance.call(self.pointList.?, "get", .{ index - 1 })));
-            nextPoint = Inheritance.upcast(@TypeOf(nextPoint), Inheritance.cast(?*GPoint, Inheritance.call(self.pointList.?, "get", .{ index })));
-            _ = Inheritance.call(self.linePathAnimation.?, "paint", .{ graphics, point, nextPoint, self.NULL_ALLBINARY_LAYER });
+            while ((index < size)) : (index = (index +% @as(i32, 2))) {
+            const jrcl_N66874 = JavaRc.enter(); defer JavaRc.leave(jrcl_N66874);
+            point = JavaRc.hold(jrcl_N66874 - 1, Inheritance.upcast(@TypeOf(point), (Inheritance.jx(Inheritance.cast(?*GPoint, (Inheritance.jx((JavaRc.rd(self.pointList) orelse { Inheritance.raiseNull(); return; }).get((index -% @as(i32, 1)))) orelse return))) orelse return)));
+            nextPoint = JavaRc.hold(jrcl_N66874 - 1, Inheritance.upcast(@TypeOf(nextPoint), (Inheritance.jx(Inheritance.cast(?*GPoint, (Inheritance.jx((JavaRc.rd(self.pointList) orelse { Inheritance.raiseNull(); return; }).get(index)) orelse return))) orelse return)));
+            _ = (Inheritance.jx(Inheritance.call((JavaRc.rd(self.linePathAnimation) orelse { Inheritance.raiseNull(); return; }), "paint", .{ graphics, point, nextPoint, JavaRc.rd(self.NULL_ALLBINARY_LAYER) })) orelse return);
             }
         }
     }

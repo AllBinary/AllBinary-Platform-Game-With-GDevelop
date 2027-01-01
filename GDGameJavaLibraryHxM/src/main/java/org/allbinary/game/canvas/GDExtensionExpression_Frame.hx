@@ -86,7 +86,7 @@ using jre.lang.JavaStringMethods;
         }
         if (Std.isOfType(value, BasicArrayList)) {
             final group : BasicArrayList = (cast value : BasicArrayList);
-            for (i in 0...group.size()) {
+            for (i in 0...Std.int(group.size())) {
                 layers.add((cast group.get(i) : GDGameLayer));
             }
         } else if (jre.lang.JavaObject.isArray(value)) {
@@ -153,8 +153,8 @@ using jre.lang.JavaStringMethods;
                 keys.add(Std.string(key));
             }
         } else if (jre.lang.JavaClass.isArray(std.Type.getClass(container))) {
-            for (i in 0...jre.lang.reflect.JavaArray.getLength(container)
-            ) {
+            for (i in 0...Std.int(jre.lang.reflect.JavaArray.getLength(container)
+            )) {
                 keys.add(Std.string(i));
             }
         }
@@ -292,7 +292,7 @@ using jre.lang.JavaStringMethods;
     // throws Exception
     private function dispatch(type : String, parameters : haxe.ds.Vector<String>) : Any {
         final function_ : GDNode = this.game.extensionNode(StringTools.replace(type, "::", "__") + "GDNode", this.registry);
-        final callerSlot : Bool = Std.isOfType(function_, GDExtensionExpression) && type.indexOf("::") == type.lastIndexOf("::") && parameters.length > ((cast function_ : GDExtensionExpression)).names.length && Std.isOfType(this.arguments.get(parameters[0]), GDGameLayer);
+        final callerSlot : Bool = Std.isOfType(function_, GDExtensionExpression) && jre.lang.JavaNumber.promoted(type.indexOf("::") == type.lastIndexOf("::")) && parameters.length > ((cast function_ : GDExtensionExpression)).names.length && Std.isOfType(this.arguments.get(parameters[0]), GDGameLayer);
         final start : Int = (parameters.length > 0 && (parameters[0].isEmpty() || callerSlot) ? 1 : 0);
         final args : haxe.ds.Vector<Any> = haxe.ds.Vector.fromArrayCopy([for (index in 0...parameters.length + 1) null]);
         for (i in start...parameters.length) {
@@ -443,13 +443,13 @@ using jre.lang.JavaStringMethods;
                 
             case 9:
                 if (parameters[0].contains("[")) {
-                    return inverted != (jre.lang.JavaObject.equals(true, this.variables.get(this.scene, this.indexedPath(parameters[0]))) == this.truth(parameters[1]));
+                    return inverted != (jre.lang.JavaNumber.promoted(jre.lang.JavaObject.equals(true, this.variables.get(this.scene, this.indexedPath(parameters[0]))) == this.truth(parameters[1])));
                 }
                 if (this.arguments.containsKey(parameters[0])) {
                     return inverted != (this.truth(Std.string(this.arguments.get(parameters[0]))) == this.truth(parameters[1]));
                 }
                 if (this.hasBehaviorField(parameters[0])) {
-                    return inverted != (jre.lang.JavaObject.equals(true, this.behaviorField(parameters[0])) == this.truth(parameters[1]));
+                    return inverted != (jre.lang.JavaNumber.promoted(jre.lang.JavaObject.equals(true, this.behaviorField(parameters[0])) == this.truth(parameters[1])));
                 }
                 
             case 10:
@@ -464,7 +464,7 @@ using jre.lang.JavaStringMethods;
             case 12:
                 return inverted != GDInstructionOperands.compare(this.target(parameters[0]).gdObject.opacity, parameters[1], this.number(parameters[2]));
             case 13:
-                return inverted != (jre.lang.JavaObject.equals(true, this.variables.get(this.scene, parameters[0])) == this.truth(parameters[1]));
+                return inverted != (jre.lang.JavaNumber.promoted(jre.lang.JavaObject.equals(true, this.variables.get(this.scene, parameters[0])) == this.truth(parameters[1])));
             case 14:
                 return inverted != this.state.sceneStarted;
             case 15:
@@ -480,11 +480,11 @@ using jre.lang.JavaStringMethods;
             case 20:
                 final dx : Float = this.number(parameters[0] + ".CenterX()") - this.number(parameters[1] + ".CenterX()");
                 final dy : Float = this.number(parameters[0] + ".CenterY()") - this.number(parameters[1] + ".CenterY()");
-                return inverted != (jre.lang.JavaMath.hypot(dx, dy)
-             <= this.number(parameters[2]));
+                return inverted != (jre.lang.JavaNumber.promoted(jre.lang.JavaMath.hypot(dx, dy)
+             <= this.number(parameters[2])));
             case 21:
                 final flag : Any = this.variables.get(this.target(parameters[0]).gdObject, parameters[1]);
-                return inverted != (jre.lang.JavaObject.equals(true, flag) == this.truth(parameters[2]));
+                return inverted != (jre.lang.JavaNumber.promoted(jre.lang.JavaObject.equals(true, flag) == this.truth(parameters[2])));
             case 22:
                 final position : Float = this.number(parameters[0] + "." + type.substring(3) + "()");
                 return inverted != GDInstructionOperands.compare(position, parameters[1], this.number(parameters[2]));
@@ -652,7 +652,7 @@ using jre.lang.JavaStringMethods;
         }
         final dot : Int = expression.indexOf(String.fromCharCode(".".code));
         final separator : Int = expression.indexOf("::");
-        if (dot > 0 && separator > dot && StringTools.endsWith(expression, "()") && expression.indexOf(String.fromCharCode("(".code)) == jre.lang.JavaNumber.toInt(expression.length - 2) && Std.isOfType(this.arguments.get(expression.substring(0, dot)), GDGameLayer) && expression.indexOf(String.fromCharCode(" ".code)) < 0 && expression.indexOf(String.fromCharCode("+".code)) < 0) {
+        if (dot > 0 && separator > dot && StringTools.endsWith(expression, "()") && jre.lang.JavaNumber.promoted(expression.indexOf(String.fromCharCode("(".code)) == jre.lang.JavaNumber.toInt(expression.length - 2)) && Std.isOfType(this.arguments.get(expression.substring(0, dot)), GDGameLayer) && expression.indexOf(String.fromCharCode(" ".code)) < 0 && expression.indexOf(String.fromCharCode("+".code)) < 0) {
             return Std.string(this.property(StringTools.replace(expression, "::this.gdUtil.", "::")));
         }
         return super.text(value);
@@ -709,7 +709,7 @@ using jre.lang.JavaStringMethods;
             return jre.lang.JavaMath.dmax(this.number(args.substring(0, split)), this.number(args.substring(split + 1)));
         }
         final dot : Int = expression.indexOf(String.fromCharCode(".".code));
-        if (dot > 0 && expression.indexOf("::") > dot && Std.isOfType(this.arguments.get(expression.substring(0, dot)), GDGameLayer) && StringTools.endsWith(expression, "()") && expression.indexOf(String.fromCharCode("(".code)) == jre.lang.JavaNumber.toInt(expression.length - 2) && expression.indexOf(String.fromCharCode("*".code)) < 0 && expression.indexOf(String.fromCharCode("/".code)) < 0 && expression.indexOf(String.fromCharCode("+".code)) < 0 && expression.indexOf(String.fromCharCode("-".code)) < 0) {
+        if (dot > 0 && expression.indexOf("::") > dot && Std.isOfType(this.arguments.get(expression.substring(0, dot)), GDGameLayer) && StringTools.endsWith(expression, "()") && jre.lang.JavaNumber.promoted(expression.indexOf(String.fromCharCode("(".code)) == jre.lang.JavaNumber.toInt(expression.length - 2)) && expression.indexOf(String.fromCharCode("*".code)) < 0 && expression.indexOf(String.fromCharCode("/".code)) < 0 && expression.indexOf(String.fromCharCode("+".code)) < 0 && expression.indexOf(String.fromCharCode("-".code)) < 0) {
             return jre.lang.JavaNumber.toFloat(jre.lang.JavaObject.doubleValue(((cast this.property(expression) : Dynamic))));
         }
         return jre.lang.JavaNumber.toFloat(super.number(expression));
@@ -718,7 +718,7 @@ using jre.lang.JavaStringMethods;
     private function paintColor(drawing : GDPrimitiveDrawing, color : String, alpha : Int) : Void {
         final first : Int = color.indexOf(String.fromCharCode(";".code));
         final last : Int = color.lastIndexOf(String.fromCharCode(";".code));
-        final rgb : Int = jre.lang.Integer.parseInt(color.substring(0, first)) * 65536 + jre.lang.Integer.parseInt(color.substring(first + 1, last)) * 256 + jre.lang.Integer.parseInt(color.substring(last + 1));
+        final rgb : Int = jre.lang.JavaNumber.promoted(jre.lang.Integer.parseInt(color.substring(0, first)) * 65536) + jre.lang.JavaNumber.promoted(jre.lang.Integer.parseInt(color.substring(first + 1, last)) * 256) + jre.lang.Integer.parseInt(color.substring(last + 1));
         drawing.addFillColor(BasicColorFactory.getInstance().createInstanceA(alpha << 24, rgb));
     }
 
@@ -797,8 +797,8 @@ using jre.lang.JavaStringMethods;
             if (jcase_N96255 == 1000000 && (jswitch_N96255 == "SetNumberVariable")) jcase_N96255 = 14;
             if (jcase_N96255 == 1000000 && (jswitch_N96255 == "SetBooleanVariable")) jcase_N96255 = 15;
             if (jcase_N96255 == 1000000 && (jswitch_N96255 == "SetStringVariable")) jcase_N96255 = 16;
-            if (jcase_N96255 == 1000000 && (jswitch_N96255 == "SceneVariablePushNumber" || jswitch_N96255 == "SceneVariableRemoveAt" || jswitch_N96255 == "GlobalVariableRemoveAt" || jswitch_N96255 == "GlobalVariablePushString" || jswitch_N96255 == "PushStringToObjectVariable" || jswitch_N96255 == "CopyVariableToArgument" || jswitch_N96255 == "CopyVariableToArgument2" || jswitch_N96255 == "CopyArgumentToVariable" || jswitch_N96255 == "CopyArgumentToVariable2" || jswitch_N96255 == "PlaySound")) jcase_N96255 = 17;
-            if (jcase_N96255 == 1000000 && (jswitch_N96255 == "SetZOrder" || jswitch_N96255 == "VariableRemoveChild")) jcase_N96255 = 18;
+            if (jcase_N96255 == 1000000 && (jswitch_N96255 == "PlaySound")) jcase_N96255 = 17;
+            if (jcase_N96255 == 1000000 && (jswitch_N96255 == "SceneVariablePushNumber" || jswitch_N96255 == "SceneVariableRemoveAt" || jswitch_N96255 == "GlobalVariableRemoveAt" || jswitch_N96255 == "GlobalVariablePushString" || jswitch_N96255 == "PushStringToObjectVariable" || jswitch_N96255 == "CopyVariableToArgument" || jswitch_N96255 == "CopyVariableToArgument2" || jswitch_N96255 == "CopyArgumentToVariable" || jswitch_N96255 == "CopyArgumentToVariable2" || jswitch_N96255 == "SetZOrder" || jswitch_N96255 == "VariableRemoveChild")) jcase_N96255 = 18;
             if (jcase_N96255 == 1000000 && (jswitch_N96255 == "ResetTimer")) jcase_N96255 = 19;
             if (jcase_N96255 == 1000000 && (jswitch_N96255 == "RemoveTimer")) jcase_N96255 = 20;
             if (jcase_N96255 == 1000000 && (jswitch_N96255 == "ModVarGlobal")) jcase_N96255 = 21;
@@ -833,7 +833,7 @@ using jre.lang.JavaStringMethods;
                 return;
                 }
                 if (jcase_N96255 <= 2) {
-                this.target(parameters[0]).textStyle().color = GDRichText.rgb(this.text(parameters[1]));
+                jre.lang.JavaField.op(this.target(parameters[0]).textStyle().colorField = GDRichText.rgb(this.text(parameters[1])));
                 return;
                 }
                 if (jcase_N96255 <= 3) {
@@ -879,7 +879,7 @@ using jre.lang.JavaStringMethods;
                 final difference : Float = jre.lang.JavaNumber.toFloat(jre.lang.JavaMath.IEEEremainder(cast (this.number(parameters[1])- jre.lang.JavaNumber.toFloat(turning.gdObject.Angle())), 360.0)
             );
                 final speedLimit : Float = jre.lang.JavaMath.dabs(this.number(parameters[2]));
-                final maxTurn : Float = (speedLimit == 0.0 ? 180 : speedLimit* jre.lang.JavaNumber.toFloat(this.util.TimeDelta()));
+                final maxTurn : Float = (speedLimit == 0.0 ? 180 : jre.lang.JavaNumber.promoted(speedLimit* jre.lang.JavaNumber.toFloat(this.util.TimeDelta())));
                 this.state.eventForces.rotate(turning, jre.lang.JavaMath.dmax(-maxTurn, jre.lang.JavaMath.dmin(maxTurn, difference)));
                 return;
                 }
@@ -895,13 +895,13 @@ using jre.lang.JavaStringMethods;
                 if (dx == 0.0 && dy == 0.0) {
                     return;
                 }
-                final direction : Float = ((Math.atan2(dy, dx)) * 180 / Math.PI);
+                final direction : Float = ((Math.atan2(jre.lang.JavaNumber.toFloat(dy), jre.lang.JavaNumber.toFloat(dx))) * 180 / Math.PI);
                 if (("AddForceTowardPosition" == type)) {
                     this.state.eventForces.add(aimed, direction, this.number(parameters[3]));
                 } else {
                     final current : Float = jre.lang.JavaNumber.toFloat(aimed.gdObject.Angle());
                     final speed : Float = jre.lang.JavaMath.dabs(this.number(parameters[3]));
-                    final limit : Float = (speed == 0.0 ? 180 : speed* jre.lang.JavaNumber.toFloat(this.util.TimeDelta()));
+                    final limit : Float = (speed == 0.0 ? 180 : jre.lang.JavaNumber.promoted(speed* jre.lang.JavaNumber.toFloat(this.util.TimeDelta())));
                     final turn : Float = jre.lang.JavaNumber.toFloat(jre.lang.JavaMath.IEEEremainder(direction - current, 360)
             );
                     aimed.gdObject.setAngle(((((jre.lang.JavaMath.roundD(current + jre.lang.JavaMath.dmax(-limit, jre.lang.JavaMath.dmin(limit, turn)))).low) << 16) >> 16), aimed);

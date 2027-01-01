@@ -27,31 +27,6 @@
         
         #include "org/allbinary/game/configuration/persistance/JSONPersistance.h"
         
-#include <org/allbinary/game/layer/GDGameLayer.h>
-#include <org/allbinary/graphics/form/CommandCurrentSelectionForm.h>
-#include <org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h>
-#include <org/allbinary/graphics/form/ScrollSelectionForm.h>
-#include <org/allbinary/game/ag/ai/sequence/SequenceAI.h>
-#include <org/allbinary/game/layer/CollidableCompositeLayer.h>
-#include <org/allbinary/canvas/GameStatisticsFactory.h>
-#include <org/allbinary/game/ag/ai/DiveAndDirectionalTrackingAI.h>
-#include <org/allbinary/game/combat/damage/AnimationDamageFloaters.h>
-#include <org/allbinary/game/combat/damage/PtsDamageFloaters.h>
-#include <org/allbinary/util/ImmutableBasicArrayList.h>
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/game/input/event/DownGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/DownKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/UpKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/GameKey.h>
-#include <org/allbinary/game/input/J2MEGameKey.h>
-#include <org/allbinary/game/input/PCGameKey.h>
-#include <org/allbinary/game/score/RecordStoreHighScores.h>
-#include <org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingletonDebug.h>
-#include <org/allbinary/layer/AllBinaryLayerManager.h>
-#include <org/allbinary/layer/LayerManagerLogging.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
-#include <org/microemu/util/RecordStoreImpl.h>
 
             #include <vector>
         
@@ -62,6 +37,8 @@
 
         
             #include "java/lang/Exception.h"
+        
+            #include "java/lang/Integer.h"
         
 #include <java/io/ByteArrayInputStream.h>
 
@@ -131,119 +108,40 @@
 #endif
 
 
-JSONPersistance::JSONPersistance(std::string recordId) : BasicPersitance(recordId), tsUtil(TsUtil::getInstance()){
+JSONPersistance::JSONPersistance(JavaBlank javaBlank) : BasicPersitance(javaBlank) {
+            (void) javaBlank;
+        }
 
-                        //super/this constructor call is in the constructor initializer list.
-                        
+        
+JSONPersistance::JSONPersistance(std::string recordId) : JSONPersistance(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct(recordId));
+        }
+        
+auto JSONPersistance::javaConstruct(std::string recordId) -> void
+            {
+        (JavaTemps(), JavaSuper<BasicPersitance>{this, recordId});
+        (JavaTemps(), this->javaFields());
+
 
                             //For kotlin this is before the body of the constructor.
                     
 }
 
 
-                //@Throws(Exception.constructor)
-            
-    auto JSONPersistance::loadAll(AbeClientInformationInterface* abeClientInformation) -> void{
-this->loadAll(abeClientInformation, 1);
-    
+    auto JSONPersistance::getRecordId(AbeClientInformationInterface* client) -> std::string{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(JSONPersistance::recordName(JavaTemps().keep(BasicPersitance::getRecordId(client))));;
 }
 
 
-                //@Throws(Exception.constructor)
-            
-    auto JSONPersistance::loadAll(AbeClientInformationInterface* abeClientInformation, int32_t size) -> void{
+    auto JSONPersistance::recordName(std::string fullName) -> std::string{
 
-    RecordStore* recordStore = RecordStore::openRecordStore(this->getRecordId(abeClientInformation), true);;
-    
-
-    RecordEnumeration* recordEnum = ([](auto* receiver, auto&&... values) -> decltype(receiver->enumerateRecords(values...)) { if (auto* widget = dynamic_cast<RecordStoreImpl*>(receiver)) return widget->RecordStoreImpl::enumerateRecords(values...); return receiver->enumerateRecords(values...); }(recordStore, NullRecordFilter::NULL_RECORD_FILTER, NullRecordComparator::NULL_RECORD_COMPARATOR, true));;
-    
-this->logUtil->putF(JavaString::valueOf((new StringMaker())->append(this->persistanceStrings->NUMBER_OF_RECORDS)->appendint(recordEnum->numRecords())), this, this->persistanceStrings->LOAD_ALL);
-    
-
-    SmallIntegerSingletonFactory* smallIntegerSingletonFactory = SmallIntegerSingletonFactory::getInstance();;
-    
-
-    StringMaker* stringBuffer = new StringMaker();;
-    
-
-    ByteArrayInputStream* byteArrayInputStream;;
-    
-
-    DataInputStream* inputStream;;
-    
-
-    std::string value;;
-    
-
-    int32_t id= 0;;
-    
-
-        while(recordEnum->hasNextElement())
-        {
-id= recordEnum->nextRecordId();
-    
-stringBuffer->delete_(int32_t(0), stringBuffer->length());
-    
-this->logUtil->putF(JavaString::valueOf(stringBuffer->append(JSONPersistance::JSON_)->append(this->persistanceStrings->LOADING_ID)->appendint(id)), this, this->persistanceStrings->LOAD_ALL);
-    
-byteArrayInputStream= new ByteArrayInputStream(this->tsUtil->getRecord(recordStore, id));
-    
-inputStream= new DataInputStream(byteArrayInputStream);
-    
-
-
-
-        
-                        for (
-    int32_t index = 0;index < size; index++)
-        {
-value= inputStream->readUTF();
-    
-this->logUtil->putF(value, this, this->persistanceStrings->LOAD_ALL);
-    
-([](auto* receiver, auto&&... values) -> decltype(receiver->add(values...)) { if (auto* widget = dynamic_cast<ImmutableBasicArrayList*>(receiver)) return widget->ImmutableBasicArrayList::add(values...); return receiver->add(values...); }(this->valueList, value));;
-    
-}
-
-([](auto* receiver, auto&&... values) -> decltype(receiver->add(values...)) { if (auto* widget = dynamic_cast<ImmutableBasicArrayList*>(receiver)) return widget->ImmutableBasicArrayList::add(values...); return receiver->add(values...); }(this->idList, smallIntegerSingletonFactory->getAt(id)));;
-    
-}
-
-([](auto* receiver, auto&&... values) -> decltype(receiver->closeRecordStore(values...)) { if (auto* widget = dynamic_cast<RecordStoreImpl*>(receiver)) return widget->RecordStoreImpl::closeRecordStore(values...); return receiver->closeRecordStore(values...); }(recordStore));;
-    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    auto JSONPersistance::save(AbeClientInformationInterface* abeClientInformation, std::string stringAsJSON) -> void{
-this->logUtil->putF(JavaString::valueOf((new StringMaker())->append(JSONPersistance::JSON_)->append(this->persistanceStrings->SAVING)->append(stringAsJSON)), this, this->commonStrings->SAVE);
-    
-
-    RecordStore* recordStore = RecordStore::openRecordStore(this->getRecordId(abeClientInformation), true);;
-    
-
-    ByteArrayOutputStream* byteArrayOutputStream = new ByteArrayOutputStream();;
-    
-
-    DataOutputStream* outputStream = new DataOutputStream(byteArrayOutputStream);;
-    
-outputStream->writeUTF(JavaBoxes::unbox<std::string>(stringAsJSON));
-    
-
-    std::vector<int8_t> savedGameBytes = byteArrayOutputStream->toByteArray();;
-    
-([](auto* receiver, auto&&... values) -> decltype(receiver->addRecord(values...)) { if (auto* widget = dynamic_cast<RecordStoreImpl*>(receiver)) return widget->RecordStoreImpl::addRecord(values...); return receiver->addRecord(values...); }(recordStore, savedGameBytes, int32_t(0), static_cast<int32_t>(savedGameBytes.size())));;
-    
-([](auto* receiver, auto&&... values) -> decltype(receiver->closeRecordStore(values...)) { if (auto* widget = dynamic_cast<RecordStoreImpl*>(receiver)) return widget->RecordStoreImpl::closeRecordStore(values...); return receiver->closeRecordStore(values...); }(recordStore));;
-    
-}
-
-
-    auto JSONPersistance::getJSONAsString() -> std::string{
-
-                        if(this->valueList->size() > 0)
+                        if((JavaTemps(), JavaString::length(fullName) <= 32))
                         
                                     {
                                     
@@ -252,7 +150,195 @@ outputStream->writeUTF(JavaBoxes::unbox<std::string>(stringAsJSON));
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return JavaBoxes::unbox<std::string>(this->valueList->get(int32_t(0)));
+                        return fullName;
+
+                                    }
+                                
+
+    std::string suffix = (JavaTemps(), Integer.toHexString(JavaTemps().keep(JavaString::hashCode(fullName))));;
+    
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(JavaString::valueOf(JavaTemps().keep(JavaString::valueOf(JavaTemps().keep(JavaString::substring(fullName, int32_t(0), JavaTemps().keep(31 -JavaString::length(suffix))))) +JavaString::valueOf("_"))) +JavaString::valueOf(suffix));
+}
+
+
+                //@Throws(Exception.constructor)
+            
+    auto JSONPersistance::loadAll(AbeClientInformationInterface* abeClientInformation) -> void{
+(JavaTemps(), this->loadAll(abeClientInformation, 1));
+    
+}
+
+
+                //@Throws(Exception.constructor)
+            
+    auto JSONPersistance::loadAll(AbeClientInformationInterface* abeClientInformation, int32_t size) -> void{
+
+    JavaFin<RecordStore*> recordStore = (JavaTemps(), javaFresh(RecordStore::openRecordStore(JavaTemps().keep(this->getRecordId(abeClientInformation)), true)));;
+    
+
+    JavaFin<RecordEnumeration*> recordEnum = (JavaTemps(), javaFresh(recordStore->enumerateRecords(javaRaw(NullRecordFilter::NULL_RECORD_FILTER), javaRaw(NullRecordComparator::NULL_RECORD_COMPARATOR), true)));;
+    
+(JavaTemps(), [&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(JavaString::valueOf(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep((JavaNew<StringMaker>().get())))->append(JavaTemps().keep(javaHere(this->persistanceStrings)->NUMBER_OF_RECORDS))))->appendint(JavaTemps().keep(recordEnum->numRecords())))))); return javaHere(this->logUtil)->putF(std::move(javaOrdered1), this, JavaTemps().keep(javaHere(this->persistanceStrings)->LOAD_ALL)); }());
+    
+
+    JavaFin<SmallIntegerSingletonFactory*> smallIntegerSingletonFactory = (JavaTemps(), javaFresh(SmallIntegerSingletonFactory::getInstance()));;
+    
+
+    JavaFin<StringMaker*> stringBuffer = (JavaTemps(), javaFresh(JavaNew<StringMaker>().get()));;
+    
+
+    JavaVar<ByteArrayInputStream*> byteArrayInputStream;;
+    
+
+    JavaVar<DataInputStream*> inputStream;;
+    
+
+    std::string value;;
+    
+
+    int32_t id= 0;;
+    
+
+        while((JavaTemps(), recordEnum->hasNextElement()))
+        {
+(JavaTemps(), id= recordEnum->nextRecordId());
+    
+(JavaTemps(), stringBuffer->delete_(int32_t(0), JavaTemps().keep(stringBuffer->length())));
+    
+(JavaTemps(), [&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(JavaString::valueOf(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(stringBuffer->append(javaRaw(JSONPersistance::JSON_))))->append(JavaTemps().keep(javaHere(this->persistanceStrings)->LOADING_ID))))->appendint(id))))); return javaHere(this->logUtil)->putF(std::move(javaOrdered1), this, JavaTemps().keep(javaHere(this->persistanceStrings)->LOAD_ALL)); }());
+    
+(JavaTemps(), byteArrayInputStream= javaFresh(JavaNew<ByteArrayInputStream>(JavaTemps().keep(javaHere(this->tsUtil)->getRecord(javaRaw(recordStore), id))).get()));
+    
+(JavaTemps(), inputStream= javaFresh(JavaNew<DataInputStream>(javaRaw(byteArrayInputStream)).get()));
+    
+
+
+
+        
+                        for (
+    int32_t index = 0;index < size; index++)
+        {
+(JavaTemps(), value= inputStream->readUTF());
+    
+(JavaTemps(), javaHere(this->logUtil)->putF(value, this, JavaTemps().keep(javaHere(this->persistanceStrings)->LOAD_ALL)));
+    
+(JavaTemps(), javaHere(this->valueList)->add(value));
+    
+}
+
+(JavaTemps(), javaHere(this->idList)->add(JavaTemps().keep(smallIntegerSingletonFactory->getAt(id))));
+    
+}
+
+(JavaTemps(), recordStore->closeRecordStore());
+    
+}
+
+
+                //@Throws(Exception.constructor)
+            
+    auto JSONPersistance::save(AbeClientInformationInterface* abeClientInformation, std::string stringAsJSON) -> void{
+(JavaTemps(), javaHere(this->logUtil)->putF(JavaTemps().keep(JavaString::valueOf(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep(javaHere(JavaTemps().keep((JavaNew<StringMaker>().get())))->append(javaRaw(JSONPersistance::JSON_))))->append(JavaTemps().keep(javaHere(this->persistanceStrings)->SAVING))))->append(stringAsJSON)))), this, JavaTemps().keep(javaHere(this->commonStrings)->SAVE)));
+    
+
+    JavaFin<RecordStore*> recordStore = (JavaTemps(), javaFresh(RecordStore::openRecordStore(JavaTemps().keep(this->getRecordId(abeClientInformation)), true)));;
+    
+
+    JavaFin<ByteArrayOutputStream*> byteArrayOutputStream = (JavaTemps(), javaFresh(JavaNew<ByteArrayOutputStream>().get()));;
+    
+
+    JavaFin<DataOutputStream*> outputStream = (JavaTemps(), javaFresh(JavaNew<DataOutputStream>(javaRaw(byteArrayOutputStream)).get()));;
+    
+(JavaTemps(), outputStream->writeUTF(JavaTemps().keep(JavaBoxes::unbox<std::string>(stringAsJSON))));
+    
+
+    JavaArray<int8_t> savedGameBytes = (JavaTemps(), byteArrayOutputStream->toByteArray());;
+    
+
+        {
+        
+        auto finallyFunction_N68108 = [&]() {
+            (JavaTemps(), recordStore->closeRecordStore());
+    
+
+        };
+        
+        struct FinallyGuard_N68108 { decltype(finallyFunction_N68108)& function; bool active; ~FinallyGuard_N68108() noexcept(false) { if (active) function(); } } finallyGuard_N68108{finallyFunction_N68108, true};
+        try {
+        
+        {
+            
+    JavaFin<RecordEnumeration*> records = (JavaTemps(), javaFresh(recordStore->enumerateRecords(javaRaw(NullRecordFilter::NULL_RECORD_FILTER), javaRaw(NullRecordComparator::NULL_RECORD_COMPARATOR), false)));;
+    
+
+        {
+        
+        auto finallyFunction_N68232 = [&]() {
+            (JavaTemps(), records->destroy());
+    
+
+        };
+        
+        struct FinallyGuard_N68232 { decltype(finallyFunction_N68232)& function; bool active; ~FinallyGuard_N68232() noexcept(false) { if (active) function(); } } finallyGuard_N68232{finallyFunction_N68232, true};
+        try {
+        
+        {
+            
+                        if((JavaTemps(), records->hasNextElement()))
+                        
+                                    {
+                                    (JavaTemps(), recordStore->setRecord(JavaTemps().keep(records->nextRecordId()), savedGameBytes, int32_t(0), JavaTemps().keep(savedGameBytes.javaLength())));
+    
+
+                                    }
+                                
+                        else {
+                            (JavaTemps(), recordStore->addRecord(savedGameBytes, int32_t(0), JavaTemps().keep(savedGameBytes.javaLength())));
+    
+
+                        }
+                            
+
+        }
+
+        } catch (...) {
+            finallyGuard_N68232.active = false;
+            (JavaTemps(), finallyFunction_N68232());
+            throw;
+        }
+        }
+
+
+        }
+
+        } catch (...) {
+            finallyGuard_N68108.active = false;
+            (JavaTemps(), finallyFunction_N68108());
+            throw;
+        }
+        }
+
+}
+
+
+    auto JSONPersistance::getJSONAsString() -> std::string{
+
+                        if((JavaTemps(), javaHere(this->valueList)->size() > 0))
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return JavaTemps().keep(JavaBoxes::unbox<std::string>(JavaTemps().keep(javaHere(this->valueList)->get(int32_t(0)))));
 
                                     }
                                 
@@ -262,7 +348,13 @@ outputStream->writeUTF(JavaBoxes::unbox<std::string>(stringAsJSON));
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return StringUtil::getInstance()->EMPTY_STRING;
+                        return JavaTemps().keep(javaHere(JavaTemps().keep(StringUtil::getInstance()))->EMPTY_STRING);
+}
+
+
+    auto JSONPersistance::javaFields() -> void{
+(JavaTemps(), this->tsUtil= javaFresh(TsUtil::getInstance()));
+    
 }
 
 

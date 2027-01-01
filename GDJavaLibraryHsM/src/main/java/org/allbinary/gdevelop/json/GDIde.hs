@@ -1,4 +1,4 @@
-{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules #-}
+{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules, BangPatterns #-}
 {-# LANGUAGE TypeOperators, FlexibleInstances, FlexibleContexts, DataKinds, TypeApplications, MultiParamTypeClasses, UndecidableInstances #-}
 {-# OPTIONS_GHC -fno-cse -fno-full-laziness #-}
 -- 
@@ -211,8 +211,8 @@ load_impl this gameAsConfiguration = do
         jset (this).platformSpecificAssets (assignedValue)
         assignedValue <- (JSONObject.getJSONObject propertiesJSONObject (jget (gdProjectStrings).lOADING_SCREEN))
         jset (this).loadingScreen (assignedValue)
-        assignedValue <- (JSONObject.getJSONArray propertiesJSONObject (jget (gdProjectStrings).eXTENSION_PROPERTIES))
-        jset (this).extensionProperties (assignedValue)
+        hoisted_N67225 <- (JSONObject.has propertiesJSONObject (jget (gdProjectStrings).eXTENSION_PROPERTIES))
+        jset (this).extensionProperties ((if hoisted_N67225 then (jio (JSONObject.getJSONArray propertiesJSONObject (jget (gdProjectStrings).eXTENSION_PROPERTIES))) else JSONArray.nULL_JSONARRAY))
         assignedValue <- (JSONObject.getString propertiesJSONObject (jget (gdProjectStrings).cURRENT_PLATFORM))
         jset (this).currentPlatformName (assignedValue)
         assignedValue <- (JSONObject.getJSONArray propertiesJSONObject (jget (gdProjectStrings).pLATFORMS))

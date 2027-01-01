@@ -27,16 +27,16 @@ class CallCountGDNodeStats : JObjectBase
     alias LogUtil = org_allbinary_logic_communication_log_LogUtil.LogUtil;
     alias StringMaker = org_allbinary_logic_string_StringMaker.StringMaker;
     alias CommonSeps = org_allbinary_string_CommonSeps.CommonSeps;
-    LogUtil logUtil;
-    private string TOTAL_CALLS = "total calls: ";
-    private int SIZE = 16;
-    private long[][] totalCalls;
+    LogUtil logUtil; alias logUtil_jfield = logUtil;
+    private string TOTAL_CALLS = "total calls: "; alias TOTAL_CALLS_jfield = TOTAL_CALLS;
+    private int SIZE = 16; alias SIZE_jfield = SIZE;
+    private long[][] totalCalls; alias totalCalls_jfield = totalCalls;
 
 // Java field initializers and instance initializer blocks run after the super constructor
 private void jfields_CallCountGDNodeStats()
 {
     this.logUtil = LogUtil.getInstance();
-    this.totalCalls = new long[][](this.SIZE, 15000);
+    this.totalCalls = jnewArray!(long[][])(this.SIZE, 15000);
 }
 
 this()
@@ -74,7 +74,7 @@ this()
                     stringBuilder.append(commonSeps.COLON);
                     stringBuilder.appendint(index2);
                     stringBuilder.append(commonSeps.COLON);
-                    stringBuilder.appendlong(cast(long) (this.totalCalls[index][index2]));
+                    stringBuilder.appendlong(jprim!(long)(this.totalCalls[index][index2]));
                 }
             }
         }

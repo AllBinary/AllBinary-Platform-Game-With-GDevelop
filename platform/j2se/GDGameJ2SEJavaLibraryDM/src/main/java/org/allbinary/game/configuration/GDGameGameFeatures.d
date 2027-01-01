@@ -35,7 +35,7 @@ class GDGameGameFeatures : JObjectBase, org_allbinary_init_InitInterface.InitInt
     alias GameFeatureFactory = org_allbinary_game_configuration_feature_GameFeatureFactory.GameFeatureFactory;
     alias SensorFeatureFactory = org_allbinary_game_configuration_feature_SensorFeatureFactory.SensorFeatureFactory;
     alias InitInterface = org_allbinary_init_InitInterface.InitInterface;
-    private string GRAPHICS_OPTIONS = "Graphics Options";
+    private string GRAPHICS_OPTIONS = "Graphics Options"; alias GRAPHICS_OPTIONS_jfield = GRAPHICS_OPTIONS;
     
 
     this()

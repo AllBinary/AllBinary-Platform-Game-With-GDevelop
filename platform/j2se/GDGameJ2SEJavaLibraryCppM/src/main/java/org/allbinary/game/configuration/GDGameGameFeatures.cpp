@@ -27,14 +27,6 @@
         
         #include "org/allbinary/game/configuration/GDGameGameFeatures.h"
         
-#include <org/allbinary/canvas/GameStatisticsFactory.h>
-#include <org/allbinary/game/combat/damage/AnimationDamageFloaters.h>
-#include <org/allbinary/game/combat/damage/PtsDamageFloaters.h>
-#include <org/allbinary/util/ImmutableBasicArrayList.h>
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/game/input/mapping/InputToGameKeyMapping.h>
-#include <org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingletonDebug.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <cstdint>
             #include <memory>
@@ -88,37 +80,47 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-GDGameGameFeatures::GDGameGameFeatures(){
+GDGameGameFeatures::GDGameGameFeatures(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
+
+        
+GDGameGameFeatures::GDGameGameFeatures() : GDGameGameFeatures(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
+        }
+        
+auto GDGameGameFeatures::javaConstruct() -> void
+            {
 }
 
 
     auto GDGameGameFeatures::init() -> void{
 
-    SensorFeatureFactory* sensorFeatureFactory = SensorFeatureFactory::getInstance();;
+    JavaFin<SensorFeatureFactory*> sensorFeatureFactory = (JavaTemps(), javaFresh(SensorFeatureFactory::getInstance()));;
     
 
-    GameFeatureFactory* gameFeatureFactory = GameFeatureFactory::getInstance();;
+    JavaFin<GameFeatureFactory*> gameFeatureFactory = (JavaTemps(), javaFresh(GameFeatureFactory::getInstance()));;
     
 
-    GameConfigurationSingleton* gameConfigurationSingleton = GameConfigurationSingleton::getInstance();;
+    JavaFin<GameConfigurationSingleton*> gameConfigurationSingleton = (JavaTemps(), javaFresh(GameConfigurationSingleton::getInstance()));;
     
 
-    GameConfigurationCentral* gameConfigurationCentral = GameConfigurationCentral::getInstance();;
+    JavaFin<GameConfigurationCentral*> gameConfigurationCentral = (JavaTemps(), javaFresh(GameConfigurationCentral::getInstance()));;
     
-gameConfigurationSingleton->add(gameConfigurationCentral->VIBRATION);
+(JavaTemps(), gameConfigurationSingleton->add(JavaTemps().keep(gameConfigurationCentral->VIBRATION)));
     
-gameConfigurationSingleton->add(gameConfigurationCentral->ORIENTATION);
+(JavaTemps(), gameConfigurationSingleton->add(JavaTemps().keep(gameConfigurationCentral->ORIENTATION)));
     
-gameConfigurationSingleton->add(gameConfigurationCentral->SPEED);
+(JavaTemps(), gameConfigurationSingleton->add(JavaTemps().keep(gameConfigurationCentral->SPEED)));
     
 
-    BasicArrayList* multipleList = new BasicArrayListD();;
+    JavaFin<BasicArrayList*> multipleList = (JavaTemps(), javaFresh(JavaNew<BasicArrayListD>().get()));;
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->add(values...)) { if (auto* widget = dynamic_cast<ImmutableBasicArrayList*>(receiver)) return widget->ImmutableBasicArrayList::add(values...); return receiver->add(values...); }(multipleList, gameFeatureFactory->SOUND));;
+(JavaTemps(), multipleList->add(JavaTemps().keep(gameFeatureFactory->SOUND)));
     
-([](auto* receiver, auto&&... values) -> decltype(receiver->add(values...)) { if (auto* widget = dynamic_cast<ImmutableBasicArrayList*>(receiver)) return widget->ImmutableBasicArrayList::add(values...); return receiver->add(values...); }(multipleList, gameFeatureFactory->SCREEN_SHAKE));;
+(JavaTemps(), multipleList->add(JavaTemps().keep(gameFeatureFactory->SCREEN_SHAKE)));
     
-GameFeatureChoiceGroups::getMultipleInstance()->add(this->GRAPHICS_OPTIONS, multipleList);
+(JavaTemps(), javaHere(JavaTemps().keep(GameFeatureChoiceGroups::getMultipleInstance()))->add(javaRaw(this->GRAPHICS_OPTIONS), javaRaw(multipleList)));
     
 }
 

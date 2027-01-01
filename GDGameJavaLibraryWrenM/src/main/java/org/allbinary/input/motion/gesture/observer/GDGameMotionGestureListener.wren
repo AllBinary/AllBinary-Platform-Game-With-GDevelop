@@ -114,6 +114,9 @@ class GDGameMotionGestureListener is JObject {
                 }
                 jfirst = false
                 if (!((index < size))) break
+            if (!((allBinaryGameLayerManager.getLayerAt(index) is CollidableDestroyableDamageableLayer))) {
+                continue
+            }
             draggableGameLayer = allBinaryGameLayerManager.getLayerAt(index)
             if ((_gameLayerDraggedList.size() == 0)) {
                 if (draggableGameLayer.isDraggable) {
@@ -150,11 +153,16 @@ class GDGameMotionGestureListener is JObject {
             _gameLayerDraggedList.clear()
         }.try()
         if (jerror0 != null) {
-            var e = JR.caught(jerror0)
+            var jcaught0 = JR.caught(jerror0)
+            if (JR.isA(jcaught0, "Exception")) {
+                var e = jcaught0
             var stringBuffer = StringMaker.new()
             stringBuffer.append(_commonStrings.EXCEPTION_LABEL)
             stringBuffer.append(StringUtil.getInstance().toString(ev.getMotionGesture()))
             _logUtil.put(JR.objectString(stringBuffer), this, "release", e)
+            } else {
+                Fiber.abort(jcaught0)
+            }
         }
     }
     
@@ -169,16 +177,22 @@ class GDGameMotionGestureListener is JObject {
             }
         }.try()
         if (jerror1 != null) {
-            var e = JR.caught(jerror1)
+            var jcaught1 = JR.caught(jerror1)
+            if (JR.isA(jcaught1, "Exception")) {
+                var e = jcaught1
             var stringBuffer = StringMaker.new()
             stringBuffer.append(_commonStrings.EXCEPTION_LABEL)
             stringBuffer.append(StringUtil.getInstance().toString(ev.getMotionGesture()))
             _logUtil.put(JR.objectString(stringBuffer), this, "onMotionGestureEvent", e)
+            } else {
+                Fiber.abort(jcaught1)
+            }
         }
     }
 }
 
 import "../../../../../../org/allbinary/game/canvas/ABToGBUtil" for ABToGBUtil
+import "../../../../../../org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer" for CollidableDestroyableDamageableLayer
 import "../../../../../../org/allbinary/input/motion/gesture/TouchMotionGestureFactory" for TouchMotionGestureFactory
 import "../../../../../../org/allbinary/logic/communication/log/ForcedLogUtil" for ForcedLogUtil
 import "../../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil

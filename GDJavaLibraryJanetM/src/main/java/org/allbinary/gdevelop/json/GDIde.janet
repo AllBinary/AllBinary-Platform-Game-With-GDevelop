@@ -54,7 +54,7 @@
         (set (this :f_latestCompilationDirectory) (JR/invoke _propertiesJSONObject :jm_getString (_gdProjectStrings :f_LATEST_COMPILATION_DIRECTORY)))
         (set (this :f_platformSpecificAssets) (JR/invoke _propertiesJSONObject :jm_getJSONObject (_gdProjectStrings :f_PLATFORM_SPECIFIC_ASSETS)))
         (set (this :f_loadingScreen) (JR/invoke _propertiesJSONObject :jm_getJSONObject (_gdProjectStrings :f_LOADING_SCREEN)))
-        (set (this :f_extensionProperties) (JR/invoke _propertiesJSONObject :jm_getJSONArray (_gdProjectStrings :f_EXTENSION_PROPERTIES)))
+        (set (this :f_extensionProperties) (if (JR/invoke _propertiesJSONObject :jm_has (_gdProjectStrings :f_EXTENSION_PROPERTIES)) (JR/invoke _propertiesJSONObject :jm_getJSONArray (_gdProjectStrings :f_EXTENSION_PROPERTIES)) (JSONArray/jstatic_NULL_JSONARRAY)))
         (set (this :f_currentPlatformName) (JR/invoke _propertiesJSONObject :jm_getString (_gdProjectStrings :f_CURRENT_PLATFORM)))
         (set (this :f_platforms) (JR/invoke _propertiesJSONObject :jm_getJSONArray (_gdProjectStrings :f_PLATFORMS)))
         (set (this :f_objectsGroups) (JR/invoke _gameAsConfiguration :jm_getJSONArray (_gdProjectStrings :f_OBJECT_GROUPS)))

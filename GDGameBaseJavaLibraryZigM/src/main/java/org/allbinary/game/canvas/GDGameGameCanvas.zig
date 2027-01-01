@@ -14,7 +14,8 @@
 // package org.allbinary.game.canvas
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -87,17 +88,17 @@ pub const GDGameGameCanvas = struct {
     soundGameFeature: ?*GameFeature = null,
 
     fn initFields(this: *Self) void {
-        this.WAIT = Inheritance.call(GameSpeed.getInstance().?, "getDelay", .{  });
+        this.WAIT = (Inheritance.jx(((Inheritance.jx(GameSpeed.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }).getDelay()) orelse return);
         this.portion = 4;
         
-        this.gamePerformanceInitUpdatePaintable = GamePerformanceInitUpdatePaintable.create();
-        this.gyroOrientationSensor = Inheritance.upcast(?*AllBinaryOrientationSensor, GyroSensorFactory.getInstance());
-        this.accelerometerOrientationSensor = Inheritance.upcast(?*AllBinaryOrientationSensor, AccelerometerSensorFactory.getInstance());
-        this.playerTimeDelayHelper = Inheritance.callStatic(TimeDelayHelper, "create1", .{ 2000 });
-        this.primaryPlayerQueue = Inheritance.upcast(?*PlayerQueue, PrimaryPlayerQueueFactory.getInstance());
-        this.secondaryPlayerQueue = Inheritance.upcast(?*PlayerQueue, SecondaryPlayerQueueFactory.getInstance());
-        this.features = Inheritance.upcast(?*Features, Features.getInstance());
-        this.soundGameFeature = Inheritance.upcast(?*GameFeature, Inheritance.fieldPointer(GameFeatureFactory.getInstance().?, "SOUND").*);
+        JavaRc.store(&this.gamePerformanceInitUpdatePaintable, (Inheritance.jx(GamePerformanceInitUpdatePaintable.create()) orelse return));
+        JavaRc.store(&this.gyroOrientationSensor, Inheritance.upcast(?*AllBinaryOrientationSensor, (Inheritance.jx(GyroSensorFactory.getInstance()) orelse return)));
+        JavaRc.store(&this.accelerometerOrientationSensor, Inheritance.upcast(?*AllBinaryOrientationSensor, (Inheritance.jx(AccelerometerSensorFactory.getInstance()) orelse return)));
+        JavaRc.store(&this.playerTimeDelayHelper, (Inheritance.jx(TimeDelayHelper.create1(2000)) orelse return));
+        JavaRc.store(&this.primaryPlayerQueue, Inheritance.upcast(?*PlayerQueue, (Inheritance.jx(PrimaryPlayerQueueFactory.getInstance()) orelse return)));
+        JavaRc.store(&this.secondaryPlayerQueue, Inheritance.upcast(?*PlayerQueue, (Inheritance.jx(SecondaryPlayerQueueFactory.getInstance()) orelse return)));
+        JavaRc.store(&this.features, Inheritance.upcast(?*Features, (Inheritance.jx(Features.getInstance()) orelse return)));
+        JavaRc.store(&this.soundGameFeature, Inheritance.upcast(?*GameFeature, Inheritance.fieldPointer(((Inheritance.jx(GameFeatureFactory.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }), "SOUND").*));
     }
     
 
@@ -105,44 +106,45 @@ pub const GDGameGameCanvas = struct {
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit3(abeClientInformation, commandListener, allBinaryGameLayerManager);
         return this;
     }
 
     pub fn jinit3(this: *Self, abeClientInformation: ?*AbeClientInformationInterface, commandListener: ?*CommandListener, allBinaryGameLayerManager: ?*AllBinaryGameLayerManager) void {
         _ = &this;
-        Inheritance.construct(&this.base, "create5", .{ commandListener, allBinaryGameLayerManager, Inheritance.callStatic(BasicHighScoresFactory, "create2", .{ abeClientInformation, GDGameSoftwareInfo.getInstance() }), GDGameStaticInitializerFactory.create(), false });
-        this.initFields();
-        this.abeClientInformation = abeClientInformation;
+        Inheritance.construct(&this.base, "create5", .{ commandListener, allBinaryGameLayerManager, (Inheritance.jx(BasicHighScoresFactory.create2(abeClientInformation, (Inheritance.jx(GDGameSoftwareInfo.getInstance()) orelse return))) orelse return), (Inheritance.jx(GDGameStaticInitializerFactory.create()) orelse return), false }); if (Inheritance.thrown()) return;
+        this.initFields(); if (Inheritance.thrown()) return;
+        JavaRc.store(&this.abeClientInformation, abeClientInformation);
         Inheritance.bindOverrides(this);
     }
     
 
     pub fn initSpecialPaint(self: *Self) void {
-        _ = Inheritance.callSuper(&self.base, "initSpecialPaint", .{  });
+        _ = (Inheritance.jx(self.base.initSpecialPaint()) orelse return);
         // Java local class GDStartIntermissionPaintable is declared with the class
-        _ = Inheritance.call(self, "setStartIntermissionPaintable", .{ Inheritance.createInner(GDStartIntermissionPaintable, "create1", .{ self }, self) });
+        _ = Inheritance.call(self, "setStartIntermissionPaintable", .{ (Inheritance.jx(Inheritance.createInner(GDStartIntermissionPaintable, "create1", .{ self }, self)) orelse return) });
     }
     
 
     // throws Exception
     pub fn mediaInit(self: *Self) void {
-        _ = Inheritance.call(Inheritance.fieldPointer(self, "logUtil").*.?, "putF", .{ Inheritance.fieldPointer(Inheritance.fieldPointer(self, "commonStrings").*.?, "START").*, self, String.literal("mediaInit") });
-        _ = Inheritance.callStatic(AllBinaryMediaManager, "init", .{ GDGameSoundsFactory.getInstance() });
+        _ = (Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.base.base.logUtil) orelse { Inheritance.raiseNull(); return; }), "putF", .{ JavaRc.rd(Inheritance.fieldPointer((self.base.base.base.commonStrings orelse { Inheritance.raiseNull(); return; }), "START").*), self, String.literal("mediaInit") })) orelse return);
+        _ = AllBinaryMediaManager.init((Inheritance.jx(GDGameSoundsFactory.getInstance()) orelse return));
     }
     
 
     // throws Exception
     pub fn updateTouch(self: *Self) void {
-        const gameInfo: ?*GameInfo = Inheritance.upcast(?*GameInfo, Inheritance.call(Inheritance.fieldPointer(self, "gameLayerManager").*.?, "getGameInfo", .{  }));
-        if (!Object.same(Inheritance.call(gameInfo.?, "getGameType", .{  }), Inheritance.fieldPointer(GameTypeFactory.getInstance().?, "BOT").*)) {
-            var nextTouchInputFactory: ?*BaseTouchInput = Inheritance.upcast(?*BaseTouchInput, Inheritance.callStatic(GDGameTouchButtonsBuilder, "getInstance", .{ Inheritance.call(self, "getSensorGameUpdateProcessor", .{  }) }));
-            if (Inheritance.call(Features.getInstance().?, "isFeature", .{ Inheritance.fieldPointer(TouchFeatureFactory.getInstance().?, "AUTO_HIDE_SHOW_SCREEN_BUTTONS").* })) {
-                if (Inheritance.arithmetic(.greater_equal, Inheritance.arithmetic(.subtract, Inheritance.call(gameInfo.?, "getCurrentLevel", .{  }), Inheritance.call(self, "getStartLevel", .{  })), 1)) {
-                    nextTouchInputFactory = Inheritance.upcast(@TypeOf(nextTouchInputFactory), Inheritance.callStatic(GDGameNeededTouchButtonsBuilder, "getInstance", .{ Inheritance.call(self, "getSensorGameUpdateProcessor", .{  }) }));
+        const gameInfo: ?*GameInfo = Inheritance.upcast(?*GameInfo, (Inheritance.jx((JavaRc.rd(self.base.gameLayerManager) orelse { Inheritance.raiseNull(); return; }).getGameInfo()) orelse return));
+        if (!Object.same((Inheritance.jx((gameInfo orelse { Inheritance.raiseNull(); return; }).getGameType()) orelse return), JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(GameTypeFactory.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }), "BOT").*))) {
+            var nextTouchInputFactory: ?*BaseTouchInput = Inheritance.upcast(?*BaseTouchInput, (Inheritance.jx(GDGameTouchButtonsBuilder.getInstance((Inheritance.jx(self.base.getSensorGameUpdateProcessor()) orelse return))) orelse return));
+            if ((Inheritance.jx(jcall_N68328: { const jcall_N68328_jo = (Inheritance.jx(Features.getInstance()) orelse return); const jcall_N68328_ja = .{ JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(TouchFeatureFactory.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }), "AUTO_HIDE_SHOW_SCREEN_BUTTONS").*) }; break :jcall_N68328 Inheritance.call((jcall_N68328_jo orelse { Inheritance.raiseNull(); return; }), "isFeature", jcall_N68328_ja); }) orelse return)) {
+                if ((((Inheritance.jx((gameInfo orelse { Inheritance.raiseNull(); return; }).getCurrentLevel()) orelse return) -% (Inheritance.jx(self.base.getStartLevel()) orelse return)) >= @as(i32, 1))) {
+                    nextTouchInputFactory = Inheritance.upcast(@TypeOf(nextTouchInputFactory), (Inheritance.jx(GDGameNeededTouchButtonsBuilder.getInstance((Inheritance.jx(self.base.getSensorGameUpdateProcessor()) orelse return))) orelse return));
                 }
             }
-            _ = Inheritance.call(self, "updateCurrentTouchInputFactory", .{ nextTouchInputFactory });
+            _ = (Inheritance.jx(self.base.updateCurrentTouchInputFactory(nextTouchInputFactory)) orelse return);
         }
     }
     
@@ -153,135 +155,147 @@ pub const GDGameGameCanvas = struct {
         const javaMonitor = Object.monitor(self).enter();
         defer javaMonitor.exit();
         { // try
-            const progressCanvas: ?*ProgressCanvas = Inheritance.upcast(?*ProgressCanvas, ProgressCanvasFactory.getInstance());
-            if (Inheritance.call(ChangedGameFeatureListener.getInstance().?, "isChanged", .{  })) {
-                _ = Inheritance.callSuper(&self.base, "initConfigurable", .{ abeClientInformation });
-                _ = Inheritance.call(progressCanvas.?, "addNormalPortion", .{ self.portion, String.literal("Group Manager") });
-                _ = Inheritance.call(GroupLayerManagerListener.getInstance().?, "init", .{ 3 });
-                _ = AllBinaryVibration.init();
-                _ = Inheritance.call(ChangedGameFeatureListener.getInstance().?, "setChanged", .{ false });
-                if (!Inheritance.call(self, "isRunning", .{  })) {
+            jtry_7: {
+            const progressCanvas: ?*ProgressCanvas = Inheritance.upcast(?*ProgressCanvas, (Inheritance.jx(ProgressCanvasFactory.getInstance()) orelse break :jtry_7));
+            if ((Inheritance.jx(((Inheritance.jx(ChangedGameFeatureListener.getInstance()) orelse break :jtry_7) orelse { Inheritance.raiseNull(); break :jtry_7; }).base.isChanged()) orelse break :jtry_7)) {
+                _ = (Inheritance.jx(self.base.initConfigurable(abeClientInformation)) orelse break :jtry_7);
+                _ = (Inheritance.jx(Inheritance.call((progressCanvas orelse { Inheritance.raiseNull(); break :jtry_7; }), "addNormalPortion", .{ self.portion, String.literal("Group Manager") })) orelse break :jtry_7);
+                _ = (Inheritance.jx(((Inheritance.jx(GroupLayerManagerListener.getInstance()) orelse break :jtry_7) orelse { Inheritance.raiseNull(); break :jtry_7; }).init(3)) orelse break :jtry_7);
+                _ = (Inheritance.jx(AllBinaryVibration.init()) orelse break :jtry_7);
+                _ = (Inheritance.jx(((Inheritance.jx(ChangedGameFeatureListener.getInstance()) orelse break :jtry_7) orelse { Inheritance.raiseNull(); break :jtry_7; }).base.setChanged(false)) orelse break :jtry_7);
+                if (!(Inheritance.jx(self.base.base.isRunning()) orelse break :jtry_7)) {
                     return;
                 }
             } else {
-                _ = Inheritance.call(progressCanvas.?, "addNormalPortion", .{ 4, String.literal("Skipping Configurable") });
+                _ = (Inheritance.jx(Inheritance.call((progressCanvas orelse { Inheritance.raiseNull(); break :jtry_7; }), "addNormalPortion", .{ 4, String.literal("Skipping Configurable") })) orelse break :jtry_7);
             }
+            }
+            if (Inheritance.thrown()) {
+            if (Inheritance.caught(Exception)) |e| {
+            _ = (Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.base.base.logUtil) orelse { Inheritance.raiseNull(); return; }), "put", .{ JavaRc.rd(Inheritance.fieldPointer((self.base.base.base.commonStrings orelse { Inheritance.raiseNull(); return; }), "EXCEPTION").*), self, String.literal("initConfigurable"), e })) orelse return);
+            }
+            }
+            if (Inheritance.thrown()) return;
         }
-        // catch (Exception e):
-//             _ = Inheritance.call(Inheritance.fieldPointer(self, "logUtil").*.?, "put", .{ Inheritance.fieldPointer(Inheritance.fieldPointer(self, "commonStrings").*.?, "EXCEPTION").*, self, String.literal("initConfigurable"), e });
     }
     
 
     // throws Exception
     pub fn threadInit(self: *Self) void {
         { // try
+            jtry_9: {
             const portion: i32 = 60; _ = portion;
-            _ = Inheritance.callSuper(&self.base, "initApp", .{ self.abeClientInformation });
-            if (!Inheritance.call(self, "isRunning", .{  })) {
+            _ = (Inheritance.jx(self.base.initApp(JavaRc.rd(self.abeClientInformation))) orelse break :jtry_9);
+            if (!(Inheritance.jx(self.base.base.isRunning()) orelse break :jtry_9)) {
                 return;
             }
-            if (!Inheritance.call(self, "isInitialized", .{  })) {
-                if (!Inheritance.call(self, "isRunning", .{  })) {
+            if (!(Inheritance.jx(self.base.isInitialized()) orelse break :jtry_9)) {
+                if (!(Inheritance.jx(self.base.base.isRunning()) orelse break :jtry_9)) {
                     return;
                 }
-                const progressCanvas: ?*ProgressCanvas = Inheritance.upcast(?*ProgressCanvas, ProgressCanvasFactory.getInstance());
-                _ = Inheritance.call(progressCanvas.?, "addNormalPortion", .{ self.portion, String.literal("Main Processors") });
-                _ = Inheritance.call(self, "setWait", .{ self.WAIT });
-                _ = Inheritance.call(self, "loadState", .{  });
-                const list: ?*BasicArrayList = Inheritance.upcast(?*BasicArrayList, BasicArrayListD.create());
-                const features: ?*Features = Inheritance.upcast(?*Features, Features.getInstance());
-                const gameFeatureFactory: ?*GameFeatureFactory = Inheritance.upcast(?*GameFeatureFactory, GameFeatureFactory.getInstance());
-                if (Inheritance.call(features.?, "isFeature", .{ Inheritance.fieldPointer(gameFeatureFactory.?, "ARTIFICIAL_INTELLEGENCE_PROCESSOR").* })) {
-                    _ = Inheritance.call(list.?, "add", .{ OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer.create() });
+                const progressCanvas: ?*ProgressCanvas = Inheritance.upcast(?*ProgressCanvas, (Inheritance.jx(ProgressCanvasFactory.getInstance()) orelse break :jtry_9));
+                _ = (Inheritance.jx(Inheritance.call((progressCanvas orelse { Inheritance.raiseNull(); break :jtry_9; }), "addNormalPortion", .{ self.portion, String.literal("Main Processors") })) orelse break :jtry_9);
+                _ = (Inheritance.jx(self.base.base.setWait(self.WAIT)) orelse break :jtry_9);
+                _ = (Inheritance.jx(self.base.loadState()) orelse break :jtry_9);
+                const list: ?*BasicArrayList = Inheritance.upcast(?*BasicArrayList, (Inheritance.jx(BasicArrayListD.create()) orelse break :jtry_9));
+                const features: ?*Features = Inheritance.upcast(?*Features, (Inheritance.jx(Features.getInstance()) orelse break :jtry_9));
+                const gameFeatureFactory: ?*GameFeatureFactory = Inheritance.upcast(?*GameFeatureFactory, (Inheritance.jx(GameFeatureFactory.getInstance()) orelse break :jtry_9));
+                if ((Inheritance.jx(Inheritance.call((features orelse { Inheritance.raiseNull(); break :jtry_9; }), "isFeature", .{ JavaRc.rd(Inheritance.fieldPointer((gameFeatureFactory orelse { Inheritance.raiseNull(); break :jtry_9; }), "ARTIFICIAL_INTELLEGENCE_PROCESSOR").*) })) orelse break :jtry_9)) {
+                    _ = (Inheritance.jx(jcall_N69875: { const jcall_N69875_jo = list; const jcall_N69875_ja = .{ (Inheritance.jx(OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer.create()) orelse break :jtry_9) }; break :jcall_N69875 Inheritance.call((jcall_N69875_jo orelse { Inheritance.raiseNull(); break :jtry_9; }), "add", jcall_N69875_ja); }) orelse break :jtry_9);
                 }
-                if (Inheritance.call(features.?, "isFeature", .{ Inheritance.fieldPointer(gameFeatureFactory.?, "GAME_INPUT_LAYER_PROCESSOR").* })) {
-                    _ = Inheritance.call(list.?, "add", .{ OptimizedGameInputLayerProcessorForCollidableLayer.create() });
+                if ((Inheritance.jx(Inheritance.call((features orelse { Inheritance.raiseNull(); break :jtry_9; }), "isFeature", .{ JavaRc.rd(Inheritance.fieldPointer((gameFeatureFactory orelse { Inheritance.raiseNull(); break :jtry_9; }), "GAME_INPUT_LAYER_PROCESSOR").*) })) orelse break :jtry_9)) {
+                    _ = (Inheritance.jx(jcall_N69980: { const jcall_N69980_jo = list; const jcall_N69980_ja = .{ (Inheritance.jx(OptimizedGameInputLayerProcessorForCollidableLayer.create()) orelse break :jtry_9) }; break :jcall_N69980 Inheritance.call((jcall_N69980_jo orelse { Inheritance.raiseNull(); break :jtry_9; }), "add", jcall_N69980_ja); }) orelse break :jtry_9);
                 }
-                if (Inheritance.call(features.?, "isFeature", .{ Inheritance.fieldPointer(gameFeatureFactory.?, "COLLIDABLE_INTERFACE_LAYER_PROCESSOR").* })) {
-                    _ = Inheritance.call(list.?, "add", .{ OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer.create() });
+                if ((Inheritance.jx(Inheritance.call((features orelse { Inheritance.raiseNull(); break :jtry_9; }), "isFeature", .{ JavaRc.rd(Inheritance.fieldPointer((gameFeatureFactory orelse { Inheritance.raiseNull(); break :jtry_9; }), "COLLIDABLE_INTERFACE_LAYER_PROCESSOR").*) })) orelse break :jtry_9)) {
+                    _ = (Inheritance.jx(jcall_N70085: { const jcall_N70085_jo = list; const jcall_N70085_ja = .{ (Inheritance.jx(OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer.create()) orelse break :jtry_9) }; break :jcall_N70085 Inheritance.call((jcall_N70085_jo orelse { Inheritance.raiseNull(); break :jtry_9; }), "add", jcall_N70085_ja); }) orelse break :jtry_9);
                 }
-                if (Inheritance.call(features.?, "isFeature", .{ Inheritance.fieldPointer(gameFeatureFactory.?, "TICKABLE_LAYER_PROCESSOR").* })) {
-                    _ = Inheritance.call(list.?, "add", .{ OptimizedTickableLayerProcessor.create() });
+                if ((Inheritance.jx(Inheritance.call((features orelse { Inheritance.raiseNull(); break :jtry_9; }), "isFeature", .{ JavaRc.rd(Inheritance.fieldPointer((gameFeatureFactory orelse { Inheritance.raiseNull(); break :jtry_9; }), "TICKABLE_LAYER_PROCESSOR").*) })) orelse break :jtry_9)) {
+                    _ = (Inheritance.jx(jcall_N70190: { const jcall_N70190_jo = list; const jcall_N70190_ja = .{ (Inheritance.jx(OptimizedTickableLayerProcessor.create()) orelse break :jtry_9) }; break :jcall_N70190 Inheritance.call((jcall_N70190_jo orelse { Inheritance.raiseNull(); break :jtry_9; }), "add", jcall_N70190_ja); }) orelse break :jtry_9);
                 }
-                _ = Inheritance.call(Inheritance.fieldPointer(self, "gameLayerManager").*.?, "setLayerProcessorList", .{ list });
-                _ = Inheritance.call(progressCanvas.?, "addNormalPortion", .{ self.portion, String.literal("Initializing Game") });
+                _ = (Inheritance.jx((JavaRc.rd(self.base.gameLayerManager) orelse { Inheritance.raiseNull(); break :jtry_9; }).setLayerProcessorList(list)) orelse break :jtry_9);
+                _ = (Inheritance.jx(Inheritance.call((progressCanvas orelse { Inheritance.raiseNull(); break :jtry_9; }), "addNormalPortion", .{ self.portion, String.literal("Initializing Game") })) orelse break :jtry_9);
             }
-            _ = Inheritance.call(self, "buildGameInit", .{ false });
+            _ = (Inheritance.jx(self.buildGameInit(false)) orelse break :jtry_9);
+            }
+            if (Inheritance.thrown()) {
+            if (Inheritance.caught(Exception)) |e| {
+            _ = (Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.base.base.logUtil) orelse { Inheritance.raiseNull(); return; }), "put", .{ JavaRc.rd(Inheritance.fieldPointer((self.base.base.base.commonStrings orelse { Inheritance.raiseNull(); return; }), "EXCEPTION").*), self, String.literal("_init"), e })) orelse return);
+            }
+            }
+            if (Inheritance.thrown()) return;
         }
-        // catch (Exception e):
-//             _ = Inheritance.call(Inheritance.fieldPointer(self, "logUtil").*.?, "put", .{ Inheritance.fieldPointer(Inheritance.fieldPointer(self, "commonStrings").*.?, "EXCEPTION").*, self, String.literal("_init"), e });
     }
     
 
     // throws Exception
     pub fn buildGameInit(self: *Self, isProgress: bool) void {
-        _ = Inheritance.call(self, "loadResources", .{ Inheritance.call(Inheritance.call(Inheritance.fieldPointer(self, "gameLayerManager").*.?, "getGameInfo", .{  }).?, "getCurrentLevel", .{  }) });
-        const progressCanvas: ?*ProgressCanvas = Inheritance.upcast(?*ProgressCanvas, ProgressCanvasFactory.getInstance());
+        _ = (Inheritance.jx(self.base.loadResources((Inheritance.jx(((Inheritance.jx((JavaRc.rd(self.base.gameLayerManager) orelse { Inheritance.raiseNull(); return; }).getGameInfo()) orelse return) orelse { Inheritance.raiseNull(); return; }).getCurrentLevel()) orelse return))) orelse return);
+        const progressCanvas: ?*ProgressCanvas = Inheritance.upcast(?*ProgressCanvas, (Inheritance.jx(ProgressCanvasFactory.getInstance()) orelse return));
         var portion: i32 = 30;
-        if (isProgress and Inheritance.call(self, "isMainCanvas", .{  })) {
-            _ = Inheritance.call(progressCanvas.?, "start", .{  });
-            _ = Inheritance.call(Inheritance.call(self, "getCustomCommandListener", .{  }).?, "commandAction", .{ Inheritance.fieldPointer(MyCommandsFactory.getInstance().?, "SET_DISPLAYABLE").*, progressCanvas });
+        if ((isProgress and (Inheritance.jx(self.base.base.isMainCanvas()) orelse return))) {
+            _ = (Inheritance.jx(Inheritance.call((progressCanvas orelse { Inheritance.raiseNull(); return; }), "start", .{  })) orelse return);
+            _ = (Inheritance.jx(jcall_N70777: { const jcall_N70777_jo = (Inheritance.jx(self.base.base.base.getCustomCommandListener()) orelse return); const jcall_N70777_ja = .{ JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(MyCommandsFactory.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }), "SET_DISPLAYABLE").*), progressCanvas }; break :jcall_N70777 Inheritance.call((jcall_N70777_jo orelse { Inheritance.raiseNull(); return; }), "commandAction", jcall_N70777_ja); }) orelse return);
             portion = 4;
         }
-        _ = Inheritance.call(PrimaryPlayerQueueFactory.getInstance().?, "clear", .{  });
-        _ = Inheritance.call(SecondaryPlayerQueueFactory.getInstance().?, "clear", .{  });
-        _ = Inheritance.call(Inheritance.fieldPointer(self, "gameLayerManager").*.?, "cleanup", .{  });
-        if (!Inheritance.call(self, "isRunning", .{  })) {
+        _ = (Inheritance.jx(((Inheritance.jx(PrimaryPlayerQueueFactory.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }).clear()) orelse return);
+        _ = (Inheritance.jx(((Inheritance.jx(SecondaryPlayerQueueFactory.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }).clear()) orelse return);
+        _ = (Inheritance.jx((JavaRc.rd(self.base.gameLayerManager) orelse { Inheritance.raiseNull(); return; }).base.cleanup()) orelse return);
+        if (!(Inheritance.jx(self.base.base.isRunning()) orelse return)) {
             return;
         }
-        _ = Inheritance.call(progressCanvas.?, "addNormalPortion", .{ self.portion, String.literal("Building Game Level") });
-        _ = Inheritance.call(progressCanvas.?, "addNormalPortion", .{ self.portion, String.literal("Set Background") });
-        if (!Inheritance.call(self, "isRunning", .{  })) {
+        _ = (Inheritance.jx(Inheritance.call((progressCanvas orelse { Inheritance.raiseNull(); return; }), "addNormalPortion", .{ self.portion, String.literal("Building Game Level") })) orelse return);
+        _ = (Inheritance.jx(Inheritance.call((progressCanvas orelse { Inheritance.raiseNull(); return; }), "addNormalPortion", .{ self.portion, String.literal("Set Background") })) orelse return);
+        if (!(Inheritance.jx(self.base.base.isRunning()) orelse return)) {
             return;
         }
-        _ = Inheritance.call(Inheritance.fieldPointer(self, "gameLayerManager").*.?, "append", .{ Inheritance.callStatic(PlayerGameInputGameLayer, "create1", .{ 0 }) });
-        _ = Inheritance.call(progressCanvas.?, "addNormalPortion", .{ self.portion, String.literal("Ending Custom Build") });
-        if (!Object.same(Inheritance.call(Inheritance.call(Inheritance.fieldPointer(self, "gameLayerManager").*.?, "getGameInfo", .{  }).?, "getGameType", .{  }), Inheritance.fieldPointer(GameTypeFactory.getInstance().?, "BOT").*)) {
+        _ = (Inheritance.jx(jcall_N71220: { const jcall_N71220_jo = JavaRc.rd(self.base.gameLayerManager); const jcall_N71220_ja = .{ (Inheritance.jx(PlayerGameInputGameLayer.create1(0)) orelse return) }; break :jcall_N71220 Inheritance.call((jcall_N71220_jo orelse { Inheritance.raiseNull(); return; }), "append", jcall_N71220_ja); }) orelse return);
+        _ = (Inheritance.jx(Inheritance.call((progressCanvas orelse { Inheritance.raiseNull(); return; }), "addNormalPortion", .{ self.portion, String.literal("Ending Custom Build") })) orelse return);
+        if (!Object.same((Inheritance.jx(((Inheritance.jx((JavaRc.rd(self.base.gameLayerManager) orelse { Inheritance.raiseNull(); return; }).getGameInfo()) orelse return) orelse { Inheritance.raiseNull(); return; }).getGameType()) orelse return), JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(GameTypeFactory.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }), "BOT").*))) {
         }
-        _ = Inheritance.callSuper(&self.base, "buildGame", .{ self.portion });
-        _ = Inheritance.call(Inheritance.call(self, "getStartIntermissionInterface", .{  }).?, "setEnabled", .{ true });
-        _ = Inheritance.call(Inheritance.call(self, "getEndLevelIntermissionInterface", .{  }).?, "setEnabled", .{ false });
-        _ = Inheritance.call(self, "setGameState", .{ Inheritance.fieldPointer(Inheritance.fieldPointer(self, "gameStateFactory").*.?, "PLAYING_GAME_STATE").* });
+        _ = (Inheritance.jx(self.base.buildGame(self.portion)) orelse return);
+        _ = (Inheritance.jx(Inheritance.call(((Inheritance.jx(self.base.getStartIntermissionInterface()) orelse return) orelse { Inheritance.raiseNull(); return; }), "setEnabled", .{ true })) orelse return);
+        _ = (Inheritance.jx(Inheritance.call(((Inheritance.jx(self.base.getEndLevelIntermissionInterface()) orelse return) orelse { Inheritance.raiseNull(); return; }), "setEnabled", .{ false })) orelse return);
+        _ = self.setGameState(JavaRc.rd(Inheritance.fieldPointer((self.base.gameStateFactory orelse { Inheritance.raiseNull(); return; }), "PLAYING_GAME_STATE").*));
     }
     
 
     // throws Exception
     pub fn setGameState(self: *Self, gameState: ?*GameState) void {
-        _ = Inheritance.callSuper(&self.base, "setGameState", .{ gameState });
-        const intermissionFactory: ?*IntermissionFactory = Inheritance.upcast(?*IntermissionFactory, IntermissionFactory.getInstance());
-        if (Object.same(Inheritance.call(self, "getGameState", .{  }), Inheritance.fieldPointer(Inheritance.fieldPointer(self, "gameStateFactory").*.?, "PLAYING_GAME_STATE").*)) {
-            _ = Inheritance.call(self, "setMainStateProcessor", .{ Inheritance.call(self, "getProcessGameProcessor", .{  }) });
-        } else if (Object.same(Inheritance.call(self, "getGameState", .{  }), Inheritance.fieldPointer(intermissionFactory.?, "WAIT_LEVEL_INTERMISSION_GAME_STATE").*) or Object.same(Inheritance.call(self, "getGameState", .{  }), Inheritance.fieldPointer(intermissionFactory.?, "SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE").*) or Object.same(Inheritance.call(self, "getGameState", .{  }), Inheritance.fieldPointer(intermissionFactory.?, "SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE").*)) {
+        _ = (Inheritance.jx(self.base.setGameState(gameState)) orelse return);
+        const intermissionFactory: ?*IntermissionFactory = Inheritance.upcast(?*IntermissionFactory, (Inheritance.jx(IntermissionFactory.getInstance()) orelse return));
+        if (Object.same((Inheritance.jx(self.base.getGameState()) orelse return), JavaRc.rd(Inheritance.fieldPointer((self.base.gameStateFactory orelse { Inheritance.raiseNull(); return; }), "PLAYING_GAME_STATE").*))) {
+            _ = (Inheritance.jx(self.base.setMainStateProcessor((Inheritance.jx(self.base.getProcessGameProcessor()) orelse return))) orelse return);
+        } else if (((Object.same((Inheritance.jx(self.base.getGameState()) orelse return), JavaRc.rd(Inheritance.fieldPointer((intermissionFactory orelse { Inheritance.raiseNull(); return; }), "WAIT_LEVEL_INTERMISSION_GAME_STATE").*)) or Object.same((Inheritance.jx(self.base.getGameState()) orelse return), JavaRc.rd(Inheritance.fieldPointer((intermissionFactory orelse { Inheritance.raiseNull(); return; }), "SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE").*))) or Object.same((Inheritance.jx(self.base.getGameState()) orelse return), JavaRc.rd(Inheritance.fieldPointer((intermissionFactory orelse { Inheritance.raiseNull(); return; }), "SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE").*)))) {
         } else {
-            _ = Inheritance.call(self, "setMainStateProcessor", .{ Inheritance.call(self, "getProcessGameProcessor", .{  }) });
+            _ = (Inheritance.jx(self.base.setMainStateProcessor((Inheritance.jx(self.base.getProcessGameProcessor()) orelse return))) orelse return);
         }
     }
     
 
     pub fn draw(self: *Self, graphics: ?*Graphics) void {
-        _ = Inheritance.call(self, "clear", .{ graphics });
-        _ = Inheritance.call(Inheritance.fieldPointer(self, "basicSetColorUtil").*.?, "setBasicColorP", .{ graphics, Inheritance.call(Inheritance.fieldPointer(self, "gameLayerManager").*.?, "getForegroundBasicColor", .{  }) });
-        _ = Inheritance.call(Inheritance.fieldPointer(self, "gameLayerManager").*.?, "paint", .{ graphics, 0, 0 });
-        _ = Inheritance.call(Inheritance.fieldPointer(self, "nonBotPaintable").*.?, "paint", .{ graphics });
-        _ = Inheritance.call(Inheritance.fieldPointer(self, "gameSpecificPaintable").*.?, "paint", .{ graphics });
-        _ = Inheritance.call(self.gamePerformanceInitUpdatePaintable.?, "paint", .{ graphics });
-        _ = Inheritance.call(Inheritance.fieldPointer(self, "touchPaintable").*.?, "paint", .{ graphics });
-        _ = Inheritance.call(Inheritance.fieldPointer(self, "screenCapture").*.?, "saveFrame", .{  });
-        const halfHeight: i32 = Inheritance.call(GameTickDisplayInfoSingleton.getInstance().?, "getLastHalfHeight", .{  });
-        _ = Inheritance.call(graphics.?, "drawString", .{ Object.toString(Object.of(self.gyroOrientationSensor)), 0, halfHeight + 30 + 60, 0 });
-        _ = Inheritance.call(graphics.?, "drawString", .{ Object.toString(Object.of(self.accelerometerOrientationSensor)), 0, halfHeight + 30 + 75, 0 });
-        _ = Inheritance.call(Inheritance.call(self, "getTouchPaintableP", .{  }).?, "paint", .{ graphics });
+        _ = (Inheritance.jx(self.base.clear(graphics)) orelse return);
+        _ = (Inheritance.jx(jcall_N72405: { const jcall_N72405_jo = JavaRc.rd(self.base.basicSetColorUtil); const jcall_N72405_ja = .{ graphics, (Inheritance.jx((JavaRc.rd(self.base.gameLayerManager) orelse { Inheritance.raiseNull(); return; }).getForegroundBasicColor()) orelse return) }; break :jcall_N72405 Inheritance.call((jcall_N72405_jo orelse { Inheritance.raiseNull(); return; }), "setBasicColorP", jcall_N72405_ja); }) orelse return);
+        _ = (Inheritance.jx((JavaRc.rd(self.base.gameLayerManager) orelse { Inheritance.raiseNull(); return; }).base.base.paint(graphics, 0, 0)) orelse return);
+        _ = (Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.nonBotPaintable) orelse { Inheritance.raiseNull(); return; }), "paint", .{ graphics })) orelse return);
+        _ = (Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.gameSpecificPaintable) orelse { Inheritance.raiseNull(); return; }), "paint", .{ graphics })) orelse return);
+        _ = (Inheritance.jx((JavaRc.rd(self.gamePerformanceInitUpdatePaintable) orelse { Inheritance.raiseNull(); return; }).paint(graphics)) orelse return);
+        _ = (Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.touchPaintable) orelse { Inheritance.raiseNull(); return; }), "paint", .{ graphics })) orelse return);
+        _ = (Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.screenCapture) orelse { Inheritance.raiseNull(); return; }), "saveFrame", .{  })) orelse return);
+        const halfHeight: i32 = (Inheritance.jx(((Inheritance.jx(GameTickDisplayInfoSingleton.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }).getLastHalfHeight()) orelse return);
+        _ = (Inheritance.jx(jcall_N72838: { const jcall_N72838_jo = graphics; const jcall_N72838_ja = .{ (Inheritance.jx(Object.toString(Object.of(JavaRc.rd(self.gyroOrientationSensor)))) orelse return), 0, ((halfHeight +% @as(i32, 30)) +% @as(i32, 60)), 0 }; break :jcall_N72838 Inheritance.call((jcall_N72838_jo orelse { Inheritance.raiseNull(); return; }), "drawString", jcall_N72838_ja); }) orelse return);
+        _ = (Inheritance.jx(jcall_N72943: { const jcall_N72943_jo = graphics; const jcall_N72943_ja = .{ (Inheritance.jx(Object.toString(Object.of(JavaRc.rd(self.accelerometerOrientationSensor)))) orelse return), 0, ((halfHeight +% @as(i32, 30)) +% @as(i32, 75)), 0 }; break :jcall_N72943 Inheritance.call((jcall_N72943_jo orelse { Inheritance.raiseNull(); return; }), "drawString", jcall_N72943_ja); }) orelse return);
+        _ = Inheritance.call(((Inheritance.jx(self.base.getTouchPaintableP()) orelse return) orelse { Inheritance.raiseNull(); return; }), "paint", .{ graphics });
     }
     
 
     // throws Exception
     pub fn processGame(self: *Self) void {
-        if (Inheritance.call(self.playerTimeDelayHelper.?, "isTimeTNT", .{  })) {
-            if (Inheritance.call(self.features.?, "isFeature", .{ self.soundGameFeature })) {
+        if ((Inheritance.jx(Inheritance.call((JavaRc.rd(self.playerTimeDelayHelper) orelse { Inheritance.raiseNull(); return; }), "isTimeTNT", .{  })) orelse return)) {
+            if ((Inheritance.jx(Inheritance.call((JavaRc.rd(self.features) orelse { Inheritance.raiseNull(); return; }), "isFeature", .{ JavaRc.rd(self.soundGameFeature) })) orelse return)) {
             }
         }
-        _ = Inheritance.callSuper(&self.base, "processGame", .{  });
-        _ = Inheritance.call(self.gamePerformanceInitUpdatePaintable.?, "update", .{  });
+        _ = (Inheritance.jx(self.base.processGame()) orelse return);
+        _ = (JavaRc.rd(self.gamePerformanceInitUpdatePaintable) orelse { Inheritance.raiseNull(); return; }).update();
     }
 
             const GDStartIntermissionPaintable = struct {
@@ -295,14 +309,15 @@ pub const GDGameGameCanvas = struct {
                 const this = allocator.create(Self1) catch unreachable;
                 this.* = .{};
                 Inheritance.setDynamic(this);
+                JavaRc.born(this);
                 this.jinit1(combatGameCanvas);
                 return this;
             }
 
             pub fn jinit1(this: *Self1, combatGameCanvas: ?*AllBinaryGameCanvas) void {
                 _ = &this;
-                Inheritance.construct(&this.base, "create4", .{ combatGameCanvas, (allocator.dupe(?*String, &[_]?*String{ Inheritance.upcast(?*String, Inheritance.fieldPointer(StringUtil.getInstance().?, "EMPTY_STRING").*) }) catch unreachable), Inheritance.fieldPointer(BasicColorFactory.getInstance().?, "RED").*, Font.getDefaultFont() });
-                Inheritance.fieldPointer(this, "lineYOffsetArray").* = Inheritance.upcast(@TypeOf(Inheritance.fieldPointer(this, "lineYOffsetArray").*), (allocator.dupe(i32, &[_]i32{ 0 }) catch unreachable));
+                Inheritance.construct(&this.base, "create4", .{ combatGameCanvas, Inheritance.arrayDupe(?*String, &[_]?*String{ Inheritance.upcast(?*String, JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(StringUtil.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }), "EMPTY_STRING").*)) }), JavaRc.rd(Inheritance.fieldPointer(((Inheritance.jx(BasicColorFactory.getInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }), "RED").*), (Inheritance.jx(Font.getDefaultFont()) orelse return) }); if (Inheritance.thrown()) return;
+                JavaRc.store(&Inheritance.fieldPointer(this, "lineYOffsetArray").*, Inheritance.upcast(@TypeOf(Inheritance.fieldPointer(this, "lineYOffsetArray").*), Inheritance.arrayDupe(i32, &[_]i32{ 0 })));
                 Inheritance.bindOverrides(this);
             }
         };

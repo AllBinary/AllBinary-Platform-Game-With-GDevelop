@@ -47,6 +47,7 @@ struct GDFlagLayerInterfaceFactory {
     LogUtil* logUtil;
     int32_t index;
 };
+extern const JavaRefs GDFlagLayerInterfaceFactory_refs;
 
 
 GDFlagLayerInterfaceFactory* GDFlagLayerInterfaceFactory_new(void);

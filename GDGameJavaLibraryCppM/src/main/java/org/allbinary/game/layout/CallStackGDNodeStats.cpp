@@ -27,27 +27,6 @@
         
         #include "org/allbinary/game/layout/CallStackGDNodeStats.h"
         
-#include <org/allbinary/game/layer/GDGameLayer.h>
-#include <org/allbinary/graphics/form/CommandCurrentSelectionForm.h>
-#include <org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h>
-#include <org/allbinary/graphics/form/ScrollSelectionForm.h>
-#include <org/allbinary/game/ag/ai/sequence/SequenceAI.h>
-#include <org/allbinary/game/layer/CollidableCompositeLayer.h>
-#include <org/allbinary/canvas/GameStatisticsFactory.h>
-#include <org/allbinary/game/ag/ai/DiveAndDirectionalTrackingAI.h>
-#include <org/allbinary/util/ImmutableBasicArrayList.h>
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/game/input/event/DownGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/DownKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/UpKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/GameKey.h>
-#include <org/allbinary/game/input/J2MEGameKey.h>
-#include <org/allbinary/game/input/PCGameKey.h>
-#include <org/allbinary/game/score/RecordStoreHighScores.h>
-#include <org/allbinary/layer/AllBinaryLayerManager.h>
-#include <org/allbinary/layer/LayerManagerLogging.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <vector>
         
@@ -91,8 +70,18 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-CallStackGDNodeStats::CallStackGDNodeStats() : logUtil(LogUtil::getInstance()), callStack(std::vector<std::vector<int32_t>>(this->SIZE, std::vector<int32_t>(6000))) {
+CallStackGDNodeStats::CallStackGDNodeStats() : CallStackGDNodeStats(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
+        
+auto CallStackGDNodeStats::javaConstruct() -> void {
+        (JavaTemps(), this->javaFields());
+        }
+        
+CallStackGDNodeStats::CallStackGDNodeStats(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
+
         
     auto CallStackGDNodeStats::reset() -> void{
 
@@ -109,7 +98,7 @@ CallStackGDNodeStats::CallStackGDNodeStats() : logUtil(LogUtil::getInstance()), 
                         for (
     int32_t index = 0;index < this->total; index++)
         {
-this->callStack[index2][index]= 0;
+(JavaTemps(), this->callStack[index2][index]= 0);
     
 }
 
@@ -121,19 +110,19 @@ this->total= 0;
 
 
     auto CallStackGDNodeStats::push(int32_t index, int32_t name) -> void{
-this->callStack[index][this->total++]= name;
+(JavaTemps(), this->callStack[index][this->total++]= name);
     
 }
 
 
     auto CallStackGDNodeStats::log(StringMaker* stringBuilder, Object* anyType) -> void{
 
-    CommonStrings* commonStrings = CommonStrings::getInstance();;
+    JavaFin<CommonStrings*> commonStrings = (JavaTemps(), javaFresh(CommonStrings::getInstance()));;
     
 
-    CommonSeps* commonSeps = CommonSeps::getInstance();;
+    JavaFin<CommonSeps*> commonSeps = (JavaTemps(), javaFresh(CommonSeps::getInstance()));;
     
-stringBuilder->delete_(int32_t(0), stringBuilder->length());
+(JavaTemps(), javaHere(stringBuilder)->delete_(int32_t(0), JavaTemps().keep(javaHere(stringBuilder)->length())));
     
 
 
@@ -150,28 +139,28 @@ stringBuilder->delete_(int32_t(0), stringBuilder->length());
     int32_t index = 0;index < this->SIZE; index++)
         {
 
-                        if(this->callStack[index][index2] != 0)
+                        if((JavaTemps(), this->callStack[index][index2] != 0))
                         
                                     {
-                                    stringBuilder->appendint(index2);
+                                    (JavaTemps(), javaHere(stringBuilder)->appendint(index2));
     
-stringBuilder->append(commonSeps->COLON);
+(JavaTemps(), javaHere(stringBuilder)->append(JavaTemps().keep(commonSeps->COLON)));
     
-stringBuilder->appendint(index);
+(JavaTemps(), javaHere(stringBuilder)->appendint(index));
     
-stringBuilder->append(commonSeps->COLON);
+(JavaTemps(), javaHere(stringBuilder)->append(JavaTemps().keep(commonSeps->COLON)));
     
-stringBuilder->appendint(this->callStack[index][index2]);
+(JavaTemps(), javaHere(stringBuilder)->appendint(JavaTemps().keep(this->callStack[index][index2])));
     
-stringBuilder->append(commonSeps->SEMICOLON);
+(JavaTemps(), javaHere(stringBuilder)->append(JavaTemps().keep(commonSeps->SEMICOLON)));
     
 
-                        if(stringBuilder->length() > 256)
+                        if((JavaTemps(), javaHere(stringBuilder)->length() > 256))
                         
                                     {
-                                    this->logUtil->putF(JavaString::valueOf(stringBuilder), anyType, commonStrings->PROCESS);
+                                    (JavaTemps(), javaHere(this->logUtil)->putF(JavaTemps().keep(JavaString::valueOf(stringBuilder)), anyType, JavaTemps().keep(commonStrings->PROCESS)));
     
-stringBuilder->delete_(int32_t(0), stringBuilder->length());
+(JavaTemps(), javaHere(stringBuilder)->delete_(int32_t(0), JavaTemps().keep(javaHere(stringBuilder)->length())));
     
 
                                     }
@@ -184,14 +173,24 @@ stringBuilder->delete_(int32_t(0), stringBuilder->length());
 }
 
 
-                        if(stringBuilder->length() > 0)
+                        if((JavaTemps(), javaHere(stringBuilder)->length() > 0))
                         
                                     {
-                                    this->logUtil->putF(JavaString::valueOf(stringBuilder), anyType, commonStrings->PROCESS);
+                                    (JavaTemps(), javaHere(this->logUtil)->putF(JavaTemps().keep(JavaString::valueOf(stringBuilder)), anyType, JavaTemps().keep(commonStrings->PROCESS)));
     
 
                                     }
                                 
+}
+
+
+    auto CallStackGDNodeStats::javaFields() -> void{
+(JavaTemps(), this->logUtil= javaFresh(LogUtil::getInstance()));
+    
+(JavaTemps(), this->callStack= javaFresh(JavaArray<JavaArray<int32_t>>(javaRaw(this->SIZE), JavaTemps().keep(JavaArray<int32_t>(6000)))));
+    
+this->total= 0;
+    
 }
 
 

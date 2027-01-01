@@ -15,6 +15,7 @@
 
 (import ../../../../../allbinary_java :as JR)
 (def- jfile (dyn :current-file))
+(defn- GDScreenshot/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/game/layout/GDScreenshot" "jm_getInstance" args))
 (defn- LogUtil/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/logic/communication/log/LogUtil" "jm_getInstance" args))
 (defn- AbPathData/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/logic/io/path/AbPathData" "jm_getInstance" args))
 (defn- StringMaker/jnew_0 [& args] (JR/call jfile "../../../../../org/allbinary/logic/string/StringMaker" "jnew_0" args))
@@ -33,6 +34,7 @@
 (var jm_DirectoryName nil)
 (var jm_ReadDirectory nil)
 (var jm_FixPath nil)
+(var jm_DesktopPath nil)
 (var jm_UserHomePath nil)
 (var jm_PathDelimiter nil)
 (var jm_ExtensionName nil)
@@ -69,19 +71,19 @@
             (do
             (return jreturn (array/new-filled _PAGE_SIZE nil))))
         (var _totalPages (JR/i32 (+ (JR/idiv (length _realFilePathAsStringArray) _PAGE_SIZE) 1)))
-        (set _fileList (array/new-filled (JR/i32 (* _totalPages _PAGE_SIZE)) nil))
+        (set _fileList (array/new-filled (JR/imul _totalPages _PAGE_SIZE) nil))
         (var _size (length _realFilePathAsStringArray))
         (JR/invoke _logUtil :jm_putF (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append "FileSystem::ReadDirectory - total files: ") :jm_appendint _size) :jm_toString) _currentDirPath (_commonStrings :f_PROCESS))
         (var _remainingPageSize (JR/i32 (- (length _fileList) (length _realFilePathAsStringArray))))
         (do
             (var _index _size)
-            (while (< _index _remainingPageSize)
+            (while (< (let [jv _index] jv) _remainingPageSize)
                 (do
             (set (_fileList _index) (_stringUtil :f_EMPTY_STRING)))
                 (do (set _index (JR/i32 (+ _index 1))))))
         (do
             (var _index 0)
-            (while (< _index _size)
+            (while (< (let [jv _index] jv) _size)
                 (do
             (set (_fileList _index) (_realFilePathAsStringArray _index)))
                 (do (set _index (JR/i32 (+ _index 1))))))
@@ -90,8 +92,11 @@
 (set jm_FixPath (fn jm_FixPath [_path]
         (if (JR/endsWith _path ((CommonSeps/jm_getInstance) :f_COLON))
             (do
-            (break (string _path (JR/str ((FilePathData/jm_getInstance) :f_SEPARATORCHAR))))))
+            (break (string (JR/str _path) (JR/charString ((FilePathData/jm_getInstance) :f_SEPARATORCHAR))))))
         (break _path)))
+    
+(set jm_DesktopPath (fn jm_DesktopPath []
+        (JR/invoke (GDScreenshot/jm_getInstance) :jm_desktopPath)))
     
 (set jm_UserHomePath (fn jm_UserHomePath []
         (JR/invoke (SystemProperties/jm_getInstance) :jm_getUserHomePath)))

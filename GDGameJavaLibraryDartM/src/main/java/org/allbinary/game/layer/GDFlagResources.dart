@@ -16,7 +16,7 @@ class GDFlagResources extends FlagGameResources {
     
 
     static FlagGameResources getInstance() {
-        if (GDFlagResources.instance == NullUtil.getInstance().NULL_OBJECT) {
+        if (jsame(GDFlagResources.instance, NullUtil.getInstance().NULL_OBJECT)) {
             GDFlagResources.instance = GDFlagResources();
         }
         return (GDFlagResources.instance as GDFlagResources);

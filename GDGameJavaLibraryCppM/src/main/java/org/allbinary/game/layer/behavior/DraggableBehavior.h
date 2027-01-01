@@ -59,14 +59,18 @@ class BasicArrayList;
         
 class DraggableBehavior: public GDBehavior {
 
-    private: static DraggableBehavior* instance_owner();
-    private: static DraggableBehavior* instance;
+    private: static JavaVar<DraggableBehavior*>& instance_owner();
+    private: static /*final*/JavaFin<DraggableBehavior*> instance;
 
     public: static DraggableBehavior* getInstance();
 
+    public: using JavaTwoStep = void;
+    public: explicit DraggableBehavior(JavaBlank javaBlank);
+        
 private: DraggableBehavior();
+public: void javaConstruct();
 
-    public: bool process(BasicArrayList* gameLayerList, int32_t index, Graphics* graphics);
+    public: virtual bool process(BasicArrayList* gameLayerList, int32_t index, Graphics* graphics);
 
 
 };

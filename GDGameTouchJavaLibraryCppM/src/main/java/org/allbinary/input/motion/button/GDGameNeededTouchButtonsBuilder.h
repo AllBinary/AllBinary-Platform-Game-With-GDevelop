@@ -86,6 +86,10 @@ class GDGameNeededTouchButtonsBuilder
 
             
     public: GDGameNeededTouchButtonsBuilder();
+    public: void javaConstruct();
+        
+    public: using JavaTwoStep = void;
+    public: explicit GDGameNeededTouchButtonsBuilder(JavaBlank javaBlank);
         
 };
 

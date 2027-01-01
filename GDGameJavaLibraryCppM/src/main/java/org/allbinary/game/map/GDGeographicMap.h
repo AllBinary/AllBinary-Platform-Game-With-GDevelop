@@ -64,7 +64,7 @@ class RaceTrackInfo;
 class GameTickTimeDelayHelperFactory;
 class BasicArrayList;
 class BasicArrayListD;
-class Animation;
+class TiledAnimation;
 class Frame;
 class Tile;
 class TileLayer;
@@ -100,33 +100,38 @@ class Object;
         
 class GDGeographicMap: public RaceTrackGeographicMap {
 
-    private: TiledMap* map = {};
+    public: using JavaTwoStep = void;
+    public: explicit GDGeographicMap(JavaBlank javaBlank);
+        
+    private: /*final*/JavaFin<TiledMap*> map = {};
 
-    private: std::vector<int32_t> animationTileIndexArray;
+    private: /*final*/JavaFin<JavaArray<int32_t>> animationTileIndexArray = {};
 
-    private: std::vector<int64_t> startTimeFrameArray;
+    private: /*final*/JavaFin<JavaArray<int64_t>> startTimeFrameArray = {};
 
-    private: std::vector<int32_t> currentFrameArray;
+    private: /*final*/JavaFin<JavaArray<int32_t>> currentFrameArray = {};
 
-    private: std::vector<Animation*> animationArray;
+    private: /*final*/JavaFin<JavaArray<TiledAnimation*>> animationArray = {};
 
-public: GDGeographicMap(AllBinaryTiledLayerFactoryInterface* tiledLayerFactoryInterface, TileLayer* tileLayer, std::vector<int32_t> cellTypeIdToGeographicMapCellType, TiledMap* map, Image* tileSetImage, GeographicMapCellTypeFactory* geographicMapCellTypeFactory, BasicColor* foregroundColor, BasicColor* backgroundColor, BasicColor* debugColor, CustomMapGeneratorBaseFactory* customMapGeneratorBaseFactory);
+public: GDGeographicMap(AllBinaryTiledLayerFactoryInterface* tiledLayerFactoryInterface, TileLayer* tileLayer, JavaArray<int32_t> cellTypeIdToGeographicMapCellType, TiledMap* map, Image* tileSetImage, GeographicMapCellTypeFactory* geographicMapCellTypeFactory, BasicColor* foregroundColor, BasicColor* backgroundColor, BasicColor* debugColor, CustomMapGeneratorBaseFactory* customMapGeneratorBaseFactory);
+public: void javaConstruct(AllBinaryTiledLayerFactoryInterface* tiledLayerFactoryInterface, TileLayer* tileLayer, JavaArray<int32_t> cellTypeIdToGeographicMapCellType, TiledMap* map, Image* tileSetImage, GeographicMapCellTypeFactory* geographicMapCellTypeFactory, BasicColor* foregroundColor, BasicColor* backgroundColor, BasicColor* debugColor, CustomMapGeneratorBaseFactory* customMapGeneratorBaseFactory);
+    public: //array parameters by reference: temporaries
 
-    public: TiledMap* getMap();
+    public: virtual TiledMap* getMap();
 
-    public: void createAnimationTiles(BasicArrayList* tileList);
+    public: virtual void createAnimationTiles(BasicArrayList* tileList);
 
-    public: void setAnimations(BasicArrayList* tileList);
+    public: virtual void setAnimations(BasicArrayList* tileList);
 
-    public: void update();
+    public: virtual void update();
 
-    public: void reset();
+    public: virtual void reset();
 
                 //@Throws(Exception.constructor)
             
-    public: GeographicMapCellPosition* getCellPositionAtXY(int32_t x, int32_t y);
+    public: virtual GeographicMapCellPosition* getCellPositionAtXY(int32_t x, int32_t y);
 
-    public: GeographicMapCellPosition* getCellPositionAtXYNoThrow(int32_t x, int32_t y);
+    public: virtual GeographicMapCellPosition* getCellPositionAtXYNoThrow(int32_t x, int32_t y);
 
 
 };
@@ -207,8 +212,8 @@ public: GDGeographicMap(AllBinaryTiledLayerFactoryInterface* tiledLayerFactoryIn
 #if __has_include(<org/allbinary/util/BasicArrayListD.h>)
 #include <org/allbinary/util/BasicArrayListD.h>
 #endif
-#if __has_include(<org/mapeditor/core/Animation.h>)
-#include <org/mapeditor/core/Animation.h>
+#if __has_include(<org/mapeditor/core/TiledAnimation.h>)
+#include <org/mapeditor/core/TiledAnimation.h>
 #endif
 #if __has_include(<org/mapeditor/core/Frame.h>)
 #include <org/mapeditor/core/Frame.h>

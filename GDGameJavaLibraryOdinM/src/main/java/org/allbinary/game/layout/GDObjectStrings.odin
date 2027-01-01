@@ -18,26 +18,37 @@ package allbinary
 
 // jclass GDObjectStrings extends Object
 // jfield GDObjectStrings GDOBJECT NAME GD_GAME_LAYER_WAS_NULL CALLING_GDNODE
+// jref GDObjectStrings GDOBJECT NAME GD_GAME_LAYER_WAS_NULL CALLING_GDNODE
 GDObjectStrings__sinit: i64 = 0;
 GDObjectStrings__sv_instance: i64 = 0;
-GDObjectStrings__sget_instance :: proc() -> i64 { GDObjectStrings__clinit(); return GDObjectStrings__sv_instance; }
-GDObjectStrings__sset_instance :: proc(v: i64) -> i64 { GDObjectStrings__clinit(); GDObjectStrings__sv_instance = v; return v; }
+GDObjectStrings__sget_instance :: proc() -> i64 { if GDObjectStrings__sinit != 1 { GDObjectStrings__clinit(); if jexc != 0 { return 0; } } return jr_hold(GDObjectStrings__sv_instance); }
+GDObjectStrings__sset_instance :: proc(v: i64) -> i64 { if GDObjectStrings__sinit != 1 { GDObjectStrings__clinit(); if jexc != 0 { return 0; } } jr_sset(&GDObjectStrings__sv_instance, v); return v; }
+GDObjectStrings__sbody :: proc() -> i64 {
+    jfm := jr_enter();
+    jr_sset(&GDObjectStrings__sv_instance, GDObjectStrings__new_0());
+    jr_tpop(jfm);
+    if jexc != 0 { return 0; }
+    return 0;
+}
 GDObjectStrings__clinit :: proc() -> i64 {
-    if GDObjectStrings__sinit != 0 { return 0; }
+    if GDObjectStrings__sinit != 0 { return jr_classInitAgain(GDObjectStrings__sinit, "org.allbinary.game.layout.GDObjectStrings"); }
     GDObjectStrings__sinit = 1;
     Object__clinit();
-    GDObjectStrings__sv_instance = GDObjectStrings__new_0();
+    if jexc != 0 { GDObjectStrings__sinit = 2; return 0; }
+    GDObjectStrings__sbody();
+    if jexc != 0 { GDObjectStrings__sinit = 2; jr_classInitFailed(); }
     return 0;
 }
 GDObjectStrings__initFields :: proc(this: i64) -> i64 {
+    jfm := jr_enter();
     GDObjectStrings__uset_GDOBJECT(this, jr_str("GDObject"));
-    if jexc != 0 { return 0; }
+    jr_tpop(jfm);
     GDObjectStrings__uset_NAME(this, jr_str("name"));
-    if jexc != 0 { return 0; }
+    jr_tpop(jfm);
     GDObjectStrings__uset_GD_GAME_LAYER_WAS_NULL(this, jr_str("GDGameLayer was null"));
-    if jexc != 0 { return 0; }
+    jr_tpop(jfm);
     GDObjectStrings__uset_CALLING_GDNODE(this, jr_str(" calling GDNode: "));
-    if jexc != 0 { return 0; }
+    jr_tpop(jfm);
     return 0;
 }
 GDObjectStrings__init_0 :: proc(this: i64) -> i64 {
@@ -46,15 +57,16 @@ GDObjectStrings__init_0 :: proc(this: i64) -> i64 {
     return GDObjectStrings__initFields(this);
 }
 GDObjectStrings__new_0 :: proc() -> i64 {
-    GDObjectStrings__clinit();
+    if GDObjectStrings__sinit != 1 { GDObjectStrings__clinit(); if jexc != 0 { return 0; } }
     this := jnew(jcid_GDObjectStrings, jsize_GDObjectStrings);
     GDObjectStrings__init_0(this);
     if jexc != 0 { return 0; }
     return this;
 }
 GDObjectStrings__s_getInstance_0 :: proc() -> i64 {
-    GDObjectStrings__clinit();
-        { return GDObjectStrings__sget_instance(); }
+    if GDObjectStrings__sinit != 1 { GDObjectStrings__clinit(); if jexc != 0 { return 0; } }
+    jfm := jr_enter();
+        { return jr_ret(GDObjectStrings__sget_instance(), jfm); }
     return 0;
 }
 

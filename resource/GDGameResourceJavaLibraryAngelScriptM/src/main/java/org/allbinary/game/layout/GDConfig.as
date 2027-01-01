@@ -17,6 +17,8 @@
 
 class GDConfig : JObjectBase
 {
+    bool fingerControls_GDConfig;
+    bool exactText_GDConfig;
 
     GDConfig@ jinit_GDConfig()
     {
@@ -91,6 +93,30 @@ class GDConfig : JObjectBase
             }
         }
         return 0.0f;
+    }
+    
+
+    void setFingerControls(bool fingerControls)
+    {
+        this.fingerControls_GDConfig = fingerControls;
+    }
+    
+
+    bool isFingerControls()
+    {
+        return this.fingerControls_GDConfig;
+    }
+    
+
+    void setExactText(bool exactText)
+    {
+        this.exactText_GDConfig = exactText;
+    }
+    
+
+    float getTextScale(float layoutScale)
+    {
+        return (this.exactText_GDConfig ? 1.0f : this.getScaleThreed(layoutScale));
     }
     
 

@@ -22,23 +22,26 @@
 #endif
 
 
+JAVA_REFS_OF(GDObject, nullptr, JAVA_FIELD_OFFSET(GDObject, jsonObject), JAVA_FIELD_OFFSET(GDObject, type), JAVA_FIELD_OFFSET(GDObject, name), JAVA_FIELD_OFFSET(GDObject, tags), JAVA_FIELD_OFFSET(GDObject, variableList), JAVA_FIELD_OFFSET(GDObject, effectsList), JAVA_FIELD_OFFSET(GDObject, behaviorContentList), -1);
 
+
+
+static void GDObject_staticInitBody(void) {
+}
 
 void GDObject_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.gdevelop.json.GDObject", GDObject_staticInitBody);
 }
 
 void GDObject_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("GDObject", nullptr);
+    java_register_class_name("GDObject", "org.allbinary.gdevelop.json.GDObject");
+    registered = true;
 }
 
 static void GDObject_initFields(GDObject* this) {
@@ -46,9 +49,9 @@ static void GDObject_initFields(GDObject* this) {
     
     
     
-    this->variableList = BasicArrayListD_new();
-    this->effectsList = BasicArrayListD_new();
-    this->behaviorContentList = BasicArrayListD_new();
+    J_S(J_SET(this->variableList, J_X(BasicArrayListD_new())));
+    J_S(J_SET(this->effectsList, J_X(BasicArrayListD_new())));
+    J_S(J_SET(this->behaviorContentList, J_X(BasicArrayListD_new())));
 }
 
 
@@ -56,36 +59,36 @@ void GDObject_init(GDObject* this, const char* type, JSONObject* jsonObject) {
     GDObject_register();
     GDObject_staticInit();
     GDObject_initFields(this);
-        this->jsonObject = jsonObject;
-        GDProjectStrings* gdProjectStrings = GDProjectStrings_getInstance();
-        this->type = type;
-        this->name = JSONObject_getString(jsonObject, gdProjectStrings->NAME);
-        if (JSONObject_has(jsonObject, gdProjectStrings->TAGS)) {
-            this->tags = JSONObject_getString(jsonObject, gdProjectStrings->TAGS);
+        J_S(J_SET(this->jsonObject, jsonObject));
+        J_VAR(GDProjectStrings*, gdProjectStrings, J_X(GDProjectStrings_getInstance()));
+        J_S(J_SET(this->type, type));
+        J_S(J_SET(this->name, J_X(({ void* c23_receiver = (void*) (jsonObject); ((typeof(&JSONObject_getString)) java_virtual_method(c23_receiver, "getString", "getString(String|)", (void*) &JSONObject_getString))(c23_receiver, J_F(gdProjectStrings->NAME)); }))));
+        if (J_X(({ void* c23_receiver = (void*) (jsonObject); ((typeof(&JSONObject_has)) java_virtual_method(c23_receiver, "has", "has(String|)", (void*) &JSONObject_has))(c23_receiver, J_F(gdProjectStrings->TAGS)); }))) {
+            J_S(J_SET(this->tags, J_X(({ void* c23_receiver = (void*) (jsonObject); ((typeof(&JSONObject_getString)) java_virtual_method(c23_receiver, "getString", "getString(String|)", (void*) &JSONObject_getString))(c23_receiver, J_F(gdProjectStrings->TAGS)); }))));
         } else {
-            this->tags = StringUtil_getInstance()->EMPTY_STRING;
+            J_S(J_SET(this->tags, J_L(J_X(StringUtil_getInstance())->EMPTY_STRING)));
         }
-        JSONArray* variableJSONArray = JSONObject_getJSONArray(jsonObject, gdProjectStrings->VARIABLES);
-        int32_t size = JSONArray_length(variableJSONArray);
+        J_VAR(JSONArray*, variableJSONArray, J_X((J_X(({ void* c23_receiver = (void*) (jsonObject); ((typeof(&JSONObject_has)) java_virtual_method(c23_receiver, "has", "has(String|)", (void*) &JSONObject_has))(c23_receiver, J_F(gdProjectStrings->VARIABLES)); })) ? J_X(({ void* c23_receiver = (void*) (jsonObject); ((typeof(&JSONObject_getJSONArray)) java_virtual_method(c23_receiver, "getJSONArray", "getJSONArray(String|)", (void*) &JSONObject_getJSONArray))(c23_receiver, J_F(gdProjectStrings->VARIABLES)); })) : J_X(JSONArray_new()))));
+        int32_t size = J_X(J_X(({ void* c23_receiver = (void*) (variableJSONArray); ((typeof(&JSONArray_length)) java_virtual_method(c23_receiver, "length", "length()", (void*) &JSONArray_length))(c23_receiver); })));
         for (int32_t index = 0; index < size; index++) {
-            ({ void* c23_receiver = (void*) (this->variableList); ((typeof(&BasicArrayList_add)) java_virtual_method(c23_receiver, "add", "add(Any|)", (void*) &BasicArrayList_add))(c23_receiver, GDVariable_new(JSONArray_getJSONObject(variableJSONArray, index))); });
+            J_S(({ void* c23_receiver = (void*) (J_F(this->variableList)); ((typeof(&BasicArrayList_add)) java_virtual_method(c23_receiver, "add", "add(Any|)", (void*) &BasicArrayList_add))(c23_receiver, J_X(({ GDVariable_staticInit(); GDVariable_new(J_X(({ void* c23_receiver = (void*) (variableJSONArray); ((typeof(&JSONArray_getJSONObject)) java_virtual_method(c23_receiver, "getJSONObject", "getJSONObject(int|)", (void*) &JSONArray_getJSONObject))(c23_receiver, index); }))); }))); }));
         }
-        if (JSONObject_has(jsonObject, gdProjectStrings->EFFECTS)) {
-            JSONArray* effectsJSONArray = JSONObject_getJSONArray(jsonObject, gdProjectStrings->EFFECTS);
-            size = JSONArray_length(effectsJSONArray);
+        if (J_X(({ void* c23_receiver = (void*) (jsonObject); ((typeof(&JSONObject_has)) java_virtual_method(c23_receiver, "has", "has(String|)", (void*) &JSONObject_has))(c23_receiver, J_F(gdProjectStrings->EFFECTS)); }))) {
+            J_VAR(JSONArray*, effectsJSONArray, J_X(({ void* c23_receiver = (void*) (jsonObject); ((typeof(&JSONObject_getJSONArray)) java_virtual_method(c23_receiver, "getJSONArray", "getJSONArray(String|)", (void*) &JSONObject_getJSONArray))(c23_receiver, J_F(gdProjectStrings->EFFECTS)); })));
+            J_S(size = J_X(({ void* c23_receiver = (void*) (effectsJSONArray); ((typeof(&JSONArray_length)) java_virtual_method(c23_receiver, "length", "length()", (void*) &JSONArray_length))(c23_receiver); })));
             for (int32_t index = 0; index < size; index++) {
-                ({ void* c23_receiver = (void*) (this->effectsList); ((typeof(&BasicArrayList_add)) java_virtual_method(c23_receiver, "add", "add(Any|)", (void*) &BasicArrayList_add))(c23_receiver, GDEffect_new(JSONArray_getJSONObject(effectsJSONArray, index))); });
+                J_S(({ void* c23_receiver = (void*) (J_F(this->effectsList)); ((typeof(&BasicArrayList_add)) java_virtual_method(c23_receiver, "add", "add(Any|)", (void*) &BasicArrayList_add))(c23_receiver, J_X(({ GDEffect_staticInit(); GDEffect_new(J_X(({ void* c23_receiver = (void*) (effectsJSONArray); ((typeof(&JSONArray_getJSONObject)) java_virtual_method(c23_receiver, "getJSONObject", "getJSONObject(int|)", (void*) &JSONArray_getJSONObject))(c23_receiver, index); }))); }))); }));
             }
         }
-        JSONArray* behaviorsJSONArray = JSONObject_getJSONArray(jsonObject, gdProjectStrings->BEHAVIORS);
-        size = JSONArray_length(behaviorsJSONArray);
+        J_VAR(JSONArray*, behaviorsJSONArray, J_X((J_X(({ void* c23_receiver = (void*) (jsonObject); ((typeof(&JSONObject_has)) java_virtual_method(c23_receiver, "has", "has(String|)", (void*) &JSONObject_has))(c23_receiver, J_F(gdProjectStrings->BEHAVIORS)); })) ? J_X(({ void* c23_receiver = (void*) (jsonObject); ((typeof(&JSONObject_getJSONArray)) java_virtual_method(c23_receiver, "getJSONArray", "getJSONArray(String|)", (void*) &JSONObject_getJSONArray))(c23_receiver, J_F(gdProjectStrings->BEHAVIORS)); })) : J_X(JSONArray_new()))));
+        J_S(size = J_X(({ void* c23_receiver = (void*) (behaviorsJSONArray); ((typeof(&JSONArray_length)) java_virtual_method(c23_receiver, "length", "length()", (void*) &JSONArray_length))(c23_receiver); })));
         for (int32_t index = 0; index < size; index++) {
-            ({ void* c23_receiver = (void*) (this->behaviorContentList); ((typeof(&BasicArrayList_add)) java_virtual_method(c23_receiver, "add", "add(Any|)", (void*) &BasicArrayList_add))(c23_receiver, GDBehavior_new(JSONArray_getJSONObject(behaviorsJSONArray, index))); });
+            J_S(({ void* c23_receiver = (void*) (J_F(this->behaviorContentList)); ((typeof(&BasicArrayList_add)) java_virtual_method(c23_receiver, "add", "add(Any|)", (void*) &BasicArrayList_add))(c23_receiver, J_X(({ GDBehavior_staticInit(); GDBehavior_new(J_X(({ void* c23_receiver = (void*) (behaviorsJSONArray); ((typeof(&JSONArray_getJSONObject)) java_virtual_method(c23_receiver, "getJSONObject", "getJSONObject(int|)", (void*) &JSONArray_getJSONObject))(c23_receiver, index); }))); }))); }));
         }
 }
 
 GDObject* GDObject_new(const char* type, JSONObject* jsonObject) {
-    GDObject* this = java_object_alloc(sizeof(GDObject), "GDObject");
+    GDObject* this = JAVA_NEW(GDObject);
     GDObject_init(this, type, jsonObject);
     return this;
 }

@@ -145,7 +145,7 @@ class ScrollBarAnimation : IndexedAnimation
         } else if (thumbY > maxY) {
             usedThumbX = maxY;
         }
-        int value = (100 * usedThumbX / this.height_ScrollBarAnimation);
+        int value = ((this.height_ScrollBarAnimation == -1 ? jdiv(this.height_ScrollBarAnimation, 100 * usedThumbX) : 100 * usedThumbX / this.height_ScrollBarAnimation));
         if (value > 100) {
             value = 100;
         }

@@ -290,7 +290,7 @@
   (let (_index)
   (declare (ignorable _index))
     (block jreturn
-            (setf _index (floorMod (JR.i32 (ffloor (+ (/ (jm_measure_1 this "Angle") (coerce (if _diagonal 45 90) 'double-float)) 0.5d0))) (if _diagonal 8 4)))
+            (setf _index (JR.floorMod (JR.i32 (ffloor (+ (/ (jm_measure_1 this "Angle") (coerce (if _diagonal 45 90) 'double-float)) 0.5d0))) (if _diagonal 8 4)))
             (return-from jreturn (if _diagonal (aref (vector "RIGHT" "DOWN-RIGHT" "DOWN" "DOWN-LEFT" "LEFT" "UP-LEFT" "UP" "UP-RIGHT") _index) (aref (vector "RIGHT" "DOWN" "LEFT" "UP") _index))))))
 
         
@@ -1616,7 +1616,10 @@
             (progn
             (setf _last (JR.i32 (- (jm_size_0 (JR.lexicalField this 'f_clickEnds)) 1)))
             (setf _focused (and (and (and (jm_isVisible_0 _layer) (slot-value _layer 'f_sceneLayerVisible)) (jm_inside_2 this _layer (jm_get_1 (JR.lexicalField this 'f_clickStarts) _last))) (jm_inside_2 this _layer (jm_get_1 (JR.lexicalField this 'f_clickEnds) _last))))
-            (jm_setFocus_1 (jm_getAnimationBehavior_0 (jm_getDimensionalBehavior_0 _layer)) _focused))))))
+            (jm_click_2 (GDTextInputFocus.jm_getInstance_0) _layer _focused)
+            (if _focused
+                (progn
+                (jm_press_2 (GDTextInputFocus.jm_getInstance_0) _layer (JR.i32 (- (jm_getX_0 (jm_get_1 (JR.lexicalField this 'f_clickEnds) _last)) (jm_getXP_0 _layer)))))))))))
 
     
 (defun GDInstructionState.jm_insideChoice_4 (_layer _point _bounds _start)
@@ -3735,7 +3738,7 @@
         (let* ((jitems _keys) (jcursor (unless (vectorp jitems) (jm_iterator_0 jitems))) (joffset 0))
         (block jbreak (loop while (if jcursor (jm_hasNext_0 jcursor) (< joffset (length jitems))) do (let ((_code (if jcursor (jm_next_0 jcursor) (prog1 (aref jitems joffset) (incf joffset)))))
                 (block jcontinue
-            (if (and (= (length _name) 1) (eq (Character.jm_toLowerCase_1 (JR.char16 (jm_intValue_0 _code))) (Character.jm_toLowerCase_1 (JR.charAt _name 0))))
+            (if (and (= (length _name) 1) (= (Character.jm_toLowerCase_1 (JR.char16 (jm_intValue_0 _code))) (Character.jm_toLowerCase_1 (JR.charAt _name 0))))
                 (progn
                 (return-from jreturn t)))
             (if (and (and (= (length _name) 1) (>= _code 32)) (<= _code 126))

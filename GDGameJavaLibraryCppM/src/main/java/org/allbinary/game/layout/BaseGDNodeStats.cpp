@@ -59,8 +59,17 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-BaseGDNodeStats::BaseGDNodeStats() {
+BaseGDNodeStats::BaseGDNodeStats() : BaseGDNodeStats(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
+        
+auto BaseGDNodeStats::javaConstruct() -> void {
+        }
+        
+BaseGDNodeStats::BaseGDNodeStats(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
+
         
     auto BaseGDNodeStats::reset() -> void{
 }

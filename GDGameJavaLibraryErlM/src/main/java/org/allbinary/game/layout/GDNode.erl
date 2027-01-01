@@ -24,14 +24,18 @@
 -module('GDNode').
 -allbinary_package('org.allbinary.game.layout').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_rc(1).
 
 init_fields(This) ->
-    erlang:put({This, logUtil}, 'LogUtil':getInstance()),
-    erlang:put({This, commonStrings}, 'CommonStrings':getInstance()),
-    erlang:put({This, 'nodeStatsFactory_pGDNode'}, 'GDNodeStatsFactory':getInstance()),
-    erlang:put({This, currentRunnable}, 'NullRunnable':getInstance()),
+    allbinary_java:rput({This,logUtil}, 'LogUtil':getInstance()),
+    allbinary_java:rput({This,commonStrings}, 'CommonStrings':getInstance()),
+    allbinary_java:rput({This,'nodeStatsFactory_pGDNode'}, 'GDNodeStatsFactory':getInstance()),
+    allbinary_java:rput({This,currentRunnable}, 'NullRunnable':getInstance()),
+    allbinary_java:init_field(This, matchedForElse, false),
     allbinary_java:init_field(This, 'name_pGDNode', 0),
     ok.
+
+'$fields'() -> [logUtil, commonStrings, 'nodeStatsFactory_pGDNode', currentRunnable, matchedForElse, 'name_pGDNode'].
 
 
 new(Name) when is_integer(Name) ->
@@ -50,7 +54,7 @@ init(This) ->
         ok.
 
 reset(This) ->
-        erlang:put({This, currentRunnable}, 'NullRunnable':getInstance()).
+        allbinary_java:rput({This, currentRunnable}, 'NullRunnable':getInstance()).
 
 % throws Exception
 process(This) ->
@@ -60,10 +64,10 @@ processExtensionParams(This, ObjecArray, IntArray, LongArray, FloatArray) when (
         true.
 
 processStats(This) ->
-        (fun(Target_N66438) -> (erlang:get({Target_N66438, '$class'})):push(Target_N66438, 2, erlang:get({This, 'name_pGDNode'})) end)(erlang:get({This, 'nodeStatsFactory_pGDNode'})).
+        (fun(Target_N66468) -> (erlang:get({Target_N66468, '$class'})):push(Target_N66468, 2, erlang:get({This, 'name_pGDNode'})) end)(erlang:get({This, 'nodeStatsFactory_pGDNode'})).
 
 processStatsE(This) ->
-        (fun(Target_N66504) -> (erlang:get({Target_N66504, '$class'})):push(Target_N66504, 3, erlang:get({This, 'name_pGDNode'})) end)(erlang:get({This, 'nodeStatsFactory_pGDNode'})).
+        (fun(Target_N66534) -> (erlang:get({Target_N66534, '$class'})):push(Target_N66534, 3, erlang:get({This, 'name_pGDNode'})) end)(erlang:get({This, 'nodeStatsFactory_pGDNode'})).
 
 % throws Exception
 processReleased(This) ->
@@ -71,7 +75,7 @@ processReleased(This) ->
         true.
 
 processReleasedStats(This) ->
-        (fun(Target_N66630) -> (erlang:get({Target_N66630, '$class'})):push(Target_N66630, 4, erlang:get({This, 'name_pGDNode'})) end)(erlang:get({This, 'nodeStatsFactory_pGDNode'})).
+        (fun(Target_N66660) -> (erlang:get({Target_N66660, '$class'})):push(Target_N66660, 4, erlang:get({This, 'name_pGDNode'})) end)(erlang:get({This, 'nodeStatsFactory_pGDNode'})).
 
 % throws Exception
 processGameKey(This, GameKeyEvent) ->
@@ -80,7 +84,7 @@ processGameKey(This, GameKeyEvent) ->
 % throws Exception
 processReleased(This, GameKeyEvent) ->
     case lists:keyfind(true, 1, [{(allbinary_java:instance_of(GameKeyEvent, 'Integer')), processReleased__LInteger_2}, {false, undefined}]) of
-        {true, AllBinaryOverload_N66757} -> apply(?MODULE, AllBinaryOverload_N66757, [This, GameKeyEvent]);
+        {true, AllBinaryOverload_N66787} -> apply(?MODULE, AllBinaryOverload_N66787, [This, GameKeyEvent]);
         false -> processReleased__LGameKeyEvent_2(This, GameKeyEvent)
     end
 % unreachable Java overload processReleased(Integer keyAsInteger) has the same guards as an earlier clause
@@ -108,7 +112,7 @@ processScrolling(This, MotionGestureEvent, LastMotionGestureInput) ->
         false.
 
 processMotionStats(This, MotionGestureEvent) ->
-        (fun(Target_N67176) -> (erlang:get({Target_N67176, '$class'})):push(Target_N67176, 5, erlang:get({This, 'name_pGDNode'})) end)(erlang:get({This, 'nodeStatsFactory_pGDNode'})).
+        (fun(Target_N67206) -> (erlang:get({Target_N67206, '$class'})):push(Target_N67206, 5, erlang:get({This, 'name_pGDNode'})) end)(erlang:get({This, 'nodeStatsFactory_pGDNode'})).
 
 % throws Exception
 processIndex(This, Index) when is_integer(Index) ->
@@ -116,7 +120,7 @@ processIndex(This, Index) when is_integer(Index) ->
 
 % throws Exception
 processIndexStats(This, Index) when is_integer(Index) ->
-        (fun(Target_N67337) -> (erlang:get({Target_N67337, '$class'})):push(Target_N67337, 6, erlang:get({This, 'name_pGDNode'})) end)(erlang:get({This, 'nodeStatsFactory_pGDNode'})).
+        (fun(Target_N67367) -> (erlang:get({Target_N67367, '$class'})):push(Target_N67367, 6, erlang:get({This, 'name_pGDNode'})) end)(erlang:get({This, 'nodeStatsFactory_pGDNode'})).
 
 % throws Exception
 processEnd(This) ->
@@ -128,7 +132,7 @@ processIndexEnd(This, Index, CreateIndex) when is_integer(Index), is_integer(Cre
 
 % throws Exception
 processEndStats(This) ->
-        (fun(Target_N67544) -> (erlang:get({Target_N67544, '$class'})):push(Target_N67544, 7, erlang:get({This, 'name_pGDNode'})) end)(erlang:get({This, 'nodeStatsFactory_pGDNode'})).
+        (fun(Target_N67574) -> (erlang:get({Target_N67574, '$class'})):push(Target_N67574, 7, erlang:get({This, 'name_pGDNode'})) end)(erlang:get({This, 'nodeStatsFactory_pGDNode'})).
 
 % throws Exception
 processCreate(This) ->
@@ -167,10 +171,10 @@ processCreateGD(This, GameLayerArray) when (is_tuple(GameLayerArray) orelse Game
         true.
 
 processCreateStats(This, GdObject) ->
-        (fun(Target_N68027) -> (erlang:get({Target_N68027, '$class'})):push(Target_N68027, 10, erlang:get({This, 'name_pGDNode'})) end)(erlang:get({This, 'nodeStatsFactory_pGDNode'})).
+        (fun(Target_N68057) -> (erlang:get({Target_N68057, '$class'})):push(Target_N68057, 10, erlang:get({This, 'name_pGDNode'})) end)(erlang:get({This, 'nodeStatsFactory_pGDNode'})).
 
 processReleasedStats(This, GdObject) ->
-        (fun(Target_N68120) -> (erlang:get({Target_N68120, '$class'})):push(Target_N68120, 11, erlang:get({This, 'name_pGDNode'})) end)(erlang:get({This, 'nodeStatsFactory_pGDNode'})).
+        (fun(Target_N68150) -> (erlang:get({Target_N68150, '$class'})):push(Target_N68150, 11, erlang:get({This, 'name_pGDNode'})) end)(erlang:get({This, 'nodeStatsFactory_pGDNode'})).
 
 % throws Exception
 processGD(This, GameLayerArray) when (is_tuple(GameLayerArray) orelse GameLayerArray =:= undefined) ->
@@ -178,7 +182,7 @@ processGD(This, GameLayerArray) when (is_tuple(GameLayerArray) orelse GameLayerA
         false.
 
 processGDStats(This, GameLayerArray) when (is_tuple(GameLayerArray) orelse GameLayerArray =:= undefined) ->
-        (fun(Target_N68316) -> (erlang:get({Target_N68316, '$class'})):push(Target_N68316, 14, erlang:get({This, 'name_pGDNode'})) end)(erlang:get({This, 'nodeStatsFactory_pGDNode'})).
+        (fun(Target_N68346) -> (erlang:get({Target_N68346, '$class'})):push(Target_N68346, 14, erlang:get({This, 'name_pGDNode'})) end)(erlang:get({This, 'nodeStatsFactory_pGDNode'})).
 
 processGDGameLayer(This, GameLayer, X, Y) when is_integer(X), is_integer(Y) ->
         erlang:error({'RuntimeException'}).
@@ -203,7 +207,7 @@ processC(This) ->
         erlang:error({'RuntimeException'}).
 
 getReturnValue(This) ->
-        erlang:get({'NullUtil':getInstance(), 'NULL_OBJECT'}).
+        allbinary_java:handout({'NullUtil':getInstance(), 'NULL_OBJECT'}).
 
 getName(This) ->
         erlang:get({This, 'name_pGDNode'}).

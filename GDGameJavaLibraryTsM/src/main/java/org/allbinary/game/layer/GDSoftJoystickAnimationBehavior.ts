@@ -32,6 +32,9 @@ import { IndexedAnimation } from '../../../../org/allbinary/animation/IndexedAni
 import { SimultaneousCompoundIndexedAnimation } from '../../../../org/allbinary/animation/compound/SimultaneousCompoundIndexedAnimation.js';
 //not GWT import const SimultaneousCompoundIndexedAnimation
 
+import { GDConfig } from '../../../../org/allbinary/game/layout/GDConfig.js';
+//not GWT import const GDConfig
+
 import { GDObject } from '../../../../org/allbinary/game/layout/GDObject.js';
 //not GWT import const GDObject
 
@@ -88,6 +91,17 @@ export class GDSoftJoystickAnimationBehavior extends GDAnimationBehaviorBase {
 
     let animation: Animation = simultaneousCompoundIndexedAnimation!.getAnimationInterfaceArray()[1]!;;
     
+
+                        if(GDConfig.getInstance()!.isFingerControls())
+                        
+                                    {
+                                    animation.setDx(gdObject!.width>>2);
+    
+animation.setDy(gdObject!.height>>2);
+    
+
+                                    }
+                                
 this.initialX= animation.getDx();
     
 this.initialY= animation.getDy();
@@ -128,9 +142,9 @@ animation.setDy(this.initialY);
                                     }
                                 
                         else {
-                            animation.setDx(point.getX() -gameLayer!.getXP() -(gameLayer!.getWidth()>>2));
+                            animation.setDx((point.getX() -gameLayer!.getXP() -(gameLayer!.getWidth()>>2) | 0));
     
-animation.setDy(point.getY() -gameLayer!.getYP() -(gameLayer!.getHeight()>>2));
+animation.setDy((point.getY() -gameLayer!.getYP() -(gameLayer!.getHeight()>>2) | 0));
     
 
                         }

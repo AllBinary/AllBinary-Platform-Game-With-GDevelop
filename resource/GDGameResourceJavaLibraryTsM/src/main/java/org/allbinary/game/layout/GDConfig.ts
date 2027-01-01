@@ -250,6 +250,42 @@ export class GDConfig
 }
 
 
+    private fingerControls: boolean= false;
+
+    public setFingerControls(fingerControls: boolean){
+this.fingerControls= fingerControls;
+    
+}
+
+
+    public isFingerControls(): boolean{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return this.fingerControls;
+    
+}
+
+
+    private exactText: boolean= false;
+
+    public setExactText(exactText: boolean){
+this.exactText= exactText;
+    
+}
+
+
+    public getTextScale(layoutScale: number): number{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return (this.exactText ? 1.0 : this.getScaleThreed(layoutScale));
+    
+}
+
+
     public getScaleThreed(layoutScale: number): number{
 
     let features: Features = Features.getInstance()!;;

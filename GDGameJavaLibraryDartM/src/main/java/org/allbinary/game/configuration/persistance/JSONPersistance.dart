@@ -42,9 +42,24 @@ class JSONPersistance extends BasicPersitance {
     }
     
 
-    JSONPersistance(String recordId) : super(recordId) {
+    JSONPersistance(dynamic recordId) : super(recordId) {
         this.initFieldsJSONPersistance();
         
+    }
+    
+
+    @override
+    String getRecordId(dynamic client) {
+        return JSONPersistance.recordName(super.getRecordId(client));
+    }
+    
+
+    static dynamic recordName(dynamic fullName) {
+        if (fullName.length <= 32) {
+            return fullName;
+        }
+        final String suffix = Integer.toHexString(JString.stringHashCode(fullName));
+        return fullName.substring(0, 31 - (suffix.length as int)) + "_" + jstr(suffix);
     }
     
 
@@ -68,7 +83,7 @@ class JSONPersistance extends BasicPersitance {
     void loadAll$2(dynamic abeClientInformation, int size) {
         final RecordStore recordStore = RecordStore.openRecordStore(this.getRecordId(abeClientInformation), true);
         final RecordEnumeration recordEnum = recordStore.enumerateRecords(NullRecordFilter.NULL_RECORD_FILTER, NullRecordComparator.NULL_RECORD_COMPARATOR, true);
-        this.logUtil.putF(StringMaker().append(this.persistanceStrings.NUMBER_OF_RECORDS).appendint(recordEnum.numRecords()).toString(), this, this.persistanceStrings.LOAD_ALL);
+        this.logUtil.putF(jToString(StringMaker().append(this.persistanceStrings.NUMBER_OF_RECORDS).appendint(recordEnum.numRecords())), this, this.persistanceStrings.LOAD_ALL);
         final SmallIntegerSingletonFactory smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance();
         final StringMaker stringBuffer = StringMaker();
         late ByteArrayInputStream byteArrayInputStream;
@@ -78,7 +93,7 @@ class JSONPersistance extends BasicPersitance {
         while (recordEnum.hasNextElement()) {
             id = recordEnum.nextRecordId();
             stringBuffer.delete(0, stringBuffer.length());
-            this.logUtil.putF(stringBuffer.append(JSONPersistance.JSON_).append(this.persistanceStrings.LOADING_ID).appendint(id).toString(), this, this.persistanceStrings.LOAD_ALL);
+            this.logUtil.putF(jToString(stringBuffer.append(JSONPersistance.JSON_).append(this.persistanceStrings.LOADING_ID).appendint(id)), this, this.persistanceStrings.LOAD_ALL);
             byteArrayInputStream = ByteArrayInputStream(this.tsUtil.getRecord(recordStore, id));
             inputStream = DataInputStream(byteArrayInputStream);
             for (int index = 0; index < size; index++) {
@@ -92,15 +107,27 @@ class JSONPersistance extends BasicPersitance {
     }
     
 
-    void save(dynamic abeClientInformation, String stringAsJSON) {
-        this.logUtil.putF(StringMaker().append(JSONPersistance.JSON_).append(this.persistanceStrings.SAVING).append(stringAsJSON).toString(), this, this.commonStrings.SAVE);
+    void save(dynamic abeClientInformation, dynamic stringAsJSON) {
+        this.logUtil.putF(jToString(StringMaker().append(JSONPersistance.JSON_).append(this.persistanceStrings.SAVING).append(stringAsJSON)), this, this.commonStrings.SAVE);
         final RecordStore recordStore = RecordStore.openRecordStore(this.getRecordId(abeClientInformation), true);
         final ByteArrayOutputStream byteArrayOutputStream = ByteArrayOutputStream();
         final DataOutputStream outputStream = DataOutputStream(byteArrayOutputStream);
         outputStream.writeUTF(((stringAsJSON as dynamic) as String));
         final List<int> savedGameBytes = byteArrayOutputStream.toByteArray();
-        recordStore.addRecord(savedGameBytes, 0, savedGameBytes.length);
-        recordStore.closeRecordStore();
+        try {
+            final RecordEnumeration records = recordStore.enumerateRecords(NullRecordFilter.NULL_RECORD_FILTER, NullRecordComparator.NULL_RECORD_COMPARATOR, false);
+            try {
+                if (records.hasNextElement()) {
+                    recordStore.setRecord(records.nextRecordId(), savedGameBytes, 0, savedGameBytes.length);
+                } else {
+                    recordStore.addRecord(savedGameBytes, 0, savedGameBytes.length);
+                }
+            } finally {
+                records.destroy();
+            }
+        } finally {
+            recordStore.closeRecordStore();
+        }
     }
     
 

@@ -33,7 +33,7 @@ class GDAnimationBehaviorBase : JObjectBase
     alias StringMaker = org_allbinary_logic_string_StringMaker.StringMaker;
     alias LogUtil = org_allbinary_logic_communication_log_LogUtil.LogUtil;
     alias GDGameLayer = org_allbinary_game_layer_GDGameLayer.GDGameLayer;
-    LogUtil logUtil;
+    LogUtil logUtil; alias logUtil_jfield = logUtil;
     private static __gshared GDAnimationBehaviorBase jcell_instance;
     private static ref GDAnimationBehaviorBase instance() { jclinit(); return jcell_instance; }
 private static __gshared bool jclinitDone;
@@ -66,11 +66,11 @@ this()
     IndexedAnimation[] init_(GDObject gdObject, AnimationInterfaceFactoryInterface[] animationInterfaceFactoryInterfaceArray)
     {
         int size = cast(int) animationInterfaceFactoryInterfaceArray.length;
-        IndexedAnimation[] initIndexedAnimationInterfaceArray = new IndexedAnimation[](size);
+        IndexedAnimation[] initIndexedAnimationInterfaceArray = jnewArray!(IndexedAnimation[])(size);
         for (int index = 0; index < size; index++) {
-            try {
+            try { try {
                 initIndexedAnimationInterfaceArray[index] = jcast!(IndexedAnimation)(animationInterfaceFactoryInterfaceArray[index].getInstance(gdObject.hashCode()));
-            } catch (JException e) {
+            } catch (JRangeError jrange) { throw jindexException(jrange); } } catch (JException e) {
                 CommonStrings commonStrings = CommonStrings.getInstance();
                 this.logUtil.put(jstr(new StringMaker().append(jstr(animationInterfaceFactoryInterfaceArray[index])).append(" index: ").appendint(index)), this, commonStrings.CONSTRUCTOR, e);
                 this.logUtil.put(jstr(gdObject), this, commonStrings.CONSTRUCTOR, e);
@@ -81,6 +81,17 @@ this()
     
 
     void setAnimationArray(IndexedAnimation[] rotationAnimationInterfaceArray)
+    {
+    }
+    
+
+    bool hasFocus()
+    {
+        return false;
+    }
+    
+
+    void setFocus(bool focused)
     {
     }
     

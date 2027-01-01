@@ -5,28 +5,32 @@
 #include "org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory.h"
 
 
+JAVA_REFS_OF(GDGameJ2MEAnimationInterfaceFactoryResourceInitialization, &ResourceInitialization_refs, -1);
 
 
+
+
+static void GDGameJ2MEAnimationInterfaceFactoryResourceInitialization_staticInitBody(void) {
+    ResourceInitialization_staticInit();
+}
 
 void GDGameJ2MEAnimationInterfaceFactoryResourceInitialization_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.game.init.GDGameJ2MEAnimationInterfaceFactoryResourceInitialization", GDGameJ2MEAnimationInterfaceFactoryResourceInitialization_staticInitBody);
 }
 
 void GDGameJ2MEAnimationInterfaceFactoryResourceInitialization_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("GDGameJ2MEAnimationInterfaceFactoryResourceInitialization", "ResourceInitialization");
+    java_register_class_name("GDGameJ2MEAnimationInterfaceFactoryResourceInitialization", "org.allbinary.game.init.GDGameJ2MEAnimationInterfaceFactoryResourceInitialization");
     java_register_method("GDGameJ2MEAnimationInterfaceFactoryResourceInitialization", "<new>", (void*) GDGameJ2MEAnimationInterfaceFactoryResourceInitialization_new);
     java_register_method("GDGameJ2MEAnimationInterfaceFactoryResourceInitialization", "init", (void*) GDGameJ2MEAnimationInterfaceFactoryResourceInitialization_initMethod);
     java_register_method("GDGameJ2MEAnimationInterfaceFactoryResourceInitialization", "init()", (void*) GDGameJ2MEAnimationInterfaceFactoryResourceInitialization_initMethod);
     java_register_method("GDGameJ2MEAnimationInterfaceFactoryResourceInitialization", "init@1", (void*) GDGameJ2MEAnimationInterfaceFactoryResourceInitialization_initMethod);
+    registered = true;
 }
 
 
@@ -37,7 +41,7 @@ void GDGameJ2MEAnimationInterfaceFactoryResourceInitialization_init(GDGameJ2MEAn
 }
 
 GDGameJ2MEAnimationInterfaceFactoryResourceInitialization* GDGameJ2MEAnimationInterfaceFactoryResourceInitialization_new(void) {
-    GDGameJ2MEAnimationInterfaceFactoryResourceInitialization* this = java_object_alloc(sizeof(GDGameJ2MEAnimationInterfaceFactoryResourceInitialization), "GDGameJ2MEAnimationInterfaceFactoryResourceInitialization");
+    GDGameJ2MEAnimationInterfaceFactoryResourceInitialization* this = JAVA_NEW(GDGameJ2MEAnimationInterfaceFactoryResourceInitialization);
     GDGameJ2MEAnimationInterfaceFactoryResourceInitialization_init(this);
     return this;
 }
@@ -45,8 +49,8 @@ GDGameJ2MEAnimationInterfaceFactoryResourceInitialization* GDGameJ2MEAnimationIn
 
 // throws Exception
 void GDGameJ2MEAnimationInterfaceFactoryResourceInitialization_initMethod(GDGameJ2MEAnimationInterfaceFactoryResourceInitialization* this) {
-        FeaturedAnimationInterfaceFactoryInterfaceFactory* featuredAnimationInterfaceFactoryInterfaceFactory = FeaturedAnimationInterfaceFactoryInterfaceFactory_getInstance();
-        ({ void* c23_receiver = (void*) (featuredAnimationInterfaceFactoryInterfaceFactory); ((typeof(&FeaturedResourceFactory_add)) java_virtual_method(c23_receiver, "add", "add(GameFeatureControlledInterface|)", (void*) &FeaturedResourceFactory_add))(c23_receiver, GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory_new((GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory_staticInit(), GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory_DEFAULT_IMAGE_ANIMATIONS))); });
-        ({ void* c23_receiver = (void*) (featuredAnimationInterfaceFactoryInterfaceFactory); ((typeof(&FeaturedResourceFactory_add)) java_virtual_method(c23_receiver, "add", "add(GameFeatureControlledInterface|)", (void*) &FeaturedResourceFactory_add))(c23_receiver, GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory_new()); });
+        J_VAR(FeaturedAnimationInterfaceFactoryInterfaceFactory*, featuredAnimationInterfaceFactoryInterfaceFactory, J_X(FeaturedAnimationInterfaceFactoryInterfaceFactory_getInstance()));
+        J_S(({ void* c23_receiver = (void*) (featuredAnimationInterfaceFactoryInterfaceFactory); ((typeof(&FeaturedResourceFactory_add)) java_virtual_method(c23_receiver, "add", "add(GameFeatureControlledInterface|)", (void*) &FeaturedResourceFactory_add))(c23_receiver, J_X(GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory_new(J_LS(GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory_staticInit(), GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory_DEFAULT_IMAGE_ANIMATIONS)))); }));
+        J_S(({ void* c23_receiver = (void*) (featuredAnimationInterfaceFactoryInterfaceFactory); ((typeof(&FeaturedResourceFactory_add)) java_virtual_method(c23_receiver, "add", "add(GameFeatureControlledInterface|)", (void*) &FeaturedResourceFactory_add))(c23_receiver, J_X(GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory_new())); }));
 }
 

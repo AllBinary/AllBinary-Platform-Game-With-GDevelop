@@ -18,13 +18,6 @@
         
         #include "org/allbinary/game/layer/GDFlagResources.h"
         
-#include <org/allbinary/graphics/form/MultipleScrollSelectionHorizontalForm.h>
-#include <org/allbinary/graphics/form/ScrollCurrentSelectionForm.h>
-#include <org/allbinary/graphics/form/ScrollSelectionForm.h>
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/game/layer/GDRotationBehavior.h>
-#include <org/allbinary/game/layer/GDSoftJoystickAnimationBehavior.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <vector>
         
@@ -61,12 +54,23 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-decltype(GDFlagResources::instance) GDFlagResources::instance = NullUtil::getInstance()->NULL_OBJECT;
 
-    auto GDFlagResources::getInstance() -> FlagGameResources* { static std::unique_ptr<GDFlagResources> value(new GDFlagResources()); return value.get(); }
+GDFlagResources::GDFlagResources(JavaBlank javaBlank) : FlagGameResources(javaBlank) {
+            (void) javaBlank;
+        }
+
+        decltype(GDFlagResources::instance) GDFlagResources::instance = (JavaTemps(), javaHere(JavaTemps().keep(NullUtil::getInstance()))->NULL_OBJECT);
+
+    auto GDFlagResources::getInstance() -> FlagGameResources* { static JavaVar<GDFlagResources*> value = (JavaTemps(), javaFresh(JavaNew<GDFlagResources>().get())); return value; }
 
 
-GDFlagResources::GDFlagResources(){
+GDFlagResources::GDFlagResources() : GDFlagResources(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
+        }
+        
+auto GDFlagResources::javaConstruct() -> void
+            {
+        (JavaTemps(), JavaSuper<FlagGameResources>{this});
 
     std::string ROOT = "/gd_flag";;
     
@@ -86,12 +90,12 @@ GDFlagResources::GDFlagResources(){
     std::string SIZE_SIX = SMALL;;
     
 
-    std::vector<std::string> SIZE = 
+    JavaArray<std::string> SIZE = 
                                                         {
                                                             SMALL,MEDIUM,SIZE_FOUR,SIZE_FIVE,SIZE_SIX
                                                         };;
     
-FlagGameResources::init(ROOT, SIZE);
+(JavaTemps(), FlagGameResources::init(ROOT, SIZE));
     
 this->NAME= "Player Waypoint";
     

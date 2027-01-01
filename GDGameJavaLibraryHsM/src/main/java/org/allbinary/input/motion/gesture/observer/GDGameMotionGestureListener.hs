@@ -1,4 +1,4 @@
-{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules #-}
+{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules, BangPatterns #-}
 {-# LANGUAGE TypeOperators, FlexibleInstances, FlexibleContexts, DataKinds, TypeApplications, MultiParamTypeClasses, UndecidableInstances #-}
 {-# OPTIONS_GHC -fno-cse -fno-full-laziness #-}
 --
@@ -34,10 +34,6 @@ import System.IO
 import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
 import qualified MotionGestureEvent -- same package or java.lang
-import qualified LayerManager -- same package or java.lang
-import qualified AllBinaryGameLayer -- same package or java.lang
-import qualified Layer -- same package or java.lang
-import qualified GameInput -- same package or java.lang
 import qualified ABToGBUtil -- org.allbinary.game.canvas.ABToGBUtil
 import qualified AllBinaryGameLayerManager -- org.allbinary.game.layer.AllBinaryGameLayerManager
 import qualified CollidableDestroyableDamageableLayer -- org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer
@@ -277,7 +273,10 @@ onPressedMotionGestureEvent_impl this ev = do
         size <- (AllBinaryGameLayerManager.getSize allBinaryGameLayerManager)
         draggableGameLayer <- newIORef =<< jpure (javaNull)
         forM_ [0 .. size - 1] $ \index -> javaIteration (pure ()) $ do
-            jset draggableGameLayer ((javaCast (jio (AllBinaryGameLayerManager.getLayerAt allBinaryGameLayerManager index)) :: CollidableDestroyableDamageableLayer.CollidableDestroyableDamageableLayer))
+            when (Prelude.not ((javaInstanceOf (jio (AllBinaryGameLayerManager.getLayerAt allBinaryGameLayerManager index)) "CollidableDestroyableDamageableLayer"))) $ do
+                throwIO JavaContinue
+            hoisted_N67476 <- (AllBinaryGameLayerManager.getLayerAt allBinaryGameLayerManager index)
+            jset draggableGameLayer ((javaCast hoisted_N67476 :: CollidableDestroyableDamageableLayer.CollidableDestroyableDamageableLayer))
             (BasicArrayList.size ((jget (this).gameLayerDraggedList))) >>= \javaGuardValue_ -> when (javaGuardValue_ == 0) $ do
                 readIORef ((jget draggableGameLayer)).isDraggable >>= \javaGuardValue_ -> when javaGuardValue_ $ do
                     (RectangleCollisionUtil.isInside ((jget (this).rectangleCollisionUtil)) (jio (CollidableDestroyableDamageableLayer.getXP ((jget draggableGameLayer)))) (jio (CollidableDestroyableDamageableLayer.getYP ((jget draggableGameLayer)))) (jio (CollidableDestroyableDamageableLayer.getX2 ((jget draggableGameLayer)))) (jio (CollidableDestroyableDamageableLayer.getY2 ((jget draggableGameLayer)))) (jio (GPoint.getX point)) (jio (GPoint.getY point))) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
@@ -298,13 +297,18 @@ released_impl this ev = do
         Control.Exception.handle (\(e :: JavaException) -> do
             stringBuffer <- (StringMaker.new_)
             Control.Monad.void (StringMaker.append stringBuffer (jget ((jget (this).commonStrings)).eXCEPTION_LABEL))
-            Control.Monad.void (StringMaker.append stringBuffer (jio (StringUtil.toString ((jio (StringUtil.getInstance))) (jio (MotionGestureEvent.getMotionGesture ev)))))
-            Control.Monad.void (LogUtil.put ((jget (this).logUtil)) (jio (StringMaker.toString stringBuffer)) this "release" e)
+            hoisted_N68360 <- (StringUtil.getInstance)
+            hoisted_N68378 <- (MotionGestureEvent.getMotionGesture ev)
+            hoisted_N68353 <- (StringUtil.toString hoisted_N68360 (hoisted_N68378))
+            Control.Monad.void (StringMaker.append stringBuffer (hoisted_N68353))
+            hoisted_N68422 <- (StringMaker.toString stringBuffer)
+            Control.Monad.void (LogUtil.put ((jget (this).logUtil)) (hoisted_N68422) this "release" e)
             ) $ do
             size <- (BasicArrayList.size ((jget (this).gameLayerDraggedList)))
             draggableGameLayer <- newIORef =<< jpure (javaNull)
             forM_ [0 .. size - 1] $ \index -> javaIteration (pure ()) $ do
-                jset draggableGameLayer ((javaCast (jio (BasicArrayList.get ((jget (this).gameLayerDraggedList)) index)) :: CollidableDestroyableDamageableLayer.CollidableDestroyableDamageableLayer))
+                hoisted_N68045 <- (BasicArrayList.get ((jget (this).gameLayerDraggedList)) index)
+                jset draggableGameLayer ((javaCast hoisted_N68045 :: CollidableDestroyableDamageableLayer.CollidableDestroyableDamageableLayer))
                 jset ((jget draggableGameLayer)).isDragged (False)
                 jset ((jget draggableGameLayer)).isDropped (True)
             Control.Monad.void (BasicArrayList.clear ((jget (this).gameLayerDraggedList)))
@@ -322,8 +326,12 @@ onMotionGestureEvent_impl this ev = do
         Control.Exception.handle (\(e :: JavaException) -> do
             stringBuffer <- (StringMaker.new_)
             Control.Monad.void (StringMaker.append stringBuffer (jget ((jget (this).commonStrings)).eXCEPTION_LABEL))
-            Control.Monad.void (StringMaker.append stringBuffer (jio (StringUtil.toString ((jio (StringUtil.getInstance))) (jio (MotionGestureEvent.getMotionGesture ev)))))
-            Control.Monad.void (LogUtil.put ((jget (this).logUtil)) (jio (StringMaker.toString stringBuffer)) this "onMotionGestureEvent" e)
+            hoisted_N68867 <- (StringUtil.getInstance)
+            hoisted_N68885 <- (MotionGestureEvent.getMotionGesture ev)
+            hoisted_N68860 <- (StringUtil.toString hoisted_N68867 (hoisted_N68885))
+            Control.Monad.void (StringMaker.append stringBuffer (hoisted_N68860))
+            hoisted_N68929 <- (StringMaker.toString stringBuffer)
+            Control.Monad.void (LogUtil.put ((jget (this).logUtil)) (hoisted_N68929) this "onMotionGestureEvent" e)
             ) $ do
             motionGestureInput <- (MotionGestureEvent.getMotionGesture ev)
             if (motionGestureInput == (jget ((jio (TouchMotionGestureFactory.getInstance))).pRESSED)) then do

@@ -17,13 +17,13 @@
 #include <string.h>
 #include <strings.h>
 #include "allbinary_java.h"
+typedef struct GDResource GDResource;
 typedef struct GDBitmapFontResource GDBitmapFontResource;
 typedef struct GDJsonResource GDJsonResource;
 typedef struct GDVideoResource GDVideoResource;
 typedef struct GDFontResource GDFontResource;
 typedef struct GDAudioResource GDAudioResource;
 typedef struct GDImageResource GDImageResource;
-typedef struct GDResource GDResource;
 typedef struct CommonStrings CommonStrings;
 typedef struct LogUtil LogUtil;
 typedef struct JSONObject JSONObject;
@@ -39,6 +39,9 @@ struct GDResourceFactory {
     const char* KIND;
     const char* IMAGE;
     const char* AUDIO;
+    const char* ATLAS;
+    const char* SPINE;
+    const char* MODEL_3D;
     const char* FONT;
     const char* VIDEO;
     const char* JSON;
@@ -46,10 +49,13 @@ struct GDResourceFactory {
     const char* TILE_MAP;
     const char* TILE_SET;
 };
+extern const JavaRefs GDResourceFactory_refs;
 
 
 GDResourceFactory* GDResourceFactory_new(void);
 void GDResourceFactory_init(GDResourceFactory* this);
+#define GDResourceFactory_new0 GDResourceFactory_new
+#define GDResourceFactory_init0 GDResourceFactory_init
 
 GDResourceFactory* GDResourceFactory_getInstance(void);
 

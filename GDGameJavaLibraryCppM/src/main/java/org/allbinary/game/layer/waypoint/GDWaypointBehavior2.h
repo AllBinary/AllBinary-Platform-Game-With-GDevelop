@@ -90,50 +90,53 @@ class WaypointBase;
 class GDWaypointBehavior2: public GDWaypointBehavior {
 private: class BuildingSteeringVisitor;
 
-    private: static inline const std::string TARGET_DISTANCE = "Target Distance";
+    private: static inline const /*final*/std::string TARGET_DISTANCE = "Target Distance";
 
-    private: static inline const std::string TARGET_LAYER = "Target Layer";
+    private: static inline const /*final*/std::string TARGET_LAYER = "Target Layer";
 
-    private: static BasicArrayList* runningWaypointPathList_owner();
-    private: static BasicArrayList* runningWaypointPathList;
+    private: static /*final*/JavaFin<BasicArrayList*> runningWaypointPathList;
 
-    private: UnitWaypointStrings* unitWaypointStrings;
+    public: using JavaTwoStep = void;
+    public: explicit GDWaypointBehavior2(JavaBlank javaBlank);
+        
+    private: /*final*/JavaFin<UnitWaypointStrings*> unitWaypointStrings = {};
 
-    private: LayerDistanceUtil* layerDistanceUtil;
+    private: /*final*/JavaFin<LayerDistanceUtil*> layerDistanceUtil = {};
 
-    private: ThreadPool* pathFindingThreadPool;
+    private: /*final*/JavaFin<ThreadPool*> pathFindingThreadPool = {};
 
-    private: const bool targetWithoutSensors = true;
+    private: const /*final*/bool targetWithoutSensors = true;
 
-    private: int32_t sensorRange = 0;
+    private: int32_t sensorRange = {};
 
-    private: int32_t closeRange = 0;
+    private: int32_t closeRange = {};
 
-    private: TimeDelayHelper* progressTimeDelayHelper = {};
+    private: /*final*/JavaFin<TimeDelayHelper*> progressTimeDelayHelper = {};
 
-    /*protected*/ public: GeographicMapCellPosition* nextUnvisitedPathGeographicMapCellPositionP;
+    /*protected*/ public: JavaVar<GeographicMapCellPosition*> nextUnvisitedPathGeographicMapCellPositionP = {};
 
-    private: GeographicMapCellPosition* afterNextUnvisitedPathGeographicMapCellPosition;
+    private: JavaVar<GeographicMapCellPosition*> afterNextUnvisitedPathGeographicMapCellPosition = {};
 
-    private: BasicArrayList* wanderPathsList = {};
+    private: /*final*/JavaFin<BasicArrayList*> wanderPathsList = {};
 
-    private: WaypointPathRunnableBase* waypointPathRunnable = {};
+    private: /*final*/JavaFin<WaypointPathRunnableBase*> waypointPathRunnable = {};
 
-    private: bool waitingOnTargetPath= false;
+    private: bool waitingOnTargetPath = {};
 
-    private: bool waitingOnWaypointPath= false;
+    private: bool waitingOnWaypointPath = {};
 
-    private: CollidableDestroyableDamageableLayer* targetWithoutCachedPathLayerInterface;
+    private: JavaVar<CollidableDestroyableDamageableLayer*> targetWithoutCachedPathLayerInterface = {};
 
 public: GDWaypointBehavior2(PathFindingLayerInterface* ownerAdvancedRTSGameLayer, CollidableDestroyableDamageableLayer* fakeWaypoint);
+public: void javaConstruct(PathFindingLayerInterface* ownerAdvancedRTSGameLayer, CollidableDestroyableDamageableLayer* fakeWaypoint);
 
-    /*protected*/ public: void initRange(int32_t weaponRange);
+    /*protected*/ public: virtual void initRange(int32_t weaponRange);
 
-    public: bool isRunning();
+    public: virtual bool isRunning();
 
                 //@Throws(Exception.constructor)
             
-    public: void processTick(AllBinaryLayerManager* allBinaryLayerManager);
+    public: virtual void processTick(AllBinaryLayerManager* allBinaryLayerManager);
 
                 //@Throws(Exception.constructor)
             
@@ -149,15 +152,15 @@ public: GDWaypointBehavior2(PathFindingLayerInterface* ownerAdvancedRTSGameLayer
 
                 //@Throws(Exception.constructor)
             
-    public: void updatePathOnTargetMove(std::string reason);
+    public: virtual void updatePathOnTargetMove(std::string reason);
 
                 //@Throws(Exception.constructor)
             
-    public: void setTarget(PathFindingLayerInterface* layerInterface);
+    public: virtual void setTarget(PathFindingLayerInterface* layerInterface);
 
                 //@Throws(Exception.constructor)
             
-    public: void setTargetWithDistance(PathFindingLayerInterface* layerInterface, int32_t anotherTargetDistance);
+    public: virtual void setTargetWithDistance(PathFindingLayerInterface* layerInterface, int32_t anotherTargetDistance);
 
                 //@Throws(Exception.constructor)
             
@@ -165,7 +168,7 @@ public: GDWaypointBehavior2(PathFindingLayerInterface* ownerAdvancedRTSGameLayer
 
                 //@Throws(Exception.constructor)
             
-    /*protected*/ public: void setGeographicMapCellHistoryPath(BasicArrayList* geographicMapCellPositionBasicArrayList);
+    /*protected*/ public: virtual void setGeographicMapCellHistoryPath(BasicArrayList* geographicMapCellPositionBasicArrayList);
 
                 //@Throws(Exception.constructor)
             
@@ -203,57 +206,65 @@ public: GDWaypointBehavior2(PathFindingLayerInterface* ownerAdvancedRTSGameLayer
 
                 //@Throws(Exception.constructor)
             
-    public: void clearTarget();
+    public: virtual void clearTarget();
 
-    public: bool isWaypointListEmptyOrOnlyTargets();
+    public: virtual bool isWaypointListEmptyOrOnlyTargets();
 
     private: bool isCloseRange(CollidableDestroyableDamageableLayer* layerInterface, int32_t targetDistance);
 
-    public: bool isInSensorRange(CollidableDestroyableDamageableLayer* layerInterface, int32_t targetDistance);
+    public: virtual bool isInSensorRange(CollidableDestroyableDamageableLayer* layerInterface, int32_t targetDistance);
 
-    public: std::string getCurrentTargetingStateString();
+    public: virtual std::string getCurrentTargetingStateString();
 
                 //@Throws(Exception.constructor)
             
-    /*protected*/ public: void addWaypointFromUser(PathFindingLayerInterface* advancedRTSGameLayer);
+    /*protected*/ public: virtual void addWaypointFromUser(PathFindingLayerInterface* advancedRTSGameLayer);
 
 //inner= member=true isStatic=
 private: class BuildingSteeringVisitor: public SteeringVisitor {
 
-    public: GDWaypointBehavior2* outer = javaConstructingOuter<decltype(outer)>;
+    public: JavaFin<GDWaypointBehavior2*> outer = javaConstructingOuter<decltype(javaRaw(outer))>;
 /*Static stuff is not allowed for CPP inner classes*//**/
 
 
 
             
     public: BuildingSteeringVisitor();
+    public: void javaConstruct();
         
-    public: BasicArrayList* positionList;
+    public: using JavaTwoStep = void;
+    public: explicit BuildingSteeringVisitor(JavaBlank javaBlank);
+        
+    public: /*final*/JavaFin<BasicArrayList*> positionList = {};
 
-    public: Object* visit(Object* anyType);
-    public: Object* visit(const std::string& anyType) { return visit(JavaString::box(anyType)); }
-    public: template<typename BoxValue, typename std::enable_if<std::is_arithmetic<BoxValue>::value, int>::type = 0> Object* visit(BoxValue anyType) { return visit(JavaBoxes::toObject(anyType)); }
-    public: template<typename BoxElement> Object* visit(const std::vector<BoxElement>& anyType) { return visit(JavaBoxes::toObject(anyType)); }
+    public: virtual Object* visit(Object* anyType);
+    public: Object* visit(const std::string& anyType) { return JavaTemps().keep(visit(JavaTemps().keep(JavaString::box(anyType)))); }
+    public: template<typename BoxValue, typename std::enable_if<std::is_arithmetic<BoxValue>::value, int>::type = 0> Object* visit(BoxValue anyType) { return JavaTemps().keep(visit(JavaTemps().keep(JavaBoxes::toObject(anyType)))); }
+    public: template<typename BoxElement> Object* visit(JavaArray<BoxElement> anyType) { return JavaTemps().keep(visit(JavaTemps().keep(JavaBoxes::toObject(anyType)))); }
 
-    public: BasicArrayList* getPositionList();
+    public: virtual BasicArrayList* getPositionList();
+
+    public: void javaFields();
 
 
 };
 
             
-    private: BuildingSteeringVisitor* buildingSteeringVisitor;
+    private: /*final*/JavaFin<BuildingSteeringVisitor*> buildingSteeringVisitor = {};
 
                 //@Throws(Exception.constructor)
             
-    public: void addBuildingChase(AllBinaryLayer* allbinaryLayer, GeographicMapCellPosition* cellPosition);
+    public: virtual void addBuildingChase(AllBinaryLayer* allbinaryLayer, GeographicMapCellPosition* cellPosition);
 
                 //@Throws(Exception.constructor)
             
     private: bool buildingChase(AllBinaryLayer* allbinaryLayer, GeographicMapCellPosition* cellPosition);
 
-    public: GeographicMapCellPosition* getNextUnvisitedPathGeographicMapCellPosition();
+    public: virtual GeographicMapCellPosition* getNextUnvisitedPathGeographicMapCellPosition();
 
-    public: void setNextUnvisitedPathGeographicMapCellPosition(GeographicMapCellPosition* nextUnvisitedPathGeographicMapCellPosition);
+    public: virtual void setNextUnvisitedPathGeographicMapCellPosition(GeographicMapCellPosition* nextUnvisitedPathGeographicMapCellPosition);
+
+    private: void javaFields();
 
 
 };

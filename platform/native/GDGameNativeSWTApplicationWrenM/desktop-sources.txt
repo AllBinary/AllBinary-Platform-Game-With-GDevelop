@@ -1,4 +1,3 @@
-workwren/j2me/GDGameDesktopCompatibilityWrenM/src/main/java
 GDGamesP/platform/j2se/GDGameJ2SEWithSWTWrenM/src/main/java
 GDGamesP/platform/j2se/GDGameJ2SEJavaLibraryWrenM/src/main/java
 GDGamesP/platform/j2se/GDGamePCClientInfoJavaLibraryWrenM/src/main/java
@@ -268,3 +267,4 @@ workingwren/j2me/media/graphics/layer/AllBinaryTiledLayerJavaLibraryWrenM/src/ma
 workingwren/j2me/media/graphics/GraphicsBasicImageJavaLibraryWrenM/src/main/java
 workwren/j2me/media/graphics/animation/sprite/AllBinaryQuarterSpriteAnimationJavaLibraryWrenM/src/main/java
 workingwren/j2me/input/platform/pc/GameInputSwtJavaLibraryWrenM/src/main/java
+working_thirdpartywren/physics/jbox2d/jbox2d-libraryWren/src/main/java

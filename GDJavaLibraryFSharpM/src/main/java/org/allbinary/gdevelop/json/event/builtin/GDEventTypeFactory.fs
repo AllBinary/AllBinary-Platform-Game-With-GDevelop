@@ -22,13 +22,15 @@ type GDEventTypeFactory =
     static member instance with get() : GDEventTypeFactory = (GDEventTypeFactory.jclinit(); GDEventTypeFactory.jcell_instance) and set (jvalue: GDEventTypeFactory) = (GDEventTypeFactory.jclinit(); GDEventTypeFactory.jcell_instance <- jvalue)
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not GDEventTypeFactory.jclinitDone then
-            GDEventTypeFactory.jclinitDone <- true
-            GDEventTypeFactory.jclinitBody()
+        if not GDEventTypeFactory.jclinitDone then GDEventTypeFactory.jclinitRun()
+    static member private jclinitRun() : unit =
+        GDEventTypeFactory.jclinitDone <- true
+        try GDEventTypeFactory.jclinitBody() with jex -> JR.clinitFailed(jex)
     static member private jclinitBody() : unit =
         GDEventTypeFactory.jcell_instance <- (new GDEventTypeFactory())
         ()
     new () as this =
+        GDEventTypeFactory.jclinit()
         {  }
         then
             this.jfields_GDEventTypeFactory()
@@ -44,6 +46,7 @@ type GDEventTypeFactory =
         ()
     
     static member getInstance() : GDEventTypeFactory =
+        GDEventTypeFactory.jclinit()
         GDEventTypeFactory.instance
     
     abstract get : type_: string -> string
@@ -56,7 +59,7 @@ type GDEventTypeFactory =
         elif JString.compareTo(type_, this.FOR_EACH) = 0 then
             jret <- this.FOR_EACH
             jflow <- 1
-        elif JString.compareTo(type_, this.FOR_EACH_CHILD) = 0 then
+        elif JString.equals(this.FOR_EACH_CHILD, type_) || JString.equals("BuiltinCommonInstructions::ForEachChildVariable", type_) then
             jret <- this.FOR_EACH_CHILD
             jflow <- 1
         elif JString.compareTo(type_, this.GROUP) = 0 then

@@ -17,7 +17,7 @@ class GDImageResource(param_kind : String, param_jsonObject : JSONObject) extend
         val jsonObject : JSONObject = param_jsonObject
         val gdProjectStrings : GDProjectStrings = GDProjectStrings.getInstance()
         //this.alwaysLoaded = jsonObject.getBoolean(gdProjectStrings.ALWAYS_LOADED);
-        this.smooth = jsonObject.getBoolean(gdProjectStrings.SMOOTHED)
+        this.smooth = jsonObject.optBoolean(gdProjectStrings.SMOOTHED, false)
     }
 
 }

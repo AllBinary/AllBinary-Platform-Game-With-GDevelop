@@ -27,40 +27,6 @@
         
         #include "org/allbinary/game/layer/GDGameLayerManager.h"
         
-#include <org/allbinary/game/layer/GDGameLayerManager.h>
-#include <org/allbinary/game/input/event/DownGameKeyEventHandler.h>
-#include <org/allbinary/game/input/event/DownKeyEventHandler.h>
-#include <org/allbinary/game/input/event/UpGameKeyEventHandler.h>
-#include <org/allbinary/game/input/event/UpKeyEventHandler.h>
-#include <org/allbinary/android/input/motion/event/AnalogControllerConfigurationEventHandler.h>
-#include <org/allbinary/game/combat/destroy/event/DestroyedEventHandler.h>
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/game/input/CompleteMotionGestureInputEventHandler.h>
-#include <org/allbinary/game/input/event/DownGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/DownKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/PressGameKeyEventHandler.h>
-#include <org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/UpKeyEventHandlerBase.h>
-#include <org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h>
-#include <org/allbinary/game/terrain/TerrainEventHandler.h>
-#include <org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingletonDebug.h>
-#include <org/allbinary/layer/AllBinaryLayerManager.h>
-#include <org/allbinary/layer/event/LayerManagerEventHandler.h>
-#include <org/allbinary/layer/LayerManagerLogging.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
-#include <org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEventHandler.h>
-#include <org/allbinary/media/graphics/geography/map/GeographicMapEventHandler.h>
-#include <org/allbinary/view/event/ViewPositionEventHandler.h>
-#include <string>
-#include <type_traits>
-#include <vector>
-template<class T, class A> static bool cppDesktopNull(const std::vector<T,A>& value) { return value.empty(); }
-template<class T> static bool cppDesktopNull(const T& value) {
-    if constexpr (std::is_same_v<T, std::string>) return value.empty();
-    else if constexpr (std::is_pointer_v<T>) return value == nullptr;
-    else return false;
-}
-
 
             #include <vector>
         
@@ -121,10 +87,20 @@ template<class T> static bool cppDesktopNull(const T& value) {
 #endif
 
 
-GDGameLayerManager::GDGameLayerManager(BasicColor* backgroundBasicColor, BasicColor* foregroundBasicColor, GameInfo* gameInfo) : AllBinaryGameLayerManager(backgroundBasicColor, foregroundBasicColor, gameInfo), geographicMapInterfaceArray(BasicGeographicMap::NULL_BASIC_GEOGRAPHIC_MAP_ARRAY), geographicMapCellTypeArray_(GeographicMapCellType::NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY){
+GDGameLayerManager::GDGameLayerManager(JavaBlank javaBlank) : AllBinaryGameLayerManager(javaBlank) {
+            (void) javaBlank;
+        }
 
-                        //super/this constructor call is in the constructor initializer list.
-                        
+        
+GDGameLayerManager::GDGameLayerManager(BasicColor* backgroundBasicColor, BasicColor* foregroundBasicColor, GameInfo* gameInfo) : GDGameLayerManager(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct(backgroundBasicColor, foregroundBasicColor, gameInfo));
+        }
+        
+auto GDGameLayerManager::javaConstruct(BasicColor* backgroundBasicColor, BasicColor* foregroundBasicColor, GameInfo* gameInfo) -> void
+            {
+        (JavaTemps(), JavaSuper<AllBinaryGameLayerManager>{this, backgroundBasicColor, foregroundBasicColor, gameInfo});
+        (JavaTemps(), this->javaFields());
+
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -140,7 +116,7 @@ GDGameLayerManager::GDGameLayerManager(BasicColor* backgroundBasicColor, BasicCo
                                 )
                         
                                     {
-                                    this->logUtil->putF("Remove: null", this, "remove");
+                                    (JavaTemps(), javaHere(this->logUtil)->putF("Remove: null", this, "remove"));
     
 
 
@@ -152,12 +128,12 @@ GDGameLayerManager::GDGameLayerManager(BasicColor* backgroundBasicColor, BasicCo
 
                                     }
                                 
-AllBinaryGameLayerManager::remove(layerInterface);
+(JavaTemps(), AllBinaryGameLayerManager::remove(layerInterface));
     
 }
 
 
-    auto GDGameLayerManager::getGeographicMapInterface() -> std::vector<BasicGeographicMap*>{
+    auto GDGameLayerManager::getGeographicMapInterface() -> JavaArray<BasicGeographicMap*>{
 
 
 
@@ -168,27 +144,27 @@ AllBinaryGameLayerManager::remove(layerInterface);
 }
 
 
-    auto GDGameLayerManager::setGeographicMapInterface(std::vector<BasicGeographicMap*> geographicMapInterfaceArray) -> void{
+    auto GDGameLayerManager::setGeographicMapInterface(JavaArray<BasicGeographicMap*> geographicMapInterfaceArray) -> void{
 
-    CommonStrings* commonStrings = CommonStrings::getInstance();;
+    JavaFin<CommonStrings*> commonStrings = (JavaTemps(), javaFresh(CommonStrings::getInstance()));;
     
-this->logUtil->putF(commonStrings->START +this, this, commonStrings->PROCESS);
+(JavaTemps(), javaHere(this->logUtil)->putF(JavaTemps().keep(commonStrings->START +this), this, JavaTemps().keep(commonStrings->PROCESS)));
     
 this->geographicMapInterfaceArray= geographicMapInterfaceArray;
     
-this->geographicMapCellTypeArray_= std::vector<GeographicMapCellType*>(this->geographicMapInterfaceArray.size());
+(JavaTemps(), this->geographicMapCellTypeArray_= javaFresh(JavaArray<GeographicMapCellType*>(JavaTemps().keep(this->geographicMapInterfaceArray.javaLength()))));
     
 
-    GeographicMapEventHandler* geographicMapEventHandler = GeographicMapEventHandler::getInstance();;
+    JavaFin<GeographicMapEventHandler*> geographicMapEventHandler = (JavaTemps(), javaFresh(GeographicMapEventHandler::getInstance()));;
     
-geographicMapEventHandler->fireEvent();
+(JavaTemps(), geographicMapEventHandler->fireEvent());
     
-geographicMapEventHandler->removeAllListeners();
+(JavaTemps(), geographicMapEventHandler->removeAllListeners());
     
 }
 
 
-    auto GDGameLayerManager::geographicMapCellTypeArray() -> std::vector<GeographicMapCellType*>{
+    auto GDGameLayerManager::geographicMapCellTypeArray() -> JavaArray<GeographicMapCellType*>{
 
 
 
@@ -196,6 +172,16 @@ geographicMapEventHandler->removeAllListeners();
                         
                         
                         return this->geographicMapCellTypeArray_;
+}
+
+
+    auto GDGameLayerManager::javaFields() -> void{
+this->geographicMapInterfaceArray= BasicGeographicMap::NULL_BASIC_GEOGRAPHIC_MAP_ARRAY;
+    
+this->geographicMapCellTypeArray_= GeographicMapCellType::NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY;
+    
+this->layout= 0;
+    
 }
 
 

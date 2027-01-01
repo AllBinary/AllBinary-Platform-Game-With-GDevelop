@@ -22,11 +22,11 @@ class GDImageResource extends GDResource {
     }
     
 
-    GDImageResource(String kind, JSONObject jsonObject) : super(kind, jsonObject) {
+    GDImageResource(String kind, dynamic jsonObject) : super(kind, jsonObject) {
         this.initFieldsGDImageResource();
         
         final GDProjectStrings gdProjectStrings = GDProjectStrings.getInstance();
-        this.smooth = jsonObject.getBoolean(gdProjectStrings.SMOOTHED);
+        this.smooth = jsonObject.optBoolean(gdProjectStrings.SMOOTHED, false);
     }
 }
 

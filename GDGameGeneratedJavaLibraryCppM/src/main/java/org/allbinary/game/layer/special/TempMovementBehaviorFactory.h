@@ -65,16 +65,22 @@ class TempMovementBehaviorFactory
             : public virtual Object
              {
 
-    private: static TempMovementBehaviorFactory* instance_owner();
-    private: static TempMovementBehaviorFactory* instance;
+    private: static JavaVar<TempMovementBehaviorFactory*>& instance_owner();
+    private: static /*final*/JavaFin<TempMovementBehaviorFactory*> instance;
 
     public: static TempMovementBehaviorFactory* getInstance();
 
 
             
     public: TempMovementBehaviorFactory();
+    public: void javaConstruct();
         
-    public: TempMovementBehavior* movementBehavior;
+    public: using JavaTwoStep = void;
+    public: explicit TempMovementBehaviorFactory(JavaBlank javaBlank);
+        
+    public: JavaVar<TempMovementBehavior*> movementBehavior = {};
+
+    private: void javaFields();
 
 };
 

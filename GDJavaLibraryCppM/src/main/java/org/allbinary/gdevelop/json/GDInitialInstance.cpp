@@ -19,13 +19,6 @@
         
         #include "org/allbinary/gdevelop/json/GDInitialInstance.h"
         
-#include <org/allbinary/canvas/GameStatisticsFactory.h>
-#include <org/allbinary/game/combat/damage/AnimationDamageFloaters.h>
-#include <org/allbinary/game/combat/damage/PtsDamageFloaters.h>
-#include <org/allbinary/util/ImmutableBasicArrayList.h>
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingletonDebug.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <cstdint>
             #include <memory>
@@ -82,38 +75,64 @@
 #endif
 
 
-GDInitialInstance::GDInitialInstance(JSONObject* jsonObject) : numberPropertiesMap(new ABHashMap<std::string, double>()), stringPropertiesMap(new ABHashMap<std::string, std::string>()), initialVariableList(new BasicArrayListD()){
+GDInitialInstance::GDInitialInstance(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
 
-    GDProjectStrings* gdProjectStrings = GDProjectStrings::getInstance();;
+        
+GDInitialInstance::GDInitialInstance(JSONObject* jsonObject) : GDInitialInstance(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct(jsonObject));
+        }
+        
+auto GDInitialInstance::javaConstruct(JSONObject* jsonObject) -> void
+            {
+        (JavaTemps(), this->javaFields());
+
+    JavaFin<GDProjectStrings*> gdProjectStrings = (JavaTemps(), javaFresh(GDProjectStrings::getInstance()));;
     
-this->name= jsonObject->getString(gdProjectStrings->NAME);
+(JavaTemps(), this->name= javaFresh(javaHere(jsonObject)->getString(JavaTemps().keep(gdProjectStrings->NAME))));
     
-this->x= jsonObject->getDouble(gdProjectStrings->X);
+(JavaTemps(), this->x= javaFresh(javaHere(jsonObject)->getDouble(JavaTemps().keep(gdProjectStrings->X))));
     
-this->y= jsonObject->getDouble(gdProjectStrings->Y);
+(JavaTemps(), this->y= javaFresh(javaHere(jsonObject)->getDouble(JavaTemps().keep(gdProjectStrings->Y))));
     
-this->angle= jsonObject->getDouble(gdProjectStrings->ANGLE);
+(JavaTemps(), this->angle= javaFresh(javaHere(jsonObject)->getDouble(JavaTemps().keep(gdProjectStrings->ANGLE))));
     
-this->zOrder= jsonObject->getInt(gdProjectStrings->Z_ORDER);
+(JavaTemps(), this->zOrder= javaFresh(javaHere(jsonObject)->getInt(JavaTemps().keep(gdProjectStrings->Z_ORDER))));
     
-this->personalizedSize= jsonObject->getBoolean(gdProjectStrings->CUSTOM_SIZE);
+(JavaTemps(), this->personalizedSize= javaFresh(javaHere(jsonObject)->getBoolean(JavaTemps().keep(gdProjectStrings->CUSTOM_SIZE))));
     
-this->layer= jsonObject->getString(gdProjectStrings->LAYER);
+(JavaTemps(), this->layer= javaFresh(javaHere(jsonObject)->getString(JavaTemps().keep(gdProjectStrings->LAYER))));
     
-this->width= jsonObject->getDouble(gdProjectStrings->WIDTH);
+(JavaTemps(), this->width= javaFresh(this->personalizedSize || javaHere(jsonObject)->has(JavaTemps().keep(gdProjectStrings->WIDTH))
+                        ?
+                                javaHere(jsonObject)->getDouble(JavaTemps().keep(gdProjectStrings->WIDTH))
+                                :
+
+                            0));
     
-this->height= jsonObject->getDouble(gdProjectStrings->HEIGHT);
+(JavaTemps(), this->height= javaFresh(this->personalizedSize || javaHere(jsonObject)->has(JavaTemps().keep(gdProjectStrings->HEIGHT))
+                        ?
+                                javaHere(jsonObject)->getDouble(JavaTemps().keep(gdProjectStrings->HEIGHT))
+                                :
+
+                            0));
     
-this->persistentUuid= jsonObject->getString(gdProjectStrings->PERSISTED_UUID);
+(JavaTemps(), this->persistentUuid= javaFresh(javaHere(jsonObject)->has(JavaTemps().keep(gdProjectStrings->PERSISTED_UUID))
+                        ?
+                                javaHere(jsonObject)->getString(JavaTemps().keep(gdProjectStrings->PERSISTED_UUID))
+                                :
+
+                            ""));
     
 
-    JSONArray* numberPropertiesJSONArray = jsonObject->getJSONArray(gdProjectStrings->NUMBER_PROPERTIES);;
+    JavaFin<JSONArray*> numberPropertiesJSONArray = (JavaTemps(), javaFresh(javaHere(jsonObject)->getJSONArray(JavaTemps().keep(gdProjectStrings->NUMBER_PROPERTIES))));;
     
 
-    int32_t size = numberPropertiesJSONArray->length();;
+    int32_t size = (JavaTemps(), numberPropertiesJSONArray->length());;
     
 
-    JSONObject* nextJSONObject;;
+    JavaVar<JSONObject*> nextJSONObject;;
     
 
     std::string name;;
@@ -128,20 +147,20 @@ this->persistentUuid= jsonObject->getString(gdProjectStrings->PERSISTED_UUID);
                         for (
     int32_t index = 0;index < size; index++)
         {
-nextJSONObject= numberPropertiesJSONArray->getJSONObject(index);
+(JavaTemps(), nextJSONObject= javaFresh(numberPropertiesJSONArray->getJSONObject(index)));
     
-name= nextJSONObject->getString(gdProjectStrings->NAME);
+(JavaTemps(), name= nextJSONObject->getString(JavaTemps().keep(gdProjectStrings->NAME)));
     
-valueAsDouble= nextJSONObject->getDouble(gdProjectStrings->VALUE);
+(JavaTemps(), valueAsDouble= nextJSONObject->getDouble(JavaTemps().keep(gdProjectStrings->VALUE)));
     
-this->numberPropertiesMap->put(name, valueAsDouble);
+(JavaTemps(), javaHere(this->numberPropertiesMap)->put(name, valueAsDouble));
     
 }
 
 
-    JSONArray* stringPropertiesJSONArray = jsonObject->getJSONArray(gdProjectStrings->STRING_PROPERTIES);;
+    JavaFin<JSONArray*> stringPropertiesJSONArray = (JavaTemps(), javaFresh(javaHere(jsonObject)->getJSONArray(JavaTemps().keep(gdProjectStrings->STRING_PROPERTIES))));;
     
-size= stringPropertiesJSONArray->length();
+(JavaTemps(), size= stringPropertiesJSONArray->length());
     
 
     std::string value;;
@@ -153,20 +172,20 @@ size= stringPropertiesJSONArray->length();
                         for (
     int32_t index = 0;index < size; index++)
         {
-nextJSONObject= stringPropertiesJSONArray->getJSONObject(index);
+(JavaTemps(), nextJSONObject= javaFresh(stringPropertiesJSONArray->getJSONObject(index)));
     
-name= nextJSONObject->getString(gdProjectStrings->NAME);
+(JavaTemps(), name= nextJSONObject->getString(JavaTemps().keep(gdProjectStrings->NAME)));
     
-value= nextJSONObject->getString(gdProjectStrings->VALUE);
+(JavaTemps(), value= nextJSONObject->getString(JavaTemps().keep(gdProjectStrings->VALUE)));
     
-this->stringPropertiesMap->put(name, value);
+(JavaTemps(), javaHere(this->stringPropertiesMap)->put(name, value));
     
 }
 
 
-    JSONArray* variableJSONArray = jsonObject->getJSONArray(gdProjectStrings->INITIAL_VARIABLE);;
+    JavaFin<JSONArray*> variableJSONArray = (JavaTemps(), javaFresh(javaHere(jsonObject)->getJSONArray(JavaTemps().keep(gdProjectStrings->INITIAL_VARIABLE))));;
     
-size= variableJSONArray->length();
+(JavaTemps(), size= variableJSONArray->length());
     
 
 
@@ -175,10 +194,20 @@ size= variableJSONArray->length();
                         for (
     int32_t index = 0;index < size; index++)
         {
-([](auto* receiver, auto&&... values) -> decltype(receiver->add(values...)) { if (auto* widget = dynamic_cast<ImmutableBasicArrayList*>(receiver)) return widget->ImmutableBasicArrayList::add(values...); return receiver->add(values...); }(this->initialVariableList, new GDVariable(variableJSONArray->getJSONObject(index))));;
+(JavaTemps(), javaHere(this->initialVariableList)->add(JavaTemps().keep(JavaNew<GDVariable>(JavaTemps().keep(variableJSONArray->getJSONObject(index))).get())));
     
 }
 
+}
+
+
+    auto GDInitialInstance::javaFields() -> void{
+(JavaTemps(), this->numberPropertiesMap= javaFresh(JavaNew<ABHashMap<std::string, double>>().get()));
+    
+(JavaTemps(), this->stringPropertiesMap= javaFresh(JavaNew<ABHashMap<std::string, std::string>>().get()));
+    
+(JavaTemps(), this->initialVariableList= javaFresh(JavaNew<BasicArrayListD>().get()));
+    
 }
 
 

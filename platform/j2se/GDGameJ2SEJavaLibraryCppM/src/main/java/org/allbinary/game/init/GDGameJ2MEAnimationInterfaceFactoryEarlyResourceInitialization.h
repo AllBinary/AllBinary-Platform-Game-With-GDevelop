@@ -62,11 +62,15 @@ class FeaturedAnimationInterfaceFactoryInterfaceFactory;
         
 class GDGameJ2MEAnimationInterfaceFactoryEarlyResourceInitialization: public ResourceInitialization {
 
+    public: using JavaTwoStep = void;
+    public: explicit GDGameJ2MEAnimationInterfaceFactoryEarlyResourceInitialization(JavaBlank javaBlank);
+        
 public: GDGameJ2MEAnimationInterfaceFactoryEarlyResourceInitialization();
+public: void javaConstruct();
 
                 //@Throws(Exception.constructor)
             
-    public: void init();
+    public: virtual void init();
 
 
 };

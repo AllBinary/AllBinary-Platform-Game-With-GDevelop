@@ -6,29 +6,32 @@
 
 
 static TempMovementBehaviorFactory* TempMovementBehaviorFactory_instance;
+JAVA_REFS_OF(TempMovementBehaviorFactory, nullptr, JAVA_FIELD_OFFSET(TempMovementBehaviorFactory, movementBehavior), -1);
 
+
+
+static void TempMovementBehaviorFactory_staticInitBody(void) {
+    J_S(J_SET(TempMovementBehaviorFactory_instance, J_X(TempMovementBehaviorFactory_new())));
+}
 
 void TempMovementBehaviorFactory_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
-    TempMovementBehaviorFactory_instance = TempMovementBehaviorFactory_new();
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.game.layer.special.TempMovementBehaviorFactory", TempMovementBehaviorFactory_staticInitBody);
 }
 
 void TempMovementBehaviorFactory_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("TempMovementBehaviorFactory", nullptr);
+    java_register_class_name("TempMovementBehaviorFactory", "org.allbinary.game.layer.special.TempMovementBehaviorFactory");
     java_register_method("TempMovementBehaviorFactory", "<new>", (void*) TempMovementBehaviorFactory_new);
+    registered = true;
 }
 
 static void TempMovementBehaviorFactory_initFields(TempMovementBehaviorFactory* this) {
-    this->movementBehavior = (TempMovementBehavior_staticInit(), TempMovementBehavior_NULL_TEMP_MOVEMENT_BEHAVIOR);
+    J_S(J_SET(this->movementBehavior, J_LS(TempMovementBehavior_staticInit(), TempMovementBehavior_NULL_TEMP_MOVEMENT_BEHAVIOR)));
 }
 
 void TempMovementBehaviorFactory_init(TempMovementBehaviorFactory* this) {
@@ -38,7 +41,7 @@ void TempMovementBehaviorFactory_init(TempMovementBehaviorFactory* this) {
 }
 
 TempMovementBehaviorFactory* TempMovementBehaviorFactory_new(void) {
-    TempMovementBehaviorFactory* this = java_object_alloc(sizeof(TempMovementBehaviorFactory), "TempMovementBehaviorFactory");
+    TempMovementBehaviorFactory* this = JAVA_NEW(TempMovementBehaviorFactory);
     TempMovementBehaviorFactory_init(this);
     return this;
 }
@@ -46,6 +49,6 @@ TempMovementBehaviorFactory* TempMovementBehaviorFactory_new(void) {
 
 TempMovementBehaviorFactory* TempMovementBehaviorFactory_getInstance(void) {
     TempMovementBehaviorFactory_staticInit();
-        return (TempMovementBehaviorFactory_staticInit(), TempMovementBehaviorFactory_instance);
+        return J_X(J_LS(TempMovementBehaviorFactory_staticInit(), TempMovementBehaviorFactory_instance));
 }
 

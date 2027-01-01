@@ -63,7 +63,7 @@ class FileSystem is JObject {
             return List.filled(PAGE_SIZE, null)
         }
         var totalPages = JR.i32((JR.idiv(realFilePathAsStringArray.count, PAGE_SIZE)) + 1)
-        fileList = List.filled(JR.i32(totalPages * PAGE_SIZE), null)
+        fileList = List.filled(JR.imul(totalPages, PAGE_SIZE), null)
         var size = realFilePathAsStringArray.count
         logUtil.putF(JR.objectString(StringMaker.new().append("FileSystem::ReadDirectory - total files: ").appendint(size)), currentDirPath, commonStrings.PROCESS)
         var remainingPageSize = JR.i32(fileList.count - realFilePathAsStringArray.count)
@@ -97,9 +97,14 @@ class FileSystem is JObject {
 
     static FixPath(path) {
         if (path.endsWith(CommonSeps.getInstance().COLON)) {
-            return JR.str(path) + JR.str(FilePathData.getInstance().SEPARATORCHAR)
+            return JR.str(path) + JR.chr(FilePathData.getInstance().SEPARATORCHAR)
         }
         return path
+    }
+    
+
+    static DesktopPath() {
+        return GDScreenshot.getInstance().desktopPath()
     }
     
 
@@ -129,6 +134,7 @@ class FileSystem is JObject {
     }
 }
 
+import "../../../../../org/allbinary/game/layout/GDScreenshot" for GDScreenshot
 import "../../../../../org/allbinary/logic/communication/log/LogUtil" for LogUtil
 import "../../../../../org/allbinary/logic/io/path/AbPathData" for AbPathData
 import "../../../../../org/allbinary/logic/string/StringMaker" for StringMaker

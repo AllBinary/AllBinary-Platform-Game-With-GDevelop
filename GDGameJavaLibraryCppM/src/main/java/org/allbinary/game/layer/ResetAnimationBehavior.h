@@ -67,16 +67,21 @@ class ResetAnimationBehavior
             : public virtual Object
              {
 
-    private: static ResetAnimationBehavior* instance_owner();
-    private: static ResetAnimationBehavior* instance;
+    private: static JavaVar<ResetAnimationBehavior*>& instance_owner();
+    private: static /*final*/JavaFin<ResetAnimationBehavior*> instance;
 
     public: static ResetAnimationBehavior* getInstance();
 
 
             
     public: ResetAnimationBehavior();
+    public: void javaConstruct();
         
-    public: void resetAnimation(std::vector<IndexedAnimation*> indexedAnimationInterfaceArray, int32_t animationIndex);
+    public: using JavaTwoStep = void;
+    public: explicit ResetAnimationBehavior(JavaBlank javaBlank);
+        
+    public: virtual void resetAnimation(JavaArray<IndexedAnimation*> indexedAnimationInterfaceArray, int32_t animationIndex);
+    public: //array parameters by reference: temporaries
 
 };
 

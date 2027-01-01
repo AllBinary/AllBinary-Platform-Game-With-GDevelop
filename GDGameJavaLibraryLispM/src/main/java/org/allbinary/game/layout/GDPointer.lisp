@@ -8,7 +8,8 @@
 
 (defclass GDPointer (JObject)
   ((f_visible :initform nil)
-   (f_latestButton :initform 0)))
+   (f_latestButton :initform 0)
+   (f_rightPresses :initform 0)))
 
 (defvar GDPointer.jcell_instance :jnone)
 (defun GDPointer.jstatic_instance ()
@@ -24,6 +25,7 @@
 (defun GDPointer.jinit_0 (this)
     (setf (slot-value this 'f_visible) t)
     (setf (slot-value this 'f_latestButton) 1)
+    
   this)
 
     
@@ -39,7 +41,18 @@
   (declare (ignorable this _button))
   (let ()
     (block jreturn
+        (if (= _button 3)
+            (progn
+            (setf (JR.lexicalField this 'f_rightPresses) (JR.i32 (+ (JR.lexicalField this 'f_rightPresses) 1)))))
         (setf (JR.lexicalField this 'f_latestButton) _button))))
+
+    
+(unless (fboundp 'jm_rightPresses_0) (defgeneric jm_rightPresses_0 (this)))
+(defmethod jm_rightPresses_0 ((this GDPointer))
+  (declare (ignorable this))
+  (let ()
+    (block jreturn
+        (return-from jreturn (JR.lexicalField this 'f_rightPresses)))))
 
     
 (unless (fboundp 'jm_latestButton_0) (defgeneric jm_latestButton_0 (this)))

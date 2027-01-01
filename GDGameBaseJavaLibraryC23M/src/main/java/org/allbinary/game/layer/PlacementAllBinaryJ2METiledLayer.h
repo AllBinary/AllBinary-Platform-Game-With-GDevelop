@@ -41,6 +41,7 @@ struct PlacementAllBinaryJ2METiledLayer {
     AllBinaryJ2METiledLayer base;
     int32_t* colorArray;
 };
+extern const JavaRefs PlacementAllBinaryJ2METiledLayer_refs;
 
 
 PlacementAllBinaryJ2METiledLayer* PlacementAllBinaryJ2METiledLayer_new(int32_t dataId, TiledLayer* tiledLayer, int32_t** i_Map2DArray, int32_t debugColor);

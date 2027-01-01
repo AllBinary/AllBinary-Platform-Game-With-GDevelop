@@ -53,32 +53,36 @@ class GDEventTypeFactory
             : public virtual Object
              {
 
-    private: static GDEventTypeFactory* instance_owner();
-    private: static GDEventTypeFactory* instance;
+    private: static JavaVar<GDEventTypeFactory*>& instance_owner();
+    private: static /*final*/JavaFin<GDEventTypeFactory*> instance;
 
     public: static GDEventTypeFactory* getInstance();
 
 
             
     public: GDEventTypeFactory();
+    public: void javaConstruct();
         
-    public: const std::string COMMENT = "BuiltinCommonInstructions::Comment";
+    public: using JavaTwoStep = void;
+    public: explicit GDEventTypeFactory(JavaBlank javaBlank);
+        
+    public: const /*final*/std::string COMMENT = "BuiltinCommonInstructions::Comment";
 
-    public: const std::string FOR_EACH = "BuiltinCommonInstructions::ForEach";
+    public: const /*final*/std::string FOR_EACH = "BuiltinCommonInstructions::ForEach";
 
-    public: const std::string FOR_EACH_CHILD = "BuiltinCommonInstructions::ForEachChild";
+    public: const /*final*/std::string FOR_EACH_CHILD = "BuiltinCommonInstructions::ForEachChild";
 
-    public: const std::string GROUP = "BuiltinCommonInstructions::Group";
+    public: const /*final*/std::string GROUP = "BuiltinCommonInstructions::Group";
 
-    public: const std::string LINK = "BuiltinCommonInstructions::Link";
+    public: const /*final*/std::string LINK = "BuiltinCommonInstructions::Link";
 
-    public: const std::string REPEAT = "BuiltinCommonInstructions::Repeat";
+    public: const /*final*/std::string REPEAT = "BuiltinCommonInstructions::Repeat";
 
-    public: const std::string STANDARD = "BuiltinCommonInstructions::Standard";
+    public: const /*final*/std::string STANDARD = "BuiltinCommonInstructions::Standard";
 
-    public: const std::string WHILE = "BuiltinCommonInstructions::While";
+    public: const /*final*/std::string WHILE = "BuiltinCommonInstructions::While";
 
-    public: std::string get(std::string type);
+    public: virtual std::string get(std::string type);
 
 };
 

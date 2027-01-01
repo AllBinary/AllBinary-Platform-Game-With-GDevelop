@@ -67,16 +67,20 @@ class GDAnimationBehaviorBase;
         
 class GDSoftJoystickAnimationBehaviorBaseFactory: public GDAnimationBehaviorBaseFactory {
 
-    private: static GDSoftJoystickAnimationBehaviorBaseFactory* instance_owner();
-    private: static GDSoftJoystickAnimationBehaviorBaseFactory* instance;
+    private: static JavaVar<GDSoftJoystickAnimationBehaviorBaseFactory*>& instance_owner();
+    private: static /*final*/JavaFin<GDSoftJoystickAnimationBehaviorBaseFactory*> instance;
 
     public: static GDAnimationBehaviorBaseFactory* getInstance();
 
 
             
     public: GDSoftJoystickAnimationBehaviorBaseFactory();
+    public: void javaConstruct();
         
-    public: GDAnimationBehaviorBase* create();
+    public: using JavaTwoStep = void;
+    public: explicit GDSoftJoystickAnimationBehaviorBaseFactory(JavaBlank javaBlank);
+        
+    public: virtual GDAnimationBehaviorBase* create();
 
 
 };

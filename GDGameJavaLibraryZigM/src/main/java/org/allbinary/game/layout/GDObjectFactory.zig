@@ -14,7 +14,8 @@
 // package org.allbinary.game.layout
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -25,12 +26,13 @@ pub const GDObjectFactory = struct {
     const Self = @This();
     pub const java_name = "org.allbinary.game.layout.GDObjectFactory";
     pub const java_virtual = true;
-    jdynamic: ?Object = null,
+    jdynamic: ?Object = null, jrc: JavaRc.Rc = .{},
 
     pub fn create() *Self {
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit();
         return this;
     }
@@ -45,7 +47,8 @@ pub const GDObjectFactory = struct {
         _ = height;
         _ = name;
         _ = &self;
-        std.debug.panic("{any}", .{error.RuntimeException});
+        const JReturn_1 = ?*GDObject;
+        { Inheritance.throwObject((Inheritance.jx(RuntimeException.create()) orelse return Inheritance.none(JReturn_1))); return Inheritance.none(JReturn_1); }
     }
 };
 

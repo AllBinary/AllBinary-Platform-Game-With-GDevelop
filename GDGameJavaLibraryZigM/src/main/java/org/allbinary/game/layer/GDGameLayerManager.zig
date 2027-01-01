@@ -14,7 +14,8 @@
 // package org.allbinary.game.layer
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -40,8 +41,8 @@ pub const GDGameLayerManager = struct {
     pub var MAX_LEVEL: i32 = 7;
 
     fn initFields(this: *Self) void {
-        this.geographicMapInterfaceArray = (jclinit_N65885: { Inheritance.clinit(BasicGeographicMap); break :jclinit_N65885 Inheritance.Declaring(BasicGeographicMap, "NULL_BASIC_GEOGRAPHIC_MAP_ARRAY").NULL_BASIC_GEOGRAPHIC_MAP_ARRAY; });
-        this.geographicMapCellTypeArray_Field = (jclinit_N65936: { Inheritance.clinit(GeographicMapCellType); break :jclinit_N65936 Inheritance.Declaring(GeographicMapCellType, "NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY").NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY; });
+        JavaRc.store(&this.geographicMapInterfaceArray, (jclinit_N65888: { if (Inheritance.initialize(BasicGeographicMap)) return; break :jclinit_N65888 Inheritance.Declaring(BasicGeographicMap, "NULL_BASIC_GEOGRAPHIC_MAP_ARRAY").NULL_BASIC_GEOGRAPHIC_MAP_ARRAY; }));
+        JavaRc.store(&this.geographicMapCellTypeArray_Field, (jclinit_N65943: { if (Inheritance.initialize(GeographicMapCellType)) return; break :jclinit_N65943 Inheritance.Declaring(GeographicMapCellType, "NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY").NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY; }));
         this.layout = 0;
     }
     
@@ -50,14 +51,15 @@ pub const GDGameLayerManager = struct {
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit3(backgroundBasicColor, foregroundBasicColor, gameInfo);
         return this;
     }
 
     pub fn jinit3(this: *Self, backgroundBasicColor: ?*BasicColor, foregroundBasicColor: ?*BasicColor, gameInfo: ?*GameInfo) void {
         _ = &this;
-        Inheritance.construct(&this.base, "create3", .{ backgroundBasicColor, foregroundBasicColor, gameInfo });
-        this.initFields();
+        Inheritance.construct(&this.base, "create3", .{ backgroundBasicColor, foregroundBasicColor, gameInfo }); if (Inheritance.thrown()) return;
+        this.initFields(); if (Inheritance.thrown()) return;
         Inheritance.bindOverrides(this);
     }
     
@@ -65,31 +67,31 @@ pub const GDGameLayerManager = struct {
     // throws Exception
     pub fn remove(self: *Self, layerInterface: ?*AllBinaryLayer) void {
         if (Object.isNull(layerInterface)) {
-            _ = Inheritance.call(Inheritance.fieldPointer(self, "logUtil").*.?, "putF", .{ String.literal("Remove: null"), self, String.literal("remove") });
+            _ = (Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.base.base.logUtil) orelse { Inheritance.raiseNull(); return; }), "putF", .{ String.literal("Remove: null"), self, String.literal("remove") })) orelse return);
             return;
         }
-        _ = Inheritance.callSuper(&self.base, "remove", .{ layerInterface });
+        _ = self.base.base.remove(layerInterface);
     }
     
 
     pub fn getGeographicMapInterface(self: *Self) []?*BasicGeographicMap {
-        return self.geographicMapInterfaceArray;
+        return JavaRc.rd(self.geographicMapInterfaceArray);
     }
     
 
     pub fn setGeographicMapInterface(self: *Self, geographicMapInterfaceArray: []?*BasicGeographicMap) void {
-        const commonStrings: ?*CommonStrings = Inheritance.upcast(?*CommonStrings, CommonStrings.getInstance());
-        _ = Inheritance.call(Inheritance.fieldPointer(self, "logUtil").*.?, "putF", .{ Inheritance.plus(Inheritance.fieldPointer(commonStrings.?, "START").*, self), self, Inheritance.fieldPointer(commonStrings.?, "PROCESS").* });
-        self.geographicMapInterfaceArray = geographicMapInterfaceArray;
-        self.geographicMapCellTypeArray_Field = Inheritance.upcast(@TypeOf(self.geographicMapCellTypeArray_Field), array_N66574: { const array_N66574_array = Inheritance.allocateArray(?*GeographicMapCellType, @intCast(@as(i32, @intCast(self.geographicMapInterfaceArray.len)))) catch unreachable; @memset(array_N66574_array, null); break :array_N66574 array_N66574_array; });
-        const geographicMapEventHandler: ?*GeographicMapEventHandler = Inheritance.upcast(?*GeographicMapEventHandler, GeographicMapEventHandler.getInstance());
-        _ = Inheritance.call(geographicMapEventHandler.?, "fireEvent", .{  });
-        _ = Inheritance.call(geographicMapEventHandler.?, "removeAllListeners", .{  });
+        const commonStrings: ?*CommonStrings = Inheritance.upcast(?*CommonStrings, (Inheritance.jx(CommonStrings.getInstance()) orelse return));
+        _ = (Inheritance.jx(Inheritance.call((JavaRc.rd(self.base.base.base.logUtil) orelse { Inheritance.raiseNull(); return; }), "putF", .{ (Inheritance.jx(String.plus(JavaRc.rd(Inheritance.fieldPointer((commonStrings orelse { Inheritance.raiseNull(); return; }), "START").*), self)) orelse return), self, JavaRc.rd(Inheritance.fieldPointer((commonStrings orelse { Inheritance.raiseNull(); return; }), "PROCESS").*) })) orelse return);
+        JavaRc.store(&self.geographicMapInterfaceArray, geographicMapInterfaceArray);
+        JavaRc.store(&self.geographicMapCellTypeArray_Field, Inheritance.upcast(@TypeOf(self.geographicMapCellTypeArray_Field), array_N66696: { const array_N66696_array = Inheritance.allocateArray(?*GeographicMapCellType, (Inheritance.arraySize((Inheritance.arrayLength(self.geographicMapInterfaceArray) orelse return)) orelse return)) catch unreachable; @memset(array_N66696_array, null); break :array_N66696 array_N66696_array; }));
+        const geographicMapEventHandler: ?*GeographicMapEventHandler = Inheritance.upcast(?*GeographicMapEventHandler, (Inheritance.jx(GeographicMapEventHandler.getInstance()) orelse return));
+        _ = (Inheritance.jx((geographicMapEventHandler orelse { Inheritance.raiseNull(); return; }).fireEvent()) orelse return);
+        _ = (geographicMapEventHandler orelse { Inheritance.raiseNull(); return; }).removeAllListeners();
     }
     
 
     pub fn geographicMapCellTypeArray(self: *Self) []?*GeographicMapCellType {
-        return self.geographicMapCellTypeArray_Field;
+        return JavaRc.rd(self.geographicMapCellTypeArray_Field);
     }
 };
 

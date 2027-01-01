@@ -111,9 +111,9 @@ layer = JavaDesktopDynamic(layer)
 
 
 func (this *GDPathMotion) Paint(layer IGDGameLayer, graphics IGraphics, x int, y int) {
-graphics = JavaDesktopDynamic(graphics)
-
 layer = JavaDesktopDynamic(layer)
+
+graphics = JavaDesktopDynamic(graphics)
 
         var route *Route = Java_CollectionValue[*Route](this.Routes.Get(layer)); _ = route
         if route == nil || route.Pending {
@@ -479,42 +479,6 @@ layer = JavaDesktopDynamic(layer)
         }
 }
 
-// Java anonymous class body: new Navigation() { ... }
-type GDPathMotion_Anonymous1 struct {
-}
-
-func NewGDPathMotion_Anonymous1() *GDPathMotion_Anonymous1 {
-javaObject := new(GDPathMotion_Anonymous1)
- return JavaInit_NewGDPathMotion_Anonymous1(javaObject, javaObject) }
-func JavaInit_NewGDPathMotion_Anonymous1(this *GDPathMotion_Anonymous1, javaSelf any) *GDPathMotion_Anonymous1 {
-GDPathMotion_EnsureInitialized()
-
-    
-    return this
-}
-
-    func (this *GDPathMotion_Anonymous1) FindPath(x float32, y float32, tx float32, ty float32) []float32 {
-            return make([]float32, 0)
-    }
-
-// Java anonymous class body: new NavigationFactory() { ... }
-type GDPathMotion_Anonymous2 struct {
-}
-
-func NewGDPathMotion_Anonymous2() *GDPathMotion_Anonymous2 {
-javaObject := new(GDPathMotion_Anonymous2)
- return JavaInit_NewGDPathMotion_Anonymous2(javaObject, javaObject) }
-func JavaInit_NewGDPathMotion_Anonymous2(this *GDPathMotion_Anonymous2, javaSelf any) *GDPathMotion_Anonymous2 {
-GDPathMotion_EnsureInitialized()
-
-    
-    return this
-}
-
-    func (this *GDPathMotion_Anonymous2) Bake(cells string, columns int, rows int) Navigation {
-            return (*GDPathMotion_GRID_Access())
-    }
-
 // Optional mesh providers work in grid units and return XYZ triples with both endpoints. 
 type Navigation interface {
     FindPath(startX float32, startY float32, endX float32, endY float32) []float32
@@ -525,6 +489,45 @@ type NavigationFactory interface {
     Bake(cells string, columns int, rows int) Navigation
 }
 
+
+// No mesh provider: the cells are searched here. 
+type GridNavigation struct {
+}
+
+// Implements Navigation
+
+
+func NewGridNavigation() *GridNavigation {
+javaObject := new(GridNavigation)
+ return JavaInit_NewGridNavigation(javaObject, javaObject) }
+func JavaInit_NewGridNavigation(this *GridNavigation, javaSelf any) *GridNavigation {
+    
+    return this
+}
+    
+
+    func (this *GridNavigation) FindPath(startX float32, startY float32, endX float32, endY float32) []float32 {
+            return make([]float32, 0)
+    }
+
+type GridNavigationFactory struct {
+}
+
+// Implements NavigationFactory
+
+
+func NewGridNavigationFactory() *GridNavigationFactory {
+javaObject := new(GridNavigationFactory)
+ return JavaInit_NewGridNavigationFactory(javaObject, javaObject) }
+func JavaInit_NewGridNavigationFactory(this *GridNavigationFactory, javaSelf any) *GridNavigationFactory {
+    
+    return this
+}
+    
+
+    func (this *GridNavigationFactory) Bake(cells string, columns int, rows int) Navigation {
+            return (*GDPathMotion_GRID_Access())
+    }
 
 type GDPathMotion_Obstacle struct {
     Objects IBasicArrayList
@@ -639,8 +642,8 @@ anyType = JavaDesktopDynamic(anyType)
 var GDPathMotion_classInit JavaClassInit
 func GDPathMotion_EnsureInitialized() {
 GDPathMotion_classInit.Ensure(func() {
-GDPathMotion_GRID = NewGDPathMotion_Anonymous1()
-GDPathMotion_Factory = NewGDPathMotion_Anonymous2()
+GDPathMotion_GRID = NewGridNavigation()
+GDPathMotion_Factory = NewGridNavigationFactory()
 GDPathMotion_EMPTY = NewGDPathMotion()
 })
 }

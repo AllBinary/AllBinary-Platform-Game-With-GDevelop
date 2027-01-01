@@ -37,8 +37,6 @@ import org.allbinary.graphics.color.BasicColor;
 import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface;
 import org.json.me.JSONObject;
 import org.json.me.JSONTokener;
-using StringTools;
-using jre.lang.JavaStringMethods;
 
 @:allow(org.allbinary.game.canvas) class GDInstructionState_Anon_request_1 implements Runnable {
     public var url : String;
@@ -71,75 +69,43 @@ using jre.lang.JavaStringMethods;
                 {
                 connection.setConnectTimeout(10000);
                 connection.setReadTimeout(15000);
-                connection.setRequestMethod(((method.length == 0) ? "GET" : method));
-                connection.setRequestProperty("Content-Type", ((contentType.length == 0) ? "application/x-www-form-urlencoded" : contentType));
-                if (!(body.length == 0) && !("GET".toLowerCase() == connection.getRequestMethod().toLowerCase())) {
+                connection.setRequestMethod((method.length == 0 ? "GET" : method));
+                connection.setRequestProperty("Content-Type", (contentType.length == 0 ? "application/x-www-form-urlencoded" : contentType));
+                if (body.length != 0 && !("GET".toLowerCase() == connection.getRequestMethod().toLowerCase())) {
                     connection.setDoOutput(true);
-                    {
-                        final output : OutputStream = connection.getOutputStream();
-                        var jtrP2 : haxe.Exception = null;
-                        var jfin_N67602 : Int = 0; var jfinExc_N67602 : Dynamic = null;
-                        do {
-                            try {
-                            try {
-                            output.write(jre.lang.JavaString.getBytes(body, "UTF-8"));
-                        } catch (jtrT2 : haxe.Exception) {
-                            jtrP2 = jtrT2;
-                            throw jtrT2;
-                        }
-                            } catch (jfinx_N67602 : Dynamic) { jfin_N67602 = 1; jfinExc_N67602 = jfinx_N67602; }
-                        } while (false);
-                        {
-                            if (output != null) {
-                                if (jtrP2 != null) {
-                                    try {
-                                        output.close();
-                                    } catch (jtrX2 : haxe.Exception) {
-                                        jre.lang.JavaException.suppress(jtrP2, jtrX2);
-                                    }
-                                } else {
-                                    output.close();
-                                }
-                            }
-                        }
-                        if (jfin_N67602 == 1) throw jfinExc_N67602;
-                    }
-                }
-                {
-                    final input : InputStream = connection.getInputStream();
-                    var jtrP1 : haxe.Exception = null;
-                    var jfin_N67870 : Int = 0; var jfinExc_N67870 : Dynamic = null;
+                    final output : OutputStream = connection.getOutputStream();
+                    var jfin_N67607 : Int = 0; var jfinExc_N67607 : Dynamic = null;
                     do {
                         try {
-                        try {
-                        final data : ByteArrayOutputStream = new ByteArrayOutputStream();
-                        final buffer : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy([for (index in 0...4096) 0]);
-                        var length : Int = 0;
-                        while (((length = input.read(buffer))) != -1) {
-                            data.write(buffer, 0, length);
-                        }
-                        jouter.responses.add(new GDInstructionState_Response(token, result, data.toString("UTF-8"), continuation));
-                    } catch (jtrT1 : haxe.Exception) {
-                        jtrP1 = jtrT1;
-                        throw jtrT1;
+                        {
+                        output.write(jre.lang.JavaString.getBytes(body, "UTF-8"));
                     }
-                        } catch (jfinx_N67870 : Dynamic) { jfin_N67870 = 1; jfinExc_N67870 = jfinx_N67870; }
+                        } catch (jfinx_N67607 : Dynamic) { jfin_N67607 = 1; jfinExc_N67607 = jfinx_N67607; }
                     } while (false);
                     {
-                        if (input != null) {
-                            if (jtrP1 != null) {
-                                try {
-                                    input.close();
-                                } catch (jtrX1 : haxe.Exception) {
-                                    jre.lang.JavaException.suppress(jtrP1, jtrX1);
-                                }
-                            } else {
-                                input.close();
-                            }
-                        }
+                        output.close();
                     }
-                    if (jfin_N67870 == 1) throw jfinExc_N67870;
+                    if (jfin_N67607 == 1) throw jfinExc_N67607;
                 }
+                final input : InputStream = connection.getInputStream();
+                var jfin_N67744 : Int = 0; var jfinExc_N67744 : Dynamic = null;
+                do {
+                    try {
+                    {
+                    final data : ByteArrayOutputStream = new ByteArrayOutputStream();
+                    final buffer : haxe.ds.Vector<Int> = haxe.ds.Vector.fromArrayCopy([for (index in 0...4096) 0]);
+                    var length : Int = 0;
+                    while (((length = input.read(buffer))) != -1) {
+                        data.write(buffer, 0, length);
+                    }
+                    jouter.responses.add(new GDInstructionState_Response(token, result, data.toString("UTF-8"), continuation));
+                }
+                    } catch (jfinx_N67744 : Dynamic) { jfin_N67744 = 1; jfinExc_N67744 = jfinx_N67744; }
+                } while (false);
+                {
+                    input.close();
+                }
+                if (jfin_N67744 == 1) throw jfinExc_N67744;
             }
                 } catch (jfinx_N67235 : Dynamic) { jfin_N67235 = 1; jfinExc_N67235 = jfinx_N67235; }
             } while (false);

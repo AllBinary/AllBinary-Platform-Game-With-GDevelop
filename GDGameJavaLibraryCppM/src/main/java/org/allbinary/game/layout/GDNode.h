@@ -69,12 +69,7 @@ class NullRunnable;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #if !__has_include("org/allbinary/game/layout/GDNodeStatsFactory.h") && __has_include("GDNodeStatsFactory.h")
-#include "GDNodeStatsFactory.h"
-#else
-class GDNodeStatsFactory;
-#endif
-#if !__has_include("org/allbinary/game/layout/BaseGDNodeStats.h") && __has_include("BaseGDNodeStats.h")
+        #if !__has_include("org/allbinary/game/layout/BaseGDNodeStats.h") && __has_include("BaseGDNodeStats.h")
 #include "BaseGDNodeStats.h"
 #else
 class BaseGDNodeStats;
@@ -83,6 +78,11 @@ class BaseGDNodeStats;
 #include "GDObject.h"
 #else
 class GDObject;
+#endif
+#if !__has_include("org/allbinary/game/layout/GDNodeStatsFactory.h") && __has_include("GDNodeStatsFactory.h")
+#include "GDNodeStatsFactory.h"
+#else
+class GDNodeStatsFactory;
 #endif
 
                                 
@@ -93,133 +93,146 @@ class GDNode
             : public virtual Object
              {
 
-    /*protected*/ public: LogUtil* logUtil;
+    public: using JavaTwoStep = void;
+    public: explicit GDNode(JavaBlank javaBlank);
+        
+    /*protected*/ public: /*final*/JavaFin<LogUtil*> logUtil = {};
 
-    /*protected*/ public: CommonStrings* commonStrings;
+    /*protected*/ public: /*final*/JavaFin<CommonStrings*> commonStrings = {};
 
-    private: BaseGDNodeStats* nodeStatsFactory;
+    private: /*final*/JavaFin<BaseGDNodeStats*> nodeStatsFactory = {};
 
-    /*protected*/ public: Runnable* currentRunnable;
+    /*protected*/ public: JavaVar<Runnable*> currentRunnable = {};
 
-    private: int32_t name= 0;
+    public: bool matchedForElse = {};
+
+    private: /*final*/int32_t name = {};
 
 public: GDNode(int32_t name);
+public: void javaConstruct(int32_t name);
 
-    public: void init();
+    public: virtual void init();
 
-    public: void reset();
-
-                //@Throws(Exception.constructor)
-            
-    public: bool process();
-
-    public: bool processExtensionParams(std::vector<Object*> objecArray, std::vector<int32_t> intArray, std::vector<int64_t> longArray, std::vector<float> floatArray);
-
-    /*protected*/ public: void processStats();
-
-    /*protected*/ public: void processStatsE();
+    public: virtual void reset();
 
                 //@Throws(Exception.constructor)
             
-    public: bool processReleased();
+    public: virtual bool process();
 
-    /*protected*/ public: void processReleasedStats();
+    public: virtual bool processExtensionParams(JavaArray<Object*> objecArray, JavaArray<int32_t> intArray, JavaArray<int64_t> longArray, JavaArray<float> floatArray);
+    public: //array parameters by reference: temporaries
 
-                //@Throws(Exception.constructor)
-            
-    public: bool processGameKey(GameKeyEvent* gameKeyEvent);
+    /*protected*/ public: virtual void processStats();
 
-                //@Throws(Exception.constructor)
-            
-    public: bool processReleased(GameKeyEvent* gameKeyEvent);
+    /*protected*/ public: virtual void processStatsE();
 
                 //@Throws(Exception.constructor)
             
-    public: bool processKeyAsInteger(int32_t keyAsInteger);
+    public: virtual bool processReleased();
+
+    /*protected*/ public: virtual void processReleasedStats();
 
                 //@Throws(Exception.constructor)
             
-    public: bool processReleased(int32_t keyAsInteger);
+    public: virtual bool processGameKey(GameKeyEvent* gameKeyEvent);
 
                 //@Throws(Exception.constructor)
             
-    public: bool processMotion(MotionGestureEvent* motionGestureEvent, MotionGestureInput* lastMotionGestureInput);
+    public: virtual bool processReleased(GameKeyEvent* gameKeyEvent);
 
                 //@Throws(Exception.constructor)
             
-    public: bool processScrolling(MotionGestureEvent* motionGestureEvent, MotionGestureInput* lastMotionGestureInput);
-
-    /*protected*/ public: void processMotionStats(MotionGestureEvent* motionGestureEvent);
+    public: virtual bool processKeyAsInteger(int32_t keyAsInteger);
 
                 //@Throws(Exception.constructor)
             
-    public: bool processIndex(int32_t index);
+    public: virtual bool processReleased(int32_t keyAsInteger);
 
                 //@Throws(Exception.constructor)
             
-    /*protected*/ public: void processIndexStats(int32_t index);
+    public: virtual bool processMotion(MotionGestureEvent* motionGestureEvent, MotionGestureInput* lastMotionGestureInput);
 
                 //@Throws(Exception.constructor)
             
-    public: void processEnd();
+    public: virtual bool processScrolling(MotionGestureEvent* motionGestureEvent, MotionGestureInput* lastMotionGestureInput);
+
+    /*protected*/ public: virtual void processMotionStats(MotionGestureEvent* motionGestureEvent);
 
                 //@Throws(Exception.constructor)
             
-    public: void processIndexEnd(int32_t index, int32_t createIndex);
+    public: virtual bool processIndex(int32_t index);
 
                 //@Throws(Exception.constructor)
             
-    /*protected*/ public: void processEndStats();
+    /*protected*/ public: virtual void processIndexStats(int32_t index);
 
                 //@Throws(Exception.constructor)
             
-    public: bool processCreate();
+    public: virtual void processEnd();
 
                 //@Throws(Exception.constructor)
             
-    public: bool processCreateWithGDObject(GDObject* gdObject);
+    public: virtual void processIndexEnd(int32_t index, int32_t createIndex);
 
                 //@Throws(Exception.constructor)
             
-    public: bool processCreateByName(GDObject* gdObject, std::string createString, int32_t createIndex);
+    /*protected*/ public: virtual void processEndStats();
 
                 //@Throws(Exception.constructor)
             
-    public: bool processCreateGD(std::vector<GDGameLayer*> gameLayerArray);
-
-    /*protected*/ public: void processCreateStats(GDObject* gdObject);
-
-    /*protected*/ public: void processReleasedStats(GDObject* gdObject);
+    public: virtual bool processCreate();
 
                 //@Throws(Exception.constructor)
             
-    public: bool processGD(std::vector<GDGameLayer*> gameLayerArray);
-
-    /*protected*/ public: void processGDStats(std::vector<GDGameLayer*> gameLayerArray);
-
-    public: void processGDGameLayer(GDGameLayer* gameLayer, int32_t x, int32_t y);
-
-    public: void processGDObject(GDObject* gdObject, int32_t x, int32_t y);
+    public: virtual bool processCreateWithGDObject(GDObject* gdObject);
 
                 //@Throws(Exception.constructor)
             
-    public: void processSub();
+    public: virtual bool processCreateByName(GDObject* gdObject, std::string createString, int32_t createIndex);
 
                 //@Throws(Exception.constructor)
             
-    public: void processMotionSub(MotionGestureEvent* motionGestureEvent, MotionGestureInput* lastMotionGestureInput);
+    public: virtual bool processCreateGD(JavaArray<GDGameLayer*> gameLayerArray);
+    public: //array parameters by reference: temporaries
+
+    /*protected*/ public: virtual void processCreateStats(GDObject* gdObject);
+
+    /*protected*/ public: virtual void processReleasedStats(GDObject* gdObject);
 
                 //@Throws(Exception.constructor)
             
-    public: void processArraySub(std::vector<GDGameLayer*> gameLayerArray);
+    public: virtual bool processGD(JavaArray<GDGameLayer*> gameLayerArray);
+    public: //array parameters by reference: temporaries
+
+    /*protected*/ public: virtual void processGDStats(JavaArray<GDGameLayer*> gameLayerArray);
+    /*protected*/ public: //array parameters by reference: temporaries
+
+    public: virtual void processGDGameLayer(GDGameLayer* gameLayer, int32_t x, int32_t y);
+
+    public: virtual void processGDObject(GDObject* gdObject, int32_t x, int32_t y);
 
                 //@Throws(Exception.constructor)
             
-    public: bool processC();
+    public: virtual void processSub();
 
-    public: Object* getReturnValue();
+                //@Throws(Exception.constructor)
+            
+    public: virtual void processMotionSub(MotionGestureEvent* motionGestureEvent, MotionGestureInput* lastMotionGestureInput);
 
-    public: int64_t getName();
+                //@Throws(Exception.constructor)
+            
+    public: virtual void processArraySub(JavaArray<GDGameLayer*> gameLayerArray);
+    public: //array parameters by reference: temporaries
+
+                //@Throws(Exception.constructor)
+            
+    public: virtual bool processC();
+
+    public: virtual Object* getReturnValue();
+
+    public: virtual int64_t getName();
+
+    private: void javaFields();
 
 };
 
@@ -255,14 +268,14 @@ public: GDNode(int32_t name);
 #if __has_include(<org/allbinary/thread/NullRunnable.h>)
 #include <org/allbinary/thread/NullRunnable.h>
 #endif
-#if __has_include("org/allbinary/game/layout/GDNodeStatsFactory.h")
-#include "org/allbinary/game/layout/GDNodeStatsFactory.h"
-#endif
 #if __has_include("org/allbinary/game/layout/BaseGDNodeStats.h")
 #include "org/allbinary/game/layout/BaseGDNodeStats.h"
 #endif
 #if __has_include("org/allbinary/game/layout/GDObject.h")
 #include "org/allbinary/game/layout/GDObject.h"
+#endif
+#if __has_include("org/allbinary/game/layout/GDNodeStatsFactory.h")
+#include "org/allbinary/game/layout/GDNodeStatsFactory.h"
 #endif
 
         #endif

@@ -64,24 +64,30 @@ class GDRectOnlyPrimitiveDrawing: public Animation {
 
             
     public: GDRectOnlyPrimitiveDrawing();
+    public: void javaConstruct();
         
-    /*protected*/ public: LogUtil* logUtil;
+    public: using JavaTwoStep = void;
+    public: explicit GDRectOnlyPrimitiveDrawing(JavaBlank javaBlank);
+        
+    /*protected*/ public: /*final*/JavaFin<LogUtil*> logUtil = {};
 
-    private: ARectangleFilledAnimation* rectangleFilledAnimation;
+    private: /*final*/JavaFin<ARectangleFilledAnimation*> rectangleFilledAnimation = {};
 
-    public: int32_t x= 0;
+    public: int32_t x = {};
 
-    public: int32_t y= 0;
+    public: int32_t y = {};
 
-    public: void nextFrame();
+    public: virtual void nextFrame();
 
-    public: void addFillColor(BasicColor* basicColor);
+    public: virtual void addFillColor(BasicColor* basicColor);
 
-    public: void addFillRectangle(int32_t x, int32_t y, int32_t x2, int32_t y2);
+    public: virtual void addFillRectangle(int32_t x, int32_t y, int32_t x2, int32_t y2);
 
-    public: void paintXY(Graphics* graphics, int32_t x, int32_t y);
+    public: virtual void paintXY(Graphics* graphics, int32_t x, int32_t y);
 
-    public: void paintThreedXYZ(Graphics* graphics, int32_t x, int32_t y, int32_t z);
+    public: virtual void paintThreedXYZ(Graphics* graphics, int32_t x, int32_t y, int32_t z);
+
+    private: void javaFields();
 
 
 };

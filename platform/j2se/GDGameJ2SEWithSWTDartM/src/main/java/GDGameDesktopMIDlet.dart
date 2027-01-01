@@ -26,15 +26,15 @@ import 'package:allbinary/org/microemu/app/MidletJOGLInterface.dart';
 import 'package:allbinary/org/allbinary/game/GDGameMIDlet.dart' as org_allbinary_game;
 
 class GDGameDesktopMIDlet extends org_allbinary_game.GDGameMIDlet implements MidletJOGLInterface {
-    int DEVICE_ID_jfield = 0;
-    late AllMotionRecognizer motionRecognizer_jfield;
-    bool dragged_jfield = false;
+    int DEVICE_ID = 0;
+    late AllMotionRecognizer motionRecognizer;
+    bool dragged = false;
 
     // Java field initializers run after the base constructor
     void initFieldsGDGameDesktopMIDlet() {
-    this.DEVICE_ID_jfield = 0;
-    this.motionRecognizer_jfield = AllMotionRecognizer();
-    this.dragged_jfield = false;
+    this.DEVICE_ID = 0;
+    this.motionRecognizer = AllMotionRecognizer();
+    this.dragged = false;
     }
     
 
@@ -42,7 +42,7 @@ class GDGameDesktopMIDlet extends org_allbinary_game.GDGameMIDlet implements Mid
         this.initFieldsGDGameDesktopMIDlet();
         
         GDGameSoftwareInfo.setTempClientInformation(GDGameClientInformationInterfaceFactory.getFactoryInstance().getInstance());
-        final BasicMotionGesturesHandler motionGesturesHandler = this.motionRecognizer_jfield.getMotionGestureRecognizer().getMotionGesturesHandler();
+        final BasicMotionGesturesHandler motionGesturesHandler = this.motionRecognizer.getMotionGestureRecognizer().getMotionGesturesHandler();
         motionGesturesHandler.addListenerInterface(GameMotionGestureListener(MotionGestureReceiveInterfaceFactory.getInstance()));
         motionGesturesHandler.addListenerInterface(GDGameMotionGestureListener());
         DefaultGameInitializationListener();
@@ -113,7 +113,7 @@ class GDGameDesktopMIDlet extends org_allbinary_game.GDGameMIDlet implements Mid
     @override
     void mousePressed(int x, int y, int button) {
         try {
-            this.motionRecognizer_jfield.processStartMotionEvent(x, y, this.DEVICE_ID_jfield, button);
+            this.motionRecognizer.processStartMotionEvent(x, y, this.DEVICE_ID, button);
         } catch (jraw, jtrace) { final dynamic jcaught = jCaughtThrowable(jraw, jtrace);
             {
                 final dynamic e = jcaught;
@@ -126,8 +126,8 @@ class GDGameDesktopMIDlet extends org_allbinary_game.GDGameMIDlet implements Mid
     @override
     void mouseReleased(int x, int y, int button) {
         try {
-            this.dragged_jfield = false;
-            this.motionRecognizer_jfield.processEndMotionEvent(x, y, this.DEVICE_ID_jfield, button);
+            this.dragged = false;
+            this.motionRecognizer.processEndMotionEvent(x, y, this.DEVICE_ID, button);
         } catch (jraw, jtrace) { final dynamic jcaught = jCaughtThrowable(jraw, jtrace);
             {
                 final dynamic e = jcaught;
@@ -142,10 +142,10 @@ class GDGameDesktopMIDlet extends org_allbinary_game.GDGameMIDlet implements Mid
     @override
     void mouseMoved(int x, int y, int button) {
         try {
-            if (this.dragged_jfield) {
-                this.motionRecognizer_jfield.processDraggedMotionEvent(x, y, this.DEVICE_ID_jfield, button);
+            if (this.dragged) {
+                this.motionRecognizer.processDraggedMotionEvent(x, y, this.DEVICE_ID, button);
             } else {
-                this.motionRecognizer_jfield.processMovedMotionEvent(x, y, this.DEVICE_ID_jfield, button);
+                this.motionRecognizer.processMovedMotionEvent(x, y, this.DEVICE_ID, button);
             }
         } catch (jraw, jtrace) { final dynamic jcaught = jCaughtThrowable(jraw, jtrace);
             {
@@ -159,8 +159,8 @@ class GDGameDesktopMIDlet extends org_allbinary_game.GDGameMIDlet implements Mid
     @override
     void mouseDragged(int x, int y, int button) {
         try {
-            this.dragged_jfield = true;
-            this.motionRecognizer_jfield.processDraggedMotionEvent(x, y, this.DEVICE_ID_jfield, button);
+            this.dragged = true;
+            this.motionRecognizer.processDraggedMotionEvent(x, y, this.DEVICE_ID, button);
         } catch (jraw, jtrace) { final dynamic jcaught = jCaughtThrowable(jraw, jtrace);
             {
                 final dynamic e = jcaught;
@@ -173,7 +173,7 @@ class GDGameDesktopMIDlet extends org_allbinary_game.GDGameMIDlet implements Mid
     @override
     void mouseWheelMoved(int x, int y, int button) {
         try {
-            this.motionRecognizer_jfield.processScrolledMotionEvent(x, y, this.DEVICE_ID_jfield, button);
+            this.motionRecognizer.processScrolledMotionEvent(x, y, this.DEVICE_ID, button);
         } catch (jraw, jtrace) { final dynamic jcaught = jCaughtThrowable(jraw, jtrace);
             {
                 final dynamic e = jcaught;

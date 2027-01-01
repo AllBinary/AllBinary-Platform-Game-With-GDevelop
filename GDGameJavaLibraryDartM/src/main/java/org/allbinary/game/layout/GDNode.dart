@@ -34,6 +34,7 @@ class GDNode {
     late CommonStrings commonStrings;
     late BaseGDNodeStats nodeStatsFactory;
     late Runnable currentRunnable;
+    bool matchedForElse = false;
     int name = 0;
 
     // Java field initializers run after the base constructor
@@ -42,6 +43,7 @@ class GDNode {
     this.commonStrings = CommonStrings.getInstance();
     this.nodeStatsFactory = GDNodeStatsFactory.getInstance();
     this.currentRunnable = NullRunnable.getInstance();
+    this.matchedForElse = false;
     
     }
     

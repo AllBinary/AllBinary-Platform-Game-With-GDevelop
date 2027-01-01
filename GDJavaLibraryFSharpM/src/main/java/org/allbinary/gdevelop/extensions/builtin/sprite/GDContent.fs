@@ -44,10 +44,10 @@ type GDContent =
         this.layerIndex <- jsonObject.getInt(projectStrings.LAYER_INDEX)
         let mutable levelIndex : int = 0
         if jsonObject.has(projectStrings.LEVEL_INDEX) then
-            ignore (jsonObject.getInt(projectStrings.LEVEL_INDEX))
+            levelIndex <- jsonObject.getInt(projectStrings.LEVEL_INDEX)
         this.levelIndex <- levelIndex
-        this.animationSpeedScale <- jsonObject.getNumber(projectStrings.ANIMATION_SPEED_SCALE)
-        this.animationFps <- jsonObject.getNumber(projectStrings.ANIMATION_FPS)
+        this.animationSpeedScale <- Double.valueOf(jsonObject.getDouble(projectStrings.ANIMATION_SPEED_SCALE))
+        this.animationFps <- Double.valueOf(jsonObject.getDouble(projectStrings.ANIMATION_FPS))
         ()
 
 

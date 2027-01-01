@@ -59,12 +59,22 @@
 #endif
 
 
-TempNoMapMovementBehavior::TempNoMapMovementBehavior() {
+TempNoMapMovementBehavior::TempNoMapMovementBehavior() : TempNoMapMovementBehavior(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
-        auto TempNoMapMovementBehavior::instance_owner() -> TempNoMapMovementBehavior* { static std::unique_ptr<TempNoMapMovementBehavior> value(new TempNoMapMovementBehavior()); return value.get(); }
-TempNoMapMovementBehavior* TempNoMapMovementBehavior::instance = nullptr;
+        
+auto TempNoMapMovementBehavior::javaConstruct() -> void {
+        (JavaTemps(), JavaSuper<TempMovementBehavior>{this});
+        }
+        
+TempNoMapMovementBehavior::TempNoMapMovementBehavior(JavaBlank javaBlank) : TempMovementBehavior(javaBlank) {
+            (void) javaBlank;
+        }
 
-    auto TempNoMapMovementBehavior::getInstance() -> TempNoMapMovementBehavior* { return instance_owner(); }
+        auto TempNoMapMovementBehavior::instance_owner() -> JavaVar<TempNoMapMovementBehavior*>& { static JavaOnce<JavaVar<TempNoMapMovementBehavior*>> value; return value.get([](JavaVar<TempNoMapMovementBehavior*>& made) { made = (JavaTemps(), javaFresh(JavaNew<TempNoMapMovementBehavior>().get())); }); }
+/*final*/JavaFin<TempNoMapMovementBehavior*> TempNoMapMovementBehavior::instance = std::move(TempNoMapMovementBehavior::instance_owner());
+
+    auto TempNoMapMovementBehavior::getInstance() -> TempNoMapMovementBehavior* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 
 
 

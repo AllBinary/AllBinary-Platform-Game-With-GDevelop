@@ -17,16 +17,16 @@ class GDAudioResource : org_allbinary_gdevelop_json_resource_GDResource.GDResour
     alias GDProjectStrings = org_allbinary_gdevelop_json_GDProjectStrings.GDProjectStrings;
     alias JSONObject = org_json_JSONObject.JSONObject;
     alias GDResource = org_allbinary_gdevelop_json_resource_GDResource.GDResource;
-    bool preloadAsSound;
-    bool preloadAsMusic;
+    bool preloadAsSound; alias preloadAsSound_jfield = preloadAsSound;
+    bool preloadAsMusic; alias preloadAsMusic_jfield = preloadAsMusic;
     
 
     this(string kind, JSONObject jsonObject)
     {
         super(kind, jsonObject);
         GDProjectStrings gdProjectStrings = GDProjectStrings.getInstance();
-        this.preloadAsSound = jsonObject.getBoolean(gdProjectStrings.PRELOAD_AS_SOUND);
-        this.preloadAsMusic = jsonObject.getBoolean(gdProjectStrings.PRELOAD_AS_MUSIC);
+        this.preloadAsSound = jsonObject.has(gdProjectStrings.PRELOAD_AS_SOUND) && jsonObject.getBoolean(gdProjectStrings.PRELOAD_AS_SOUND);
+        this.preloadAsMusic = jsonObject.has(gdProjectStrings.PRELOAD_AS_MUSIC) && jsonObject.getBoolean(gdProjectStrings.PRELOAD_AS_MUSIC);
     }
 }
 

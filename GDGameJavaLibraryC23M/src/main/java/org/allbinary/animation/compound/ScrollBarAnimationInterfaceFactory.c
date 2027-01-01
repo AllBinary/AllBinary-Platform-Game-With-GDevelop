@@ -13,26 +13,29 @@
 #endif
 
 
+JAVA_REFS_OF(ScrollBarAnimationInterfaceFactory, &CompoundAnimationInterfaceFactory_refs, JAVA_FIELD_OFFSET(ScrollBarAnimationInterfaceFactory, width), JAVA_FIELD_OFFSET(ScrollBarAnimationInterfaceFactory, height), JAVA_FIELD_OFFSET(ScrollBarAnimationInterfaceFactory, scaleProperties), -1);
 
 
 
 
+
+
+static void ScrollBarAnimationInterfaceFactory_staticInitBody(void) {
+    CompoundAnimationInterfaceFactory_staticInit();
+}
 
 void ScrollBarAnimationInterfaceFactory_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.animation.compound.ScrollBarAnimationInterfaceFactory", ScrollBarAnimationInterfaceFactory_staticInitBody);
 }
 
 void ScrollBarAnimationInterfaceFactory_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("ScrollBarAnimationInterfaceFactory", "CompoundAnimationInterfaceFactory");
+    java_register_class_name("ScrollBarAnimationInterfaceFactory", "org.allbinary.animation.compound.ScrollBarAnimationInterfaceFactory");
     java_register_method("ScrollBarAnimationInterfaceFactory", "createArray", (void*) ScrollBarAnimationInterfaceFactory_createArray);
     java_register_method("ScrollBarAnimationInterfaceFactory", "createArray(int|)", (void*) ScrollBarAnimationInterfaceFactory_createArray);
     java_register_method("ScrollBarAnimationInterfaceFactory", "createArray@2", (void*) ScrollBarAnimationInterfaceFactory_createArray);
@@ -42,42 +45,43 @@ void ScrollBarAnimationInterfaceFactory_register(void) {
     java_register_method("ScrollBarAnimationInterfaceFactory", "setInitialScale", (void*) ScrollBarAnimationInterfaceFactory_setInitialScale);
     java_register_method("ScrollBarAnimationInterfaceFactory", "setInitialScale(ScaleProperties|)", (void*) ScrollBarAnimationInterfaceFactory_setInitialScale);
     java_register_method("ScrollBarAnimationInterfaceFactory", "setInitialScale@2", (void*) ScrollBarAnimationInterfaceFactory_setInitialScale);
+    registered = true;
 }
 
 static void ScrollBarAnimationInterfaceFactory_initFields(ScrollBarAnimationInterfaceFactory* this) {
     
     
-    this->scaleProperties = (ScaleProperties_staticInit(), ScaleProperties_instance);
+    J_S(J_SET(this->scaleProperties, J_LS(ScaleProperties_staticInit(), ScaleProperties_instance)));
 }
 
 
 void ScrollBarAnimationInterfaceFactory_init(ScrollBarAnimationInterfaceFactory* this, AnimationInterfaceFactoryInterface** basicAnimationInterfaceFactoryInterfaceArray, int32_t width, int32_t height, AnimationBehaviorFactory* animationBehaviorFactory) {
     ScrollBarAnimationInterfaceFactory_register();
     ScrollBarAnimationInterfaceFactory_staticInit();
-        CompoundAnimationInterfaceFactory_init(&this->base, basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory);
+        J_S(CompoundAnimationInterfaceFactory_init(&this->base, basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory));
         ScrollBarAnimationInterfaceFactory_initFields(this);
-        this->width = width;
-        this->height = height;
+        J_S(J_SET(this->width, width));
+        J_S(J_SET(this->height, height));
 }
 
 ScrollBarAnimationInterfaceFactory* ScrollBarAnimationInterfaceFactory_new(AnimationInterfaceFactoryInterface** basicAnimationInterfaceFactoryInterfaceArray, int32_t width, int32_t height, AnimationBehaviorFactory* animationBehaviorFactory) {
-    ScrollBarAnimationInterfaceFactory* this = java_object_alloc(sizeof(ScrollBarAnimationInterfaceFactory), "ScrollBarAnimationInterfaceFactory");
+    ScrollBarAnimationInterfaceFactory* this = JAVA_NEW(ScrollBarAnimationInterfaceFactory);
     ScrollBarAnimationInterfaceFactory_init(this, basicAnimationInterfaceFactoryInterfaceArray, width, height, animationBehaviorFactory);
     return this;
 }
 
 
 Animation** ScrollBarAnimationInterfaceFactory_createArray(ScrollBarAnimationInterfaceFactory* this, int32_t size) {
-        return ((IndexedAnimation**) java_array_new(sizeof(IndexedAnimation*), size));
+        return J_X(J_X(JAVA_ARRAY_NEW(IndexedAnimation*, size)));
 }
 
 
 Animation* (ScrollBarAnimationInterfaceFactory_createAnimation)(ScrollBarAnimationInterfaceFactory* this, Animation** animationInterfaceArray) {
-        return ScrollBarAnimation_new(((IndexedAnimation**) animationInterfaceArray), this->scaleProperties->scaleWidth, this->scaleProperties->scaleHeight, ({ void* c23_receiver = (void*) (this->base.animationBehaviorFactory); ((typeof(&AnimationBehaviorFactory_getOrCreateInstance)) java_virtual_method(c23_receiver, "getOrCreateInstance", "getOrCreateInstance()", (void*) &AnimationBehaviorFactory_getOrCreateInstance))(c23_receiver); }));
+        return J_X(J_X(({ ScrollBarAnimation_staticInit(); auto jo1 = J_X(J_L(J_F(this->scaleProperties)->scaleWidth)); auto jo2 = J_X(J_L(J_F(this->scaleProperties)->scaleHeight)); ScrollBarAnimation_new(((IndexedAnimation**) animationInterfaceArray), jo1, jo2, J_X(({ void* c23_receiver = (void*) (J_F(this->base.animationBehaviorFactory)); ((typeof(&AnimationBehaviorFactory_getOrCreateInstance)) java_virtual_method(c23_receiver, "getOrCreateInstance", "getOrCreateInstance()", (void*) &AnimationBehaviorFactory_getOrCreateInstance))(c23_receiver); }))); })));
 }
 
 
 void ScrollBarAnimationInterfaceFactory_setInitialScale(ScrollBarAnimationInterfaceFactory* this, ScaleProperties* scaleProperties) {
-        this->scaleProperties = scaleProperties;
+        J_S(J_SET(this->scaleProperties, scaleProperties));
 }
 

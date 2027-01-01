@@ -1,4 +1,4 @@
-{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules #-}
+{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules, BangPatterns #-}
 {-# LANGUAGE TypeOperators, FlexibleInstances, FlexibleContexts, DataKinds, TypeApplications, MultiParamTypeClasses, UndecidableInstances #-}
 {-# OPTIONS_GHC -fno-cse -fno-full-laziness #-}
 -- 
@@ -43,6 +43,8 @@ default (Int, Int64, Double)
 
 data GDConfig = GDConfig
     { header_ :: JavaHeader
+    , fingerControls :: IORef (Bool)
+    , exactText :: IORef (Bool)
     }
 
 instance JavaNull GDConfig where
@@ -59,6 +61,12 @@ instance JavaObjectClass GDConfig where
     jheaderMaybe object = if jrecordIsNull object then Nothing else Just object.header_
     javaClassName _ = "org.allbinary.game.layout.GDConfig"
 
+instance (a ~ (Bool)) => JavaFieldOf.JFieldOf "fingerControls" GDConfig a where
+    jfieldOf object = object.fingerControls
+
+instance (a ~ (Bool)) => JavaFieldOf.JFieldOf "exactText" GDConfig a where
+    jfieldOf object = object.exactText
+
 instance_ :: GDConfig
 {-# NOINLINE instance_ #-}
 instance_ = unsafePerformIO ((new_))
@@ -72,7 +80,9 @@ toString_super object_ = jobjectToString object_
 newRecord_ :: IO GDConfig
 newRecord_ = do
     header_ <- newJavaHeader
-    let this = GDConfig header_
+    fingerControls <- newIORef False
+    exactText <- newIORef False
+    let this = GDConfig header_ fingerControls exactText
     jregisterLevel header_ this
     jregisterMethod header_ "getScale" (\() -> getScale_impl this)
     jregisterMethod header_ "getScale2" (\() -> getScale2_impl this)
@@ -80,6 +90,10 @@ newRecord_ = do
     jregisterMethod header_ "getScaleHack" (\() -> getScaleHack_impl this)
     jregisterMethod header_ "getFontScale" (\() -> getFontScale_impl this)
     jregisterMethod header_ "getGameScale" (\() -> getGameScale_impl this)
+    jregisterMethod header_ "setFingerControls" (\() -> setFingerControls_impl this)
+    jregisterMethod header_ "isFingerControls" (\() -> isFingerControls_impl this)
+    jregisterMethod header_ "setExactText" (\() -> setExactText_impl this)
+    jregisterMethod header_ "getTextScale" (\() -> getTextScale_impl this)
     jregisterMethod header_ "getScaleThreed" (\() -> getScaleThreed_impl this)
     pure this
 
@@ -157,7 +171,7 @@ getScaleHack_super object_ = (getScaleHack_impl (javaCast object_ :: GDConfig))
 getScaleHack_impl :: GDConfig -> IO (Int)
 getScaleHack_impl this = do
     javaCatchReturn $ do
-        readIORef SWTUtil.isSWT >>= \javaGuardValue_ -> if (javaGuardValue_ || (jio (AndroidUtil.isAndroid))) then do
+        if (SWTUtil.isSWT || (jio (AndroidUtil.isAndroid))) then do
             javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral (2) :: Int32) :: Int) :: Int)
         else do
             javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral (3) :: Int32) :: Int) :: Int)
@@ -170,7 +184,7 @@ getFontScale_super :: (JavaObjectClass this_) => this_ -> Float -> IO (Float)
 getFontScale_super object_ a1 = (getFontScale_impl (javaCast object_ :: GDConfig)) a1
 
 getFontScale_impl :: GDConfig -> Float -> IO (Float)
-getFontScale_impl this fontSize = do
+getFontScale_impl this !fontSize = do
     javaCatchReturn $ do
         (AndroidUtil.isAndroid) >>= \javaGuardValue_ -> if javaGuardValue_ then do
             javaReturn (fontSize :: Float)
@@ -185,7 +199,7 @@ getGameScale_super :: (JavaObjectClass this_) => this_ -> Float -> Float -> Floa
 getGameScale_super object_ a1 a2 a3 = (getGameScale_impl (javaCast object_ :: GDConfig)) a1 a2 a3
 
 getGameScale_impl :: GDConfig -> Float -> Float -> Float -> IO (Float)
-getGameScale_impl this androidScale htmlScale j2seScale = do
+getGameScale_impl this !androidScale !htmlScale !j2seScale = do
     javaCatchReturn $ do
         (AndroidUtil.isAndroid) >>= \javaGuardValue_ -> if javaGuardValue_ then do
             javaReturn (androidScale :: Float)
@@ -196,6 +210,53 @@ getGameScale_impl this androidScale htmlScale j2seScale = do
                 javaReturn (j2seScale :: Float)
 
 
+setFingerControls :: (JavaObjectClass this_) => this_ -> Bool -> IO (())
+setFingerControls object_ a1 = jmethod object_ "setFingerControls" (\() -> (setFingerControls_impl (javaCast object_ :: GDConfig))) () a1
+
+setFingerControls_super :: (JavaObjectClass this_) => this_ -> Bool -> IO (())
+setFingerControls_super object_ a1 = (setFingerControls_impl (javaCast object_ :: GDConfig)) a1
+
+setFingerControls_impl :: GDConfig -> Bool -> IO (())
+setFingerControls_impl this !fingerControls = do
+        jset (this).fingerControls (fingerControls)
+        pure ()
+
+
+isFingerControls :: (JavaObjectClass this_) => this_ -> IO (Bool)
+isFingerControls object_ = jmethod object_ "isFingerControls" (\() -> (isFingerControls_impl (javaCast object_ :: GDConfig))) ()
+
+isFingerControls_super :: (JavaObjectClass this_) => this_ -> IO (Bool)
+isFingerControls_super object_ = (isFingerControls_impl (javaCast object_ :: GDConfig))
+
+isFingerControls_impl :: GDConfig -> IO (Bool)
+isFingerControls_impl this = do
+        jpure ((jget (this).fingerControls))
+
+
+setExactText :: (JavaObjectClass this_) => this_ -> Bool -> IO (())
+setExactText object_ a1 = jmethod object_ "setExactText" (\() -> (setExactText_impl (javaCast object_ :: GDConfig))) () a1
+
+setExactText_super :: (JavaObjectClass this_) => this_ -> Bool -> IO (())
+setExactText_super object_ a1 = (setExactText_impl (javaCast object_ :: GDConfig)) a1
+
+setExactText_impl :: GDConfig -> Bool -> IO (())
+setExactText_impl this !exactText = do
+        jset (this).exactText (exactText)
+        pure ()
+
+
+getTextScale :: (JavaObjectClass this_) => this_ -> Float -> IO (Float)
+getTextScale object_ a1 = jmethod object_ "getTextScale" (\() -> (getTextScale_impl (javaCast object_ :: GDConfig))) () a1
+
+getTextScale_super :: (JavaObjectClass this_) => this_ -> Float -> IO (Float)
+getTextScale_super object_ a1 = (getTextScale_impl (javaCast object_ :: GDConfig)) a1
+
+getTextScale_impl :: GDConfig -> Float -> IO (Float)
+getTextScale_impl this !layoutScale = do
+        hoisted_N66703 <- jpure ((jget (this).exactText))
+        jpure ((if hoisted_N66703 then 1.0 else (jio (GDConfig.getScaleThreed this (layoutScale)))))
+
+
 getScaleThreed :: (JavaObjectClass this_) => this_ -> Float -> IO (Float)
 getScaleThreed object_ a1 = jmethod object_ "getScaleThreed" (\() -> (getScaleThreed_impl (javaCast object_ :: GDConfig))) () a1
 
@@ -203,12 +264,12 @@ getScaleThreed_super :: (JavaObjectClass this_) => this_ -> Float -> IO (Float)
 getScaleThreed_super object_ a1 = (getScaleThreed_impl (javaCast object_ :: GDConfig)) a1
 
 getScaleThreed_impl :: GDConfig -> Float -> IO (Float)
-getScaleThreed_impl this layoutScale = do
+getScaleThreed_impl this !layoutScale = do
     javaCatchReturn $ do
         features <- (Features.getInstance)
         openGLFeatureFactory <- (OpenGLFeatureFactory.getInstance)
         isThreed <- newIORef =<< jpure (False :: Bool)
-        (Features.isFeature features (javaCast (jget (openGLFeatureFactory).oPENGL_2D_AND_3D))) >>= \javaGuardValue_ -> when (javaGuardValue_ || (jio (Features.isFeature features (javaCast (jget (openGLFeatureFactory).oPENGL_3D))))) $ do
+        (Features.isFeature features (jget (openGLFeatureFactory).oPENGL_2D_AND_3D)) >>= \javaGuardValue_ -> when (javaGuardValue_ || (jio (Features.isFeature features (jget (openGLFeatureFactory).oPENGL_3D)))) $ do
             jset isThreed (True)
         (AndroidUtil.isAndroid) >>= \javaGuardValue_ -> if (javaGuardValue_ && (jget isThreed)) then do
             javaReturn (layoutScale :: Float)

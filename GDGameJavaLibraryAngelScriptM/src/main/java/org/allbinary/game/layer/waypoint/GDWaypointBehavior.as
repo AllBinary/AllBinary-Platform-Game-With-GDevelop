@@ -118,12 +118,12 @@ class GDWaypointBehavior : WaypointBehaviorBase, WaypointEventListenerInterface
     bool insertWaypoint(int index, CollidableDestroyableDamageableLayer@ rtsLayer)
     {
         if (this.canInsertWaypoint(index, rtsLayer)) {
-            this.associatedAdvancedRTSGameLayer.getWaypointLogHelper().insertWaypoint(this.associatedAdvancedRTSGameLayer, index, rtsLayer, this.getName());
+            auto jo1 = this.associatedAdvancedRTSGameLayer.getWaypointLogHelper(); jo1.insertWaypoint(this.associatedAdvancedRTSGameLayer, index, rtsLayer, this.getName());
             if (rtsLayer.isDestroyed()) {
                 jthrow(Exception().jinit_Exception("Trying to add a dead: " + jstr(rtsLayer)));
             }
             this.targetListP.addAt(index, rtsLayer);
-            this.associatedAdvancedRTSGameLayer.getWaypointLogHelper().insertWaypointList(this.associatedAdvancedRTSGameLayer, index, rtsLayer, this.getName(), this.targetListP);
+            auto jo2 = this.associatedAdvancedRTSGameLayer.getWaypointLogHelper(); jo2.insertWaypointList(this.associatedAdvancedRTSGameLayer, index, rtsLayer, this.getName(), this.targetListP);
             return true;
         }
         return false;
@@ -231,7 +231,7 @@ class GDWaypointBehavior : WaypointBehaviorBase, WaypointEventListenerInterface
             stringBuffer.append(" Target Range: ");
             stringBuffer.appendint(this.getCurrentTargetDistance());
             stringBuffer.append(" >= ");
-            stringBuffer.appendint(int(this.longWeaponRange_GDWaypointBehavior + this.currentTargetLayerInterfaceP.getHalfHeight()));
+            stringBuffer.appendint(this.longWeaponRange_GDWaypointBehavior + this.currentTargetLayerInterfaceP.getHalfHeight());
         }
         return stringBuffer.toString();
     }

@@ -22,6 +22,7 @@
 #endif
 
 
+JAVA_REFS_OF(GDNode, nullptr, JAVA_FIELD_OFFSET(GDNode, logUtil), JAVA_FIELD_OFFSET(GDNode, commonStrings), JAVA_FIELD_OFFSET(GDNode, nodeStatsFactory), JAVA_FIELD_OFFSET(GDNode, currentRunnable), JAVA_FIELD_OFFSET(GDNode, matchedForElse), JAVA_FIELD_OFFSET(GDNode, name), -1);
 
 
 
@@ -59,22 +60,23 @@
 
 
 
+
+
+static void GDNode_staticInitBody(void) {
+}
 
 void GDNode_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.game.layout.GDNode", GDNode_staticInitBody);
 }
 
 void GDNode_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("GDNode", nullptr);
+    java_register_class_name("GDNode", "org.allbinary.game.layout.GDNode");
     java_register_method("GDNode", "init", (void*) GDNode_initMethod);
     java_register_method("GDNode", "init()", (void*) GDNode_initMethod);
     java_register_method("GDNode", "init@1", (void*) GDNode_initMethod);
@@ -180,13 +182,15 @@ void GDNode_register(void) {
     java_register_method("GDNode", "getName", (void*) GDNode_getName);
     java_register_method("GDNode", "getName()", (void*) GDNode_getName);
     java_register_method("GDNode", "getName@1", (void*) GDNode_getName);
+    registered = true;
 }
 
 static void GDNode_initFields(GDNode* this) {
-    this->logUtil = LogUtil_getInstance();
-    this->commonStrings = CommonStrings_getInstance();
-    this->nodeStatsFactory = GDNodeStatsFactory_getInstance();
-    this->currentRunnable = NullRunnable_getInstance();
+    J_S(J_SET(this->logUtil, J_X(LogUtil_getInstance())));
+    J_S(J_SET(this->commonStrings, J_X(CommonStrings_getInstance())));
+    J_S(J_SET(this->nodeStatsFactory, J_X(GDNodeStatsFactory_getInstance())));
+    J_S(J_SET(this->currentRunnable, J_X(NullRunnable_getInstance())));
+    
     
 }
 
@@ -195,12 +199,12 @@ void GDNode_init(GDNode* this, int32_t name) {
     GDNode_register();
     GDNode_staticInit();
     GDNode_initFields(this);
-        this->name = name;
-        ((typeof(&GDNode_initMethod)) java_virtual_method(this, "init", "init()", (void*) &GDNode_initMethod))(this);
+        J_S(J_SET(this->name, name));
+        J_S(((typeof(&GDNode_initMethod)) java_virtual_method(this, "init", "init()", (void*) &GDNode_initMethod))(this));
 }
 
 GDNode* GDNode_new(int32_t name) {
-    GDNode* this = java_object_alloc(sizeof(GDNode), "GDNode");
+    GDNode* this = JAVA_NEW(GDNode);
     GDNode_init(this, name);
     return this;
 }
@@ -211,7 +215,7 @@ void GDNode_initMethod(GDNode* this) {
 
 
 void GDNode_reset(GDNode* this) {
-        this->currentRunnable = NullRunnable_getInstance();
+        J_S(J_SET(this->currentRunnable, J_X(NullRunnable_getInstance())));
 }
 
 
@@ -227,24 +231,24 @@ bool GDNode_processExtensionParams(GDNode* this, void** objecArray, int32_t* int
 
 
 void GDNode_processStats(GDNode* this) {
-        ({ void* c23_receiver = (void*) (this->nodeStatsFactory); ((typeof(&BaseGDNodeStats_push)) java_virtual_method(c23_receiver, "push", "push(int|int|)", (void*) &BaseGDNodeStats_push))(c23_receiver, 2, this->name); });
+        J_S(({ void* c23_receiver = (void*) (J_F(this->nodeStatsFactory)); ((typeof(&BaseGDNodeStats_push)) java_virtual_method(c23_receiver, "push", "push(int|int|)", (void*) &BaseGDNodeStats_push))(c23_receiver, 2, J_F(this->name)); }));
 }
 
 
 void GDNode_processStatsE(GDNode* this) {
-        ({ void* c23_receiver = (void*) (this->nodeStatsFactory); ((typeof(&BaseGDNodeStats_push)) java_virtual_method(c23_receiver, "push", "push(int|int|)", (void*) &BaseGDNodeStats_push))(c23_receiver, 3, this->name); });
+        J_S(({ void* c23_receiver = (void*) (J_F(this->nodeStatsFactory)); ((typeof(&BaseGDNodeStats_push)) java_virtual_method(c23_receiver, "push", "push(int|int|)", (void*) &BaseGDNodeStats_push))(c23_receiver, 3, J_F(this->name)); }));
 }
 
 
 // throws Exception
 bool GDNode_processReleased1(GDNode* this) {
-        ((typeof(&GDNode_processReleasedStats1)) java_virtual_method(this, "processReleasedStats@1", "processReleasedStats()", (void*) &GDNode_processReleasedStats1))(this);
+        J_S(((typeof(&GDNode_processReleasedStats1)) java_virtual_method(this, "processReleasedStats@1", "processReleasedStats()", (void*) &GDNode_processReleasedStats1))(this));
         return true;
 }
 
 
 void GDNode_processReleasedStats1(GDNode* this) {
-        ({ void* c23_receiver = (void*) (this->nodeStatsFactory); ((typeof(&BaseGDNodeStats_push)) java_virtual_method(c23_receiver, "push", "push(int|int|)", (void*) &BaseGDNodeStats_push))(c23_receiver, 4, this->name); });
+        J_S(({ void* c23_receiver = (void*) (J_F(this->nodeStatsFactory)); ((typeof(&BaseGDNodeStats_push)) java_virtual_method(c23_receiver, "push", "push(int|int|)", (void*) &BaseGDNodeStats_push))(c23_receiver, 4, J_F(this->name)); }));
 }
 
 
@@ -287,7 +291,7 @@ bool GDNode_processScrolling(GDNode* this, MotionGestureEvent* motionGestureEven
 
 
 void GDNode_processMotionStats(GDNode* this, MotionGestureEvent* motionGestureEvent) {
-        ({ void* c23_receiver = (void*) (this->nodeStatsFactory); ((typeof(&BaseGDNodeStats_push)) java_virtual_method(c23_receiver, "push", "push(int|int|)", (void*) &BaseGDNodeStats_push))(c23_receiver, 5, this->name); });
+        J_S(({ void* c23_receiver = (void*) (J_F(this->nodeStatsFactory)); ((typeof(&BaseGDNodeStats_push)) java_virtual_method(c23_receiver, "push", "push(int|int|)", (void*) &BaseGDNodeStats_push))(c23_receiver, 5, J_F(this->name)); }));
 }
 
 
@@ -299,7 +303,7 @@ bool GDNode_processIndex(GDNode* this, int32_t index) {
 
 // throws Exception
 void GDNode_processIndexStats(GDNode* this, int32_t index) {
-        ({ void* c23_receiver = (void*) (this->nodeStatsFactory); ((typeof(&BaseGDNodeStats_push)) java_virtual_method(c23_receiver, "push", "push(int|int|)", (void*) &BaseGDNodeStats_push))(c23_receiver, 6, this->name); });
+        J_S(({ void* c23_receiver = (void*) (J_F(this->nodeStatsFactory)); ((typeof(&BaseGDNodeStats_push)) java_virtual_method(c23_receiver, "push", "push(int|int|)", (void*) &BaseGDNodeStats_push))(c23_receiver, 6, J_F(this->name)); }));
 }
 
 
@@ -315,14 +319,14 @@ void GDNode_processIndexEnd(GDNode* this, int32_t index, int32_t createIndex) {
 
 // throws Exception
 void GDNode_processEndStats(GDNode* this) {
-        ({ void* c23_receiver = (void*) (this->nodeStatsFactory); ((typeof(&BaseGDNodeStats_push)) java_virtual_method(c23_receiver, "push", "push(int|int|)", (void*) &BaseGDNodeStats_push))(c23_receiver, 7, this->name); });
+        J_S(({ void* c23_receiver = (void*) (J_F(this->nodeStatsFactory)); ((typeof(&BaseGDNodeStats_push)) java_virtual_method(c23_receiver, "push", "push(int|int|)", (void*) &BaseGDNodeStats_push))(c23_receiver, 7, J_F(this->name)); }));
 }
 
 
 // throws Exception
 bool GDNode_processCreate(GDNode* this) {
         if (true) {
-            java_throw(java_exception_new("RuntimeException", ""));
+            java_throw(J_X(java_exception_new("RuntimeException")));
         }
         return true;
 }
@@ -331,7 +335,7 @@ bool GDNode_processCreate(GDNode* this) {
 // throws Exception
 bool GDNode_processCreateWithGDObject(GDNode* this, GDObject* gdObject) {
         if (true) {
-            java_throw(java_exception_new("RuntimeException", ""));
+            java_throw(J_X(java_exception_new("RuntimeException")));
         }
         return true;
 }
@@ -340,7 +344,7 @@ bool GDNode_processCreateWithGDObject(GDNode* this, GDObject* gdObject) {
 // throws Exception
 bool GDNode_processCreateByName(GDNode* this, GDObject* gdObject, const char* createString, int32_t createIndex) {
         if (true) {
-            java_throw(java_exception_new("RuntimeException", ""));
+            java_throw(J_X(java_exception_new("RuntimeException")));
         }
         return true;
 }
@@ -349,75 +353,75 @@ bool GDNode_processCreateByName(GDNode* this, GDObject* gdObject, const char* cr
 // throws Exception
 bool GDNode_processCreateGD(GDNode* this, GDGameLayer** gameLayerArray) {
         if (true) {
-            java_throw(java_exception_new("RuntimeException", ""));
+            java_throw(J_X(java_exception_new("RuntimeException")));
         }
         return true;
 }
 
 
 void GDNode_processCreateStats(GDNode* this, GDObject* gdObject) {
-        ({ void* c23_receiver = (void*) (this->nodeStatsFactory); ((typeof(&BaseGDNodeStats_push)) java_virtual_method(c23_receiver, "push", "push(int|int|)", (void*) &BaseGDNodeStats_push))(c23_receiver, 10, this->name); });
+        J_S(({ void* c23_receiver = (void*) (J_F(this->nodeStatsFactory)); ((typeof(&BaseGDNodeStats_push)) java_virtual_method(c23_receiver, "push", "push(int|int|)", (void*) &BaseGDNodeStats_push))(c23_receiver, 10, J_F(this->name)); }));
 }
 
 
 // Java overloaded method: C needs a different name
 void GDNode_processReleasedStats2(GDNode* this, GDObject* gdObject) {
-        ({ void* c23_receiver = (void*) (this->nodeStatsFactory); ((typeof(&BaseGDNodeStats_push)) java_virtual_method(c23_receiver, "push", "push(int|int|)", (void*) &BaseGDNodeStats_push))(c23_receiver, 11, this->name); });
+        J_S(({ void* c23_receiver = (void*) (J_F(this->nodeStatsFactory)); ((typeof(&BaseGDNodeStats_push)) java_virtual_method(c23_receiver, "push", "push(int|int|)", (void*) &BaseGDNodeStats_push))(c23_receiver, 11, J_F(this->name)); }));
 }
 
 
 // throws Exception
 bool GDNode_processGD(GDNode* this, GDGameLayer** gameLayerArray) {
-        ((typeof(&GDNode_processGDStats)) java_virtual_method(this, "processGDStats", "processGDStats(GDGameLayer[]|)", (void*) &GDNode_processGDStats))(this, gameLayerArray);
+        J_S(((typeof(&GDNode_processGDStats)) java_virtual_method(this, "processGDStats", "processGDStats(GDGameLayer[]|)", (void*) &GDNode_processGDStats))(this, gameLayerArray));
         return false;
 }
 
 
 void GDNode_processGDStats(GDNode* this, GDGameLayer** gameLayerArray) {
-        ({ void* c23_receiver = (void*) (this->nodeStatsFactory); ((typeof(&BaseGDNodeStats_push)) java_virtual_method(c23_receiver, "push", "push(int|int|)", (void*) &BaseGDNodeStats_push))(c23_receiver, 14, this->name); });
+        J_S(({ void* c23_receiver = (void*) (J_F(this->nodeStatsFactory)); ((typeof(&BaseGDNodeStats_push)) java_virtual_method(c23_receiver, "push", "push(int|int|)", (void*) &BaseGDNodeStats_push))(c23_receiver, 14, J_F(this->name)); }));
 }
 
 
 void GDNode_processGDGameLayer(GDNode* this, GDGameLayer* gameLayer, int32_t x, int32_t y) {
-        java_throw(java_exception_new("RuntimeException", ""));
+        java_throw(J_X(java_exception_new("RuntimeException")));
 }
 
 
 void GDNode_processGDObject(GDNode* this, GDObject* gdObject, int32_t x, int32_t y) {
-        java_throw(java_exception_new("RuntimeException", ""));
+        java_throw(J_X(java_exception_new("RuntimeException")));
 }
 
 
 // throws Exception
 void GDNode_processSub(GDNode* this) {
-        java_throw(java_exception_new("RuntimeException", ""));
+        java_throw(J_X(java_exception_new("RuntimeException")));
 }
 
 
 // throws Exception
 void GDNode_processMotionSub(GDNode* this, MotionGestureEvent* motionGestureEvent, MotionGestureInput* lastMotionGestureInput) {
-        java_throw(java_exception_new("RuntimeException", ""));
+        java_throw(J_X(java_exception_new("RuntimeException")));
 }
 
 
 // throws Exception
 void GDNode_processArraySub(GDNode* this, GDGameLayer** gameLayerArray) {
-        java_throw(java_exception_new("RuntimeException", ""));
+        java_throw(J_X(java_exception_new("RuntimeException")));
 }
 
 
 // throws Exception
 bool GDNode_processC(GDNode* this) {
-        java_throw(java_exception_new("RuntimeException", ""));
+        java_throw(J_X(java_exception_new("RuntimeException")));
 }
 
 
 void* GDNode_getReturnValue(GDNode* this) {
-        return JAVA_BOX(NullUtil_getInstance()->NULL_OBJECT);
+        return J_X(JAVA_BOX(J_L(J_X(NullUtil_getInstance())->NULL_OBJECT)));
 }
 
 
 int64_t GDNode_getName(GDNode* this) {
-        return ((int64_t) this->name);
+        return J_X(((int64_t) J_F(this->name)));
 }
 

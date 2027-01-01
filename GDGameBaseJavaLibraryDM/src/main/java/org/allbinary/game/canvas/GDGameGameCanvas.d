@@ -115,17 +115,17 @@ class GDGameGameCanvas : org_allbinary_game_displayable_canvas_AllBinaryGameCanv
     alias SecondaryPlayerQueueFactory = org_allbinary_media_audio_SecondaryPlayerQueueFactory.SecondaryPlayerQueueFactory;
     alias TimeDelayHelper = org_allbinary_time_TimeDelayHelper.TimeDelayHelper;
     alias GDGameSoftwareInfo = org_allbinary_game_canvas_GDGameSoftwareInfo.GDGameSoftwareInfo;
-    private int WAIT;
-    private int portion = 4;
-    private AbeClientInformationInterface abeClientInformation;
-    private GamePerformanceInitUpdatePaintable gamePerformanceInitUpdatePaintable;
-    private AllBinaryOrientationSensor gyroOrientationSensor;
-    private AllBinaryOrientationSensor accelerometerOrientationSensor;
-    private TimeDelayHelper playerTimeDelayHelper;
-    private PlayerQueue primaryPlayerQueue;
-    private PlayerQueue secondaryPlayerQueue;
-    private Features features;
-    private GameFeature soundGameFeature;
+    private int WAIT; alias WAIT_jfield = WAIT;
+    private int portion = 4; alias portion_jfield = portion;
+    private AbeClientInformationInterface abeClientInformation; alias abeClientInformation_jfield = abeClientInformation;
+    private GamePerformanceInitUpdatePaintable gamePerformanceInitUpdatePaintable; alias gamePerformanceInitUpdatePaintable_jfield = gamePerformanceInitUpdatePaintable;
+    private AllBinaryOrientationSensor gyroOrientationSensor; alias gyroOrientationSensor_jfield = gyroOrientationSensor;
+    private AllBinaryOrientationSensor accelerometerOrientationSensor; alias accelerometerOrientationSensor_jfield = accelerometerOrientationSensor;
+    private TimeDelayHelper playerTimeDelayHelper; alias playerTimeDelayHelper_jfield = playerTimeDelayHelper;
+    private PlayerQueue primaryPlayerQueue; alias primaryPlayerQueue_jfield = primaryPlayerQueue;
+    private PlayerQueue secondaryPlayerQueue; alias secondaryPlayerQueue_jfield = secondaryPlayerQueue;
+    private Features features; alias features_jfield = features;
+    private GameFeature soundGameFeature; alias soundGameFeature_jfield = soundGameFeature;
 
 // Java field initializers and instance initializer blocks run after the super constructor
 private void jfields_GDGameGameCanvas()
@@ -191,7 +191,7 @@ private void jfields_GDGameGameCanvas()
 
     override void initConfigurable(AbeClientInformationInterface abeClientInformation)
     {
-        try {
+        try { try {
             ProgressCanvas progressCanvas = ProgressCanvasFactory.getInstance();
             if (ChangedGameFeatureListener.getInstance().isChanged()) {
                 super.initConfigurable(abeClientInformation);
@@ -205,7 +205,7 @@ private void jfields_GDGameGameCanvas()
             } else {
                 progressCanvas.addNormalPortion(4, "Skipping Configurable");
             }
-        } catch (JException e) {
+        } catch (JRangeError jrange) { throw jindexException(jrange); } } catch (JException e) {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, "initConfigurable", e);
         }
     }
@@ -213,7 +213,7 @@ private void jfields_GDGameGameCanvas()
 
     override void threadInit()
     {
-        try {
+        try { try {
             int portion = 60;
             super.initApp(this.abeClientInformation);
             if (!this.isRunning()) {
@@ -246,7 +246,7 @@ private void jfields_GDGameGameCanvas()
                 progressCanvas.addNormalPortion(this.portion, "Initializing Game");
             }
             this.buildGameInit(false);
-        } catch (JException e) {
+        } catch (JRangeError jrange) { throw jindexException(jrange); } } catch (JException e) {
             this.logUtil.put(this.commonStrings.EXCEPTION, this, "_init", e);
         }
     }

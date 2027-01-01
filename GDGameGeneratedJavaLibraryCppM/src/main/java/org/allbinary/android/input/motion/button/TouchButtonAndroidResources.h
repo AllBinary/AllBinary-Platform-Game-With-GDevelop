@@ -60,6 +60,10 @@ class TouchButtonAndroidResources: public Init {
 
             
     public: TouchButtonAndroidResources();
+    public: void javaConstruct();
+        
+    public: using JavaTwoStep = void;
+    public: explicit TouchButtonAndroidResources(JavaBlank javaBlank);
         
     public: void init();
 

@@ -17,10 +17,12 @@
 // package org.allbinary.game.layer.form
 
 import 'package:allbinary/allbinary_java.dart';
+import 'package:allbinary/org/allbinary/game/layer/form/GDForm.dart';
 import 'package:allbinary/org/allbinary/game/layer/form/GDFormInput.dart';
 
 class GDFormInputProcessor {
     static final GDFormInputProcessor instance = GDFormInputProcessor();
+    static final GDForm gdForm = GDForm();
     
 
     static GDFormInputProcessor getInstance() {

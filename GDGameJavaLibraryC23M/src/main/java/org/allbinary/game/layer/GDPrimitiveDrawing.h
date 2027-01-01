@@ -36,10 +36,15 @@ typedef struct CircularIndexUtil CircularIndexUtil;
 #pragma push_macro("C23_STRUCT_ONLY")
 #undef C23_STRUCT_ONLY
 #define C23_STRUCT_ONLY 1
+#include "java/util/ArrayList.h"
+#include "java/util/Arrays.h"
 #include "org/allbinary/animation/Animation.h"
 // #include "org/allbinary/graphics/color/BasicColorFactory.h"
+#include "java/lang/Integer.h"
 #pragma pop_macro("C23_STRUCT_ONLY")
 
+typedef struct GDPrimitiveDrawing_Stroke GDPrimitiveDrawing_Stroke;
+typedef struct GDPrimitiveDrawing_Band GDPrimitiveDrawing_Band;
 typedef struct GDPrimitiveDrawing GDPrimitiveDrawing;
 struct GDPrimitiveDrawing {
     Animation base;
@@ -51,11 +56,38 @@ struct GDPrimitiveDrawing {
     BasicArrayList* aRetangleFilledAnimationInUseList;
     BasicArrayList* aRetangleFilledAnimationCacheList;
     BasicArrayList* animationList;
+    int32_t* composite;
+    int32_t fill;
+    int32_t outline;
+    bool clearBetweenFrames;
+    ArrayList* strokes;
+    int32_t strokeIndex;
+    int32_t nextStroke;
+    bool absolute;
+    bool filled;
+    int32_t fillOpacity;
+    int32_t outlineSize;
+    int32_t outlineOpacity;
 };
+extern const JavaRefs GDPrimitiveDrawing_refs;
 
 
 GDPrimitiveDrawing* GDPrimitiveDrawing_new(void);
 void GDPrimitiveDrawing_init(GDPrimitiveDrawing* this);
+#define GDPrimitiveDrawing_new0 GDPrimitiveDrawing_new
+#define GDPrimitiveDrawing_init0 GDPrimitiveDrawing_init
+
+
+
+void GDPrimitiveDrawing_drawBand(GDPrimitiveDrawing* this, int32_t* x, int32_t* upper, int32_t* lower);
+
+void GDPrimitiveDrawing_clearShapes(GDPrimitiveDrawing* this);
+
+void GDPrimitiveDrawing_rectangle(GDPrimitiveDrawing* this, int32_t x, int32_t y, int32_t x2, int32_t y2);
+
+void GDPrimitiveDrawing_color(GDPrimitiveDrawing* this, bool changeFill, int32_t value);
+
+void GDPrimitiveDrawing_draw(GDPrimitiveDrawing* this, bool circle, int32_t x, int32_t y, int32_t endX, int32_t endY, int32_t size);
 
 void GDPrimitiveDrawing_nextFrame(GDPrimitiveDrawing* this);
 
@@ -125,8 +157,11 @@ void GDPrimitiveDrawing_register(void);
 #ifndef ORG_ALLBINARY_GAME_LAYER_GDPRIMITIVEDRAWING_H_AFTER_STRUCT
 #define ORG_ALLBINARY_GAME_LAYER_GDPRIMITIVEDRAWING_H_AFTER_STRUCT
 
+#include "java/util/ArrayList.h"
+#include "java/util/Arrays.h"
 #include "org/allbinary/animation/Animation.h"
 // #include "org/allbinary/graphics/color/BasicColorFactory.h"
+#include "java/lang/Integer.h"
 
 #if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
 #include "org/allbinary/logic/communication/log/LogUtil.h"

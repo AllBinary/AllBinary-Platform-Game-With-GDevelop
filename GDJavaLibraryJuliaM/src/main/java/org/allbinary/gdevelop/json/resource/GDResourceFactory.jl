@@ -16,18 +16,22 @@ mutable struct GDResourceFactory <: JObject
     KIND::Any
     IMAGE::Any
     AUDIO::Any
+    ATLAS::Any
+    SPINE::Any
+    MODEL_3D::Any
     FONT::Any
     VIDEO::Any
     JSON::Any
     BITMAP_FONT::Any
     TILE_MAP::Any
     TILE_SET::Any
-    GDResourceFactory() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
+    GDResourceFactory() = new(nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 end
 
 const GDResourceFactory_instanceValue = Ref{Any}(nothing)
 const GDResourceFactory_instanceSet = Ref(false)
 function staticGet_instance(::Type{GDResourceFactory})
+    initializeJavaClass(GDResourceFactory)
     if !GDResourceFactory_instanceSet[]
         GDResourceFactory_instanceSet[] = true
         GDResourceFactory_instanceValue[] = AllBinary.newGDResourceFactory()
@@ -35,15 +39,30 @@ function staticGet_instance(::Type{GDResourceFactory})
     GDResourceFactory_instanceValue[]
 end
 function staticSet_instance(::Type{GDResourceFactory}, value)
+    initializeJavaClass(GDResourceFactory)
     GDResourceFactory_instanceSet[] = true
     GDResourceFactory_instanceValue[] = value
 end
+const GDResourceFactory_javaInit = JClassInit()
+function initializeJavaClass(::Type{GDResourceFactory})
+    GDResourceFactory_javaInit.state[] == 2 && return nothing
+    jInitialize!(GDResourceFactory_javaInit, GDResourceFactory) do
+        GDResourceFactory_instanceValue[] = nothing
+        GDResourceFactory_instanceSet[] = true
+        GDResourceFactory_instanceValue[] = AllBinary.newGDResourceFactory()
+    end
+    nothing
+end
+
 
 function initFieldsGDResourceFactory(this::GDResourceFactory)
     this.logUtil = AllBinary.getInstance(LogUtil)
     this.KIND = "kind"
     this.IMAGE = "image"
     this.AUDIO = "audio"
+    this.ATLAS = "atlas"
+    this.SPINE = "spine"
+    this.MODEL_3D = "model3D"
     this.FONT = "font"
     this.VIDEO = "video"
     this.JSON = "json"
@@ -58,6 +77,7 @@ function initGDResourceFactory(this::GDResourceFactory)
 end
 
 function newGDResourceFactory()
+    initializeJavaClass(GDResourceFactory)
     this = GDResourceFactory()
     initGDResourceFactory(this)
     this
@@ -65,11 +85,21 @@ end
 
 
 function getInstance(::Type{GDResourceFactory})
+        initializeJavaClass(GDResourceFactory)
         return staticGet_instance(GDResourceFactory)
 end
 
 
 function get(this::GDResourceFactory, kind)
+        if (this.ATLAS == kind)
+            return this.ATLAS
+        end
+        if (this.SPINE == kind)
+            return this.SPINE
+        end
+        if (this.MODEL_3D == kind)
+            return this.MODEL_3D
+        end
         if jCompareTo(kind, this.IMAGE) == (0 % Int32)
             return this.IMAGE
         elseif jCompareTo(kind, this.AUDIO) == (0 % Int32)
@@ -96,6 +126,9 @@ end
 
 function create(this::GDResourceFactory, jsonObject::jOverloadType(:JSONObject))
         local kind = AllBinary.get(this, AllBinary.getString(jsonObject, this.KIND))
+        if kind == this.ATLAS || kind == this.SPINE || kind == this.MODEL_3D
+            return AllBinary.newGDResource(kind, jsonObject)
+        end
         if kind == this.IMAGE
             return AllBinary.newGDImageResource(kind, jsonObject)
         elseif kind == this.AUDIO

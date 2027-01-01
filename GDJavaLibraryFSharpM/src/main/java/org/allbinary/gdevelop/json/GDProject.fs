@@ -18,7 +18,7 @@ type GDProject =
     [<DefaultValue(false)>] val mutable EXTERNAL_LAYOUT : string
     [<DefaultValue(false)>] val mutable gdIde : GDIde
     [<DefaultValue(false)>] val mutable packageName : string
-    [<DefaultValue(false)>] val mutable name : string
+    [<DefaultValue(false)>] val mutable name_jfield : string
     [<DefaultValue(false)>] val mutable version : string
     [<DefaultValue(false)>] val mutable gameResolutionSize : Rectangle
     [<DefaultValue(false)>] val mutable maxFPS : int
@@ -53,7 +53,7 @@ type GDProject =
         this.EXTERNAL_LAYOUT <- "GDExternalLayouts: "
         this.gdIde <- (new GDIde())
         this.packageName <- StringUtil.getInstance().EMPTY_STRING
-        this.name <- StringUtil.getInstance().EMPTY_STRING
+        this.name_jfield <- StringUtil.getInstance().EMPTY_STRING
         this.version <- StringUtil.getInstance().EMPTY_STRING
         this.gameResolutionSize <- RectangleFactory.SINGLETON
         this.scaleMode <- StringUtil.getInstance().EMPTY_STRING
@@ -72,7 +72,7 @@ type GDProject =
         this.gdIde.load(gameAsConfiguration)
         let mutable properties : JSONObject = gameAsConfiguration.getJSONObject(gdProjectStrings.PROPERTIES)
         this.packageName <- properties.getString(gdProjectStrings.PACKAGE_NAME)
-        this.name <- properties.getString(gdProjectStrings.NAME)
+        this.name_jfield <- properties.getString(gdProjectStrings.NAME)
         this.version <- properties.getString(gdProjectStrings.VERSION)
         let mutable width : int = properties.getInt(gdProjectStrings.WINDOW_WIDTH)
         let mutable height : int = properties.getInt(gdProjectStrings.WINDOW_HEIGHT)
@@ -81,9 +81,9 @@ type GDProject =
         this.minFPS <- properties.getInt(gdProjectStrings.MIN_FPS)
         this.verticalSyncActivatedByDefault <- properties.getBoolean(gdProjectStrings.VERTICAL_SYNC)
         this.scaleMode <- properties.getString(gdProjectStrings.SCALE_MODE)
-        this.adaptGameResolutionAtRuntime <- properties.getBoolean(gdProjectStrings.ADAPT_GAME_RESOLUTION_AT_RUNTIME)
+        this.adaptGameResolutionAtRuntime <- properties.has(gdProjectStrings.ADAPT_GAME_RESOLUTION_AT_RUNTIME) && properties.getBoolean(gdProjectStrings.ADAPT_GAME_RESOLUTION_AT_RUNTIME)
         this.sizeOnStartupMode <- properties.getString(gdProjectStrings.SIZE_ON_STARTUP_MODE)
-        this.projectUuid <- properties.getString(gdProjectStrings.PROJECT_UUID)
+        this.projectUuid <- (if properties.has(gdProjectStrings.PROJECT_UUID) then properties.getString(gdProjectStrings.PROJECT_UUID) else StringUtil.getInstance().EMPTY_STRING)
         let mutable resourceJSONObject : JSONObject = gameAsConfiguration.getJSONObject(gdProjectStrings.RESOURCES)
         this.resourcesManager <- (new GDResourcesManager(resourceJSONObject))
         let mutable objectFactory : GDObjectFactory = GDObjectFactory.getInstance()

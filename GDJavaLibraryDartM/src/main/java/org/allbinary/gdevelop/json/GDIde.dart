@@ -60,7 +60,7 @@ class GDIde {
     }
     
 
-    void load(dynamic gameAsConfiguration) {
+    void load(JSONObject gameAsConfiguration) {
         final GDProjectStrings gdProjectStrings = GDProjectStrings.getInstance();
         final JSONObject versionJSONObject = gameAsConfiguration.getJSONObject(gdProjectStrings.GD_VERSION);
         this.major = versionJSONObject.getInt(gdProjectStrings.MAJOR);
@@ -75,7 +75,7 @@ class GDIde {
         this.latestCompilationDirectory = propertiesJSONObject.getString(gdProjectStrings.LATEST_COMPILATION_DIRECTORY);
         this.platformSpecificAssets = propertiesJSONObject.getJSONObject(gdProjectStrings.PLATFORM_SPECIFIC_ASSETS);
         this.loadingScreen = propertiesJSONObject.getJSONObject(gdProjectStrings.LOADING_SCREEN);
-        this.extensionProperties = propertiesJSONObject.getJSONArray(gdProjectStrings.EXTENSION_PROPERTIES);
+        this.extensionProperties = (propertiesJSONObject.has(gdProjectStrings.EXTENSION_PROPERTIES) ? propertiesJSONObject.getJSONArray(gdProjectStrings.EXTENSION_PROPERTIES) : JSONArray.NULL_JSONARRAY);
         this.currentPlatformName = propertiesJSONObject.getString(gdProjectStrings.CURRENT_PLATFORM);
         this.platforms = propertiesJSONObject.getJSONArray(gdProjectStrings.PLATFORMS);
         this.objectsGroups = gameAsConfiguration.getJSONArray(gdProjectStrings.OBJECT_GROUPS);

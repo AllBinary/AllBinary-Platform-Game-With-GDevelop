@@ -22,6 +22,9 @@ public class GDNode {
 
     protected Runnable currentRunnable = NullRunnable.getInstance();
 
+    // The next Else observes this result before evaluating its own conditions.
+    public boolean matchedForElse;
+
     private final int name;
 
     public GDNode(final int name) {

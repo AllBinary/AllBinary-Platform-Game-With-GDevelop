@@ -36,10 +36,13 @@ typedef struct GDGameJ2MEEarlyResourceInitialization GDGameJ2MEEarlyResourceInit
 struct GDGameJ2MEEarlyResourceInitialization {
     ResourceInitialization base;
 };
+extern const JavaRefs GDGameJ2MEEarlyResourceInitialization_refs;
 
 
 GDGameJ2MEEarlyResourceInitialization* GDGameJ2MEEarlyResourceInitialization_new(void);
 void GDGameJ2MEEarlyResourceInitialization_init(GDGameJ2MEEarlyResourceInitialization* this);
+#define GDGameJ2MEEarlyResourceInitialization_new0 GDGameJ2MEEarlyResourceInitialization_new
+#define GDGameJ2MEEarlyResourceInitialization_init0 GDGameJ2MEEarlyResourceInitialization_init
 
 void GDGameJ2MEEarlyResourceInitialization_initMethod(GDGameJ2MEEarlyResourceInitialization* this);
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.

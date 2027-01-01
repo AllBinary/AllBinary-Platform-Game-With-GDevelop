@@ -14,7 +14,8 @@
 // package org.allbinary.game.layer
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -114,8 +115,7 @@ pub const SoftJoystickInterface = struct {
                 return Inheritance.call(implementation, "StickForceY", .{  });
             }
         };
-        const this = allocator.create(Self) catch unreachable;
-        this.* = .{ .pointer = object, .object = Inheritance.thisObject(object).?, .toStringFn = Methods.toString, .setIdFn = Methods.setId, .getIdFn = Methods.getId, .setPointFn = Methods.setPoint, .getPointFn = Methods.getPoint, .setStickForceXFn = Methods.setStickForceX, .setStickForceYFn = Methods.setStickForceY, .StickForceXFn = Methods.StickForceX, .StickForceYFn = Methods.StickForceY };
+        const this = JavaRc.interfaceBlock(Self, ImplementationType, Inheritance.thisObject(object).?, .{ .pointer = object, .object = Inheritance.thisObject(object).?, .toStringFn = Methods.toString, .setIdFn = Methods.setId, .getIdFn = Methods.getId, .setPointFn = Methods.setPoint, .getPointFn = Methods.getPoint, .setStickForceXFn = Methods.setStickForceX, .setStickForceYFn = Methods.setStickForceY, .StickForceXFn = Methods.StickForceX, .StickForceYFn = Methods.StickForceY });
         return this;
     }
 };

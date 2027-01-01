@@ -27,8 +27,8 @@ class PlayerInput : org_allbinary_game_input_PlayerGameInput.PlayerGameInput, or
     alias UpKeyEventListenerInterface = org_allbinary_game_input_event_UpKeyEventListenerInterface.UpKeyEventListenerInterface;
     alias BasicArrayList = org_allbinary_util_BasicArrayList.BasicArrayList;
     alias PlayerGameInput = org_allbinary_game_input_PlayerGameInput.PlayerGameInput;
-    private BasicArrayList keyEventList;
-    private BasicArrayList removalKeyEventList;
+    private BasicArrayList keyEventList; alias keyEventList_jfield = keyEventList;
+    private BasicArrayList removalKeyEventList; alias removalKeyEventList_jfield = removalKeyEventList;
     static if (__traits(hasMember, org_allbinary_game_input_PlayerGameInput.PlayerGameInput, "onDownKey") && __traits(getOverloads, org_allbinary_game_input_PlayerGameInput.PlayerGameInput, "onDownKey").length > 0) alias onDownKey = org_allbinary_game_input_PlayerGameInput.PlayerGameInput.onDownKey;
     static if (__traits(hasMember, org_allbinary_game_input_PlayerGameInput.PlayerGameInput, "onUpKeyEvent") && __traits(getOverloads, org_allbinary_game_input_PlayerGameInput.PlayerGameInput, "onUpKeyEvent").length > 0) alias onUpKeyEvent = org_allbinary_game_input_PlayerGameInput.PlayerGameInput.onUpKeyEvent;
     static if (__traits(hasMember, org_allbinary_game_input_PlayerGameInput.PlayerGameInput, "clear") && __traits(getOverloads, org_allbinary_game_input_PlayerGameInput.PlayerGameInput, "clear").length > 0) alias clear = org_allbinary_game_input_PlayerGameInput.PlayerGameInput.clear;

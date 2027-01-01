@@ -43,7 +43,7 @@ class PlayerInput extends PlayerGameInput implements DownKeyEventListenerInterfa
 
     @override
     void onDownKey(covariant int keyInteger) {
-        if ((keyInteger).toInt() > 0) {
+        if (keyInteger > 0) {
             this.addKey(keyInteger);
         } else {
         }
@@ -52,7 +52,7 @@ class PlayerInput extends PlayerGameInput implements DownKeyEventListenerInterfa
 
     @override
     void onUpKeyEvent(covariant int keyInteger) {
-        if ((keyInteger).toInt() > 0) {
+        if (keyInteger > 0) {
             this.addKeyForRemoval(keyInteger);
         } else {
         }
@@ -107,7 +107,7 @@ class PlayerInput extends PlayerGameInput implements DownKeyEventListenerInterfa
         for (int index = 0; index < size; index++) {
             dynamic anyType = removeList.objectArray[index]!;
             for (int index2 = list.size(); --index2 >= 0; ) {
-                if (list.objectArray[index2]! == anyType) {
+                if (jsame(list.objectArray[index2], anyType)) {
                     list.removeAt(index2);
                 }
             }

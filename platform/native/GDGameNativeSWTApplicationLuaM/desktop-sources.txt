@@ -1,4 +1,3 @@
-worklua/j2me/GDGameDesktopCompatibilityLuaM/src/main/java
 GDGamesP/platform/j2se/GDGameJ2SEWithSWTLuaM/src/main/java
 GDGamesP/platform/j2se/GDGameJ2SEJavaLibraryLuaM/src/main/java
 GDGamesP/platform/j2se/GDGamePCClientInfoJavaLibraryLuaM/src/main/java
@@ -268,3 +267,7 @@ workinglua/j2me/media/graphics/layer/AllBinaryTiledLayerJavaLibraryLuaM/src/main
 workinglua/j2me/media/graphics/GraphicsBasicImageJavaLibraryLuaM/src/main/java
 worklua/j2me/media/graphics/animation/sprite/AllBinaryQuarterSpriteAnimationJavaLibraryLuaM/src/main/java
 workinglua/j2me/input/platform/pc/GameInputSwtJavaLibraryLuaM/src/main/java
+working_thirdpartylua/physics/jbox2d/jbox2d-libraryLua/src/main/java
+worklua/j2me/media/graphics/effects/snow/SnowJavaLibraryLuaM/src/main/java
+workinglua/j2me/media/graphics/ImageCacheJ2MEJavaLibraryLuaM/src/main/java
+workinglua/j2me/ProgressJ2MEJavaLibraryLuaM/src/main/java

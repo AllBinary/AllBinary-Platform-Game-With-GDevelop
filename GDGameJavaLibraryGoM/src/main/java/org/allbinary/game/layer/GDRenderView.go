@@ -36,6 +36,7 @@ type GDRenderView struct {
     Width int
     Height int
     Excluded string
+    ProjectPart string
 }
 
 var GDRenderView_EMPTY *GDRenderView 
@@ -47,6 +48,7 @@ func (this *GDRenderView) initFields() {
     
     
     this.Excluded = ""
+    this.ProjectPart = ""
 }
 
 func NewGDRenderView() *GDRenderView {
@@ -58,6 +60,13 @@ GDRenderView_EnsureInitialized()
     
     this.initFields()
     return this
+}
+
+
+func (this *GDRenderView) ShowProject(part string, width int, height int) {
+        this.Width = width
+        this.Height = height
+        this.ProjectPart = part
 }
 
 
@@ -77,6 +86,12 @@ layers = JavaDesktopDynamic(layers)
 func (this *GDRenderView) Paint(graphics IGraphics, x int, y int, width int, height int) bool {
 graphics = JavaDesktopDynamic(graphics)
 
+        if len(this.ProjectPart) > 0 {
+            var color int = graphics.GetColor(); _ = color
+            GDProjectEditor_GetInstance().PaintPart(graphics, this.ProjectPart, x, y, this.Width, this.Height)
+            graphics.SetColor(color)
+            return true
+        }
         if this.Width <= 0 || this.Height <= 0 || width <= 0 || height <= 0 {
             return false
         }

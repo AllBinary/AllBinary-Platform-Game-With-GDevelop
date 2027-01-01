@@ -24,6 +24,7 @@
 (defn- StringMaker/jnew_0 [& args] (JR/call jfile "../../../../../org/allbinary/logic/string/StringMaker" "jnew_0" args))
 (defn- SmallIntegerSingletonFactory/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory" "jm_getInstance" args))
 (defn- StringUtil/jm_getInstance [& args] (JR/call jfile "../../../../../org/allbinary/logic/string/StringUtil" "jm_getInstance" args))
+(import ../../../../../java/lang/Integer :as Integer)
 (import ./BasicPersitance :as BasicPersitance)
 (defn- NullRecordFilter/jstatic_NULL_RECORD_FILTER [& args] (JR/call jfile "./NullRecordFilter" "jstatic_NULL_RECORD_FILTER" args))
 (defn- NullRecordComparator/jstatic_NULL_RECORD_COMPARATOR [& args] (JR/call jfile "./NullRecordComparator" "jstatic_NULL_RECORD_COMPARATOR" args))
@@ -34,6 +35,8 @@
 (var jstatic_JSON_ nil)
 (var jsetstatic_JSON_ nil)
 (var jnew_1 nil)
+(var jm_getRecordId nil)
+(var jm_recordName nil)
 (var jm_loadAll_1 nil)
 (var jm_loadAll_2 nil)
 (var jm_save nil)
@@ -50,6 +53,16 @@
         (JR/initReceiver this BasicPersitance/jproto BasicPersitance/jnew_1 _recordId)
     (put this :f_tsUtil (TsUtil/jm_getInstance))
     this))
+    
+(set jm_getRecordId (fn jm_getRecordId [this _client]
+        (jm_recordName (JR/invokeFrom BasicPersitance/jproto this :jm_getRecordId _client))))
+    
+(set jm_recordName (fn jm_recordName [_fullName]
+        (if (<= (length _fullName) 32)
+            (do
+            (break _fullName)))
+        (var _suffix (Integer/jm_toHexString (JR/hashCode _fullName)))
+        (break (string (string (JR/str (JR/substring _fullName 0 (JR/i32 (- 31 (length _suffix))))) "_") (JR/str _suffix)))))
     
 (set jm_loadAll_1 (fn jm_loadAll_1 [this _abeClientInformation]
         (JR/invoke this :jm_loadAll _abeClientInformation 1)))
@@ -74,7 +87,7 @@
             (set _inputStream (DataInputStream/jnew_1 _byteArrayInputStream))
             (do
                 (var _index 0)
-                (while (< _index _size)
+                (while (< (let [jv _index] jv) _size)
                     (do
                 (set _value (JR/invoke _inputStream :jm_readUTF))
                 (JR/invoke (this :f_logUtil) :jm_putF _value this ((this :f_persistanceStrings) :f_LOAD_ALL))
@@ -90,8 +103,22 @@
         (var _outputStream (DataOutputStream/jnew_1 _byteArrayOutputStream))
         (JR/invoke _outputStream :jm_writeUTF _stringAsJSON)
         (var _savedGameBytes (JR/invoke _byteArrayOutputStream :jm_toByteArray))
-        (JR/invoke _recordStore :jm_addRecord _savedGameBytes 0 (length _savedGameBytes))
-        (JR/invoke _recordStore :jm_closeRecordStore)))
+        (defer (do
+            (JR/invoke _recordStore :jm_closeRecordStore))
+            (try
+            (do
+            (var _records (JR/invoke _recordStore :jm_enumerateRecords (NullRecordFilter/jstatic_NULL_RECORD_FILTER) (NullRecordComparator/jstatic_NULL_RECORD_COMPARATOR) false))
+            (defer (do
+                (JR/invoke _records :jm_destroy))
+                (try
+                (do
+                (if (JR/invoke _records :jm_hasNextElement)
+                    (do
+                    (JR/invoke _recordStore :jm_setRecord (JR/invoke _records :jm_nextRecordId) _savedGameBytes 0 (length _savedGameBytes)))
+                    (do
+                    (JR/invoke _recordStore :jm_addRecord _savedGameBytes 0 (length _savedGameBytes)))))
+                ([jerror jfiber] (propagate jerror jfiber)))))
+            ([jerror jfiber] (propagate jerror jfiber))))))
     
 (set jm_getJSONAsString (fn jm_getJSONAsString [this]
         (if (> (JR/invoke (this :f_valueList) :jm_size) 0)
@@ -99,6 +126,6 @@
             (break (JR/invoke (this :f_valueList) :jm_get 0))))
         (break ((StringUtil/jm_getInstance) :f_EMPTY_STRING))))
 
-(set jproto (table/setproto @{:java-type "JSONPersistance" :java-interfaces [] :jm_loadAll_1 jm_loadAll_1 :types_jm_loadAll_1 ["Any" "AbeClientInformationInterface" ]  :jm_loadAll_2 jm_loadAll_2 :types_jm_loadAll_2 ["Any" "AbeClientInformationInterface" "INT" ]  :jm_save jm_save :types_jm_save_2 ["Any" "AbeClientInformationInterface" "String" ]  :jm_save_2 jm_save :jm_getJSONAsString jm_getJSONAsString :jm_getJSONAsString_0 jm_getJSONAsString} BasicPersitance/jproto))
+(set jproto (table/setproto @{:java-type "JSONPersistance" :java-interfaces [] :jm_getRecordId jm_getRecordId :types_jm_getRecordId_1 ["Any" "AbeClientInformationInterface" ]  :jm_getRecordId_1 jm_getRecordId :jm_loadAll_1 jm_loadAll_1 :types_jm_loadAll_1 ["Any" "AbeClientInformationInterface" ]  :jm_loadAll_2 jm_loadAll_2 :types_jm_loadAll_2 ["Any" "AbeClientInformationInterface" "INT" ]  :jm_save jm_save :types_jm_save_2 ["Any" "AbeClientInformationInterface" "String" ]  :jm_save_2 jm_save :jm_getJSONAsString jm_getJSONAsString :jm_getJSONAsString_0 jm_getJSONAsString} BasicPersitance/jproto))
 
 

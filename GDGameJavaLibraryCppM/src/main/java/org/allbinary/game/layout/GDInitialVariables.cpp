@@ -56,12 +56,21 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-GDInitialVariables::GDInitialVariables() {
+GDInitialVariables::GDInitialVariables() : GDInitialVariables(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
-        auto GDInitialVariables::instance_owner() -> GDInitialVariables* { static std::unique_ptr<GDInitialVariables> value(new GDInitialVariables()); return value.get(); }
-GDInitialVariables* GDInitialVariables::instance = nullptr;
+        
+auto GDInitialVariables::javaConstruct() -> void {
+        }
+        
+GDInitialVariables::GDInitialVariables(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
 
-    auto GDInitialVariables::getInstance() -> GDInitialVariables* { return instance_owner(); }
+        auto GDInitialVariables::instance_owner() -> JavaVar<GDInitialVariables*>& { static JavaOnce<JavaVar<GDInitialVariables*>> value; return value.get([](JavaVar<GDInitialVariables*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDInitialVariables>().get())); }); }
+/*final*/JavaFin<GDInitialVariables*> GDInitialVariables::instance = std::move(GDInitialVariables::instance_owner());
+
+    auto GDInitialVariables::getInstance() -> GDInitialVariables* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 
 
     auto GDInitialVariables::reset() -> void{

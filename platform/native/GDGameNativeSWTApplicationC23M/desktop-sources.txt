@@ -269,3 +269,4 @@ working_thirdpartycpp/graphics/map/dungeon/DungeonGeneratorJavaLibraryC23M/src/m
 working_thirdpartycpp/graphics/map/TileMapGeneratorJavaLibraryC23M/src/main/java
 AllBinary-Platform-Integrationcpp/communication/XmlRpc/XmlRpcJavaLibraryC23M/src/main/java/org/apache/xmlrpc/Base64.c
 AllBinary-Platform-Integrationcpp/data/json/j2me-jsonC23/src
+working_thirdpartycpp/physics/jbox2d/jbox2d-libraryC23/src/main/java

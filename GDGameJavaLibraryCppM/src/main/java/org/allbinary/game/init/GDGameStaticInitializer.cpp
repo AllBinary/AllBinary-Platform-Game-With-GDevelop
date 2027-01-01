@@ -66,10 +66,19 @@
 #endif
 
 
-GDGameStaticInitializer::GDGameStaticInitializer(std::vector<ResourceInitialization*> resourceInitializationArray, int32_t portion) : CommonGameInitialization(resourceInitializationArray, portion){
+GDGameStaticInitializer::GDGameStaticInitializer(JavaBlank javaBlank) : CommonGameInitialization(javaBlank) {
+            (void) javaBlank;
+        }
 
-                        //super/this constructor call is in the constructor initializer list.
-                        
+        
+GDGameStaticInitializer::GDGameStaticInitializer(JavaArray<ResourceInitialization*> resourceInitializationArray, int32_t portion) : GDGameStaticInitializer(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct(resourceInitializationArray, portion));
+        }
+        
+auto GDGameStaticInitializer::javaConstruct(JavaArray<ResourceInitialization*> resourceInitializationArray, int32_t portion) -> void
+            {
+        (JavaTemps(), JavaSuper<CommonGameInitialization>{this, resourceInitializationArray, portion});
+
 
                             //For kotlin this is before the body of the constructor.
                     

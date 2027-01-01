@@ -43,7 +43,7 @@ class GDTwodBehavior {
     }
     
 
-    void reset(GDGameLayer gameLayer, GDObject gdObject) {
+    void reset(dynamic gameLayer, dynamic gdObject) {
         this.rotationRemainder = 0.0;
         this.animationBehavior.set(gameLayer, gdObject);
     }
@@ -51,21 +51,21 @@ class GDTwodBehavior {
 
     void updateRotation(GDGameLayer gameLayer, int timeDelta) {
         final GDObject gdObject = gameLayer.gdObject;
-        final double newPortion = (gdObject.rotationP * (timeDelta).toDouble() / 1000.0);
-        this.rotationRemainder = this.rotationRemainder + newPortion;
-        final int angleAdjustment = JMath.toInt32(this.rotationRemainder).toSigned(16);
+        final double newPortion = (jfloat(jfloat(gdObject.rotationP * jfloat((timeDelta).toDouble())) / 1000.0));
+        this.rotationRemainder = jfloat(this.rotationRemainder + newPortion);
+        final int angleAdjustment = jshort(JMath.toInt32(this.rotationRemainder));
         if (angleAdjustment != 0) {
-            int adjustedAngle2 = ((gdObject.angleP as int) + angleAdjustment).toInt();
+            int adjustedAngle2 = gdObject.angleP + angleAdjustment;
             while (adjustedAngle2 > 359) {
-                adjustedAngle2 -= (360) as int;
+                adjustedAngle2 = jint(adjustedAngle2 - 360);
             }
             while (adjustedAngle2 < 0) {
-                adjustedAngle2 += (360) as int;
+                adjustedAngle2 = jint(adjustedAngle2 + 360);
             }
-            gdObject.setAngle((adjustedAngle2).toSigned(16));
-            gdObject.angleP = (adjustedAngle2).toSigned(16);
+            gdObject.setAngle(jshort(adjustedAngle2));
+            gdObject.angleP = jshort(adjustedAngle2);
             this.getAnimationBehavior().setRotation(gameLayer, angleAdjustment);
-            this.rotationRemainder -= (angleAdjustment).toDouble();
+            this.rotationRemainder = jfloat(this.rotationRemainder - (angleAdjustment).toDouble());
         } else {
         }
     }

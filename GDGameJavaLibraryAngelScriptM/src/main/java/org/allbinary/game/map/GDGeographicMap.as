@@ -94,7 +94,7 @@ class GDGeographicMap : RaceTrackGeographicMap
             @animation = tile.getAnimation();
             @this.animationArray_GDGeographicMap[index] = animation;
             this.animationTileIndexArray_GDGeographicMap[index] = animationTileIndex;
-            allBinaryJ2METiledLayer.updateCells((cast<TileLayer>(this.map_GDGeographicMap.getLayer(0))).getMapArray(), (cast<Frame>(animation.getFrame().get(0))).getTileid(), animationTileIndex);
+            auto jo1 = (cast<TileLayer>(this.map_GDGeographicMap.getLayer(0))).getMapArray(); allBinaryJ2METiledLayer.updateCells(jo1, (cast<Frame>(animation.getFrame().get(0))).getTileid(), animationTileIndex);
         }
     }
     
@@ -114,7 +114,7 @@ class GDGeographicMap : RaceTrackGeographicMap
         for (int index = 0; index < size; index++) {
             @animation = cast<TiledAnimation>(this.animationArray_GDGeographicMap[index]);
             @frame = cast<Frame>(animation.getFrame().get(this.currentFrameArray_GDGeographicMap[index]));
-            if (startTime - this.startTimeFrameArray_GDGeographicMap[index] > frame.getDuration()) {
+            if (startTime - this.startTimeFrameArray_GDGeographicMap[index] > int64(frame.getDuration())) {
                 this.startTimeFrameArray_GDGeographicMap[index] = startTime;
                 tiledLayer.setAnimatedTile(this.animationTileIndexArray_GDGeographicMap[index], frame.getTileid());
                 if (this.currentFrameArray_GDGeographicMap[index] + 1 < animation.getFrame().size()) {

@@ -32,6 +32,7 @@ typedef struct Animation Animation;
 typedef struct AnimationInterfaceFactoryInterface AnimationInterfaceFactoryInterface;
 typedef struct IndexedAnimation IndexedAnimation;
 typedef struct SimultaneousCompoundIndexedAnimation SimultaneousCompoundIndexedAnimation;
+typedef struct GDConfig GDConfig;
 typedef struct GDObject GDObject;
 typedef struct GPoint GPoint;
 typedef struct PointFactory PointFactory;
@@ -49,10 +50,13 @@ struct GDSoftJoystickAnimationBehavior {
     int32_t initialX;
     int32_t initialY;
 };
+extern const JavaRefs GDSoftJoystickAnimationBehavior_refs;
 
 
 GDSoftJoystickAnimationBehavior* GDSoftJoystickAnimationBehavior_new(void);
 void GDSoftJoystickAnimationBehavior_init(GDSoftJoystickAnimationBehavior* this);
+#define GDSoftJoystickAnimationBehavior_new0 GDSoftJoystickAnimationBehavior_new
+#define GDSoftJoystickAnimationBehavior_init0 GDSoftJoystickAnimationBehavior_init
 
 IndexedAnimation** GDSoftJoystickAnimationBehavior_initMethod(GDSoftJoystickAnimationBehavior* this, GDObject* gdObject, AnimationInterfaceFactoryInterface** animationInterfaceFactoryInterfaceArray);
 
@@ -62,6 +66,12 @@ void GDSoftJoystickAnimationBehavior_set(GDSoftJoystickAnimationBehavior* this, 
 #endif
 #ifndef GDSoftJoystickAnimationBehavior_setAnimationArray
 #define GDSoftJoystickAnimationBehavior_setAnimationArray GDAnimationBehaviorBase_setAnimationArray
+#endif
+#ifndef GDSoftJoystickAnimationBehavior_hasFocus
+#define GDSoftJoystickAnimationBehavior_hasFocus GDAnimationBehaviorBase_hasFocus
+#endif
+#ifndef GDSoftJoystickAnimationBehavior_setFocus
+#define GDSoftJoystickAnimationBehavior_setFocus GDAnimationBehaviorBase_setFocus
 #endif
 #ifndef GDSoftJoystickAnimationBehavior_add
 #define GDSoftJoystickAnimationBehavior_add GDAnimationBehaviorBase_add

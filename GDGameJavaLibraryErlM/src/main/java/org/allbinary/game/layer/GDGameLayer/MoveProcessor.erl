@@ -14,19 +14,37 @@
 % package org.allbinary.game.layer.GDGameLayer
 % import javax.microedition.khronos.opengles.GL
 % import javax.microedition.lcdui.Graphics
+% import org.allbinary.AndroidUtil
+% import org.allbinary.game.canvas.GDPathMotion
+% import org.allbinary.game.canvas.GDTitleMenu
+% import org.allbinary.game.canvas.GDUpgradePicker
+% import org.allbinary.game.canvas.GDGamepadTester
+% import org.allbinary.game.canvas.GDWeaponHud
+% import org.allbinary.game.canvas.GDCharacterSelector
+% import org.allbinary.game.canvas.GDQuestUI
+% import org.allbinary.game.canvas.GDGameOverDialog
+% import org.allbinary.game.canvas.GDDialogueBox
+% import org.allbinary.game.canvas.GDFlashTransition
+% import org.allbinary.game.canvas.GDRecolorizer
+% import org.allbinary.game.canvas.GDSettingsDialog
+% import org.allbinary.game.canvas.GDShopDialog
 % import javax.microedition.lcdui.NullGraphics
 % import org.allbinary.animation.Animation
 % import org.allbinary.animation.AnimationInterfaceFactoryInterface
 % import org.allbinary.animation.BasicAnimationInterfaceFactoryInterface
 % import org.allbinary.animation.IndexedAnimation
+% import org.allbinary.animation.IndexedAnimationBehavior
 % import org.allbinary.animation.NullIndexedAnimationFactory
+% import org.allbinary.animation.NullRotationAnimationFactory
 % import org.allbinary.animation.RotationAnimation
+% import org.allbinary.animation.text.CustomTextBoxIndexedAnimationFactory
 % import org.allbinary.animation.text.AnimationTextChangeListener
 % import org.allbinary.canvas.Processor
 % import org.allbinary.game.combat.CombatBaseBehavior
 % import org.allbinary.game.combat.damage.DamageableBaseBehavior
 % import org.allbinary.game.combat.destroy.GDDestroyableSimpleBehavior
 % import org.allbinary.game.layout.GDObject
+% import org.allbinary.game.layout.GDVideoTimeline
 % import org.allbinary.game.identification.GameGroup
 % import org.allbinary.game.multiplayer.layer.MultiPlayerGameLayer
 % import org.allbinary.game.multiplayer.layer.RemoteInfo
@@ -52,6 +70,7 @@
 -module('MoveProcessor').
 -allbinary_package('org.allbinary.game.layer.GDGameLayer').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_rc(1).
 -allbinary_super(['Processor']).
 
 '$handle_undefined_function'(Function, Arguments) ->
@@ -61,6 +80,8 @@ init_fields(This) ->
     allbinary_java:init_field(This, jouter, undefined),
     allbinary_java:init_field(This, 'gameLayer_pMoveProcessor', undefined),
     ok.
+
+'$fields'() -> [jouter, 'gameLayer_pMoveProcessor'].
 
 
 new(Jouter, GameLayer) ->
@@ -73,12 +94,12 @@ new(Jouter, GameLayer) ->
 '$init'(This, Jouter, GameLayer) ->
     'Processor':'$init'(This),
     init_fields(This),
-        erlang:put({This, jouter}, Jouter),
-        erlang:put({This, 'gameLayer_pMoveProcessor'}, GameLayer).
+        allbinary_java:rput({This, jouter}, Jouter),
+        allbinary_java:rput({This, 'gameLayer_pMoveProcessor'}, GameLayer).
 
 % throws Exception
 processt(This, TimeDelta) when is_integer(TimeDelta) ->
-        (fun(Target_N66773) -> (erlang:get({Target_N66773, '$class'})):move(Target_N66773) end)(erlang:get({This, 'gameLayer_pMoveProcessor'}));
+        (fun(Target_N67293) -> (erlang:get({Target_N67293, '$class'})):move(Target_N67293) end)(erlang:get({This, 'gameLayer_pMoveProcessor'}));
 processt(This, Argument1) ->
     'Processor':processt(This, Argument1).
 

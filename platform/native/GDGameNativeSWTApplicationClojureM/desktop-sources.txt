@@ -1,8 +1,6 @@
-workclojure/j2me/GDGameDesktopCompatibilityClojureM/src/main/java|GDGamesP/GDGameJavaLibraryM/src/main/java|org/allbinary/game/layer/GDGameLayer.clj
-workclojure/j2me/GDGameDesktopCompatibilityClojureM/src/main/java|AllBinary-Platform-Integration/embedded/j2me/microemulator/3.0.0/microemulator/microemu-javase-swt/src/main/java|org/microemu/app/ui/swt/SwtDeviceComponent.clj
-workclojure/j2me/GDGameDesktopCompatibilityClojureM/src/main/java|AllBinary-Platform-Integration/embedded/j2me/microemulator/3.0.0/microemulator/microemu-javase-swt/src/main/java|org/microemu/app/ui/swt/SwtDisplayComponent.clj
-workclojure/j2me/GDGameDesktopCompatibilityClojureM/src/main/java|AllBinary-Platform-Integration/embedded/j2me/microemulator/3.0.0/microemulator/microemu-javase-swt/src/main/java|org/microemu/device/swt/SwtDisplayGraphics.clj
-workclojure/j2me/GDGameDesktopCompatibilityClojureM/src/main/java|working/j2me/media/sound/MusicJ2MEJavaLibraryM/src/main/java
+workingclojure/j2me/media/sound/MusicJ2MEJavaLibraryClojureM/src/main/java|working/j2me/media/sound/MusicJ2MEJavaLibraryM/src/main/java
+workingclojure/j2me/media/graphics/animation/image/AllBinaryJ2SEImageAnimationRotationJavaLibraryClojureM/src/main/java|working/j2me/media/graphics/animation/image/AllBinaryJ2SEImageAnimationRotationJavaLibraryM/src/main/java
+AllBinary-Platform-Integrationclojure/embedded/j2me/microemulator/custom/GDFormJavaLibraryClojureM/src/main/java|AllBinary-Platform-Integration/embedded/j2me/microemulator/custom/GDFormJavaLibraryM/src/main/java
 GDGamesP/platform/j2se/GDGameJ2SEWithSWTClojureM/src/main/java|GDGamesP/platform/j2se/GDGameJ2SEWithSWTM/src/main/java
 GDGamesP/platform/j2se/GDGameJ2SEJavaLibraryClojureM/src/main/java|GDGamesP/platform/j2se/GDGameJ2SEJavaLibraryM/src/main/java
 GDGamesP/platform/j2se/GDGamePCClientInfoJavaLibraryClojureM/src/main/java|GDGamesP/platform/j2se/GDGamePCClientInfoJavaLibraryM/src/main/java
@@ -253,3 +251,6 @@ workingclojure/j2me/input/NoTouchButtonJavaLibraryClojureM/src/main/java|working
 workingclojure/allbinary_src/LogJ2MEJavaLibraryClojureM/src/main/java|working/allbinary_src/LogJ2MEJavaLibraryM/src/main/java
 workingclojure/j2me/logging/LoggingJ2MEExceptionClojureM/src/main/java|working/j2me/logging/LoggingJ2MEExceptionM/src/main/java
 workingclojure/j2me/FullScreenNoneJavaLibraryClojureM/src/main/java|working/j2me/FullScreenNoneJavaLibraryM/src/main/java
+working_thirdpartyclojure/physics/jbox2d/jbox2d-libraryClojure/src/main/java|working_thirdparty/physics/jbox2d/jbox2d-library/src/main/java
+AllBinary-Platform-Integrationclojure/data/json/j2me-jsonClojure/src|AllBinary-Platform-Integration/data/json/j2me-json/src
+AllBinary-Platform-Integrationclojure/embedded/j2me/microemulator/custom/MicroEmulatorCustomGameJavaLibraryClojureM/src/main/java|AllBinary-Platform-Integration/embedded/j2me/microemulator/custom/MicroEmulatorCustomGameJavaLibraryM/src/main/java|javax/microedition/lcdui/game/SimpleTiledLayer.clj

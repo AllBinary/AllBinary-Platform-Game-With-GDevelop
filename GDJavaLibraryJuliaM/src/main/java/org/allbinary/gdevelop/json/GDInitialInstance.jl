@@ -58,9 +58,9 @@ function initGDInitialInstance(this::GDInitialInstance, jsonObject::jOverloadTyp
         this.zOrder = AllBinary.getInt(jsonObject, gdProjectStrings.Z_ORDER)
         this.personalizedSize = AllBinary.getBoolean(jsonObject, gdProjectStrings.CUSTOM_SIZE)
         this.layer = AllBinary.getString(jsonObject, gdProjectStrings.LAYER)
-        this.width = AllBinary.getDouble(jsonObject, gdProjectStrings.WIDTH)
-        this.height = AllBinary.getDouble(jsonObject, gdProjectStrings.HEIGHT)
-        this.persistentUuid = AllBinary.getString(jsonObject, gdProjectStrings.PERSISTED_UUID)
+        this.width = (this.personalizedSize || AllBinary.has(jsonObject, gdProjectStrings.WIDTH) ? AllBinary.getDouble(jsonObject, gdProjectStrings.WIDTH) : (0 % Int32))
+        this.height = (this.personalizedSize || AllBinary.has(jsonObject, gdProjectStrings.HEIGHT) ? AllBinary.getDouble(jsonObject, gdProjectStrings.HEIGHT) : (0 % Int32))
+        this.persistentUuid = (AllBinary.has(jsonObject, gdProjectStrings.PERSISTED_UUID) ? AllBinary.getString(jsonObject, gdProjectStrings.PERSISTED_UUID) : "")
         local numberPropertiesJSONArray = AllBinary.getJSONArray(jsonObject, gdProjectStrings.NUMBER_PROPERTIES)
         local size::Int32 = AllBinary.length(numberPropertiesJSONArray)
         local nextJSONObject = nothing
@@ -69,14 +69,11 @@ function initGDInitialInstance(this::GDInitialInstance, jsonObject::jOverloadTyp
         let
             local index::Int32 = (0 % Int32)
             while index < size
-            try
             nextJSONObject = AllBinary.getJSONObject(numberPropertiesJSONArray, index)
             name = AllBinary.getString(nextJSONObject, gdProjectStrings.NAME)
             valueAsDouble = AllBinary.getDouble(nextJSONObject, gdProjectStrings.VALUE)
             AllBinary.put(this.numberPropertiesMap, name, valueAsDouble)
-            finally
                 index += Int32(1)
-            end
             end
         end
         local stringPropertiesJSONArray = AllBinary.getJSONArray(jsonObject, gdProjectStrings.STRING_PROPERTIES)
@@ -85,14 +82,11 @@ function initGDInitialInstance(this::GDInitialInstance, jsonObject::jOverloadTyp
         let
             index = (0 % Int32)
             while index < size
-            try
             nextJSONObject = AllBinary.getJSONObject(stringPropertiesJSONArray, index)
             name = AllBinary.getString(nextJSONObject, gdProjectStrings.NAME)
             value = AllBinary.getString(nextJSONObject, gdProjectStrings.VALUE)
             AllBinary.put(this.stringPropertiesMap, name, value)
-            finally
                 index += Int32(1)
-            end
             end
         end
         local variableJSONArray = AllBinary.getJSONArray(jsonObject, gdProjectStrings.INITIAL_VARIABLE)
@@ -100,11 +94,8 @@ function initGDInitialInstance(this::GDInitialInstance, jsonObject::jOverloadTyp
         let
             index = (0 % Int32)
             while index < size
-            try
             AllBinary.add(this.initialVariableList, AllBinary.newGDVariable(AllBinary.getJSONObject(variableJSONArray, index)))
-            finally
                 index += Int32(1)
-            end
             end
         end
         nothing

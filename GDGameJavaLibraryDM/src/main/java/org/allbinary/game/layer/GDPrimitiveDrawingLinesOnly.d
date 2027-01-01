@@ -39,12 +39,12 @@ class GDPrimitiveDrawingLinesOnly : org_allbinary_animation_Animation.Animation
     alias BasicArrayList = org_allbinary_util_BasicArrayList.BasicArrayList;
     alias BasicArrayListD = org_allbinary_util_BasicArrayListD.BasicArrayListD;
     alias LinePathAnimation = org_allbinary_game_layer_LinePathAnimation.LinePathAnimation;
-    LogUtil logUtil;
-    private PointFactory pointFactory;
-    private AllBinaryLayer NULL_ALLBINARY_LAYER;
-    private Animation colorAnimation;
-    private LinePathAnimation linePathAnimation;
-    private BasicArrayList pointList;
+    LogUtil logUtil; alias logUtil_jfield = logUtil;
+    private PointFactory pointFactory; alias pointFactory_jfield = pointFactory;
+    private AllBinaryLayer NULL_ALLBINARY_LAYER; alias NULL_ALLBINARY_LAYER_jfield = NULL_ALLBINARY_LAYER;
+    private Animation colorAnimation; alias colorAnimation_jfield = colorAnimation;
+    private LinePathAnimation linePathAnimation; alias linePathAnimation_jfield = linePathAnimation;
+    private BasicArrayList pointList; alias pointList_jfield = pointList;
 
 // Java field initializers and instance initializer blocks run after the super constructor
 private void jfields_GDPrimitiveDrawingLinesOnly()

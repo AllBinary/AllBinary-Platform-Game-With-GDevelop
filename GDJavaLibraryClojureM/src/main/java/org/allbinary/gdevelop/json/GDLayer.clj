@@ -50,7 +50,7 @@
             (vreset! l_isVisible false)))
         (JR/fset this :isVisible @l_isVisible)
         (vreset! l_isLightingLayer false)
-        (if (JR/invoke l_jsonObject :jm_has_1 (JR/fget @l_gdProjectStrings :VISIBILITY))
+        (if (JR/invoke l_jsonObject :jm_has_1 (JR/fget @l_gdProjectStrings :IS_LIGHTING_LAYER))
             (do
             (vreset! l_isLightingLayer (JR/invoke l_jsonObject :jm_getBoolean_1 (JR/fget @l_gdProjectStrings :IS_LIGHTING_LAYER))))
             (do

@@ -36,10 +36,13 @@ struct GDGameLayerStrings {
     const char* LENGTH;
     const char* MULTIPLE_TIMES;
 };
+extern const JavaRefs GDGameLayerStrings_refs;
 
 
 GDGameLayerStrings* GDGameLayerStrings_new(void);
 void GDGameLayerStrings_init(GDGameLayerStrings* this);
+#define GDGameLayerStrings_new0 GDGameLayerStrings_new
+#define GDGameLayerStrings_init0 GDGameLayerStrings_init
 
 GDGameLayerStrings* GDGameLayerStrings_getInstance(void);
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.

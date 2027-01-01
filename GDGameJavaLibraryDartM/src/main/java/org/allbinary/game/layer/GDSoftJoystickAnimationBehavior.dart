@@ -21,6 +21,7 @@ import 'package:allbinary/org/allbinary/animation/Animation.dart';
 import 'package:allbinary/org/allbinary/animation/AnimationInterfaceFactoryInterface.dart';
 import 'package:allbinary/org/allbinary/animation/IndexedAnimation.dart';
 import 'package:allbinary/org/allbinary/animation/compound/SimultaneousCompoundIndexedAnimation.dart';
+import 'package:allbinary/org/allbinary/game/layout/GDConfig.dart';
 import 'package:allbinary/org/allbinary/game/layout/GDObject.dart';
 import 'package:allbinary/org/allbinary/graphics/GPoint.dart';
 import 'package:allbinary/org/allbinary/graphics/PointFactory.dart';
@@ -49,8 +50,12 @@ class GDSoftJoystickAnimationBehavior extends GDAnimationBehaviorBase {
     @override
     List<IndexedAnimation?> init(dynamic gdObject, dynamic animationInterfaceFactoryInterfaceArray) {
         final List<IndexedAnimation?> indexedAnimationArray = super.init(gdObject, animationInterfaceFactoryInterfaceArray);
-        final SimultaneousCompoundIndexedAnimation simultaneousCompoundIndexedAnimation = (indexedAnimationArray[0]! as SimultaneousCompoundIndexedAnimation);
+        final SimultaneousCompoundIndexedAnimation simultaneousCompoundIndexedAnimation = ((indexedAnimationArray[0] as dynamic) as SimultaneousCompoundIndexedAnimation);
         final Animation animation = simultaneousCompoundIndexedAnimation.getAnimationInterfaceArray()[1]!;
+        if (GDConfig.getInstance().isFingerControls()) {
+            animation.setDx(gdObject.width >> 2);
+            animation.setDy(gdObject.height >> 2);
+        }
         this.initialX = animation.getDx();
         this.initialY = animation.getDy();
         return indexedAnimationArray;
@@ -59,16 +64,16 @@ class GDSoftJoystickAnimationBehavior extends GDAnimationBehaviorBase {
 
     @override
     void set(dynamic gameLayer, dynamic gdObject) {
-        final SimultaneousCompoundIndexedAnimation simultaneousCompoundIndexedAnimation = (gameLayer.getIndexedAnimationInterfaceArray()[0]! as SimultaneousCompoundIndexedAnimation);
+        final SimultaneousCompoundIndexedAnimation simultaneousCompoundIndexedAnimation = ((gameLayer.getIndexedAnimationInterfaceArray()[0] as dynamic) as SimultaneousCompoundIndexedAnimation);
         final Animation animation = simultaneousCompoundIndexedAnimation.getAnimationInterfaceArray()[1]!;
         final SoftJoystickInterface softJoystickInterface = ((gdObject as dynamic) as SoftJoystickInterface);
         final GPoint point = softJoystickInterface.getPoint();
-        if (point == PointFactory.getInstance().ZERO_ZERO) {
+        if (identical(point, PointFactory.getInstance().ZERO_ZERO)) {
             animation.setDx(this.initialX);
             animation.setDy(this.initialY);
         } else {
-            animation.setDx((point.getX() - gameLayer.getXP() - (gameLayer.getWidth() >> 2)).toInt());
-            animation.setDy((point.getY() - gameLayer.getYP() - (gameLayer.getHeight() >> 2)).toInt());
+            animation.setDx(jint(point.getX() - (gameLayer.getXP() as int) - ((gameLayer.getWidth() >> 2) as int)));
+            animation.setDy(jint(point.getY() - (gameLayer.getYP() as int) - ((gameLayer.getHeight() >> 2) as int)));
         }
     }
 }

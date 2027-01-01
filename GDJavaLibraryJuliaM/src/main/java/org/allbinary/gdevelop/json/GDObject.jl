@@ -47,16 +47,13 @@ function initGDObject(this::GDObject, type_, jsonObject::jOverloadType(:JSONObje
         else
             this.tags = AllBinary.getInstance(StringUtil).EMPTY_STRING
         end
-        local variableJSONArray = AllBinary.getJSONArray(jsonObject, gdProjectStrings.VARIABLES)
+        local variableJSONArray = (AllBinary.has(jsonObject, gdProjectStrings.VARIABLES) ? AllBinary.getJSONArray(jsonObject, gdProjectStrings.VARIABLES) : AllBinary.newJSONArray())
         local size::Int32 = AllBinary.length(variableJSONArray)
         let
             local index::Int32 = (0 % Int32)
             while index < size
-            try
             AllBinary.add(this.variableList, AllBinary.newGDVariable(AllBinary.getJSONObject(variableJSONArray, index)))
-            finally
                 index += Int32(1)
-            end
             end
         end
         if AllBinary.has(jsonObject, gdProjectStrings.EFFECTS)
@@ -65,24 +62,18 @@ function initGDObject(this::GDObject, type_, jsonObject::jOverloadType(:JSONObje
             let
                 index = (0 % Int32)
                 while index < size
-                try
                 AllBinary.add(this.effectsList, AllBinary.newGDEffect(AllBinary.getJSONObject(effectsJSONArray, index)))
-                finally
                     index += Int32(1)
-                end
                 end
             end
         end
-        local behaviorsJSONArray = AllBinary.getJSONArray(jsonObject, gdProjectStrings.BEHAVIORS)
+        local behaviorsJSONArray = (AllBinary.has(jsonObject, gdProjectStrings.BEHAVIORS) ? AllBinary.getJSONArray(jsonObject, gdProjectStrings.BEHAVIORS) : AllBinary.newJSONArray())
         size = AllBinary.length(behaviorsJSONArray)
         let
             index = (0 % Int32)
             while index < size
-            try
             AllBinary.add(this.behaviorContentList, AllBinary.newGDBehavior(AllBinary.getJSONObject(behaviorsJSONArray, index)))
-            finally
                 index += Int32(1)
-            end
             end
         end
         nothing

@@ -23,8 +23,14 @@ require("java.lang.String")
 local java_lazy, java_real = JR.java_lazy, JR.java_real
 
 local Integer = JR.java_lazy("java.lang.Integer")
+local Boolean = JR.java_lazy("java.lang.Boolean")
+local Math = JR.java_lazy("java.lang.Math")
 local Exception = JR.java_lazy("java.lang.Exception")
+local WeakHashMap = java_lazy("java.util.WeakHashMap")
+local ConcurrentLinkedQueue = java_lazy("java.util.concurrent.ConcurrentLinkedQueue")
+local Canvas = java_lazy("javax.microedition.lcdui.Canvas")
 local Animation = java_lazy("org.allbinary.animation.Animation")
+local GDRGameInputProcessor = java_lazy("org.allbinary.game.input.GDRGameInputProcessor")
 local SpecialAnimation = java_lazy("org.allbinary.animation.special.SpecialAnimation")
 local GameInputStrings = java_lazy("org.allbinary.game.input.GameInputStrings")
 local PlayerGameInput = java_lazy("org.allbinary.game.input.PlayerGameInput")
@@ -37,6 +43,94 @@ local BasicArrayList = java_lazy("org.allbinary.util.BasicArrayList")
 local BasicArrayListD = java_lazy("org.allbinary.util.BasicArrayListD")
 local GDSceneGlobals = java_lazy("org.allbinary.game.canvas.GDSceneGlobals")
 local GDSpecialAnimation = java_lazy("org.allbinary.game.canvas.GDSpecialAnimation")
+local PhysicalKey
+
+local function java_new_array(default, size, ...)
+    local array = {n = size}
+    if select("#", ...) > 0 then
+        for index = 1, size do array[index] = java_new_array(default, ...) end
+    else
+        for index = 1, size do array[index] = default end
+    end
+    return array
+end
+
+-- JNI element code (I, J, S, B, F, D) of a primitive array for the overload type dispatch
+local function java_typed_array(code, array)
+    array.jt = code
+    return array
+end
+
+local function java_instanceof_interface(interface, wanted, depth)
+    interface = java_real(interface)
+    if interface == wanted then return true end
+    if type(interface) ~= "table" or depth > 32 then return false end
+    local interfaces = rawget(interface, "java_interfaces")
+    if interfaces ~= nil then
+        for _, each in pairs(interfaces()) do if java_instanceof_interface(each, wanted, depth + 1) then return true end end
+    end
+    return false
+end
+
+local function java_instanceof(object, class)
+    class = java_real(class)
+    local metatable = getmetatable(object)
+    while metatable do
+        if metatable == class then return true end
+        local interfaces = rawget(metatable, "java_interfaces")
+        if interfaces ~= nil then
+            for _, each in pairs(interfaces()) do if java_instanceof_interface(each, class, 0) then return true end end
+        end
+        local parent = getmetatable(metatable)
+        metatable = parent and java_real(parent.__index)
+    end
+    return false
+end
+
+-- Sub interfaces: the interface tables a class implements (java_interfaces) and the interfaces they extend
+local function java_is_interface(interface, name, depth)
+    interface = java_real(interface)
+    if type(interface) ~= "table" or depth > 32 then return false end
+    if rawget(interface, "className") == name then return true end
+    local interfaces = rawget(interface, "java_interfaces")
+    if interfaces ~= nil then
+        for _, each in pairs(interfaces()) do if java_is_interface(each, name, depth + 1) then return true end end
+    end
+    local parent = getmetatable(interface)
+    return parent ~= nil and parent.__index ~= interface and java_is_interface(parent.__index, name, depth + 1)
+end
+
+local function java_class_matches(class, name)
+    while type(class) == "table" do
+        class = java_real(class)
+        if rawget(class, "className") == name then return true end
+        local implements = rawget(class, "java_implements")
+        if implements ~= nil and string.find(implements, " " .. name .. " ", 1, true) then return true end
+        local interfaces = rawget(class, "java_interfaces")
+        if interfaces ~= nil then
+            for _, each in pairs(interfaces()) do if java_is_interface(each, name, 0) then return true end end
+        end
+        local parent = getmetatable(class)
+        if parent ~= nil then class = parent.__index
+        else
+            local index = rawget(class, "__index")
+            if index ~= class then class = index else class = nil end
+        end
+    end
+    return false
+end
+local java_type_matches = setmetatable({}, {__mode = "k"})
+local function java_is(object, name)
+    if type(object) ~= "table" then return false end
+    local class = getmetatable(object)
+    if type(class) ~= "table" then return false end
+    local matches = java_type_matches[class]
+    if matches and matches[name] then return true end
+    if not java_class_matches(class, name) then return false end
+    if not matches then matches = {}; java_type_matches[class] = matches end
+    matches[name] = true
+    return true
+end
 
 local function java_idiv(a, b)
     local q = a / b
@@ -68,10 +162,77 @@ end
 GDGameInputProcessor.__index = GDGameInputProcessor
 GDGameInputProcessor.className = "GDGameInputProcessor"
 GDGameInputProcessor.javaClassName = "org.allbinary.game.canvas.GDGameInputProcessor"
+-- Deliver physical keys to the active scene, one edge per game tick.
+    PhysicalKey = {}
+    PhysicalKey.__index = PhysicalKey
+    PhysicalKey.className = "PhysicalKey"
+    PhysicalKey.javaClassName = "org.allbinary.game.canvas.GDGameInputProcessor$PhysicalKey"
+    GDGameInputProcessor.PhysicalKey = PhysicalKey
+
+    function PhysicalKey:_init_fields()
+        if self.code_pPhysicalKey == nil then self.code_pPhysicalKey = 0 end
+        self.edges_pPhysicalKey = ConcurrentLinkedQueue.new()
+        if self.bound_pPhysicalKey == nil then self.bound_pPhysicalKey = false end
+        if self.held_pPhysicalKey == nil then self.held_pPhysicalKey = false end
+    end
+    
+
+    function PhysicalKey._jinit(self, code)
+        PhysicalKey._init_fields(self)
+            self.code_pPhysicalKey = code
+        return self
+    end
+
+    function PhysicalKey.new(...)
+        local self = setmetatable({}, PhysicalKey)
+        PhysicalKey._jinit(self, ...)
+        return self
+    end
+    
+
+    function PhysicalKey:enqueue(down)
+            if not (self.bound_pPhysicalKey) then
+                return false
+            end
+            self.edges_pPhysicalKey:offer(down)
+            return true
+    end
+    
+
+    -- throws Exception
+    function PhysicalKey:process(globals, manager, key)
+            local hasHandler = java_instanceof(globals.inputProcessorArray[self.code_pPhysicalKey + 1], GDRGameInputProcessor)
+            if not (hasHandler) and not (globals.instructions:pollsPhysicalKey(self.code_pPhysicalKey)) then
+                if self.bound_pPhysicalKey then
+                    self.bound_pPhysicalKey = false
+                    self.edges_pPhysicalKey:clear()
+                end
+                self.held_pPhysicalKey = false
+                return
+            end
+            self.bound_pPhysicalKey = true
+            local edge = self.edges_pPhysicalKey:poll()
+            if edge ~= nil then
+                self.held_pPhysicalKey = edge
+                globals.instructions:key(self.code_pPhysicalKey, self.held_pPhysicalKey)
+                if not (self.held_pPhysicalKey) and hasHandler then
+                    globals.inputProcessorArray[self.code_pPhysicalKey + 1]:processReleasedEvent(manager, key)
+                end
+            end
+            if self.held_pPhysicalKey and hasHandler then
+                globals.inputProcessorArray[self.code_pPhysicalKey + 1]:processEvent(manager, key)
+            end
+    end
+
 
 function GDGameInputProcessor:_init_fields()
     self.logUtil = LogUtil.getInstance()
     self.gameInputStrings_pGDGameInputProcessor = GameInputStrings.getInstance()
+    self.heldLetters_pGDGameInputProcessor = java_new_array(false, 26)
+    self.currentLetters_pGDGameInputProcessor = GDGameInputProcessor.NO_LETTERS
+    self.digitEvents_pGDGameInputProcessor = self:createDigitEvents()
+    self.physicalSpace_pGDGameInputProcessor = GameKeyEvent.createEvent(self, 0, GDGameInputProcessor.SPACE.code_pPhysicalKey)
+    self.physicalControl_pGDGameInputProcessor = GameKeyEvent.createEvent(self, 0, GDGameInputProcessor.CONTROL.code_pPhysicalKey)
     self.gameKeyEventList_pGDGameInputProcessor = BasicArrayListD.new()
     self.removalGameKeyEventList_pGDGameInputProcessor = BasicArrayListD.new()
     self.keyEventList_pGDGameInputProcessor = BasicArrayListD.new()
@@ -89,21 +250,156 @@ function GDGameInputProcessor.new()
 end
 
 
+function GDGameInputProcessor.enqueueBoundLetter(letter, down)
+        if letter < require("allbinary_java").char_code("A") or letter > require("allbinary_java").char_code("Z") or (JR.band(GDGameInputProcessor.boundLetters, (JR.lshift(1, (letter - require("allbinary_java").char_code("A")))))) == 0 then
+            return false
+        end
+        return GDGameInputProcessor.enqueueLetter(letter, down)
+end
+
+
+function GDGameInputProcessor.registerLetterInput(scene)
+        do -- synchronized (GDGameInputProcessor.LETTER_SCENES)
+            if not (GDGameInputProcessor.LETTER_SCENES:containsKey(scene)) then
+                GDGameInputProcessor.LETTER_SCENES:put(scene, ConcurrentLinkedQueue.new())
+            end
+        end
+end
+
+
+function GDGameInputProcessor.enqueueLetter(letter, down)
+        local events = GDGameInputProcessor.activeLetters
+        if rawequal(events, GDGameInputProcessor.NO_LETTERS) or letter < require("allbinary_java").char_code("A") or letter > require("allbinary_java").char_code("Z") then
+            return false
+        end
+        events:offer((function() if down then return letter else return (((-(letter)) + 2147483648) % 4294967296 - 2147483648) end end)())
+        return true
+end
+
+
+-- throws Exception
+function GDGameInputProcessor:processLetters(globals, manager)
+        local events = nil
+        local polled = globals.instructions:polledLetterMask()
+        do -- synchronized (GDGameInputProcessor.LETTER_SCENES)
+            if polled ~= 0 and not (GDGameInputProcessor.LETTER_SCENES:containsKey(globals)) then
+                GDGameInputProcessor.registerLetterInput(globals)
+            end
+            if not (GDGameInputProcessor.LETTER_SCENES:containsKey(globals)) then
+                do
+                    local key = require("allbinary_java").char_code("a")
+                    while key <= require("allbinary_java").char_code("z") and key < (globals.inputProcessorArray.n or #globals.inputProcessorArray) do
+                    if java_instanceof(globals.inputProcessorArray[key + 1], GDRGameInputProcessor) then
+                        GDGameInputProcessor.registerLetterInput(globals)
+                        break
+                    end
+                    key = (((key + (1)) + 2147483648) % 4294967296 - 2147483648)
+                    end
+                end
+            end
+            events = GDGameInputProcessor.LETTER_SCENES:getOrDefault(globals, GDGameInputProcessor.NO_LETTERS)
+        end
+        if not rawequal(self.currentLetters_pGDGameInputProcessor, events) then
+            for i = 0, (self.heldLetters_pGDGameInputProcessor.n or #self.heldLetters_pGDGameInputProcessor) - 1 do
+                self.heldLetters_pGDGameInputProcessor[i + 1] = false
+            end
+            self.currentLetters_pGDGameInputProcessor = events
+        end
+        GDGameInputProcessor.activeLetters = events
+        if rawequal(events, GDGameInputProcessor.NO_LETTERS) then
+            GDGameInputProcessor.boundLetters = 0
+            return
+        end
+        local edge = events:poll()
+        if edge ~= nil then
+            local letter = math.abs(edge)
+            globals.instructions:key(letter, edge > 0)
+            self.heldLetters_pGDGameInputProcessor[letter - require("allbinary_java").char_code("A") + 1] = edge > 0
+        end
+        local bindings = polled
+        for i = 0, (self.heldLetters_pGDGameInputProcessor.n or #self.heldLetters_pGDGameInputProcessor) - 1 do
+            local code = (((require("allbinary_java").char_code("a") + i) + 2147483648) % 4294967296 - 2147483648)
+            if code >= (globals.inputProcessorArray.n or #globals.inputProcessorArray) or not (java_instanceof(globals.inputProcessorArray[code + 1], GDRGameInputProcessor)) then
+                continue
+            end
+            bindings = JR.bor(bindings, (JR.lshift(1, i)))
+            local released = edge ~= nil and edge == (((-(require("allbinary_java").char_code("A") + i)) + 2147483648) % 4294967296 - 2147483648)
+            if not (self.heldLetters_pGDGameInputProcessor[i + 1]) and not (released) then
+                continue
+            end
+            local key = GameKeyEvent.createEvent(self, 0, code)
+            if released then
+                globals.inputProcessorArray[code + 1]:processReleasedEvent(manager, key)
+            else
+                globals.inputProcessorArray[code + 1]:processEvent(manager, key)
+            end
+        end
+        GDGameInputProcessor.boundLetters = bindings
+end
+
+
+function GDGameInputProcessor.createDigitKeys()
+        local keys = java_new_array(nil, 10)
+        keys[1] = GDGameInputProcessor.RETURN
+        for digit = 1, (keys.n or #keys) - 1 do
+            keys[digit + 1] = PhysicalKey.new((((Canvas.KEY_NUM0 + digit) + 2147483648) % 4294967296 - 2147483648))
+        end
+        return keys
+end
+
+
+function GDGameInputProcessor:createDigitEvents()
+        local events = java_new_array(nil, (GDGameInputProcessor.DIGITS.n or #GDGameInputProcessor.DIGITS))
+        for digit = 0, (events.n or #events) - 1 do
+            events[digit + 1] = GameKeyEvent.createEvent(self, 0, GDGameInputProcessor.DIGITS[digit + 1].code)
+        end
+        return events
+end
+
+
+function GDGameInputProcessor.enqueueDigit(digit, down)
+        return GDGameInputProcessor.DIGITS[digit + 1]:enqueue(down)
+end
+
+
+function GDGameInputProcessor.enqueueControl(down)
+        return GDGameInputProcessor.CONTROL:enqueue(down)
+end
+
+
+function GDGameInputProcessor.enqueueSpace(down)
+        return GDGameInputProcessor.SPACE:enqueue(down)
+end
+
+
+function GDGameInputProcessor.enqueueReturn(down)
+        return GDGameInputProcessor.RETURN:enqueue(down)
+end
+
+
 -- throws Exception
 function GDGameInputProcessor:process(allbinaryLayerManager, specialAnimation)
-        if specialAnimation == SpecialAnimation.getInstance() then
+        if rawequal(specialAnimation, SpecialAnimation.getInstance()) then
             return
         end
         local globals = (specialAnimation):getGlobals()
+        self:processLetters(globals, allbinaryLayerManager)
+        GDGameInputProcessor.SPACE:process(globals, allbinaryLayerManager, self.physicalSpace_pGDGameInputProcessor)
+        GDGameInputProcessor.CONTROL:process(globals, allbinaryLayerManager, self.physicalControl_pGDGameInputProcessor)
+        for digit = 0, (GDGameInputProcessor.DIGITS.n or #GDGameInputProcessor.DIGITS) - 1 do
+            GDGameInputProcessor.DIGITS[digit + 1]:process(globals, allbinaryLayerManager, self.digitEvents_pGDGameInputProcessor[digit + 1])
+        end
         local gameKeyEvent = nil
         local size = self.gameKeyEventList_pGDGameInputProcessor:size()
         for index = 0, size - 1 do
             gameKeyEvent = self.gameKeyEventList_pGDGameInputProcessor:get(index)
+            globals.instructions:key(gameKeyEvent:getKey(), true)
             globals.inputProcessorArray[gameKeyEvent:getKey() + 1]:processEvent(allbinaryLayerManager, gameKeyEvent)
         end
         local size2 = self.removalGameKeyEventList_pGDGameInputProcessor:size()
         for index = 0, size2 - 1 do
             gameKeyEvent = self.removalGameKeyEventList_pGDGameInputProcessor:get(index)
+            globals.instructions:key(gameKeyEvent:getKey(), false)
             globals.inputProcessorArray[gameKeyEvent:getKey() + 1]:processReleasedEvent(allbinaryLayerManager, gameKeyEvent)
         end
         local keyAsInteger = nil
@@ -131,11 +427,15 @@ function GDGameInputProcessor:processInput(allbinaryLayerManager)
             self.playerGameInput_pGDGameInputProcessor:update()
         end)
         if not try_ok then
-            local e = try_error
-            if JR.valueType(e) ~= "table" then e = require("java.lang.RuntimeException").new(tostring(e)) end
+            try_error = JR.throwable(try_error)
+            if JR.catches(try_error, "Exception") then
+                try_ok = true
+                local e = try_error
             local commonStrings = CommonStrings.getInstance()
             self.logUtil:putF(commonStrings.EXCEPTION, self, self.gameInputStrings_pGDGameInputProcessor.PROCESS_INPUT)
+            end
         end
+        if not try_ok then error(try_error, 0) end
 end
 
 
@@ -147,6 +447,15 @@ end
 function GDGameInputProcessor:getGameKeyEventList()
         return self.gameKeyEventList_pGDGameInputProcessor
 end
+
+GDGameInputProcessor.LETTER_SCENES = WeakHashMap.new()
+GDGameInputProcessor.NO_LETTERS = ConcurrentLinkedQueue.new()
+GDGameInputProcessor.activeLetters = GDGameInputProcessor.NO_LETTERS
+GDGameInputProcessor.boundLetters = 0
+GDGameInputProcessor.SPACE = PhysicalKey.new(32)
+GDGameInputProcessor.CONTROL = PhysicalKey.new(17)
+GDGameInputProcessor.RETURN = PhysicalKey.new(Canvas.KEY_NUM0)
+GDGameInputProcessor.DIGITS = GDGameInputProcessor.createDigitKeys()
 
 return GDGameInputProcessor
 

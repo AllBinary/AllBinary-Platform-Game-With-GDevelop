@@ -64,11 +64,16 @@ class ResourceInitialization;
         
 class J2MEGDGameStaticInitializer: public GDGameStaticInitializer {
 
-public: J2MEGDGameStaticInitializer(std::vector<ResourceInitialization*> resourceInitializationArray, int32_t portion);
+    public: using JavaTwoStep = void;
+    public: explicit J2MEGDGameStaticInitializer(JavaBlank javaBlank);
+        
+public: J2MEGDGameStaticInitializer(JavaArray<ResourceInitialization*> resourceInitializationArray, int32_t portion);
+public: void javaConstruct(JavaArray<ResourceInitialization*> resourceInitializationArray, int32_t portion);
+    public: //array parameters by reference: temporaries
 
                 //@Throws(Exception.constructor)
             
-    /*protected*/ public: void initFeatureResources();
+    /*protected*/ public: virtual void initFeatureResources();
 
 
 };

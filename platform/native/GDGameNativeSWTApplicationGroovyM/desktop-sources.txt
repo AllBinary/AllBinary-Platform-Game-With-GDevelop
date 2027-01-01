@@ -12,3 +12,4 @@ resource/GDGameOpenGLESImageAnimationInterfaceResourceFactoryJavaLibraryGroovyM/
 resource/GDGameResourceJavaLibraryGroovyM/src/main/java
 
 replace_these_stub_projects/GDFormJavaLibraryGroovyM/src/main/java
+../working_thirdpartygroovy/physics/jbox2d/jbox2d-libraryGroovy/src/main/java

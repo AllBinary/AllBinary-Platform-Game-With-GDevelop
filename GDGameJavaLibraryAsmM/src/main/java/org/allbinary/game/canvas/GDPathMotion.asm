@@ -146,9 +146,7 @@ f_GDPathMotion__clinit: ; jsig >I
 .L3:
     lea rax, [g_GDPathMotion__sv_GRID]
     push rax
-    push 0
-    call f_GDPathMotion_1__new_1 ; jsig I>I
-    add rsp, 8
+    call f_GDPathMotion_GridNavigation__new_0 ; jsig >I
     push rax
     call f_jr_sset ; jsig II>I
     add rsp, 16
@@ -165,9 +163,7 @@ f_GDPathMotion__clinit: ; jsig >I
 .L4:
     lea rax, [g_GDPathMotion__sv_factory]
     push rax
-    push 0
-    call f_GDPathMotion_2__new_1 ; jsig I>I
-    add rsp, 8
+    call f_GDPathMotion_GridNavigationFactory__new_0 ; jsig >I
     push rax
     call f_jr_sset ; jsig II>I
     add rsp, 16
@@ -6217,6 +6213,356 @@ f_NavigationFactory__clinit: ; jsig >I
     pop rbp
     ret
 
+; jclass GDPathMotion_GridNavigation extends Object implements Navigation
+; jouter GDPathMotion_GridNavigation GDPathMotion
+section .data
+g_GDPathMotion_GridNavigation__sinit: dq 0
+section .text
+f_GDPathMotion_GridNavigation__clinit: ; jsig >I
+    push rbp
+    mov rbp, rsp
+    sub rsp, 8
+    cmp qword [g_GDPathMotion_GridNavigation__sinit], 0
+    jne .L1
+    cmp qword [g_jexc], 0
+    je .L0
+.L1:
+    xor eax, eax
+    jmp .ret
+.L0:
+    mov qword [g_GDPathMotion_GridNavigation__sinit], 1
+    cmp qword [g_jexc], 0
+    je .L2
+    xor eax, eax
+    jmp .ret
+.L2:
+    call f_jr_enter ; jsig >I
+    mov [rbp-8], rax
+    call f_Object__clinit ; jsig >I
+    push qword [rbp-8]
+    call f_jr_st ; jsig I>I
+    add rsp, 8
+    test rax, rax
+    jz .L3
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L3:
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+    xor eax, eax
+.ret:
+    mov rsp, rbp
+    pop rbp
+    ret
+f_GDPathMotion_GridNavigation__initFields: ; jsig I>I
+    push rbp
+    mov rbp, rsp
+    sub rsp, 8
+    cmp qword [g_jexc], 0
+    je .L0
+    xor eax, eax
+    jmp .ret
+.L0:
+    call f_jr_enter ; jsig >I
+    mov [rbp-8], rax
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+    xor eax, eax
+.ret:
+    mov rsp, rbp
+    pop rbp
+    ret
+f_GDPathMotion_GridNavigation__init_0: ; jsig I>I
+    push rbp
+    mov rbp, rsp
+    sub rsp, 8
+    cmp qword [g_jexc], 0
+    je .L0
+    xor eax, eax
+    jmp .ret
+.L0:
+    call f_jr_enter ; jsig >I
+    mov [rbp-8], rax
+    push qword [rbp+16]
+    call f_Object__init_0 ; jsig I>I
+    add rsp, 8
+    push qword [rbp-8]
+    call f_jr_st ; jsig I>I
+    add rsp, 8
+    test rax, rax
+    jz .L1
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L1:
+    push qword [rbp+16]
+    call f_GDPathMotion_GridNavigation__initFields ; jsig I>I
+    add rsp, 8
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+    xor eax, eax
+.ret:
+    mov rsp, rbp
+    pop rbp
+    ret
+f_GDPathMotion_GridNavigation__new_0: ; jsig >I
+    push rbp
+    mov rbp, rsp
+    sub rsp, 16
+    call f_GDPathMotion_GridNavigation__clinit ; jsig >I
+    cmp qword [g_jexc], 0
+    je .L0
+    xor eax, eax
+    jmp .ret
+.L0:
+    call f_jr_enter ; jsig >I
+    mov [rbp-8], rax
+    push jcid_GDPathMotion_GridNavigation
+    push jsize_GDPathMotion_GridNavigation
+    call f_jnew ; jsig II>I
+    add rsp, 16
+    mov [rbp-16], rax
+    push qword [rbp-16]
+    call f_GDPathMotion_GridNavigation__init_0 ; jsig I>I
+    add rsp, 8
+    cmp qword [g_jexc], 0
+    je .L1
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L1:
+    push qword [rbp-8]
+    push qword [rbp-16]
+    call f_jr_fret ; jsig II>I
+    add rsp, 16
+    jmp .ret
+    xor eax, eax
+.ret:
+    mov rsp, rbp
+    pop rbp
+    ret
+f_GDPathMotion_GridNavigation__m_findPath_4__pDDDD: ; jsig IIIII>I
+    push rbp
+    mov rbp, rsp
+    sub rsp, 40
+    cmp qword [g_jexc], 0
+    je .L0
+    xor eax, eax
+    jmp .ret
+.L0:
+    call f_jr_enter ; jsig >I
+    mov [rbp-8], rax
+    mov rax, [rbp+40]
+    mov [rbp-16], rax
+    mov rax, [rbp+32]
+    mov [rbp-24], rax
+    mov rax, [rbp+24]
+    mov [rbp-32], rax
+    mov rax, [rbp+16]
+    mov [rbp-40], rax
+    push qword [rbp-8]
+    push 0
+    call f_jr_newArrayP ; jsig I>I
+    add rsp, 8
+    push rax
+    call f_jr_fret ; jsig II>I
+    add rsp, 16
+    jmp .ret
+    xor eax, eax
+.ret:
+    mov rsp, rbp
+    pop rbp
+    ret
+
+; jclass GDPathMotion_GridNavigationFactory extends Object implements NavigationFactory
+; jouter GDPathMotion_GridNavigationFactory GDPathMotion
+section .data
+g_GDPathMotion_GridNavigationFactory__sinit: dq 0
+section .text
+f_GDPathMotion_GridNavigationFactory__clinit: ; jsig >I
+    push rbp
+    mov rbp, rsp
+    sub rsp, 8
+    cmp qword [g_GDPathMotion_GridNavigationFactory__sinit], 0
+    jne .L1
+    cmp qword [g_jexc], 0
+    je .L0
+.L1:
+    xor eax, eax
+    jmp .ret
+.L0:
+    mov qword [g_GDPathMotion_GridNavigationFactory__sinit], 1
+    cmp qword [g_jexc], 0
+    je .L2
+    xor eax, eax
+    jmp .ret
+.L2:
+    call f_jr_enter ; jsig >I
+    mov [rbp-8], rax
+    call f_Object__clinit ; jsig >I
+    push qword [rbp-8]
+    call f_jr_st ; jsig I>I
+    add rsp, 8
+    test rax, rax
+    jz .L3
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L3:
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+    xor eax, eax
+.ret:
+    mov rsp, rbp
+    pop rbp
+    ret
+f_GDPathMotion_GridNavigationFactory__initFields: ; jsig I>I
+    push rbp
+    mov rbp, rsp
+    sub rsp, 8
+    cmp qword [g_jexc], 0
+    je .L0
+    xor eax, eax
+    jmp .ret
+.L0:
+    call f_jr_enter ; jsig >I
+    mov [rbp-8], rax
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+    xor eax, eax
+.ret:
+    mov rsp, rbp
+    pop rbp
+    ret
+f_GDPathMotion_GridNavigationFactory__init_0: ; jsig I>I
+    push rbp
+    mov rbp, rsp
+    sub rsp, 8
+    cmp qword [g_jexc], 0
+    je .L0
+    xor eax, eax
+    jmp .ret
+.L0:
+    call f_jr_enter ; jsig >I
+    mov [rbp-8], rax
+    push qword [rbp+16]
+    call f_Object__init_0 ; jsig I>I
+    add rsp, 8
+    push qword [rbp-8]
+    call f_jr_st ; jsig I>I
+    add rsp, 8
+    test rax, rax
+    jz .L1
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L1:
+    push qword [rbp+16]
+    call f_GDPathMotion_GridNavigationFactory__initFields ; jsig I>I
+    add rsp, 8
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+    xor eax, eax
+.ret:
+    mov rsp, rbp
+    pop rbp
+    ret
+f_GDPathMotion_GridNavigationFactory__new_0: ; jsig >I
+    push rbp
+    mov rbp, rsp
+    sub rsp, 16
+    call f_GDPathMotion_GridNavigationFactory__clinit ; jsig >I
+    cmp qword [g_jexc], 0
+    je .L0
+    xor eax, eax
+    jmp .ret
+.L0:
+    call f_jr_enter ; jsig >I
+    mov [rbp-8], rax
+    push jcid_GDPathMotion_GridNavigationFactory
+    push jsize_GDPathMotion_GridNavigationFactory
+    call f_jnew ; jsig II>I
+    add rsp, 16
+    mov [rbp-16], rax
+    push qword [rbp-16]
+    call f_GDPathMotion_GridNavigationFactory__init_0 ; jsig I>I
+    add rsp, 8
+    cmp qword [g_jexc], 0
+    je .L1
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L1:
+    push qword [rbp-8]
+    push qword [rbp-16]
+    call f_jr_fret ; jsig II>I
+    add rsp, 16
+    jmp .ret
+    xor eax, eax
+.ret:
+    mov rsp, rbp
+    pop rbp
+    ret
+f_GDPathMotion_GridNavigationFactory__m_bake_3__pSII: ; jsig IIII>I
+    push rbp
+    mov rbp, rsp
+    sub rsp, 32
+    cmp qword [g_jexc], 0
+    je .L0
+    xor eax, eax
+    jmp .ret
+.L0:
+    call f_jr_enter ; jsig >I
+    mov [rbp-8], rax
+    mov rax, [rbp+32]
+    mov [rbp-16], rax
+    mov rax, [rbp+24]
+    mov [rbp-24], rax
+    mov rax, [rbp+16]
+    mov [rbp-32], rax
+    push qword [rbp-8]
+    call f_GDPathMotion__sget_GRID ; jsig >I
+    push rax
+    call f_jr_fret ; jsig II>I
+    add rsp, 16
+    jmp .ret
+    xor eax, eax
+.ret:
+    mov rsp, rbp
+    pop rbp
+    ret
+
 ; jclass GDPathMotion_Obstacle extends Object
 ; jfield GDPathMotion_Obstacle objects cost
 ; jreflect GDPathMotion_Obstacle objects:16:BasicArrayList cost:16:double
@@ -6856,244 +7202,6 @@ f_GDPathMotion_Route__new_3: ; jsig III>I
 .L1:
     push qword [rbp-8]
     push qword [rbp-16]
-    call f_jr_fret ; jsig II>I
-    add rsp, 16
-    jmp .ret
-    xor eax, eax
-.ret:
-    mov rsp, rbp
-    pop rbp
-    ret
-
-; jclass GDPathMotion_1 extends Navigation
-; jfield GDPathMotion_1 jouter
-; jfref GDPathMotion_1 jouter:GDPathMotion
-; jouter GDPathMotion_1 GDPathMotion
-f_GDPathMotion_1__clinit: ; jsig >I
-    push rbp
-    mov rbp, rsp
-    xor eax, eax
-    jmp .ret
-    xor eax, eax
-.ret:
-    mov rsp, rbp
-    pop rbp
-    ret
-f_GDPathMotion_1__initFields: ; jsig I>I
-    push rbp
-    mov rbp, rsp
-    sub rsp, 8
-    cmp qword [g_jexc], 0
-    je .L0
-    xor eax, eax
-    jmp .ret
-.L0:
-    call f_jr_enter ; jsig >I
-    mov [rbp-8], rax
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-    xor eax, eax
-.ret:
-    mov rsp, rbp
-    pop rbp
-    ret
-f_GDPathMotion_1__new_1: ; jsig I>I
-    push rbp
-    mov rbp, rsp
-    sub rsp, 16
-    call f_Navigation__clinit ; jsig >I
-    cmp qword [g_jexc], 0
-    je .L0
-    xor eax, eax
-    jmp .ret
-.L0:
-    call f_jr_enter ; jsig >I
-    mov [rbp-8], rax
-    push jcid_GDPathMotion_1
-    push jsize_GDPathMotion_1
-    call f_jnew ; jsig II>I
-    add rsp, 16
-    mov [rbp-16], rax
-    push qword [rbp-16]
-    push qword [rbp+16]
-    call f_GDPathMotion_1__uset_jouter ; jsig II>I
-    add rsp, 16
-    push qword [rbp-16]
-    call f_Navigation__init_0 ; jsig I>I
-    add rsp, 8
-    cmp qword [g_jexc], 0
-    je .L1
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-.L1:
-    push qword [rbp-16]
-    call f_GDPathMotion_1__initFields ; jsig I>I
-    add rsp, 8
-    cmp qword [g_jexc], 0
-    je .L2
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-.L2:
-    push qword [rbp-8]
-    push qword [rbp-16]
-    call f_jr_fret ; jsig II>I
-    add rsp, 16
-    jmp .ret
-    xor eax, eax
-.ret:
-    mov rsp, rbp
-    pop rbp
-    ret
-f_GDPathMotion_1__m_findPath_4__pDDDD: ; jsig IIIII>I
-    push rbp
-    mov rbp, rsp
-    sub rsp, 40
-    cmp qword [g_jexc], 0
-    je .L0
-    xor eax, eax
-    jmp .ret
-.L0:
-    call f_jr_enter ; jsig >I
-    mov [rbp-8], rax
-    mov rax, [rbp+40]
-    mov [rbp-16], rax
-    mov rax, [rbp+32]
-    mov [rbp-24], rax
-    mov rax, [rbp+24]
-    mov [rbp-32], rax
-    mov rax, [rbp+16]
-    mov [rbp-40], rax
-    push qword [rbp-8]
-    push 0
-    call f_jr_newArrayP ; jsig I>I
-    add rsp, 8
-    push rax
-    call f_jr_fret ; jsig II>I
-    add rsp, 16
-    jmp .ret
-    xor eax, eax
-.ret:
-    mov rsp, rbp
-    pop rbp
-    ret
-
-; jclass GDPathMotion_2 extends NavigationFactory
-; jfield GDPathMotion_2 jouter
-; jfref GDPathMotion_2 jouter:GDPathMotion
-; jouter GDPathMotion_2 GDPathMotion
-f_GDPathMotion_2__clinit: ; jsig >I
-    push rbp
-    mov rbp, rsp
-    xor eax, eax
-    jmp .ret
-    xor eax, eax
-.ret:
-    mov rsp, rbp
-    pop rbp
-    ret
-f_GDPathMotion_2__initFields: ; jsig I>I
-    push rbp
-    mov rbp, rsp
-    sub rsp, 8
-    cmp qword [g_jexc], 0
-    je .L0
-    xor eax, eax
-    jmp .ret
-.L0:
-    call f_jr_enter ; jsig >I
-    mov [rbp-8], rax
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-    xor eax, eax
-.ret:
-    mov rsp, rbp
-    pop rbp
-    ret
-f_GDPathMotion_2__new_1: ; jsig I>I
-    push rbp
-    mov rbp, rsp
-    sub rsp, 16
-    call f_NavigationFactory__clinit ; jsig >I
-    cmp qword [g_jexc], 0
-    je .L0
-    xor eax, eax
-    jmp .ret
-.L0:
-    call f_jr_enter ; jsig >I
-    mov [rbp-8], rax
-    push jcid_GDPathMotion_2
-    push jsize_GDPathMotion_2
-    call f_jnew ; jsig II>I
-    add rsp, 16
-    mov [rbp-16], rax
-    push qword [rbp-16]
-    push qword [rbp+16]
-    call f_GDPathMotion_2__uset_jouter ; jsig II>I
-    add rsp, 16
-    push qword [rbp-16]
-    call f_NavigationFactory__init_0 ; jsig I>I
-    add rsp, 8
-    cmp qword [g_jexc], 0
-    je .L1
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-.L1:
-    push qword [rbp-16]
-    call f_GDPathMotion_2__initFields ; jsig I>I
-    add rsp, 8
-    cmp qword [g_jexc], 0
-    je .L2
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-.L2:
-    push qword [rbp-8]
-    push qword [rbp-16]
-    call f_jr_fret ; jsig II>I
-    add rsp, 16
-    jmp .ret
-    xor eax, eax
-.ret:
-    mov rsp, rbp
-    pop rbp
-    ret
-f_GDPathMotion_2__m_bake_3__pSII: ; jsig IIII>I
-    push rbp
-    mov rbp, rsp
-    sub rsp, 32
-    cmp qword [g_jexc], 0
-    je .L0
-    xor eax, eax
-    jmp .ret
-.L0:
-    call f_jr_enter ; jsig >I
-    mov [rbp-8], rax
-    mov rax, [rbp+32]
-    mov [rbp-16], rax
-    mov rax, [rbp+24]
-    mov [rbp-24], rax
-    mov rax, [rbp+16]
-    mov [rbp-32], rax
-    push qword [rbp-8]
-    call f_GDPathMotion__sget_GRID ; jsig >I
-    push rax
     call f_jr_fret ; jsig II>I
     add rsp, 16
     jmp .ret

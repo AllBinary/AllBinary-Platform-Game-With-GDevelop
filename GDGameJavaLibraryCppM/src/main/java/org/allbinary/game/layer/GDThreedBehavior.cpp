@@ -27,7 +27,6 @@
         
         #include "org/allbinary/game/layer/GDThreedBehavior.h"
         
-#include <org/allbinary/game/layer/GDThreedBehavior.h>
 
             #include <vector>
         
@@ -83,10 +82,19 @@
 #endif
 
 
-GDThreedBehavior::GDThreedBehavior(GDAnimationBehaviorBase* animationBehavior, std::vector<RotationAnimation*> rotationAnimationInterfaceArray) : GDTwodBehavior(animationBehavior){
+GDThreedBehavior::GDThreedBehavior(JavaBlank javaBlank) : GDTwodBehavior(javaBlank) {
+            (void) javaBlank;
+        }
 
-                        //super/this constructor call is in the constructor initializer list.
-                        
+        
+GDThreedBehavior::GDThreedBehavior(GDAnimationBehaviorBase* animationBehavior, JavaArray<RotationAnimation*> rotationAnimationInterfaceArray) : GDThreedBehavior(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct(animationBehavior, rotationAnimationInterfaceArray));
+        }
+        
+auto GDThreedBehavior::javaConstruct(GDAnimationBehaviorBase* animationBehavior, JavaArray<RotationAnimation*> rotationAnimationInterfaceArray) -> void
+            {
+        (JavaTemps(), JavaSuper<GDTwodBehavior>{this, animationBehavior});
+
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -98,7 +106,7 @@ this->rotationAnimationInterfaceArray= rotationAnimationInterfaceArray;
                 //@Throws(Exception.constructor)
             
     auto GDThreedBehavior::reset(GDGameLayer* gameLayer, GDObject* gdObject) -> void{
-GDTwodBehavior::reset(gameLayer, gdObject);
+(JavaTemps(), GDTwodBehavior::reset(gameLayer, javaRaw(gdObject)));
     
 this->rotationRemainderZ= 0;
     
@@ -106,26 +114,26 @@ this->rotationRemainderZ= 0;
 
 
     auto GDThreedBehavior::updateRotation(GDGameLayer* gameLayer, int64_t timeDelta) -> void{
-GDTwodBehavior::updateRotation(gameLayer, timeDelta);
+(JavaTemps(), GDTwodBehavior::updateRotation(gameLayer, timeDelta));
     
 
-    GDObject* gdObject = gameLayer->gdObject;;
+    JavaFin<GDObject*> gdObject = (JavaTemps(), javaFresh(javaHere(gameLayer)->gdObject));;
     
 
-    float newPortion = (gdObject->rotationZP *timeDelta /1000);;
+    float newPortion = (JavaTemps(), (javaHere(gdObject)->rotationZP *timeDelta /1000.0f));;
     
 this->rotationRemainderZ= this->rotationRemainderZ +newPortion;
     
 
-    int16_t angleAdjustment = static_cast<int16_t>(this->rotationRemainderZ);;
+    int16_t angleAdjustment = javaNumberCast<int16_t>(javaRaw(this->rotationRemainderZ));;
     
 
                         if(angleAdjustment != 0)
                         
                                     {
-                                    gdObject->angleP= static_cast<int16_t>((gdObject->angleP +angleAdjustment));
+                                    (JavaTemps(), javaHere(gdObject)->angleP= javaFresh(javaNumberCast<int16_t>(JavaTemps().keep((javaHere(gdObject)->angleP +angleAdjustment)))));
     
-this->setRotationZ(gdObject, angleAdjustment);
+(JavaTemps(), this->setRotationZ(javaRaw(gdObject), angleAdjustment));
     
 this->rotationRemainderZ -= angleAdjustment;
     
@@ -141,7 +149,7 @@ this->rotationRemainderZ -= angleAdjustment;
 
     auto GDThreedBehavior::setRotationZ(GDObject* gdObject, int16_t angleAdjustment) -> void{
 
-    RotationAnimation* rotationAnimation = this->rotationAnimationInterfaceArray[gdObject->animation];;
+    JavaFin<RotationAnimation*> rotationAnimation = (JavaTemps(), javaFresh(this->rotationAnimationInterfaceArray[javaHere(gdObject)->animation]));;
     
 
                         if(angleAdjustment > 0)
@@ -153,7 +161,7 @@ this->rotationRemainderZ -= angleAdjustment;
 
         while(value > 0)
         {
-rotationAnimation->nextRotationZ();
+(JavaTemps(), rotationAnimation->nextRotationZ());
     
 value--;
     
@@ -169,7 +177,7 @@ value--;
 
         while(value < 0)
         {
-rotationAnimation->previousRotationZ();
+(JavaTemps(), rotationAnimation->previousRotationZ());
     
 value++;
     

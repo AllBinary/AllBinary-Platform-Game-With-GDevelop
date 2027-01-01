@@ -19,8 +19,6 @@
         
         #include "org/allbinary/gdevelop/extensions/builtin/sprite/GDContent.h"
         
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <cstdint>
             #include <memory>
@@ -29,6 +27,8 @@
 
         
             #include "java/lang/Object.h"
+        
+            #include "java/lang/Double.h"
         
 #include <org/allbinary/gdevelop/json/GDProjectStrings.h>
 
@@ -62,37 +62,54 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-GDContent::GDContent(JSONObject* jsonObject) : directionList(new BasicArrayListD()){
+GDContent::GDContent(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
 
-    GDProjectStrings* projectStrings = GDProjectStrings::getInstance();;
+        
+GDContent::GDContent(JSONObject* jsonObject) : GDContent(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct(jsonObject));
+        }
+        
+auto GDContent::javaConstruct(JSONObject* jsonObject) -> void
+            {
+        (JavaTemps(), this->javaFields());
+
+    JavaFin<GDProjectStrings*> projectStrings = (JavaTemps(), javaFresh(GDProjectStrings::getInstance()));;
     
-this->tilemapJsonFile= jsonObject->getString(projectStrings->TILEMAP_JSON_FILE);
+(JavaTemps(), this->tilemapJsonFile= javaFresh(javaHere(jsonObject)->getString(JavaTemps().keep(projectStrings->TILEMAP_JSON_FILE))));
     
-this->tilesetJsonFile= jsonObject->getString(projectStrings->TILESET_JSON_FILE);
+(JavaTemps(), this->tilesetJsonFile= javaFresh(javaHere(jsonObject)->getString(JavaTemps().keep(projectStrings->TILESET_JSON_FILE))));
     
-this->tilemapAtlasImage= jsonObject->getString(projectStrings->TILEMAP_ATLAS_IMAGE);
+(JavaTemps(), this->tilemapAtlasImage= javaFresh(javaHere(jsonObject)->getString(JavaTemps().keep(projectStrings->TILEMAP_ATLAS_IMAGE))));
     
-this->displayMode= jsonObject->getString(projectStrings->DISPLAY_MODE);
+(JavaTemps(), this->displayMode= javaFresh(javaHere(jsonObject)->getString(JavaTemps().keep(projectStrings->DISPLAY_MODE))));
     
-this->layerIndex= jsonObject->getInt(projectStrings->LAYER_INDEX);
+(JavaTemps(), this->layerIndex= javaFresh(javaHere(jsonObject)->getInt(JavaTemps().keep(projectStrings->LAYER_INDEX))));
     
 
     int32_t levelIndex = 0;;
     
 
-                        if(jsonObject->has(projectStrings->LEVEL_INDEX))
+                        if((JavaTemps(), javaHere(jsonObject)->has(JavaTemps().keep(projectStrings->LEVEL_INDEX))))
                         
                                     {
-                                    jsonObject->getInt(projectStrings->LEVEL_INDEX);
+                                    (JavaTemps(), levelIndex= javaHere(jsonObject)->getInt(JavaTemps().keep(projectStrings->LEVEL_INDEX)));
     
 
                                     }
                                 
 this->levelIndex= levelIndex;
     
-this->animationSpeedScale= JavaBoxes::toObject(jsonObject->getNumber(projectStrings->ANIMATION_SPEED_SCALE));
+(JavaTemps(), this->animationSpeedScale= javaFresh(JavaBoxes::toObject(JavaTemps().keep(Double.valueOf(JavaTemps().keep(javaHere(jsonObject)->getDouble(JavaTemps().keep(projectStrings->ANIMATION_SPEED_SCALE))))))));
     
-this->animationFps= JavaBoxes::toObject(jsonObject->getNumber(projectStrings->ANIMATION_FPS));
+(JavaTemps(), this->animationFps= javaFresh(JavaBoxes::toObject(JavaTemps().keep(Double.valueOf(JavaTemps().keep(javaHere(jsonObject)->getDouble(JavaTemps().keep(projectStrings->ANIMATION_FPS))))))));
+    
+}
+
+
+    auto GDContent::javaFields() -> void{
+(JavaTemps(), this->directionList= javaFresh(JavaNew<BasicArrayListD>().get()));
     
 }
 

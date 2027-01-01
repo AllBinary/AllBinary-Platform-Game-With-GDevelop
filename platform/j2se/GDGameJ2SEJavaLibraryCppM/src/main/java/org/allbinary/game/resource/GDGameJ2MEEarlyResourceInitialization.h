@@ -62,10 +62,14 @@ class GDGameJ2MEEarlyResourceInitialization: public ResourceInitialization {
 
             
     public: GDGameJ2MEEarlyResourceInitialization();
+    public: void javaConstruct();
+        
+    public: using JavaTwoStep = void;
+    public: explicit GDGameJ2MEEarlyResourceInitialization(JavaBlank javaBlank);
         
                 //@Throws(Exception.constructor)
             
-    public: void init();
+    public: virtual void init();
 
 
 };

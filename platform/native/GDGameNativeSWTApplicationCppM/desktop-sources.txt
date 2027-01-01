@@ -10,3 +10,4 @@ GDGameWavSoundsJavaLibraryCppM/src/main/java
 resource/GDGameLazyJ2SEImageAnimationInterfaceResourceFactoryJavaLibraryCppM/src/main/java
 resource/GDGameOpenGLESImageAnimationInterfaceResourceFactoryJavaLibraryCppM/src/main/java
 resource/GDGameResourceJavaLibraryCppM/src/main/java
+working_thirdpartycpp/physics/jbox2d/jbox2d-libraryCpp/src/main/java

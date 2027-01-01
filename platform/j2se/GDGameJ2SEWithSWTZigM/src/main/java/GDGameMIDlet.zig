@@ -1,7 +1,8 @@
 // Generated Code Do Not Modify
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -41,7 +42,7 @@ pub const GDGameMIDlet = struct {
 
     fn initFields(this: *Self) void {
         this.DEVICE_ID = 0;
-        this.motionRecognizer = AllMotionRecognizer.create();
+        JavaRc.store(&this.motionRecognizer, (Inheritance.jx(AllMotionRecognizer.create()) orelse return));
         this.dragged = false;
     }
     
@@ -50,18 +51,19 @@ pub const GDGameMIDlet = struct {
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit();
         return this;
     }
 
     pub fn jinit(this: *Self) void {
         _ = &this;
-        Inheritance.construct(&this.base, "create1", .{ GDGameClientInformationInterfaceFactory.getFactoryInstance() });
-        this.initFields();
-        _ = Inheritance.callStatic(GDGameSoftwareInfo, "setTempClientInformation", .{ Inheritance.call(GDGameClientInformationInterfaceFactory.getFactoryInstance().?, "getInstance", .{  }) });
-        const motionGesturesHandler: ?*BasicMotionGesturesHandler = Inheritance.upcast(?*BasicMotionGesturesHandler, Inheritance.call(Inheritance.call(this.motionRecognizer.?, "getMotionGestureRecognizer", .{  }).?, "getMotionGesturesHandler", .{  }));
-        _ = Inheritance.call(motionGesturesHandler.?, "addListenerInterface", .{ Inheritance.callStatic(GameMotionGestureListener, "create1", .{ MotionGestureReceiveInterfaceFactory.getInstance() }) });
-        _ = Inheritance.call(motionGesturesHandler.?, "addListenerInterface", .{ GDGameMotionGestureListener.create() });
+        Inheritance.construct(&this.base, "create1", .{ (Inheritance.jx(GDGameClientInformationInterfaceFactory.getFactoryInstance()) orelse return) }); if (Inheritance.thrown()) return;
+        this.initFields(); if (Inheritance.thrown()) return;
+        _ = (Inheritance.jx(GDGameSoftwareInfo.setTempClientInformation((Inheritance.jx(Inheritance.call(((Inheritance.jx(GDGameClientInformationInterfaceFactory.getFactoryInstance()) orelse return) orelse { Inheritance.raiseNull(); return; }), "getInstance", .{  })) orelse return))) orelse return);
+        const motionGesturesHandler: ?*BasicMotionGesturesHandler = Inheritance.upcast(?*BasicMotionGesturesHandler, (Inheritance.jx(((Inheritance.jx(Inheritance.call((JavaRc.rd(this.motionRecognizer) orelse { Inheritance.raiseNull(); return; }), "getMotionGestureRecognizer", .{  })) orelse return) orelse { Inheritance.raiseNull(); return; }).getMotionGesturesHandler()) orelse return));
+        _ = (Inheritance.jx(jcall_N66590: { const jcall_N66590_jo = motionGesturesHandler; const jcall_N66590_ja = .{ (Inheritance.jx(GameMotionGestureListener.create1((Inheritance.jx(MotionGestureReceiveInterfaceFactory.getInstance()) orelse return))) orelse return) }; break :jcall_N66590 Inheritance.call((jcall_N66590_jo orelse { Inheritance.raiseNull(); return; }), "addListenerInterface", jcall_N66590_ja); }) orelse return);
+        _ = (Inheritance.jx(jcall_N66664: { const jcall_N66664_jo = motionGesturesHandler; const jcall_N66664_ja = .{ (Inheritance.jx(GDGameMotionGestureListener.create()) orelse return) }; break :jcall_N66664 Inheritance.call((jcall_N66664_jo orelse { Inheritance.raiseNull(); return; }), "addListenerInterface", jcall_N66664_ja); }) orelse return);
         _ = DefaultGameInitializationListener.create();
         Inheritance.bindOverrides(this);
     }
@@ -69,50 +71,61 @@ pub const GDGameMIDlet = struct {
 
     pub fn init(self: *Self) void {
         { // try
-            const logUtil: ?*LogUtil = Inheritance.upcast(?*LogUtil, LogUtil.getInstance());
-            _ = Inheritance.call(logUtil.?, "putF", .{ Inheritance.fieldPointer(Inheritance.fieldPointer(self, "commonStrings").*.?, "START").*, self, Inheritance.fieldPointer(Inheritance.fieldPointer(self, "commonStrings").*.?, "INIT").* });
-            _ = Inheritance.call(ResourceUtil.getInstance().?, "setClassLoader", .{ @import("java/lang/ClassLoader.zig").ClassLoader.of(@as(?*anyopaque, @ptrCast(@constCast(Object.of(self).?.class)))) });
-            const features: ?*Features = Inheritance.upcast(?*Features, Features.getInstance());
-            const gameFeatureFactory: ?*GameFeatureFactory = Inheritance.upcast(?*GameFeatureFactory, GameFeatureFactory.getInstance());
-            const inputFeatureFactory: ?*InputFeatureFactory = Inheritance.upcast(?*InputFeatureFactory, InputFeatureFactory.getInstance());
-            const graphicsFeatureFactory: ?*GraphicsFeatureFactory = Inheritance.upcast(?*GraphicsFeatureFactory, GraphicsFeatureFactory.getInstance());
-            const sensorFeatureFactory: ?*SensorFeatureFactory = Inheritance.upcast(?*SensorFeatureFactory, SensorFeatureFactory.getInstance());
-            _ = Inheritance.call(features.?, "removeDefault", .{ Inheritance.fieldPointer(sensorFeatureFactory.?, "ORIENTATION_SENSORS").* });
-            _ = Inheritance.call(features.?, "addDefault", .{ Inheritance.fieldPointer(sensorFeatureFactory.?, "NO_ORIENTATION").* });
-            _ = Inheritance.call(features.?, "addDefault", .{ Inheritance.fieldPointer(graphicsFeatureFactory.?, "IMAGE_GRAPHICS").* });
-            _ = Inheritance.call(features.?, "addDefault", .{ Inheritance.fieldPointer(graphicsFeatureFactory.?, "SPRITE_FULL_GRAPHICS").* });
-            _ = Inheritance.call(features.?, "addDefault", .{ Inheritance.fieldPointer(gameFeatureFactory.?, "HEALTH_BARS").* });
-            _ = Inheritance.call(features.?, "addDefault", .{ Inheritance.fieldPointer(gameFeatureFactory.?, "DAMAGE_FLOATERS").* });
-            _ = Inheritance.call(features.?, "addDefault", .{ Inheritance.fieldPointer(gameFeatureFactory.?, "DROPPED_ITEMS").* });
-            _ = Inheritance.call(features.?, "addDefault", .{ Inheritance.fieldPointer(gameFeatureFactory.?, "SOUND").* });
-            _ = Inheritance.call(features.?, "addDefault", .{ Inheritance.fieldPointer(inputFeatureFactory.?, "MULTI_KEY_PRESS").* });
-            _ = Inheritance.call(features.?, "addDefault", .{ Inheritance.fieldPointer(inputFeatureFactory.?, "REMOVE_DUPLICATE_KEY_PRESSES").* });
-            const gameConfigurationCentral: ?*GameConfigurationCentral = Inheritance.upcast(?*GameConfigurationCentral, GameConfigurationCentral.getInstance());
-            const smallIntegerSingletonFactory: ?*SmallIntegerSingletonFactory = Inheritance.upcast(?*SmallIntegerSingletonFactory, SmallIntegerSingletonFactory.getInstance());
-            _ = Inheritance.call(Inheritance.fieldPointer(gameConfigurationCentral.?, "VIBRATION").*.?, "setDefaultValue", .{ Inheritance.call(smallIntegerSingletonFactory.?, "getAt", .{ 0 }) });
-            _ = Inheritance.call(Inheritance.fieldPointer(gameConfigurationCentral.?, "VIBRATION").*.?, "setDefault", .{  });
-            _ = Inheritance.call(Inheritance.fieldPointer(gameConfigurationCentral.?, "SPEED_CHALLENGE_LEVEL").*.?, "setDefaultValue", .{ Inheritance.call(smallIntegerSingletonFactory.?, "getAt", .{ 4 }) });
-            _ = Inheritance.call(Inheritance.fieldPointer(gameConfigurationCentral.?, "SPEED_CHALLENGE_LEVEL").*.?, "setDefault", .{  });
-            _ = Inheritance.call(Inheritance.fieldPointer(gameConfigurationCentral.?, "SPEED").*.?, "setDefaultValue", .{ Inheritance.call(smallIntegerSingletonFactory.?, "getAt", .{ 9 }) });
-            _ = Inheritance.call(Inheritance.fieldPointer(gameConfigurationCentral.?, "SPEED").*.?, "setDefault", .{  });
-            _ = Inheritance.call(Inheritance.fieldPointer(gameConfigurationCentral.?, "PLAYER_INPUT_WAIT").*.?, "setDefaultValue", .{ Inheritance.call(smallIntegerSingletonFactory.?, "getAt", .{ 0 }) });
-            _ = Inheritance.call(Inheritance.fieldPointer(gameConfigurationCentral.?, "PLAYER_INPUT_WAIT").*.?, "setDefault", .{  });
-            _ = Inheritance.call(Inheritance.fieldPointer(gameConfigurationCentral.?, "SCALE").*.?, "setDefaultValue", .{ Inheritance.call(smallIntegerSingletonFactory.?, "getAt", .{ 3 }) });
-            _ = Inheritance.call(Inheritance.fieldPointer(gameConfigurationCentral.?, "SCALE").*.?, "setDefault", .{  });
+            jtry_3: {
+            const logUtil: ?*LogUtil = Inheritance.upcast(?*LogUtil, (Inheritance.jx(LogUtil.getInstance()) orelse break :jtry_3));
+            _ = (Inheritance.jx(Inheritance.call((logUtil orelse { Inheritance.raiseNull(); break :jtry_3; }), "putF", .{ JavaRc.rd(Inheritance.fieldPointer((self.base.base.base.base.base.base.commonStrings orelse { Inheritance.raiseNull(); break :jtry_3; }), "START").*), self, JavaRc.rd(Inheritance.fieldPointer((self.base.base.base.base.base.base.commonStrings orelse { Inheritance.raiseNull(); break :jtry_3; }), "INIT").*) })) orelse break :jtry_3);
+            _ = (Inheritance.jx(jcall_N66917: { const jcall_N66917_jo = (Inheritance.jx(ResourceUtil.getInstance()) orelse break :jtry_3); const jcall_N66917_ja = .{ (Inheritance.jx(@import("java/lang/ClassLoader.zig").ClassLoader.of((Inheritance.jx(@as(?*anyopaque, @ptrCast(@constCast(Object.of(self).?.class)))) orelse break :jtry_3))) orelse break :jtry_3) }; break :jcall_N66917 Inheritance.call((jcall_N66917_jo orelse { Inheritance.raiseNull(); break :jtry_3; }), "setClassLoader", jcall_N66917_ja); }) orelse break :jtry_3);
+            const features: ?*Features = Inheritance.upcast(?*Features, (Inheritance.jx(Features.getInstance()) orelse break :jtry_3));
+            const gameFeatureFactory: ?*GameFeatureFactory = Inheritance.upcast(?*GameFeatureFactory, (Inheritance.jx(GameFeatureFactory.getInstance()) orelse break :jtry_3));
+            const inputFeatureFactory: ?*InputFeatureFactory = Inheritance.upcast(?*InputFeatureFactory, (Inheritance.jx(InputFeatureFactory.getInstance()) orelse break :jtry_3));
+            const graphicsFeatureFactory: ?*GraphicsFeatureFactory = Inheritance.upcast(?*GraphicsFeatureFactory, (Inheritance.jx(GraphicsFeatureFactory.getInstance()) orelse break :jtry_3));
+            const sensorFeatureFactory: ?*SensorFeatureFactory = Inheritance.upcast(?*SensorFeatureFactory, (Inheritance.jx(SensorFeatureFactory.getInstance()) orelse break :jtry_3));
+            _ = (Inheritance.jx(Inheritance.call((features orelse { Inheritance.raiseNull(); break :jtry_3; }), "removeDefault", .{ JavaRc.rd(Inheritance.fieldPointer((sensorFeatureFactory orelse { Inheritance.raiseNull(); break :jtry_3; }), "ORIENTATION_SENSORS").*) })) orelse break :jtry_3);
+            _ = (Inheritance.jx(Inheritance.call((features orelse { Inheritance.raiseNull(); break :jtry_3; }), "addDefault", .{ JavaRc.rd(Inheritance.fieldPointer((sensorFeatureFactory orelse { Inheritance.raiseNull(); break :jtry_3; }), "NO_ORIENTATION").*) })) orelse break :jtry_3);
+            _ = (Inheritance.jx(Inheritance.call((features orelse { Inheritance.raiseNull(); break :jtry_3; }), "addDefault", .{ JavaRc.rd(Inheritance.fieldPointer((graphicsFeatureFactory orelse { Inheritance.raiseNull(); break :jtry_3; }), "IMAGE_GRAPHICS").*) })) orelse break :jtry_3);
+            _ = (Inheritance.jx(Inheritance.call((features orelse { Inheritance.raiseNull(); break :jtry_3; }), "addDefault", .{ JavaRc.rd(Inheritance.fieldPointer((graphicsFeatureFactory orelse { Inheritance.raiseNull(); break :jtry_3; }), "SPRITE_FULL_GRAPHICS").*) })) orelse break :jtry_3);
+            _ = (Inheritance.jx(Inheritance.call((features orelse { Inheritance.raiseNull(); break :jtry_3; }), "addDefault", .{ JavaRc.rd(Inheritance.fieldPointer((gameFeatureFactory orelse { Inheritance.raiseNull(); break :jtry_3; }), "HEALTH_BARS").*) })) orelse break :jtry_3);
+            _ = (Inheritance.jx(Inheritance.call((features orelse { Inheritance.raiseNull(); break :jtry_3; }), "addDefault", .{ JavaRc.rd(Inheritance.fieldPointer((gameFeatureFactory orelse { Inheritance.raiseNull(); break :jtry_3; }), "DAMAGE_FLOATERS").*) })) orelse break :jtry_3);
+            _ = (Inheritance.jx(Inheritance.call((features orelse { Inheritance.raiseNull(); break :jtry_3; }), "addDefault", .{ JavaRc.rd(Inheritance.fieldPointer((gameFeatureFactory orelse { Inheritance.raiseNull(); break :jtry_3; }), "DROPPED_ITEMS").*) })) orelse break :jtry_3);
+            _ = (Inheritance.jx(Inheritance.call((features orelse { Inheritance.raiseNull(); break :jtry_3; }), "addDefault", .{ JavaRc.rd(Inheritance.fieldPointer((gameFeatureFactory orelse { Inheritance.raiseNull(); break :jtry_3; }), "SOUND").*) })) orelse break :jtry_3);
+            _ = (Inheritance.jx(Inheritance.call((features orelse { Inheritance.raiseNull(); break :jtry_3; }), "addDefault", .{ JavaRc.rd(Inheritance.fieldPointer((inputFeatureFactory orelse { Inheritance.raiseNull(); break :jtry_3; }), "MULTI_KEY_PRESS").*) })) orelse break :jtry_3);
+            _ = (Inheritance.jx(Inheritance.call((features orelse { Inheritance.raiseNull(); break :jtry_3; }), "addDefault", .{ JavaRc.rd(Inheritance.fieldPointer((inputFeatureFactory orelse { Inheritance.raiseNull(); break :jtry_3; }), "REMOVE_DUPLICATE_KEY_PRESSES").*) })) orelse break :jtry_3);
+            const gameConfigurationCentral: ?*GameConfigurationCentral = Inheritance.upcast(?*GameConfigurationCentral, (Inheritance.jx(GameConfigurationCentral.getInstance()) orelse break :jtry_3));
+            const smallIntegerSingletonFactory: ?*SmallIntegerSingletonFactory = Inheritance.upcast(?*SmallIntegerSingletonFactory, (Inheritance.jx(SmallIntegerSingletonFactory.getInstance()) orelse break :jtry_3));
+            _ = (Inheritance.jx(jcall_N67924: { const jcall_N67924_jo = JavaRc.rd(Inheritance.fieldPointer((gameConfigurationCentral orelse { Inheritance.raiseNull(); break :jtry_3; }), "VIBRATION").*); const jcall_N67924_ja = .{ (Inheritance.jx((smallIntegerSingletonFactory orelse { Inheritance.raiseNull(); break :jtry_3; }).getAt(0)) orelse break :jtry_3) }; break :jcall_N67924 (jcall_N67924_jo orelse { Inheritance.raiseNull(); break :jtry_3; }).setDefaultValue(jcall_N67924_ja[0]); }) orelse break :jtry_3);
+            _ = (Inheritance.jx((JavaRc.rd(Inheritance.fieldPointer((gameConfigurationCentral orelse { Inheritance.raiseNull(); break :jtry_3; }), "VIBRATION").*) orelse { Inheritance.raiseNull(); break :jtry_3; }).setDefault()) orelse break :jtry_3);
+            _ = (Inheritance.jx(jcall_N68044: { const jcall_N68044_jo = JavaRc.rd(Inheritance.fieldPointer((gameConfigurationCentral orelse { Inheritance.raiseNull(); break :jtry_3; }), "SPEED_CHALLENGE_LEVEL").*); const jcall_N68044_ja = .{ (Inheritance.jx((smallIntegerSingletonFactory orelse { Inheritance.raiseNull(); break :jtry_3; }).getAt(4)) orelse break :jtry_3) }; break :jcall_N68044 (jcall_N68044_jo orelse { Inheritance.raiseNull(); break :jtry_3; }).setDefaultValue(jcall_N68044_ja[0]); }) orelse break :jtry_3);
+            _ = (Inheritance.jx((JavaRc.rd(Inheritance.fieldPointer((gameConfigurationCentral orelse { Inheritance.raiseNull(); break :jtry_3; }), "SPEED_CHALLENGE_LEVEL").*) orelse { Inheritance.raiseNull(); break :jtry_3; }).setDefault()) orelse break :jtry_3);
+            _ = (Inheritance.jx(jcall_N68164: { const jcall_N68164_jo = JavaRc.rd(Inheritance.fieldPointer((gameConfigurationCentral orelse { Inheritance.raiseNull(); break :jtry_3; }), "SPEED").*); const jcall_N68164_ja = .{ (Inheritance.jx((smallIntegerSingletonFactory orelse { Inheritance.raiseNull(); break :jtry_3; }).getAt(9)) orelse break :jtry_3) }; break :jcall_N68164 (jcall_N68164_jo orelse { Inheritance.raiseNull(); break :jtry_3; }).setDefaultValue(jcall_N68164_ja[0]); }) orelse break :jtry_3);
+            _ = (Inheritance.jx((JavaRc.rd(Inheritance.fieldPointer((gameConfigurationCentral orelse { Inheritance.raiseNull(); break :jtry_3; }), "SPEED").*) orelse { Inheritance.raiseNull(); break :jtry_3; }).setDefault()) orelse break :jtry_3);
+            _ = (Inheritance.jx(jcall_N68284: { const jcall_N68284_jo = JavaRc.rd(Inheritance.fieldPointer((gameConfigurationCentral orelse { Inheritance.raiseNull(); break :jtry_3; }), "PLAYER_INPUT_WAIT").*); const jcall_N68284_ja = .{ (Inheritance.jx((smallIntegerSingletonFactory orelse { Inheritance.raiseNull(); break :jtry_3; }).getAt(0)) orelse break :jtry_3) }; break :jcall_N68284 (jcall_N68284_jo orelse { Inheritance.raiseNull(); break :jtry_3; }).setDefaultValue(jcall_N68284_ja[0]); }) orelse break :jtry_3);
+            _ = (Inheritance.jx((JavaRc.rd(Inheritance.fieldPointer((gameConfigurationCentral orelse { Inheritance.raiseNull(); break :jtry_3; }), "PLAYER_INPUT_WAIT").*) orelse { Inheritance.raiseNull(); break :jtry_3; }).setDefault()) orelse break :jtry_3);
+            _ = (Inheritance.jx(jcall_N68404: { const jcall_N68404_jo = JavaRc.rd(Inheritance.fieldPointer((gameConfigurationCentral orelse { Inheritance.raiseNull(); break :jtry_3; }), "SCALE").*); const jcall_N68404_ja = .{ (Inheritance.jx((smallIntegerSingletonFactory orelse { Inheritance.raiseNull(); break :jtry_3; }).getAt(3)) orelse break :jtry_3) }; break :jcall_N68404 (jcall_N68404_jo orelse { Inheritance.raiseNull(); break :jtry_3; }).setDefaultValue(jcall_N68404_ja[0]); }) orelse break :jtry_3);
+            _ = (Inheritance.jx((JavaRc.rd(Inheritance.fieldPointer((gameConfigurationCentral orelse { Inheritance.raiseNull(); break :jtry_3; }), "SCALE").*) orelse { Inheritance.raiseNull(); break :jtry_3; }).setDefault()) orelse break :jtry_3);
+            }
+            if (Inheritance.thrown()) {
+            if (Inheritance.caught(Exception)) |e| {
+            _ = (Inheritance.jx(Inheritance.call((JavaRc.rd(Inheritance.fieldPointer(self, "logUtil").*) orelse { Inheritance.raiseNull(); return; }), "put", .{ JavaRc.rd(Inheritance.fieldPointer((self.base.base.base.base.base.base.commonStrings orelse { Inheritance.raiseNull(); return; }), "EXCEPTION").*), self, JavaRc.rd(Inheritance.fieldPointer((self.base.base.base.base.base.base.commonStrings orelse { Inheritance.raiseNull(); return; }), "CONSTRUCTOR").*), e })) orelse return);
+            }
+            }
+            if (Inheritance.thrown()) return;
         }
-        // catch (Exception e):
-//             _ = Inheritance.call(Inheritance.fieldPointer(self, "logUtil").*.?, "put", .{ Inheritance.fieldPointer(Inheritance.fieldPointer(self, "commonStrings").*.?, "EXCEPTION").*, self, Inheritance.fieldPointer(Inheritance.fieldPointer(self, "commonStrings").*.?, "CONSTRUCTOR").*, e });
     }
     
 
     pub fn stopAll(self: *Self) void {
-        _ = &self;
         { // try
-            _ = Inheritance.callStatic(Sounds, "create1", .{ EarlySoundsFactory.getInstance() }).stopAll();
-            _ = Inheritance.callStatic(Sounds, "create1", .{ GDGameSoundsFactory.getInstance() }).stopAll();
+            jtry_5: {
+            _ = (Inheritance.jx((Inheritance.jx(Inheritance.callStatic(Sounds, "create1", .{ (Inheritance.jx(EarlySoundsFactory.getInstance()) orelse break :jtry_5) })) orelse break :jtry_5).stopAll()) orelse break :jtry_5);
+            _ = (Inheritance.jx((Inheritance.jx(Sounds.create1((Inheritance.jx(GDGameSoundsFactory.getInstance()) orelse break :jtry_5))) orelse break :jtry_5).stopAll()) orelse break :jtry_5);
+            }
+            if (Inheritance.thrown()) {
+            if (Inheritance.caught(Exception)) |e| {
+            _ = (Inheritance.jx(Inheritance.call((JavaRc.rd(Inheritance.fieldPointer(self, "logUtil").*) orelse { Inheritance.raiseNull(); return; }), "put", .{ JavaRc.rd(Inheritance.fieldPointer((self.base.base.base.base.base.base.commonStrings orelse { Inheritance.raiseNull(); return; }), "EXCEPTION").*), self, String.literal("stopAll"), e })) orelse return);
+            }
+            }
+            if (Inheritance.thrown()) return;
         }
-        // catch (Exception e):
-//             _ = Inheritance.call(Inheritance.fieldPointer(self, "logUtil").*.?, "put", .{ Inheritance.fieldPointer(Inheritance.fieldPointer(self, "commonStrings").*.?, "EXCEPTION").*, self, String.literal("stopAll"), e });
     }
     
 
@@ -126,52 +139,82 @@ pub const GDGameMIDlet = struct {
 
     pub fn mousePressed(self: *Self, x: i32, y: i32, button: i32) void {
         { // try
-            _ = Inheritance.call(self.motionRecognizer.?, "processStartMotionEvent", .{ x, y, self.DEVICE_ID, button });
+            jtry_8: {
+            _ = (Inheritance.jx((JavaRc.rd(self.motionRecognizer) orelse { Inheritance.raiseNull(); break :jtry_8; }).processStartMotionEvent(x, y, self.DEVICE_ID, button)) orelse break :jtry_8);
+            }
+            if (Inheritance.thrown()) {
+            if (Inheritance.caught(Exception)) |e| {
+            _ = (Inheritance.jx(Inheritance.call((JavaRc.rd(Inheritance.fieldPointer(self, "logUtil").*) orelse { Inheritance.raiseNull(); return; }), "put", .{ JavaRc.rd(Inheritance.fieldPointer((self.base.base.base.base.base.base.commonStrings orelse { Inheritance.raiseNull(); return; }), "EXCEPTION").*), self, String.literal("mousePressed"), e })) orelse return);
+            }
+            }
+            if (Inheritance.thrown()) return;
         }
-        // catch (Exception e):
-//             _ = Inheritance.call(Inheritance.fieldPointer(self, "logUtil").*.?, "put", .{ Inheritance.fieldPointer(Inheritance.fieldPointer(self, "commonStrings").*.?, "EXCEPTION").*, self, String.literal("mousePressed"), e });
     }
     
 
     pub fn mouseReleased(self: *Self, x: i32, y: i32, button: i32) void {
         { // try
+            jtry_10: {
             self.dragged = false;
-            _ = Inheritance.call(self.motionRecognizer.?, "processEndMotionEvent", .{ x, y, self.DEVICE_ID, button });
+            _ = (Inheritance.jx((JavaRc.rd(self.motionRecognizer) orelse { Inheritance.raiseNull(); break :jtry_10; }).processEndMotionEvent(x, y, self.DEVICE_ID, button)) orelse break :jtry_10);
+            }
+            if (Inheritance.thrown()) {
+            if (Inheritance.caught(Exception)) |e| {
+            _ = (Inheritance.jx(Inheritance.call((JavaRc.rd(Inheritance.fieldPointer(self, "logUtil").*) orelse { Inheritance.raiseNull(); return; }), "put", .{ JavaRc.rd(Inheritance.fieldPointer((self.base.base.base.base.base.base.commonStrings orelse { Inheritance.raiseNull(); return; }), "EXCEPTION").*), self, String.literal("mouseReleased"), e })) orelse return);
+            }
+            }
+            if (Inheritance.thrown()) return;
         }
-        // catch (Exception e):
-//             _ = Inheritance.call(Inheritance.fieldPointer(self, "logUtil").*.?, "put", .{ Inheritance.fieldPointer(Inheritance.fieldPointer(self, "commonStrings").*.?, "EXCEPTION").*, self, String.literal("mouseReleased"), e });
     }
     
 
     pub fn mouseMoved(self: *Self, x: i32, y: i32, button: i32) void {
         { // try
+            jtry_12: {
             if (self.dragged) {
-                _ = Inheritance.call(self.motionRecognizer.?, "processDraggedMotionEvent", .{ x, y, self.DEVICE_ID, button });
+                _ = (Inheritance.jx((JavaRc.rd(self.motionRecognizer) orelse { Inheritance.raiseNull(); break :jtry_12; }).processDraggedMotionEvent(x, y, self.DEVICE_ID, button)) orelse break :jtry_12);
             } else {
-                _ = Inheritance.call(self.motionRecognizer.?, "processMovedMotionEvent", .{ x, y, self.DEVICE_ID, button });
+                _ = (Inheritance.jx((JavaRc.rd(self.motionRecognizer) orelse { Inheritance.raiseNull(); break :jtry_12; }).processMovedMotionEvent(x, y, self.DEVICE_ID, button)) orelse break :jtry_12);
             }
+            }
+            if (Inheritance.thrown()) {
+            if (Inheritance.caught(Exception)) |e| {
+            _ = (Inheritance.jx(Inheritance.call((JavaRc.rd(Inheritance.fieldPointer(self, "logUtil").*) orelse { Inheritance.raiseNull(); return; }), "put", .{ JavaRc.rd(Inheritance.fieldPointer((self.base.base.base.base.base.base.commonStrings orelse { Inheritance.raiseNull(); return; }), "EXCEPTION").*), self, String.literal("mouseMoved"), e })) orelse return);
+            }
+            }
+            if (Inheritance.thrown()) return;
         }
-        // catch (Exception e):
-//             _ = Inheritance.call(Inheritance.fieldPointer(self, "logUtil").*.?, "put", .{ Inheritance.fieldPointer(Inheritance.fieldPointer(self, "commonStrings").*.?, "EXCEPTION").*, self, String.literal("mouseMoved"), e });
     }
     
 
     pub fn mouseDragged(self: *Self, x: i32, y: i32, button: i32) void {
         { // try
+            jtry_14: {
             self.dragged = true;
-            _ = Inheritance.call(self.motionRecognizer.?, "processDraggedMotionEvent", .{ x, y, self.DEVICE_ID, button });
+            _ = (Inheritance.jx((JavaRc.rd(self.motionRecognizer) orelse { Inheritance.raiseNull(); break :jtry_14; }).processDraggedMotionEvent(x, y, self.DEVICE_ID, button)) orelse break :jtry_14);
+            }
+            if (Inheritance.thrown()) {
+            if (Inheritance.caught(Exception)) |e| {
+            _ = (Inheritance.jx(Inheritance.call((JavaRc.rd(Inheritance.fieldPointer(self, "logUtil").*) orelse { Inheritance.raiseNull(); return; }), "put", .{ JavaRc.rd(Inheritance.fieldPointer((self.base.base.base.base.base.base.commonStrings orelse { Inheritance.raiseNull(); return; }), "EXCEPTION").*), self, String.literal("mouseDragged"), e })) orelse return);
+            }
+            }
+            if (Inheritance.thrown()) return;
         }
-        // catch (Exception e):
-//             _ = Inheritance.call(Inheritance.fieldPointer(self, "logUtil").*.?, "put", .{ Inheritance.fieldPointer(Inheritance.fieldPointer(self, "commonStrings").*.?, "EXCEPTION").*, self, String.literal("mouseDragged"), e });
     }
     
 
     pub fn mouseWheelMoved(self: *Self, x: i32, y: i32, button: i32) void {
         { // try
-            _ = Inheritance.call(self.motionRecognizer.?, "processScrolledMotionEvent", .{ x, y, self.DEVICE_ID, button });
+            jtry_16: {
+            _ = (Inheritance.jx((JavaRc.rd(self.motionRecognizer) orelse { Inheritance.raiseNull(); break :jtry_16; }).processScrolledMotionEvent(x, y, self.DEVICE_ID, button)) orelse break :jtry_16);
+            }
+            if (Inheritance.thrown()) {
+            if (Inheritance.caught(Exception)) |e| {
+            _ = (Inheritance.jx(Inheritance.call((JavaRc.rd(Inheritance.fieldPointer(self, "logUtil").*) orelse { Inheritance.raiseNull(); return; }), "put", .{ JavaRc.rd(Inheritance.fieldPointer((self.base.base.base.base.base.base.commonStrings orelse { Inheritance.raiseNull(); return; }), "EXCEPTION").*), self, String.literal("mouseWheelMoved"), e })) orelse return);
+            }
+            }
+            if (Inheritance.thrown()) return;
         }
-        // catch (Exception e):
-//             _ = Inheritance.call(Inheritance.fieldPointer(self, "logUtil").*.?, "put", .{ Inheritance.fieldPointer(Inheritance.fieldPointer(self, "commonStrings").*.?, "EXCEPTION").*, self, String.literal("mouseWheelMoved"), e });
     }
 };
 

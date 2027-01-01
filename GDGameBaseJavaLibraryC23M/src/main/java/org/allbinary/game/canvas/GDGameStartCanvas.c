@@ -44,27 +44,30 @@
 #endif
 
 
+JAVA_REFS_OF(GDGameStartCanvas, &DemoCanvas_refs, JAVA_FIELD_OFFSET(GDGameStartCanvas, WAIT), -1);
 
 
 
 
 
+
+
+static void GDGameStartCanvas_staticInitBody(void) {
+    DemoCanvas_staticInit();
+}
 
 void GDGameStartCanvas_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.game.canvas.GDGameStartCanvas", GDGameStartCanvas_staticInitBody);
 }
 
 void GDGameStartCanvas_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("GDGameStartCanvas", "DemoCanvas");
+    java_register_class_name("GDGameStartCanvas", "org.allbinary.game.canvas.GDGameStartCanvas");
     java_register_method("GDGameStartCanvas", "initPostPaint", (void*) GDGameStartCanvas_initPostPaint);
     java_register_method("GDGameStartCanvas", "initPostPaint()", (void*) GDGameStartCanvas_initPostPaint);
     java_register_method("GDGameStartCanvas", "initPostPaint@1", (void*) GDGameStartCanvas_initPostPaint);
@@ -77,24 +80,25 @@ void GDGameStartCanvas_register(void) {
     java_register_method("GDGameStartCanvas", "createRunnable", (void*) GDGameStartCanvas_createRunnable);
     java_register_method("GDGameStartCanvas", "createRunnable(int|)", (void*) GDGameStartCanvas_createRunnable);
     java_register_method("GDGameStartCanvas", "createRunnable@2", (void*) GDGameStartCanvas_createRunnable);
+    registered = true;
 }
 
 static void GDGameStartCanvas_initFields(GDGameStartCanvas* this) {
-    this->WAIT = ((({ void* c23_receiver = (void*) (GameSpeed_getInstance()); ((typeof(&GameSpeed_getDelay)) java_virtual_method(c23_receiver, "getDelay", "getDelay()", (void*) &GameSpeed_getDelay))(c23_receiver); }) * 3) >> 1);
+    J_S(J_SET(this->WAIT, (J_X((J_X(J_X(({ void* c23_receiver = (void*) (J_X(GameSpeed_getInstance())); ((typeof(&GameSpeed_getDelay)) java_virtual_method(c23_receiver, "getDelay", "getDelay()", (void*) &GameSpeed_getDelay))(c23_receiver); })) * 3)) >> 1))));
 }
 
 
 void GDGameStartCanvas_init(GDGameStartCanvas* this, AbeClientInformationInterface* abeClientInformation, CommandListener* commandListener) {
     GDGameStartCanvas_register();
     GDGameStartCanvas_staticInit();
-        DemoCanvas_init(&this->base, abeClientInformation, commandListener, BasicHighScoresFactory_new(abeClientInformation, GDGameSoftwareInfo_getInstance()), NullPaintable_getInstance(), NullInitUpdatePaintable_getInstance(), GDGameStaticInitializerFactory_new(), false);
+        J_S(({ auto jo1 = J_X(J_X(({ BasicHighScoresFactory_staticInit(); BasicHighScoresFactory_new(abeClientInformation, J_X(GDGameSoftwareInfo_getInstance())); }))); auto jo2 = J_X(J_X(NullPaintable_getInstance())); auto jo3 = J_X(J_X(NullInitUpdatePaintable_getInstance())); DemoCanvas_init(&this->base, abeClientInformation, commandListener, jo1, jo2, jo3, J_X(GDGameStaticInitializerFactory_new()), false); }));
         GDGameStartCanvas_initFields(this);
-        ((typeof(&RunnableCanvas_setWait)) java_virtual_method(this, "setWait", "setWait(int|)", (void*) &RunnableCanvas_setWait))((void*) this, this->WAIT);
-        GD0SpecialAnimation_getInstance(this, AllBinaryGameLayerManager_getNullInstance());
+        J_S(((typeof(&RunnableCanvas_setWait)) java_virtual_method(this, "setWait", "setWait(int|)", (void*) &RunnableCanvas_setWait))((void*) this, J_F(this->WAIT)));
+        J_S(GD0SpecialAnimation_getInstance(this, J_X(AllBinaryGameLayerManager_getNullInstance())));
 }
 
 GDGameStartCanvas* GDGameStartCanvas_new(AbeClientInformationInterface* abeClientInformation, CommandListener* commandListener) {
-    GDGameStartCanvas* this = java_object_alloc(sizeof(GDGameStartCanvas), "GDGameStartCanvas");
+    GDGameStartCanvas* this = JAVA_NEW(GDGameStartCanvas);
     GDGameStartCanvas_init(this, abeClientInformation, commandListener);
     return this;
 }
@@ -102,28 +106,28 @@ GDGameStartCanvas* GDGameStartCanvas_new(AbeClientInformationInterface* abeClien
 
 // throws Exception
 void GDGameStartCanvas_initPostPaint(GDGameStartCanvas* this) {
-        ((typeof(&DemoCanvas_setBasicGameDemoPaintable)) java_virtual_method(this, "setBasicGameDemoPaintable", "setBasicGameDemoPaintable(StatePaintable|)", (void*) &DemoCanvas_setBasicGameDemoPaintable))((void*) this, GDGameMenuPaintable_new(FormPaintable_new(((typeof(&DemoCanvas_getMenuForm)) java_virtual_method(this, "getMenuForm", "getMenuForm()", (void*) &DemoCanvas_getMenuForm))((void*) this))));
-        ((typeof(&DemoCanvas_setSpecialAnimationInterface)) java_virtual_method(this, "setSpecialAnimationInterface", "setSpecialAnimationInterface(SpecialAnimation|)", (void*) &DemoCanvas_setSpecialAnimationInterface))((void*) this, GD0SpecialAnimation_getInstance());
-        ((typeof(&DemoCanvas_setDefaultPaintableInterface)) java_virtual_method(this, "setDefaultPaintableInterface", "setDefaultPaintableInterface(Paintable|)", (void*) &DemoCanvas_setDefaultPaintableInterface))((void*) this, ({ void* c23_receiver = (void*) (ColorFillPaintableFactory_getInstance()); ((typeof(&ColorFillPaintableFactory_getInstance3)) java_virtual_method(c23_receiver, "getInstance@3", "getInstance(BasicColor|boolean|)", (void*) &ColorFillPaintableFactory_getInstance3))(c23_receiver, BasicColorFactory_getInstance()->RED, false); }));
+        J_S(((typeof(&DemoCanvas_setBasicGameDemoPaintable)) java_virtual_method(this, "setBasicGameDemoPaintable", "setBasicGameDemoPaintable(StatePaintable|)", (void*) &DemoCanvas_setBasicGameDemoPaintable))((void*) this, J_X(({ GDGameMenuPaintable_staticInit(); GDGameMenuPaintable_new(J_X(({ FormPaintable_staticInit(); FormPaintable_new(J_X(((typeof(&DemoCanvas_getMenuForm)) java_virtual_method(this, "getMenuForm", "getMenuForm()", (void*) &DemoCanvas_getMenuForm))((void*) this))); }))); }))));
+        J_S(((typeof(&DemoCanvas_setSpecialAnimationInterface)) java_virtual_method(this, "setSpecialAnimationInterface", "setSpecialAnimationInterface(SpecialAnimation|)", (void*) &DemoCanvas_setSpecialAnimationInterface))((void*) this, J_X(GD0SpecialAnimation_getInstance())));
+        J_S(((typeof(&DemoCanvas_setDefaultPaintableInterface)) java_virtual_method(this, "setDefaultPaintableInterface", "setDefaultPaintableInterface(Paintable|)", (void*) &DemoCanvas_setDefaultPaintableInterface))((void*) this, J_X(({ void* c23_receiver = (void*) (J_X(ColorFillPaintableFactory_getInstance())); ((typeof(&ColorFillPaintableFactory_getInstance3)) java_virtual_method(c23_receiver, "getInstance@3", "getInstance(BasicColor|boolean|)", (void*) &ColorFillPaintableFactory_getInstance3))(c23_receiver, J_L(J_X(BasicColorFactory_getInstance())->RED), false); }))));
 }
 
 
 int32_t GDGameStartCanvas_getNextRandom(GDGameStartCanvas* this) {
-        PreLogUtil_put("******************Demo Next Random Is Always 1", this, "getNextRandom");
+        J_S(PreLogUtil_put("******************Demo Next Random Is Always 1", this, "getNextRandom"));
         return 1;
 }
 
 
 // throws Exception
 AllBinaryGameLayerManager* GDGameStartCanvas_createGameLayerManager(GDGameStartCanvas* this, int32_t randomValue) {
-        GameInfo* gameInfo = GameInfo_new(GameTypeFactory_getInstance()->BOT, (GameMode_staticInit(), GameMode_SERVER), PlayerTypesFactory_getInstance()->PLAYER_TYPE_ONE, (GDGameLayerManager_staticInit(), GDGameLayerManager_MAX_LEVEL), randomValue);
-        BasicColorFactory* basicColorFactory = BasicColorFactory_getInstance();
-        return GDGameLayerManager_new(basicColorFactory->NULL_COLOR, basicColorFactory->NULL_COLOR, gameInfo);
+        J_VAR(GameInfo*, gameInfo, J_X(({ GameInfo_staticInit(); GameInfo_new(J_L(J_X(GameTypeFactory_getInstance())->BOT), J_LS(GameMode_staticInit(), GameMode_SERVER), J_L(J_X(PlayerTypesFactory_getInstance())->PLAYER_TYPE_ONE), J_LS(GDGameLayerManager_staticInit(), GDGameLayerManager_MAX_LEVEL), randomValue); })));
+        J_VAR(BasicColorFactory*, basicColorFactory, J_X(BasicColorFactory_getInstance()));
+        return J_X(J_X(GDGameLayerManager_new(J_F(basicColorFactory->NULL_COLOR), J_F(basicColorFactory->NULL_COLOR), gameInfo)));
 }
 
 
 // throws Exception
 GameCanvasRunnableInterface* GDGameStartCanvas_createRunnable(GDGameStartCanvas* this, int32_t randomValue) {
-        return GDGameGameCanvas_new(this->base.abeClientInformation, (NullCommandListener_staticInit(), NullCommandListener_NULL_COMMAND_LISTENER), ((typeof(&GDGameStartCanvas_createGameLayerManager)) java_virtual_method(this, "createGameLayerManager", "createGameLayerManager(int|)", (void*) &GDGameStartCanvas_createGameLayerManager))(this, ((typeof(&GDGameStartCanvas_getNextRandom)) java_virtual_method(this, "getNextRandom", "getNextRandom()", (void*) &GDGameStartCanvas_getNextRandom))(this)));
+        return J_X(J_X(({ GDGameGameCanvas_staticInit(); auto jo1 = J_X(J_F(this->base.abeClientInformation)); GDGameGameCanvas_new(jo1, J_LS(NullCommandListener_staticInit(), NullCommandListener_NULL_COMMAND_LISTENER), J_X(((typeof(&GDGameStartCanvas_createGameLayerManager)) java_virtual_method(this, "createGameLayerManager", "createGameLayerManager(int|)", (void*) &GDGameStartCanvas_createGameLayerManager))(this, J_X(((typeof(&GDGameStartCanvas_getNextRandom)) java_virtual_method(this, "getNextRandom", "getNextRandom()", (void*) &GDGameStartCanvas_getNextRandom))(this))))); })));
 }
 

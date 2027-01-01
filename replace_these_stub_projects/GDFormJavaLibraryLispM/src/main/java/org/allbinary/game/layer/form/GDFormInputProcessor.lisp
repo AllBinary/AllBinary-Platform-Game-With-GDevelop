@@ -27,6 +27,12 @@
   GDFormInputProcessor.jcell_instance)
 (defun (setf GDFormInputProcessor.jstatic_instance) (value) (setf GDFormInputProcessor.jcell_instance value))
 
+(defvar GDFormInputProcessor.jcell_gdForm :jnone)
+(defun GDFormInputProcessor.jstatic_gdForm ()
+  (when (eq GDFormInputProcessor.jcell_gdForm :jnone) (setf GDFormInputProcessor.jcell_gdForm (GDForm.jnew_0)))
+  GDFormInputProcessor.jcell_gdForm)
+(defun (setf GDFormInputProcessor.jstatic_gdForm) (value) (setf GDFormInputProcessor.jcell_gdForm value))
+
 (defun GDFormInputProcessor.jnew_0 ()
   (let ((this (make-instance 'GDFormInputProcessor)))
     (GDFormInputProcessor.jinit_0 this)

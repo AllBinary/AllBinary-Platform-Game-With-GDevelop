@@ -259,7 +259,7 @@
   (let (_channel)
   (declare (ignorable _channel))
     (block jreturn
-        (setf (JR.lexicalField this 'f_masterVolume) (coerce (max 0 (min 100 _value)) 'double-float))
+        (setf (JR.lexicalField this 'f_masterVolume) (max 0 (min 100 _value)))
         (let* ((jitems (jm_values_0 (JR.lexicalField this 'f_soundChannels))) (jcursor (unless (vectorp jitems) (jm_iterator_0 jitems))) (joffset 0))
         (block jbreak (loop while (if jcursor (jm_hasNext_0 jcursor) (< joffset (length jitems))) do (let ((_channel (if jcursor (jm_next_0 jcursor) (prog1 (aref jitems joffset) (incf joffset)))))
                 (block jcontinue

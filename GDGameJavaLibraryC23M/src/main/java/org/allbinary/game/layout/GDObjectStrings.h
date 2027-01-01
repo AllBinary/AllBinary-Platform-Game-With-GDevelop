@@ -37,10 +37,13 @@ struct GDObjectStrings {
     const char* GD_GAME_LAYER_WAS_NULL;
     const char* CALLING_GDNODE;
 };
+extern const JavaRefs GDObjectStrings_refs;
 
 
 GDObjectStrings* GDObjectStrings_new(void);
 void GDObjectStrings_init(GDObjectStrings* this);
+#define GDObjectStrings_new0 GDObjectStrings_new
+#define GDObjectStrings_init0 GDObjectStrings_init
 
 GDObjectStrings* GDObjectStrings_getInstance(void);
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.

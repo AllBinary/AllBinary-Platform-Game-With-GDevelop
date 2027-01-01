@@ -21,23 +21,23 @@ class GDIde : JObjectBase
     alias JSONException = org_json_JSONException.JSONException;
     alias JSONObject = org_json_JSONObject.JSONObject;
     alias GDProjectStrings = org_allbinary_gdevelop_json_GDProjectStrings.GDProjectStrings;
-    int major;
-    int minor;
-    int build;
-    int revision;
-    string author;
-    string packageName;
-    string orientation;
-    bool folderProject;
-    string latestCompilationDirectory;
-    JSONObject platformSpecificAssets;
-    JSONObject loadingScreen;
-    JSONArray extensionProperties;
-    string currentPlatformName;
-    JSONArray platforms;
-    JSONArray objectsGroups;
-    JSONArray externalEvents;
-    JSONArray eventsFunctionsExtensions;
+    int major; alias major_jfield = major;
+    int minor; alias minor_jfield = minor;
+    int build; alias build_jfield = build;
+    int revision; alias revision_jfield = revision;
+    string author; alias author_jfield = author;
+    string packageName; alias packageName_jfield = packageName;
+    string orientation; alias orientation_jfield = orientation;
+    bool folderProject; alias folderProject_jfield = folderProject;
+    string latestCompilationDirectory; alias latestCompilationDirectory_jfield = latestCompilationDirectory;
+    JSONObject platformSpecificAssets; alias platformSpecificAssets_jfield = platformSpecificAssets;
+    JSONObject loadingScreen; alias loadingScreen_jfield = loadingScreen;
+    JSONArray extensionProperties; alias extensionProperties_jfield = extensionProperties;
+    string currentPlatformName; alias currentPlatformName_jfield = currentPlatformName;
+    JSONArray platforms; alias platforms_jfield = platforms;
+    JSONArray objectsGroups; alias objectsGroups_jfield = objectsGroups;
+    JSONArray externalEvents; alias externalEvents_jfield = externalEvents;
+    JSONArray eventsFunctionsExtensions; alias eventsFunctionsExtensions_jfield = eventsFunctionsExtensions;
 
 // Java field initializers and instance initializer blocks run after the super constructor
 private void jfields_GDIde()
@@ -78,7 +78,7 @@ this()
         this.latestCompilationDirectory = propertiesJSONObject.getString(gdProjectStrings.LATEST_COMPILATION_DIRECTORY);
         this.platformSpecificAssets = propertiesJSONObject.getJSONObject(gdProjectStrings.PLATFORM_SPECIFIC_ASSETS);
         this.loadingScreen = propertiesJSONObject.getJSONObject(gdProjectStrings.LOADING_SCREEN);
-        this.extensionProperties = propertiesJSONObject.getJSONArray(gdProjectStrings.EXTENSION_PROPERTIES);
+        this.extensionProperties = (propertiesJSONObject.has(gdProjectStrings.EXTENSION_PROPERTIES) ? propertiesJSONObject.getJSONArray(gdProjectStrings.EXTENSION_PROPERTIES) : JSONArray.NULL_JSONARRAY);
         this.currentPlatformName = propertiesJSONObject.getString(gdProjectStrings.CURRENT_PLATFORM);
         this.platforms = propertiesJSONObject.getJSONArray(gdProjectStrings.PLATFORMS);
         this.objectsGroups = gameAsConfiguration.getJSONArray(gdProjectStrings.OBJECT_GROUPS);

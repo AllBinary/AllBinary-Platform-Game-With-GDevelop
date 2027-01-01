@@ -67,11 +67,15 @@ class Object;
         
 class GDGameHelpPaintable: public HelpPaintable {
 
-    private: static HelpPaintable* SINGLETON;
+    private: static JavaVar<HelpPaintable*> SINGLETON;
 
     public: static HelpPaintable* getInstance();
 
+    public: using JavaTwoStep = void;
+    public: explicit GDGameHelpPaintable(JavaBlank javaBlank);
+        
 private: GDGameHelpPaintable();
+public: void javaConstruct();
 
 
 };

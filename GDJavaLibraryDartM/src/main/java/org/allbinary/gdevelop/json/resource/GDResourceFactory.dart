@@ -12,13 +12,13 @@ import 'package:allbinary/allbinary_java.dart';
 import 'package:allbinary/org/allbinary/string/CommonStrings.dart';
 import 'package:allbinary/org/allbinary/logic/communication/log/LogUtil.dart';
 import 'package:allbinary/org/json/JSONObject.dart';
+import 'package:allbinary/org/allbinary/gdevelop/json/resource/GDResource.dart';
 import 'package:allbinary/org/allbinary/gdevelop/json/resource/GDBitmapFontResource.dart';
 import 'package:allbinary/org/allbinary/gdevelop/json/resource/GDJsonResource.dart';
 import 'package:allbinary/org/allbinary/gdevelop/json/resource/GDVideoResource.dart';
 import 'package:allbinary/org/allbinary/gdevelop/json/resource/GDFontResource.dart';
 import 'package:allbinary/org/allbinary/gdevelop/json/resource/GDAudioResource.dart';
 import 'package:allbinary/org/allbinary/gdevelop/json/resource/GDImageResource.dart';
-import 'package:allbinary/org/allbinary/gdevelop/json/resource/GDResource.dart';
 
 class GDResourceFactory {
     static final GDResourceFactory instance = GDResourceFactory();
@@ -26,6 +26,9 @@ class GDResourceFactory {
     late String KIND;
     dynamic IMAGE;
     dynamic AUDIO;
+    dynamic ATLAS;
+    dynamic SPINE;
+    dynamic MODEL_3D;
     dynamic FONT;
     dynamic VIDEO;
     dynamic JSON;
@@ -39,6 +42,9 @@ class GDResourceFactory {
     this.KIND = "kind";
     this.IMAGE = "image";
     this.AUDIO = "audio";
+    this.ATLAS = "atlas";
+    this.SPINE = "spine";
+    this.MODEL_3D = "model3D";
     this.FONT = "font";
     this.VIDEO = "video";
     this.JSON = "json";
@@ -58,6 +64,15 @@ class GDResourceFactory {
     
 
     String get(dynamic kind) {
+        if ((this.ATLAS == kind)) {
+            return this.ATLAS;
+        }
+        if ((this.SPINE == kind)) {
+            return this.SPINE;
+        }
+        if ((this.MODEL_3D == kind)) {
+            return this.MODEL_3D;
+        }
         if (kind.compareTo(this.IMAGE) == 0) {
             return this.IMAGE;
         } else if (kind.compareTo(this.AUDIO) == 0) {
@@ -84,6 +99,9 @@ class GDResourceFactory {
 
     GDResource create(dynamic jsonObject) {
         final String kind = this.get(jsonObject.getString(this.KIND));
+        if (kind == this.ATLAS || kind == this.SPINE || kind == this.MODEL_3D) {
+            return GDResource(kind, jsonObject);
+        }
         if (kind == this.IMAGE) {
             return GDImageResource(kind, jsonObject);
         } else if (kind == this.AUDIO) {

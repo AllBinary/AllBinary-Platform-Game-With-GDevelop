@@ -42,6 +42,8 @@
 #endif
 
 
+JAVA_REFS_OF(SliderAnimation, &IndexedAnimation_refs, JAVA_FIELD_OFFSET(SliderAnimation, animationInterfaceArray), JAVA_FIELD_OFFSET(SliderAnimation, width), JAVA_FIELD_OFFSET(SliderAnimation, height), JAVA_FIELD_OFFSET(SliderAnimation, dx), JAVA_FIELD_OFFSET(SliderAnimation, value), JAVA_FIELD_OFFSET(SliderAnimation, hasFocus), -1);
+
 
 
 static int32_t SliderAnimation_dxhack(SliderAnimation* this);
@@ -63,21 +65,22 @@ static int32_t SliderAnimation_dxhack(SliderAnimation* this);
 
 
 
+static void SliderAnimation_staticInitBody(void) {
+    IndexedAnimation_staticInit();
+}
+
 void SliderAnimation_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.animation.compound.SliderAnimation", SliderAnimation_staticInitBody);
 }
 
 void SliderAnimation_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("SliderAnimation", "IndexedAnimation");
+    java_register_class_name("SliderAnimation", "org.allbinary.animation.compound.SliderAnimation");
     java_register_method("SliderAnimation", "dxhack", (void*) SliderAnimation_dxhack);
     java_register_method("SliderAnimation", "dxhack()", (void*) SliderAnimation_dxhack);
     java_register_method("SliderAnimation", "dxhack@1", (void*) SliderAnimation_dxhack);
@@ -132,6 +135,7 @@ void SliderAnimation_register(void) {
     java_register_method("SliderAnimation", "setFocus", (void*) SliderAnimation_setFocus);
     java_register_method("SliderAnimation", "setFocus(boolean|)", (void*) SliderAnimation_setFocus);
     java_register_method("SliderAnimation", "setFocus@2", (void*) SliderAnimation_setFocus);
+    registered = true;
 }
 
 static void SliderAnimation_initFields(SliderAnimation* this) {
@@ -147,58 +151,58 @@ static void SliderAnimation_initFields(SliderAnimation* this) {
 void SliderAnimation_init(SliderAnimation* this, IndexedAnimation** animationInterfaceArray, int32_t width, int32_t height, AnimationBehavior* animationBehavior) {
     SliderAnimation_register();
     SliderAnimation_staticInit();
-        IndexedAnimation_init(&this->base, animationBehavior);
+        J_S(IndexedAnimation_init(&this->base, animationBehavior));
         SliderAnimation_initFields(this);
-        this->animationInterfaceArray = animationInterfaceArray;
-        this->dx = ({ void* c23_receiver = (void*) (this->animationInterfaceArray[3]); ((typeof(&Animation_getDx)) java_virtual_method(c23_receiver, "getDx", "getDx()", (void*) &Animation_getDx))(c23_receiver); });
-        this->width = width;
-        this->height = height;
-        Animation* animation = this->animationInterfaceArray[4];
-        if ((SWTUtil_staticInit(), SWTUtil_isSWT)) {
-            int32_t h = SliderAnimation_dxhack(this);
-            ({ void* c23_receiver = (void*) (animation); ((typeof(&Animation_setDy)) java_virtual_method(c23_receiver, "setDy", "setDy(int|)", (void*) &Animation_setDy))(c23_receiver, -h / 3 * 2); });
+        J_S(J_SET(this->animationInterfaceArray, animationInterfaceArray));
+        J_S(J_SET(this->dx, J_X(({ void* c23_receiver = (void*) (J_L((*JAVA_AT(J_F(this->animationInterfaceArray), 3)))); ((typeof(&Animation_getDx)) java_virtual_method(c23_receiver, "getDx", "getDx()", (void*) &Animation_getDx))(c23_receiver); }))));
+        J_S(J_SET(this->width, width));
+        J_S(J_SET(this->height, height));
+        J_VAR(Animation*, animation, J_L((*JAVA_AT(J_F(this->animationInterfaceArray), 4))));
+        if (J_LS(SWTUtil_staticInit(), SWTUtil_isSWT)) {
+            int32_t h = J_X(J_X(SliderAnimation_dxhack(this)));
+            J_S(({ void* c23_receiver = (void*) (animation); ((typeof(&Animation_setDy)) java_virtual_method(c23_receiver, "setDy", "setDy(int|)", (void*) &Animation_setDy))(c23_receiver, -h / 3 * 2); }));
         } else {
-            int32_t h = SliderAnimation_dxhack(this);
-            ({ void* c23_receiver = (void*) (animation); ((typeof(&Animation_setDy)) java_virtual_method(c23_receiver, "setDy", "setDy(int|)", (void*) &Animation_setDy))(c23_receiver, -h + (h / 10)); });
+            int32_t h = J_X(J_X(SliderAnimation_dxhack(this)));
+            J_S(({ void* c23_receiver = (void*) (animation); ((typeof(&Animation_setDy)) java_virtual_method(c23_receiver, "setDy", "setDy(int|)", (void*) &Animation_setDy))(c23_receiver, -h + (h / 10)); }));
         }
 }
 
 SliderAnimation* SliderAnimation_new(IndexedAnimation** animationInterfaceArray, int32_t width, int32_t height, AnimationBehavior* animationBehavior) {
-    SliderAnimation* this = java_object_alloc(sizeof(SliderAnimation), "SliderAnimation");
+    SliderAnimation* this = JAVA_NEW(SliderAnimation);
     SliderAnimation_init(this, animationInterfaceArray, width, height, animationBehavior);
     return this;
 }
 
 
 static int32_t SliderAnimation_dxhack(SliderAnimation* this) {
-        if (J2MEUtil_isHTML()) {
-            return this->height * 2 / 3;
+        if (J_X(J2MEUtil_isHTML())) {
+            return J_X(J_X(J_X(J_F(this->height) * 2) / 3));
         } else {
-            return this->height;
+            return J_X(J_F(this->height));
         }
 }
 
 
 void SliderAnimation_setFrame(SliderAnimation* this, int32_t frameIndex) {
-        for (int32_t index = java_array_length(this->animationInterfaceArray); --index >= 0; ) {
-            ({ void* c23_receiver = (void*) (this->animationInterfaceArray[index]); ((typeof(&IndexedAnimation_setFrame)) java_virtual_method(c23_receiver, "setFrame", "setFrame(int|)", (void*) &IndexedAnimation_setFrame))(c23_receiver, frameIndex); });
+        for (int32_t index = J_X(J_X(java_array_length(J_F(this->animationInterfaceArray)))); --index >= 0; ) {
+            J_S(({ void* c23_receiver = (void*) (J_L((*JAVA_AT(J_F(this->animationInterfaceArray), index)))); ((typeof(&IndexedAnimation_setFrame)) java_virtual_method(c23_receiver, "setFrame", "setFrame(int|)", (void*) &IndexedAnimation_setFrame))(c23_receiver, frameIndex); }));
         }
 }
 
 
 int32_t SliderAnimation_getFrame(SliderAnimation* this) {
-        return ({ void* c23_receiver = (void*) (this->animationInterfaceArray[0]); ((typeof(&IndexedAnimation_getFrame)) java_virtual_method(c23_receiver, "getFrame", "getFrame()", (void*) &IndexedAnimation_getFrame))(c23_receiver); });
+        return J_X(J_X(({ void* c23_receiver = (void*) (J_L((*JAVA_AT(J_F(this->animationInterfaceArray), 0)))); ((typeof(&IndexedAnimation_getFrame)) java_virtual_method(c23_receiver, "getFrame", "getFrame()", (void*) &IndexedAnimation_getFrame))(c23_receiver); })));
 }
 
 
 int32_t SliderAnimation_getSize(SliderAnimation* this) {
-        return ({ void* c23_receiver = (void*) (this->animationInterfaceArray[0]); ((typeof(&IndexedAnimation_getSize)) java_virtual_method(c23_receiver, "getSize", "getSize()", (void*) &IndexedAnimation_getSize))(c23_receiver); });
+        return J_X(J_X(({ void* c23_receiver = (void*) (J_L((*JAVA_AT(J_F(this->animationInterfaceArray), 0)))); ((typeof(&IndexedAnimation_getSize)) java_virtual_method(c23_receiver, "getSize", "getSize()", (void*) &IndexedAnimation_getSize))(c23_receiver); })));
 }
 
 
 void SliderAnimation_previousFrame(SliderAnimation* this) {
-        for (int32_t index = java_array_length(this->animationInterfaceArray); --index >= 0; ) {
-            ({ void* c23_receiver = (void*) (this->animationInterfaceArray[index]); ((typeof(&IndexedAnimation_previousFrame)) java_virtual_method(c23_receiver, "previousFrame", "previousFrame()", (void*) &IndexedAnimation_previousFrame))(c23_receiver); });
+        for (int32_t index = J_X(J_X(java_array_length(J_F(this->animationInterfaceArray)))); --index >= 0; ) {
+            J_S(({ void* c23_receiver = (void*) (J_L((*JAVA_AT(J_F(this->animationInterfaceArray), index)))); ((typeof(&IndexedAnimation_previousFrame)) java_virtual_method(c23_receiver, "previousFrame", "previousFrame()", (void*) &IndexedAnimation_previousFrame))(c23_receiver); }));
         }
 }
 
@@ -208,89 +212,89 @@ void (SliderAnimation_setSequence)(SliderAnimation* this, int32_t* sequence) {
 
 
 int32_t* SliderAnimation_getSequence(SliderAnimation* this) {
-        return PrimitiveIntUtil_getArrayInstance();
+        return J_X(J_X(PrimitiveIntUtil_getArrayInstance()));
 }
 
 
 // throws Exception
 void SliderAnimation_nextFrame(SliderAnimation* this) {
-        for (int32_t index = java_array_length(this->animationInterfaceArray); --index >= 0; ) {
-            ({ void* c23_receiver = (void*) (this->animationInterfaceArray[index]); ((typeof(&Animation_nextFrame)) java_virtual_method(c23_receiver, "nextFrame", "nextFrame()", (void*) &Animation_nextFrame))(c23_receiver); });
+        for (int32_t index = J_X(J_X(java_array_length(J_F(this->animationInterfaceArray)))); --index >= 0; ) {
+            J_S(({ void* c23_receiver = (void*) (J_L((*JAVA_AT(J_F(this->animationInterfaceArray), index)))); ((typeof(&Animation_nextFrame)) java_virtual_method(c23_receiver, "nextFrame", "nextFrame()", (void*) &Animation_nextFrame))(c23_receiver); }));
         }
 }
 
 
 void SliderAnimation_paintXY(SliderAnimation* this, Graphics* graphics, int32_t x, int32_t y) {
-        int32_t size = java_array_length(this->animationInterfaceArray);
+        int32_t size = J_X(J_X(java_array_length(J_F(this->animationInterfaceArray))));
         for (int32_t index = 0; index < size; index++) {
-            ({ void* c23_receiver = (void*) (this->animationInterfaceArray[index]); ((typeof(&Animation_paintXY)) java_virtual_method(c23_receiver, "paintXY", "paintXY(Graphics|int|int|)", (void*) &Animation_paintXY))(c23_receiver, graphics, x, y); });
+            J_S(({ void* c23_receiver = (void*) (J_L((*JAVA_AT(J_F(this->animationInterfaceArray), index)))); ((typeof(&Animation_paintXY)) java_virtual_method(c23_receiver, "paintXY", "paintXY(Graphics|int|int|)", (void*) &Animation_paintXY))(c23_receiver, graphics, x, y); }));
         }
 }
 
 
 void SliderAnimation_paintThreedXYZ(SliderAnimation* this, Graphics* graphics, int32_t x, int32_t y, int32_t z) {
-        int32_t size = java_array_length(this->animationInterfaceArray);
+        int32_t size = J_X(J_X(java_array_length(J_F(this->animationInterfaceArray))));
         for (int32_t index = 0; index < size; index++) {
-            ({ void* c23_receiver = (void*) (this->animationInterfaceArray[index]); ((typeof(&Animation_paintThreedXYZ)) java_virtual_method(c23_receiver, "paintThreedXYZ", "paintThreedXYZ(Graphics|int|int|int|)", (void*) &Animation_paintThreedXYZ))(c23_receiver, graphics, x, y, z); });
+            J_S(({ void* c23_receiver = (void*) (J_L((*JAVA_AT(J_F(this->animationInterfaceArray), index)))); ((typeof(&Animation_paintThreedXYZ)) java_virtual_method(c23_receiver, "paintThreedXYZ", "paintThreedXYZ(Graphics|int|int|int|)", (void*) &Animation_paintThreedXYZ))(c23_receiver, graphics, x, y, z); }));
         }
 }
 
 
 IndexedAnimation** SliderAnimation_getAnimationInterfaceArray(SliderAnimation* this) {
-        return this->animationInterfaceArray;
+        return J_X(J_F(this->animationInterfaceArray));
 }
 
 
 void SliderAnimation_setAnimationInterfaceArray(SliderAnimation* this, IndexedAnimation** animationInterfaceArray) {
-        this->animationInterfaceArray = animationInterfaceArray;
+        J_S(J_SET(this->animationInterfaceArray, animationInterfaceArray));
 }
 
 
 void SliderAnimation_setValue(SliderAnimation* this, int32_t value) {
         if (value >= 0 && value < 101) {
-            this->value = value;
-            int32_t newDx = this->dx + (value * this->width / 100);
-            ({ void* c23_receiver = (void*) (this->animationInterfaceArray[3]); ((typeof(&Animation_setDx)) java_virtual_method(c23_receiver, "setDx", "setDx(int|)", (void*) &Animation_setDx))(c23_receiver, newDx); });
-            CustomTextAnimation* customTextAnimation = (((CustomTextAnimation*) this->animationInterfaceArray[4]));
-            ({ void* c23_receiver = (void*) (customTextAnimation); ((typeof(&CustomTextAnimation_setText)) java_virtual_method(c23_receiver, "setText", "setText(String|)", (void*) &CustomTextAnimation_setText))(c23_receiver, java_string_of(this->value)); });
-            ({ void* c23_receiver = (void*) (customTextAnimation); ((typeof(&Animation_setDx)) java_virtual_method(c23_receiver, "setDx", "setDx(int|)", (void*) &Animation_setDx))(c23_receiver, newDx + (((typeof(&SliderAnimation_getThumbWidth)) java_virtual_method(this, "getThumbWidth", "getThumbWidth()", (void*) &SliderAnimation_getThumbWidth))(this) / 2) - (({ void* c23_receiver = (void*) (customTextAnimation); ((typeof(&CustomTextAnimation_getWidth)) java_virtual_method(c23_receiver, "getWidth", "getWidth()", (void*) &CustomTextAnimation_getWidth))(c23_receiver); }) / 2)); });
+            J_S(J_SET(this->value, value));
+            int32_t newDx = J_X(J_X(J_F(this->dx) + (J_X(J_X(value * J_F(this->width)) / 100))));
+            J_S(({ void* c23_receiver = (void*) (J_L((*JAVA_AT(J_F(this->animationInterfaceArray), 3)))); ((typeof(&Animation_setDx)) java_virtual_method(c23_receiver, "setDx", "setDx(int|)", (void*) &Animation_setDx))(c23_receiver, newDx); }));
+            J_VAR(CustomTextAnimation*, customTextAnimation, (J_X(((CustomTextAnimation*) J_L((*JAVA_AT(J_F(this->animationInterfaceArray), 4)))))));
+            J_S(({ void* c23_receiver = (void*) (customTextAnimation); ((typeof(&CustomTextAnimation_setText)) java_virtual_method(c23_receiver, "setText", "setText(String|)", (void*) &CustomTextAnimation_setText))(c23_receiver, J_X(java_string_of(J_F(this->value)))); }));
+            J_S(({ void* c23_receiver = (void*) (customTextAnimation); ((typeof(&Animation_setDx)) java_virtual_method(c23_receiver, "setDx", "setDx(int|)", (void*) &Animation_setDx))(c23_receiver, J_X(({ auto jo1 = J_X(J_X(newDx + (J_X(J_X(((typeof(&SliderAnimation_getThumbWidth)) java_virtual_method(this, "getThumbWidth", "getThumbWidth()", (void*) &SliderAnimation_getThumbWidth))(this)) / 2)))); jo1 - (J_X(J_X(({ void* c23_receiver = (void*) (customTextAnimation); ((typeof(&CustomTextAnimation_getWidth)) java_virtual_method(c23_receiver, "getWidth", "getWidth()", (void*) &CustomTextAnimation_getWidth))(c23_receiver); })) / 2)); }))); }));
         }
 }
 
 
 void SliderAnimation_setValue2(SliderAnimation* this, int32_t thumbX) {
         int32_t usedThumbX = thumbX;
-        int32_t maxX = this->width;
-        if (thumbX >= this->dx && thumbX < this->dx + this->width) {
+        int32_t maxX = J_X(J_F(this->width));
+        if (J_X(J_X(thumbX >= J_F(this->dx)) && J_X(thumbX < J_X(J_F(this->dx) + J_F(this->width))))) {
         } else if (thumbX < 0) {
             usedThumbX = 0;
         } else if (thumbX > maxX) {
             usedThumbX = maxX;
         }
-        int32_t value = (100 * usedThumbX / this->width);
+        int32_t value = J_X((J_X(java_int32_divide(100 * usedThumbX, J_F(this->width)))));
         if (value > 100) {
             value = 100;
         }
-        ((typeof(&SliderAnimation_setValue)) java_virtual_method(this, "setValue", "setValue(int|)", (void*) &SliderAnimation_setValue))(this, value);
+        J_S(((typeof(&SliderAnimation_setValue)) java_virtual_method(this, "setValue", "setValue(int|)", (void*) &SliderAnimation_setValue))(this, value));
 }
 
 
 int32_t SliderAnimation_getThumbDx(SliderAnimation* this) {
-        return ({ void* c23_receiver = (void*) (this->animationInterfaceArray[3]); ((typeof(&Animation_getDx)) java_virtual_method(c23_receiver, "getDx", "getDx()", (void*) &Animation_getDx))(c23_receiver); });
+        return J_X(J_X(({ void* c23_receiver = (void*) (J_L((*JAVA_AT(J_F(this->animationInterfaceArray), 3)))); ((typeof(&Animation_getDx)) java_virtual_method(c23_receiver, "getDx", "getDx()", (void*) &Animation_getDx))(c23_receiver); })));
 }
 
 
 int32_t SliderAnimation_getThumbWidth(SliderAnimation* this) {
-        return ({ void* c23_receiver = (void*) (this->animationInterfaceArray[3]); ((typeof(&IndexedAnimation_getWidth)) java_virtual_method(c23_receiver, "getWidth", "getWidth()", (void*) &IndexedAnimation_getWidth))(c23_receiver); });
+        return J_X(J_X(({ void* c23_receiver = (void*) (J_L((*JAVA_AT(J_F(this->animationInterfaceArray), 3)))); ((typeof(&IndexedAnimation_getWidth)) java_virtual_method(c23_receiver, "getWidth", "getWidth()", (void*) &IndexedAnimation_getWidth))(c23_receiver); })));
 }
 
 
 int32_t SliderAnimation_getValue(SliderAnimation* this) {
-        return this->value;
+        return J_X(J_F(this->value));
 }
 
 
 void SliderAnimation_setFocus(SliderAnimation* this, bool hasFocus) {
-        this->hasFocus = hasFocus;
+        J_S(J_SET(this->hasFocus, hasFocus));
 }
 

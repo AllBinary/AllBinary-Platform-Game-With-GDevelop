@@ -29,10 +29,10 @@ class GDRectOnlyPrimitiveDrawing : org_allbinary_animation_Animation.Animation
     alias ARectangleFilledAnimation = org_allbinary_animation_vector_ARectangleFilledAnimation.ARectangleFilledAnimation;
     alias BasicColor = org_allbinary_graphics_color_BasicColor.BasicColor;
     alias LogUtil = org_allbinary_logic_communication_log_LogUtil.LogUtil;
-    LogUtil logUtil;
-    private ARectangleFilledAnimation rectangleFilledAnimation;
-    int x;
-    int y;
+    LogUtil logUtil; alias logUtil_jfield = logUtil;
+    private ARectangleFilledAnimation rectangleFilledAnimation; alias rectangleFilledAnimation_jfield = rectangleFilledAnimation;
+    int x; alias x_jfield = x;
+    int y; alias y_jfield = y;
 
 // Java field initializers and instance initializer blocks run after the super constructor
 private void jfields_GDRectOnlyPrimitiveDrawing()

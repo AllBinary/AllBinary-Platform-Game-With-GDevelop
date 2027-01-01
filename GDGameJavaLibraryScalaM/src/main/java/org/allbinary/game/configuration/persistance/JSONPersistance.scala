@@ -24,6 +24,10 @@ class JSONPersistance(param_recordId : String) extends BasicPersitance(param_rec
         val recordId : String = param_recordId
     }
 
+    override def getRecordId(client : AbeClientInformationInterface) : String = {
+        return JSONPersistance.recordName(super.getRecordId(client))
+    }
+
     def loadAll(abeClientInformation : AbeClientInformationInterface) : Unit = {
         this.loadAll(abeClientInformation, 1)
     }
@@ -70,8 +74,21 @@ class JSONPersistance(param_recordId : String) extends BasicPersitance(param_rec
         outputStream.writeUTF(stringAsJSON.asInstanceOf[String])
         //final byte[] savedGameBytes = byteArrayOutputStream.toString().getBytes();
         val savedGameBytes : Array[Byte] = byteArrayOutputStream.toByteArray()
-        recordStore.addRecord(savedGameBytes, 0, savedGameBytes.length)
-        recordStore.closeRecordStore()
+        // Reads return the first record, so update it in place when the storage already exists.
+        try {
+            val records : RecordEnumeration = recordStore.enumerateRecords(NullRecordFilter.NULL_RECORD_FILTER, NullRecordComparator.NULL_RECORD_COMPARATOR, false)
+            try {
+                if (records.hasNextElement()) {
+                    recordStore.setRecord(records.nextRecordId(), savedGameBytes, 0, savedGameBytes.length)
+                } else {
+                    recordStore.addRecord(savedGameBytes, 0, savedGameBytes.length)
+                }
+            } finally {
+                records.destroy()
+            }
+        } finally {
+            recordStore.closeRecordStore()
+        }
     }
 
     def getJSONAsString() : String = {
@@ -85,6 +102,15 @@ class JSONPersistance(param_recordId : String) extends BasicPersitance(param_rec
 
 object JSONPersistance {
     private val JSON_ : String = "JSON "
+
+    // name but writes by the shortened name inside its store. Bound both up front.
+    def recordName(fullName : String) : String = {
+        if (fullName.length() <= 32) {
+            return fullName
+        }
+        val suffix : String = Integer.toHexString(fullName.hashCode())
+        return (fullName.substring(0, 31 - suffix.length()) + "_") + suffix
+    }
 
 }
 

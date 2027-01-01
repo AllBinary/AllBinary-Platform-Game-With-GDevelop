@@ -14,7 +14,8 @@
 // package org.allbinary.game.init
 
 const std = @import("std");
-const allocator = std.heap.page_allocator;
+const allocator = @import("zig/JavaHeap.zig").allocator;
+const JavaRc = @import("zig/JavaRc.zig");
 const String = @import("java/lang/String.zig").String;
 const Object = @import("java/lang/Object.zig").Object;
 const Inheritance = @import("zig/Inheritance.zig");
@@ -36,6 +37,7 @@ pub const GDGameJ2MEAnimationInterfaceFactoryResourceInitialization = struct {
         const this = allocator.create(Self) catch unreachable;
         this.* = .{};
         Inheritance.setDynamic(this);
+        JavaRc.born(this);
         this.jinit();
         return this;
     }
@@ -43,6 +45,7 @@ pub const GDGameJ2MEAnimationInterfaceFactoryResourceInitialization = struct {
     pub fn jinit(this: *Self) void {
         _ = &this;
         Inheritance.construct(&this.base, "create", .{});
+        if (Inheritance.thrown()) return;
         Inheritance.bindOverrides(this);
     }
     
@@ -50,9 +53,9 @@ pub const GDGameJ2MEAnimationInterfaceFactoryResourceInitialization = struct {
     // throws Exception
     pub fn init(self: *Self) void {
         _ = &self;
-        const featuredAnimationInterfaceFactoryInterfaceFactory: ?*FeaturedAnimationInterfaceFactoryInterfaceFactory = Inheritance.upcast(?*FeaturedAnimationInterfaceFactoryInterfaceFactory, FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance());
-        _ = Inheritance.call(featuredAnimationInterfaceFactoryInterfaceFactory.?, "add", .{ Inheritance.callStatic(GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory, "create1", .{ (jclinit_N65885: { Inheritance.clinit(GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory); break :jclinit_N65885 Inheritance.Declaring(GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory, "DEFAULT_IMAGE_ANIMATIONS").DEFAULT_IMAGE_ANIMATIONS; }) }) });
-        _ = Inheritance.call(featuredAnimationInterfaceFactoryInterfaceFactory.?, "add", .{ GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory.create() });
+        const featuredAnimationInterfaceFactoryInterfaceFactory: ?*FeaturedAnimationInterfaceFactoryInterfaceFactory = Inheritance.upcast(?*FeaturedAnimationInterfaceFactoryInterfaceFactory, (Inheritance.jx(FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()) orelse return));
+        _ = (Inheritance.jx(jcall_N65869: { const jcall_N65869_jo = featuredAnimationInterfaceFactoryInterfaceFactory; const jcall_N65869_ja = .{ (Inheritance.jx(GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory.create1(JavaRc.rd(Inheritance.Declaring(GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory, "DEFAULT_IMAGE_ANIMATIONS").DEFAULT_IMAGE_ANIMATIONS))) orelse return) }; break :jcall_N65869 Inheritance.call((jcall_N65869_jo orelse { Inheritance.raiseNull(); return; }), "add", jcall_N65869_ja); }) orelse return);
+        _ = jcall_N65942: { const jcall_N65942_jo = featuredAnimationInterfaceFactoryInterfaceFactory; const jcall_N65942_ja = .{ (Inheritance.jx(GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory.create()) orelse return) }; break :jcall_N65942 Inheritance.call((jcall_N65942_jo orelse { Inheritance.raiseNull(); return; }), "add", jcall_N65942_ja); };
     }
 };
 

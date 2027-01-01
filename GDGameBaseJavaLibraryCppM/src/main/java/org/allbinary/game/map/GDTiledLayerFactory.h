@@ -75,25 +75,30 @@ class GDTiledLayerFactory
             : public virtual Object
             , public virtual AllBinaryTiledLayerFactoryInterface {
 
-    private: TileLayer* tileLayer = {};
+    public: using JavaTwoStep = void;
+    public: explicit GDTiledLayerFactory(JavaBlank javaBlank);
+        
+    private: /*final*/JavaFin<TileLayer*> tileLayer = {};
 
-    private: TiledMap* map = {};
+    private: /*final*/JavaFin<TiledMap*> map = {};
 
-    private: Image* tileSetImage = {};
+    private: /*final*/JavaFin<Image*> tileSetImage = {};
 
-    private: BasicColor* debugColor = {};
+    private: /*final*/JavaFin<BasicColor*> debugColor = {};
 
-    private: AllBinaryTiledLayer* useAsMiniAllBinaryTiledLayerLateInit = {};
+    private: JavaVar<AllBinaryTiledLayer*> useAsMiniAllBinaryTiledLayerLateInit = {};
 
-public: GDTiledLayerFactory(TileLayer* tileLayer, std::vector<int32_t> cellTypeIdToGeographicMapCellType, TiledMap* map, Image* tileSetImage, BasicColor* debugColor);
+public: GDTiledLayerFactory(TileLayer* tileLayer, JavaArray<int32_t> cellTypeIdToGeographicMapCellType, TiledMap* map, Image* tileSetImage, BasicColor* debugColor);
+public: void javaConstruct(TileLayer* tileLayer, JavaArray<int32_t> cellTypeIdToGeographicMapCellType, TiledMap* map, Image* tileSetImage, BasicColor* debugColor);
+    public: //array parameters by reference: temporaries
 
                 //@Throws(Exception.constructor)
             
-    public: AllBinaryTiledLayer* getInstance(RaceTrackInfo* raceTrackInfo, RaceTrackData* raceTrackData);
+    public: virtual AllBinaryTiledLayer* getInstance(RaceTrackInfo* raceTrackInfo, RaceTrackData* raceTrackData);
 
                 //@Throws(Exception.constructor)
             
-    public: AllBinaryTiledLayer* getMiniInstance(RaceTrackData* raceTrackData);
+    public: virtual AllBinaryTiledLayer* getMiniInstance(RaceTrackData* raceTrackData);
 
 };
 

@@ -56,12 +56,21 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-GDObjectStrings::GDObjectStrings() {
+GDObjectStrings::GDObjectStrings() : GDObjectStrings(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
         }
-        auto GDObjectStrings::instance_owner() -> GDObjectStrings* { static std::unique_ptr<GDObjectStrings> value(new GDObjectStrings()); return value.get(); }
-GDObjectStrings* GDObjectStrings::instance = nullptr;
+        
+auto GDObjectStrings::javaConstruct() -> void {
+        }
+        
+GDObjectStrings::GDObjectStrings(JavaBlank javaBlank) {
+            (void) javaBlank;
+        }
 
-    auto GDObjectStrings::getInstance() -> GDObjectStrings* { return instance_owner(); }
+        auto GDObjectStrings::instance_owner() -> JavaVar<GDObjectStrings*>& { static JavaOnce<JavaVar<GDObjectStrings*>> value; return value.get([](JavaVar<GDObjectStrings*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDObjectStrings>().get())); }); }
+/*final*/JavaFin<GDObjectStrings*> GDObjectStrings::instance = std::move(GDObjectStrings::instance_owner());
+
+    auto GDObjectStrings::getInstance() -> GDObjectStrings* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 
 
 

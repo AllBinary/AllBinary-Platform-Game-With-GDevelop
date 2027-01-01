@@ -8,6 +8,11 @@ import { Object } from '../../../../../../java/lang/Object.js';
 //not plain js import { StringUtil } 
 const StringUtil = globalThis.org.allbinary.logic.string.StringUtil;
 //Current folder imports from return types, extended types, and scope (deduplicated)
+function jr$scmp(a, b) { const size = globalThis.Math.min(a.length, b.length); for (let i = 0; i < size; i++) {
+    const c = a.charCodeAt(i) - b.charCodeAt(i);
+    if (c !== 0)
+        return c;
+} return a.length - b.length; }
 export class GDEventTypeFactory extends Object {
     constructor() {
         super(...arguments);
@@ -25,35 +30,35 @@ export class GDEventTypeFactory extends Object {
         return GDEventTypeFactory.instance;
     }
     get(type) {
-        if (type.compareTo(this.COMMENT) == 0) {
+        if (jr$scmp(type, this.COMMENT) == 0) {
             //if statement needs to be on the same line and ternary does not work the same way.
             return this.COMMENT;
         }
-        else if (type.compareTo(this.FOR_EACH) == 0) {
+        else if (jr$scmp(type, this.FOR_EACH) == 0) {
             //if statement needs to be on the same line and ternary does not work the same way.
             return this.FOR_EACH;
         }
-        else if (type.compareTo(this.FOR_EACH_CHILD) == 0) {
+        else if ((this.FOR_EACH_CHILD === type) || ("BuiltinCommonInstructions::ForEachChildVariable" === type)) {
             //if statement needs to be on the same line and ternary does not work the same way.
             return this.FOR_EACH_CHILD;
         }
-        else if (type.compareTo(this.GROUP) == 0) {
+        else if (jr$scmp(type, this.GROUP) == 0) {
             //if statement needs to be on the same line and ternary does not work the same way.
             return this.GROUP;
         }
-        else if (type.compareTo(this.LINK) == 0) {
+        else if (jr$scmp(type, this.LINK) == 0) {
             //if statement needs to be on the same line and ternary does not work the same way.
             return this.LINK;
         }
-        else if (type.compareTo(this.REPEAT) == 0) {
+        else if (jr$scmp(type, this.REPEAT) == 0) {
             //if statement needs to be on the same line and ternary does not work the same way.
             return this.REPEAT;
         }
-        else if (type.compareTo(this.STANDARD) == 0) {
+        else if (jr$scmp(type, this.STANDARD) == 0) {
             //if statement needs to be on the same line and ternary does not work the same way.
             return this.STANDARD;
         }
-        else if (type.compareTo(this.WHILE) == 0) {
+        else if (jr$scmp(type, this.WHILE) == 0) {
             //if statement needs to be on the same line and ternary does not work the same way.
             return this.WHILE;
         }

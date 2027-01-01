@@ -26,7 +26,7 @@ class GDBehaviorMetadata {
     static const String COMPARE_ = "Compare ";
     late CommonSeps commonSeps;
     late GDParameterFactory parameterFactory;
-    late String extensionNamespace;
+    dynamic extensionNamespace;
     late String aname;
     late String fullname;
     late String defaultName;
@@ -82,7 +82,7 @@ class GDBehaviorMetadata {
     
 
     GDInstructionMetadata addCondition(String name, String fullname, String description, String sentence, String group, String icon, String smallicon) {
-        final String nameWithNamespace = (this.extensionNamespace.isEmpty ? name : this.extensionNamespace + name);
+        final String nameWithNamespace = (this.extensionNamespace.isEmpty ? name : jstr(this.extensionNamespace) + jstr(name));
         final GDInstructionMetadata instructionMetadata = GDInstructionMetadata(this.extensionNamespace, nameWithNamespace, fullname, description, sentence, group, icon, smallicon);
         this.conditionInstructionMetadataList.add(instructionMetadata);
         return instructionMetadata;
@@ -90,7 +90,7 @@ class GDBehaviorMetadata {
     
 
     GDInstructionMetadata addAction(String name, String fullname, String description, String sentence, String group, String icon, String smallicon) {
-        final String nameWithNamespace = (this.extensionNamespace.isEmpty ? name : this.extensionNamespace + name);
+        final String nameWithNamespace = (this.extensionNamespace.isEmpty ? name : jstr(this.extensionNamespace) + jstr(name));
         final GDInstructionMetadata instructionMetadata = GDInstructionMetadata(this.extensionNamespace, nameWithNamespace, fullname, description, sentence, group, icon, smallicon);
         this.actionInstructionMetadataList.add(instructionMetadata);
         return instructionMetadata;
@@ -98,7 +98,7 @@ class GDBehaviorMetadata {
     
 
     GDInstructionMetadata addScopedCondition(String name, String fullname, String description, String sentence, String group, String icon, String smallicon) {
-        final dynamic nameWithNamespace = StringBuilder().append(this.getName()).append(GDPlatformExtension.getInstance().NAMESPACE_SEP).append(name).toString();
+        final String nameWithNamespace = StringBuilder().append(this.getName()).append(GDPlatformExtension.getInstance().NAMESPACE_SEP).append(name).toString();
         final GDInstructionMetadata instructionMetadata = GDInstructionMetadata(this.extensionNamespace, nameWithNamespace, fullname, description, sentence, group, icon, smallicon);
         this.nameToConditionInstructionMetadataMap.put(nameWithNamespace, instructionMetadata);
         return instructionMetadata;
@@ -106,7 +106,7 @@ class GDBehaviorMetadata {
     
 
     GDInstructionMetadata addScopedAction(String name, String fullname, String description, String sentence, String group, String icon, String smallicon) {
-        final dynamic nameWithNamespace = StringBuilder().append(this.getName()).append(GDPlatformExtension.getInstance().NAMESPACE_SEP).append(name).toString();
+        final String nameWithNamespace = StringBuilder().append(this.getName()).append(GDPlatformExtension.getInstance().NAMESPACE_SEP).append(name).toString();
         final GDInstructionMetadata instructionMetadata = GDInstructionMetadata(this.extensionNamespace, nameWithNamespace, fullname, description, sentence, group, icon, smallicon);
         this.nameToActionInstructionMetadataMap.put(nameWithNamespace, instructionMetadata);
         return instructionMetadata;
@@ -130,7 +130,7 @@ class GDBehaviorMetadata {
     GDMultipleInstructionMetadata addExpressionAndConditionAndAction(String type, String name, String fullname, String descriptionSubject, String sentenceName, String group, String icon) {
         final GDExpressionMetadata expression = ((type == this.parameterFactory.NUMBER) ? this.addExpression(name, fullname, StringBuilder().append(GDBehaviorMetadata.RETURN_).append(descriptionSubject).append(this.commonSeps.PERIOD).toString(), group, icon) : this.addStrExpression(name, fullname, StringBuilder().append(GDBehaviorMetadata.RETURN_).append(descriptionSubject).append(this.commonSeps.PERIOD).toString(), group, icon));
         final GDInstructionMetadata conditionInstructionMetadata = this.addScopedCondition(name, fullname, StringBuilder().append(GDBehaviorMetadata.COMPARE_).append(descriptionSubject).append(this.commonSeps.PERIOD).toString(), sentenceName, group, icon, icon);
-        final GDInstructionMetadata actionInstructionMetadata = this.addScopedAction("Set" + name, fullname, StringBuilder().append(GDBehaviorMetadata.COMPARE_).append(descriptionSubject).append(this.commonSeps.PERIOD).toString(), sentenceName, group, icon, icon);
+        final GDInstructionMetadata actionInstructionMetadata = this.addScopedAction("Set" + jstr(name), fullname, StringBuilder().append(GDBehaviorMetadata.COMPARE_).append(descriptionSubject).append(this.commonSeps.PERIOD).toString(), sentenceName, group, icon, icon);
         return GDMultipleInstructionMetadata(expression, conditionInstructionMetadata, actionInstructionMetadata);
     }
     

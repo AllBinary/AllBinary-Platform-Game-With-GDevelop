@@ -51,17 +51,17 @@ class GDGameLayerFactory : JObjectBase
     alias ViewPosition = org_allbinary_view_ViewPosition.ViewPosition;
     alias GDAnimationBehaviorBaseFactory = org_allbinary_game_layer_GDAnimationBehaviorBaseFactory.GDAnimationBehaviorBaseFactory;
     alias GDGameLayer = org_allbinary_game_layer_GDGameLayer.GDGameLayer;
-    LogUtil logUtil;
-    BasicArrayList behaviorList;
-    Group[] groupInterface;
-    AnimationInterfaceFactoryInterface[] animationInterfaceFactoryInterfaceArray;
-    BasicAnimationInterfaceFactoryInterface[] proceduralAnimationInterfaceFactoryInterfaceArray;
-    Rectangle layerInfo;
-    Rectangle[][] rectangleArrayOfArrays;
-    GDAnimationBehaviorBaseFactory animationBehaviorFactory;
-    BasicArrayList gameLayerList;
-    BasicArrayList gameLayerDestroyedList;
-    bool resetAnimationBehavior;
+    LogUtil logUtil; alias logUtil_jfield = logUtil;
+    BasicArrayList behaviorList; alias behaviorList_jfield = behaviorList;
+    Group[] groupInterface; alias groupInterface_jfield = groupInterface;
+    AnimationInterfaceFactoryInterface[] animationInterfaceFactoryInterfaceArray; alias animationInterfaceFactoryInterfaceArray_jfield = animationInterfaceFactoryInterfaceArray;
+    BasicAnimationInterfaceFactoryInterface[] proceduralAnimationInterfaceFactoryInterfaceArray; alias proceduralAnimationInterfaceFactoryInterfaceArray_jfield = proceduralAnimationInterfaceFactoryInterfaceArray;
+    Rectangle layerInfo; alias layerInfo_jfield = layerInfo;
+    Rectangle[][] rectangleArrayOfArrays; alias rectangleArrayOfArrays_jfield = rectangleArrayOfArrays;
+    GDAnimationBehaviorBaseFactory animationBehaviorFactory; alias animationBehaviorFactory_jfield = animationBehaviorFactory;
+    BasicArrayList gameLayerList; alias gameLayerList_jfield = gameLayerList;
+    BasicArrayList gameLayerDestroyedList; alias gameLayerDestroyedList_jfield = gameLayerDestroyedList;
+    bool resetAnimationBehavior; alias resetAnimationBehavior_jfield = resetAnimationBehavior;
 
 // Java field initializers and instance initializer blocks run after the super constructor
 private void jfields_GDGameLayerFactory()
@@ -88,9 +88,9 @@ private void jfields_GDGameLayerFactory()
 
     GDGameLayer create(int layoutIndex, string name, GDObject gdObject, float scaleX, float scaleY, GDConditionWithGroupActions collidableBehavior)
     {
-        if (!jstring_startsWith(name, gdObject.name)) {
+        if (!jstring_startsWith(name, gdObject.name_jfield)) {
             string animationName = (cast(int) this.animationInterfaceFactoryInterfaceArray.length > 0 ? jstr(this.animationInterfaceFactoryInterfaceArray[0]) : "empty");
-            this.logUtil.put(jstr(new StringMaker().append(name).append(" GDObject name: ").append(gdObject.name).append(" animationInterfaceFactoryInterfaceArray size: ").appendint(cast(int) this.animationInterfaceFactoryInterfaceArray.length).append(" animationInterfaceFactoryInterfaceArray[0]: ").append(animationName)), this, "create", new JException());
+            this.logUtil.put(jstr(new StringMaker().append(name).append(" GDObject name: ").append(gdObject.name_jfield).append(" animationInterfaceFactoryInterfaceArray size: ").appendint(cast(int) this.animationInterfaceFactoryInterfaceArray.length).append(" animationInterfaceFactoryInterfaceArray[0]: ").append(animationName)), this, "create", new JException());
         }
         Rectangle rectangle = new Rectangle(PointFactory.getInstance().ZERO_ZERO, jdoubleToInt((cast(float) (this.layerInfo.getWidth()) * scaleX)), jdoubleToInt((cast(float) (this.layerInfo.getHeight()) * scaleY)));
         gdObject.updateScale(scaleX, scaleY);

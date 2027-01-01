@@ -1,4 +1,4 @@
-{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules #-}
+{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules, BangPatterns #-}
 {-# LANGUAGE TypeOperators, FlexibleInstances, FlexibleContexts, DataKinds, TypeApplications, MultiParamTypeClasses, UndecidableInstances #-}
 {-# OPTIONS_GHC -fno-cse -fno-full-laziness #-}
 -- 
@@ -134,14 +134,15 @@ init_1 this jsonObject = do
         jset (this).displayMode (assignedValue)
         assignedValue <- (JSONObject.getInt jsonObject (jget (projectStrings).lAYER_INDEX))
         jset (this).layerIndex (assignedValue)
-        levelIndex <- jpure (0)
+        levelIndex <- newIORef =<< jpure (0 :: Int)
         (JSONObject.has jsonObject (jget (projectStrings).lEVEL_INDEX)) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
-            Control.Monad.void (JSONObject.getInt jsonObject (jget (projectStrings).lEVEL_INDEX))
-        jset (this).levelIndex (levelIndex)
-        assignedValue <- (JSONObject.getNumber jsonObject (jget (projectStrings).aNIMATION_SPEED_SCALE))
-        jset (this).animationSpeedScale (assignedValue)
-        assignedValue <- (JSONObject.getNumber jsonObject (jget (projectStrings).aNIMATION_FPS))
-        jset (this).animationFps (assignedValue)
+            assignedValue <- (JSONObject.getInt jsonObject (jget (projectStrings).lEVEL_INDEX))
+            jset levelIndex (assignedValue)
+        jset (this).levelIndex ((jget levelIndex))
+        hoisted_N66528 <- (JSONObject.getDouble jsonObject (jget (projectStrings).aNIMATION_SPEED_SCALE))
+        jset (this).animationSpeedScale ((Prelude.realToFrac (hoisted_N66528) :: Double))
+        hoisted_N66602 <- (JSONObject.getDouble jsonObject (jget (projectStrings).aNIMATION_FPS))
+        jset (this).animationFps ((Prelude.realToFrac (hoisted_N66602) :: Double))
         pure ()
 
 

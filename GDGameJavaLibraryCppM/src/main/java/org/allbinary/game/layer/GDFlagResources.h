@@ -53,11 +53,15 @@ class NullUtil;
         
 class GDFlagResources: public FlagGameResources {
 
-    private: static Object* instance;
+    private: static JavaVar<Object*> instance;
 
     public: static FlagGameResources* getInstance();
 
+    public: using JavaTwoStep = void;
+    public: explicit GDFlagResources(JavaBlank javaBlank);
+        
 private: GDFlagResources();
+public: void javaConstruct();
 
 
 };

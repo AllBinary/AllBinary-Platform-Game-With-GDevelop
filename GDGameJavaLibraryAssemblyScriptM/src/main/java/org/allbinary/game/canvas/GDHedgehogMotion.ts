@@ -81,8 +81,8 @@
         if (!body!.jump && body!.previousJump && body!.vy < -jump * jumpReducer) {
             body!.vy = -jump * jumpReducer;
         }
-        let steps: i32 = JMath.max(1, JMath.toInt(JMath.ceil(JMath.min(100, milliseconds) / 8.0))); if (JThrowable.pending !== null) return;
-        let dt: f64 = JMath.min(100, milliseconds) * 0.001 / steps; if (JThrowable.pending !== null) return;
+        let steps: i32 = JMath.max(1, JMath.toInt(JMath.ceil((<f64>((<f64>(JMath.min(100, milliseconds))))) / 8.0))); if (JThrowable.pending !== null) return;
+        let dt: f64 = (<f64>((<f64>(JMath.min(100, milliseconds))))) * 0.001 / (<f64>(steps)); if (JThrowable.pending !== null) return;
         for (let i: i32 = 0; i < steps; i++) {
             let bottom: f64 = body!.y + foot;
             let rate: f64 = (body!.grounded ? ((direction == 0 ? friction : ((body!.vx * direction < 0 ? braking : acceleration)))) : airAcceleration);
@@ -97,7 +97,7 @@
             body!.x += dx;
             { const jo = body; const jt = JMath.min(fallLimit, body!.vy + gravity * dt); if (JThrowable.pending !== null) return; jo!.vy = jt; }; if (JThrowable.pending !== null) return;
             let dy: f64 = body!.vy * dt;
-            let snap: f64 = (body!.grounded ? JMath.max(3, JMath.abs(dx) + 1) : 1); if (JThrowable.pending !== null) return;
+            let snap: f64 = (body!.grounded ? JMath.max(3, JMath.abs(dx) + 1.0) : 1); if (JThrowable.pending !== null) return;
             let surface: f64 = profile!.support(body!.x + sensor, bottom, snap, JMath.max(snap, dy)); if (JThrowable.pending !== null) return;
             if (body!.vy >= 0 && JDouble.isFinite(surface)) { if (JThrowable.pending !== null) return;
                 body!.y = surface - foot;
@@ -160,13 +160,13 @@ export class Body extends JObject {
             if (JThrowable.pending !== null) return this;
             super.jinit_JObject_0();
             this.jfields_Body();
-            { const jt = layer!.getXP(); if (JThrowable.pending !== null) return this; this.x = jt; }; if (JThrowable.pending !== null) return this;
-            { const jt = layer!.getYP(); if (JThrowable.pending !== null) return this; this.y = jt; }; if (JThrowable.pending !== null) return this;
+            { const jt = (<f64>(layer!.getXP())); if (JThrowable.pending !== null) return this; this.x = jt; }; if (JThrowable.pending !== null) return this;
+            { const jt = (<f64>(layer!.getYP())); if (JThrowable.pending !== null) return this; this.y = jt; }; if (JThrowable.pending !== null) return this;
             return this;
         }
 }
 
-@global export class Profile extends JObject {
+export class Profile extends JObject {
 
     jclassName(): string {
         return "org.allbinary.game.canvas.Profile";

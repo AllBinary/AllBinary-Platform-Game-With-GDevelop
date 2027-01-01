@@ -69,9 +69,9 @@
         (set (this :f_minFPS) (JR/invoke _properties :jm_getInt (_gdProjectStrings :f_MIN_FPS)))
         (set (this :f_verticalSyncActivatedByDefault) (JR/invoke _properties :jm_getBoolean (_gdProjectStrings :f_VERTICAL_SYNC)))
         (set (this :f_scaleMode) (JR/invoke _properties :jm_getString (_gdProjectStrings :f_SCALE_MODE)))
-        (set (this :f_adaptGameResolutionAtRuntime) (JR/invoke _properties :jm_getBoolean (_gdProjectStrings :f_ADAPT_GAME_RESOLUTION_AT_RUNTIME)))
+        (set (this :f_adaptGameResolutionAtRuntime) (and (JR/invoke _properties :jm_has (_gdProjectStrings :f_ADAPT_GAME_RESOLUTION_AT_RUNTIME)) (JR/invoke _properties :jm_getBoolean (_gdProjectStrings :f_ADAPT_GAME_RESOLUTION_AT_RUNTIME))))
         (set (this :f_sizeOnStartupMode) (JR/invoke _properties :jm_getString (_gdProjectStrings :f_SIZE_ON_STARTUP_MODE)))
-        (set (this :f_projectUuid) (JR/invoke _properties :jm_getString (_gdProjectStrings :f_PROJECT_UUID)))
+        (set (this :f_projectUuid) (if (JR/invoke _properties :jm_has (_gdProjectStrings :f_PROJECT_UUID)) (JR/invoke _properties :jm_getString (_gdProjectStrings :f_PROJECT_UUID)) ((StringUtil/jm_getInstance) :f_EMPTY_STRING)))
         (var _resourceJSONObject (JR/invoke _gameAsConfiguration :jm_getJSONObject (_gdProjectStrings :f_RESOURCES)))
         (set (this :f_resourcesManager) (GDResourcesManager/jnew_1 _resourceJSONObject))
         (var _objectFactory (GDObjectFactory/jm_getInstance))
@@ -80,41 +80,41 @@
         (var _objectJSONObject nil)
         (do
             (var _index 0)
-            (while (< _index _size)
+            (while (< (let [jv _index] jv) _size)
                 (do
             (set _objectJSONObject (JR/invoke _objectJSONArray :jm_getJSONObject _index))
             (JR/invoke (this :f_objectList) :jm_add (JR/invoke _objectFactory :jm_create _objectJSONObject)))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (JR/invoke (this :f_logUtil) :jm_putF (string (this :f_OBJECTS) (JR/str (JR/invoke (this :f_objectList) :jm_size))) this (this :f_LOAD))
+        (JR/invoke (this :f_logUtil) :jm_putF (string (JR/str (this :f_OBJECTS)) (JR/str (JR/invoke (this :f_objectList) :jm_size))) this (this :f_LOAD))
         (var _variableJSONArray (JR/invoke _gameAsConfiguration :jm_getJSONArray (_gdProjectStrings :f_VARIABLES)))
         (set _size (JR/invoke _variableJSONArray :jm_length))
         (do
             (var _index 0)
-            (while (< _index _size)
+            (while (< (let [jv _index] jv) _size)
                 (do
             (JR/invoke (this :f_variableList) :jm_add (GDVariable/jnew_1 (JR/invoke _variableJSONArray :jm_getJSONObject _index))))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (JR/invoke (this :f_logUtil) :jm_putF (string (this :f_VARIABLES) (JR/str (JR/invoke (this :f_variableList) :jm_size))) this (this :f_LOAD))
+        (JR/invoke (this :f_logUtil) :jm_putF (string (JR/str (this :f_VARIABLES)) (JR/str (JR/invoke (this :f_variableList) :jm_size))) this (this :f_LOAD))
         (var _layoutsJSONArray (JR/invoke _gameAsConfiguration :jm_getJSONArray (_gdProjectStrings :f_LAYOUTS)))
         (set _size (JR/invoke _layoutsJSONArray :jm_length))
         (do
             (var _index 0)
-            (while (< _index _size)
+            (while (< (let [jv _index] jv) _size)
                 (do
             (set _objectJSONObject (JR/invoke _layoutsJSONArray :jm_getJSONObject _index))
             (JR/invoke (this :f_layoutList) :jm_add (GDLayout/jnew_1 _objectJSONObject)))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (JR/invoke (this :f_logUtil) :jm_putF (string (this :f_LAYOUTS) (JR/str (JR/invoke (this :f_layoutList) :jm_size))) this (this :f_LOAD))
+        (JR/invoke (this :f_logUtil) :jm_putF (string (JR/str (this :f_LAYOUTS)) (JR/str (JR/invoke (this :f_layoutList) :jm_size))) this (this :f_LOAD))
         (var _externalLayoutsJSONArray (JR/invoke _gameAsConfiguration :jm_getJSONArray (_gdProjectStrings :f_EXTERNAL_LAYOUTS)))
         (set _size (JR/invoke _externalLayoutsJSONArray :jm_length))
         (do
             (var _index 0)
-            (while (< _index _size)
+            (while (< (let [jv _index] jv) _size)
                 (do
             (set _objectJSONObject (JR/invoke _externalLayoutsJSONArray :jm_getJSONObject _index))
             (JR/invoke (this :f_externalLayoutList) :jm_add (GDExternalLayout/jnew_1 _objectJSONObject)))
                 (do (set _index (JR/i32 (+ _index 1))))))
-        (JR/invoke (this :f_logUtil) :jm_putF (string (this :f_EXTERNAL_LAYOUT) (JR/str (JR/invoke (this :f_externalLayoutList) :jm_size))) this (this :f_LOAD))))
+        (JR/invoke (this :f_logUtil) :jm_putF (string (JR/str (this :f_EXTERNAL_LAYOUT)) (JR/str (JR/invoke (this :f_externalLayoutList) :jm_size))) this (this :f_LOAD))))
 
 (set jproto @{:java-type "GDProject" :java-interfaces [] :jm_load jm_load :types_jm_load_1 ["Any" "JSONObject" ]  :jm_load_1 jm_load})
 

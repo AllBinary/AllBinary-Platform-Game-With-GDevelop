@@ -61,6 +61,7 @@ struct GDGameLayerFactory {
     BasicArrayList* gameLayerDestroyedList;
     bool resetAnimationBehavior;
 };
+extern const JavaRefs GDGameLayerFactory_refs;
 
 
 GDGameLayerFactory* GDGameLayerFactory_new(BasicArrayList* gameLayerList, BasicArrayList* gameLayerDestroyedList, Group** groupInterface, BasicArrayList* behaviorList, AnimationInterfaceFactoryInterface** animationInterfaceFactoryInterfaceArray, BasicAnimationInterfaceFactoryInterface** proceduralAnimationInterfaceFactoryInterfaceArray, Rectangle* layerInfo, Rectangle*** rectangleArrayOfArrays, GDAnimationBehaviorBaseFactory* animationBehaviorFactory, bool resetAnimationBehavior);

@@ -36,41 +36,45 @@
 
 static GDFlagLayerInterfaceFactory* GDFlagLayerInterfaceFactory_instance;
 static const char* GDFlagLayerInterfaceFactory_NAME = "GDFlagLayerInterfaceFactory";
+JAVA_REFS_OF(GDFlagLayerInterfaceFactory, nullptr, JAVA_FIELD_OFFSET(GDFlagLayerInterfaceFactory, logUtil), JAVA_FIELD_OFFSET(GDFlagLayerInterfaceFactory, index), -1);
 
 
 
+
+
+static void GDFlagLayerInterfaceFactory_staticInitBody(void) {
+    J_S(J_SET(GDFlagLayerInterfaceFactory_instance, J_X(GDFlagLayerInterfaceFactory_new())));
+}
 
 void GDFlagLayerInterfaceFactory_staticInit(void) {
-    static bool initialized = false;
-    if (initialized) {
-        return;
-    }
-    initialized = true;
-    GDFlagLayerInterfaceFactory_instance = GDFlagLayerInterfaceFactory_new();
+    static JavaClassState java_class_state;
+    JAVA_CLASS_INITIALIZE(java_class_state, "org.allbinary.game.layer.GDFlagLayerInterfaceFactory", GDFlagLayerInterfaceFactory_staticInitBody);
 }
 
 void GDFlagLayerInterfaceFactory_register(void) {
-    static bool registered = false;
+    static volatile bool registered = false;
     if (registered) {
         return;
     }
-    registered = true;
     java_register_class("GDFlagLayerInterfaceFactory", nullptr);
+    java_register_class_name("GDFlagLayerInterfaceFactory", "org.allbinary.game.layer.GDFlagLayerInterfaceFactory");
+    java_register_interfaces("GDFlagLayerInterfaceFactory", " LayerInterfaceFactoryInterface ");
     java_register_method("GDFlagLayerInterfaceFactory", "<new>", (void*) GDFlagLayerInterfaceFactory_new);
     java_register_method("GDFlagLayerInterfaceFactory", "getNextInstance", (void*) GDFlagLayerInterfaceFactory_getNextInstance);
     java_register_method("GDFlagLayerInterfaceFactory", "getNextInstance(ABHashtable|int|int|int|)", (void*) GDFlagLayerInterfaceFactory_getNextInstance);
     java_register_method("GDFlagLayerInterfaceFactory", "getNextInstance@5", (void*) GDFlagLayerInterfaceFactory_getNextInstance);
+    registered = true;
 }
 
 static void GDFlagLayerInterfaceFactory_initFields(GDFlagLayerInterfaceFactory* this) {
-    this->logUtil = LogUtil_getInstance();
-    this->index = 0;
+    J_S(J_SET(this->logUtil, J_X(LogUtil_getInstance())));
+    J_S(J_SET(this->index, 0));
 }
 
 
 GDFlagLayerInterfaceFactory* GDFlagLayerInterfaceFactory_getInstance(void) {
     GDFlagLayerInterfaceFactory_staticInit();
-        return (GDFlagLayerInterfaceFactory_staticInit(), GDFlagLayerInterfaceFactory_instance);
+        return J_X(J_LS(GDFlagLayerInterfaceFactory_staticInit(), GDFlagLayerInterfaceFactory_instance));
 }
 
 
@@ -81,7 +85,7 @@ void GDFlagLayerInterfaceFactory_init(GDFlagLayerInterfaceFactory* this) {
 }
 
 GDFlagLayerInterfaceFactory* GDFlagLayerInterfaceFactory_new(void) {
-    GDFlagLayerInterfaceFactory* this = java_object_alloc(sizeof(GDFlagLayerInterfaceFactory), "GDFlagLayerInterfaceFactory");
+    GDFlagLayerInterfaceFactory* this = JAVA_NEW(GDFlagLayerInterfaceFactory);
     GDFlagLayerInterfaceFactory_init(this);
     return this;
 }
@@ -89,19 +93,19 @@ GDFlagLayerInterfaceFactory* GDFlagLayerInterfaceFactory_new(void) {
 
 // throws Exception
 AllBinaryLayer* GDFlagLayerInterfaceFactory_getNextInstance(GDFlagLayerInterfaceFactory* this, ABHashtable* hashtable, int32_t x, int32_t y, int32_t z) {
-        BasicArrayList* gameLayerList = BasicArrayListD_new();
-        BasicArrayList* gameLayerDestroyedList = BasicArrayListD_new();
-        BasicArrayList* behaviorList = BasicArrayListD_new();
-        Group** groupInterface = ((Group**) java_array_from(sizeof(Group*), sizeof((Group*[]){  }) / sizeof(Group*), (Group*[]){  }));
-        AnimationInterfaceFactoryInterface** animationInterfaceFactoryInterfaceArray = ((AnimationInterfaceFactoryInterface**) java_array_from(sizeof(AnimationInterfaceFactoryInterface*), sizeof((AnimationInterfaceFactoryInterface*[]){ NullRotationAnimationFactory_getFactoryInstance() }) / sizeof(AnimationInterfaceFactoryInterface*), (AnimationInterfaceFactoryInterface*[]){ NullRotationAnimationFactory_getFactoryInstance() }));
-        BasicAnimationInterfaceFactoryInterface** proceduralAnimationInterfaceFactoryInterfaceArray = ((BasicAnimationInterfaceFactoryInterface**) java_array_from(sizeof(BasicAnimationInterfaceFactoryInterface*), sizeof((BasicAnimationInterfaceFactoryInterface*[]){ NullRotationAnimationFactory_getFactoryInstance() }) / sizeof(BasicAnimationInterfaceFactoryInterface*), (BasicAnimationInterfaceFactoryInterface*[]){ NullRotationAnimationFactory_getFactoryInstance() }));
-        Rectangle* layerInfo = (RectangleFactory_staticInit(), RectangleFactory_SINGLETON);
-        Rectangle*** rectangleArrayOfArrays = (RectangleFactory_staticInit(), RectangleFactory_ARRAY_OF_ARRAYS);
-        GDGameLayerFactory* gameLayerFactory = GDGameLayerFactory_new(gameLayerList, gameLayerDestroyedList, groupInterface, behaviorList, animationInterfaceFactoryInterfaceArray, proceduralAnimationInterfaceFactoryInterfaceArray, layerInfo, rectangleArrayOfArrays, GDRotationBehaviorFactory_getInstance(), false);
-        GDObject* gdObject = GDObject_new(0, 0, GDFlagLayerInterfaceFactory_NAME, StringUtil_getInstance()->EMPTY_STRING);
-        ({ void* c23_receiver = (void*) (gdObject); ((typeof(&GDObject_set)) java_virtual_method(c23_receiver, "set", "set(String|int|int|int|)", (void*) &GDObject_set))(c23_receiver, StringUtil_getInstance()->EMPTY_STRING, x, y, z); });
-        GDGameLayer* layer = ({ void* c23_receiver = (void*) (gameLayerFactory); ((typeof(&GDGameLayerFactory_create)) java_virtual_method(c23_receiver, "create", "create(int|String|GDObject|float|float|GDConditionWithGroupActions|)", (void*) &GDGameLayerFactory_create))(c23_receiver, -1, GDFlagLayerInterfaceFactory_NAME, gdObject, 0.0f, 0.0f, GDConditionWithGroupActions_new()); });
-        ({ void* c23_receiver = (void*) (layer); ((typeof(&CollidableDestroyableDamageableLayer_setAllBinaryGameLayerManager)) java_virtual_method(c23_receiver, "setAllBinaryGameLayerManager", "setAllBinaryGameLayerManager(AllBinaryGameLayerManager|)", (void*) &CollidableDestroyableDamageableLayer_setAllBinaryGameLayerManager))(c23_receiver, ((AllBinaryGameLayerManager*) Hashtable_get(hashtable, (AllBinaryGameLayerManager_staticInit(), AllBinaryGameLayerManager_ID)))); });
-        return layer;
+        J_VAR(BasicArrayList*, gameLayerList, J_X(BasicArrayListD_new()));
+        J_VAR(BasicArrayList*, gameLayerDestroyedList, J_X(BasicArrayListD_new()));
+        J_VAR(BasicArrayList*, behaviorList, J_X(BasicArrayListD_new()));
+        J_VAR(Group**, groupInterface, J_X(((Group**) JAVA_ARRAY_NEW(Group*, 0))));
+        J_VAR(AnimationInterfaceFactoryInterface**, animationInterfaceFactoryInterfaceArray, J_X(((AnimationInterfaceFactoryInterface**) JAVA_ARRAY_FROM(AnimationInterfaceFactoryInterface*, 1, (AnimationInterfaceFactoryInterface*[]){ J_X(NullRotationAnimationFactory_getFactoryInstance()) }))));
+        J_VAR(BasicAnimationInterfaceFactoryInterface**, proceduralAnimationInterfaceFactoryInterfaceArray, J_X(((BasicAnimationInterfaceFactoryInterface**) JAVA_ARRAY_FROM(BasicAnimationInterfaceFactoryInterface*, 1, (BasicAnimationInterfaceFactoryInterface*[]){ J_X(NullRotationAnimationFactory_getFactoryInstance()) }))));
+        J_VAR(Rectangle*, layerInfo, J_LS(RectangleFactory_staticInit(), RectangleFactory_SINGLETON));
+        J_VAR(Rectangle***, rectangleArrayOfArrays, J_LS(RectangleFactory_staticInit(), RectangleFactory_ARRAY_OF_ARRAYS));
+        J_VAR(GDGameLayerFactory*, gameLayerFactory, J_X(({ GDGameLayerFactory_staticInit(); GDGameLayerFactory_new(gameLayerList, gameLayerDestroyedList, groupInterface, behaviorList, animationInterfaceFactoryInterfaceArray, proceduralAnimationInterfaceFactoryInterfaceArray, layerInfo, rectangleArrayOfArrays, J_X(GDRotationBehaviorFactory_getInstance()), false); })));
+        J_VAR(GDObject*, gdObject, J_X(({ GDObject_staticInit(); GDObject_new(0, 0, J_F(GDFlagLayerInterfaceFactory_NAME), J_L(J_X(StringUtil_getInstance())->EMPTY_STRING)); })));
+        J_S(GDObject_set(gdObject, J_L(J_X(StringUtil_getInstance())->EMPTY_STRING), x, y, z));
+        J_VAR(GDGameLayer*, layer, J_X(({ void* c23_receiver = (void*) (gameLayerFactory); ((typeof(&GDGameLayerFactory_create)) java_virtual_method(c23_receiver, "create", "create(int|String|GDObject|float|float|GDConditionWithGroupActions|)", (void*) &GDGameLayerFactory_create))(c23_receiver, -1, J_F(GDFlagLayerInterfaceFactory_NAME), gdObject, 0.0f, 0.0f, J_X(GDConditionWithGroupActions_new())); })));
+        J_S(({ void* c23_receiver = (void*) (layer); ((typeof(&CollidableDestroyableDamageableLayer_setAllBinaryGameLayerManager)) java_virtual_method(c23_receiver, "setAllBinaryGameLayerManager", "setAllBinaryGameLayerManager(AllBinaryGameLayerManager|)", (void*) &CollidableDestroyableDamageableLayer_setAllBinaryGameLayerManager))(c23_receiver, J_X(((AllBinaryGameLayerManager*) J_X(({ void* c23_receiver = (void*) (hashtable); ((typeof(&ABHashtable_get)) java_virtual_method(c23_receiver, "get", "get(Any|)", (void*) &ABHashtable_get))(c23_receiver, J_X(JAVA_BOX(J_LS(AllBinaryGameLayerManager_staticInit(), AllBinaryGameLayerManager_ID)))); }))))); }));
+        return J_X(layer);
 }
 

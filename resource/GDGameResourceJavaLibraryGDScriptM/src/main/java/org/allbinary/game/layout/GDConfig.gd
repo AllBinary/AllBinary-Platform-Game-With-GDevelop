@@ -5,6 +5,8 @@ extends JObject
 
 const jinterfaces_GDConfig = " "
 const jclassname_GDConfig = "org.allbinary.game.layout.GDConfig"
+var fingerControls_pGDConfig = false
+var exactText_pGDConfig = false
 static var instance = null
 static func jget_instance():
     jclinit_GDConfig()
@@ -39,35 +41,36 @@ func getScale_0():
         return 0.75
     else:
         return 1.0
-    if JThrowable.any_pending and JThrowable.pending != null: return 0.0
+    if jexc_pending[0] and JThrowable.pending != null: return 0.0
 
 func getScale2_0():
     if AndroidUtil.isAndroid_0():
         return 0.75
     else:
         return 2.0
-    if JThrowable.any_pending and JThrowable.pending != null: return 0.0
+    if jexc_pending[0] and JThrowable.pending != null: return 0.0
 
 func getInverseScale_0():
     if AndroidUtil.isAndroid_0():
         return 1.0
     else:
         return 0.75
-    if JThrowable.any_pending and JThrowable.pending != null: return 0.0
+    if jexc_pending[0] and JThrowable.pending != null: return 0.0
 
 func getScaleHack_0():
-    if (SWTUtil.jget_isSWT() or AndroidUtil.isAndroid_0()):
+    if ((SWTUtil.jget_isSWT() or AndroidUtil.isAndroid_0())) and not (jexc_pending[0] and JThrowable.pending != null):
         return 2
+    elif jexc_pending[0] and JThrowable.pending != null: return 0
     else:
         return 3
-    if JThrowable.any_pending and JThrowable.pending != null: return 0
+    if jexc_pending[0] and JThrowable.pending != null: return 0
 
 func getFontScale_1(fontSize):
     if AndroidUtil.isAndroid_0():
         return fontSize
     else:
         return J.jtofloat(fontSize / 2.0)
-    if JThrowable.any_pending and JThrowable.pending != null: return 0.0
+    if jexc_pending[0] and JThrowable.pending != null: return 0.0
 
 func getGameScale_3(androidScale, htmlScale, j2seScale):
     if AndroidUtil.isAndroid_0():
@@ -77,21 +80,37 @@ func getGameScale_3(androidScale, htmlScale, j2seScale):
             return htmlScale
         else:
             return j2seScale
-        if JThrowable.any_pending and JThrowable.pending != null: return 0.0
-    if JThrowable.any_pending and JThrowable.pending != null: return 0.0
+        if jexc_pending[0] and JThrowable.pending != null: return 0.0
+    if jexc_pending[0] and JThrowable.pending != null: return 0.0
+
+func setFingerControls_1(fingerControls):
+    self.fingerControls_pGDConfig = fingerControls
+
+func isFingerControls_0():
+    return self.fingerControls_pGDConfig
+
+func setExactText_1(exactText):
+    self.exactText_pGDConfig = exactText
+
+func getTextScale_1(layoutScale):
+    return (1.0 if self.exactText_pGDConfig else getScaleThreed_1(layoutScale))
 
 func getScaleThreed_1(layoutScale):
     var features = Features.getInstance_0()
-    if JThrowable.any_pending and JThrowable.pending != null: return 0.0
+    if jexc_pending[0] and JThrowable.pending != null: return 0.0
     var openGLFeatureFactory = OpenGLFeatureFactory.getInstance_0()
-    if JThrowable.any_pending and JThrowable.pending != null: return 0.0
+    if jexc_pending[0] and JThrowable.pending != null: return 0.0
     var isThreed = false
-    if (features.isFeature_1(openGLFeatureFactory.OPENGL_2D_AND_3D) or features.isFeature_1(openGLFeatureFactory.OPENGL_3D)):
+    var jcN72678 = features.isFeature_1(openGLFeatureFactory.OPENGL_2D_AND_3D)
+    if jexc_pending[0] and JThrowable.pending != null: return 0.0
+    if ((jcN72678 or features.isFeature_1(openGLFeatureFactory.OPENGL_3D))) and not (jexc_pending[0] and JThrowable.pending != null):
         isThreed = true
-    if JThrowable.any_pending and JThrowable.pending != null: return 0.0
-    if (AndroidUtil.isAndroid_0() and isThreed):
+    elif jexc_pending[0] and JThrowable.pending != null: return 0.0
+    if jexc_pending[0] and JThrowable.pending != null: return 0.0
+    if ((AndroidUtil.isAndroid_0() and isThreed)) and not (jexc_pending[0] and JThrowable.pending != null):
         return layoutScale
+    elif jexc_pending[0] and JThrowable.pending != null: return 0.0
     else:
         return 1.0
-    if JThrowable.any_pending and JThrowable.pending != null: return 0.0
+    if jexc_pending[0] and JThrowable.pending != null: return 0.0
 

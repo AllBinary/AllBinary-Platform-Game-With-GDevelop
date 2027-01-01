@@ -27,36 +27,6 @@
         
         #include "org/allbinary/animation/image/GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory.h"
         
-#include <org/allbinary/game/layer/GDGameLayer.h>
-#include <org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h>
-#include <org/allbinary/game/ag/ai/sequence/SequenceAI.h>
-#include <org/allbinary/game/layer/CollidableCompositeLayer.h>
-#include <org/allbinary/animation/image/GDGameEarlyResourcesOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory.h>
-#include <org/allbinary/animation/image/GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory.h>
-#include <org/allbinary/canvas/GameStatisticsFactory.h>
-#include <org/allbinary/game/ag/ai/DiveAndDirectionalTrackingAI.h>
-#include <org/allbinary/input/motion/button/TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory.h>
-#include <org/allbinary/util/ImmutableBasicArrayList.h>
-#include <org/allbinary/animation/image/GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.h>
-#include <org/allbinary/animation/image/GD0GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.h>
-#include <org/allbinary/animation/image/GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.h>
-#include <org/allbinary/animation/image/GD1GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.h>
-#include <org/allbinary/animation/image/GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.h>
-#include <org/allbinary/animation/image/GDGameGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.h>
-#include <org/allbinary/animation/image/GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory.h>
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/game/input/event/DownGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/DownKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/event/UpKeyEventHandlerBase.h>
-#include <org/allbinary/game/input/GameKey.h>
-#include <org/allbinary/game/input/J2MEGameInputMapping.h>
-#include <org/allbinary/game/input/J2MEGameKey.h>
-#include <org/allbinary/game/input/PCGameInputMapping.h>
-#include <org/allbinary/game/input/PCGameKey.h>
-#include <org/allbinary/game/score/RecordStoreHighScores.h>
-#include <org/allbinary/input/motion/button/TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <cstdint>
             #include <memory>
@@ -115,10 +85,19 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory::GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory(std::string name) : BaseResourceAnimationInterfaceFactoryInterfaceFactory(name, StdUtil::getInstance()->createHashtable(), StdUtil::getInstance()->createHashtable(), StdUtil::getInstance()->createHashtable()){
+GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory::GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory(JavaBlank javaBlank) : BaseResourceAnimationInterfaceFactoryInterfaceFactory(javaBlank) {
+            (void) javaBlank;
+        }
 
-                        //super/this constructor call is in the constructor initializer list.
-                        
+        
+GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory::GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory(std::string name) : GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct(name));
+        }
+        
+auto GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory::javaConstruct(std::string name) -> void
+            {
+        (JavaTemps(), JavaSuper<BaseResourceAnimationInterfaceFactoryInterfaceFactory>{this,javaOrdered( name), JavaTemps().keep(javaHere(JavaTemps().keep(StdUtil::getInstance()))->createHashtable()), JavaTemps().keep(javaHere(JavaTemps().keep(StdUtil::getInstance()))->createHashtable()), JavaTemps().keep(javaHere(JavaTemps().keep(StdUtil::getInstance()))->createHashtable())});
+
 
                             //For kotlin this is before the body of the constructor.
                     
@@ -128,7 +107,7 @@ GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory::GDGameImageBasedAnima
                 //@Throws(Exception.constructor)
             
     auto GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory::init(int32_t level) -> void{
-this->initImageCache(ImageCacheFactory::getInstance(), level);
+(JavaTemps(), this->initImageCache(JavaTemps().keep(ImageCacheFactory::getInstance()), level));
     
 }
 
@@ -137,7 +116,7 @@ this->initImageCache(ImageCacheFactory::getInstance(), level);
             
     auto GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory::initImageCache(ImageCache* imageCache, int32_t level) -> void{
 
-                        if(this->isInitialized())
+                        if((JavaTemps(), this->isInitialized()))
                         
                                     {
                                     
@@ -154,21 +133,21 @@ this->initImageCache(ImageCacheFactory::getInstance(), level);
     int32_t portion = 120;;
     
 
-    std::string loadingString = JavaString::valueOf(JavaString::valueOf(this)) +JavaString::valueOf(" Loading: ");;
+    std::string loadingString = (JavaTemps(), JavaString::valueOf(JavaTemps().keep(JavaString::valueOf(this))) +JavaString::valueOf(" Loading: "));;
     
 
     int32_t index = 0;;
     
 
-    ProgressCanvas* progressCanvas = ProgressCanvasFactory::getInstance();;
+    JavaFin<ProgressCanvas*> progressCanvas = (JavaTemps(), javaFresh(ProgressCanvasFactory::getInstance()));;
     
-progressCanvas->addNormalPortion(portion, JavaString::valueOf(loadingString) +JavaString::valueOf(index++));
+(JavaTemps(), progressCanvas->addNormalPortion(portion, JavaTemps().keep(JavaString::valueOf(loadingString) +JavaString::valueOf(index++))));
     
-this->addRectangles();
+(JavaTemps(), this->addRectangles());
     
-progressCanvas->addNormalPortion(portion, JavaString::valueOf(loadingString) +JavaString::valueOf(index++));
+(JavaTemps(), progressCanvas->addNormalPortion(portion, JavaTemps().keep(JavaString::valueOf(loadingString) +JavaString::valueOf(index++))));
     
-BaseResourceAnimationInterfaceFactoryInterfaceFactory::init(level);
+(JavaTemps(), BaseResourceAnimationInterfaceFactoryInterfaceFactory::init(level));
     
 }
 
@@ -195,7 +174,7 @@ BaseResourceAnimationInterfaceFactoryInterfaceFactory::init(level);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return BaseResourceAnimationInterfaceFactoryInterfaceFactory::isLoadingLevel(level);;
+                        return JavaTemps().keep(BaseResourceAnimationInterfaceFactoryInterfaceFactory::isLoadingLevel(level));;
 
                         }
                             
@@ -204,10 +183,10 @@ BaseResourceAnimationInterfaceFactoryInterfaceFactory::init(level);
 
     auto GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory::isFeature() -> bool{
 
-    Features* features = Features::getInstance();;
+    JavaFin<Features*> features = (JavaTemps(), javaFresh(Features::getInstance()));;
     
 
-                        if(features->isFeature(GraphicsFeatureFactory::getInstance()->IMAGE_GRAPHICS) && features->isFeature(GraphicsFeatureFactory::getInstance()->IMAGE_TO_ARRAY_GRAPHICS) && !features->isDefault(OpenGLFeatureFactory::getInstance()->OPENGL))
+                        if((JavaTemps(), features->isFeature(JavaTemps().keep(javaHere(JavaTemps().keep(GraphicsFeatureFactory::getInstance()))->IMAGE_GRAPHICS)) && features->isFeature(JavaTemps().keep(javaHere(JavaTemps().keep(GraphicsFeatureFactory::getInstance()))->IMAGE_TO_ARRAY_GRAPHICS)) && !features->isDefault(JavaTemps().keep(javaHere(JavaTemps().keep(OpenGLFeatureFactory::getInstance()))->OPENGL))))
                         
                                     {
                                     

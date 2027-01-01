@@ -55,8 +55,8 @@ class GDRotationBehavior extends GDAnimationBehaviorBase {
                 {
                     final dynamic e = jcaught;
                 final CommonStrings commonStrings = CommonStrings.getInstance();
-                this.logUtil.put(StringMaker().append(animationInterfaceFactoryInterfaceArray[index]!.toString()).append(" index: ").appendint(index).toString(), this, commonStrings.CONSTRUCTOR, e);
-                this.logUtil.put(gdObject.toString(), this, commonStrings.CONSTRUCTOR, e);
+                this.logUtil.put(jToString(StringMaker().append(jToString(animationInterfaceFactoryInterfaceArray[index]!)).append(" index: ").appendint(index)), this, commonStrings.CONSTRUCTOR, e);
+                this.logUtil.put(jToString(gdObject), this, commonStrings.CONSTRUCTOR, e);
                 }
             }
         }
@@ -89,25 +89,25 @@ class GDRotationBehavior extends GDAnimationBehaviorBase {
     void setRotation(covariant GDGameLayer gameLayer, int angleAdjustment) {
         final GDObject gdObject = gameLayer.gdObject;
         late RotationAnimation rotationAnimation;
-        rotationAnimation = this.rotationAnimationInterfaceArrayP[gdObject.animation]!;
+        rotationAnimation = (this.rotationAnimationInterfaceArrayP[gdObject.animation] as dynamic);
         if (angleAdjustment > 0) {
             int value = angleAdjustment;
             while (value > 0) {
                 rotationAnimation.nextRotation();
-                value--;
+                value = jshort(value - 1);
             }
         } else {
             int value = angleAdjustment;
             while (value < 0) {
                 rotationAnimation.previousRotation();
-                value++;
+                value = jshort(value + 1);
             }
         }
     }
     
 
     @override
-    void toString2(dynamic gdObject, covariant StringMaker stringBuffer) {
+    void toString2(dynamic gdObject, dynamic stringBuffer) {
         final RotationAnimation rotationAnimation = this.rotationAnimationInterfaceArrayP[gdObject.animation]!;
         stringBuffer.append(GraphicsStrings.getInstance().ANGLE).appendint(rotationAnimation.getAngleInfoP().getAngle());
     }

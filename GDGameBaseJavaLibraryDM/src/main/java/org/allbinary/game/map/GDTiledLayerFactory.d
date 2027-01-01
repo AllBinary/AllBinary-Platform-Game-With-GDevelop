@@ -41,11 +41,11 @@ class GDTiledLayerFactory : JObjectBase, org_allbinary_media_graphics_geography_
     alias RaceTrackInfo = org_allbinary_media_graphics_geography_map_racetrack_RaceTrackInfo.RaceTrackInfo;
     alias TileLayer = org_mapeditor_core_TileLayer.TileLayer;
     alias TiledMap = org_mapeditor_core_TiledMap.TiledMap;
-    private TileLayer tileLayer;
-    private TiledMap map;
-    private Image tileSetImage;
-    private BasicColor debugColor;
-    private AllBinaryTiledLayer useAsMiniAllBinaryTiledLayerLateInit;
+    private TileLayer tileLayer; alias tileLayer_jfield = tileLayer;
+    private TiledMap map; alias map_jfield = map;
+    private Image tileSetImage; alias tileSetImage_jfield = tileSetImage;
+    private BasicColor debugColor; alias debugColor_jfield = debugColor;
+    private AllBinaryTiledLayer useAsMiniAllBinaryTiledLayerLateInit; alias useAsMiniAllBinaryTiledLayerLateInit_jfield = useAsMiniAllBinaryTiledLayerLateInit;
     
 
     this(TileLayer tileLayer, int[] cellTypeIdToGeographicMapCellType, TiledMap map, Image tileSetImage, BasicColor debugColor)

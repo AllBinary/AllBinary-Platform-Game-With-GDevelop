@@ -540,7 +540,7 @@
                 if (this.factories!.containsKey(token)) { if (JThrowable.pending !== null) return null;
                     JArrays.put(args, i - start + 1, this.factories!.get(token)); if (JThrowable.pending !== null) return null;
                 } else { if (JThrowable.pending !== null) return null; if (dot > 0 && (this.arguments_!.get(JString.substring2(token, 0, dot)) instanceof JMap)) { if (JThrowable.pending !== null) return null;
-                    JArrays.put(args, i - start + 1, this.variables!.get(jbox(this.arguments_!.get(JString.substring2(token, 0, dot))), JString.substring1(token, dot + 1))); if (JThrowable.pending !== null) return null;
+                    JArrays.put(args, i - start + 1, this.variables!.get(this.arguments_!.get(JString.substring2(token, 0, dot)), JString.substring1(token, dot + 1))); if (JThrowable.pending !== null) return null;
                 } else { if (JThrowable.pending !== null) return null; if (this.arguments_!.containsKey(token)) { if (JThrowable.pending !== null) return null;
                     JArrays.put(args, i - start + 1, this.arguments_!.get(token)); if (JThrowable.pending !== null) return null;
                 } else { if (JThrowable.pending !== null) return null; if ((function_ instanceof GDExtensionExpression) && (changetype<GDExtensionExpression | null>(function_))!.numericParameter(i - start + 1) && !JString.isEmpty0(token)) { if (JThrowable.pending !== null) return null;
@@ -640,7 +640,7 @@
                     return inverted != GDInstructionOperands.compare(number, JArrays.get(parameters, 2), this.number(JArrays.get(parameters, 3)));
                 case "VariableChildExists2":
                     if (this.arguments_!.containsKey(JArrays.get(parameters, 0))) { if (JThrowable.pending !== null) return false;
-                        return inverted != this.variables!.has(jbox(this.arguments_!.get(JArrays.get(parameters, 0))), this.text(JArrays.get(parameters, 1)));
+                        return inverted != this.variables!.has(this.arguments_!.get(JArrays.get(parameters, 0)), this.text(JArrays.get(parameters, 1)));
                     } if (JThrowable.pending !== null) return false;
                     break;
                 case "BooleanVariable":
@@ -918,7 +918,7 @@
                 return super.number(this.structurePath(expression));
             } if (JThrowable.pending !== null) return 0.0;
             if (JString.startsWith1(expression, "round(") && JString.endsWith1(expression, ")")) { if (JThrowable.pending !== null) return 0.0;
-                return JMath.round(this.number(JString.substring2(expression, 6, JString.length0(expression) - 1)));
+                return (<f64>(JMath.round(this.number(JString.substring2(expression, 6, JString.length0(expression) - 1)))));
             } if (JThrowable.pending !== null) return 0.0;
             if (JString.startsWith1(expression, "RandomFloatInRange(") && JString.endsWith1(expression, ")")) { if (JThrowable.pending !== null) return 0.0;
                 let args: string | null = JString.substring2(expression, 19, JString.length0(expression) - 1); if (JThrowable.pending !== null) return 0.0;
@@ -943,7 +943,7 @@
             let first: i32 = JString.indexOf1(color, (<u16>0x3B)); if (JThrowable.pending !== null) return;
             let last: i32 = JString.lastIndexOf1(color, (<u16>0x3B)); if (JThrowable.pending !== null) return;
             let rgb: i32 = JInteger.parseInt1(JString.substring2(color, 0, first)) * 65536 + JInteger.parseInt1(JString.substring2(color, first + 1, last)) * 256 + JInteger.parseInt1(JString.substring1(color, last + 1)); if (JThrowable.pending !== null) return;
-            drawing!.addFillColor(jnp(BasicColorFactory.getInstance()).createInstanceA(alpha << 24, rgb)); if (JThrowable.pending !== null) return;
+            drawing!.addFillColor(jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).createInstanceA(alpha << 24, rgb)); if (JThrowable.pending !== null) return;
         }
         
 
@@ -1112,6 +1112,9 @@
                         return;
                     } if (JThrowable.pending !== null) return;
                     break;
+                case "PlaySound":
+                    this.game!.playExtensionSound_1(JArrays.get(parameters, 1)); if (JThrowable.pending !== null) return;
+                    return;
                 case "SceneVariablePushNumber":
                 case "SceneVariableRemoveAt":
                 case "GlobalVariableRemoveAt":
@@ -1121,9 +1124,6 @@
                 case "CopyVariableToArgument2":
                 case "CopyArgumentToVariable":
                 case "CopyArgumentToVariable2":
-                case "PlaySound":
-                    this.game!.playExtensionSound_1(JArrays.get(parameters, 1)); if (JThrowable.pending !== null) return;
-                    return;
                 case "SetZOrder":
                 case "VariableRemoveChild":
                     let operation: string | null = (JString.equals1("CopyArgumentToVariable", type) ? "CopyArgumentToVariable2" : type); if (JThrowable.pending !== null) return;

@@ -67,16 +67,20 @@ class GDAnimationBehaviorBase;
         
 class GDIndividualAnimationBehaviorFactory: public GDAnimationBehaviorBaseFactory {
 
-    private: static GDIndividualAnimationBehaviorFactory* instance_owner();
-    private: static GDIndividualAnimationBehaviorFactory* instance;
+    private: static JavaVar<GDIndividualAnimationBehaviorFactory*>& instance_owner();
+    private: static /*final*/JavaFin<GDIndividualAnimationBehaviorFactory*> instance;
 
     public: static GDAnimationBehaviorBaseFactory* getInstance();
 
 
             
     public: GDIndividualAnimationBehaviorFactory();
+    public: void javaConstruct();
         
-    public: GDAnimationBehaviorBase* create();
+    public: using JavaTwoStep = void;
+    public: explicit GDIndividualAnimationBehaviorFactory(JavaBlank javaBlank);
+        
+    public: virtual GDAnimationBehaviorBase* create();
 
 
 };

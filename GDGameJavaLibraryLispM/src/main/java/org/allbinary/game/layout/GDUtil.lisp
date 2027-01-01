@@ -382,7 +382,7 @@
             (progn
             (return-from jreturn _min)))
         (setf _intervals (/ (- _max _min) _step))
-        (setf _choices (+ (ffloor (+ _intervals (ulp _intervals))) 1.0d0))
+        (setf _choices (+ (ffloor (+ _intervals (JR.ulp _intervals))) 1.0d0))
         (return-from jreturn (min _max (+ _min (* (ffloor (* (random 1d0) _choices)) _step))))))) (list "D" "D" "D"))
     (list (lambda ( _min _max _step) 
   (let (_stride _choices)
@@ -831,7 +831,7 @@
   (declare (ignorable this _first _second))
   (let ()
     (block jreturn
-        (return-from jreturn (IEEEremainder (- _first _second) 360.0d0)))))
+        (return-from jreturn (JR.IEEEremainder (- _first _second) 360.0d0)))))
 
     
 (unless (fboundp 'jm_AngleBetweenPositions_4) (defgeneric jm_AngleBetweenPositions_4 (this p1 p2 p3 p4)))
@@ -991,7 +991,7 @@
                 ((or (equal jswitch "wday"))
                 (return-from jreturn (jm_getDay_0 _now)))
                 ((or (equal jswitch "yday"))
-                (return-from jreturn (JR.ldiv (JR.i32 (- (jm_getTime_0 _now) (jm_getTime_0 (Date.jnew_3 (jm_getYear_0 _now) 0 0)))) 86400000)))
+                (return-from jreturn (JR.ldiv (JR.i64 (- (jm_getTime_0 _now) (jm_getTime_0 (Date.jnew_3 (jm_getYear_0 _now) 0 0)))) 86400000)))
                 (t
                 (return-from jreturn 0)))))))
 

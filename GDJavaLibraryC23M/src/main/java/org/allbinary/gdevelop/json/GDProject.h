@@ -65,10 +65,13 @@ struct GDProject {
     BasicArrayList* layoutList;
     BasicArrayList* externalLayoutList;
 };
+extern const JavaRefs GDProject_refs;
 
 
 GDProject* GDProject_new(void);
 void GDProject_init(GDProject* this);
+#define GDProject_new0 GDProject_new
+#define GDProject_init0 GDProject_init
 
 void GDProject_load(GDProject* this, JSONObject* gameAsConfiguration);
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.

@@ -2,9 +2,9 @@
 ; jpackage org.allbinary.game.layout
 
 ; jclass GDPointer extends Object
-; jfield GDPointer visible latestButton
-; jreflect GDPointer visible:2:boolean latestButton:66:int
-; jprim GDPointer visible latestButton
+; jfield GDPointer visible latestButton rightPresses
+; jreflect GDPointer visible:2:boolean latestButton:66:int rightPresses:66:int
+; jprim GDPointer visible latestButton rightPresses
 section .data
 g_GDPointer__sinit: dq 0
 g_GDPointer__sv_instance: dq 0
@@ -261,12 +261,51 @@ f_GDPointer__m_recordButton_1__pI: ; jsig II>I
     mov [rbp-8], rax
     mov rax, [rbp+16]
     mov [rbp-16], rax
+    cmp qword [rbp-16], 3
+    jne .L1
+    push qword [rbp+24]
+    push qword [rbp+24]
+    call f_GDPointer__uget_rightPresses ; jsig I>I
+    add rsp, 8
+    add rax, 1
+    movsxd rax, eax
+    push rax
+    call f_GDPointer__uset_rightPresses ; jsig II>I
+    add rsp, 16
+    push qword [rbp-8]
+    call f_jr_tp ; jsig I>I
+    add rsp, 8
+.L1:
     push qword [rbp+24]
     push qword [rbp-16]
     call f_GDPointer__uset_latestButton ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+    xor eax, eax
+.ret:
+    mov rsp, rbp
+    pop rbp
+    ret
+f_GDPointer__m_rightPresses_0: ; jsig I>I
+    push rbp
+    mov rbp, rsp
+    sub rsp, 8
+    cmp qword [g_jexc], 0
+    je .L0
+    xor eax, eax
+    jmp .ret
+.L0:
+    call f_jr_enter ; jsig >I
+    mov [rbp-8], rax
+    push qword [rbp-8]
+    push qword [rbp+16]
+    call f_GDPointer__uget_rightPresses ; jsig I>I
+    add rsp, 8
+    push rax
     call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret

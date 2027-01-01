@@ -25,6 +25,7 @@
 #include <string.h>
 #include <strings.h>
 #include "allbinary_java.h"
+typedef struct GDForm GDForm;
 typedef struct GDFormInput GDFormInput;
 #pragma push_macro("C23_STRUCT_ONLY")
 #undef C23_STRUCT_ONLY
@@ -35,10 +36,14 @@ typedef struct GDFormInputProcessor GDFormInputProcessor;
 struct GDFormInputProcessor {
     char unused;
 };
+extern const JavaRefs GDFormInputProcessor_refs;
 
+extern GDForm* GDFormInputProcessor_gdForm;
 
 GDFormInputProcessor* GDFormInputProcessor_new(void);
 void GDFormInputProcessor_init(GDFormInputProcessor* this);
+#define GDFormInputProcessor_new0 GDFormInputProcessor_new
+#define GDFormInputProcessor_init0 GDFormInputProcessor_init
 
 GDFormInputProcessor* GDFormInputProcessor_getInstance(void);
 
@@ -61,6 +66,9 @@ void GDFormInputProcessor_register(void);
 #define ORG_ALLBINARY_GAME_LAYER_FORM_GDFORMINPUTPROCESSOR_H_AFTER_STRUCT
 
 
+#if __has_include("org/allbinary/game/layer/form/GDForm.h")
+#include "org/allbinary/game/layer/form/GDForm.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_FORM_GDFORMINPUTPROCESSOR_H_AFTER_STRUCT

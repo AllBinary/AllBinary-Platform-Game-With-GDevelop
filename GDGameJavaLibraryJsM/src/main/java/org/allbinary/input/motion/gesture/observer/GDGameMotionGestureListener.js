@@ -14,6 +14,8 @@
 /* Generated Code Do Not Modify */
 import { Object } from '../../../../../../java/lang/Object.js';
 import { ABToGBUtil } from '../../../../../../org/allbinary/game/canvas/ABToGBUtil.js';
+//not GWT import const AllBinaryGameLayerManager
+import { CollidableDestroyableDamageableLayer } from '../../../../../../org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.js';
 //not GWT import const MotionGestureInput
 import { TouchMotionGestureFactory } from '../../../../../../org/allbinary/input/motion/gesture/TouchMotionGestureFactory.js';
 //not GWT import const TouchMotionGestureFactory
@@ -85,6 +87,9 @@ export class GDGameMotionGestureListener extends Object {
         let draggableGameLayer;
         ;
         for (let index = 0; index < size; index++) {
+            if (!(allBinaryGameLayerManager.getLayerAt(index) instanceof CollidableDestroyableDamageableLayer)) {
+                continue;
+            }
             draggableGameLayer = allBinaryGameLayerManager.getLayerAt(index);
             if (this.gameLayerDraggedList.size() == 0) {
                 if (draggableGameLayer.isDraggable) {

@@ -44,9 +44,9 @@ class GDSingleAnimationBehavior extends GDAnimationBehaviorBase {
     @override
     void animate(covariant GDObject gdObject, covariant List<IndexedAnimation?> initIndexedAnimationInterfaceArray, int timeDelta) {
         try {
-            this.elapsedTime += (timeDelta) as int;
+            this.elapsedTime += timeDelta;
             if (this.elapsedTime > 200) {
-                this.elapsedTime = (this.elapsedTime - 200) as int;
+                this.elapsedTime = this.elapsedTime - 200;
                 initIndexedAnimationInterfaceArray[gdObject.animation]!.nextFrame();
             }
         } catch (jraw, jtrace) { final dynamic jcaught = jCaughtThrowable(jraw, jtrace);

@@ -64,18 +64,25 @@ class CommonStrings;
         
 class GDSingleAnimationBehavior: public GDAnimationBehaviorBase {
 
-    private: static GDSingleAnimationBehavior* instance_owner();
-    private: static GDSingleAnimationBehavior* instance;
+    private: static JavaVar<GDSingleAnimationBehavior*>& instance_owner();
+    private: static /*final*/JavaFin<GDSingleAnimationBehavior*> instance;
 
     public: static GDSingleAnimationBehavior* getInstance();
 
 
             
     public: GDSingleAnimationBehavior();
+    public: void javaConstruct();
         
-    private: int64_t elapsedTime = 0;
+    public: using JavaTwoStep = void;
+    public: explicit GDSingleAnimationBehavior(JavaBlank javaBlank);
+        
+    private: int64_t elapsedTime = {};
 
-    public: void animate(GDObject* gdObject, std::vector<IndexedAnimation*> initIndexedAnimationInterfaceArray, int64_t timeDelta);
+    public: virtual void animate(GDObject* gdObject, JavaArray<IndexedAnimation*> initIndexedAnimationInterfaceArray, int64_t timeDelta);
+    public: //array parameters by reference: temporaries
+
+    private: void javaFields();
 
 
 };
