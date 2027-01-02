@@ -23,6 +23,7 @@ import System.IO
 import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
 import qualified Track -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified ArrayList -- java.util.ArrayList
 import qualified HashMap -- java.util.HashMap
 import qualified WeakHashMap -- java.util.WeakHashMap
@@ -120,12 +121,12 @@ init_3 :: GDCurvePathMotion -> Track.Track -> GDGameLayer.GDGameLayer -> Bool ->
 init_3 this track layer repeat = do
         initFields_ this
         jset (this).track (track)
-        hoisted_N65930 <- (GDGameLayer.getXP layer)
-        hoisted_N65953 <- (ArrayList.get ((jget (track).points)) 0)
-        jset (this).x ((hoisted_N65930 - (jindex hoisted_N65953 (0))))
-        hoisted_N66010 <- (GDGameLayer.getYP layer)
-        hoisted_N66033 <- (ArrayList.get ((jget (track).points)) 0)
-        jset (this).y ((hoisted_N66010 - (jindex hoisted_N66033 (1))))
+        hoisted_N65953 <- (GDGameLayer.getXP layer)
+        hoisted_N65988 <- (ArrayList.get ((jget (track).points)) 0)
+        jset (this).x ((((Prelude.fromIntegral hoisted_N65953)) - (jindex (((javaCast hoisted_N65988 :: JavaArray (Double)))) (0))))
+        hoisted_N66066 <- (GDGameLayer.getYP layer)
+        hoisted_N66101 <- (ArrayList.get ((jget (track).points)) 0)
+        jset (this).y ((((Prelude.fromIntegral hoisted_N66066)) - (jindex (((javaCast hoisted_N66101 :: JavaArray (Double)))) (1))))
         jset (this).repeat (repeat)
         pure ()
 

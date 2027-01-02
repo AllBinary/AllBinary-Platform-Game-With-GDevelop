@@ -86,7 +86,7 @@ GDBehaviorUtil::GDBehaviorUtil(JavaBlank javaBlank) {
         }
 
         auto GDBehaviorUtil::instance_owner() -> JavaVar<GDBehaviorUtil*>& { static JavaOnce<JavaVar<GDBehaviorUtil*>> value; return value.get([](JavaVar<GDBehaviorUtil*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDBehaviorUtil>().get())); }); }
-/*final*/JavaFin<GDBehaviorUtil*> GDBehaviorUtil::instance = std::move(GDBehaviorUtil::instance_owner());
+/*final*/JavaFin<GDBehaviorUtil*> GDBehaviorUtil::instance = nullptr;
 
     auto GDBehaviorUtil::getInstance() -> GDBehaviorUtil* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 

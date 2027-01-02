@@ -23,16 +23,19 @@ type GDSoftJoystickAnimationBehaviorBaseFactory =
     static member instance with get() : GDSoftJoystickAnimationBehaviorBaseFactory = (GDSoftJoystickAnimationBehaviorBaseFactory.jclinit(); GDSoftJoystickAnimationBehaviorBaseFactory.jcell_instance) and set (jvalue: GDSoftJoystickAnimationBehaviorBaseFactory) = (GDSoftJoystickAnimationBehaviorBaseFactory.jclinit(); GDSoftJoystickAnimationBehaviorBaseFactory.jcell_instance <- jvalue)
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not GDSoftJoystickAnimationBehaviorBaseFactory.jclinitDone then
-            GDSoftJoystickAnimationBehaviorBaseFactory.jclinitDone <- true
-            GDSoftJoystickAnimationBehaviorBaseFactory.jclinitBody()
+        if not GDSoftJoystickAnimationBehaviorBaseFactory.jclinitDone then GDSoftJoystickAnimationBehaviorBaseFactory.jclinitRun()
+    static member private jclinitRun() : unit =
+        GDSoftJoystickAnimationBehaviorBaseFactory.jclinitDone <- true
+        try GDSoftJoystickAnimationBehaviorBaseFactory.jclinitBody() with jex -> JR.clinitFailed(jex)
     static member private jclinitBody() : unit =
         GDSoftJoystickAnimationBehaviorBaseFactory.jcell_instance <- (new GDSoftJoystickAnimationBehaviorBaseFactory())
         ()
     new () =
+        GDSoftJoystickAnimationBehaviorBaseFactory.jclinit()
         { inherit GDAnimationBehaviorBaseFactory() }
     
     static member getInstance() : GDAnimationBehaviorBaseFactory =
+        GDSoftJoystickAnimationBehaviorBaseFactory.jclinit()
         GDSoftJoystickAnimationBehaviorBaseFactory.instance
     
     override this.create() : GDAnimationBehaviorBase =

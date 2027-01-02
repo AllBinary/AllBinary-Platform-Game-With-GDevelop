@@ -141,58 +141,70 @@ namespace GDFlock
 
     int settingMask(string key)
     {
-        switch (key) {
-        case "MaxSpeed":
+        { string jswitch0 = key; int jcase0 = -1;
+        switch (int(jswitch0.length())) {
+        case 8: if (jswitch0 == "MaxSpeed") { jcase0 = 0; } break;
+        case 15: if (jswitch0 == "MaxAcceleration") { jcase0 = 1; } else if (jswitch0 == "AlignmentWeight") { jcase0 = 2; } else if (jswitch0 == "AlignmentRadius") { jcase0 = 5; } break;
+        case 16: if (jswitch0 == "SeparationWeight") { jcase0 = 3; } else if (jswitch0 == "SeparationRadius") { jcase0 = 6; } break;
+        case 14: if (jswitch0 == "CohesionWeight") { jcase0 = 4; } else if (jswitch0 == "CohesionRadius") { jcase0 = 7; } break; }
+        switch (jcase0) {
+        case 0:
                 return 1;
-        case "MaxAcceleration":
+        case 1:
                 return 2;
-        case "AlignmentWeight":
+        case 2:
                 return 4;
-        case "SeparationWeight":
+        case 3:
                 return 8;
-        case "CohesionWeight":
+        case 4:
                 return 16;
-        case "AlignmentRadius":
+        case 5:
                 return 32;
-        case "SeparationRadius":
+        case 6:
                 return 64;
-        case "CohesionRadius":
+        case 7:
                 return 128;
         default:
                 return 0;
-        }
+        } }
         return 0;
     }
     
 
     void apply(GDFlock_Bird@ bird, string key, double value)
     {
-        switch (key) {
-        case "MaxSpeed":
+        { string jswitch1 = key; int jcase1 = -1;
+        switch (int(jswitch1.length())) {
+        case 8: if (jswitch1 == "MaxSpeed") { jcase1 = 0; } break;
+        case 15: if (jswitch1 == "MaxAcceleration") { jcase1 = 1; } else if (jswitch1 == "AlignmentWeight") { jcase1 = 2; } else if (jswitch1 == "AlignmentRadius") { jcase1 = 5; } break;
+        case 16: if (jswitch1 == "SeparationWeight") { jcase1 = 3; } else if (jswitch1 == "SeparationRadius") { jcase1 = 6; } break;
+        case 14: if (jswitch1 == "CohesionWeight") { jcase1 = 4; } else if (jswitch1 == "CohesionRadius") { jcase1 = 7; } break; }
+        switch (jcase1) {
+        case 0:
                 bird.speed = Math::max(0, value);
                 break;
-        case "MaxAcceleration":
+        case 1:
                 bird.acceleration = Math::max(0, value);
                 break;
-        case "AlignmentWeight":
+        case 2:
                 bird.alignment = value;
                 break;
-        case "SeparationWeight":
+        case 3:
                 bird.separation = value;
                 break;
-        case "CohesionWeight":
+        case 4:
                 bird.cohesion = value;
                 break;
-        case "AlignmentRadius":
+        case 5:
                 bird.alignmentRadius = Math::max(0, value);
                 break;
-        case "SeparationRadius":
+        case 6:
                 bird.separationRadius = Math::max(0, value);
                 break;
-        case "CohesionRadius":
+        case 7:
                 bird.cohesionRadius = Math::max(0, value);
                 break;
-        }
+        } }
     }
 }
 

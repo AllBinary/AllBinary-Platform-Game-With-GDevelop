@@ -121,7 +121,7 @@ GDFlagLayerInterfaceFactory::GDFlagLayerInterfaceFactory(JavaBlank javaBlank) {
         }
 
         auto GDFlagLayerInterfaceFactory::instance_owner() -> JavaVar<GDFlagLayerInterfaceFactory*>& { static JavaOnce<JavaVar<GDFlagLayerInterfaceFactory*>> value; return value.get([](JavaVar<GDFlagLayerInterfaceFactory*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDFlagLayerInterfaceFactory>().get())); }); }
-/*final*/JavaFin<GDFlagLayerInterfaceFactory*> GDFlagLayerInterfaceFactory::instance = std::move(GDFlagLayerInterfaceFactory::instance_owner());
+/*final*/JavaFin<GDFlagLayerInterfaceFactory*> GDFlagLayerInterfaceFactory::instance = nullptr;
 
     auto GDFlagLayerInterfaceFactory::getInstance() -> GDFlagLayerInterfaceFactory* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 

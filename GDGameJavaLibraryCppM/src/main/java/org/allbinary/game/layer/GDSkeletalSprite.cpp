@@ -79,9 +79,9 @@ GDSkeletalSprite::GDSkeletalSprite(JavaBlank javaBlank) {
         }
 
         auto GDSkeletalSprite::EMPTY_owner() -> JavaVar<GDSkeletalSprite*>& { static JavaOnce<JavaVar<GDSkeletalSprite*>> value; return value.get([](JavaVar<GDSkeletalSprite*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDSkeletalSprite>().get())); }); }
-/*final*/JavaFin<GDSkeletalSprite*> GDSkeletalSprite::EMPTY = std::move(GDSkeletalSprite::EMPTY_owner());
+decltype(GDSkeletalSprite::EMPTY) GDSkeletalSprite::EMPTY = std::move(GDSkeletalSprite::EMPTY_owner());
 auto GDSkeletalSprite::FACTORIES_owner() -> JavaVar<HashMap<std::string, Factory*>*>& { static JavaOnce<JavaVar<HashMap<std::string, Factory*>*>> value; return value.get([](JavaVar<HashMap<std::string, Factory*>*>& made) { made = (JavaTemps(), javaFresh(JavaNew<HashMap<std::string, Factory*>>().get())); }); }
-/*final*/decltype(GDSkeletalSprite::FACTORIES) GDSkeletalSprite::FACTORIES = std::move(GDSkeletalSprite::FACTORIES_owner());
+/*final*/decltype(GDSkeletalSprite::FACTORIES) GDSkeletalSprite::FACTORIES __attribute__((init_priority(1000))) = std::move(GDSkeletalSprite::FACTORIES_owner());
 
     auto GDSkeletalSprite::offsetX(int32_t width) -> int32_t{
 

@@ -508,7 +508,7 @@ namespace GDShopDialog
 class GDShopDialog_Item : JObjectBase
 {
     string id;
-    string title_GDShopDialog;
+    string title;
     string description;
     string icon;
     string category;
@@ -544,7 +544,7 @@ class GDShopDialog_Item : JObjectBase
         {
             this.jfields_GDShopDialog_Item();
             this.id = id;
-            this.title_GDShopDialog = title;
+            this.title = title;
             this.description = description;
             this.base = Math::max(0, price);
             this.icon = icon;

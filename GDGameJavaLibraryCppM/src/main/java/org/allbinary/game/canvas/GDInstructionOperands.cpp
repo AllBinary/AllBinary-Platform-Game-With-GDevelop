@@ -312,7 +312,7 @@ throw (JavaTemps(), IllegalArgumentException(JavaTemps().keep(JavaString::valueO
                         return JavaTemps().keep([&]() -> decltype(auto) { auto&& javaOrdered1 = javaOrdered(JavaTemps().keep(GDInstructionOperands::cardNumber(id, JavaTemps().keep(JavaString::substring(type, JavaTemps().keep(JavaString::lastIndexOf(type, "::Check") +7)))))); return javaOrdered1 == this->number(expression); }());
 }
 
-decltype(GDInstructionOperands::NO_FILTERS) GDInstructionOperands::NO_FILTERS = (JavaTemps(), JavaArray<int32_t>(0));
+decltype(GDInstructionOperands::NO_FILTERS) GDInstructionOperands::NO_FILTERS __attribute__((init_priority(1000))) = (JavaTemps(), JavaArray<int32_t>(0));
 
     auto GDInstructionOperands::sourceLayer(ArrayList<GDGameLayer*>* candidates) -> GDGameLayer*{
 

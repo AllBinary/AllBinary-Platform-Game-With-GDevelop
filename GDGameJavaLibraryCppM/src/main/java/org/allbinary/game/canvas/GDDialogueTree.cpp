@@ -95,7 +95,7 @@ GDDialogueTree::GDDialogueTree(JavaBlank javaBlank) {
         }
 
         auto GDDialogueTree::RESOURCES_owner() -> JavaVar<HashMap<std::string, std::string>*>& { static JavaOnce<JavaVar<HashMap<std::string, std::string>*>> value; return value.get([](JavaVar<HashMap<std::string, std::string>*>& made) { made = (JavaTemps(), javaFresh(JavaNew<HashMap<std::string, std::string>>().get())); }); }
-/*final*/JavaFin<HashMap<std::string, std::string>*> GDDialogueTree::RESOURCES = std::move(GDDialogueTree::RESOURCES_owner());
+/*final*/JavaFin<HashMap<std::string, std::string>*> GDDialogueTree::RESOURCES __attribute__((init_priority(1000))) = std::move(GDDialogueTree::RESOURCES_owner());
 
                 //@Throws(IOException.constructor)
             
@@ -232,12 +232,12 @@ this->kind= "";
     int32_t eq = (JavaTemps(), JavaString::indexOf(javaRaw(text), "=="));;
     
 
-    std::string key = (JavaTemps(), JavaString::trim(JavaTemps().keep(eq < 0
+    std::string key = (JavaTemps(), JavaString::trim(JavaTemps().keep(JavaString::replace(JavaTemps().keep((eq < 0
                         ?
                                 javaRaw(text)
                                 :
 
-                            JavaString::substring(javaRaw(text), int32_t(0), eq)replace("$", ""))));;
+                            JavaString::substring(javaRaw(text), int32_t(0), eq))), "$", ""))));;
     
 
     bool expected = (JavaTemps(), eq < 0 || JavaString::equalsIgnoreCase("true", JavaTemps().keep(JavaString::trim(JavaTemps().keep(JavaString::substring(javaRaw(text), eq +2))))));;

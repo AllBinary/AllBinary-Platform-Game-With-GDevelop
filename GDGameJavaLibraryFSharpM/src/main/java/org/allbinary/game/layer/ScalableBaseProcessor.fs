@@ -22,16 +22,19 @@ type ScalableBaseProcessor =
     static member instance with get() : ScalableBaseProcessor = (ScalableBaseProcessor.jclinit(); ScalableBaseProcessor.jcell_instance) and set (jvalue: ScalableBaseProcessor) = (ScalableBaseProcessor.jclinit(); ScalableBaseProcessor.jcell_instance <- jvalue)
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not ScalableBaseProcessor.jclinitDone then
-            ScalableBaseProcessor.jclinitDone <- true
-            ScalableBaseProcessor.jclinitBody()
+        if not ScalableBaseProcessor.jclinitDone then ScalableBaseProcessor.jclinitRun()
+    static member private jclinitRun() : unit =
+        ScalableBaseProcessor.jclinitDone <- true
+        try ScalableBaseProcessor.jclinitBody() with jex -> JR.clinitFailed(jex)
     static member private jclinitBody() : unit =
         ScalableBaseProcessor.jcell_instance <- (new ScalableBaseProcessor())
         ()
     new () =
+        ScalableBaseProcessor.jclinit()
         {  }
     
     static member getInstance() : ScalableBaseProcessor =
+        ScalableBaseProcessor.jclinit()
         ScalableBaseProcessor.instance
     
     abstract process_ : gameLayer: GDGameLayer * initIndexedAnimationInterface: IndexedAnimation -> unit

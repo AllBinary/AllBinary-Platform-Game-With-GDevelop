@@ -70,11 +70,11 @@ eased(T, Easing) when is_number(T), (is_list(Easing) orelse Easing =:= undefined
             false ->
             case ("easeInOutSine" =:= Easing) of
             true ->
-            erlang:put({local, ?MODULE, 'N66071', progress}, allbinary_java:divide(((1 - math:cos((T * erlang:get(allbinary_java:static_key('Math', 'PI')))))), 2));
+            erlang:put({local, ?MODULE, 'N66071', progress}, allbinary_java:divide(((1 - math:cos((T * math:pi())))), 2));
             false ->
             case ("easeOutSine" =:= Easing) of
             true ->
-            erlang:put({local, ?MODULE, 'N66071', progress}, math:sin(allbinary_java:divide((T * erlang:get(allbinary_java:static_key('Math', 'PI'))), 2)));
+            erlang:put({local, ?MODULE, 'N66071', progress}, math:sin(allbinary_java:divide((T * math:pi()), 2)));
             false ->
             case ("easeOutExpo" =:= Easing) of
             true ->

@@ -80,7 +80,7 @@ GDAbilityBar::GDAbilityBar(JavaBlank javaBlank) {
         }
 
         auto GDAbilityBar::EMPTY_owner() -> JavaVar<GDAbilityBar*>& { static JavaOnce<JavaVar<GDAbilityBar*>> value; return value.get([](JavaVar<GDAbilityBar*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDAbilityBar>().get())); }); }
-/*final*/JavaFin<GDAbilityBar*> GDAbilityBar::EMPTY = std::move(GDAbilityBar::EMPTY_owner());
+decltype(GDAbilityBar::EMPTY) GDAbilityBar::EMPTY = std::move(GDAbilityBar::EMPTY_owner());
 
 GDAbilityBar::Slot::Slot() : Slot(javaBlankValue) {
             (JavaTemps(), this->javaConstruct());

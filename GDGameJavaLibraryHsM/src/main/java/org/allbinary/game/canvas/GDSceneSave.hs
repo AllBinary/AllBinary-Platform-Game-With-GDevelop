@@ -33,6 +33,7 @@ import qualified GDGlobals -- same package or java.lang
 import qualified Definition -- same package or java.lang
 import qualified BasicArrayList -- same package or java.lang
 import qualified GDPhysicsWorld -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified ArrayList -- java.util.ArrayList
 import qualified HashMap -- java.util.HashMap
 import qualified GDGameLayer -- org.allbinary.game.layer.GDGameLayer
@@ -163,8 +164,8 @@ configure_super object_ a1 a2 a3 = (configure_impl (javaCast object_ :: GDSceneS
 
 configure_impl :: GDSceneSave -> String -> Bool -> String -> IO (())
 configure_impl this !name !standard !profiles = do
-        hoisted_N67563 <- (Profiles.new_2 standard profiles)
-        Control.Monad.void (HashMap.put ((jget (this).settings)) name (hoisted_N67563))
+        hoisted_N67777 <- (Profiles.new_2 standard profiles)
+        Control.Monad.void (HashMap.put ((jget (this).settings)) name (hoisted_N67777))
         pure ()
 
 
@@ -188,7 +189,7 @@ elapsed_super object_ a1 a2 = (elapsed_impl (javaCast object_ :: GDSceneSave)) a
 elapsed_impl :: GDSceneSave -> Bool -> Int64 -> IO (Double)
 elapsed_impl this !save !now = do
         then_ <- jpure ((if save then (jget (this).lastSave) else (jget (this).lastLoad)))
-        jpure ((if (then_ < 0) then (Prelude.fromIntegral ((Prelude.negate 1) :: Int)) else ((Prelude.fromIntegral ((now - then_))) * 0.001)))
+        jpure ((if (then_ < ((0 :: Int64))) then (Prelude.fromIntegral ((Prelude.negate 1) :: Int)) else (((Prelude.fromIntegral ((now - then_)))) * 0.001)))
 
 
 allowed :: (JavaObjectClass this_) => this_ -> String -> String -> IO (Bool)
@@ -201,7 +202,8 @@ allowed_impl :: GDSceneSave -> String -> String -> IO (Bool)
 allowed_impl this !variable !profile = do
     javaCatchReturn $ do
         (HashMap.containsKey ((jget (this).settings)) variable) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
-            javaReturn =<< (Profiles.allows ((jio (HashMap.get ((jget (this).settings)) variable))) profile)
+            hoisted_N68432 <- (HashMap.get ((jget (this).settings)) variable)
+            javaReturn =<< (Profiles.allows (((javaCast hoisted_N68432 :: Profiles.Profiles))) profile)
         jpure (((Prelude.null profile) || (GDSceneSave.dEFAULT == profile)))
 
 
@@ -223,8 +225,8 @@ variables_impl this vars scopeObject_ names !profile data_ !save = do
                 when (((javaInstanceOf value "Number") || (javaInstanceOf value "String")) || (javaInstanceOf value "Boolean")) $ do
                     Control.Monad.void (JSONObject.put data_ (jget name) value)
             else (JSONObject.has data_ (jget name)) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
-                hoisted_N68454 <- (JSONObject.get data_ (jget name))
-                Control.Monad.void (GDInstructionVariables.set vars scope (jget name) (hoisted_N68454))
+                hoisted_N68803 <- (JSONObject.get data_ (jget name))
+                Control.Monad.void (GDInstructionVariables.set vars scope (jget name) (hoisted_N68803))
         pure ()
 
 
@@ -233,24 +235,24 @@ capture :: GDExtensionObjectList.GDExtensionObjectList -> IO (JSONArray.JSONArra
 capture factory = do
         records <- (JSONArray.new_)
         forM_ [0 .. (jio (BasicArrayList.size ((jget (factory).instances)))) - 1] $ \i -> javaIteration (pure ()) $ do
-            hoisted_N68990 <- (BasicArrayList.get ((jget (factory).instances)) i)
-            layer <- jpure ((javaCast hoisted_N68990 :: GDGameLayer.GDGameLayer))
+            hoisted_N69379 <- (BasicArrayList.get ((jget (factory).instances)) i)
+            layer <- jpure ((javaCast hoisted_N69379 :: GDGameLayer.GDGameLayer))
             (GDGameLayer.isDestroyed layer) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
                 throwIO JavaContinue
             anyType <- jpure ((jget (layer).gdObject))
             row <- (JSONObject.new_)
-            hoisted_N69200 <- (GDObject.x anyType)
-            Control.Monad.void (JSONObject.put row "x" (hoisted_N69200))
-            hoisted_N69243 <- (GDObject.y anyType)
-            Control.Monad.void (JSONObject.put row "y" (hoisted_N69243))
-            hoisted_N69289 <- (GDObject.angle_j0 anyType)
-            Control.Monad.void (JSONObject.put row "angle" (Prelude.fromIntegral (Prelude.fromIntegral hoisted_N69289 :: Int)))
+            hoisted_N69614 <- (GDObject.x anyType)
+            Control.Monad.void (JSONObject.put row "x" (hoisted_N69614))
+            hoisted_N69667 <- (GDObject.y anyType)
+            Control.Monad.void (JSONObject.put row "y" (hoisted_N69667))
+            hoisted_N69724 <- (GDObject.angle_j0 anyType)
+            Control.Monad.void (JSONObject.put row "angle" (Prelude.fromIntegral (Prelude.fromIntegral hoisted_N69724 :: Int)))
             Control.Monad.void (JSONObject.put row "animation" (jget (anyType).animation))
             Control.Monad.void (JSONObject.put row "z" (jget (anyType).zOrder))
             Control.Monad.void (JSONObject.put row "layer" (jget (anyType).gdLayerName))
-            hoisted_N69466 <- (GDGameLayer.isVisible layer)
-            Control.Monad.void (JSONObject.put row "visible" (hoisted_N69466))
-            Control.Monad.void (JSONArray.put records row)
+            hoisted_N69945 <- (GDGameLayer.isVisible layer)
+            Control.Monad.void (JSONObject.put row "visible" (hoisted_N69945))
+            Control.Monad.void (JSONArray.put_j1 records row)
         jpure (records)
 
 
@@ -258,15 +260,15 @@ capture factory = do
 restore :: GDInstructionState.GDInstructionState -> GDExtensionObjectList.GDExtensionObjectList -> JSONArray.JSONArray -> IO (())
 restore state factory records = do
         forM_ [(jint ((jio (BasicArrayList.size ((jget (factory).instances)))) - 1)), (jint ((jio (BasicArrayList.size ((jget (factory).instances)))) - 1)) + (-1) .. (jio (JSONArray.length records))] $ \i -> javaIteration (pure ()) $ do
-            hoisted_N69706 <- (BasicArrayList.get ((jget (factory).instances)) i)
-            Control.Monad.void (GDGameLayer.setDestroyed (((javaCast hoisted_N69706 :: GDGameLayer.GDGameLayer))) True)
+            hoisted_N70212 <- (BasicArrayList.get ((jget (factory).instances)) i)
+            Control.Monad.void (GDGameLayer.setDestroyed (((javaCast hoisted_N70212 :: GDGameLayer.GDGameLayer))) True)
         forM_ [0 .. (jio (JSONArray.length records)) - 1] $ \i -> javaIteration (pure ()) $ do
             row <- (JSONArray.getJSONObject records i)
             x <- (JSONObject.getInt row "x")
             y <- (JSONObject.getInt row "y")
             layerName <- (JSONObject.getString row "layer")
-            hoisted_N70128 <- (BasicArrayList.size ((jget (factory).instances)))
-            layer <- jpure ((if (i < hoisted_N70128) then (javaCast (jio (BasicArrayList.get ((jget (factory).instances)) i)) :: GDGameLayer.GDGameLayer) else (javaCast (jio (GDExtensionObjectList.create factory state x y layerName)) :: GDGameLayer.GDGameLayer)))
+            hoisted_N70683 <- (BasicArrayList.size ((jget (factory).instances)))
+            layer <- jpure ((if (i < hoisted_N70683) then (javaCast (jio (BasicArrayList.get ((jget (factory).instances)) i)) :: GDGameLayer.GDGameLayer) else (javaCast (jio (GDExtensionObjectList.create factory state x y layerName)) :: GDGameLayer.GDGameLayer)))
             anyType <- jpure ((jget (layer).gdObject))
             jset (anyType).gdLayerName (jforceString (layerName))
             assignedValue <- (JSONObject.getInt row "z")
@@ -275,12 +277,12 @@ restore state factory records = do
             Control.Monad.void (GDGameLayer.updateGDObject layer (0 :: Int64))
             (GDObject.setAnimationByIndex anyType (jio (JSONObject.getInt row "animation"))) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
                 Control.Monad.void (GDGameLayer.resetAnimation layer)
-            hoisted_N70587 <- (JSONObject.getInt row "angle")
-            Control.Monad.void (GDObject.setAngle_j2 anyType (Prelude.fromInteger (jnumericInteger hoisted_N70587)) layer)
+            hoisted_N71216 <- (JSONObject.getInt row "angle")
+            Control.Monad.void (GDObject.setAngle_j2 anyType (Prelude.fromIntegral (Prelude.fromIntegral hoisted_N71216 :: Int16)) layer)
             (GDInstructionState.hasPhysics state) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
                 Control.Monad.void (GDPhysicsWorld.restorePlacement ((jio (GDInstructionState.physics state))) layer)
-            hoisted_N70712 <- (JSONObject.getBoolean row "visible")
-            Control.Monad.void (GDGameLayer.setVisible layer (hoisted_N70712))
+            hoisted_N71359 <- (JSONObject.getBoolean row "visible")
+            Control.Monad.void (GDGameLayer.setVisible layer (hoisted_N71359))
         pure ()
 
 
@@ -303,37 +305,38 @@ run_impl this state scene globals definition !slot !profile !save client = do
             if save then do
                 assignedValue <- (JSONObject.new_)
                 jset data_ (assignedValue)
-                hoisted_N71220 <- (JSONObject.new_)
-                Control.Monad.void (JSONObject.put ((jget data_)) "globals" (hoisted_N71220))
-                hoisted_N71259 <- (JSONObject.new_)
-                Control.Monad.void (JSONObject.put ((jget data_)) "scene" (hoisted_N71259))
-                hoisted_N71298 <- (JSONObject.new_)
-                Control.Monad.void (JSONObject.put ((jget data_)) "sprites" (hoisted_N71298))
+                hoisted_N71929 <- (JSONObject.new_)
+                Control.Monad.void (JSONObject.put ((jget data_)) "globals" (hoisted_N71929))
+                hoisted_N71977 <- (JSONObject.new_)
+                Control.Monad.void (JSONObject.put ((jget data_)) "scene" (hoisted_N71977))
+                hoisted_N72025 <- (JSONObject.new_)
+                Control.Monad.void (JSONObject.put ((jget data_)) "sprites" (hoisted_N72025))
             else do
                 assignedValue <- (JSONObject.getJSONObject ((jio (JSONObject.getJSONObject ((jio (GDInstructionState.load state name client False))) "snapshot"))) "value")
                 jset data_ (assignedValue)
-            hoisted_N71331 <- jpure ((jget (state).variables))
-            hoisted_N71355 <- jpure ((jget (definition).globals))
-            hoisted_N71379 <- (JSONObject.getJSONObject ((jget data_)) "globals")
-            Control.Monad.void (GDSceneSave.variables this (hoisted_N71331) globals (hoisted_N71355) profile (hoisted_N71379) save)
-            hoisted_N71428 <- jpure ((jget (state).variables))
-            hoisted_N71452 <- jpure ((jget (definition).locals))
-            hoisted_N71476 <- (JSONObject.getJSONObject ((jget data_)) "scene")
-            Control.Monad.void (GDSceneSave.variables this (hoisted_N71428) scene (hoisted_N71452) profile (hoisted_N71476) save)
+            hoisted_N72062 <- jpure ((jget (state).variables))
+            hoisted_N72093 <- jpure ((jget (definition).globals))
+            hoisted_N72123 <- (JSONObject.getJSONObject ((jget data_)) "globals")
+            Control.Monad.void (GDSceneSave.variables this (hoisted_N72062) globals (hoisted_N72093) profile (hoisted_N72123) save)
+            hoisted_N72181 <- jpure ((jget (state).variables))
+            hoisted_N72212 <- jpure ((jget (definition).locals))
+            hoisted_N72242 <- (JSONObject.getJSONObject ((jget data_)) "scene")
+            Control.Monad.void (GDSceneSave.variables this (hoisted_N72181) scene (hoisted_N72212) profile (hoisted_N72242) save)
             sprites <- (JSONObject.getJSONObject ((jget data_)) "sprites")
             (HashMap.keySet ((jget (definition).types))) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: String) >>= \type_ -> javaIteration (pure ()) $ do
-                (HashMap.allows ((jio (HashMap.get ((jget (definition).profiles)) (jget type_)))) profile) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
+                (Profiles.allows (((javaCast (jio (HashMap.get ((jget (definition).profiles)) (jget type_))) :: Profiles.Profiles))) profile) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
                     throwIO JavaContinue
-                factory <- (fmap (\value_ -> javaCast value_ :: GDExtensionObjectList.GDExtensionObjectList) (HashMap.get ((jget (definition).types)) (jget type_)))
+                hoisted_N72472 <- (HashMap.get ((jget (definition).types)) (jget type_))
+                factory <- jpure ((javaCast hoisted_N72472 :: GDExtensionObjectList.GDExtensionObjectList))
                 if save then do
-                    hoisted_N71865 <- (GDSceneSave.capture factory)
-                    Control.Monad.void (JSONObject.put sprites (jget type_) (hoisted_N71865))
+                    hoisted_N72707 <- (GDSceneSave.capture factory)
+                    Control.Monad.void (JSONObject.put sprites (jget type_) (hoisted_N72707))
                 else (JSONObject.has sprites (jget type_)) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
-                    hoisted_N71799 <- (JSONObject.getJSONArray sprites (jget type_))
-                    Control.Monad.void (GDSceneSave.restore state factory (hoisted_N71799))
+                    hoisted_N72628 <- (JSONObject.getJSONArray sprites (jget type_))
+                    Control.Monad.void (GDSceneSave.restore state factory (hoisted_N72628))
             if save then do
-                hoisted_N72066 <- (JSONObject.new_)
-                Control.Monad.void (GDInstructionState.storeValue state name (hoisted_N72066) "snapshot" (jget data_) client)
+                hoisted_N72937 <- (JSONObject.new_)
+                Control.Monad.void (GDInstructionState.storeValue state name (hoisted_N72937) "snapshot" (jget data_) client)
                 assignedValue <- (GDInstructionState.sceneTime state)
                 jset (this).lastSave (assignedValue)
                 jset (this).saved (True)

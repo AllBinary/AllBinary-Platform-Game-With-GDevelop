@@ -31,6 +31,7 @@ import qualified GDSceneGlobals -- same package or java.lang
 import qualified GDInstructionVariables -- same package or java.lang
 import qualified Number -- same package or java.lang
 import qualified VariableTransition -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified ArrayList -- java.util.ArrayList
 import qualified HashSet -- java.util.HashSet
 import qualified WeakHashMap -- java.util.WeakHashMap
@@ -138,29 +139,29 @@ eased !t !easing = do
         if (("swingFrom" == easing) || ("easeInBack" == easing)) then do
             jset progress (((t * t) * (((2.70158 * t) - 1.70158))))
         else if (("swingTo" == easing) || ("easeOutBack" == easing)) then do
-            u <- jpure ((t - 1.0))
-            jset progress ((((u * u) * (((2.70158 * u) + 1.70158))) + 1.0))
+            u <- jpure ((t - ((1 :: Double))))
+            jset progress ((((u * u) * (((2.70158 * u) + 1.70158))) + ((1 :: Double))))
         else if ("bouncePast" == easing) then do
-            center <- jpure ((if (t < (1.0 / 2.75)) then 0 else (if (t < (2.0 / 2.75)) then 1.5 else (if (t < (2.5 / 2.75)) then 2.25 else 2.625))))
+            center <- jpure ((if (t < (((1 :: Double)) / 2.75)) then (0 :: Double) else (if (t < (((2 :: Double)) / 2.75)) then 1.5 else (if (t < (2.5 / 2.75)) then 2.25 else 2.625))))
             distance <- jpure (((2.75 * t) - center))
-            jset progress ((if (center == 0.0) then (distance * distance) else (((if (center == 1.5) then 1.25 else (if (center == 2.25) then 1.0625 else 1.015625))) - (distance * distance))))
+            jset progress ((if (center == ((0 :: Double))) then (distance * distance) else (((if (center == 1.5) then 1.25 else (if (center == 2.25) then 1.0625 else 1.015625))) - (distance * distance))))
         else if ("easeOutQuad" == easing) then do
-            jset progress ((t * ((2.0 - t))))
+            jset progress ((t * ((((2 :: Double)) - t))))
         else if ("easeInOutQuad" == easing) then do
-            jset progress ((if (t < 0.5) then ((2.0 * t) * t) else (1.0 - ((2.0 * ((1.0 - t))) * ((1.0 - t))))))
+            jset progress ((if (t < 0.5) then ((((2 :: Double)) * t) * t) else (((1 :: Double)) - ((((2 :: Double)) * ((((1 :: Double)) - t))) * ((((1 :: Double)) - t))))))
         else if ("easeInOutCubic" == easing) then do
-            jset progress ((if (t < 0.5) then (((4.0 * t) * t) * t) else (1.0 - (((4.0 * ((1.0 - t))) * ((1.0 - t))) * ((1.0 - t))))))
+            jset progress ((if (t < 0.5) then (((((4 :: Double)) * t) * t) * t) else (((1 :: Double)) - (((((4 :: Double)) * ((((1 :: Double)) - t))) * ((((1 :: Double)) - t))) * ((((1 :: Double)) - t))))))
         else if ("easeInOutSine" == easing) then do
-            jset progress ((((1.0 - (Prelude.cos (t * (Prelude.pi :: Double))))) / 2.0))
+            jset progress ((((((1 :: Double)) - (Prelude.cos (t * (Prelude.pi :: Double))))) / ((2 :: Double))))
         else if ("easeOutSine" == easing) then do
-            jset progress ((Prelude.sin ((t * (Prelude.pi :: Double)) / 2.0)))
+            jset progress ((Prelude.sin ((t * (Prelude.pi :: Double)) / ((2 :: Double)))))
         else if ("easeOutExpo" == easing) then do
-            jset progress ((if (t >= 1.0) then 1 else (1.0 - ((2) ** (((Prelude.fromIntegral ((Prelude.negate 10) :: Int)) * t))))))
+            jset progress ((if (t >= ((1 :: Double))) then (1 :: Double) else (((1 :: Double)) - (((2 :: Double)) ** ((((Prelude.fromIntegral ((Prelude.negate 10) :: Int))) * t))))))
         else if ("easeOutCubic" == easing) then do
-            inverse <- jpure ((1.0 - t))
-            jset progress ((1.0 - ((inverse * inverse) * inverse)))
+            inverse <- jpure ((((1 :: Double)) - t))
+            jset progress ((((1 :: Double)) - ((inverse * inverse) * inverse)))
         else if ("easeInCirc" == easing) then do
-            jset progress ((1.0 - (Prelude.sqrt (jmax (0) (1.0 - (t * t))))))
+            jset progress ((((1 :: Double)) - (Prelude.sqrt (jmax (0 :: Double) (((1 :: Double)) - (t * t))))))
         else if ("easeInCubic" == easing) then do
             jset progress (((t * t) * t))
         else do
@@ -176,9 +177,10 @@ startCamera_super object_ a1 a2 a3 a4 a5 a6 a7 = (startCamera_impl (javaCast obj
 
 startCamera_impl :: GDPositionTweens -> GDInstructionState.GDInstructionState -> String -> String -> Double -> Double -> String -> Int64 -> IO (())
 startCamera_impl this state !name !layer !x !y !easing !duration = do
-        do -- synchronized
+        jsynchronized ((jget (this).lockObject)) $ do -- synchronized
             forM_ [(jint ((jio (ArrayList.size ((jget (this).cameraTransitions)))) - 1)), (jint ((jio (ArrayList.size ((jget (this).cameraTransitions)))) - 1)) + (-1) .. 0] $ \i -> javaIteration (pure ()) $ do
-                prior <- (fmap (\value_ -> javaCast value_ :: CameraTransition.CameraTransition) (ArrayList.get ((jget (this).cameraTransitions)) i))
+                hoisted_N70066 <- (ArrayList.get ((jget (this).cameraTransitions)) i)
+                prior <- jpure ((javaCast hoisted_N70066 :: CameraTransition.CameraTransition))
                 when (((jget (prior).name) == name) || ((jget (prior).layer) == layer)) $ do
                     Control.Monad.void (ArrayList.remove ((jget (this).cameraTransitions)) i)
             camera <- (CameraTransition.new_7 state name layer x y easing duration)
@@ -196,9 +198,9 @@ startSceneVariable_super object_ a1 a2 a3 a4 a5 a6 a7 a8 = (startSceneVariable_i
 
 startSceneVariable_impl :: GDPositionTweens -> GDSceneGlobals.GDSceneGlobals -> GDInstructionVariables.GDInstructionVariables -> String -> String -> Double -> String -> Int64 -> Int64 -> IO (())
 startSceneVariable_impl this scene variables !name !path !target !easing !start !duration = do
-        do -- synchronized
+        jsynchronized ((jget (this).lockObject)) $ do -- synchronized
             forM_ [(jint ((jio (ArrayList.size ((jget (this).sceneTransitions)))) - 1)), (jint ((jio (ArrayList.size ((jget (this).sceneTransitions)))) - 1)) + (-1) .. 0] $ \index -> javaIteration (pure ()) $ do
-                when ((jget ((jio (ArrayList.get ((jget (this).sceneTransitions)) index))).name) == name) $ do
+                when ((jget (((javaCast (jio (ArrayList.get ((jget (this).sceneTransitions)) index)) :: SceneTransition.SceneTransition))).name) == name) $ do
                     Control.Monad.void (ArrayList.remove ((jget (this).sceneTransitions)) index)
             transition <- (SceneTransition.new_8 scene variables name path target easing start duration)
             (SceneTransition.update transition start) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
@@ -215,8 +217,8 @@ startVariable_super object_ a1 a2 a3 a4 a5 a6 a7 a8 a9 = (startVariable_impl (ja
 
 startVariable_impl :: GDPositionTweens -> GDGameLayer.GDGameLayer -> String -> String -> GDInstructionVariables.GDInstructionVariables -> Double -> String -> Int64 -> Int64 -> Bool -> IO (())
 startVariable_impl this layer !name !path variables !target !easing !start !duration !destroy = do
-        hoisted_N75712 <- (VariableTransition.new_9 layer name path variables target easing start duration destroy)
-        Control.Monad.void (GDPositionTweens.schedule this (javaCast hoisted_N75712))
+        hoisted_N77398 <- (VariableTransition.new_9 layer name path variables target easing start duration destroy)
+        Control.Monad.void (GDPositionTweens.schedule this (javaCast hoisted_N77398))
         pure ()
 
 
@@ -229,9 +231,10 @@ stop_super object_ a1 a2 a3 = (stop_impl (javaCast object_ :: GDPositionTweens))
 
 stop_impl :: GDPositionTweens -> GDGameLayer.GDGameLayer -> String -> Bool -> IO (())
 stop_impl this layer !name !finish = do
-        do -- synchronized
+        jsynchronized ((jget (this).lockObject)) $ do -- synchronized
             forM_ [(jint ((jio (ArrayList.size ((jget (this).active)))) - 1)), (jint ((jio (ArrayList.size ((jget (this).active)))) - 1)) + (-1) .. 0] $ \index -> javaIteration (pure ()) $ do
-                item <- (fmap (\value_ -> javaCast value_ :: Transition.Transition) (ArrayList.get ((jget (this).active)) index))
+                hoisted_N77771 <- (ArrayList.get ((jget (this).active)) index)
+                item <- jpure ((javaCast hoisted_N77771 :: Transition.Transition))
                 when (((jget (item).layer) == layer) && ((jget (item).name) == name)) $ do
                     Control.Monad.void (ArrayList.remove ((jget (this).active)) index)
                     when (finish && (jio (Transition.update item ((jget (item).start) + (jget (item).duration))))) $ do
@@ -247,7 +250,7 @@ clear_super object_ = (clear_impl (javaCast object_ :: GDPositionTweens))
 
 clear_impl :: GDPositionTweens -> IO (())
 clear_impl this = do
-        do -- synchronized
+        jsynchronized ((jget (this).lockObject)) $ do -- synchronized
             Control.Monad.void (ArrayList.clear ((jget (this).active)))
             Control.Monad.void (ArrayList.clear ((jget (this).sceneTransitions)))
             Control.Monad.void (ArrayList.clear ((jget (this).cameraTransitions)))
@@ -264,10 +267,10 @@ finished_super object_ a1 a2 = (finished_impl (javaCast object_ :: GDPositionTwe
 finished_impl :: GDPositionTweens -> GDGameLayer.GDGameLayer -> String -> IO (Bool)
 finished_impl this layer !name = do
     javaCatchReturn $ do
-        do -- synchronized
-            hoisted_N76779 <- jpure ((jget (layer).gdObject))
-            hoisted_N76759 <- (WeakHashMap.containsKey ((jget (this).completed)) (hoisted_N76779))
-            javaReturn ((hoisted_N76759 && (jio (HashSet.contains ((jio (WeakHashMap.get ((jget (this).completed)) (jget (layer).gdObject)))) name))) :: Bool)
+        jsynchronized ((jget (this).lockObject)) $ do -- synchronized
+            hoisted_N78579 <- jpure ((jget (layer).gdObject))
+            hoisted_N78553 <- (WeakHashMap.containsKey ((jget (this).completed)) (hoisted_N78579))
+            javaReturn ((hoisted_N78553 && (jio (HashSet.contains (((javaCast (jio (WeakHashMap.get ((jget (this).completed)) (jget (layer).gdObject))) :: HashSet.HashSet))) name))) :: Bool)
 
 
 -- throws Exception
@@ -284,10 +287,11 @@ complete_impl this transition = do
             Control.Monad.void (WeakHashMap.remove ((jget (this).completed)) (jget (transition).owner))
             javaReturn (())
         (WeakHashMap.containsKey ((jget (this).completed)) (jget ((jget (transition).layer)).gdObject)) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
-            hoisted_N77152 <- jpure ((jget ((jget (transition).layer)).gdObject))
-            hoisted_N77176 <- (HashSet.new_)
-            Control.Monad.void (WeakHashMap.put ((jget (this).completed)) (hoisted_N77152) (hoisted_N77176))
-        Control.Monad.void (HashSet.add ((jio (WeakHashMap.get ((jget (this).completed)) (jget ((jget (transition).layer)).gdObject)))) (jget (transition).name))
+            hoisted_N79033 <- jpure ((jget ((jget (transition).layer)).gdObject))
+            hoisted_N79064 <- (HashSet.new_)
+            Control.Monad.void (WeakHashMap.put ((jget (this).completed)) (hoisted_N79033) (hoisted_N79064))
+        hoisted_N79102 <- (WeakHashMap.get ((jget (this).completed)) (jget ((jget (transition).layer)).gdObject))
+        Control.Monad.void (HashSet.add (((javaCast hoisted_N79102 :: HashSet.HashSet))) (jget (transition).name))
     pure ()
 
 
@@ -300,12 +304,12 @@ progress_super object_ a1 a2 a3 = (progress_impl (javaCast object_ :: GDPosition
 progress_impl :: GDPositionTweens -> GDGameLayer.GDGameLayer -> String -> Int64 -> IO (Double)
 progress_impl this layer !name !now = do
     javaCatchReturn $ do
-        do -- synchronized
+        jsynchronized ((jget (this).lockObject)) $ do -- synchronized
             jpure ((jget (this).active)) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: Transition.Transition) >>= \item -> javaIteration (pure ()) $ do
                 when ((((jget ((jget item)).layer) == layer) && ((jget ((jget item)).owner) == (jget (layer).gdObject))) && ((jget ((jget item)).name) == name)) $ do
                     javaReturn =<< (Transition.progress ((jget item)) now)
-            hoisted_N77555 <- (GDPositionTweens.finished this layer name)
-            javaReturn ((if hoisted_N77555 then 1.0 else 0.0) :: Double)
+            hoisted_N79509 <- (GDPositionTweens.finished this layer name)
+            javaReturn ((if hoisted_N79509 then 1.0 else 0.0) :: Double)
 
 
 playing :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> String -> IO (Bool)
@@ -317,7 +321,7 @@ playing_super object_ a1 a2 = (playing_impl (javaCast object_ :: GDPositionTween
 playing_impl :: GDPositionTweens -> GDGameLayer.GDGameLayer -> String -> IO (Bool)
 playing_impl this layer !name = do
     javaCatchReturn $ do
-        do -- synchronized
+        jsynchronized ((jget (this).lockObject)) $ do -- synchronized
             jpure ((jget (this).active)) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: Transition.Transition) >>= \item -> javaIteration (pure ()) $ do
                 when ((((jget ((jget item)).layer) == layer) && ((jget ((jget item)).owner) == (jget (layer).gdObject))) && ((jget ((jget item)).name) == name)) $ do
                     javaReturn (True :: Bool)
@@ -333,8 +337,8 @@ start_super object_ a1 a2 a3 a4 a5 a6 a7 a8 = (start_impl (javaCast object_ :: G
 
 start_impl :: GDPositionTweens -> GDGameLayer.GDGameLayer -> String -> Bool -> Double -> String -> Int64 -> Int64 -> Bool -> IO (())
 start_impl this layer !name !horizontal !target !easing !now !duration !destroy = do
-        hoisted_N77996 <- (Transition.new_8 layer name horizontal target easing now duration destroy)
-        Control.Monad.void (GDPositionTweens.schedule this (hoisted_N77996))
+        hoisted_N79994 <- (Transition.new_8 layer name horizontal target easing now duration destroy)
+        Control.Monad.void (GDPositionTweens.schedule this (hoisted_N79994))
         pure ()
 
 
@@ -350,7 +354,7 @@ startSize_impl this layer !name !width !target !easing !now !duration !destroy =
         item <- (Transition.new_8 layer name width target easing now duration destroy)
         jset (item).resizing (True)
         jset (item).initialSize ((if width then (jget ((jget (layer).gdObject)).width) else (jget ((jget (layer).gdObject)).height)))
-        jset (item).distance ((target - (Prelude.fromIntegral (jget (item).initialSize))))
+        jset (item).distance ((target - ((Prelude.fromIntegral (jget (item).initialSize)))))
         Control.Monad.void (GDPositionTweens.schedule this item)
         pure ()
 
@@ -364,11 +368,11 @@ startOpacity_super object_ a1 a2 a3 a4 a5 a6 a7 = (startOpacity_impl (javaCast o
 
 startOpacity_impl :: GDPositionTweens -> GDGameLayer.GDGameLayer -> String -> Double -> String -> Int64 -> Int64 -> Bool -> IO (())
 startOpacity_impl this layer !name !target !easing !now !duration !destroy = do
-        hoisted_N78844 <- (GDGameLayer.getXP layer)
-        transition <- (Transition.new_8 layer name True (hoisted_N78844) easing now duration destroy)
+        hoisted_N80918 <- (GDGameLayer.getXP layer)
+        transition <- (Transition.new_8 layer name True (Prelude.fromIntegral hoisted_N80918) easing now duration destroy)
         jset (transition).alpha (True)
         jset (transition).initialOpacity ((jget ((jget (layer).gdObject)).opacity))
-        jset (transition).distance (((jmax (0) (jmin (255) (target))) - (jf2d (jget (transition).initialOpacity))))
+        jset (transition).distance (((jmax (0 :: Double) (jmin (255 :: Double) (target))) - ((jf2d (jget (transition).initialOpacity)))))
         Control.Monad.void (GDPositionTweens.schedule this transition)
         pure ()
 
@@ -382,13 +386,13 @@ startScale_super object_ a1 a2 a3 a4 a5 a6 a7 a8 = (startScale_impl (javaCast ob
 
 startScale_impl :: GDPositionTweens -> GDGameLayer.GDGameLayer -> String -> Double -> Double -> String -> Int64 -> Int64 -> Bool -> IO (())
 startScale_impl this layer !name !x !y !easing !now !duration !destroy = do
-        hoisted_N79349 <- (GDGameLayer.getXP layer)
-        transition <- (Transition.new_8 layer name True (hoisted_N79349) easing now duration destroy)
+        hoisted_N81491 <- (GDGameLayer.getXP layer)
+        transition <- (Transition.new_8 layer name True (Prelude.fromIntegral hoisted_N81491) easing now duration destroy)
         jset (transition).scaling (True)
         jset (transition).initialScaleX ((jget ((jget (layer).gdObject)).scaleX))
         jset (transition).initialScaleY ((jget ((jget (layer).gdObject)).scaleY))
-        jset (transition).distance ((x - (jf2d (jget (transition).initialScaleX))))
-        jset (transition).otherDistance ((y - (jf2d (jget (transition).initialScaleY))))
+        jset (transition).distance ((x - ((jf2d (jget (transition).initialScaleX)))))
+        jset (transition).otherDistance ((y - ((jf2d (jget (transition).initialScaleY)))))
         Control.Monad.void (GDGameLayer.setScalable layer)
         Control.Monad.void (GDPositionTweens.schedule this transition)
         pure ()
@@ -403,12 +407,12 @@ startAngle_super object_ a1 a2 a3 a4 a5 a6 a7 = (startAngle_impl (javaCast objec
 
 startAngle_impl :: GDPositionTweens -> GDGameLayer.GDGameLayer -> String -> Double -> String -> Int64 -> Int64 -> Bool -> IO (())
 startAngle_impl this layer !name !target !easing !now !duration !destroy = do
-        hoisted_N79951 <- (GDGameLayer.getXP layer)
-        transition <- (Transition.new_8 layer name True (hoisted_N79951) easing now duration destroy)
+        hoisted_N82176 <- (GDGameLayer.getXP layer)
+        transition <- (Transition.new_8 layer name True (Prelude.fromIntegral hoisted_N82176) easing now duration destroy)
         jset (transition).angular (True)
-        assignedValue <- (fmap (Prelude.fromIntegral :: Integral a_ => a_ -> Int) (GDObject.angle_j0 ((jget (layer).gdObject))))
-        jset (transition).initialAngle (assignedValue)
-        jset (transition).distance ((target - (Prelude.fromIntegral (jget (transition).initialAngle))))
+        hoisted_N82316 <- (GDObject.angle_j0 ((jget (layer).gdObject)))
+        jset (transition).initialAngle ((Prelude.fromIntegral (Prelude.fromIntegral hoisted_N82316 :: Int)))
+        jset (transition).distance ((target - ((Prelude.fromIntegral (jget (transition).initialAngle)))))
         Control.Monad.void (GDPositionTweens.schedule this transition)
         pure ()
 
@@ -423,8 +427,8 @@ startPosition_super object_ a1 a2 a3 a4 a5 a6 a7 a8 = (startPosition_impl (javaC
 startPosition_impl :: GDPositionTweens -> GDGameLayer.GDGameLayer -> String -> Double -> Double -> String -> Int64 -> Int64 -> Bool -> IO (())
 startPosition_impl this layer !name !x !y !easing !now !duration !destroy = do
         transition <- (Transition.new_8 layer name True x easing now duration destroy)
-        hoisted_N80503 <- (GDGameLayer.getYP layer)
-        jset (transition).otherDistance ((y - hoisted_N80503))
+        hoisted_N82800 <- (GDGameLayer.getYP layer)
+        jset (transition).otherDistance ((y - ((Prelude.fromIntegral hoisted_N82800))))
         Control.Monad.void (GDPositionTweens.schedule this transition)
         pure ()
 
@@ -438,13 +442,15 @@ schedule_super object_ a1 = (schedule_impl (javaCast object_ :: GDPositionTweens
 
 schedule_impl :: GDPositionTweens -> Transition.Transition -> IO (())
 schedule_impl this next = do
-        do -- synchronized
+        jsynchronized ((jget (this).lockObject)) $ do -- synchronized
             forM_ [(jint ((jio (ArrayList.size ((jget (this).active)))) - 1)), (jint ((jio (ArrayList.size ((jget (this).active)))) - 1)) + (-1) .. 0] $ \index -> javaIteration (pure ()) $ do
-                item <- (fmap (\value_ -> javaCast value_ :: Transition.Transition) (ArrayList.get ((jget (this).active)) index))
+                hoisted_N83094 <- (ArrayList.get ((jget (this).active)) index)
+                item <- jpure ((javaCast hoisted_N83094 :: Transition.Transition))
                 when (((jget (item).layer) == (jget (next).layer)) && ((jget (item).name) == (jget (next).name))) $ do
                     Control.Monad.void (ArrayList.remove ((jget (this).active)) index)
             (WeakHashMap.containsKey ((jget (this).completed)) (jget ((jget (next).layer)).gdObject)) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
-                Control.Monad.void (HashSet.remove ((jio (WeakHashMap.get ((jget (this).completed)) (jget ((jget (next).layer)).gdObject)))) (jget (next).name))
+                hoisted_N83496 <- (WeakHashMap.get ((jget (this).completed)) (jget ((jget (next).layer)).gdObject))
+                Control.Monad.void (HashSet.remove (((javaCast hoisted_N83496 :: HashSet.HashSet))) (jget (next).name))
             (Transition.update next (jget (next).start)) >>= \javaGuardValue_ -> if javaGuardValue_ then do
                 Control.Monad.void (GDPositionTweens.complete this next)
             else do
@@ -461,15 +467,16 @@ update_super object_ a1 = (update_impl (javaCast object_ :: GDPositionTweens)) a
 
 update_impl :: GDPositionTweens -> Int64 -> IO (())
 update_impl this !now = do
-        do -- synchronized
+        jsynchronized ((jget (this).lockObject)) $ do -- synchronized
             forM_ [(jint ((jio (ArrayList.size ((jget (this).cameraTransitions)))) - 1)), (jint ((jio (ArrayList.size ((jget (this).cameraTransitions)))) - 1)) + (-1) .. 0] $ \index -> javaIteration (pure ()) $ do
-                (CameraTransition.update ((jio (ArrayList.get ((jget (this).cameraTransitions)) index))) now) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
+                (CameraTransition.update (((javaCast (jio (ArrayList.get ((jget (this).cameraTransitions)) index)) :: CameraTransition.CameraTransition))) now) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
                     Control.Monad.void (ArrayList.remove ((jget (this).cameraTransitions)) index)
             forM_ [(jint ((jio (ArrayList.size ((jget (this).sceneTransitions)))) - 1)), (jint ((jio (ArrayList.size ((jget (this).sceneTransitions)))) - 1)) + (-1) .. 0] $ \index -> javaIteration (pure ()) $ do
-                (SceneTransition.update ((jio (ArrayList.get ((jget (this).sceneTransitions)) index))) now) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
+                (SceneTransition.update (((javaCast (jio (ArrayList.get ((jget (this).sceneTransitions)) index)) :: SceneTransition.SceneTransition))) now) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
                     Control.Monad.void (ArrayList.remove ((jget (this).sceneTransitions)) index)
             forM_ [(jint ((jio (ArrayList.size ((jget (this).active)))) - 1)), (jint ((jio (ArrayList.size ((jget (this).active)))) - 1)) + (-1) .. 0] $ \index -> javaIteration (pure ()) $ do
-                transition <- (fmap (\value_ -> javaCast value_ :: Transition.Transition) (ArrayList.get ((jget (this).active)) index))
+                hoisted_N84295 <- (ArrayList.get ((jget (this).active)) index)
+                transition <- jpure ((javaCast hoisted_N84295 :: Transition.Transition))
                 (Transition.update transition now) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
                     Control.Monad.void (ArrayList.remove ((jget (this).active)) index)
                     Control.Monad.void (GDPositionTweens.complete this transition)

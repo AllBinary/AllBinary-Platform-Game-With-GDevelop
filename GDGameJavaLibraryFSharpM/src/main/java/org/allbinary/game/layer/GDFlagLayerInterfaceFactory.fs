@@ -16,9 +16,10 @@ type GDFlagLayerInterfaceFactory =
     static member NAME : string = "GDFlagLayerInterfaceFactory"
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not GDFlagLayerInterfaceFactory.jclinitDone then
-            GDFlagLayerInterfaceFactory.jclinitDone <- true
-            GDFlagLayerInterfaceFactory.jclinitBody()
+        if not GDFlagLayerInterfaceFactory.jclinitDone then GDFlagLayerInterfaceFactory.jclinitRun()
+    static member private jclinitRun() : unit =
+        GDFlagLayerInterfaceFactory.jclinitDone <- true
+        try GDFlagLayerInterfaceFactory.jclinitBody() with jex -> JR.clinitFailed(jex)
     static member private jclinitBody() : unit =
         GDFlagLayerInterfaceFactory.jcell_instance <- (new GDFlagLayerInterfaceFactory())
         ()
@@ -28,9 +29,11 @@ type GDFlagLayerInterfaceFactory =
         ()
     
     static member getInstance() : GDFlagLayerInterfaceFactory =
+        GDFlagLayerInterfaceFactory.jclinit()
         GDFlagLayerInterfaceFactory.instance
     
     new () as this =
+        GDFlagLayerInterfaceFactory.jclinit()
         {  }
         then
             this.jfields_GDFlagLayerInterfaceFactory()

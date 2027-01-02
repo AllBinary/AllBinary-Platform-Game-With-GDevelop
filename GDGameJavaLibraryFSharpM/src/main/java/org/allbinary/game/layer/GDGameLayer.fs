@@ -187,7 +187,7 @@ type GDGameLayer =
         this.gamepadTester <- GDGamepadTester.NONE
         this.weaponHud <- GDWeaponHud.EMPTY
         this.characterSelector <- GDCharacterSelector.EMPTY
-        this.questPanel <- GDQuestUI.Panel.EMPTY
+        this.questPanel <- Panel.EMPTY
         this.gameOverDialog <- GDGameOverDialog.EMPTY
         this.dialogueBox <- GDDialogueBox.EMPTY
         this.transition <- GDFlashTransition.NONE
@@ -290,7 +290,7 @@ type GDGameLayer =
     abstract setScore : value: float -> unit
     default this.setScore(value: float) : unit =
         this.score_jfield <- value
-        this.bitmapText.setText((JR.nn("@") + JR.str(((if value = float (float (JR.d2l(float (value)))) then Long.toString_jstatic(JR.d2l(float (value))) else Double.toString_jstatic(value))))))
+        this.bitmapText.setText((JR.nn("@") + JR.nn(((if value = (float (JR.d2l(float (value)))) then Long.toString_jstatic(JR.d2l(float (value))) else Double.toString_jstatic(value))))))
         ()
     
     abstract initScore : asset: string * metrics: string * width: int * height: int * rgb: int * value: float -> unit
@@ -354,7 +354,7 @@ type GDGameLayer =
     abstract setUnits : value: float -> unit
     default this.setUnits(value: float) : unit =
         if this.unitWidth > 0 then
-            this.gdObject.updateSize(JR.d2i(float (JMath.max(0.0, JMath.min(float (this.fullWidth), (value * float (float (this.unitWidth))))))), this.gdObject.height_jfield)
+            this.gdObject.updateSize(JR.d2i(float (JMath.max(0.0, JMath.min(float (this.fullWidth), (value * (float (this.unitWidth))))))), this.gdObject.height)
     
     abstract configurePanel : left: int * top: int * right: int * bottom: int * tiled: bool -> unit
     default this.configurePanel(left: int, top: int, right: int, bottom: int, tiled: bool) : unit =
@@ -376,39 +376,39 @@ type GDGameLayer =
     default this.pathBox(x1: int, y1: int, x2: int, y2: int) : unit =
         let mutable sx : float = float (JMath.abs(this.gdObject.scaleX))
         let mutable sy : float = float (JMath.abs(this.gdObject.scaleY))
-        this.pathLeft <- (float (float (JMath.min(x1, x2))) - this.pathOriginX) * sx
-        this.pathTop <- (float (float (JMath.min(y1, y2))) - this.pathOriginY) * sy
-        this.pathRight <- (float (float (JMath.max(x1, x2))) - this.pathOriginX) * sx
-        this.pathBottom <- (float (float (JMath.max(y1, y2))) - this.pathOriginY) * sy
+        this.pathLeft <- ((float (JMath.min(x1, x2))) - this.pathOriginX) * sx
+        this.pathTop <- ((float (JMath.min(y1, y2))) - this.pathOriginY) * sy
+        this.pathRight <- ((float (JMath.max(x1, x2))) - this.pathOriginX) * sx
+        this.pathBottom <- ((float (JMath.max(y1, y2))) - this.pathOriginY) * sy
         this.hasPathBox_jfield <- true
     
     abstract hasPathBox : unit -> bool
     default this.hasPathBox() : bool =
-        this.hasPathBox_jfield && (int (int (this.gdObject.Angle())) = 0)
+        this.hasPathBox_jfield && ((int (this.gdObject.Angle())) = 0)
     
     abstract pathContact : other: GDGameLayer -> bool
     default this.pathContact(other: GDGameLayer) : bool =
-        ((((float (float (this.getXP())) + this.pathRight) >= (float (float (other.getXP())) + other.pathLeft)) && ((float (float (other.getXP())) + other.pathRight) >= (float (float (this.getXP())) + this.pathLeft))) && ((float (float (this.getYP())) + this.pathBottom) >= (float (float (other.getYP())) + other.pathTop))) && ((float (float (other.getYP())) + other.pathBottom) >= (float (float (this.getYP())) + this.pathTop))
+        (((((float (this.getXP())) + this.pathRight) >= ((float (other.getXP())) + other.pathLeft)) && (((float (other.getXP())) + other.pathRight) >= ((float (this.getXP())) + this.pathLeft))) && (((float (this.getYP())) + this.pathBottom) >= ((float (other.getYP())) + other.pathTop))) && (((float (other.getYP())) + other.pathBottom) >= ((float (this.getYP())) + this.pathTop))
     
     abstract hasPathOrigin : unit -> bool
     default this.hasPathOrigin() : bool =
-        this.pathFrame_jfield && ((this.pathOriginX <> float (0.0)) || (this.pathOriginY <> float (0.0)))
+        this.pathFrame_jfield && ((this.pathOriginX <> (0.0)) || (this.pathOriginY <> (0.0)))
     
     abstract spriteOriginX : unit -> int
     default this.spriteOriginX() : int =
-        int (JMath.round((this.pathOriginX * float (float (JMath.abs(this.gdObject.scaleX))))))
+        int (JMath.round((this.pathOriginX * (float (JMath.abs(this.gdObject.scaleX))))))
     
     abstract spriteOriginY : unit -> int
     default this.spriteOriginY() : int =
-        int (JMath.round((this.pathOriginY * float (float (JMath.abs(this.gdObject.scaleY))))))
+        int (JMath.round((this.pathOriginY * (float (JMath.abs(this.gdObject.scaleY))))))
     
     abstract pathContains : x: int * y: int -> bool
     default this.pathContains(x: int, y: int) : bool =
         let mutable sx : float = float (JMath.abs(this.gdObject.scaleX))
         let mutable sy : float = float (JMath.abs(this.gdObject.scaleY))
-        let mutable dx : float = float (float (x - this.getXP())) + (this.pathOriginX * sx)
-        let mutable dy : float = float (float (y - this.getYP())) + (this.pathOriginY * sy)
-        (((dx >= float (0.0)) && (dx < (float (float (this.gdObject.width_jfield)) * sx))) && (dy >= float (0.0))) && (dy < (float (float (this.gdObject.height_jfield)) * sy))
+        let mutable dx : float = (float (x - this.getXP())) + (this.pathOriginX * sx)
+        let mutable dy : float = (float (y - this.getYP())) + (this.pathOriginY * sy)
+        (((dx >= (0.0)) && (dx < ((float (this.gdObject.width)) * sx))) && (dy >= (0.0))) && (dy < ((float (this.gdObject.height)) * sy))
     
     abstract pathFrame : frame: GDWorldImage[] * originX: float * originY: float -> unit
     default this.pathFrame(frame: GDWorldImage[], originX: float, originY: float) : unit =
@@ -430,11 +430,11 @@ type GDGameLayer =
             jret <- (if horizontal then x else y)
             jflow <- 1
         if jflow = 0 then
-            let mutable centerX : float = float (float ((this.getXP() + this.getX2()))) * 0.5
-            let mutable centerY : float = float (float ((this.getYP() + this.getY2()))) * 0.5
+            let mutable centerX : float = (float ((this.getXP() + this.getX2()))) * 0.5
+            let mutable centerY : float = (float ((this.getYP() + this.getY2()))) * 0.5
             let mutable angle : float = JMath.toRadians(float (this.sliderAngle))
-            let mutable dx : float = float (float (x)) - centerX
-            let mutable dy : float = float (float (y)) - centerY
+            let mutable dx : float = (float (x)) - centerX
+            let mutable dy : float = (float (y)) - centerY
             jret <- int (JMath.round((if horizontal then (centerX + (dx * JMath.cos(angle))) + (dy * JMath.sin(angle)) else (centerY - (dx * JMath.sin(angle))) + (dy * JMath.cos(angle)))))
             jflow <- 1
         jret
@@ -459,8 +459,8 @@ type GDGameLayer =
     
     abstract configureWeaponHud : width: int * height: int * hotkeys: bool -> unit
     default this.configureWeaponHud(width: int, height: int, hotkeys: bool) : unit =
-        this.gdObject.width_jfield <- width
-        this.gdObject.height_jfield <- height
+        this.gdObject.width <- width
+        this.gdObject.height <- height
         this.weaponHud <- (new GDWeaponHud(width, height, hotkeys))
     
     abstract configureUpgradePicker : title: string * subtitle: string * rerollText: string * rerolls: int * spacing: int * pause: bool * darken: bool * escape: bool -> unit
@@ -470,18 +470,18 @@ type GDGameLayer =
     abstract configureCenteredText : width: int * height: int -> unit
     default this.configureCenteredText(width: int, height: int) : unit =
         this.centeredTextBox <- true
-        this.gdObject.width_jfield <- width
-        this.gdObject.height_jfield <- height
+        this.gdObject.width <- width
+        this.gdObject.height <- height
         this.updateSize()
         ()
     
     abstract hitTop : unit -> int
     default this.hitTop() : int =
-        this.getYP() - ((if this.centeredTextBox then this.gdObject.height_jfield / 2 else 0))
+        this.getYP() - ((if this.centeredTextBox then this.gdObject.height / 2 else 0))
     
     abstract hitBottom : unit -> int
     default this.hitBottom() : int =
-        this.getY2() - ((if this.centeredTextBox then this.gdObject.height_jfield / 2 else 0))
+        this.getY2() - ((if this.centeredTextBox then this.gdObject.height / 2 else 0))
     
     abstract configureTextBackdrop : resource: string -> unit
     default this.configureTextBackdrop(resource: string) : unit =
@@ -516,8 +516,8 @@ type GDGameLayer =
         let mutable targetHeight : int = this.gdObject.Height(NullGraphics.NULL_GRAPHICS)
         let mutable longestSide : int = JMath.max(targetWidth, targetHeight)
         if ((longestSide > rasterLimit) && (targetWidth > 0)) && (targetHeight > 0) then
-            this.spriteRasterWidth <- JMath.max(1, int ((JR.idiv((int64 (targetWidth) * int64 (int64 (rasterLimit))), int64 (int64 (longestSide))))))
-            this.spriteRasterHeight <- JMath.max(1, int ((JR.idiv((int64 (targetHeight) * int64 (int64 (rasterLimit))), int64 (int64 (longestSide))))))
+            this.spriteRasterWidth <- JMath.max(1, int ((JR.idiv((int64 (targetWidth) * (int64 (rasterLimit))), (int64 (longestSide))))))
+            this.spriteRasterHeight <- JMath.max(1, int ((JR.idiv((int64 (targetHeight) * (int64 (rasterLimit))), (int64 (longestSide))))))
         else
             this.spriteRasterWidth <- 0
             this.spriteRasterHeight <- 0
@@ -662,8 +662,8 @@ type GDGameLayer =
         this.realX <- this.realX + velocityX
         this.realY <- this.realY + velocityY
         let mutable scaleFactorValue : int = this.scaleFactorFactory.DEFAULT_SCALE_VALUE
-        let mutable x : int = int ((JR.idiv(this.realX, int64 (int64 (scaleFactorValue)))))
-        let mutable y : int = int ((JR.idiv(this.realY, int64 (int64 (scaleFactorValue)))))
+        let mutable x : int = int ((JR.idiv(this.realX, (int64 (scaleFactorValue)))))
+        let mutable y : int = int ((JR.idiv(this.realY, (int64 (scaleFactorValue)))))
         base.setPosition(x, y, this.z)
         ()
     
@@ -689,13 +689,13 @@ type GDGameLayer =
     abstract AddForceUsingPolarCoordinates : angle: float32 * length: float32 * clearing: float32 -> unit
     default this.AddForceUsingPolarCoordinates(angle: float32, length: float32, clearing: float32) : unit =
         let mutable adjustedAngle : int16 = int16 (JR.d2i(float (angle)))
-        while int (int (adjustedAngle)) > 359 do
+        while (int (adjustedAngle)) > 359 do
             adjustedAngle <- int16 (int (adjustedAngle) - 360)
-        while int (int (adjustedAngle)) < 0 do
+        while (int (adjustedAngle)) < 0 do
             adjustedAngle <- int16 (int (adjustedAngle) + 360)
         this.gdObject.forceAngle <- int (adjustedAngle)
-        this.velocityInterface.setVelocityi((JR.d2l(float (length)) * int64 (int64 (this.SCALE_FACTOR2))), int (adjustedAngle), 0)
-        if clearing = float32 (1.0f) then
+        this.velocityInterface.setVelocityi((JR.d2l(float (length)) * (int64 (this.SCALE_FACTOR2))), int (adjustedAngle), 0)
+        if clearing = (1.0f) then
             if (JR.same(this.processor, this.moveProcessor)) then
                 this.processor <- (new MoveAndUpdateProcessor(this, this))
     
@@ -759,8 +759,8 @@ type GDGameLayer =
     
     abstract updateSize : unit -> unit
     default this.updateSize() : unit =
-        this.setWidth(this.gdObject.width_jfield)
-        this.setHeight(this.gdObject.height_jfield)
+        this.setWidth(this.gdObject.width)
+        this.setHeight(this.gdObject.height)
         ()
     
     abstract process_ : timeDelta: int64 -> unit
@@ -811,8 +811,8 @@ type GDGameLayer =
             this.timedAnimation <- this.gdObject.animation
             this.singleFrameElapsed <- 0L
         this.singleFrameDuration <- duration
-        if ((not (this.animationPaused)) && (duration >= 0)) && (this.singleFrameElapsed < int64 (int64 (duration))) then
-            this.singleFrameElapsed <- this.singleFrameElapsed + JMath.round((float (float (delta)) * JMath.abs(float (this.gdObject.timeScale))))
+        if ((not (this.animationPaused)) && (duration >= 0)) && (this.singleFrameElapsed < (int64 (duration))) then
+            this.singleFrameElapsed <- this.singleFrameElapsed + JMath.round(((float (delta)) * JMath.abs(float (this.gdObject.timeScale))))
     
     abstract singleFrameEnded : unit -> bool
     default this.singleFrameEnded() : bool =
@@ -822,7 +822,7 @@ type GDGameLayer =
             jret <- false
             jflow <- 1
         if jflow = 0 then
-            jret <- (this.singleFrameDuration >= 0) && (this.singleFrameElapsed >= int64 (int64 (this.singleFrameDuration)))
+            jret <- (this.singleFrameDuration >= 0) && (this.singleFrameElapsed >= (int64 (this.singleFrameDuration)))
             jflow <- 1
         jret
     
@@ -901,13 +901,13 @@ type GDGameLayer =
                 jflow <- 1
             if jflow = 0 then
                 let mutable mask : GDObject = source.gdObject
-                let mutable width : int = JMath.round((float32 (float32 (mask.width_jfield)) * JMath.abs(mask.scaleX)))
-                let mutable height : int = JMath.round((float32 (float32 (mask.height_jfield)) * JMath.abs(mask.scaleY)))
+                let mutable width : int = JMath.round(((float32 (mask.width)) * JMath.abs(mask.scaleX)))
+                let mutable height : int = JMath.round(((float32 (mask.height)) * JMath.abs(mask.scaleY)))
                 if (width <= 0) || (height <= 0) then
                     jflow <- 1
                 if jflow = 0 then
-                    let mutable x : int = (source.getXP() - ((if captured then originX else source.viewOriginX))) - int (JMath.round((float (float (width)) * mask.maskAnchorX)))
-                    let mutable y : int = (source.getYP() - ((if captured then originY else source.viewOriginY))) - int (JMath.round((float (float (height)) * mask.maskAnchorY)))
+                    let mutable x : int = (source.getXP() - ((if captured then originX else source.viewOriginX))) - int (JMath.round(((float (width)) * mask.maskAnchorX)))
+                    let mutable y : int = (source.getYP() - ((if captured then originY else source.viewOriginY))) - int (JMath.round(((float (height)) * mask.maskAnchorY)))
                     let mutable clipX : int = graphics.getClipX()
                     let mutable clipY : int = graphics.getClipY()
                     let mutable clipWidth : int = graphics.getClipWidth()
@@ -945,24 +945,24 @@ type GDGameLayer =
                                 ignore (this.strokeSurface.paint(graphics, x, y))
                                 jflow <- 1
                             if jflow = 0 then
-                                if ((not (captured)) && (not (JR.same(this.renderView, GDRenderView.EMPTY)))) && this.renderView.paint(graphics, x, y, this.gdObject.width_jfield, this.gdObject.height_jfield) then
+                                if ((not (captured)) && (not (JR.same(this.renderView, GDRenderView.EMPTY)))) && this.renderView.paint(graphics, x, y, this.gdObject.width, this.gdObject.height) then
                                     jflow <- 1
                                 if jflow = 0 then
                                     let mutable zoom : float = (if captured then 1.0 else this.viewZoom)
                                     let mutable projection : GDCameraProjection = GDCameraProjection.getInstance()
                                     let mutable widthScale : float32 = (if this.projectWidth then JMath.abs(this.gdObject.scaleX) else 1.0f)
-                                    if widthScale = float32 (0.0f) then
+                                    if widthScale = (0.0f) then
                                         jflow <- 1
                                     if jflow = 0 then
                                         let mutable spriteGraphics : Graphics = (if widthScale = 1.0f then graphics else projection.scaleWidth(graphics, widthScale, x))
                                         if this.mirrored then
-                                            projection.reflect(graphics, zoom, y, this.gdObject.height_jfield)
+                                            projection.reflect(graphics, zoom, y, this.gdObject.height)
                                         elif zoom <> 1.0 then
                                             projection.transform(graphics, zoom)
                                         if this.sliderAngle <> 0 then
                                             projection.rotateSlider(graphics, zoom, this.sliderAngle, (x + ((this.getX2() - this.getXP()) / 2)), (y + ((this.getY2() - this.getYP()) / 2)))
                                         let mutable palette : GDRecolorizer = this.recolorizer
-                                        let mutable fade : bool = (this.gdObject.opacity < float32 (255.0f)) && ((if (JR.same(palette, GDRecolorizer.EMPTY)) then this.worldImage.Length = 0 else this.tiledImage || (this.panelMargins.Length > 0)))
+                                        let mutable fade : bool = (this.gdObject.opacity < (255.0f)) && ((if (JR.same(palette, GDRecolorizer.EMPTY)) then this.worldImage.Length = 0 else this.tiledImage || (this.panelMargins.Length > 0)))
                                         let mutable previousAlpha : float32 = (if fade then projection.beginOpacity(graphics, JMath.max(0.0f, (this.gdObject.opacity / 255.0f))) else 1.0f)
                                         try
                                             if not (JR.same(this.field, GDMarchingField.EMPTY)) then
@@ -982,14 +982,14 @@ type GDGameLayer =
                                                         jflow <- 1
                                                     if jflow = 0 then
                                                         if not (JR.same(this.dialogueBox, GDDialogueBox.EMPTY)) then
-                                                            ignore (this.dialogueBox.paint(graphics, x, y, this.gdObject.width_jfield, this.gdObject.height_jfield))
+                                                            ignore (this.dialogueBox.paint(graphics, x, y, this.gdObject.width, this.gdObject.height))
                                                             jflow <- 1
                                                         if jflow = 0 then
                                                             if not (JR.same(this.gameOverDialog, GDGameOverDialog.EMPTY)) then
-                                                                ignore (this.gameOverDialog.paint(graphics, x, y, this.gdObject.width_jfield, this.gdObject.height_jfield))
+                                                                ignore (this.gameOverDialog.paint(graphics, x, y, this.gdObject.width, this.gdObject.height))
                                                                 jflow <- 1
                                                             if jflow = 0 then
-                                                                if not (JR.same(this.questPanel, GDQuestUI.Panel.EMPTY)) then
+                                                                if not (JR.same(this.questPanel, Panel.EMPTY)) then
                                                                     ignore (this.questPanel.paint(graphics, x, y))
                                                                     jflow <- 1
                                                                 if jflow = 0 then
@@ -1006,7 +1006,7 @@ type GDGameLayer =
                                                                                 jflow <- 1
                                                                             if jflow = 0 then
                                                                                 if not (JR.same(this.upgradePicker, GDUpgradePicker.EMPTY)) then
-                                                                                    ignore (this.upgradePicker.paint(graphics, x, y, this.gdObject.width_jfield, this.gdObject.height_jfield))
+                                                                                    ignore (this.upgradePicker.paint(graphics, x, y, this.gdObject.width, this.gdObject.height))
                                                                                     jflow <- 1
                                                                                 if jflow = 0 then
                                                                                     if not (JR.same(this.abilities, GDAbilityBar.EMPTY)) then
@@ -1027,41 +1027,41 @@ type GDGameLayer =
                                                                                                     if this.pathFrame_jfield then
                                                                                                         let mutable sx : float32 = JMath.abs(this.gdObject.scaleX)
                                                                                                         let mutable sy : float32 = JMath.abs(this.gdObject.scaleY)
-                                                                                                        image.draw(graphics, (x - int (JMath.round((this.pathOriginX * float (float (sx)))))), (y - int (JMath.round((this.pathOriginY * float (float (sy)))))), int (this.gdObject.Angle()), JMath.round((float32 (float32 (this.gdObject.width_jfield)) * sx)), JMath.round((float32 (float32 (this.gdObject.height_jfield)) * sy)))
+                                                                                                        image.draw(graphics, (x - int (JMath.round((this.pathOriginX * (float (sx)))))), (y - int (JMath.round((this.pathOriginY * (float (sy)))))), int (this.gdObject.Angle()), JMath.round(((float32 (this.gdObject.width)) * sx)), JMath.round(((float32 (this.gdObject.height)) * sy)))
                                                                                                     elif this.panelMargins.Length > 0 then
-                                                                                                        image.panel(graphics, x, y, this.gdObject.width_jfield, this.gdObject.height_jfield, this.panelMargins, this.panelTiled)
+                                                                                                        image.panel(graphics, x, y, this.gdObject.width, this.gdObject.height, this.panelMargins, this.panelTiled)
                                                                                                     elif this.tiledImage then
-                                                                                                        image.tile(graphics, x, y, this.gdObject.width_jfield, this.gdObject.height_jfield, JR.d2i(float (JMath.floor(this.textureOffsetX))), JR.d2i(float (JMath.floor(this.textureOffsetY))), JR.d2i(float (this.gdObject.opacity)))
+                                                                                                        image.tile(graphics, x, y, this.gdObject.width, this.gdObject.height, JR.d2i(float (JMath.floor(this.textureOffsetX))), JR.d2i(float (JMath.floor(this.textureOffsetY))), JR.d2i(float (this.gdObject.opacity)))
                                                                                                     else
                                                                                                         let mutable rgb : int = (if (JR.same(this.gdObject.basicColor, BasicColorFactory.getInstance().NULL_COLOR)) then 0xffffff else this.gdObject.basicColor.intValue() &&& 0xffffff)
                                                                                                         let mutable opacity : int = JMath.max(0, JMath.min(255, JR.d2i(float (this.gdObject.opacity))))
-                                                                                                        if ((((((((JR.same(this.worldImage, this.gdObject.sharedFrame))) && (this.worldImage.Length > 0)) && ((JR.same(palette, GDRecolorizer.EMPTY)))) && (rgb = 0xffffff)) && (opacity = 255)) && (int (int (this.gdObject.Angle())) = 0)) && (this.gdObject.width_jfield = image.getSource().getWidth())) && (this.gdObject.height_jfield = image.getSource().getHeight()) then
+                                                                                                        if ((((((((JR.same(this.worldImage, this.gdObject.sharedFrame))) && (this.worldImage.Length > 0)) && ((JR.same(palette, GDRecolorizer.EMPTY)))) && (rgb = 0xffffff)) && (opacity = 255)) && ((int (this.gdObject.Angle())) = 0)) && (this.gdObject.width = image.getSource().getWidth())) && (this.gdObject.height = image.getSource().getHeight()) then
                                                                                                             graphics.drawImage(image.getSource(), x, y, (Graphics.LEFT ||| Graphics.TOP))
                                                                                                         else
-                                                                                                            image.draw(graphics, (x - this.skeleton.offsetX(this.gdObject.width_jfield)), (y - this.skeleton.offsetY(this.gdObject.height_jfield)), int (this.gdObject.Angle()), this.gdObject.width_jfield, this.gdObject.height_jfield, ((opacity <<< 24) ||| rgb))
+                                                                                                            image.draw(graphics, (x - this.skeleton.offsetX(this.gdObject.width)), (y - this.skeleton.offsetY(this.gdObject.height)), int (this.gdObject.Angle()), this.gdObject.width, this.gdObject.height, ((opacity <<< 24) ||| rgb))
                                                                                                 elif (JR.same(this.bitmapText, GDBitmapText.EMPTY)) then
                                                                                                     if this.centeredTextBox then
                                                                                                         let mutable text : TextInterface = (box (this.initIndexedAnimationInterfaceArrayP.[0]) :?> TextInterface)
-                                                                                                        let mutable textX : int = x + ((this.gdObject.width_jfield - text.getWidth()) / 2)
+                                                                                                        let mutable textX : int = x + ((this.gdObject.width - text.getWidth()) / 2)
                                                                                                         let mutable textY : int = y - (text.getFontHeight() / 2)
                                                                                                         this.indexedAnimationInterfaceArrayP.[this.gdObject.animation].paintXY(spriteGraphics, textX, textY)
                                                                                                     elif this.spriteRasterWidth > 0 then
-                                                                                                        let mutable width : int = this.gdObject.width_jfield
-                                                                                                        let mutable height : int = this.gdObject.height_jfield
+                                                                                                        let mutable width : int = this.gdObject.width
+                                                                                                        let mutable height : int = this.gdObject.height
                                                                                                         let mutable left : int = spriteGraphics.getClipX()
                                                                                                         let mutable top : int = spriteGraphics.getClipY()
                                                                                                         let mutable clipWidth : int = spriteGraphics.getClipWidth()
                                                                                                         let mutable clipHeight : int = spriteGraphics.getClipHeight()
                                                                                                         let mutable saved : int = projection.clipViewport(spriteGraphics, x, y, width, height)
                                                                                                         try
-                                                                                                            let mutable transformed : bool = projection.viewport(spriteGraphics, x, y, (float32 (width) / float32 (float32 (this.spriteRasterWidth))), (float32 (height) / float32 (float32 (this.spriteRasterHeight))))
+                                                                                                            let mutable transformed : bool = projection.viewport(spriteGraphics, x, y, (float32 (width) / (float32 (this.spriteRasterWidth))), (float32 (height) / (float32 (this.spriteRasterHeight))))
                                                                                                             this.indexedAnimationInterfaceArrayP.[this.gdObject.animation].paintXY(spriteGraphics, (if transformed then 0 else x), (if transformed then 0 else y))
                                                                                                         finally
                                                                                                             projection.restoreViewport(spriteGraphics, saved, left, top, clipWidth, clipHeight)
                                                                                                     else
                                                                                                         this.indexedAnimationInterfaceArrayP.[this.gdObject.animation].paintXY(spriteGraphics, x, y)
                                                                                                     this.primitiveDrawing.paintXY(graphics, x, y)
-                                                                                                elif this.gdObject.opacity > float32 (0.0f) then
+                                                                                                elif this.gdObject.opacity > (0.0f) then
                                                                                                     ignore (this.bitmapText.paint(graphics, x, y))
                                         finally
                                             if fade then

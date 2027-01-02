@@ -21,6 +21,7 @@ import Numeric (showHex)
 import System.IO
 import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
+import qualified Layer -- same package or java.lang
 import qualified IdentityHashMap -- java.util.IdentityHashMap
 import qualified WeakHashMap -- java.util.WeakHashMap
 import qualified GDGameLayer -- org.allbinary.game.layer.GDGameLayer
@@ -160,14 +161,14 @@ newRecord_ = do
 
 initFields_ :: Bird -> IO ()
 initFields_ this = do
-    jset this.speed (360.0)
-    jset this.acceleration (360.0)
-    jset this.cohesion (1.0)
-    jset this.separation (10.0)
-    jset this.alignment (1.0)
-    jset this.cohesionRadius (64.0)
-    jset this.separationRadius (32.0)
-    jset this.alignmentRadius (48.0)
+    jset this.speed ((360 :: Double))
+    jset this.acceleration ((360 :: Double))
+    jset this.cohesion ((1 :: Double))
+    jset this.separation ((10 :: Double))
+    jset this.alignment ((1 :: Double))
+    jset this.cohesionRadius ((64 :: Double))
+    jset this.separationRadius ((32 :: Double))
+    jset this.alignmentRadius ((48 :: Double))
     jset this.rotate (True)
     pure ()
 
@@ -190,8 +191,8 @@ point_super object_ a1 a2 a3 = (point_impl (javaCast object_ :: Bird)) a1 a2 a3
 
 point_impl :: Bird -> Double -> Double -> Double -> IO (())
 point_impl this !dx !dy !weight = do
-        length <- (Math.hypot dx dy)
-        when (length > 0.0) $ do
+        length <- jpure ((jhypot dx dy))
+        when (length > ((0 :: Double))) $ do
             jset (this).requestX (((jget (this).requestX) + ((weight * dx) / length)))
             jset (this).requestY (((jget (this).requestY) + ((weight * dy) / length)))
         pure ()
@@ -205,12 +206,12 @@ steer_super object_ a1 a2 = (steer_impl (javaCast object_ :: Bird)) a1 a2
 
 steer_impl :: Bird -> JavaArray (Bird) -> Int -> IO (())
 steer_impl this neighbors !size = do
-        separateX <- newIORef =<< jpure (0.0 :: Double)
-        separateY <- newIORef =<< jpure (0.0 :: Double)
-        alignX <- newIORef =<< jpure (0.0 :: Double)
-        alignY <- newIORef =<< jpure (0.0 :: Double)
-        gatherX <- newIORef =<< jpure (0.0 :: Double)
-        gatherY <- newIORef =<< jpure (0.0 :: Double)
+        separateX <- newIORef =<< jpure ((0 :: Double) :: Double)
+        separateY <- newIORef =<< jpure ((0 :: Double) :: Double)
+        alignX <- newIORef =<< jpure ((0 :: Double) :: Double)
+        alignY <- newIORef =<< jpure ((0 :: Double) :: Double)
+        gatherX <- newIORef =<< jpure ((0 :: Double) :: Double)
+        gatherY <- newIORef =<< jpure ((0 :: Double) :: Double)
         close <- jpure (((jget (this).separationRadius) * (jget (this).separationRadius)))
         parallel <- jpure (((jget (this).alignmentRadius) * (jget (this).alignmentRadius)))
         gather <- jpure (((jget (this).cohesionRadius) * (jget (this).cohesionRadius)))
@@ -221,7 +222,7 @@ steer_impl this neighbors !size = do
             dx <- jpure (((jget (other).x) - (jget (this).x)))
             dy <- jpure (((jget (other).y) - (jget (this).y)))
             distance <- jpure (((dx * dx) + (dy * dy)))
-            when ((distance < close) && (distance > 0.0)) $ do
+            when ((distance < close) && (distance > ((0 :: Double)))) $ do
                 jset separateX (((jget separateX) - (dx / distance)))
                 jset separateY (((jget separateY) - (dy / distance)))
             when (distance < parallel) $ do
@@ -233,16 +234,16 @@ steer_impl this neighbors !size = do
         Control.Monad.void (Bird.point this (jget separateX) (jget separateY) (jget (this).separation))
         Control.Monad.void (Bird.point this (jget alignX) (jget alignY) (jget (this).alignment))
         Control.Monad.void (Bird.point this (jget gatherX) (jget gatherY) (jget (this).cohesion))
-        desired <- (Math.hypot (jget (this).requestX) (jget (this).requestY))
-        factor <- jpure ((if (desired > 0.0) then ((jget (this).speed) / desired) else 0))
+        desired <- jpure ((jhypot (jget (this).requestX) (jget (this).requestY)))
+        factor <- jpure ((if (desired > ((0 :: Double))) then ((jget (this).speed) / desired) else (0 :: Double)))
         jset (this).ax ((((jget (this).requestX) * factor) - (jget (this).vx)))
         jset (this).ay ((((jget (this).requestY) * factor) - (jget (this).vy)))
-        length <- (Math.hypot (jget (this).ax) (jget (this).ay))
+        length <- jpure ((jhypot (jget (this).ax) (jget (this).ay)))
         when (length > (jget (this).acceleration)) $ do
             jset (this).ax (((jget (this).ax) * ((jget (this).acceleration) / length)))
             jset (this).ay (((jget (this).ay) * ((jget (this).acceleration) / length)))
-        jset (this).requestX (0.0)
-        jset (this).requestY (0.0)
+        jset (this).requestX ((0 :: Double))
+        jset (this).requestY ((0 :: Double))
         pure ()
 
 
@@ -259,18 +260,17 @@ move_impl this layer !seconds = do
         oldY <- jpure ((jget (this).vy))
         jset (this).vx (((jget (this).vx) + ((jget (this).ax) * seconds)))
         jset (this).vy (((jget (this).vy) + ((jget (this).ay) * seconds)))
-        length <- (Math.hypot (jget (this).vx) (jget (this).vy))
+        length <- jpure ((jhypot (jget (this).vx) (jget (this).vy)))
         when (length > (jget (this).speed)) $ do
             jset (this).vx (((jget (this).vx) * ((jget (this).speed) / length)))
             jset (this).vy (((jget (this).vy) * ((jget (this).speed) / length)))
         jset (this).x (((jget (this).x) + ((((oldX + (jget (this).vx))) * seconds) * 0.5)))
         jset (this).y (((jget (this).y) + ((((oldY + (jget (this).vy))) * seconds) * 0.5)))
         anyType <- jpure ((jget (layer).gdObject))
-        Control.Monad.void (GDObject.setX anyType (Prelude.fromInteger (jnumericInteger (jroundd (jget (this).x)))))
-        Control.Monad.void (GDObject.setY anyType (Prelude.fromInteger (jnumericInteger (jroundd (jget (this).y)))))
-        readIORef (this).rotate >>= \javaGuardValue_ -> when (javaGuardValue_ && (length > 0.0)) $ do
-            hoisted_N68848 <- (Math.floorMod (Prelude.fromInteger (jnumericInteger (jroundd ((atan2 ((jget (this).vy)) ((jget (this).vx))) * 180 / pi)))) 360)
-            heading <- jpure ((Prelude.fromInteger (jnumericInteger hoisted_N68848)))
+        Control.Monad.void (GDObject.setX anyType (jint (Prelude.fromIntegral (jroundd (jget (this).x)))))
+        Control.Monad.void (GDObject.setY anyType (jint (Prelude.fromIntegral (jroundd (jget (this).y)))))
+        readIORef (this).rotate >>= \javaGuardValue_ -> when (javaGuardValue_ && (length > ((0 :: Double)))) $ do
+            heading <- jpure ((Prelude.fromIntegral (Prelude.fromIntegral (jfloorMod (jint (Prelude.fromIntegral (jroundd ((Prelude.atan2 ((jget (this).vy)) ((jget (this).vx))) * 180 / pi)))) 360) :: Int16)))
             if ((jlength (jget (layer).worldImage)) > 0) then do
                 Control.Monad.void (GDObject.setAngle_j1 anyType heading)
             else do

@@ -31,10 +31,10 @@ type GDPlatformMotion =
         this.ladders <- (new ArrayList())
         ()
     
-    member this.body(layer: GDGameLayer) : Body =
+    member this.body(layer: GDGameLayer) : GDPlatformMotion_Body =
         if not (this.bodies.containsKey(layer)) then
-            ignore (this.bodies.put(layer, (new Body())))
-        this.bodies.get(layer)
+            ignore (this.bodies.put(layer, (new GDPlatformMotion_Body())))
+        (box (this.bodies.get(layer)) :?> GDPlatformMotion_Body)
     
     member this.reset() : unit =
         ignore (this.surfaces.clear())
@@ -70,7 +70,7 @@ type GDPlatformMotion =
     member this.nearLadder(layer: GDGameLayer) : bool =
         let mutable jflow = 0
         let mutable jret : bool = Unchecked.defaultof<bool>
-        let mutable mid : int = layer.getXP() + (layer.gdObject.width_jfield / 2)
+        let mutable mid : int = layer.getXP() + (layer.gdObject.width / 2)
         let jarr2 = JR.toArray(this.ladders)
         let mutable ji2 = 0
         while jflow = 0 && (ji2 < jarr2.Length) do
@@ -83,7 +83,7 @@ type GDPlatformMotion =
                     jflow <- 200003
                 if jflow = 0 then
                     if this.bounds.containsKey(list_) then
-                        let mutable rectangles : int[] = this.bounds.get(list_)
+                        let mutable rectangles : int[] = (box (this.bounds.get(list_)) :?> int[])
                         let mutable r : int = 0
                         while jflow = 0 && (r < rectangles.Length) do
                             let mutable left : int = ladder.getXP() + rectangles.[r]
@@ -125,7 +125,7 @@ type GDPlatformMotion =
             if not (list_.contains(target)) then
                 jflow <- 200005
             if jflow = 0 then
-                let mutable rectangles : int[] = this.bounds.get(list_)
+                let mutable rectangles : int[] = (box (this.bounds.get(list_)) :?> int[])
                 let mutable r : int = 0
                 while jflow = 0 && (r < rectangles.Length) do
                     let mutable left : int = target.getXP() + rectangles.[r]
@@ -152,7 +152,7 @@ type GDPlatformMotion =
         ()
     
     member this.falling(layer: GDGameLayer) : bool =
-        this.body(layer).vy > 0
+        this.body(layer).vy > (0.0)
     
     member this.grounded(layer: GDGameLayer) : bool =
         this.body(layer).grounded
@@ -161,8 +161,8 @@ type GDPlatformMotion =
         this.body(layer).footOrigin <- true
     
     member this.canJump(layer: GDGameLayer) : bool =
-        let mutable body : Body = this.body(layer)
-        (not (body.paused)) && (body.canJump || (body.remainingMillis > int64 (0L)))
+        let mutable body : GDPlatformMotion_Body = this.body(layer)
+        (not (body.paused)) && (body.canJump || (body.remainingMillis > (0L)))
     
     member this.allowJump(layer: GDGameLayer) : unit =
         this.body(layer).canJump <- true
@@ -175,7 +175,7 @@ type GDPlatformMotion =
         let mutable index : int = 0
         while jflow = 0 && (index < characters.size()) do
             let mutable layer : GDGameLayer = (box (characters.get(index)) :?> GDGameLayer)
-            let mutable body : Body = this.body(layer)
+            let mutable body : GDPlatformMotion_Body = this.body(layer)
             if body.evaluator then
                 jflow <- 200007
             if jflow = 0 then
@@ -199,27 +199,27 @@ type GDPlatformMotion =
         this.body(layer).sustainDuration
     
     member this.gravity(layer: GDGameLayer, value: float) : unit =
-        let mutable body : Body = this.body(layer)
+        let mutable body : GDPlatformMotion_Body = this.body(layer)
         body.gravity <- JMath.max(0.0, value)
         body.customGravity <- true
     
     member this.maxFall(layer: GDGameLayer, value: float) : unit =
-        let mutable body : Body = this.body(layer)
+        let mutable body : GDPlatformMotion_Body = this.body(layer)
         body.maxFall <- JMath.max(0.0, value)
         body.customMaxFall <- true
     
     member this.sustain(layer: GDGameLayer, value: float) : unit =
-        let mutable body : Body = this.body(layer)
+        let mutable body : GDPlatformMotion_Body = this.body(layer)
         body.sustainDuration <- JMath.max(0.0, value)
         body.customSustain <- true
     
     member this.jumpHeight(layer: GDGameLayer, height: float) : unit =
-        let mutable body : Body = this.body(layer)
+        let mutable body : GDPlatformMotion_Body = this.body(layer)
         this.jumpSpeed(layer, GDPlatformerTrajectory.speedForHeight(height, body.sustainDuration, body.gravity, body.maxFall))
         ()
     
     member this.drawJump(layer: GDGameLayer, painter: GDPrimitiveDrawing) : unit =
-        let mutable body : Body = this.body(layer)
+        let mutable body : GDPlatformMotion_Body = this.body(layer)
         let mutable frequency : int = 30
         let mutable samples : int = 3 * frequency
         let mutable x : int[] = (Array.zeroCreate<int> (samples))
@@ -228,7 +228,7 @@ type GDPlatformMotion =
         let mutable speed : float = this.maximumSpeed(layer)
         let mutable index : int = 0
         while index < samples do
-            let mutable time : float = float (index) / float (float (frequency))
+            let mutable time : float = float (index) / (float (frequency))
             x.[index] <- int (JMath.round((speed * time)))
             held.[index] <- int (JMath.round(GDPlatformerTrajectory.jumpY(time, body.sustainDuration, body.jumpSpeed, body.gravity, body.maxFall)))
             released.[index] <- int (JMath.round(GDPlatformerTrajectory.jumpY(time, 0.0, body.jumpSpeed, body.gravity, body.maxFall)))
@@ -239,7 +239,7 @@ type GDPlatformMotion =
     member this.evaluateJump(layer: GDGameLayer, property: string, value: float, sustain: float) : float =
         let mutable jflow = 0
         let mutable jret : float = Unchecked.defaultof<float>
-        let mutable body : Body = this.body(layer)
+        let mutable body : GDPlatformMotion_Body = this.body(layer)
         let mutable speed : float = body.jumpSpeed
         if JString.equals(property, "JumpY") then
             jret <- GDPlatformerTrajectory.jumpY(value, sustain, speed, body.gravity, body.maxFall)
@@ -255,45 +255,45 @@ type GDPlatformMotion =
         jret
     
     member this.jumpSpeed(layer: GDGameLayer, value: float) : unit =
-        let mutable body : Body = this.body(layer)
+        let mutable body : GDPlatformMotion_Body = this.body(layer)
         body.jumpSpeed <- JMath.max(0.0, value)
         body.customJumpSpeed <- true
     
     member this.coyoteTime(layer: GDGameLayer, seconds: float) : unit =
-        let mutable body : Body = this.body(layer)
+        let mutable body : GDPlatformMotion_Body = this.body(layer)
         if body.initialStep then
             body.canJump <- false
-        body.graceMillis <- JMath.max(0L, JMath.round((seconds * float (1000.0))))
+        body.graceMillis <- JMath.max(0L, JMath.round((seconds * (1000.0))))
     
     member this.canCoyoteJump(layer: GDGameLayer) : bool =
-        this.body(layer).remainingMillis > 0
+        this.body(layer).remainingMillis > (0L)
     
     member this.jumping(layer: GDGameLayer) : bool =
-        (not (this.onLadder(layer))) && (this.body(layer).vy < 0)
+        (not (this.onLadder(layer))) && (this.body(layer).vy < (0.0))
     
     member this.hasBodies() : bool =
         not (this.bodies.isEmpty())
     
     member this.usesLayerBounds(layer: GDGameLayer) : bool =
-        this.bodies.containsKey(layer) && (this.body(layer).maxSpeed > 0)
+        this.bodies.containsKey(layer) && (this.body(layer).maxSpeed > (0.0))
     
     member this.horizontalSpeed(layer: GDGameLayer) : float =
         this.body(layer).vx
     
     member this.moving(layer: GDGameLayer) : bool =
-        let mutable body : Body = this.body(layer)
-        ((body.vx <> float (0.0)) || (body.vy <> float (0.0))) || (body.move <> 0)
+        let mutable body : GDPlatformMotion_Body = this.body(layer)
+        ((body.vx <> (0.0)) || (body.vy <> (0.0))) || (body.move <> 0)
     
     member this.movingEvenALittle(layer: GDGameLayer) : bool =
-        let mutable body : Body = this.body(layer)
-        (body.vx <> float (0.0)) || (body.vy <> float (0.0))
+        let mutable body : GDPlatformMotion_Body = this.body(layer)
+        (body.vx <> (0.0)) || (body.vy <> (0.0))
     
     member this.setMaximumSpeed(layer: GDGameLayer, value: float) : unit =
         this.body(layer).speedLimit <- JMath.max(0.0, value)
     
     member this.maximumSpeed(layer: GDGameLayer) : float =
-        let mutable body : Body = this.body(layer)
-        (if body.speedLimit >= float (0.0) then body.speedLimit else body.maxSpeed)
+        let mutable body : GDPlatformMotion_Body = this.body(layer)
+        (if body.speedLimit >= (0.0) then body.speedLimit else body.maxSpeed)
     
     member this.ignoreControls(layer: GDGameLayer, ignore_: bool) : unit =
         this.body(layer).ignoreControls <- ignore_
@@ -305,13 +305,13 @@ type GDPlatformMotion =
         this.body(layer).paused <- not (active)
     
     member this.configureDive(layer: GDGameLayer, speed: float, gravity: float, limit: float) : unit =
-        let mutable body : Body = this.body(layer)
+        let mutable body : GDPlatformMotion_Body = this.body(layer)
         body.diveSpeed <- speed
         body.diveGravity <- gravity
         body.diveLimit <- limit
     
     member this.configureDash(layer: GDGameLayer, initial: float, acceleration: float, maximum: float, gravity: float, minimumTime: float, maximumTime: float) : unit =
-        let mutable body : Body = this.body(layer)
+        let mutable body : GDPlatformMotion_Body = this.body(layer)
         body.dashInitial <- initial
         body.dashAcceleration <- acceleration
         body.dashMax <- maximum
@@ -323,12 +323,12 @@ type GDPlatformMotion =
         this.body(layer).dashHeld <- true
     
     member this.dive(layer: GDGameLayer) : unit =
-        let mutable body : Body = this.body(layer)
-        if (((not (body.paused)) && (not (body.grounded))) && (not (body.diving))) && (body.vy <> float (0.0)) then
+        let mutable body : GDPlatformMotion_Body = this.body(layer)
+        if (((not (body.paused)) && (not (body.grounded))) && (not (body.diving))) && (body.vy <> (0.0)) then
             body.requestDive <- true
     
     member this.setJumpSustain(layer: GDGameLayer, seconds: float) : unit =
-        let mutable body : Body = this.body(layer)
+        let mutable body : GDPlatformMotion_Body = this.body(layer)
         if not (body.customSustain) then
             body.sustainDuration <- JMath.max(0.0, seconds)
     
@@ -337,7 +337,7 @@ type GDPlatformMotion =
     
     member this.remappedControls(layer: GDGameLayer, state: GDInstructionState, defaults: bool) : unit =
         let mutable jflow = 0
-        let mutable body : Body = this.body(layer)
+        let mutable body : GDPlatformMotion_Body = this.body(layer)
         if body.controls.Length = 0 then
             if defaults then
                 this.defaultControls(layer, state)
@@ -360,7 +360,7 @@ type GDPlatformMotion =
     
     member this.defaultControls(layer: GDGameLayer, state: GDInstructionState) : unit =
         let mutable jflow = 0
-        let mutable body : Body = this.body(layer)
+        let mutable body : GDPlatformMotion_Body = this.body(layer)
         if body.ignoreControls || body.paused then
             jflow <- 1
         if jflow = 0 then
@@ -379,7 +379,7 @@ type GDPlatformMotion =
     
     member this.touchControls(layer: GDGameLayer, state: GDInstructionState, mapper: string, sticks: BasicArrayList, buttons: BasicArrayList) : unit =
         let mutable jflow = 0
-        let mutable body : Body = this.body(layer)
+        let mutable body : GDPlatformMotion_Body = this.body(layer)
         if body.paused || (not (state.enabled(layer, mapper))) then
             body.touchJumpHeld <- false
             jflow <- 1
@@ -397,7 +397,7 @@ type GDPlatformMotion =
                     if angle > 112.5 then
                         this.control(layer, "Left")
                     if ((not (this.ladders.isEmpty())) && (angle > 22.5)) && (angle < 157.5) then
-                        this.control(layer, (if direction < float (0.0) then "Up" else "Down"))
+                        this.control(layer, (if direction < (0.0) then "Up" else "Down"))
                     jflow <- 100009
                 if jflow = 200009 then jflow <- 0
                 if jflow = 0 then i <- i + 1
@@ -410,7 +410,7 @@ type GDPlatformMotion =
                 body.jumpHeld <- body.jumpHeld || pressed
     
     member this.control(layer: GDGameLayer, command: string) : unit =
-        let mutable body : Body = this.body(layer)
+        let mutable body : GDPlatformMotion_Body = this.body(layer)
         if JString.equalsIgnoreCase("Jump", command) then
             body.jump <- true
             body.jumpHeld <- true
@@ -427,10 +427,10 @@ type GDPlatformMotion =
     
     member this.step(layer: GDGameLayer, elapsed: int64, gravity: float, maxFall: float, jump: float, maxSpeed: float, acceleration: float, deceleration: float) : unit =
         let mutable jflow = 0
-        if (elapsed <= int64 (0L)) || layer.isDestroyed() then
+        if (elapsed <= (0L)) || layer.isDestroyed() then
             jflow <- 1
         if jflow = 0 then
-            let mutable body : Body = this.body(layer)
+            let mutable body : GDPlatformMotion_Body = this.body(layer)
             if not (body.customJumpSpeed) then
                 body.jumpSpeed <- jump
             if not (body.customGravity) then
@@ -442,8 +442,8 @@ type GDPlatformMotion =
             if jflow = 0 then
                 body.maxSpeed <- maxSpeed
                 let mutable limit : float = this.maximumSpeed(layer)
-                let mutable seconds : float = float (float (JMath.min(elapsed, 100L))) / 1000.0
-                if body.remainingMillis > int64 (0L) then
+                let mutable seconds : float = (float (JMath.min(elapsed, 100L))) / 1000.0
+                if body.remainingMillis > (0L) then
                     body.remainingMillis <- JMath.max(0L, (body.remainingMillis - elapsed))
                 let mutable ladder : bool = ((not (this.ladders.isEmpty())) && ((body.climbing || body.grabLadder) || (body.climb <> 0))) && this.nearLadder(layer)
                 body.climbing <- ladder && ((not (body.jump)) || (body.climb <> 0))
@@ -452,7 +452,7 @@ type GDPlatformMotion =
                     body.jump <- false
                     body.canJump <- true
                     body.sustainLeft <- 0.0
-                let mutable takingOff : bool = (body.canJump || (body.remainingMillis > int64 (0L))) && body.jump
+                let mutable takingOff : bool = (body.canJump || (body.remainingMillis > (0L))) && body.jump
                 if takingOff then
                     body.remainingMillis <- 0L
                     body.vy <- -(body.jumpSpeed)
@@ -465,11 +465,11 @@ type GDPlatformMotion =
                 body.jump <- false
                 if (not (body.dashing)) && (body.move <> 0) then
                     body.facing <- (if body.move < 0 then -1 else 1)
-                if (body.dashHeld && body.dashReady) && (body.maxDuration > float (0.0)) then
+                if (body.dashHeld && body.dashReady) && (body.maxDuration > (0.0)) then
                     body.dashReady <- false
                     body.dashing <- true
                     body.dashTime <- 0.0
-                    body.vx <- float (float (body.facing)) * body.dashInitial
+                    body.vx <- (float (body.facing)) * body.dashInitial
                     body.vy <- 0.0
                     body.remainderY <- 0.0
                 if body.dashing && ((body.requestDive || (body.dashTime >= body.maxDuration)) || ((not (body.dashHeld)) && (body.dashTime >= body.minDuration))) then
@@ -479,13 +479,13 @@ type GDPlatformMotion =
                 body.dashHeld <- false
                 if body.dashing then
                     body.dashTime <- body.dashTime + seconds
-                    body.vx <- float (float (body.facing)) * JMath.min(body.dashMax, (JMath.abs(body.vx) + (body.dashAcceleration * seconds)))
+                    body.vx <- (float (body.facing)) * JMath.min(body.dashMax, (JMath.abs(body.vx) + (body.dashAcceleration * seconds)))
                 elif body.move <> 0 then
-                    body.vx <- JMath.max(-(limit), JMath.min(limit, (body.vx + float (float (float (JMath.signum(body.move)) * acceleration) * seconds))))
+                    body.vx <- JMath.max(-(limit), JMath.min(limit, (body.vx + (((float (JMath.signum(float32 (body.move)))) * acceleration) * seconds))))
                 else
-                    body.vx <- float (JMath.signum(body.vx)) * JMath.max(0.0, (JMath.abs(body.vx) - (deceleration * seconds)))
+                    body.vx <- JMath.signum(body.vx) * JMath.max(0.0, (JMath.abs(body.vx) - (deceleration * seconds)))
                 body.move <- 0
-                if body.requestDive && (body.diveLimit > float (0.0)) then
+                if body.requestDive && (body.diveLimit > (0.0)) then
                     body.diving <- true
                     body.remainingMillis <- 0L
                     body.canJump <- false
@@ -494,13 +494,13 @@ type GDPlatformMotion =
                 body.requestDive <- false
                 if (not (body.jumpHeld)) && body.evaluator then
                     body.flightSustain <- JMath.min(body.flightTime, body.flightSustain)
-                if (((not (body.jumpHeld)) || (body.vy >= float (0.0))) || body.dashing) || body.diving then
+                if (((not (body.jumpHeld)) || (body.vy >= (0.0))) || body.dashing) || body.diving then
                     body.sustainLeft <- 0.0
                 body.jumpHeld <- false
                 let mutable sustained : float = JMath.min(seconds, body.sustainLeft)
                 body.sustainLeft <- body.sustainLeft - sustained
                 body.remainderX <- body.remainderX + (body.vx * seconds)
-                if (((body.evaluator && (body.flightSpeed > float (0.0))) && (not (body.diving))) && (not (body.dashing))) && (not (body.climbing)) then
+                if (((body.evaluator && (body.flightSpeed > (0.0))) && (not (body.diving))) && (not (body.dashing))) && (not (body.climbing)) then
                     let mutable before : float = GDPlatformerTrajectory.jumpY(body.flightTime, body.flightSustain, body.flightSpeed, body.gravity, body.maxFall)
                     body.flightTime <- body.flightTime + seconds
                     let mutable after : float = GDPlatformerTrajectory.jumpY(body.flightTime, body.flightSustain, body.flightSpeed, body.gravity, body.maxFall)
@@ -510,7 +510,7 @@ type GDPlatformMotion =
                     body.flightSpeed <- 0.0
                     body.vy <- (if body.diving then JMath.min(body.diveLimit, (body.vy + (body.diveGravity * seconds))) else JMath.min(body.maxFall, (body.vy + (((if body.dashing then body.dashGravity else body.gravity)) * (seconds - sustained)))))
                     if body.climbing then
-                        body.vy <- float (float (body.climb)) * limit
+                        body.vy <- (float (body.climb)) * limit
                     body.remainderY <- body.remainderY + (body.vy * seconds)
                 body.climb <- 0
                 let mutable dx : int = JR.d2i(float (body.remainderX))
@@ -527,7 +527,7 @@ type GDPlatformMotion =
                 while jflow = 0 && (ji10 < jarr10.Length) do
                     let mutable platforms : BasicArrayList = (box (jarr10.[ji10]) :?> BasicArrayList)
                     ji10 <- ji10 + 1
-                    let mutable fixed_ : int[] = this.bounds.getOrDefault(platforms, GDPlatformMotion.WHOLE_OBJECT)
+                    let mutable fixed_ : int[] = (box (this.bounds.getOrDefault(platforms, GDPlatformMotion.WHOLE_OBJECT)) :?> int[])
                     let mutable i : int = 0
                     while jflow = 0 && (i < platforms.size()) do
                         let mutable platform : GDGameLayer = (box (platforms.get(i)) :?> GDGameLayer)
@@ -552,7 +552,7 @@ type GDPlatformMotion =
                                         let mutable bottom : int = (if whole then platform.getY2() else top + rectangles.[r + 3])
                                         let mutable footAtTop : bool = (body.initialStep && body.footOrigin) && (layer.getYP() = top)
                                         let mutable startsOnFloor : bool = (((body.initialStep || grid) && (not (this.body(platform).jumpThrough))) && (footAtTop || ((layer.getYP() + (height / 2)) <= top))) && (layer.getY2() > top)
-                                        if ((body.vy >= float (0.0)) && ((layer.getY2() <= top) || startsOnFloor)) && ((y + height) >= top) then
+                                        if ((body.vy >= (0.0)) && ((layer.getY2() <= top) || startsOnFloor)) && ((y + height) >= top) then
                                             y <- top - height
                                             body.flightSpeed <- 0.0
                                             body.grounded <- true
@@ -560,7 +560,7 @@ type GDPlatformMotion =
                                             body.canJump <- true
                                             body.vy <- 0.0
                                             body.remainderY <- 0.0
-                                        elif (((not (this.body(platform).jumpThrough)) && (body.vy < float (0.0))) && (layer.getYP() >= bottom)) && (y <= bottom) then
+                                        elif (((not (this.body(platform).jumpThrough)) && (body.vy < (0.0))) && (layer.getYP() >= bottom)) && (y <= bottom) then
                                             y <- bottom
                                             body.flightSpeed <- 0.0
                                             body.vy <- 0.0
@@ -576,7 +576,7 @@ type GDPlatformMotion =
                 if jflow = 0 then
                     if body.grounded then
                         body.remainingMillis <- 0L
-                    elif (wasGrounded && (not (takingOff))) && (body.graceMillis >= int64 (0L)) then
+                    elif (wasGrounded && (not (takingOff))) && (body.graceMillis >= (0L)) then
                         body.canJump <- false
                         body.remainingMillis <- body.graceMillis
                     body.initialStep <- false
@@ -586,7 +586,7 @@ type GDPlatformMotion =
 
 
 [<AllowNullLiteral>]
-type Body =
+type GDPlatformMotion_Body =
     [<DefaultValue(false)>] val mutable controls : string[]
     [<DefaultValue(false)>] val mutable vx : float
     [<DefaultValue(false)>] val mutable vy : float
@@ -641,16 +641,16 @@ type Body =
     [<DefaultValue(false)>] val mutable climb : int
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not Body.jclinitDone then
-            Body.jclinitDone <- true
-            Body.jclinitBody()
+        if not GDPlatformMotion_Body.jclinitDone then
+            GDPlatformMotion_Body.jclinitDone <- true
+            GDPlatformMotion_Body.jclinitBody()
     static member private jclinitBody() : unit =
         ()
     new () as this =
         {  }
         then
-            this.jfields_Body()
-    member this.jfields_Body() : unit =
+            this.jfields_GDPlatformMotion_Body()
+    member this.jfields_GDPlatformMotion_Body() : unit =
         this.controls <- (Array.zeroCreate<string> (0))
         this.graceMillis <- int64 (-1)
         this.initialStep <- true

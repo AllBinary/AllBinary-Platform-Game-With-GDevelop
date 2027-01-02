@@ -72,8 +72,8 @@ class GDChatBubble : JObjectBase
     {
         this.style_GDChatBubble.size = (int(this.lines_GDChatBubble.length()) > 4 ? 16 : 20);
         this.style_GDChatBubble.color = 0;
-        int w = Math::max(100, layer.gdObject.width_GDChatBubble + 48);
-        int h = Math::max(60, layer.gdObject.height_GDChatBubble + 36);
+        int w = Math::max(100, layer.gdObject.width + 48);
+        int h = Math::max(60, layer.gdObject.height + 36);
         int px = this.x_GDChatBubble - 32;
         int py = this.y_GDChatBubble - 24 - h;
         if (w != this.width_GDChatBubble || h != this.height_GDChatBubble) {

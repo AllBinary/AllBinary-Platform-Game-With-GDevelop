@@ -87,7 +87,7 @@ GDShopDialog::GDShopDialog(JavaBlank javaBlank) {
         }
 
         auto GDShopDialog::EMPTY_owner() -> JavaVar<GDShopDialog*>& { static JavaOnce<JavaVar<GDShopDialog*>> value; return value.get([](JavaVar<GDShopDialog*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDShopDialog>(javaOrdered(""),javaOrdered( false),javaOrdered( false), JavaTemps().keep((JavaArray<int32_t>(0)))).get())); }); }
-/*final*/JavaFin<GDShopDialog*> GDShopDialog::EMPTY = std::move(GDShopDialog::EMPTY_owner());
+decltype(GDShopDialog::EMPTY) GDShopDialog::EMPTY = std::move(GDShopDialog::EMPTY_owner());
 
 GDShopDialog::Item::Item(JavaBlank javaBlank) {
             (void) javaBlank;

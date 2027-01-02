@@ -13,7 +13,7 @@ type GDInstructionOperands =
     [<DefaultValue(false)>] val mutable selection : ArrayList
     [<DefaultValue(false)>] val mutable other : ArrayList
     [<DefaultValue(false)>] val mutable context : GDGameLayer[]
-    [<DefaultValue(false)>] val mutable selected_jfield : int
+    [<DefaultValue(false)>] val mutable selected : int
     [<DefaultValue(false)>] val mutable nearestNode : int
     [<DefaultValue(false)>] val mutable instanceFilters : int[]
     [<DefaultValue(false)>] val mutable pointerSource : bool
@@ -51,7 +51,7 @@ type GDInstructionOperands =
     
     static member cardColor(id_: float) : string =
         GDInstructionOperands.jclinit()
-        (if id_ <= float (float ((2 * GDInstructionOperands.RANKS_PER_SUIT) - 1)) then "Red" else "Black")
+        (if id_ <= (float ((2 * GDInstructionOperands.RANKS_PER_SUIT) - 1)) then "Red" else "Black")
     
     abstract cardId : layer: GDGameLayer * behavior: string -> float
     default this.cardId(layer: GDGameLayer, behavior: string) : float =
@@ -68,7 +68,7 @@ type GDInstructionOperands =
     
     abstract setCardId : layer: GDGameLayer * behavior: string * id_: float -> unit
     default this.setCardId(layer: GDGameLayer, behavior: string, id_: float) : unit =
-        this.variables.set(layer.gdObject, (JR.nn(JR.nn("__behavior.") + JR.nn(behavior)) + JR.nn(".CardId")), id_)
+        this.variables.set(layer.gdObject, (JR.nn(JR.nn("__behavior.") + JR.nn(behavior)) + JR.nn(".CardId")), Double.valueOf(id_))
         ()
     
     static member cardNumber(id_: float, member_: string) : float =
@@ -76,11 +76,11 @@ type GDInstructionOperands =
         let mutable jflow = 0
         let mutable jret : float = Unchecked.defaultof<float>
         if JString.equals("Value", member_) then
-            jret <- id_ % float (float (GDInstructionOperands.RANKS_PER_SUIT))
+            jret <- id_ % (float (GDInstructionOperands.RANKS_PER_SUIT))
             jflow <- 1
         if jflow = 0 then
             if JString.equals("SuiteId", member_) then
-                jret <- JMath.floor((id_ / float (float (GDInstructionOperands.RANKS_PER_SUIT))))
+                jret <- JMath.floor((id_ / (float (GDInstructionOperands.RANKS_PER_SUIT))))
                 jflow <- 1
             if jflow = 0 then
                 if JString.equals("Id", member_) then
@@ -99,7 +99,7 @@ type GDInstructionOperands =
             jret <- JString.equals(GDInstructionOperands.cardColor(id_), this.text(expression))
             jflow <- 1
         if jflow = 0 then
-            jret <- float (GDInstructionOperands.cardNumber(id_, JString.substring(type_, (JString.lastIndexOf(type_, "::Check") + 7)))) = this.number(expression)
+            jret <- GDInstructionOperands.cardNumber(id_, JString.substring(type_, (JString.lastIndexOf(type_, "::Check") + 7))) = this.number(expression)
             jflow <- 1
         jret
     
@@ -119,14 +119,14 @@ type GDInstructionOperands =
                 if jflow = 200001 then jflow <- 0
             if jflow = 100001 then jflow <- 0
         if jflow = 0 then
-            if (this.nearestNode >= 0) && this.state.nearestByNode.containsKey(this.nearestNode) then
-                let mutable nearest : GDGameLayer = (box (this.state.nearestByNode.get(this.nearestNode)) :?> GDGameLayer)
+            if (this.nearestNode >= 0) && this.state.nearestByNode.containsKey(Integer.valueOf(this.nearestNode)) then
+                let mutable nearest : GDGameLayer = (box (this.state.nearestByNode.get(Integer.valueOf(this.nearestNode))) :?> GDGameLayer)
                 if candidates.contains(nearest) then
                     jret <- nearest
                     jflow <- 1
             if jflow = 0 then
-                if (this.selected_jfield < this.selection.size()) && candidates.contains(this.selection.get(this.selected_jfield)) then
-                    jret <- this.selection.get(this.selected_jfield)
+                if (this.selected < this.selection.size()) && candidates.contains((box (this.selection.get(this.selected)) :?> GDGameLayer)) then
+                    jret <- (box (this.selection.get(this.selected)) :?> GDGameLayer)
                     jflow <- 1
                 if jflow = 0 then
                     let jarr2 = this.context
@@ -140,7 +140,7 @@ type GDInstructionOperands =
                         if jflow = 200002 then jflow <- 0
                     if jflow = 100002 then jflow <- 0
                     if jflow = 0 then
-                        jret <- candidates.get(0)
+                        jret <- (box (candidates.get(0)) :?> GDGameLayer)
                         jflow <- 1
         jret
     
@@ -169,9 +169,9 @@ type GDInstructionOperands =
                 while jflow = 0 && (ji4 < jarr4.Length) do
                     let mutable filter : PositionFilter = (box (jarr4.[ji4]) :?> PositionFilter)
                     ji4 <- ji4 + 1
-                    if JString.equals(filter.target_jfield, target) then
+                    if JString.equals(filter.target, target) then
                         let mutable position : float = float ((if filter.horizontal then candidate.gdObject.X() else candidate.gdObject.Y()))
-                        if filter.inverted = GDInstructionOperands.compare(position, filter.op, this.number(filter.threshold_jfield)) then
+                        if filter.inverted = GDInstructionOperands.compare(position, filter.op, this.number(filter.threshold)) then
                             picked <- false
                             jflow <- 100004
                     if jflow = 200004 then jflow <- 0
@@ -213,7 +213,7 @@ type GDInstructionOperands =
         if (not (JString.isEmpty(this.pointerSelection))) && JString.equals(this.pointerSelection, name) then
             let mutable n : int = list_.size() - 1
             while n >= 0 do
-                if not (this.state.overPointer(list_.get(n), this.util.MouseX(), this.util.MouseY())) then
+                if not (this.state.overPointer((box (list_.get(n)) :?> GDGameLayer), this.util.MouseX(), this.util.MouseY())) then
                     ignore (list_.remove(n))
                 n <- n - 1
         let jarr6 = this.instanceFilters
@@ -236,11 +236,11 @@ type GDInstructionOperands =
             while jflow = 0 && (ji7 < jarr7.Length) do
                 let mutable field : string[] = jarr7.[ji7]
                 ji7 <- ji7 + 1
-                if not (JR.equals(source.gdObject.name, field.[0])) then
+                if not (JString.equals(source.gdObject.name, field.[0])) then
                     jflow <- 200007
                 if jflow = 0 then
                     let mutable path : string = field.[1]
-                    let mutable value : obj = (if this.variables.has(source.gdObject, path) then box (this.variables.get(source.gdObject, path)) else box (field.[2]))
+                    let mutable value : obj = (if this.variables.has(source.gdObject, path) then (box (this.variables.get(source.gdObject, path))) else (box (field.[2])))
                     this.variables.set(target.gdObject, path, value)
                 if jflow = 200007 then jflow <- 0
             if jflow = 100007 then jflow <- 0
@@ -293,9 +293,9 @@ type GDInstructionOperands =
                 let mutable i : int = 0
                 while i < JString.length(literal) do
                     let mutable ch : char = JString.charAt(literal, i)
-                    if (ch = '\\') && ((i + 1) < JString.length(literal)) then
+                    if ((int (ch)) = int ('\\')) && ((i + 1) < JString.length(literal)) then
                         let mutable escaped : char = JString.charAt(literal, (i <- i + 1; i))
-                        if (escaped <> '\\') && (escaped <> '"') then
+                        if ((int (escaped)) <> int ('\\')) && ((int (escaped)) <> int ('"')) then
                             ignore (text.append('\\'))
                         ignore (text.append(escaped))
                     else
@@ -351,9 +351,9 @@ type GDInstructionOperands =
     static member halfExtent(anyType: GDObject, horizontal: bool) : float =
         let mutable jflow = 0
         let mutable jret : float = Unchecked.defaultof<float>
-        let mutable width : float = float ((if horizontal then anyType.width_jfield else anyType.height_jfield))
-        let mutable height : float = float ((if horizontal then anyType.height_jfield else anyType.width_jfield))
-        let mutable angle : int = int (int (anyType.Angle())) % 180
+        let mutable width : float = float ((if horizontal then anyType.width else anyType.height))
+        let mutable height : float = float ((if horizontal then anyType.height else anyType.width))
+        let mutable angle : int = (int (anyType.Angle())) % 180
         if angle = 0 then
             jret <- width * 0.5
             jflow <- 1
@@ -370,7 +370,7 @@ type GDInstructionOperands =
     static member edgeCoordinate(layer: GDGameLayer, side: string) : float =
         GDInstructionOperands.jclinit()
         let mutable horizontal : bool = JString.equals("BoundingBoxLeft", side) || JString.equals("BoundingBoxRight", side)
-        GDInstructionOperands.property(layer.gdObject, side) - ((if horizontal then layer.spriteOriginX() else layer.spriteOriginY()))
+        GDInstructionOperands.property(layer.gdObject, side) - (float (((if horizontal then layer.spriteOriginX() else layer.spriteOriginY()))))
     
     static member movingCenter(layer: GDGameLayer, horizontal: bool) : float =
         GDInstructionOperands.jclinit()
@@ -381,7 +381,7 @@ type GDInstructionOperands =
             jret <- GDInstructionOperands.property(layer.gdObject, (if horizontal then "BoundingBoxCenterX" else "BoundingBoxCenterY"))
             jflow <- 1
         if jflow = 0 then
-            jret <- ((if horizontal then layer.gdObject.X() + (float (layer.gdObject.width_jfield) * 0.5) else layer.gdObject.Y() + (float (layer.gdObject.height_jfield) * 0.5))) - origin
+            jret <- ((if horizontal then (float (layer.gdObject.X())) + ((float (layer.gdObject.width)) * 0.5) else (float (layer.gdObject.Y())) + ((float (layer.gdObject.height)) * 0.5))) - (float (origin))
             jflow <- 1
         jret
     
@@ -437,11 +437,11 @@ type GDInstructionOperands =
             jflow <- 1
             jfall10 <- true
         if jflow = 0 && (jfall10 || jsw10 = "Width") then
-            jret <- float (anyType.width_jfield)
+            jret <- float (anyType.width)
             jflow <- 1
             jfall10 <- true
         if jflow = 0 && (jfall10 || jsw10 = "Height") then
-            jret <- float (anyType.height_jfield)
+            jret <- float (anyType.height)
             jflow <- 1
             jfall10 <- true
         if jflow = 0 && (jfall10 || jsw10 = "X") then
@@ -453,27 +453,27 @@ type GDInstructionOperands =
             jflow <- 1
             jfall10 <- true
         if jflow = 0 && (jfall10 || jsw10 = "BoundingBoxLeft") then
-            jret <- (float (float (anyType.X())) + (float (float (anyType.width_jfield)) * 0.5)) - float (GDInstructionOperands.halfExtent(anyType, true))
+            jret <- ((float (anyType.X())) + ((float (anyType.width)) * 0.5)) - GDInstructionOperands.halfExtent(anyType, true)
             jflow <- 1
             jfall10 <- true
         if jflow = 0 && (jfall10 || jsw10 = "BoundingBoxTop") then
-            jret <- (float (float (anyType.Y())) + (float (float (anyType.height_jfield)) * 0.5)) - float (GDInstructionOperands.halfExtent(anyType, false))
+            jret <- ((float (anyType.Y())) + ((float (anyType.height)) * 0.5)) - GDInstructionOperands.halfExtent(anyType, false)
             jflow <- 1
             jfall10 <- true
         if jflow = 0 && (jfall10 || jsw10 = "CenterX" || jsw10 = "BoundingBoxCenterX") then
-            jret <- float (float (anyType.X())) + (float (float (anyType.width_jfield)) * (0.5 - anyType.maskAnchorX))
+            jret <- (float (anyType.X())) + ((float (anyType.width)) * (0.5 - anyType.maskAnchorX))
             jflow <- 1
             jfall10 <- true
         if jflow = 0 && (jfall10 || jsw10 = "CenterY" || jsw10 = "BoundingBoxCenterY") then
-            jret <- float (float (anyType.Y())) + (float (float (anyType.height_jfield)) * (0.5 - anyType.maskAnchorY))
+            jret <- (float (anyType.Y())) + ((float (anyType.height)) * (0.5 - anyType.maskAnchorY))
             jflow <- 1
             jfall10 <- true
         if jflow = 0 && (jfall10 || jsw10 = "BoundingBoxRight") then
-            jret <- (float (float (anyType.X())) + (float (float (anyType.width_jfield)) * 0.5)) + float (GDInstructionOperands.halfExtent(anyType, true))
+            jret <- ((float (anyType.X())) + ((float (anyType.width)) * 0.5)) + GDInstructionOperands.halfExtent(anyType, true)
             jflow <- 1
             jfall10 <- true
         if jflow = 0 && (jfall10 || jsw10 = "BoundingBoxBottom") then
-            jret <- (float (float (anyType.Y())) + (float (float (anyType.height_jfield)) * 0.5)) + float (GDInstructionOperands.halfExtent(anyType, false))
+            jret <- ((float (anyType.Y())) + ((float (anyType.height)) * 0.5)) + GDInstructionOperands.halfExtent(anyType, false)
             jflow <- 1
             jfall10 <- true
         if jflow = 0 && (jfall10 || jsw10 = "Animation") then
@@ -524,18 +524,18 @@ type GDInstructionOperands =
         let mutable i : int = 0
         while jflow = 0 && (i < JString.length(expression)) do
             let mutable ch : char = JString.charAt(expression, i)
-            if quoted && (ch = '\\') then
+            if quoted && ((int (ch)) = int ('\\')) then
                 i <- i + 1
                 jflow <- 200011
             if jflow = 0 then
-                if ch = '"' then
+                if (int (ch)) = int ('"') then
                     quoted <- not (quoted)
                 if quoted then
                     jflow <- 200011
                 if jflow = 0 then
-                    if (ch = '(') || (ch = '[') then
+                    if ((int (ch)) = int ('(')) || ((int (ch)) = int ('[')) then
                         depth <- depth + 1
-                    if (ch = ')') || (ch = ']') then
+                    if ((int (ch)) = int (')')) || ((int (ch)) = int (']')) then
                         depth <- depth - 1
                     if depth < 0 then
                         raise ((new JIllegalArgumentException((JR.nn("Unbalanced expression ") + JR.nn(expression)))))
@@ -546,7 +546,7 @@ type GDInstructionOperands =
                         if (previous < 0) || (JString.indexOf("+-*/(", int (JString.charAt(expression, previous))) >= 0) then
                             jflow <- 200011
                         if jflow = 0 then
-                            if (((previous > 0) && (JString.indexOf("eE", int (JString.charAt(expression, previous))) >= 0)) && Character.isDigit(JString.charAt(expression, (previous - 1)))) && ((ch = '+') || (ch = '-')) then
+                            if (((previous > 0) && (JString.indexOf("eE", int (JString.charAt(expression, previous))) >= 0)) && Character.isDigit(JString.charAt(expression, (previous - 1)))) && (((int (ch)) = int ('+')) || ((int (ch)) = int ('-'))) then
                                 jflow <- 200011
                             if jflow = 0 then
                                 last <- i
@@ -625,7 +625,7 @@ type GDInstructionOperands =
         let mutable jret : string = Unchecked.defaultof<string>
         if (box (value) :? Number) then
             let mutable number : Number = (box (value) :?> Number)
-            if number.doubleValue() = float (float (number.longValue())) then
+            if number.doubleValue() = (float (number.longValue())) then
                 jret <- Long.toString_jstatic(number.longValue())
                 jflow <- 1
         if jflow = 0 then
@@ -643,11 +643,11 @@ type GDInstructionOperands =
                 let mutable array_ : obj = this.variables.get(owner, base_)
                 if JClass.isArray(JR.getClass(array_)) then
                     let mutable index : int = JR.d2i(float (this.number(JString.substring(path, (open_ + 1), (JString.length(path) - 1)))))
-                    if (index < 0) || (index >= Array.getLength(array_)) then
+                    if (index < 0) || (index >= JArray.getLength(array_)) then
                         jret <- ""
                         jflow <- 1
                     if jflow = 0 then
-                        jret <- GDInstructionOperands.stringValue(Array.get(array_, index))
+                        jret <- GDInstructionOperands.stringValue(JArray.get(array_, index))
                         jflow <- 1
         if jflow = 0 then
             if not (this.variables.has(owner, path)) then
@@ -660,10 +660,10 @@ type GDInstructionOperands =
     
     static member channel(hue: float, saturation: float, lightness: float, offset: int) : int =
         GDInstructionOperands.jclinit()
-        let mutable k : float = (float (float (offset)) + (hue / float (30.0))) % float (12.0)
-        let mutable amplitude : float = saturation * JMath.min(lightness, (float (1.0) - lightness))
-        let mutable factor : float = JMath.max(float (-1), JMath.min(1.0, JMath.min((k - float (3.0)), (float (9.0) - k))))
-        int (JMath.round((float (255.0) * (lightness - (amplitude * factor)))))
+        let mutable k : float = ((float (offset)) + (hue / (30.0))) % (12.0)
+        let mutable amplitude : float = saturation * JMath.min(lightness, ((1.0) - lightness))
+        let mutable factor : float = JMath.max(float (-1), JMath.min(1.0, JMath.min((k - (3.0)), ((9.0) - k))))
+        int (JMath.round(((255.0) * (lightness - (amplitude * factor)))))
     
     member this.rgbMean(arguments: string) : string =
         let mutable last : int = GDInstructionOperands.operator(arguments, ",")
@@ -678,7 +678,7 @@ type GDInstructionOperands =
                 ignore (color.append(';'))
             let mutable a : int = (int (uint32 (low) >>> shift)) &&& 255
             let mutable b : int = (int (uint32 (high) >>> shift)) &&& 255
-            ignore (color.append(JMath.max(0, JMath.min(255, int (JMath.round((float (float (a)) + (ratio * float (float ((b - a)))))))))))
+            ignore (color.append(JMath.max(0, JMath.min(255, int (JMath.round(((float (a)) + (ratio * (float ((b - a)))))))))))
             shift <- shift - 8
         color.ToString()
     
@@ -689,9 +689,9 @@ type GDInstructionOperands =
         let mutable first : int = GDInstructionOperands.operator(JString.substring(arguments, 0, last), ",")
         if (first <= 0) || (GDInstructionOperands.operator(JString.substring(arguments, 0, first), ",") >= 0) then
             raise ((new JIllegalArgumentException("Expected three HSL components")))
-        let mutable hue : float = ((this.number(JString.substring(arguments, 0, first)) % float (360.0)) + float (360.0)) % float (360.0)
-        let mutable saturation : float = JMath.max(0.0, JMath.min(100.0, this.number(JString.substring(arguments, (first + 1), last)))) / float (100.0)
-        let mutable lightness : float = JMath.max(0.0, JMath.min(100.0, this.number(JString.substring(arguments, (last + 1))))) / float (100.0)
+        let mutable hue : float = ((this.number(JString.substring(arguments, 0, first)) % (360.0)) + (360.0)) % (360.0)
+        let mutable saturation : float = JMath.max(0.0, JMath.min(100.0, this.number(JString.substring(arguments, (first + 1), last)))) / (100.0)
+        let mutable lightness : float = JMath.max(0.0, JMath.min(100.0, this.number(JString.substring(arguments, (last + 1))))) / (100.0)
         JR.nn(JR.nn(JR.nn(JR.str(GDInstructionOperands.channel(hue, saturation, lightness, 0)) + JR.nn(";")) + JR.str(GDInstructionOperands.channel(hue, saturation, lightness, 8))) + JR.nn(";")) + JR.str(GDInstructionOperands.channel(hue, saturation, lightness, 4))
     
     member this.cameraLayer(arguments: string) : string =
@@ -757,24 +757,24 @@ type GDInstructionOperands =
         let mutable value : string = JString.trim(raw)
         let mutable index : int = (if JString.startsWith(value, "+") || JString.startsWith(value, "-") then 1 else 0)
         let mutable start : int = index
-        while ((index < JString.length(value)) && (JString.charAt(value, index) >= '0')) && (JString.charAt(value, index) <= '9') do
+        while ((index < JString.length(value)) && ((int (JString.charAt(value, index))) >= int ('0'))) && ((int (JString.charAt(value, index))) <= int ('9')) do
             index <- index + 1
         let mutable digits : int = index - start
-        if (index < JString.length(value)) && (JString.charAt(value, index) = '.') then
+        if (index < JString.length(value)) && ((int (JString.charAt(value, index))) = int ('.')) then
             index <- index + 1
-            while ((index < JString.length(value)) && (JString.charAt(value, index) >= '0')) && (JString.charAt(value, index) <= '9') do
+            while ((index < JString.length(value)) && ((int (JString.charAt(value, index))) >= int ('0'))) && ((int (JString.charAt(value, index))) <= int ('9')) do
                 index <- index + 1
                 digits <- digits + 1
         if digits = 0 then
             jret <- Double.NaN
             jflow <- 1
         if jflow = 0 then
-            if (index < JString.length(value)) && ((JString.charAt(value, index) = 'E') || (JString.charAt(value, index) = 'e')) then
+            if (index < JString.length(value)) && (((int (JString.charAt(value, index))) = int ('E')) || ((int (JString.charAt(value, index))) = int ('e'))) then
                 let mutable exp : int = (let jt = index in index <- index + 1; jt)
-                if (index < JString.length(value)) && ((JString.charAt(value, index) = '-') || (JString.charAt(value, index) = '+')) then
+                if (index < JString.length(value)) && (((int (JString.charAt(value, index))) = int ('-')) || ((int (JString.charAt(value, index))) = int ('+'))) then
                     index <- index + 1
                 let mutable after : int = index
-                while ((index < JString.length(value)) && (JString.charAt(value, index) >= '0')) && (JString.charAt(value, index) <= '9') do
+                while ((index < JString.length(value)) && ((int (JString.charAt(value, index))) >= int ('0'))) && ((int (JString.charAt(value, index))) <= int ('9')) do
                     index <- index + 1
                 if index = after then
                     index <- exp
@@ -806,7 +806,7 @@ type GDInstructionOperands =
                 if jflow = 0 then
                     if JString.endsWith(expression, ".ClickedButtonId()") then
                         let mutable objectName : string = GDInstructionOperands.path(JString.substring(expression, 0, JString.indexOf(expression, ".ClickedButtonId()")))
-                        jret <- this.state.titleClicks.getOrDefault(objectName, "")
+                        jret <- (box (this.state.titleClicks.getOrDefault(objectName, "")) :?> string)
                         jflow <- 1
                     if jflow = 0 then
                         let mutable open_ : int = JString.indexOf(expression, int ('('))
@@ -874,7 +874,7 @@ type GDInstructionOperands =
                                                 jret <- ""
                                                 jflow <- 1
                                             if jflow = 0 then
-                                                let mutable shop : GDShopDialog = this.other.get(0).shop
+                                                let mutable shop : GDShopDialog = ((box (this.other.get(0)) :?> GDGameLayer)).shop
                                                 if JString.endsWith(function_, ".FailureReason") then
                                                     jret <- shop.failure()
                                                     jflow <- 1
@@ -947,7 +947,7 @@ type GDInstructionOperands =
                                                         if jflow = 0 && (jfall18 || jsw18 = "GlobalVariableString") then
                                                             let mutable globalTextPath : string = (if JString.contains(arg, "][") || JString.contains(arg, ".") then this.structurePath(arg) else GDInstructionOperands.path(arg))
                                                             if this.game.implicitStructureStrings.containsKey(globalTextPath) then
-                                                                jret <- this.game.implicitStructureStrings.get(globalTextPath)
+                                                                jret <- (box (this.game.implicitStructureStrings.get(globalTextPath)) :?> string)
                                                                 jflow <- 1
                                                             if jflow = 0 then
                                                                 jret <- this.variableText(this.game, globalTextPath)
@@ -965,7 +965,7 @@ type GDInstructionOperands =
                                                                 jret <- ""
                                                                 jflow <- 1
                                                             if jflow = 0 then
-                                                                jret <- JString.join(this.text(JString.substring(arg, (comma + 1))), (box (values) :?> string[]))
+                                                                jret <- JString.join(this.text(JString.substring(arg, (comma + 1))), (box ((box (values) :?> string[])) :?> string[]))
                                                                 jflow <- 1
                                                             jfall18 <- true
                                                         if jflow = 0 && (jfall18 || jsw18 = "StrReplaceAll" || jsw18 = "StrReplaceOne") then
@@ -1019,14 +1019,14 @@ type GDInstructionOperands =
                                                         if jflow = 0 && (jfall18 || jsw18 = "TimeFormatter::ClipTime" || jsw18 = "TimeFormatter::this.gdUtil.ClipTime") then
                                                             if true then
                                                                 let mutable seconds : int64 = JMath.max(0L, JMath.round(this.number(arg)))
-                                                                let mutable partial : string = JR.nn(JR.nn(this.digits(((seconds / int64 (60L)) % int64 (60L)), 2)) + JR.nn(":")) + JR.nn(this.digits((seconds % int64 (60L)), 2))
-                                                                jret <- (if seconds < int64 (3600L) then partial else JR.nn(JR.nn(this.digits((seconds / int64 (3600L)), 2)) + JR.nn(":")) + JR.nn(partial))
+                                                                let mutable partial : string = JR.nn(JR.nn(this.digits((JR.irem((JR.idiv(seconds, (60L))), (60L))), 2)) + JR.nn(":")) + JR.nn(this.digits((JR.irem(seconds, (60L))), 2))
+                                                                jret <- (if seconds < (3600L) then partial else JR.nn(JR.nn(this.digits((JR.idiv(seconds, (3600L))), 2)) + JR.nn(":")) + JR.nn(partial))
                                                                 jflow <- 1
                                                             jfall18 <- true
                                                         if jflow = 0 && (jfall18 || jsw18 = "TimeFormatter::this.gdUtil.SecondsToHHMMSS000") then
-                                                            let mutable millis : int64 = JMath.floorMod(JR.d2l(float ((this.number(arg) * float (1000.0)))), 86400000L)
-                                                            let mutable clock : string = JR.nn(JR.nn(JR.nn(JR.nn(JR.nn(JR.nn(this.digits((millis / int64 (3600000L)), 2)) + JR.nn(":")) + JR.nn(this.digits(((millis / int64 (60000L)) % int64 (60L)), 2))) + JR.nn(":")) + JR.nn(this.digits(((millis / int64 (1000L)) % int64 (60L)), 2))) + JR.nn(".")) + JR.nn(this.digits((millis % int64 (1000L)), 3))
-                                                            jret <- (if millis < int64 (3600000L) then JString.substring(clock, 3) else clock)
+                                                            let mutable millis : int64 = JMath.floorMod(JR.d2l(float ((this.number(arg) * (1000.0)))), 86400000L)
+                                                            let mutable clock : string = JR.nn(JR.nn(JR.nn(JR.nn(JR.nn(JR.nn(this.digits((JR.idiv(millis, (3600000L))), 2)) + JR.nn(":")) + JR.nn(this.digits((JR.irem((JR.idiv(millis, (60000L))), (60L))), 2))) + JR.nn(":")) + JR.nn(this.digits((JR.irem((JR.idiv(millis, (1000L))), (60L))), 2))) + JR.nn(".")) + JR.nn(this.digits((JR.irem(millis, (1000L))), 3))
+                                                            jret <- (if millis < (3600000L) then JString.substring(clock, 3) else clock)
                                                             jflow <- 1
                                                             jfall18 <- true
                                                         if jflow = 0 && (jfall18 || jsw18 = "PlayerAuthentication::this.gdUtil.Username") then
@@ -1038,7 +1038,7 @@ type GDInstructionOperands =
                                                             jflow <- 1
                                                             jfall18 <- true
                                                         if jflow = 0 && (jfall18 || jsw18 = "LargeNumberToString" || jsw18 = "ToString") then
-                                                            jret <- GDInstructionOperands.stringValue(this.number(arg))
+                                                            jret <- GDInstructionOperands.stringValue(Double.valueOf(this.number(arg)))
                                                             jflow <- 1
                                                             jfall18 <- true
                                                         if jflow = 0 && (jfall18 || jsw18 = "PlayingCard::Color" || jsw18 = "PlayingCard::this.gdUtil.Color") then
@@ -1054,8 +1054,8 @@ type GDInstructionOperands =
                                                             jflow <- 1
                                                             jfall18 <- true
                                                         if jflow = 0 && (jfall18 || not (false || jsw18 = "" || jsw18 = "FileSystem.DesktopPath" || jsw18 = "FileSystem::DesktopPath" || jsw18 = "FileSystem::this.gdUtil.DesktopPath" || jsw18 = "FileSystem.DocumentsPath" || jsw18 = "FileSystem::DocumentsPath" || jsw18 = "FileSystem::this.gdUtil.DocumentsPath" || jsw18 = "FileSystem.PathDelimiter" || jsw18 = "FileSystem::PathDelimiter" || jsw18 = "FileSystem::this.gdUtil.PathDelimiter" || jsw18 = "FileSystem.UserHomePath" || jsw18 = "FileSystem::UserHomePath" || jsw18 = "FileSystem::this.gdUtil.UserHomePath" || jsw18 = "FileSystem.DirectoryName" || jsw18 = "FileSystem::DirectoryName" || jsw18 = "FileSystem::this.gdUtil.DirectoryName" || jsw18 = "FileSystem.ExtensionName" || jsw18 = "FileSystem::ExtensionName" || jsw18 = "FileSystem::this.gdUtil.ExtensionName" || jsw18 = "LastPressedKey" || jsw18 = "Toolbar::SelectedTool" || jsw18 = "Toolbar::this.gdUtil.SelectedTool" || jsw18 = "NewLine" || jsw18 = "GetArgumentAsString" || jsw18 = "VariableString" || jsw18 = "GlobalVariableString" || jsw18 = "Choose::RandomString" || jsw18 = "Choose::this.gdUtil.RandomString" || jsw18 = "ArrayTools::Join" || jsw18 = "ArrayTools::this.gdUtil.Join" || jsw18 = "StrReplaceAll" || jsw18 = "StrReplaceOne" || jsw18 = "SubStr" || jsw18 = "VoiceRecognition::RetrieveStatus" || jsw18 = "VoiceRecognition::this.gdUtil.RetrieveStatus" || jsw18 = "VoiceRecognition::RetrieveError" || jsw18 = "VoiceRecognition::this.gdUtil.RetrieveError" || jsw18 = "VoiceRecognition::RetrievetResultText" || jsw18 = "VoiceRecognition::this.gdUtil.RetrievetResultText" || jsw18 = "Gamepads::this.gdUtil.GamepadType" || jsw18 = "Gamepads::this.gdUtil.LastButtonString" || jsw18 = "CommonUtils::this.gdUtil.ToLocaleString" || jsw18 = "TimeFormatter::ClipTime" || jsw18 = "TimeFormatter::this.gdUtil.ClipTime" || jsw18 = "TimeFormatter::this.gdUtil.SecondsToHHMMSS000" || jsw18 = "PlayerAuthentication::this.gdUtil.Username" || jsw18 = "SwipeGesture::Layer" || jsw18 = "SwipeGesture::this.gdUtil.Layer" || jsw18 = "LargeNumberToString" || jsw18 = "ToString" || jsw18 = "PlayingCard::Color" || jsw18 = "PlayingCard::this.gdUtil.Color" || jsw18 = "ColorConversion::HslToRgb" || jsw18 = "ColorConversion::this.gdUtil.HslToRgb" || jsw18 = "ColorConversion::RgbMean" || jsw18 = "ColorConversion::this.gdUtil.RgbMean")) then
-                                                            if JString.endsWith(function_, ".VariableString") && (this.selected_jfield < this.selection.size()) then
-                                                                let mutable anyType : GDObject = this.selection.get(this.selected_jfield).gdObject
+                                                            if JString.endsWith(function_, ".VariableString") && (this.selected < this.selection.size()) then
+                                                                let mutable anyType : GDObject = ((box (this.selection.get(this.selected)) :?> GDGameLayer)).gdObject
                                                                 if JString.equals(function_, (JR.nn(anyType.name) + JR.nn(".VariableString"))) then
                                                                     jret <- this.variableText(anyType, GDInstructionOperands.path(arg))
                                                                     jflow <- 1
@@ -1072,12 +1072,12 @@ type GDInstructionOperands =
                                                                 if jflow = 0 then
                                                                     if JString.endsWith(function_, ".ObjectName") then
                                                                         this.collect(JString.substring(function_, 0, (JString.length(function_) - JString.length(".ObjectName"))), this.other)
-                                                                        jret <- (if this.other.isEmpty() then "" else this.other.get(0).gdObject.name)
+                                                                        jret <- (if this.other.isEmpty() then "" else ((box (this.other.get(0)) :?> GDGameLayer)).gdObject.name)
                                                                         jflow <- 1
                                                                     if jflow = 0 then
                                                                         if JString.endsWith(function_, ".String") then
                                                                             this.collect(JString.substring(function_, 0, (JString.length(function_) - JString.length(".String"))), this.other)
-                                                                            jret <- (if this.other.isEmpty() then "" else this.other.get(0).Text())
+                                                                            jret <- (if this.other.isEmpty() then "" else ((box (this.other.get(0)) :?> GDGameLayer)).Text())
                                                                             jflow <- 1
                                                                         if jflow = 0 then
                                                                             if JString.endsWith(function_, "GDGameLayer.Text") then
@@ -1115,7 +1115,7 @@ type GDInstructionOperands =
                                                                                                     jflow <- 1
                                                                                                 if jflow = 0 then
                                                                                                     this.collect(JString.substring(function_, 0, (JString.length(function_) - 11)), this.other)
-                                                                                                    jret <- (if this.other.isEmpty() then "" else this.other.get(0).gdObject.name)
+                                                                                                    jret <- (if this.other.isEmpty() then "" else ((box (this.other.get(0)) :?> GDGameLayer)).gdObject.name)
                                                                                                     jflow <- 1
                                                                                             if jflow = 0 then
                                                                                                 if JString.endsWith(function_, ".Layer") then
@@ -1124,21 +1124,21 @@ type GDInstructionOperands =
                                                                                                         jret <- ((box (this.arguments.get(name)) :?> GDGameLayer)).gdObject.gdLayerName
                                                                                                         jflow <- 1
                                                                                                     if jflow = 0 then
-                                                                                                        if (this.selected_jfield < this.selection.size()) && JString.equals(name, this.selection.get(this.selected_jfield).gdObject.name) then
-                                                                                                            jret <- this.selection.get(this.selected_jfield).gdObject.gdLayerName
+                                                                                                        if (this.selected < this.selection.size()) && JString.equals(name, ((box (this.selection.get(this.selected)) :?> GDGameLayer)).gdObject.name) then
+                                                                                                            jret <- ((box (this.selection.get(this.selected)) :?> GDGameLayer)).gdObject.gdLayerName
                                                                                                             jflow <- 1
                                                                                                         if jflow = 0 then
                                                                                                             this.collect(name, this.other)
-                                                                                                            jret <- (if this.other.isEmpty() then "" else this.other.get(0).gdObject.gdLayerName)
+                                                                                                            jret <- (if this.other.isEmpty() then "" else ((box (this.other.get(0)) :?> GDGameLayer)).gdObject.gdLayerName)
                                                                                                             jflow <- 1
                                                                                                 if jflow = 0 then
-                                                                                                    jret <- GDInstructionOperands.stringValue(this.number(expression))
+                                                                                                    jret <- GDInstructionOperands.stringValue(Double.valueOf(this.number(expression)))
                                                                                                     jflow <- 1
                                                             jfall18 <- true
                                                         if jflow = 100018 then jflow <- 0
                         if jflow = 0 then
                             if this.state.eventNumbers.containsKey(expression) then
-                                jret <- GDInstructionOperands.stringValue(this.state.eventNumbers.get(expression))
+                                jret <- GDInstructionOperands.stringValue((box (this.state.eventNumbers.get(expression)) :?> Double))
                                 jflow <- 1
                             if jflow = 0 then
                                 if this.arguments.containsKey(expression) then
@@ -1171,7 +1171,7 @@ type GDInstructionOperands =
                                                 let mutable index : int = JR.d2i(float (this.number(JString.substring(name, (bracket + 1), close))))
                                                 let mutable field : string = JR.nn(JR.nn(JString.substring(name, 0, (bracket + 1))) + JR.str(index)) + JR.nn(JString.substring(name, close))
                                                 if this.state.structureStrings.containsKey(field) then
-                                                    jret <- this.state.structureStrings.get(field)
+                                                    jret <- (box (this.state.structureStrings.get(field)) :?> string)
                                                     jflow <- 1
                                                 if jflow = 0 then
                                                     let mutable childPath : string = this.structurePath(field)
@@ -1199,7 +1199,7 @@ type GDInstructionOperands =
         let mutable jflow = 0
         let mutable jret : float = Unchecked.defaultof<float>
         if ((JR.same(scope, this.scene))) && this.state.sliderNumbers.containsKey(path) then
-            jret <- this.state.sliderNumbers.get(path)
+            jret <- ((box (this.state.sliderNumbers.get(path)) :?> Double)).doubleValue()
             jflow <- 1
         if jflow = 0 then
             if not (this.variables.has(scope, path)) then
@@ -1271,7 +1271,7 @@ type GDInstructionOperands =
             if jflow = 200019 then jflow <- 0
         if jflow = 100019 then jflow <- 0
         if jflow = 0 then
-            jret <- (if min_ <= max_ then (min_ + max_) * 0.5 else float (0))
+            jret <- (if min_ <= max_ then (min_ + max_) * 0.5 else 0.0)
             jflow <- 1
         jret
     
@@ -1480,17 +1480,17 @@ type GDInstructionOperands =
                                                     jret <- float (((if horizontal then this.state.cameraLeft("") + (this.util.SceneWindowWidth() / 2) else this.state.cameraTop("") + (this.util.SceneWindowHeight() / 2))))
                                                     jflow <- 1
                                                 if jflow = 0 then
-                                                    jret <- (float (float (max_)) + float (min_)) / float (2.0)
+                                                    jret <- ((float (max_)) + float (min_)) / (2.0)
                                                     jflow <- 1
                                             jfall21 <- true
                                         if jflow = 0 && (jfall21 || jsw21 = "DungeonGenerator::RoomID" || jsw21 = "DungeonGenerator::this.gdUtil.RoomID" || jsw21 = "DungeonGenerator::NeighborCount" || jsw21 = "DungeonGenerator::this.gdUtil.NeighborCount") then
                                             this.collect(GDInstructionOperands.path(arg), this.other)
-                                            jret <- (if this.other.isEmpty() then float (0) else this.numericVariable(this.sourceLayer(this.other).gdObject, (if JString.endsWith(function_, "RoomID") then "__DungeonGenerator.RoomID" else "__DungeonGenerator.Neighbors")))
+                                            jret <- (if this.other.isEmpty() then 0.0 else this.numericVariable(this.sourceLayer(this.other).gdObject, (if JString.endsWith(function_, "RoomID") then "__DungeonGenerator.RoomID" else "__DungeonGenerator.Neighbors")))
                                             jflow <- 1
                                             jfall21 <- true
                                         if jflow = 0 && (jfall21 || jsw21 = "MinesweeperFunctions::NeighborCount" || jsw21 = "MinesweeperFunctions::this.gdUtil.NeighborCount") then
                                             this.collect(GDInstructionOperands.path(arg), this.other)
-                                            jret <- (if this.other.isEmpty() then float (0) else this.numericVariable(this.sourceLayer(this.other).gdObject, GDInstructionOperands.GRID_NEIGHBORS))
+                                            jret <- (if this.other.isEmpty() then 0.0 else this.numericVariable(this.sourceLayer(this.other).gdObject, GDInstructionOperands.GRID_NEIGHBORS))
                                             jflow <- 1
                                             jfall21 <- true
                                         if jflow = 0 && (jfall21 || jsw21 = "Count") then
@@ -1511,7 +1511,7 @@ type GDInstructionOperands =
                                             jfall21 <- true
                                         if jflow = 0 && (jfall21 || jsw21 = "GetArgumentAsNumber") then
                                             if true then
-                                                let mutable argument : string = JString.trim(this.arguments.getOrDefault(GDInstructionOperands.unquote(arg), 0).ToString())
+                                                let mutable argument : string = JString.trim(this.arguments.getOrDefault(GDInstructionOperands.unquote(arg), Integer.valueOf(0)).ToString())
                                                 jret <- (if JString.isEmpty(argument) then 0.0 else Double.parseDouble(argument))
                                                 jflow <- 1
                                             jfall21 <- true
@@ -1524,15 +1524,15 @@ type GDInstructionOperands =
                                             jflow <- 1
                                             jfall21 <- true
                                         if jflow = 0 && (jfall21 || jsw21 = "MouseX" || jsw21 = "CursorX") then
-                                            let mutable centerX : float = float (float (this.util.SceneWindowWidth())) / 2.0
+                                            let mutable centerX : float = (float (this.util.SceneWindowWidth())) / 2.0
                                             let mutable mouseLayerX : string = this.cameraLayer(arg)
-                                            jret <- (float (float (this.state.projectedOrigin(mouseLayerX, true))) + centerX) + ((float (float (this.util.MouseX())) - centerX) / this.state.cameraZoom(mouseLayerX))
+                                            jret <- ((float (this.state.projectedOrigin(mouseLayerX, true))) + centerX) + (((float (this.util.MouseX())) - centerX) / this.state.cameraZoom(mouseLayerX))
                                             jflow <- 1
                                             jfall21 <- true
                                         if jflow = 0 && (jfall21 || jsw21 = "MouseY" || jsw21 = "CursorY") then
-                                            let mutable centerY : float = float (float (this.util.SceneWindowHeight())) / 2.0
+                                            let mutable centerY : float = (float (this.util.SceneWindowHeight())) / 2.0
                                             let mutable mouseLayerY : string = this.cameraLayer(arg)
-                                            jret <- (float (float (this.state.projectedOrigin(mouseLayerY, false))) + centerY) + ((float (float (this.util.MouseY())) - centerY) / this.state.cameraZoom(mouseLayerY))
+                                            jret <- ((float (this.state.projectedOrigin(mouseLayerY, false))) + centerY) + (((float (this.util.MouseY())) - centerY) / this.state.cameraZoom(mouseLayerY))
                                             jflow <- 1
                                             jfall21 <- true
                                         if jflow = 0 && (jfall21 || jsw21 = "min" || jsw21 = "max") then
@@ -1599,7 +1599,7 @@ type GDInstructionOperands =
                                         if jflow = 0 && (jfall21 || jsw21 = "mod") then
                                             let mutable moduloComma : int = GDInstructionOperands.operator(arg, ",")
                                             let mutable divisor : float = this.number(JString.substring(arg, (moduloComma + 1)))
-                                            jret <- (if divisor = float (0.0) then float (0) else this.number(JString.substring(arg, 0, moduloComma)) % divisor)
+                                            jret <- (if divisor = (0.0) then 0.0 else this.number(JString.substring(arg, 0, moduloComma)) % divisor)
                                             jflow <- 1
                                             jfall21 <- true
                                         if jflow = 0 && (jfall21 || jsw21 = "pow") then
@@ -1615,12 +1615,12 @@ type GDInstructionOperands =
                                             let mutable pixelComma : int = GDInstructionOperands.operator(arg, ",")
                                             let mutable px : int = JR.d2i(float (this.number(JString.substring(arg, 0, pixelComma))))
                                             let mutable py : int = JR.d2i(float (this.number(JString.substring(arg, (pixelComma + 1)))))
-                                            jret <- this.state.channel(function_, px, py)
+                                            jret <- float (this.state.channel(function_, px, py))
                                             jflow <- 1
                                             jfall21 <- true
                                         if jflow = 0 && (jfall21 || jsw21 = "roundTo") then
                                             let mutable roundSeparator : int = GDInstructionOperands.operator(arg, ",")
-                                            let mutable precision : float = JMath.pow(float (10), this.number(JString.substring(arg, (roundSeparator + 1))))
+                                            let mutable precision : float = JMath.pow(10.0, this.number(JString.substring(arg, (roundSeparator + 1))))
                                             jret <- JMath.floor(((this.number(JString.substring(arg, 0, roundSeparator)) * precision) + 0.5)) / precision
                                             jflow <- 1
                                             jfall21 <- true
@@ -1690,7 +1690,7 @@ type GDInstructionOperands =
                                         if jflow = 0 && (jfall21 || jsw21 = "RandomWithStep") then
                                             let mutable stepSeparator : int = GDInstructionOperands.operator(arg, ",")
                                             let mutable limitSeparator : int = GDInstructionOperands.operator(JString.substring(arg, 0, stepSeparator), ",")
-                                            jret <- this.util.RandomWithStep(JR.d2i(float (this.number(JString.substring(arg, 0, limitSeparator)))), JR.d2i(float (this.number(JString.substring(arg, (limitSeparator + 1), stepSeparator)))), JR.d2i(float (this.number(JString.substring(arg, (stepSeparator + 1))))))
+                                            jret <- float (this.util.RandomWithStep(JR.d2i(float (this.number(JString.substring(arg, 0, limitSeparator)))), JR.d2i(float (this.number(JString.substring(arg, (limitSeparator + 1), stepSeparator)))), JR.d2i(float (this.number(JString.substring(arg, (stepSeparator + 1)))))))
                                             jflow <- 1
                                             jfall21 <- true
                                         if jflow = 0 && (jfall21 || jsw21 = "Noise::Seed" || jsw21 = "Noise::this.gdUtil.Seed") then
@@ -1743,7 +1743,7 @@ type GDInstructionOperands =
                                             jflow <- 1
                                             jfall21 <- true
                                         if jflow = 0 && (jfall21 || jsw21 = "Random") then
-                                            jret <- this.util.Random(JR.d2i(float (this.number(arg))))
+                                            jret <- float (this.util.Random(JR.d2i(float (this.number(arg)))))
                                             jflow <- 1
                                             jfall21 <- true
                                         if jflow = 0 && (jfall21 || jsw21 = "DialogueTree::OptionsCount" || jsw21 = "DialogueTree::this.gdUtil.OptionsCount") then
@@ -1779,11 +1779,11 @@ type GDInstructionOperands =
                                         if jflow = 0 && (jfall21 || jsw21 = "WithThreeJS::this.gdUtil.CameraAngle") then
                                             let mutable axis : string = this.text(arg)
                                             if JString.equals("X", axis) then
-                                                jret <- -(JMath.IEEEremainder(this.state.cameraPitch, 360))
+                                                jret <- -(JMath.IEEEremainder(this.state.cameraPitch, 360.0))
                                                 jflow <- 1
                                             if jflow = 0 then
                                                 if JString.equals("Y", axis) then
-                                                    jret <- JMath.IEEEremainder(this.state.cameraYaw, 360)
+                                                    jret <- JMath.IEEEremainder(this.state.cameraYaw, 360.0)
                                                     jflow <- 1
                                                 if jflow = 0 then
                                                     raise ((new JUnsupportedOperationException((JR.nn("Camera axis ") + JR.nn(axis)))))
@@ -1801,15 +1801,15 @@ type GDInstructionOperands =
                                             jflow <- 1
                                             jfall21 <- true
                                         if jflow = 0 && (jfall21 || jsw21 = "ColorConversion::Hue" || jsw21 = "ColorConversion::this.gdUtil.Hue") then
-                                            jret <- (new Hsl(GDInstruction.tintColor(this.text(arg)))).hue * float (360.0)
+                                            jret <- (new Hsl(GDInstruction.tintColor(this.text(arg)))).hue * (360.0)
                                             jflow <- 1
                                             jfall21 <- true
                                         if jflow = 0 && (jfall21 || jsw21 = "ColorConversion::Saturation" || jsw21 = "ColorConversion::this.gdUtil.Saturation") then
-                                            jret <- (new Hsl(GDInstruction.tintColor(this.text(arg)))).saturation * float (100.0)
+                                            jret <- (new Hsl(GDInstruction.tintColor(this.text(arg)))).saturation * (100.0)
                                             jflow <- 1
                                             jfall21 <- true
                                         if jflow = 0 && (jfall21 || jsw21 = "ColorConversion::Lightness" || jsw21 = "ColorConversion::this.gdUtil.Lightness") then
-                                            jret <- (new Hsl(GDInstruction.tintColor(this.text(arg)))).lightness * float (100.0)
+                                            jret <- (new Hsl(GDInstruction.tintColor(this.text(arg)))).lightness * (100.0)
                                             jflow <- 1
                                             jfall21 <- true
                                         if jflow = 0 && (jfall21 || jsw21 = "LinkTools::CostSum" || jsw21 = "LinkTools::this.gdUtil.CostSum") then
@@ -1831,17 +1831,17 @@ type GDInstructionOperands =
                                             jfall21 <- true
                                         if jflow = 0 && (jfall21 || jsw21 = "SoundChannelVolume" || jsw21 = "MusicChannelVolume") then
                                             if true then
-                                                let mutable volumeChannel : Channel = (box (((if JString.equals("SoundChannelVolume", function_) then this.game.soundChannels else this.game.musicChannels)).get(JR.d2i(float (this.number(arg))))) :?> Channel)
-                                                jret <- (if (JR.same(volumeChannel, null)) then float (0) else float (float (volumeChannel.volume_jfield)) + volumeChannel.volumeFraction)
+                                                let mutable volumeChannel : GDGlobals_Channel = (box (((if JString.equals("SoundChannelVolume", function_) then this.game.soundChannels else this.game.musicChannels)).get(Integer.valueOf(JR.d2i(float (this.number(arg)))))) :?> GDGlobals_Channel)
+                                                jret <- (if (JR.same(volumeChannel, null)) then 0.0 else (float (volumeChannel.volume)) + volumeChannel.volumeFraction)
                                                 jflow <- 1
                                             jfall21 <- true
                                         if jflow = 0 && (jfall21 || jsw21 = "MusicChannelPlayingOffset") then
-                                            let mutable music : Channel = (box (this.game.musicChannels.get(JR.d2i(float (this.number(arg))))) :?> Channel)
-                                            jret <- (if (JR.same(music, null)) then float (0) else float (float (music.player.getMediaTime())) / 1000000.0)
+                                            let mutable music : GDGlobals_Channel = (box (this.game.musicChannels.get(Integer.valueOf(JR.d2i(float (this.number(arg)))))) :?> GDGlobals_Channel)
+                                            jret <- (if (JR.same(music, null)) then 0.0 else (float (music.player.getMediaTime())) / 1000000.0)
                                             jflow <- 1
                                             jfall21 <- true
                                         if jflow = 0 && (jfall21 || jsw21 = "TimeFromStart") then
-                                            jret <- float (float (this.state.sceneTime())) * 0.001
+                                            jret <- (float (this.state.sceneTime())) * 0.001
                                             jflow <- 1
                                             jfall21 <- true
                                         if jflow = 0 && (jfall21 || jsw21 = "TimeScale") then
@@ -1849,7 +1849,7 @@ type GDInstructionOperands =
                                             jflow <- 1
                                             jfall21 <- true
                                         if jflow = 0 && (jfall21 || jsw21 = "LayerTimeScale") then
-                                            jret <- this.state.layerTimeScale.getOrDefault(this.text(arg), 1.0)
+                                            jret <- ((box (this.state.layerTimeScale.getOrDefault(this.text(arg), Double.valueOf(1.0))) :?> Double)).doubleValue()
                                             jflow <- 1
                                             jfall21 <- true
                                         if jflow = 0 && (jfall21 || jsw21 = "Time") then
@@ -1861,15 +1861,15 @@ type GDInstructionOperands =
                                             jflow <- 1
                                             jfall21 <- true
                                         if jflow = 0 && (jfall21 || jsw21 = "CameraX" || jsw21 = "CameraCenterX") then
-                                            jret <- float (float (this.state.cameraLeft(this.cameraLayer(arg)))) + (float (float (this.util.SceneWindowWidth())) / 2.0)
+                                            jret <- (float (this.state.cameraLeft(this.cameraLayer(arg)))) + ((float (this.util.SceneWindowWidth())) / 2.0)
                                             jflow <- 1
                                             jfall21 <- true
                                         if jflow = 0 && (jfall21 || jsw21 = "CameraY" || jsw21 = "CameraCenterY") then
-                                            jret <- float (float (this.state.cameraTop(this.cameraLayer(arg)))) + (float (float (this.util.SceneWindowHeight())) / 2.0)
+                                            jret <- (float (this.state.cameraTop(this.cameraLayer(arg)))) + ((float (this.util.SceneWindowHeight())) / 2.0)
                                             jflow <- 1
                                             jfall21 <- true
                                         if jflow = 0 && (jfall21 || jsw21 = "CameraRotation" || jsw21 = "VueRotation" || jsw21 = "CameraAngle") then
-                                            jret <- this.state.cameraAngles.getOrDefault(this.cameraLayer(arg), 0.0)
+                                            jret <- ((box (this.state.cameraAngles.getOrDefault(this.cameraLayer(arg), Double.valueOf(0.0))) :?> Double)).doubleValue()
                                             jflow <- 1
                                             jfall21 <- true
                                         if jflow = 0 && (jfall21 || jsw21 = "CameraBorderLeft") then
@@ -1902,8 +1902,8 @@ type GDInstructionOperands =
                                                 if jflow = 0 then
                                                     let mutable sought : float = this.number(JString.substring(arg, (splitAt + 1)))
                                                     let mutable at : int = 0
-                                                    while jflow = 0 && (at < Array.getLength(items)) do
-                                                        let mutable item : obj = Array.get(items, at)
+                                                    while jflow = 0 && (at < JArray.getLength(items)) do
+                                                        let mutable item : obj = JArray.get(items, at)
                                                         if ((box (item) :? Number)) && (((box (item) :?> Number)).doubleValue() = sought) then
                                                             jret <- float (at)
                                                             jflow <- 1
@@ -1926,7 +1926,7 @@ type GDInstructionOperands =
                                                     jret <- 0.0
                                                     jflow <- 1
                                                 if jflow = 0 then
-                                                    jret <- this.numericVariable(this.scene, (JR.nn(JR.nn(JR.nn(JR.nn("Inventories.") + JR.nn(inventoryName)) + JR.nn(".")) + JR.nn(itemName)) + JR.str(((if JString.endsWith(function_, "ItemCapacity") then ".Capacity" else ".Count")))))
+                                                    jret <- this.numericVariable(this.scene, (JR.nn(JR.nn(JR.nn(JR.nn("Inventories.") + JR.nn(inventoryName)) + JR.nn(".")) + JR.nn(itemName)) + JR.nn(((if JString.endsWith(function_, "ItemCapacity") then ".Capacity" else ".Count")))))
                                                     jflow <- 1
                                             jfall21 <- true
                                         if jflow = 0 && (jfall21 || jsw21 = "SceneInstancesCount") then
@@ -1951,8 +1951,8 @@ type GDInstructionOperands =
                                                 let mutable name : string = JString.substring(function_, 0, dot)
                                                 let mutable method_ : string = JString.substring(function_, (dot + 1))
                                                 let mutable layer : GDGameLayer = null
-                                                if (this.selected_jfield < this.selection.size()) && JString.equals(name, this.selection.get(this.selected_jfield).gdObject.name) then
-                                                    layer <- (box (this.selection.get(this.selected_jfield)) :?> GDGameLayer)
+                                                if (this.selected < this.selection.size()) && JString.equals(name, ((box (this.selection.get(this.selected)) :?> GDGameLayer)).gdObject.name) then
+                                                    layer <- (box (this.selection.get(this.selected)) :?> GDGameLayer)
                                                 else
                                                     this.collect(name, this.other)
                                                     if this.other.isEmpty() then
@@ -1972,7 +1972,7 @@ type GDInstructionOperands =
                                                                 jflow <- 1
                                                     if jflow = 0 then
                                                         if (not (JR.same(layer.weaponHud, GDWeaponHud.EMPTY))) && JString.equals(method_, "ActiveSlot") then
-                                                            jret <- layer.weaponHud.selected()
+                                                            jret <- float (layer.weaponHud.selected())
                                                             jflow <- 1
                                                         if jflow = 0 then
                                                             if JString.startsWith(method_, "FireBullet::") then
@@ -2160,7 +2160,7 @@ type GDInstructionOperands =
                                                                                                                                                                     if jflow = 0 then
                                                                                                                                                                         if (JString.equals("NormalX", fieldMethod) || JString.equals("NormalY", fieldMethod)) || JString.equals("NormalZ", fieldMethod) then
                                                                                                                                                                             let mutable normalSeparator : int = GDInstructionOperands.operator(arg, ",")
-                                                                                                                                                                            jret <- layer.field.normal(this.number(JString.substring(arg, 0, normalSeparator)), this.number(JString.substring(arg, (normalSeparator + 1))), (int (JString.charAt(fieldMethod, 6)) - int ('X')))
+                                                                                                                                                                            jret <- layer.field.normal(this.number(JString.substring(arg, 0, normalSeparator)), this.number(JString.substring(arg, (normalSeparator + 1))), ((int (JString.charAt(fieldMethod, 6))) - int ('X')))
                                                                                                                                                                             jflow <- 1
                                                                                                                                                                         if jflow = 0 then
                                                                                                                                                                             if JString.equals("FieldValue", fieldMethod) then
@@ -2204,7 +2204,7 @@ type GDInstructionOperands =
                                                                                                                                                                 if jflow = 0 then
                                                                                                                                                                     if JString.equals(method_, "AngleToPosition") then
                                                                                                                                                                         let mutable angleSeparatorForPoint : int = GDInstructionOperands.operator(arg, ",")
-                                                                                                                                                                        jret <- JMath.toDegrees(JMath.atan2((this.number(JString.substring(arg, (angleSeparatorForPoint + 1))) - float (float (layer.gdObject.CenterY()))), (this.number(JString.substring(arg, 0, angleSeparatorForPoint)) - float (float (layer.gdObject.CenterX())))))
+                                                                                                                                                                        jret <- JMath.toDegrees(JMath.atan2((this.number(JString.substring(arg, (angleSeparatorForPoint + 1))) - (float (layer.gdObject.CenterY()))), (this.number(JString.substring(arg, 0, angleSeparatorForPoint)) - (float (layer.gdObject.CenterX())))))
                                                                                                                                                                         jflow <- 1
                                                                                                                                                                     if jflow = 0 then
                                                                                                                                                                         if JString.equals(method_, "VariableChildCount") then
@@ -2212,7 +2212,7 @@ type GDInstructionOperands =
                                                                                                                                                                             jflow <- 1
                                                                                                                                                                         if jflow = 0 then
                                                                                                                                                                             if JString.equals(method_, "Sprite") then
-                                                                                                                                                                                jret <- layer.getIndexedAnimationInterface().getFrame()
+                                                                                                                                                                                jret <- float (layer.getIndexedAnimationInterface().getFrame())
                                                                                                                                                                                 jflow <- 1
                                                                                                                                                                             if jflow = 0 then
                                                                                                                                                                                 if JString.equals(method_, "XOffset") then
@@ -2245,7 +2245,7 @@ type GDInstructionOperands =
                                                                                                                                                                                                         if jflow = 0 then
                                                                                                                                                                                                             if JString.equals("DistanceToPosition", method_) then
                                                                                                                                                                                                                 let mutable distanceComma : int = GDInstructionOperands.operator(arg, ",")
-                                                                                                                                                                                                                jret <- JMath.hypot((this.number(JString.substring(arg, 0, distanceComma)) - float (float (layer.gdObject.CenterX()))), (this.number(JString.substring(arg, (distanceComma + 1))) - float (float (layer.gdObject.CenterY()))))
+                                                                                                                                                                                                                jret <- JMath.hypot((this.number(JString.substring(arg, 0, distanceComma)) - (float (layer.gdObject.CenterX()))), (this.number(JString.substring(arg, (distanceComma + 1))) - (float (layer.gdObject.CenterY()))))
                                                                                                                                                                                                                 jflow <- 1
                                                                                                                                                                                                             if jflow = 0 then
                                                                                                                                                                                                                 if JString.equals("Distance", method_) then
@@ -2254,7 +2254,7 @@ type GDInstructionOperands =
                                                                                                                                                                                                                         jret <- 0.0
                                                                                                                                                                                                                         jflow <- 1
                                                                                                                                                                                                                     if jflow = 0 then
-                                                                                                                                                                                                                        let mutable target : GDObject = this.other.get(0).gdObject
+                                                                                                                                                                                                                        let mutable target : GDObject = ((box (this.other.get(0)) :?> GDGameLayer)).gdObject
                                                                                                                                                                                                                         jret <- JMath.hypot(float (target.CenterX() - layer.gdObject.CenterX()), float (target.CenterY() - layer.gdObject.CenterY()))
                                                                                                                                                                                                                         jflow <- 1
                                                                                                                                                                                                                 if jflow = 0 then
@@ -2271,7 +2271,7 @@ type GDInstructionOperands =
                                                                                                                                                                                                                                 jflow <- 1
                                                                                                                                                                                                                             if jflow = 0 then
                                                                                                                                                                                                                                 if JString.equals("Scale::Value", method_) || JString.equals("Scale::this.gdUtil.Value", method_) then
-                                                                                                                                                                                                                                    jret <- layer.gdObject.scaleX
+                                                                                                                                                                                                                                    jret <- float (layer.gdObject.scaleX)
                                                                                                                                                                                                                                     jflow <- 1
                                                                                                                                                                                                                                 if jflow = 0 then
                                                                                                                                                                                                                                     if JString.equals("Value", method_) || JString.equals("this.gdUtil.Value", method_) then
@@ -2279,7 +2279,7 @@ type GDInstructionOperands =
                                                                                                                                                                                                                                         jflow <- 1
                                                                                                                                                                                                                                     if jflow = 0 then
                                                                                                                                                                                                                                         if JString.equals("DraggableSliderControl::this.gdUtil.Value", method_) || JString.equals("DraggableSliderControl::Value", method_) then
-                                                                                                                                                                                                                                            jret <- this.state.sliderValues.getOrDefault(layer, 0.0)
+                                                                                                                                                                                                                                            jret <- ((box (this.state.sliderValues.getOrDefault(layer, Double.valueOf(0.0))) :?> Double)).doubleValue()
                                                                                                                                                                                                                                             jflow <- 1
                                                                                                                                                                                                                                         if jflow = 0 then
                                                                                                                                                                                                                                             if ((JString.equals("PointX", method_) || JString.equals("PointY", method_)) && this.state.hasPhysics()) && this.state.physics().hasAnchor(layer, GDInstructionOperands.path(GDInstructionOperands.unquote(arg))) then
@@ -2295,9 +2295,9 @@ type GDInstructionOperands =
                                                                                                                                                                                                                                                     if jflow = 0 then
                                                                                                                                                                                                                                                         let mutable coordinate : int = this.state.pointOffset(layer, point, (if horizontal then 0 else 1), (if horizontal then this.pointOffsetX else this.pointOffsetY))
                                                                                                                                                                                                                                                         let mutable scale : float32 = (if horizontal then layer.gdObject.scaleX else layer.gdObject.scaleY)
-                                                                                                                                                                                                                                                        let mutable offset : int = JMath.round((JMath.abs(scale) * float32 (float32 (coordinate))))
-                                                                                                                                                                                                                                                        let mutable dimension : int = (if horizontal then layer.gdObject.width_jfield else layer.gdObject.height_jfield)
-                                                                                                                                                                                                                                                        jret <- float (((if horizontal then layer.getXP() else layer.getYP())) + ((if scale < float32 (0.0f) then dimension - offset else offset)))
+                                                                                                                                                                                                                                                        let mutable offset : int = JMath.round((JMath.abs(scale) * (float32 (coordinate))))
+                                                                                                                                                                                                                                                        let mutable dimension : int = (if horizontal then layer.gdObject.width else layer.gdObject.height)
+                                                                                                                                                                                                                                                        jret <- float (((if horizontal then layer.getXP() else layer.getYP())) + ((if scale < (0.0f) then dimension - offset else offset)))
                                                                                                                                                                                                                                                         jflow <- 1
                                                                                                                                                                                                                                                 if jflow = 0 then
                                                                                                                                                                                                                                                     jret <- this.expressionProperty(layer.gdObject, method_)
@@ -2312,7 +2312,7 @@ type GDInstructionOperands =
                                     jflow <- 1
                                 if jflow = 0 then
                                     if this.state.eventNumbers.containsKey(expression) then
-                                        jret <- this.state.eventNumbers.get(expression)
+                                        jret <- ((box (this.state.eventNumbers.get(expression)) :?> Double)).doubleValue()
                                         jflow <- 1
                                     if jflow = 0 then
                                         let mutable arrayStart : int = JString.indexOf(expression, int ('['))
@@ -2322,8 +2322,8 @@ type GDInstructionOperands =
                                             let mutable item : int = JR.d2i(float (this.number(JString.substring(expression, (arrayStart + 1), arrayEnd))))
                                             let mutable key : string = JR.nn(JR.nn(JR.nn(arrayName) + JR.str('[')) + JR.str(item)) + JR.nn(JString.substring(expression, arrayEnd))
                                             if this.state.structureStrings.containsKey(key) then
-                                                let mutable valueText : string = this.state.structureStrings.get(key)
-                                                jret <- (if JString.isEmpty(valueText) then float (0) else Double.parseDouble(valueText))
+                                                let mutable valueText : string = (box (this.state.structureStrings.get(key)) :?> string)
+                                                jret <- (if JString.isEmpty(valueText) then 0.0 else Double.parseDouble(valueText))
                                                 jflow <- 1
                                         if jflow = 0 then
                                             let mutable dot : int = JString.indexOf(expression, int ('.'))
@@ -2341,11 +2341,11 @@ type GDInstructionOperands =
                                                         if jflow = 0 then
                                                             let mutable array_ : obj = this.variables.get(owner, fieldName)
                                                             let mutable index : int = JR.d2i(float (this.number(JString.substring(path, (bracket + 1), (JString.length(path) - 1)))))
-                                                            if ((not (JClass.isArray(JR.getClass(array_)))) || (index < 0)) || (index >= Array.getLength(array_)) then
+                                                            if ((not (JClass.isArray(JR.getClass(array_)))) || (index < 0)) || (index >= JArray.getLength(array_)) then
                                                                 jret <- 0.0
                                                                 jflow <- 1
                                                             if jflow = 0 then
-                                                                jret <- Double.parseDouble(Array.get(array_, index).ToString())
+                                                                jret <- Double.parseDouble(JArray.get(array_, index).ToString())
                                                                 jflow <- 1
                                                     if jflow = 0 then
                                                         jret <- this.numericVariable(owner, path)
@@ -2378,11 +2378,11 @@ type GDInstructionOperands =
                                                                     jflow <- 1
                                                             if jflow = 0 then
                                                                 let mutable index : int = JR.d2i(float (this.number(JString.substring(expression, (bracketStart + 1), (JString.length(expression) - 1)))))
-                                                                if ((not (JClass.isArray(JR.getClass(values)))) || (index < 0)) || (index >= Array.getLength(values)) then
+                                                                if ((not (JClass.isArray(JR.getClass(values)))) || (index < 0)) || (index >= JArray.getLength(values)) then
                                                                     jret <- 0.0
                                                                     jflow <- 1
                                                                 if jflow = 0 then
-                                                                    let mutable entry : obj = Array.get(values, index)
+                                                                    let mutable entry : obj = JArray.get(values, index)
                                                                     if (JR.same(entry, null)) then
                                                                         jret <- 0.0
                                                                         jflow <- 1
@@ -2401,10 +2401,10 @@ type GDInstructionOperands =
 
 [<AllowNullLiteral>]
 type PositionFilter =
-    [<DefaultValue(false)>] val mutable target_jfield : string
+    [<DefaultValue(false)>] val mutable target : string
     [<DefaultValue(false)>] val mutable horizontal : bool
     [<DefaultValue(false)>] val mutable op : string
-    [<DefaultValue(false)>] val mutable threshold_jfield : string
+    [<DefaultValue(false)>] val mutable threshold : string
     [<DefaultValue(false)>] val mutable inverted : bool
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
@@ -2419,10 +2419,10 @@ type PositionFilter =
         then
             this.jctor1(target, horizontal, op, threshold, inverted)
     member this.jctor1(target: string, horizontal: bool, op: string, threshold: string, inverted: bool) : unit =
-        this.target_jfield <- target
+        this.target <- target
         this.horizontal <- horizontal
         this.op <- op
-        this.threshold_jfield <- threshold
+        this.threshold <- threshold
         this.inverted <- inverted
         ()
 

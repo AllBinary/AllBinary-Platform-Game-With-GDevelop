@@ -82,7 +82,7 @@ GDSoftJoystickAnimationBehaviorBaseFactory::GDSoftJoystickAnimationBehaviorBaseF
         }
 
         auto GDSoftJoystickAnimationBehaviorBaseFactory::instance_owner() -> JavaVar<GDSoftJoystickAnimationBehaviorBaseFactory*>& { static JavaOnce<JavaVar<GDSoftJoystickAnimationBehaviorBaseFactory*>> value; return value.get([](JavaVar<GDSoftJoystickAnimationBehaviorBaseFactory*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDSoftJoystickAnimationBehaviorBaseFactory>().get())); }); }
-/*final*/JavaFin<GDSoftJoystickAnimationBehaviorBaseFactory*> GDSoftJoystickAnimationBehaviorBaseFactory::instance = std::move(GDSoftJoystickAnimationBehaviorBaseFactory::instance_owner());
+/*final*/JavaFin<GDSoftJoystickAnimationBehaviorBaseFactory*> GDSoftJoystickAnimationBehaviorBaseFactory::instance = nullptr;
 
     auto GDSoftJoystickAnimationBehaviorBaseFactory::getInstance() -> GDAnimationBehaviorBaseFactory* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 

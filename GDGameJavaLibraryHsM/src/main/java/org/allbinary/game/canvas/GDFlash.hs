@@ -23,6 +23,8 @@ import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
 import qualified GDInstructionState -- same package or java.lang
 import qualified GDObject -- same package or java.lang
+import qualified HashMap -- same package or java.lang
+import qualified Animation -- same package or java.lang
 import qualified GDGameLayer -- org.allbinary.game.layer.GDGameLayer
 import qualified BasicColor -- org.allbinary.graphics.color.BasicColor
 
@@ -196,13 +198,13 @@ start_impl this layer state !seconds tint !target !effect = do
         readIORef (this).runningField >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
             jset (this).color ((jget ((jget (layer).gdObject)).basicColor))
             jset (this).opacity ((jget ((jget (layer).gdObject)).opacity))
-            jset (this).original ((if ((jget (this).kind) == "FlashEffect") then (Prelude.map Data.Char.toLower (jio (GDInstructionState.getOrDefault ((jio (GDInstructionState.effects_Method state layer))) effect "false")) == "true") else (jio (GDGameLayer.isVisible layer))))
+            jset (this).original ((if ((jget (this).kind) == "FlashEffect") then (Prelude.map Data.Char.toLower (javaCast (jio (HashMap.getOrDefault ((jio (GDInstructionState.effects_Method state layer))) effect "false")) :: String) == "true") else (jio (GDGameLayer.isVisible layer))))
             jset (this).runningField (True)
-            jset (this).elapsed (0)
+            jset (this).elapsed ((0 :: Int64))
         jset (this).tint (tint)
         jset (this).effect (jforceString (effect))
-        jset (this).target ((jmax (0) (jmin (255) (target))))
-        jset (this).duration ((if (seconds > 0.0) then ((jget (this).elapsed) + (jmax (1) (jroundd (seconds * 1000.0)))) else 0))
+        jset (this).target ((jmax (0 :: Double) (jmin (255 :: Double) (target))))
+        jset (this).duration ((if (seconds > ((0 :: Double))) then ((jget (this).elapsed) + (jmax (1) (jroundd (seconds * ((1000 :: Double)))))) else (0 :: Int64)))
         Control.Monad.void (GDFlash.step this layer state (0 :: Int64))
         pure ()
 
@@ -235,14 +237,14 @@ step_impl this layer state !delta = do
         readIORef (this).runningField >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
             javaReturn (())
         jset (this).elapsed (((jget (this).elapsed) + delta))
-        when (((jget (this).duration) > 0) && ((jget (this).elapsed) >= (jget (this).duration))) $ do
+        when (((jget (this).duration) > ((0 :: Int64))) && ((jget (this).elapsed) >= (jget (this).duration))) $ do
             Control.Monad.void (GDFlash.stop this layer state)
             javaReturn (())
-        hoisted_N67451 <- jpure ((jget (this).elapsed))
-        phase <- jpure (((let { remainderLeft_ = ((Prelude.fromIntegral hoisted_N67451) / (jmax (1.0) (1000.0 * (jget (this).halfPeriod)))); remainderRight_ = 2.0 } in remainderLeft_ - Prelude.fromIntegral (Prelude.truncate (remainderLeft_ / remainderRight_) :: Integer) * remainderRight_)))
-        t <- jpure ((if (phase <= 1.0) then phase else (2.0 - phase)))
-        ease <- jpure ((if (t < 0.5) then (((4.0 * t) * t) * t) else (1.0 - (((4.0 * ((1.0 - t))) * ((1.0 - t))) * ((1.0 - t))))))
-        Control.Monad.void (GDFlash.apply this layer state (phase < 1.0) (ease))
+        hoisted_N67750 <- jpure ((jget (this).elapsed))
+        phase <- jpure (((let { remainderLeft_ = (((Prelude.fromIntegral hoisted_N67750)) / (jmax (1.0) (((1000 :: Double)) * (jget (this).halfPeriod)))); remainderRight_ = ((2 :: Double)) } in remainderLeft_ - Prelude.fromIntegral (Prelude.truncate (remainderLeft_ / remainderRight_) :: Integer) * remainderRight_)))
+        t <- jpure ((if (phase <= ((1 :: Double))) then phase else (((2 :: Double)) - phase)))
+        ease <- jpure ((if (t < 0.5) then (((((4 :: Double)) * t) * t) * t) else (((1 :: Double)) - (((((4 :: Double)) * ((((1 :: Double)) - t))) * ((((1 :: Double)) - t))) * ((((1 :: Double)) - t))))))
+        Control.Monad.void (GDFlash.apply this layer state (phase < ((1 :: Double))) (ease))
     pure ()
 
 
@@ -264,13 +266,13 @@ apply_impl this layer state !on !ease = do
                 Control.Monad.void (GDGameLayer.setBasicColor layer (jget ((jget (layer).gdObject)).basicColor))
                 pure ()
             switchValue | switchValue == "FlashOpacity" -> do
-                jset ((jget (layer).gdObject)).opacity ((jd2f (((jf2d (jget (this).opacity)) + ((((jget (this).target) - (jf2d (jget (this).opacity)))) * ease)))))
+                jset ((jget (layer).gdObject)).opacity ((jd2f ((((jf2d (jget (this).opacity))) + ((((jget (this).target) - ((jf2d (jget (this).opacity))))) * ease)))))
                 Control.Monad.void (GDGameLayer.updateGDObject layer (0 :: Int64))
                 pure ()
             switchValue | switchValue == "FlashEffect" -> do
-                hoisted_N68343 <- (GDInstructionState.effects_Method state layer)
-                hoisted_N68372 <- jpure ((jget (this).effect))
-                Control.Monad.void (GDInstructionState.put hoisted_N68343 hoisted_N68372 (javaToString (on /= (jget (this).original))))
+                hoisted_N68883 <- (GDInstructionState.effects_Method state layer)
+                hoisted_N68918 <- jpure ((jget (this).effect))
+                Control.Monad.void (HashMap.put hoisted_N68883 hoisted_N68918 (javaToString (on /= (jget (this).original))))
                 pure ()
             _ -> pure ()
         pure ()

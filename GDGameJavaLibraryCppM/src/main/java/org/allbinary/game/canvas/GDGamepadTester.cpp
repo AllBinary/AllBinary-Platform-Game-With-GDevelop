@@ -75,7 +75,7 @@ GDGamepadTester::GDGamepadTester(JavaBlank javaBlank) {
             (void) javaBlank;
         }
 
-        decltype(GDGamepadTester::NONE) GDGamepadTester::NONE = (JavaTemps(), JavaArray<GDGamepadTester*>(0));
+        decltype(GDGamepadTester::NONE) GDGamepadTester::NONE __attribute__((init_priority(1000))) = (JavaTemps(), JavaArray<GDGamepadTester*>(0));
 
 GDGamepadTester::Control::Control(JavaBlank javaBlank) {
             (void) javaBlank;

@@ -388,7 +388,7 @@ GDGameLayer::GDGameLayer(JavaBlank javaBlank) : MultiPlayerGameLayer(javaBlank) 
             (void) javaBlank;
         }
 
-        decltype(GDGameLayer::NO_TILE_SURFACES) GDGameLayer::NO_TILE_SURFACES = (JavaTemps(), JavaArray<int32_t>(0));
+        decltype(GDGameLayer::NO_TILE_SURFACES) GDGameLayer::NO_TILE_SURFACES __attribute__((init_priority(1000))) = (JavaTemps(), JavaArray<int32_t>(0));
 
     auto GDGameLayer::clipToSprite(GDGameLayer* source, double anchorX, double anchorY) -> void{
 
@@ -660,11 +660,11 @@ this->score_= value;
                                 
 }
 
-decltype(GDGameLayer::NO_WORLD_IMAGE) GDGameLayer::NO_WORLD_IMAGE = (JavaTemps(), JavaArray<GDWorldImage*>(0));
+decltype(GDGameLayer::NO_WORLD_IMAGE) GDGameLayer::NO_WORLD_IMAGE __attribute__((init_priority(1000))) = (JavaTemps(), JavaArray<GDWorldImage*>(0));
 decltype(GDGameLayer::SHARED_FRAME_FACTORY) GDGameLayer::SHARED_FRAME_FACTORY = (JavaTemps(), decltype(GDGameLayer::SHARED_FRAME_FACTORY){
                                                             JavaTemps().keep(NullRotationAnimationFactory::getFactoryInstance())
                                                         });
-decltype(GDGameLayer::NO_EMITTERS) GDGameLayer::NO_EMITTERS = (JavaTemps(), JavaArray<GDParticleEmitter*>(0));
+decltype(GDGameLayer::NO_EMITTERS) GDGameLayer::NO_EMITTERS __attribute__((init_priority(1000))) = (JavaTemps(), JavaArray<GDParticleEmitter*>(0));
 
                 //@Throws(Exception.constructor)
             

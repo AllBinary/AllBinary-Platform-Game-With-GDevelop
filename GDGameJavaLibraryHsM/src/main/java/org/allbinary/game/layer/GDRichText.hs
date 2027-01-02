@@ -22,7 +22,8 @@ import System.IO
 import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
 import qualified GDGameLayer -- same package or java.lang
-import qualified Renderer -- same package or java.lang
+import qualified GDRichTextRenderer -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified Graphics -- javax.microedition.lcdui.Graphics
 
 default (Int, Int64, Double)
@@ -117,9 +118,9 @@ nONE :: GDRichText
 {-# NOINLINE nONE #-}
 nONE = unsafePerformIO ((new_))
 
-renderer :: IORef (Renderer.Renderer)
+renderer :: IORef (GDRichTextRenderer.GDRichTextRenderer)
 {-# NOINLINE renderer #-}
-renderer = unsafePerformIO ((Renderer.new_) >>= newIORef)
+renderer = unsafePerformIO ((GDRichTextRenderer.new_) >>= newIORef)
 
 toString :: (JavaObjectClass this_) => this_ -> IO (String)
 toString object_ = jmethod object_ "toString" (\() -> jobjectToString object_) ()
@@ -160,8 +161,8 @@ initFields_ this = do
     jset this.family ("Arial")
     jset this.align ("left")
     jset this.size (24)
-    jset this.fontScale (1.0)
-    jset this.fontPixels (24.0)
+    jset this.fontScale ((1 :: Double))
+    jset this.fontPixels ((24 :: Double))
     jset this.color (0xffffff)
     pure ()
 
@@ -176,7 +177,7 @@ init_ this = do
     initFields_ this
 
 
-install :: Renderer.Renderer -> IO (())
+install :: GDRichTextRenderer.GDRichTextRenderer -> IO (())
 install renderer = do
         jset GDRichText.renderer (renderer)
         pure ()
@@ -190,8 +191,8 @@ refreshDimensions_super object_ = (refreshDimensions_impl (javaCast object_ :: G
 
 refreshDimensions_impl :: GDRichText -> IO (())
 refreshDimensions_impl this = do
-        jset (this).size ((jmax (1) (Prelude.fromInteger (jnumericInteger (jroundd ((jget (this).fontPixels) * (jget (this).fontScale)))))))
-        jset (this).wrap ((jmax (0) (Prelude.fromInteger (jnumericInteger (jroundd ((jget (this).naturalWrap) * (jget (this).fontScale)))))))
+        jset (this).size ((jmax (1) (jint (Prelude.fromIntegral (jroundd ((jget (this).fontPixels) * (jget (this).fontScale)))))))
+        jset (this).wrap ((jmax (0) (jint (Prelude.fromIntegral (jroundd ((jget (this).naturalWrap) * (jget (this).fontScale)))))))
         pure ()
 
 
@@ -239,10 +240,10 @@ rgb !value = do
         last <- jpure ((jstringLastIndexOf value ';'))
         when ((first <= 0) || (first == last)) $ do
             javaThrow ((JavaException "IllegalArgumentException" value))
-        hoisted_N67627 <- (jparseInt (Prelude.take ((first) - (0)) (Prelude.drop (0) value)))
-        hoisted_N67690 <- (jparseInt (Prelude.take ((last) - ((jint (first + 1)))) (Prelude.drop ((jint (first + 1))) value)))
-        hoisted_N67760 <- (jparseInt (Prelude.drop (jint (last + 1)) value))
-        jpure (((((hoisted_N67627 `Data.Bits.shiftL` 16)) Data.Bits..|. ((hoisted_N67690 `Data.Bits.shiftL` 8))) Data.Bits..|. hoisted_N67760))
+        hoisted_N67838 <- (jparseInt (Prelude.take ((first) - (0)) (Prelude.drop (0) value)))
+        hoisted_N67911 <- (jparseInt (Prelude.take ((last) - ((jint (first + 1)))) (Prelude.drop ((jint (first + 1))) value)))
+        hoisted_N67991 <- (jparseInt (Prelude.drop (jint (last + 1)) value))
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral (((((jishl hoisted_N67838 16)) Data.Bits..|. ((jishl hoisted_N67911 8))) Data.Bits..|. hoisted_N67991)) :: Int32) :: Int))
 
 
 paint :: (JavaObjectClass this_) => this_ -> Graphics.Graphics -> GDGameLayer.GDGameLayer -> Int -> Int -> IO (Bool)
@@ -253,7 +254,7 @@ paint_super object_ a1 a2 a3 a4 = (paint_impl (javaCast object_ :: GDRichText)) 
 
 paint_impl :: GDRichText -> Graphics.Graphics -> GDGameLayer.GDGameLayer -> Int -> Int -> IO (Bool)
 paint_impl this graphics layer !x !y = do
-        (Renderer.paint ((jget GDRichText.renderer)) this graphics layer x y)
+        (GDRichTextRenderer.paint ((jget GDRichText.renderer)) this graphics layer x y)
 
--- Java nested class Renderer: move it to its own module Renderer
+-- Java nested class GDRichTextRenderer: move it to its own module GDRichTextRenderer
 

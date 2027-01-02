@@ -24,6 +24,7 @@ import qualified GHC.Float
 import qualified GDGameLayer -- same package or java.lang
 import qualified GDLightMap -- same package or java.lang
 import qualified GDWorldImage -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified ArrayList -- java.util.ArrayList
 import qualified Arrays -- java.util.Arrays
 import qualified Graphics -- javax.microedition.lcdui.Graphics
@@ -138,22 +139,22 @@ init_6 this layer radius red green blue texture = do
             jset source ((jnewArray ((jint ((jget width) * (jget height)))) 0 :: JavaArray (Int)))
             Control.Monad.void (Image.getRGB image (jget source) 0 (jget width) 0 0 (jget width) (jget height))
         forM_ [0 .. GDLightMap.rAYS - 1] $ \i -> javaIteration (pure ()) $ do
-            hoisted_N66705 <- jpure ((jget (this).dx))
-            jsetIndex hoisted_N66705 (i) ((Prelude.cos (i * GDLightMap.aNGLE)))
-            hoisted_N66785 <- jpure ((jget (this).dy))
-            jsetIndex hoisted_N66785 (i) ((Prelude.sin (i * GDLightMap.aNGLE)))
+            hoisted_N66816 <- jpure ((jget (this).dx))
+            jsetIndex hoisted_N66816 (i) ((Prelude.cos (((Prelude.fromIntegral i)) * GDLightMap.aNGLE)))
+            hoisted_N66914 <- jpure ((jget (this).dy))
+            jsetIndex hoisted_N66914 (i) ((Prelude.sin (((Prelude.fromIntegral i)) * GDLightMap.aNGLE)))
         forM_ [0 .. side - 1] $ \y -> javaIteration (pure ()) $ do
             forM_ [0 .. side - 1] $ \x -> javaIteration (pure ()) $ do
                 index <- jpure ((jint ((jint (y * side)) + x)))
-                distance <- (Math.hypot (jint (x - radius)) (jint (y - radius)))
-                when (distance >= (Prelude.fromIntegral radius)) $ do
+                distance <- jpure ((jhypot (Prelude.fromIntegral (jint (x - radius))) (Prelude.fromIntegral (jint (y - radius)))))
+                when (distance >= ((Prelude.fromIntegral radius))) $ do
                     throwIO JavaContinue
-                angle <- jpure ((atan2 ((jint (y - radius))) ((jint (x - radius)))))
-                hoisted_N67236 <- jpure ((jget (this).ray))
-                jsetIndex hoisted_N67236 (index) ((Prelude.fromInteger (jnumericInteger (((Prelude.fromInteger (jnumericInteger (Prelude.round (angle / GDLightMap.aNGLE)))) Data.Bits..&. ((GDLightMap.rAYS - 1)))))))
+                angle <- jpure ((Prelude.atan2 ((Prelude.fromIntegral (jint (y - radius)))) ((Prelude.fromIntegral (jint (x - radius))))))
+                hoisted_N67438 <- jpure ((jget (this).ray))
+                jsetIndex hoisted_N67438 (index) ((Prelude.fromIntegral (Prelude.fromIntegral (((jint (Prelude.fromIntegral (jroundd (angle / GDLightMap.aNGLE)))) Data.Bits..&. ((jint (GDLightMap.rAYS - 1))))) :: Int16)))
                 pixel <- jpure ((jindex ((jget source)) ((jint ((jint (((jidiv (jint (y * (jget height))) side)) * (jget width))) + (jidiv (jint (x * (jget width))) side))))))
-                strength <- jpure ((((((1.0 - (distance / (Prelude.fromIntegral radius)))) * (Prelude.fromIntegral ((jiushr pixel 24)))) * (Prelude.fromIntegral ((pixel Data.Bits..&. 255)))) / 65025.0))
-                jsetIndex ((jget (this).tint)) (index) (((((jishl (jd2i (((Prelude.fromIntegral red) * strength))) 16)) Data.Bits..|. ((jishl (jd2i (((Prelude.fromIntegral green) * strength))) 8))) Data.Bits..|. (jd2i (((Prelude.fromIntegral blue) * strength)))))
+                strength <- jpure ((((((((1 :: Double)) - (distance / ((Prelude.fromIntegral radius))))) * ((Prelude.fromIntegral ((jiushr pixel 24))))) * ((Prelude.fromIntegral ((pixel Data.Bits..&. 255))))) / 65025.0))
+                jsetIndex ((jget (this).tint)) (index) (((((jishl (jd2i ((((Prelude.fromIntegral red)) * strength))) 16)) Data.Bits..|. ((jishl (jd2i ((((Prelude.fromIntegral green)) * strength))) 8))) Data.Bits..|. (jd2i ((((Prelude.fromIntegral blue)) * strength)))))
         pure ()
 
 
@@ -169,8 +170,8 @@ shadow_impl this points = do
         y <- (GDGameLayer.getYP ((jget (this).layer)))
         forM_ [0, 0 + (2) .. (jlength points) - 1] $ \i -> javaIteration (pure ()) $ do
             j <- jpure ((jirem ((jint (i + 2))) (jlength points)))
-            ax <- jpure (((jindex points (i)) - (Prelude.fromIntegral x)))
-            ay <- jpure (((jindex points ((jint (i + 1)))) - (Prelude.fromIntegral y)))
+            ax <- jpure (((jindex points (i)) - ((Prelude.fromIntegral x))))
+            ay <- jpure (((jindex points ((jint (i + 1)))) - ((Prelude.fromIntegral y))))
             ex <- jpure (((jindex points (j)) - (jindex points (i))))
             ey <- jpure (((jindex points ((jint (j + 1)))) - (jindex points ((jint (i + 1))))))
             cross <- jpure (((ax * ey) - (ay * ex)))
@@ -179,10 +180,10 @@ shadow_impl this points = do
                 when ((Prelude.abs determinant) < 0.000001) $ do
                     throwIO JavaContinue
                 distance <- jpure ((cross / determinant))
-                when ((distance < 0.0) || ((distance * distance) >= (jindex ((jget (this).reach)) (rayIndex)))) $ do
+                when ((distance < ((0 :: Double))) || ((distance * distance) >= (jindex ((jget (this).reach)) (rayIndex)))) $ do
                     throwIO JavaContinue
                 position <- jpure (((((ax * (jindex ((jget (this).dy)) (rayIndex))) - (ay * (jindex ((jget (this).dx)) (rayIndex))))) / determinant))
-                when ((position >= 0.0) && (position <= 1.0)) $ do
+                when ((position >= ((0 :: Double))) && (position <= ((1 :: Double)))) $ do
                     jsetIndex ((jget (this).reach)) (rayIndex) ((distance * distance))
         pure ()
 

@@ -18,7 +18,7 @@
 static_init() ->
     allbinary_java:rput({?MODULE, 'NONE'}, 'GDLightMap':new()),
     erlang:put({?MODULE, 'RAYS'}, 1024),
-    allbinary_java:rput({?MODULE, 'ANGLE'}, allbinary_java:divide((2 * erlang:get(allbinary_java:static_key('Math', 'PI'))), erlang:get(allbinary_java:static_key('GDLightMap', 'RAYS')))),
+    allbinary_java:rput({?MODULE, 'ANGLE'}, allbinary_java:divide((2 * math:pi()), erlang:get(allbinary_java:static_key('GDLightMap', 'RAYS')))),
     ok.
 
 init_fields(This) ->

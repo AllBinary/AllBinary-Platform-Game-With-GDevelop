@@ -103,7 +103,7 @@ allows_super object_ a1 = (allows_impl (javaCast object_ :: Profiles)) a1
 allows_impl :: Profiles -> String -> IO (Bool)
 allows_impl this !profile = do
     javaCatchReturn $ do
-        (pure (jstringSplit profile ",")) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: String) >>= \candidate -> javaIteration (pure ()) $ do
+        (pure (jstringSplit profile ",")) >>= \iterable_ -> jarrayToList iterable_ >>= \elements_ -> forM_ elements_ $ \element_ -> newIORef element_ >>= \candidate -> javaIteration (pure ()) $ do
             value <- jpure ((jstringTrim (jget candidate)))
             when ((((Prelude.null value) || (GDSceneSave.dEFAULT == value))) && (jget (this).standard)) $ do
                 javaReturn (True :: Bool)

@@ -119,9 +119,9 @@ process_j4_super object_ a1 a2 a3 a4 = (process_j4_impl (javaCast object_ :: Des
 
 process_j4_impl :: DestroyOutsideBehavior -> BasicArrayList.BasicArrayList -> Int -> Graphics.Graphics -> Double -> IO (Bool)
 process_j4_impl this gameLayerList !index graphics !border = do
-        hoisted_N66016 <- (DestroyOutsideBehavior.sceneWindowWidth this)
-        hoisted_N66027 <- (DestroyOutsideBehavior.sceneWindowHeight this)
-        (DestroyOutsideBehavior.process_j6 this gameLayerList index graphics (border) (hoisted_N66016) (hoisted_N66027))
+        hoisted_N66037 <- (DestroyOutsideBehavior.sceneWindowWidth this)
+        hoisted_N66051 <- (DestroyOutsideBehavior.sceneWindowHeight this)
+        (DestroyOutsideBehavior.process_j6 this gameLayerList index graphics (border) (hoisted_N66037) (hoisted_N66051))
 
 
 process_j6 :: (JavaObjectClass this_) => this_ -> BasicArrayList.BasicArrayList -> Int -> Graphics.Graphics -> Double -> Int -> Int -> IO (Bool)
@@ -133,18 +133,18 @@ process_j6_super object_ a1 a2 a3 a4 a5 a6 = (process_j6_impl (javaCast object_ 
 process_j6_impl :: DestroyOutsideBehavior -> BasicArrayList.BasicArrayList -> Int -> Graphics.Graphics -> Double -> Int -> Int -> IO (Bool)
 process_j6_impl this gameLayerList !index graphics !border !sceneWidth !sceneHeight = do
     javaCatchReturn $ do
-        hoisted_N66179 <- (BasicArrayList.get gameLayerList index)
-        gameLayer <- jpure ((javaCast hoisted_N66179 :: GDGameLayer.GDGameLayer))
+        hoisted_N66208 <- (BasicArrayList.get gameLayerList index)
+        gameLayer <- jpure ((javaCast hoisted_N66208 :: GDGameLayer.GDGameLayer))
         gdObject <- jpure ((jget (gameLayer).gdObject))
         when (gdObject == javaNull) $ do
             javaReturn (False :: Bool)
-        readIORef (gdObject).xP >>= \javaGuardValue_ -> when (javaGuardValue_ > ((sceneWidth + (jio (GDObject.width_Method gdObject graphics))) + border)) $ do
+        when (((Prelude.fromIntegral (jget (gdObject).xP))) > (((Prelude.fromIntegral (jint (sceneWidth + (jio (GDObject.width_Method gdObject graphics)))))) + border)) $ do
             javaReturn (True :: Bool)
-        readIORef (gdObject).yP >>= \javaGuardValue_ -> when (javaGuardValue_ > ((sceneHeight + (jio (GDObject.height_Method gdObject graphics))) + border)) $ do
+        when (((Prelude.fromIntegral (jget (gdObject).yP))) > (((Prelude.fromIntegral (jint (sceneHeight + (jio (GDObject.height_Method gdObject graphics)))))) + border)) $ do
             javaReturn (True :: Bool)
-        when (((jget (gdObject).yP) + (jio (GDObject.height_Method gdObject graphics))) < (Prelude.negate border)) $ do
+        when (((Prelude.fromIntegral (jint ((jget (gdObject).yP) + (jio (GDObject.height_Method gdObject graphics)))))) < (Prelude.negate border)) $ do
             javaReturn (True :: Bool)
-        when (((jget (gdObject).xP) + (jio (GDObject.width_Method gdObject graphics))) < (Prelude.negate border)) $ do
+        when (((Prelude.fromIntegral (jint ((jget (gdObject).xP) + (jio (GDObject.width_Method gdObject graphics)))))) < (Prelude.negate border)) $ do
             javaReturn (True :: Bool)
         jpure (False)
 

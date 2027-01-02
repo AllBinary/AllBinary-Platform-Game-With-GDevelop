@@ -120,7 +120,7 @@ GDUtil::GDUtil(JavaBlank javaBlank) {
         }
 
         auto GDUtil::instance_owner() -> JavaVar<GDUtil*>& { static JavaOnce<JavaVar<GDUtil*>> value; return value.get([](JavaVar<GDUtil*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDUtil>().get())); }); }
-/*final*/JavaFin<GDUtil*> GDUtil::instance = std::move(GDUtil::instance_owner());
+/*final*/JavaFin<GDUtil*> GDUtil::instance = nullptr;
 
     auto GDUtil::getInstance() -> GDUtil* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 

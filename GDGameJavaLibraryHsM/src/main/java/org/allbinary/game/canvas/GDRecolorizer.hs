@@ -125,8 +125,8 @@ apply pixels rules = do
             Control.Monad.void (Hsl.set pixel color)
             Control.Exception.handle (\JavaBreak -> pure ()) $ forM_ [(jint ((jlength rules) - 1)), (jint ((jlength rules) - 1)) + (-1) .. 0] $ \j -> javaIteration (pure ()) $ do
                 (Rule.matches ((jindex rules (j))) pixel) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
-                    hoisted_N69683 <- (Rule.rgb ((jindex rules (j))) pixel)
-                    jsetIndex pixels (i) ((((color Data.Bits..&. (0xff000000 - 0x100000000))) Data.Bits..|. hoisted_N69683))
+                    hoisted_N70274 <- (Rule.rgb ((jindex rules (j))) pixel)
+                    jsetIndex pixels (i) ((((color Data.Bits..&. (0xff000000 - 0x100000000))) Data.Bits..|. hoisted_N70274))
                     throwIO JavaBreak
         pure ()
 
@@ -139,10 +139,9 @@ frame_super object_ a1 a2 = (frame_impl (javaCast object_ :: GDRecolorizer)) a1 
 
 frame_impl :: GDRecolorizer -> Int -> Int -> IO (GDWorldImage.GDWorldImage)
 frame_impl this !animation !frame = do
-        hoisted_N70069 <- jpure ((jget (this).sources))
-        frames <- jpure ((jindex hoisted_N70069 ((jmax (0) (jmin (animation) (jint ((jlength (jget (this).sources)) - 1)))))))
-        hoisted_N70123 <- (Math.floorMod frame (jlength frames))
-        source <- jpure ((jindex frames (hoisted_N70123)))
+        hoisted_N70698 <- jpure ((jget (this).sources))
+        frames <- jpure ((jindex hoisted_N70698 ((jmax (0) (jmin (animation) (jint ((jlength (jget (this).sources)) - 1)))))))
+        source <- jpure ((jindex frames ((jfloorMod frame (jlength frames)))))
         (HashMap.containsKey ((jget (this).rendered)) source) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
             image <- (GDWorldImage.getSource source)
             width <- (Image.getWidth image)
@@ -153,7 +152,8 @@ frame_impl this !animation !frame = do
             mapped <- (GDWorldImage.new_1 image)
             Control.Monad.void (GDWorldImage.setFrame mapped pixels)
             Control.Monad.void (HashMap.put ((jget (this).rendered)) source mapped)
-        (HashMap.get ((jget (this).rendered)) source)
+        hoisted_N71398 <- (HashMap.get ((jget (this).rendered)) source)
+        jpure ((javaCast hoisted_N71398 :: GDWorldImage.GDWorldImage))
 
 -- Java nested class Hsl: move it to its own module Hsl
 -- Java nested class Rule: move it to its own module Rule

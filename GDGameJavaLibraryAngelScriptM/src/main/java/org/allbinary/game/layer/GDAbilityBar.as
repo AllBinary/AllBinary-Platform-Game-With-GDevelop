@@ -55,8 +55,8 @@ class GDAbilityBar : JObjectBase
         this.stepX_GDAbilityBar = (vertical ? 0 : size + spacing);
         this.stepY_GDAbilityBar = (vertical ? size + spacing : 0);
         this.useKeys_GDAbilityBar = keys;
-        { Iterator@ jeach0 = String::split(names, ",").iterator(); while (jeach0.hasNext()) {
-            string icon = jstringOf(jeach0.next());
+        { auto@ jeach0 = String::split(names, ","); for (uint jindex0 = 0; jindex0 < jeach0.length(); jindex0++) {
+            string icon = jeach0[jindex0];
             this.icons_GDAbilityBar.add(jbox(icon));
         } }
         Image@ image = GDWorldImage::load(atlas);

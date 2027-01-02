@@ -234,7 +234,7 @@ GDGameLayer__initFields :: proc(this: i64) -> i64 {
     GDGameLayer__uset_characterSelector(this, GDCharacterSelector__sget_EMPTY());
     jr_tpop(jfm);
     if jexc != 0 { return 0; }
-    GDGameLayer__uset_questPanel(this, jgetf_EMPTY(GDQuestUI__sget_Panel()));
+    GDGameLayer__uset_questPanel(this, Panel__sget_EMPTY());
     jr_tpop(jfm);
     GDGameLayer__uset_gameOverDialog(this, GDGameOverDialog__sget_EMPTY());
     jr_tpop(jfm);
@@ -2009,7 +2009,7 @@ GDGameLayer__m_paintContents_4 :: proc(this: i64, p_graphics: i64, p_originX: i6
                     if jexc != 0 { break jtry_13; }
                     { jret_13 = 0; jgo_13 = 1; break jfin_13; }
                 }
-                if jr_tv(jt(jb(GDGameLayer__uget_questPanel(this) != jgetf_EMPTY(GDQuestUI__sget_Panel()))), jfm) {
+                if jr_tv(jt(jb(GDGameLayer__uget_questPanel(this) != Panel__sget_EMPTY())), jfm) {
                     jm_paint_3(GDGameLayer__uget_questPanel(this), l_graphics, l_x, l_y);
                     jr_tpop(jfm);
                     if jexc != 0 { break jtry_13; }

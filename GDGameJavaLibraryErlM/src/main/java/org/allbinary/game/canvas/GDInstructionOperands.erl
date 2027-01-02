@@ -648,12 +648,12 @@ variableText(This, Owner, Path) when (is_list(Path) orelse Path =:= undefined) -
                 case (fun(Target_N80265) -> (erlang:get({Target_N80265, '$class'})):isArray(Target_N80265) end)(erlang:get({Array, '$class'})) of
                     true ->
                     Index = allbinary_java:d2i((erlang:get({This, '$class'})):number(This, string:slice(Path, (((Open + 1) + 16#80000000) band 16#FFFFFFFF - 16#80000000), ((((string:length(Path) - 1) + 16#80000000) band 16#FFFFFFFF - 16#80000000)) - ((((Open + 1) + 16#80000000) band 16#FFFFFFFF - 16#80000000))))),
-                    case ((Index < 0) orelse (Index >= 'Array':getLength(Array))) of
+                    case ((Index < 0) orelse (Index >= 'JavaArray':getLength(Array))) of
                         true ->
                         throw({'$return', ""});
                         false -> ok
                     end,
-                    throw({'$return', 'GDInstructionOperands':stringValue('Array':get(Array, Index))});
+                    throw({'$return', 'GDInstructionOperands':stringValue('JavaArray':get(Array, Index))});
                     false -> ok
                 end;
                 false -> ok
@@ -1824,13 +1824,13 @@ number(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
                     end,
                     Sought = (erlang:get({This, '$class'})):number(This, string:slice(Arg, (((erlang:get({local, ?MODULE, 'N102217', splitAt}) + 1) + 16#80000000) band 16#FFFFFFFF - 16#80000000))),
                     lists:foreach(fun(At) ->
-                        allbinary_java:took({local, ?MODULE, 'N102217', item}, 'Array':get(Items, At)),
+                        allbinary_java:took({local, ?MODULE, 'N102217', item}, 'JavaArray':get(Items, At)),
                         case (allbinary_java:instance_of(erlang:get({local, ?MODULE, 'N102217', item}), 'Number') andalso ((fun(Target_N118963) -> (erlang:get({Target_N118963, '$class'})):doubleValue(Target_N118963) end)((allbinary_java:handout({local, ?MODULE, 'N102217', item}))) == Sought)) of
                             true ->
                             throw({'$return', float(At)});
                             false -> ok
                         end
-                    end, allbinary_java:seq(0, 'Array':getLength(Items) - 1)),
+                    end, allbinary_java:seq(0, 'JavaArray':getLength(Items) - 1)),
                     throw({'$return', float((-1))}); false ->
                 case lists:member(Switch_N103511, ["Inventory::Count", "Inventories::ItemCount", "Inventories::this.gdUtil.ItemCount", "Inventories::ItemCapacity", "Inventories::this.gdUtil.ItemCapacity"]) of true ->
                     erlang:put({local, ?MODULE, 'N102217', separator}, 'GDInstructionOperands':operator(Arg, ",")),
@@ -2351,12 +2351,12 @@ number(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
                     end,
                     Array = (fun(Target_N132089) -> (erlang:get({Target_N132089, '$class'})):get(Target_N132089, Owner, FieldName) end)(erlang:get({This, variables})),
                     erlang:put({local, ?MODULE, 'N102217', index}, allbinary_java:d2i((erlang:get({This, '$class'})):number(This, string:slice(Path, (((Bracket + 1) + 16#80000000) band 16#FFFFFFFF - 16#80000000), ((((string:length(Path) - 1) + 16#80000000) band 16#FFFFFFFF - 16#80000000)) - ((((Bracket + 1) + 16#80000000) band 16#FFFFFFFF - 16#80000000)))))),
-                    case (((not (fun(Target_N132271) -> (erlang:get({Target_N132271, '$class'})):isArray(Target_N132271) end)(erlang:get({Array, '$class'}))) orelse (erlang:get({local, ?MODULE, 'N102217', index}) < 0)) orelse (erlang:get({local, ?MODULE, 'N102217', index}) >= 'Array':getLength(Array))) of
+                    case (((not (fun(Target_N132271) -> (erlang:get({Target_N132271, '$class'})):isArray(Target_N132271) end)(erlang:get({Array, '$class'}))) orelse (erlang:get({local, ?MODULE, 'N102217', index}) < 0)) orelse (erlang:get({local, ?MODULE, 'N102217', index}) >= 'JavaArray':getLength(Array))) of
                         true ->
                         throw({'$return', 0.0});
                         false -> ok
                     end,
-                    throw({'$return', 'Double':parseDouble((fun(Target_N132391) -> (erlang:get({Target_N132391, '$class'})):toString(Target_N132391) end)('Array':get(Array, erlang:get({local, ?MODULE, 'N102217', index}))))});
+                    throw({'$return', 'Double':parseDouble((fun(Target_N132391) -> (erlang:get({Target_N132391, '$class'})):toString(Target_N132391) end)('JavaArray':get(Array, erlang:get({local, ?MODULE, 'N102217', index}))))});
                     false -> ok
                 end,
                 throw({'$return', (erlang:get({This, '$class'})):numericVariable(This, Owner, Path)});
@@ -2396,12 +2396,12 @@ number(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
                 false -> ok
             end,
             erlang:put({local, ?MODULE, 'N102217', index}, allbinary_java:d2i((erlang:get({This, '$class'})):number(This, string:slice(Expression, (((BracketStart + 1) + 16#80000000) band 16#FFFFFFFF - 16#80000000), ((((string:length(Expression) - 1) + 16#80000000) band 16#FFFFFFFF - 16#80000000)) - ((((BracketStart + 1) + 16#80000000) band 16#FFFFFFFF - 16#80000000)))))),
-            case (((not (fun(Target_N133774) -> (erlang:get({Target_N133774, '$class'})):isArray(Target_N133774) end)(erlang:get({Values, '$class'}))) orelse (erlang:get({local, ?MODULE, 'N102217', index}) < 0)) orelse (erlang:get({local, ?MODULE, 'N102217', index}) >= 'Array':getLength(Values))) of
+            case (((not (fun(Target_N133774) -> (erlang:get({Target_N133774, '$class'})):isArray(Target_N133774) end)(erlang:get({Values, '$class'}))) orelse (erlang:get({local, ?MODULE, 'N102217', index}) < 0)) orelse (erlang:get({local, ?MODULE, 'N102217', index}) >= 'JavaArray':getLength(Values))) of
                 true ->
                 throw({'$return', 0.0});
                 false -> ok
             end,
-            Entry = 'Array':get(Values, erlang:get({local, ?MODULE, 'N102217', index})),
+            Entry = 'JavaArray':get(Values, erlang:get({local, ?MODULE, 'N102217', index})),
             case (Entry =:= undefined) of
                 true ->
                 throw({'$return', 0.0});

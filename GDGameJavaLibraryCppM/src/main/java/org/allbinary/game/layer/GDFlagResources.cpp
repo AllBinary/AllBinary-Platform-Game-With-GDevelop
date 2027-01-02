@@ -59,7 +59,7 @@ GDFlagResources::GDFlagResources(JavaBlank javaBlank) : FlagGameResources(javaBl
             (void) javaBlank;
         }
 
-        decltype(GDFlagResources::instance) GDFlagResources::instance = (JavaTemps(), javaHere(JavaTemps().keep(NullUtil::getInstance()))->NULL_OBJECT);
+        decltype(GDFlagResources::instance) GDFlagResources::instance __attribute__((init_priority(1000))) = (JavaTemps(), javaHere(JavaTemps().keep(NullUtil::getInstance()))->NULL_OBJECT);
 
     auto GDFlagResources::getInstance() -> FlagGameResources* { static JavaVar<GDFlagResources*> value = (JavaTemps(), javaFresh(JavaNew<GDFlagResources>().get())); return value; }
 

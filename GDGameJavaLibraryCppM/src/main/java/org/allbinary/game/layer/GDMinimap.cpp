@@ -83,7 +83,7 @@ GDMinimap::GDMinimap(JavaBlank javaBlank) {
         }
 
         auto GDMinimap::NONE_owner() -> JavaVar<GDMinimap*>& { static JavaOnce<JavaVar<GDMinimap*>> value; return value.get([](JavaVar<GDMinimap*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDMinimap>().get())); }); }
-/*final*/JavaFin<GDMinimap*> GDMinimap::NONE = std::move(GDMinimap::NONE_owner());
+decltype(GDMinimap::NONE) GDMinimap::NONE = std::move(GDMinimap::NONE_owner());
 
     auto GDMinimap::begin(GDGameLayer* map, bool follow, bool round, bool rotate, double padding, double range, double speed, double left, double top, double areaWidth, double areaHeight, int32_t shiftX, int32_t shiftY, int64_t elapsed) -> void{
 this->used= 0;

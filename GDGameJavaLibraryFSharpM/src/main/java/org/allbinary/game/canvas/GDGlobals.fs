@@ -84,7 +84,7 @@ type GDGlobals =
         let mutable jflow = 0
         let mutable jret : GDNode = Unchecked.defaultof<GDNode>
         if this.extensionNodes.containsKey(name) then
-            jret <- this.extensionNodes.get(name)
+            jret <- (box (this.extensionNodes.get(name)) :?> GDNode)
             jflow <- 1
         if jflow = 0 then
             jret <- (box (JClass.getField(JR.getClass(registry), name).get(registry)) :?> GDNode)
@@ -94,9 +94,9 @@ type GDGlobals =
     abstract positionSound : index: int * x: float * y: float * z: float -> unit
     default this.positionSound(index: int, x: float, y: float, z: float) : unit =
         let mutable jflow = 0
-        let mutable sound : Channel = (box (this.soundChannels.get(index)) :?> Channel)
+        let mutable sound : GDGlobals_Channel = (box (this.soundChannels.get(Integer.valueOf(index))) :?> GDGlobals_Channel)
         if (JR.same(sound, null)) then
-            ignore (this.pendingSoundPositions.put(index, ([| x; y; z |] : float[])))
+            ignore (this.pendingSoundPositions.put(Integer.valueOf(index), ([| x; y; z |] : float[])))
             jflow <- 1
         if jflow = 0 then
             sound.spatial <- true
@@ -118,7 +118,7 @@ type GDGlobals =
             let jarr1 = JR.toArray(this.soundChannels.values())
             let mutable ji1 = 0
             while ji1 < jarr1.Length do
-                let mutable sound : Channel = (box (jarr1.[ji1]) :?> Channel)
+                let mutable sound : GDGlobals_Channel = (box (jarr1.[ji1]) :?> GDGlobals_Channel)
                 ji1 <- ji1 + 1
                 if sound.spatial then
                     sound.setVolume(sound.volume)
@@ -130,13 +130,13 @@ type GDGlobals =
     abstract setPlaybackVolume : player: PlayerComposite * requested: int -> unit
     default this.setPlaybackVolume(player: PlayerComposite, requested: int) : unit =
         let mutable share : int = (if this.songVolumes.containsKey(player) then this.songShare else this.soundShare)
-        let mutable level : int = int (JMath.round(((((float (float (requested)) * this.masterVolume_jfield) / float (100.0)) * float (float (share))) / float (100.0))))
+        let mutable level : int = int (JMath.round((((((float (requested)) * this.masterVolume_jfield) / (100.0)) * (float (share))) / (100.0))))
         player.setVolume(level, level)
         ()
     
     abstract setSongVolume : player: PlayerComposite * requested: int -> unit
     default this.setSongVolume(player: PlayerComposite, requested: int) : unit =
-        ignore (this.songVolumes.put(player, requested))
+        ignore (this.songVolumes.put(player, Integer.valueOf(requested)))
         this.setPlaybackVolume(player, requested)
         ()
     
@@ -157,17 +157,17 @@ type GDGlobals =
             while ji2 < jarr2.Length do
                 let mutable player : PlayerComposite = (box (jarr2.[ji2]) :?> PlayerComposite)
                 ji2 <- ji2 + 1
-                this.setPlaybackVolume(player, this.songVolumes.get(player))
+                this.setPlaybackVolume(player, ((box (this.songVolumes.get(player)) :?> Integer)).intValue())
             let jarr3 = JR.toArray(this.soundChannels.values())
             let mutable ji3 = 0
             while ji3 < jarr3.Length do
-                let mutable channel : Channel = (box (jarr3.[ji3]) :?> Channel)
+                let mutable channel : GDGlobals_Channel = (box (jarr3.[ji3]) :?> GDGlobals_Channel)
                 ji3 <- ji3 + 1
                 channel.setVolume(channel.volume)
             let jarr4 = JR.toArray(this.musicChannels.values())
             let mutable ji4 = 0
             while ji4 < jarr4.Length do
-                let mutable channel : Channel = (box (jarr4.[ji4]) :?> Channel)
+                let mutable channel : GDGlobals_Channel = (box (jarr4.[ji4]) :?> GDGlobals_Channel)
                 ji4 <- ji4 + 1
                 channel.setVolume(channel.volume)
     
@@ -177,13 +177,13 @@ type GDGlobals =
         let jarr5 = JR.toArray(this.soundChannels.values())
         let mutable ji5 = 0
         while ji5 < jarr5.Length do
-            let mutable channel : Channel = (box (jarr5.[ji5]) :?> Channel)
+            let mutable channel : GDGlobals_Channel = (box (jarr5.[ji5]) :?> GDGlobals_Channel)
             ji5 <- ji5 + 1
             channel.setVolume(channel.volume)
         let jarr6 = JR.toArray(this.musicChannels.values())
         let mutable ji6 = 0
         while ji6 < jarr6.Length do
-            let mutable channel : Channel = (box (jarr6.[ji6]) :?> Channel)
+            let mutable channel : GDGlobals_Channel = (box (jarr6.[ji6]) :?> GDGlobals_Channel)
             ji6 <- ji6 + 1
             channel.setVolume(channel.volume)
     
@@ -198,7 +198,7 @@ type GDGlobals =
             raise ((new JIllegalArgumentException("Expected a packaged WAV resource")))
         if not (this.extensionSounds.containsKey(name)) then
             ignore (this.extensionSounds.put(name, (new GDExtensionSound(name))))
-        let mutable player : PlayerComposite = this.prepareAudio(this.extensionSounds.get(name))
+        let mutable player : PlayerComposite = this.prepareAudio((box (this.extensionSounds.get(name)) :?> Sound))
         this.setPlaybackVolume(player, volume)
         player.start()
         ()
@@ -243,7 +243,7 @@ type GDGlobals =
         while ji10 < jarr10.Length do
             let mutable index : Integer = (box (jarr10.[ji10]) :?> Integer)
             ji10 <- ji10 + 1
-            if (JR.same(channels.get(index).player, player)) then
+            if (JR.same(((box (channels.get(index)) :?> GDGlobals_Channel)).player, player)) then
                 ignore (matching.add(index))
         let jarr11 = JR.toArray(matching)
         let mutable ji11 = 0
@@ -271,24 +271,24 @@ type GDGlobals =
     
     abstract musicPaused : index: int -> bool
     default this.musicPaused(index: int) : bool =
-        let mutable music : Channel = (box (this.musicChannels.get(index)) :?> Channel)
+        let mutable music : GDGlobals_Channel = (box (this.musicChannels.get(Integer.valueOf(index))) :?> GDGlobals_Channel)
         (not (JR.same(music, null))) && music.paused
     
     abstract musicPlaying : index: int -> bool
     default this.musicPlaying(index: int) : bool =
-        let mutable music : Channel = (box (this.musicChannels.get(index)) :?> Channel)
+        let mutable music : GDGlobals_Channel = (box (this.musicChannels.get(Integer.valueOf(index))) :?> GDGlobals_Channel)
         ((not (JR.same(music, null))) && (not (music.paused))) && (music.player.getState() = Player.STARTED)
     
     abstract soundPaused : index: int -> bool
     default this.soundPaused(index: int) : bool =
-        let mutable channel : Channel = (box (this.soundChannels.get(index)) :?> Channel)
+        let mutable channel : GDGlobals_Channel = (box (this.soundChannels.get(Integer.valueOf(index))) :?> GDGlobals_Channel)
         (not (JR.same(channel, null))) && channel.paused
     
     abstract soundStopped : index: int -> bool
     default this.soundStopped(index: int) : bool =
         let mutable jflow = 0
         let mutable jret : bool = Unchecked.defaultof<bool>
-        let mutable channel : Channel = (box (this.soundChannels.get(index)) :?> Channel)
+        let mutable channel : GDGlobals_Channel = (box (this.soundChannels.get(Integer.valueOf(index))) :?> GDGlobals_Channel)
         if (JR.same(channel, null)) then
             jret <- true
             jflow <- 1
@@ -318,25 +318,25 @@ type GDGlobals =
         if jflow = 0 then
             if index < 0 then
                 raise ((new JIllegalArgumentException((JR.nn("Negative channel ") + JR.str(index)))))
-            if not (this.extraChannels.containsKey(index)) then
-                ignore (this.extraChannels.put(index, (new BasicArrayListD())))
-            jret <- this.extraChannels.get(index)
+            if not (this.extraChannels.containsKey(Integer.valueOf(index))) then
+                ignore (this.extraChannels.put(Integer.valueOf(index), (new BasicArrayListD())))
+            jret <- (box (this.extraChannels.get(Integer.valueOf(index))) :?> BasicArrayList)
             jflow <- 1
         jret
     
     abstract stopSoundChannel : index: int -> unit
     default this.stopSoundChannel(index: int) : unit =
-        let mutable channel : Channel = (box (this.soundChannels.remove(index)) :?> Channel)
+        let mutable channel : GDGlobals_Channel = (box (this.soundChannels.remove(Integer.valueOf(index))) :?> GDGlobals_Channel)
         if not (JR.same(channel, null)) then
             channel.player.stop()
     
     abstract stopMusicChannel : index: int -> unit
     default this.stopMusicChannel(index: int) : unit =
-        let mutable channel : Channel = (box (this.musicChannels.remove(index)) :?> Channel)
+        let mutable channel : GDGlobals_Channel = (box (this.musicChannels.remove(Integer.valueOf(index))) :?> GDGlobals_Channel)
         if not (JR.same(channel, null)) then
             channel.player.stop()
     
-    static member pitch(channel: Channel) : float =
+    static member pitch(channel: GDGlobals_Channel) : float =
         let mutable jflow = 0
         let mutable jret : float = Unchecked.defaultof<float>
         if (JR.same(channel, null)) then
@@ -345,7 +345,7 @@ type GDGlobals =
         if jflow = 0 then
             let mutable control : Control = channel.player.getControl("RateControl")
             if (box (control) :? RateControl) then
-                jret <- float (float (((box (control) :?> RateControl)).getRate())) / 100000.0
+                jret <- (float (((box (control) :?> RateControl)).getRate())) / 100000.0
                 jflow <- 1
             if jflow = 0 then
                 jret <- 1.0
@@ -355,24 +355,24 @@ type GDGlobals =
     static member applyPitch(player: PlayerComposite, pitch: float) : unit =
         let mutable control : Control = player.getControl("RateControl")
         if (box (control) :? RateControl) then
-            ignore (((box (control) :?> RateControl)).setRate(int (JMath.round((JMath.max(0.5, JMath.min(4.0, pitch)) * float (100000.0))))))
+            ignore (((box (control) :?> RateControl)).setRate(int (JMath.round((JMath.max(0.5, JMath.min(4.0, pitch)) * (100000.0))))))
     
     abstract trackSound : index: int * player: PlayerComposite * volume: int -> unit
     default this.trackSound(index: int, player: PlayerComposite, volume: int) : unit =
-        ignore (this.soundChannels.put(index, (new Channel(this, player, volume))))
-        let mutable pending : float[] = this.pendingSoundPositions.remove(index)
+        ignore (this.soundChannels.put(Integer.valueOf(index), (new GDGlobals_Channel(this, player, volume))))
+        let mutable pending : float[] = (box (this.pendingSoundPositions.remove(Integer.valueOf(index))) :?> float[])
         if not (JR.same(pending, null)) then
             this.positionSound(index, pending.[0], pending.[1], pending.[2])
     
     abstract trackMusic : index: int * player: PlayerComposite * volume: int -> unit
     default this.trackMusic(index: int, player: PlayerComposite, volume: int) : unit =
-        ignore (this.songVolumes.put(player, volume))
-        ignore (this.musicChannels.put(index, (new Channel(this, player, volume))))
+        ignore (this.songVolumes.put(player, Integer.valueOf(volume)))
+        ignore (this.musicChannels.put(Integer.valueOf(index), (new GDGlobals_Channel(this, player, volume))))
         ()
 
 
 [<AllowNullLiteral>]
-type Channel =
+type GDGlobals_Channel =
     [<DefaultValue(false)>] val mutable player : PlayerComposite
     [<DefaultValue(false)>] val mutable volume : int
     [<DefaultValue(false)>] val mutable volumeFraction : float
@@ -384,9 +384,9 @@ type Channel =
     [<DefaultValue(false)>] val mutable jouter : GDGlobals
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not Channel.jclinitDone then
-            Channel.jclinitDone <- true
-            Channel.jclinitBody()
+        if not GDGlobals_Channel.jclinitDone then
+            GDGlobals_Channel.jclinitDone <- true
+            GDGlobals_Channel.jclinitBody()
     static member private jclinitBody() : unit =
         ()
     
@@ -397,14 +397,14 @@ type Channel =
             this.jouter.setPlaybackVolume(this.player, volume)
             jflow <- 1
         if jflow = 0 then
-            let mutable dx : float = this.x - float (this.jouter.listenerX)
-            let mutable dy : float = this.y - float (this.jouter.listenerY)
-            let mutable dz : float = this.z - float (this.jouter.listenerZ)
+            let mutable dx : float = this.x - this.jouter.listenerX
+            let mutable dy : float = this.y - this.jouter.listenerY
+            let mutable dz : float = this.z - this.jouter.listenerZ
             let mutable distance : float = JMath.sqrt((((dx * dx) + (dy * dy)) + (dz * dz)))
             let mutable horizontal : float = JMath.hypot(dx, dz)
-            let mutable pan : float = (if horizontal = float (0.0) then float (0) else dx / horizontal)
-            let mutable level : float = float ((volume * this.jouter.masterVolume_jfield) * this.jouter.soundShare) / (float (10000.0) * JMath.max(1.0, distance))
-            let mutable angle : float = ((pan + float (1.0)) * JMath.PI) / float (4.0)
+            let mutable pan : float = (if horizontal = (0.0) then 0.0 else dx / horizontal)
+            let mutable level : float = (((float (volume)) * this.jouter.masterVolume_jfield) * (float (this.jouter.soundShare))) / ((10000.0) * JMath.max(1.0, distance))
+            let mutable angle : float = ((pan + (1.0)) * JMath.PI) / (4.0)
             this.player.setVolume(int (JMath.round((level * JMath.cos(angle)))), int (JMath.round((level * JMath.sin(angle)))))
         ()
     

@@ -316,7 +316,7 @@ public: void javaConstruct(int32_t width, int32_t height, std::string name, std:
 
     public: double boxOriginY = {};
 
-    public: JavaArray<JavaArray<double>> collisionParts();
+    public: virtual JavaArray<JavaArray<double>> collisionParts();
 
     public: virtual bool intersectsCenteredParts(GDObject* box);
 

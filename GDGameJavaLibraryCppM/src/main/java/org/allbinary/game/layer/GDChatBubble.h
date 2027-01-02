@@ -63,7 +63,7 @@ class GDChatBubble
              {
 
     private: static JavaVar<GDChatBubble*>& NONE_owner();
-    public: static /*final*/JavaFin<GDChatBubble*> NONE;
+    public: static JavaOwned<JavaVar<GDChatBubble*>, &NONE_owner> NONE;
 
     public: using JavaTwoStep = void;
     public: explicit GDChatBubble(JavaBlank javaBlank);

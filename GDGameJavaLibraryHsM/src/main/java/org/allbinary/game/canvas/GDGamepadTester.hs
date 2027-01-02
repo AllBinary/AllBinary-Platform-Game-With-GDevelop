@@ -23,9 +23,10 @@ import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
 import qualified JavaForEach
 import qualified GDInstructionState -- same package or java.lang
-import qualified Control -- same package or java.lang
+import qualified GDGamepadTesterControl -- same package or java.lang
 import qualified GDObject -- same package or java.lang
 import qualified Image -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified ArrayList -- java.util.ArrayList
 import qualified Font -- javax.microedition.lcdui.Font
 import qualified Graphics -- javax.microedition.lcdui.Graphics
@@ -142,8 +143,8 @@ init_7 this state player specs width height sceneWidth sceneHeight = do
         jset (this).sceneHeight (sceneHeight)
         jpure (specs) >>= \iterable_ -> jarrayToList iterable_ >>= \elements_ -> forM_ elements_ $ \element_ -> newIORef element_ >>= \spec -> javaIteration (pure ()) $ do
             when (((jlength (jget spec)) == 5) && (Prelude.not (Prelude.null (jindex ((jget spec)) (2))))) $ do
-                hoisted_N67257 <- (Control.new_2 state (jget spec))
-                Control.Monad.void (ArrayList.add ((jget (this).controls)) (hoisted_N67257))
+                hoisted_N67472 <- (GDGamepadTesterControl.new_2 state (jget spec))
+                Control.Monad.void (ArrayList.add ((jget (this).controls)) (hoisted_N67472))
         pure ()
 
 
@@ -186,17 +187,17 @@ offset_super object_ a1 a2 = (offset_impl (javaCast object_ :: GDGamepadTester))
 
 offset_impl :: GDGamepadTester -> Bool -> Bool -> IO (Int)
 offset_impl this !right !vertical = do
-        hoisted_N67891 <- (GDInstructionState.axisValue ((jget (this).state)) (jget (this).player) (if right then "Right" else "Left") (if vertical then "Vertical" else "Horizontal"))
-        jpure ((jroundf ((Prelude.fromIntegral GDGamepadTester.tRAVEL) * hoisted_N67891)))
+        hoisted_N68194 <- (GDInstructionState.axisValue ((jget (this).state)) (jget (this).player) (if right then "Right" else "Left") (if vertical then "Vertical" else "Horizontal"))
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jroundf (((Prelude.fromIntegral GDGamepadTester.tRAVEL)) * hoisted_N68194))) :: Int32) :: Int))
 
 
-draw :: (JavaObjectClass this_) => this_ -> Graphics.Graphics -> Control.Control -> Int -> Int -> Double -> Int -> String -> IO (())
+draw :: (JavaObjectClass this_) => this_ -> Graphics.Graphics -> GDGamepadTesterControl.GDGamepadTesterControl -> Int -> Int -> Double -> Int -> String -> IO (())
 draw object_ a1 a2 a3 a4 a5 a6 a7 = jmethod object_ "draw" (\() -> (draw_impl (javaCast object_ :: GDGamepadTester))) () a1 a2 a3 a4 a5 a6 a7
 
-draw_super :: (JavaObjectClass this_) => this_ -> Graphics.Graphics -> Control.Control -> Int -> Int -> Double -> Int -> String -> IO (())
+draw_super :: (JavaObjectClass this_) => this_ -> Graphics.Graphics -> GDGamepadTesterControl.GDGamepadTesterControl -> Int -> Int -> Double -> Int -> String -> IO (())
 draw_super object_ a1 a2 a3 a4 a5 a6 a7 = (draw_impl (javaCast object_ :: GDGamepadTester)) a1 a2 a3 a4 a5 a6 a7
 
-draw_impl :: GDGamepadTester -> Graphics.Graphics -> Control.Control -> Int -> Int -> Double -> Int -> String -> IO (())
+draw_impl :: GDGamepadTester -> Graphics.Graphics -> GDGamepadTesterControl.GDGamepadTesterControl -> Int -> Int -> Double -> Int -> String -> IO (())
 draw_impl this graphics control !left !top !scale !alpha !direction = do
     javaCatchReturn $ do
         when (("Dpad" == (jget (control).name)) && (Prelude.not (direction == (jget (control).frame)))) $ do
@@ -210,10 +211,10 @@ draw_impl this graphics control !left !top !scale !alpha !direction = do
             right <- jpure (("RightStick" == (jget (control).name)))
             jset w (GDGamepadTester.mARKER)
             jset h (GDGamepadTester.mARKER)
-            hoisted_N68739 <- (GDGamepadTester.offset this right False)
-            jset x ((jint ((jget x) + (jint ((jidiv ((jint (GDGamepadTester.cELL - (jget w)))) 2) + hoisted_N68739)))))
-            hoisted_N68829 <- (GDGamepadTester.offset this right True)
-            jset y ((jint ((jget y) + (jint ((jidiv ((jint (GDGamepadTester.cELL - (jget h)))) 2) + hoisted_N68829)))))
+            hoisted_N69154 <- (GDGamepadTester.offset this right False)
+            jset x ((jint ((jget x) + (jint ((jidiv ((jint (GDGamepadTester.cELL - (jget w)))) 2) + hoisted_N69154)))))
+            hoisted_N69258 <- (GDGamepadTester.offset this right True)
+            jset y ((jint ((jget y) + (jint ((jidiv ((jint (GDGamepadTester.cELL - (jget h)))) 2) + hoisted_N69258)))))
         else when ("Bar" == (jget (control).frame)) $ do
             when (Prelude.not down) $ do
                 javaReturn (())
@@ -221,16 +222,16 @@ draw_impl this graphics control !left !top !scale !alpha !direction = do
             jset y ((jint ((jget y) + 90)))
             jset w (72)
             jset h (6)
-        screenX <- jpure ((jint (left + (Prelude.fromInteger (jnumericInteger (jroundd ((Prelude.fromIntegral (jget x)) * scale)))))))
-        screenY <- jpure ((jint (top + (Prelude.fromInteger (jnumericInteger (jroundd ((Prelude.fromIntegral (jget y)) * scale)))))))
-        screenW <- jpure ((Prelude.fromInteger (jnumericInteger (jroundd ((Prelude.fromIntegral (jget w)) * scale)))))
-        screenH <- jpure ((Prelude.fromInteger (jnumericInteger (jroundd ((Prelude.fromIntegral (jget h)) * scale)))))
+        screenX <- jpure ((jint (left + (jint (Prelude.fromIntegral (jroundd (((Prelude.fromIntegral (jget x))) * scale)))))))
+        screenY <- jpure ((jint (top + (jint (Prelude.fromIntegral (jroundd (((Prelude.fromIntegral (jget y))) * scale)))))))
+        screenW <- jpure ((jint (Prelude.fromIntegral (jroundd (((Prelude.fromIntegral (jget w))) * scale)))))
+        screenH <- jpure ((jint (Prelude.fromIntegral (jroundd (((Prelude.fromIntegral (jget h))) * scale)))))
         when (down && (Prelude.not ("Bar" == (jget (control).frame)))) $ do
-            Control.Monad.void (Graphics.setColor graphics (0xfff7bd53 - 0x100000000))
+            Control.Monad.void (Graphics.setColor_j1 graphics (0xfff7bd53 - 0x100000000))
             Control.Monad.void (Graphics.fillRect graphics screenX screenY screenW screenH)
         if (((alpha == 255) && (screenW == (jio (Image.getWidth ((jio (GDWorldImage.getSource ((jget (control).image))))))))) && (screenH == (jio (Image.getHeight ((jio (GDWorldImage.getSource ((jget (control).image))))))))) then do
-            hoisted_N69606 <- (GDWorldImage.getSource ((jget (control).image)))
-            Control.Monad.void (Graphics.drawImage graphics (hoisted_N69606) screenX screenY (Graphics.lEFT Data.Bits..|. Graphics.tOP))
+            hoisted_N70152 <- (GDWorldImage.getSource ((jget (control).image)))
+            Control.Monad.void (Graphics.drawImage graphics (hoisted_N70152) screenX screenY (Graphics.lEFT Data.Bits..|. Graphics.tOP))
         else do
             Control.Monad.void (GDWorldImage.draw_j7 ((jget (control).image)) graphics screenX screenY 0 screenW screenH ((jishl alpha 24) Data.Bits..|. GDGamepadTester.wHITE))
     pure ()
@@ -250,32 +251,32 @@ paint_impl this graphics layer !x !y = do
             javaReturn (())
         availableWidth <- (Graphics.getClipWidth graphics)
         availableHeight <- (Graphics.getClipHeight graphics)
-        hoisted_N70091 <- jpure ((jget (this).sceneWidth))
-        scale <- jpure ((if ((((hoisted_N70091 > 0) && ((jget (this).sceneHeight) > 0)) && (availableWidth > 0)) && (availableHeight > 0)) then (jmin (1.0) (jmin ((Prelude.fromIntegral availableWidth) / (Prelude.fromIntegral (jget (this).sceneWidth))) ((Prelude.fromIntegral availableHeight) / (Prelude.fromIntegral (jget (this).sceneHeight))))) else 1))
-        left <- jpure ((Prelude.fromInteger (jnumericInteger (jroundd ((Prelude.fromIntegral x) * scale)))))
-        top <- jpure ((Prelude.fromInteger (jnumericInteger (jroundd ((Prelude.fromIntegral y) * scale)))))
+        hoisted_N70670 <- jpure ((jget (this).sceneWidth))
+        scale <- jpure ((if ((((hoisted_N70670 > 0) && ((jget (this).sceneHeight) > 0)) && (availableWidth > 0)) && (availableHeight > 0)) then (jmin (1.0) (jmin ((Prelude.fromIntegral availableWidth) / ((Prelude.fromIntegral (jget (this).sceneWidth)))) ((Prelude.fromIntegral availableHeight) / ((Prelude.fromIntegral (jget (this).sceneHeight)))))) else (1 :: Double)))
+        left <- jpure ((jint (Prelude.fromIntegral (jroundd (((Prelude.fromIntegral x)) * scale)))))
+        top <- jpure ((jint (Prelude.fromIntegral (jroundd (((Prelude.fromIntegral y)) * scale)))))
         oldColor <- (Graphics.getColor graphics)
         oldFont <- (Graphics.getFont graphics)
-        flip Control.Exception.finally (do
+        (\cleanup_ action_ -> Control.Exception.finally action_ cleanup_) (do
             Control.Monad.void (Graphics.setFont graphics oldFont)
-            Control.Monad.void (Graphics.setColor graphics oldColor)
+            Control.Monad.void (Graphics.setColor_j1 graphics oldColor)
             ) $ do
             online <- (GDGamepadTester.connected this)
-            Control.Monad.void (Graphics.setColor graphics (if online then (0xff404040 - 0x100000000) else (0xff292929 - 0x100000000)))
-            hoisted_N70764 <- jpure ((jget (this).width))
-            Control.Monad.void (Graphics.fillRect graphics left top (Prelude.fromInteger (jnumericInteger (jroundd ((Prelude.fromIntegral hoisted_N70764) * scale)))) (Prelude.fromInteger (jnumericInteger (jroundd ((Prelude.fromIntegral (jget (this).height)) * scale)))))
+            Control.Monad.void (Graphics.setColor_j1 graphics (if online then (0xff404040 - 0x100000000) else (0xff292929 - 0x100000000)))
+            hoisted_N71455 <- jpure ((jget (this).width))
+            Control.Monad.void (Graphics.fillRect graphics left top (jint (Prelude.fromIntegral (jroundd (((Prelude.fromIntegral hoisted_N71455)) * scale)))) (jint (Prelude.fromIntegral (jroundd (((Prelude.fromIntegral (jget (this).height))) * scale)))))
             direction <- (GDGamepadTester.direction this)
-            jpure ((jget (this).controls)) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: Control.Control) >>= \control -> javaIteration (pure ()) $ do
+            jpure ((jget (this).controls)) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: GDGamepadTesterControl.GDGamepadTesterControl) >>= \control -> javaIteration (pure ()) $ do
                 Control.Monad.void (GDGamepadTester.draw this graphics (jget control) left top (scale) alpha direction)
-            center <- jpure ((jint (left + (Prelude.fromInteger (jnumericInteger (jroundd (65.0 * scale)))))))
-            Control.Monad.void (Graphics.setColor graphics (if online then (0xffe4e4e4 - 0x100000000) else (0xff989898 - 0x100000000)))
-            hoisted_N71171 <- (Font.getFont (Font.fACE_SYSTEM) (Font.sTYLE_BOLD) (jmax (12) (jd2i ((46.0 * scale)))))
-            Control.Monad.void (Graphics.setFont graphics (hoisted_N71171))
-            Control.Monad.void (Graphics.drawString graphics (jconcatStrings [("P"), (javaToString (jget (this).player))]) center (jint (top + (jd2i ((53.0 * scale))))) (Graphics.hCENTER Data.Bits..|. Graphics.tOP))
-            hoisted_N71427 <- (Font.getFont (Font.fACE_SYSTEM) (Font.sTYLE_PLAIN) (jmax (9) (jd2i ((16.0 * scale)))))
-            Control.Monad.void (Graphics.setFont graphics (hoisted_N71427))
-            Control.Monad.void (Graphics.drawString graphics (if online then "Connected" else "Disconnected") center (jint (top + (jd2i ((123.0 * scale))))) (Graphics.hCENTER Data.Bits..|. Graphics.tOP))
+            center <- jpure ((jint (left + (jint (Prelude.fromIntegral (jroundd (((65 :: Double)) * scale)))))))
+            Control.Monad.void (Graphics.setColor_j1 graphics (if online then (0xffe4e4e4 - 0x100000000) else (0xff989898 - 0x100000000)))
+            hoisted_N71927 <- (Font.getFont (Font.fACE_SYSTEM) (Font.sTYLE_BOLD) (jmax (12) (jd2i ((((46 :: Double)) * scale)))))
+            Control.Monad.void (Graphics.setFont graphics (hoisted_N71927))
+            Control.Monad.void (Graphics.drawString graphics (jconcatStrings [("P"), (javaToString (jget (this).player))]) center (jint (top + (jd2i ((((53 :: Double)) * scale))))) (Graphics.hCENTER Data.Bits..|. Graphics.tOP))
+            hoisted_N72231 <- (Font.getFont (Font.fACE_SYSTEM) (Font.sTYLE_PLAIN) (jmax (9) (jd2i ((((16 :: Double)) * scale)))))
+            Control.Monad.void (Graphics.setFont graphics (hoisted_N72231))
+            Control.Monad.void (Graphics.drawString graphics (if online then "Connected" else "Disconnected") center (jint (top + (jd2i ((((123 :: Double)) * scale))))) (Graphics.hCENTER Data.Bits..|. Graphics.tOP))
     pure ()
 
--- Java nested class Control: move it to its own module Control
+-- Java nested class GDGamepadTesterControl: move it to its own module GDGamepadTesterControl
 

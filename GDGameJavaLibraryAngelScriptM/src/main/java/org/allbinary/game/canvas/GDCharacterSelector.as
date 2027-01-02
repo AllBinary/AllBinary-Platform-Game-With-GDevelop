@@ -133,32 +133,38 @@ class GDCharacterSelector : JObjectBase
             return false;
         }
         GDCharacterSelector_Card@ card = cast<GDCharacterSelector_Card>(this.cards_GDCharacterSelector.get(index));
-        switch (operation) {
-        case "SetItemStats": {
+        { string jswitch0 = operation; int jcase0 = -1;
+        switch (int(jswitch0.length())) {
+        case 12: if (jswitch0 == "SetItemStats") { jcase0 = 0; } else if (jswitch0 == "IsItemLocked") { jcase0 = 5; } break;
+        case 8: if (jswitch0 == "LockItem") { jcase0 = 1; } break;
+        case 10: if (jswitch0 == "SelectItem") { jcase0 = 2; } else if (jswitch0 == "ChooseItem") { jcase0 = 4; } break;
+        case 9: if (jswitch0 == "FocusItem") { jcase0 = 3; } break; }
+        switch (jcase0) {
+        case 0: {
                 for (int i = 0; i < int(card.stats.length()); i++) {
                     card.stats[i] = Math::max(0, Math::min(100, int(Math::round(data.n(i + 2)))));
                 }
                 break;
             }
-        case "LockItem":
+        case 1:
                 card.locked = String::equalsIgnoreCase("yes", data.p(2)) || String::equalsIgnoreCase("true", data.p(2));
                 card.price = int(jdoubleToInt(data.n(3)));
                 break;
-        case "SelectItem":
+        case 2:
                 this.selected_GDCharacterSelector = id;
                 this.focused_GDCharacterSelector = index;
                 break;
-        case "FocusItem":
+        case 3:
                 this.focused_GDCharacterSelector = index;
                 break;
-        case "ChooseItem":
+        case 4:
                 this.confirm(card, frame);
                 break;
-        case "IsItemLocked":
+        case 5:
                 return card.locked;
         default:
                 return false;
-        }
+        } }
         return true;
     }
     

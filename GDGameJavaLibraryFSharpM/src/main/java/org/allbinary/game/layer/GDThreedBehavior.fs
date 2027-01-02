@@ -45,11 +45,11 @@ type GDThreedBehavior =
     override this.updateRotation(gameLayer: GDGameLayer, timeDelta: int64) : unit =
         base.updateRotation(gameLayer, timeDelta)
         let mutable gdObject : GDObject = gameLayer.gdObject
-        let mutable newPortion : float32 = ((gdObject.rotationZP * float32 (float32 (timeDelta))) / 1000.0f)
+        let mutable newPortion : float32 = ((gdObject.rotationZP * (float32 (timeDelta))) / 1000.0f)
         this.rotationRemainderZ <- this.rotationRemainderZ + newPortion
         let mutable angleAdjustment : int16 = int16 (JR.d2i(float (this.rotationRemainderZ)))
-        if int (int (angleAdjustment)) <> 0 then
-            gdObject.angleP <- int16 ((int (gdObject.angleP) + int (angleAdjustment)))
+        if (int (angleAdjustment)) <> 0 then
+            gdObject.angleP <- int16 (((int (gdObject.angleP)) + (int (angleAdjustment))))
             this.setRotationZ(gdObject, angleAdjustment)
             this.rotationRemainderZ <- this.rotationRemainderZ - float32 (angleAdjustment)
         else
@@ -58,14 +58,14 @@ type GDThreedBehavior =
     abstract setRotationZ : gdObject: GDObject * angleAdjustment: int16 -> unit
     default this.setRotationZ(gdObject: GDObject, angleAdjustment: int16) : unit =
         let mutable rotationAnimation : RotationAnimation = this.rotationAnimationInterfaceArray.[gdObject.animation]
-        if int (int (angleAdjustment)) > 0 then
+        if (int (angleAdjustment)) > 0 then
             let mutable value : int16 = angleAdjustment
-            while int (int (value)) > 0 do
+            while (int (value)) > 0 do
                 rotationAnimation.nextRotationZ()
                 value <- value - 1s
         else
             let mutable value : int16 = angleAdjustment
-            while int (int (value)) < 0 do
+            while (int (value)) < 0 do
                 rotationAnimation.previousRotationZ()
                 value <- value + 1s
 

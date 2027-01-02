@@ -28,46 +28,46 @@ type GDTopDownMotion =
         ()
     
     member this.grid(layer: GDGameLayer, cellSize: int, offsetX: int, offsetY: int) : unit =
-        let mutable motion : Motion = this.motion(layer)
+        let mutable motion : GDTopDownMotion_Motion = this.motion(layer)
         motion.cellSize <- cellSize
         motion.offsetX <- offsetX
         motion.offsetY <- offsetY
     
     member this.usesGrid(layer: GDGameLayer) : bool =
-        this.motions.containsKey(layer) && (this.motions.get(layer).cellSize > 0)
+        this.motions.containsKey(layer) && (((box (this.motions.get(layer)) :?> GDTopDownMotion_Motion)).cellSize > 0)
     
     member this.velocity(layer: GDGameLayer, horizontal: bool) : float =
-        let mutable motion : Motion = this.motion(layer)
+        let mutable motion : GDTopDownMotion_Motion = this.motion(layer)
         (if horizontal then motion.vx else motion.vy)
     
     member this.angle(layer: GDGameLayer) : float =
         this.motion(layer).movementAngle
     
     static member stoppingCell(position: int, speed: float, deceleration: float, cellSize: int, offset: int) : int =
-        let mutable distance : float = (if deceleration > float (0.0) then (speed * JMath.abs(speed)) / (float (2.0) * deceleration) else float (0))
-        let mutable index : float = (float (float (position - offset)) + distance) / float (float (cellSize))
-        offset + (cellSize * JR.d2i(float (((if speed < float (0.0) then JMath.floor(index) else JMath.ceil(index))))))
+        let mutable distance : float = (if deceleration > (0.0) then (speed * JMath.abs(speed)) / ((2.0) * deceleration) else 0.0)
+        let mutable index : float = ((float (position - offset)) + distance) / (float (cellSize))
+        offset + (cellSize * JR.d2i(float (((if speed < (0.0) then JMath.floor(index) else JMath.ceil(index))))))
     
     static member arrivalVelocity(distance: int, limit: float, deceleration: float, dt: float) : float =
         let mutable jflow = 0
         let mutable jret : float = Unchecked.defaultof<float>
-        if dt <= float (0.0) then
+        if dt <= (0.0) then
             jret <- 0.0
             jflow <- 1
         if jflow = 0 then
-            let mutable speed : float = (if deceleration > float (0.0) then JMath.min(limit, JMath.sqrt(((float (2.0) * deceleration) * float (float (JMath.abs(distance)))))) else limit)
-            jret <- JMath.copySign(JMath.min(speed, (float (float (JMath.abs(distance))) / dt)), distance)
+            let mutable speed : float = (if deceleration > (0.0) then JMath.min(limit, JMath.sqrt((((2.0) * deceleration) * (float (JMath.abs(distance)))))) else limit)
+            jret <- JMath.copySign(JMath.min(speed, ((float (JMath.abs(distance))) / dt)), float (distance))
             jflow <- 1
         jret
     
     member this.animateDirection(layer: GDGameLayer, prefix: string, directions: int, offset: float) : unit =
         let mutable jflow = 0
-        let mutable body : Motion = this.motion(layer)
+        let mutable body : GDTopDownMotion_Motion = this.motion(layer)
         if (directions < 1) || (not (this.moving(layer))) then
             jflow <- 1
         if jflow = 0 then
             let mutable degrees : float = JMath.toDegrees(JMath.atan2(body.vy, body.vx)) - offset
-            let mutable heading : int = JMath.floorMod(int (JMath.round(((degrees * float (float (directions))) / 360.0))), directions)
+            let mutable heading : int = JMath.floorMod(int (JMath.round(((degrees * (float (directions))) / 360.0))), directions)
             let mutable animation : string = layer.gdObject.getAnimation((JR.nn(prefix) + JR.str(heading)))
             if layer.gdObject.setAnimation(animation) then
                 layer.resetAnimation()
@@ -79,7 +79,7 @@ type GDTopDownMotion =
             jret <- true
             jflow <- 1
         if jflow = 0 then
-            let mutable body : Motion = this.motion(layer)
+            let mutable body : GDTopDownMotion_Motion = this.motion(layer)
             body.controls <- 0
             body.vx <- 0.0
             body.vy <- 0.0
@@ -125,13 +125,13 @@ type GDTopDownMotion =
             if jflow = 200001 then jflow <- 0
         if jflow = 100001 then jflow <- 0
         if jflow = 0 then
-            ignore (this.bounds.put((JR.nn(JR.nn(name) + JR.nn("/")) + JR.str(animation)), rectangles.toArray((Array.zeroCreate<int[]> (0)))))
+            ignore (this.bounds.put((JR.nn(JR.nn(name) + JR.nn("/")) + JR.str(animation)), (box (rectangles.toArray((box ((Array.zeroCreate<int[]> (0))) :?> obj[]))) :?> int[][])))
         ()
     
-    member this.motion(layer: GDGameLayer) : Motion =
+    member this.motion(layer: GDGameLayer) : GDTopDownMotion_Motion =
         if not (this.motions.containsKey(layer)) then
-            ignore (this.motions.put(layer, (new Motion())))
-        this.motions.get(layer)
+            ignore (this.motions.put(layer, (new GDTopDownMotion_Motion())))
+        (box (this.motions.get(layer)) :?> GDTopDownMotion_Motion)
     
     member this.movingAround(layer: GDGameLayer, center: float, tolerance: float) : bool =
         let mutable jflow = 0
@@ -140,15 +140,15 @@ type GDTopDownMotion =
             jret <- false
             jflow <- 1
         if jflow = 0 then
-            let mutable body : Motion = this.motion(layer)
+            let mutable body : GDTopDownMotion_Motion = this.motion(layer)
             let mutable delta : float = JMath.toDegrees(JMath.atan2(body.vy, body.vx)) - center
-            jret <- float (JMath.abs(JMath.IEEEremainder(delta, 360.0))) <= tolerance
+            jret <- JMath.abs(JMath.IEEEremainder(delta, 360.0)) <= tolerance
             jflow <- 1
         jret
     
     member this.moving(layer: GDGameLayer) : bool =
-        let mutable body : Motion = (box (this.motions.get(layer)) :?> Motion)
-        (not (JR.same(body, null))) && ((body.vx <> float (0.0)) || (body.vy <> float (0.0)))
+        let mutable body : GDTopDownMotion_Motion = (box (this.motions.get(layer)) :?> GDTopDownMotion_Motion)
+        (not (JR.same(body, null))) && ((body.vx <> (0.0)) || (body.vy <> (0.0)))
     
     member this.remappedControls(layer: GDGameLayer, state: GDInstructionState, behavior: string, up: string, left: string, down: string, right: string) : unit =
         let mutable jflow = 0
@@ -165,7 +165,7 @@ type GDTopDownMotion =
                 this.control(layer, "Right")
     
     member this.control(layer: GDGameLayer, name: string) : unit =
-        let mutable body : Motion = this.motion(layer)
+        let mutable body : GDTopDownMotion_Motion = this.motion(layer)
         if JString.equalsIgnoreCase("Left", name) then
             body.controls <- body.controls ||| 1
         if JString.equalsIgnoreCase("Right", name) then
@@ -179,13 +179,13 @@ type GDTopDownMotion =
         this.motion(layer).navigationCollision <- true
     
     member this.separate(layer: GDGameLayer, obstacle: GDGameLayer) : unit =
-        let mutable body : Motion = this.motion(layer)
+        let mutable body : GDTopDownMotion_Motion = this.motion(layer)
         if not (body.barriers.contains(obstacle)) then
             ignore (body.barriers.add(obstacle))
         this.pushOut(layer, obstacle, body)
         ()
     
-    member this.pushOut(layer: GDGameLayer, obstacle: GDGameLayer, body: Motion) : unit =
+    member this.pushOut(layer: GDGameLayer, obstacle: GDGameLayer, body: GDTopDownMotion_Motion) : unit =
         let mutable jflow = 0
         let mutable surfaces : int[] = obstacle.tileSurfaces
         if not (JR.same(surfaces, GDGameLayer.NO_TILE_SURFACES)) then
@@ -197,20 +197,20 @@ type GDTopDownMotion =
         if jflow = 0 then
             let mutable key : string = JR.nn(JR.nn(obstacle.gdObject.name) + JR.nn("/")) + JR.str(obstacle.gdObject.animation)
             if this.bounds.containsKey(key) then
-                let jarr4 = JR.toArray(this.bounds.get(key))
+                let jarr4 = ((box (this.bounds.get(key)) :?> int[][]))
                 let mutable ji4 = 0
                 while ji4 < jarr4.Length do
-                    let mutable rectangle : int[] = (box (jarr4.[ji4]) :?> int[])
+                    let mutable rectangle : int[] = jarr4.[ji4]
                     ji4 <- ji4 + 1
                     this.separateRectangle(layer, body, (obstacle.getXP() + rectangle.[0]), (obstacle.getYP() + rectangle.[1]), (obstacle.getXP() + rectangle.[2]), (obstacle.getYP() + rectangle.[3]))
             else
-                this.separateRectangle(layer, body, obstacle.getXP(), obstacle.getYP(), (obstacle.getXP() + obstacle.gdObject.width_jfield), (obstacle.getYP() + obstacle.gdObject.height_jfield))
+                this.separateRectangle(layer, body, obstacle.getXP(), obstacle.getYP(), (obstacle.getXP() + obstacle.gdObject.width), (obstacle.getYP() + obstacle.gdObject.height))
     
-    member this.separateRectangle(layer: GDGameLayer, body: Motion, minX: int, minY: int, maxX: int, maxY: int) : unit =
+    member this.separateRectangle(layer: GDGameLayer, body: GDTopDownMotion_Motion, minX: int, minY: int, maxX: int, maxY: int) : unit =
         let mutable x : int = layer.getXP()
         let mutable y : int = layer.getYP()
         let mutable key : string = JR.nn(JR.nn(layer.gdObject.name) + JR.nn("/")) + JR.str(layer.gdObject.animation)
-        let mutable shapes : int[][] = this.bounds.get(key)
+        let mutable shapes : int[][] = (box (this.bounds.get(key)) :?> int[][])
         if not (JR.same(shapes, null)) then
             let jarr5 = shapes
             let mutable ji5 = 0
@@ -219,9 +219,9 @@ type GDTopDownMotion =
                 ji5 <- ji5 + 1
                 this.resolveOverlap(layer, body, ((layer.getXP() + shape.[2]) - minX), ((maxX - layer.getXP()) - shape.[0]), ((layer.getYP() + shape.[3]) - minY), ((maxY - layer.getYP()) - shape.[1]))
         else
-            this.resolveOverlap(layer, body, ((x + layer.gdObject.width_jfield) - minX), (maxX - x), ((y + layer.gdObject.height_jfield) - minY), (maxY - y))
+            this.resolveOverlap(layer, body, ((x + layer.gdObject.width) - minX), (maxX - x), ((y + layer.gdObject.height) - minY), (maxY - y))
     
-    member this.resolveOverlap(layer: GDGameLayer, body: Motion, left: int, right: int, top: int, bottom: int) : unit =
+    member this.resolveOverlap(layer: GDGameLayer, body: GDTopDownMotion_Motion, left: int, right: int, top: int, bottom: int) : unit =
         let mutable jflow = 0
         let mutable x : int = layer.getXP()
         let mutable y : int = layer.getYP()
@@ -243,9 +243,9 @@ type GDTopDownMotion =
         this.motion(layer).defaultControls <- (if ignore_ then 0 else 1)
     
     member this.setting(layer: GDGameLayer, speed: bool, initial: float) : float =
-        let mutable motion : Motion = this.motion(layer)
+        let mutable motion : GDTopDownMotion_Motion = this.motion(layer)
         let mutable setting : float = (if speed then motion.speedSetting else motion.decelerationSetting)
-        (if setting < float (0.0) then initial else setting)
+        (if setting < (0.0) then initial else setting)
     
     member this.configure(layer: GDGameLayer, speed: bool, value: float) : unit =
         if speed then
@@ -255,16 +255,16 @@ type GDTopDownMotion =
     
     member this.step(layer: GDGameLayer, state: GDInstructionState, elapsed: int64, initialControls: bool, diagonals: bool, defaultSpeed: float, acceleration: float, defaultDeceleration: float, rotate: bool, turnRate: float, offset: float, movementOffset: float) : unit =
         let mutable jflow = 0
-        let mutable body : Motion = this.motion(layer)
-        let mutable speed : float = (if body.speedSetting < float (0.0) then defaultSpeed else body.speedSetting)
+        let mutable body : GDTopDownMotion_Motion = this.motion(layer)
+        let mutable speed : float = (if body.speedSetting < (0.0) then defaultSpeed else body.speedSetting)
         let mutable defaults : bool = (if body.defaultControls < 0 then initialControls else body.defaultControls = 1)
-        let mutable deceleration : float = (if body.decelerationSetting < float (0.0) then defaultDeceleration else body.decelerationSetting)
-        let mutable dt : float = float (float (JMath.max(0L, elapsed))) * 0.001
+        let mutable deceleration : float = (if body.decelerationSetting < (0.0) then defaultDeceleration else body.decelerationSetting)
+        let mutable dt : float = (float (JMath.max(0L, elapsed))) * 0.001
         let mutable keys : int = body.controls
         body.controls <- 0
         let mutable x : int = ((if ((keys &&& 2) <> 0) || (defaults && state.held("Right")) then 1 else 0)) - ((if ((keys &&& 1) <> 0) || (defaults && state.held("Left")) then 1 else 0))
         let mutable y : int = (if (not (diagonals)) && (x <> 0) then 0 else ((if ((keys &&& 8) <> 0) || (defaults && state.held("Down")) then 1 else 0)) - ((if ((keys &&& 4) <> 0) || (defaults && state.held("Up")) then 1 else 0)))
-        let mutable grid : bool = (body.cellSize > 0) && (movementOffset = float (0.0))
+        let mutable grid : bool = (body.cellSize > 0) && (movementOffset = (0.0))
         let mutable brakeX : bool = (grid && (x = 0)) && (JMath.abs(body.vx) > 0.00001)
         let mutable brakeY : bool = (grid && (y = 0)) && (JMath.abs(body.vy) > 0.00001)
         if brakeX && (not (body.brakingX)) then
@@ -275,8 +275,8 @@ type GDTopDownMotion =
         body.brakingY <- brakeY
         let mutable active : bool = (x <> 0) || (y <> 0)
         let mutable heading : float = JMath.atan2(float (y), float (x)) + JMath.toRadians(movementOffset)
-        let mutable goalX : float = (if active then speed * JMath.cos(heading) else float (0))
-        let mutable goalY : float = (if active then speed * JMath.sin(heading) else float (0))
+        let mutable goalX : float = (if active then speed * JMath.cos(heading) else 0.0)
+        let mutable goalY : float = (if active then speed * JMath.sin(heading) else 0.0)
         let mutable difference : float = JMath.hypot((goalX - body.vx), (goalY - body.vy))
         let mutable limit : float = dt * ((if active then acceleration else deceleration))
         if difference <= limit then
@@ -310,12 +310,12 @@ type GDTopDownMotion =
             body.remainderX <- body.remainderX - float (dx)
             body.remainderY <- body.remainderY - float (dy)
             if rotate then
-                let mutable diff : float = JMath.IEEEremainder(((JMath.toDegrees(JMath.atan2(body.vy, body.vx)) + offset) - float (float (layer.gdObject.Angle()))), 360)
+                let mutable diff : float = JMath.IEEEremainder(((JMath.toDegrees(JMath.atan2(body.vy, body.vx)) + offset) - (float (layer.gdObject.Angle()))), 360.0)
                 body.remainderAngle <- body.remainderAngle + JMath.max(((-(turnRate)) * dt), JMath.min(diff, (turnRate * dt)))
                 let mutable change : int = JR.d2i(float (body.remainderAngle))
                 body.remainderAngle <- body.remainderAngle - float (change)
                 if change <> 0 then
-                    layer.gdObject.setAngle(int16 ((int (int (layer.gdObject.Angle())) + change)), layer)
+                    layer.gdObject.setAngle(int16 (((int (layer.gdObject.Angle())) + change)), layer)
             if brakeX && ((layer.getXP() + dx) = body.targetX) then
                 body.vx <- 0.0
                 body.remainderX <- 0.0
@@ -347,7 +347,7 @@ type GDTopDownMotion =
 
 
 [<AllowNullLiteral>]
-type Motion =
+type GDTopDownMotion_Motion =
     [<DefaultValue(false)>] val mutable vx : float
     [<DefaultValue(false)>] val mutable vy : float
     [<DefaultValue(false)>] val mutable remainderX : float
@@ -370,16 +370,16 @@ type Motion =
     [<DefaultValue(false)>] val mutable barriers : ArrayList
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not Motion.jclinitDone then
-            Motion.jclinitDone <- true
-            Motion.jclinitBody()
+        if not GDTopDownMotion_Motion.jclinitDone then
+            GDTopDownMotion_Motion.jclinitDone <- true
+            GDTopDownMotion_Motion.jclinitBody()
     static member private jclinitBody() : unit =
         ()
     new () as this =
         {  }
         then
-            this.jfields_Motion()
-    member this.jfields_Motion() : unit =
+            this.jfields_GDTopDownMotion_Motion()
+    member this.jfields_GDTopDownMotion_Motion() : unit =
         this.speedSetting <- float (-1)
         this.decelerationSetting <- float (-1)
         this.defaultControls <- -1

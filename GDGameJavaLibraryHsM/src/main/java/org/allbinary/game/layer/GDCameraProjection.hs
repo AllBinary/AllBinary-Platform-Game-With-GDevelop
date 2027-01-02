@@ -22,6 +22,7 @@ import System.IO
 import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
 import qualified GDGameLayer -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified Graphics -- javax.microedition.lcdui.Graphics
 import qualified IndexedAnimation -- org.allbinary.animation.IndexedAnimation
 import qualified BasicArrayList -- org.allbinary.util.BasicArrayList

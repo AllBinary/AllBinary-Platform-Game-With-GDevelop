@@ -70,7 +70,7 @@ class GDWeaponHud
 private: class Slot;
 
     private: static JavaVar<GDWeaponHud*>& EMPTY_owner();
-    public: static /*final*/JavaFin<GDWeaponHud*> EMPTY;
+    public: static JavaOwned<JavaVar<GDWeaponHud*>, &EMPTY_owner> EMPTY;
 
     private: static inline const /*final*/int32_t PANEL = 0x142231;
 

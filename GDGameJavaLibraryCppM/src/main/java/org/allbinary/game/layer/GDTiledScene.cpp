@@ -74,7 +74,7 @@ GDTiledScene::GDTiledScene(JavaBlank javaBlank) {
         }
 
         auto GDTiledScene::EMPTY_owner() -> JavaVar<GDTiledScene*>& { static JavaOnce<JavaVar<GDTiledScene*>> value; return value.get([](JavaVar<GDTiledScene*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDTiledScene>().get())); }); }
-/*final*/JavaFin<GDTiledScene*> GDTiledScene::EMPTY = std::move(GDTiledScene::EMPTY_owner());
+decltype(GDTiledScene::EMPTY) GDTiledScene::EMPTY = std::move(GDTiledScene::EMPTY_owner());
 
 GDTiledScene::MapData::MapData(JavaBlank javaBlank) {
             (void) javaBlank;

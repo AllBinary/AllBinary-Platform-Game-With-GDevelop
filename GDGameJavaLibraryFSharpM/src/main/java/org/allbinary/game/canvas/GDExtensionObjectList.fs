@@ -8,8 +8,8 @@ type GDExtensionObjectList =
     [<DefaultValue(false)>] val mutable name : string
     [<DefaultValue(false)>] val mutable objects : GDObjectFactory
     [<DefaultValue(false)>] val mutable layers : GDGameLayerFactory
-    [<DefaultValue(false)>] val mutable width_jfield : int
-    [<DefaultValue(false)>] val mutable height_jfield : int
+    [<DefaultValue(false)>] val mutable width : int
+    [<DefaultValue(false)>] val mutable height : int
     [<DefaultValue(false)>] val mutable scale : float32
     [<DefaultValue(false)>] val mutable instances : BasicArrayList
     [<DefaultValue(false)>] val mutable sequence : int
@@ -31,24 +31,24 @@ type GDExtensionObjectList =
         this.objects <- objects
         this.layers <- layers
         this.instances <- instances
-        this.width_jfield <- width
-        this.height_jfield <- height
+        this.width <- width
+        this.height <- height
         this.scale <- scale
         this.sequence <- instances.size()
         ()
     
     member this.createGrid(state: GDInstructionState, rows: int, columns: int, x: float, y: float, rowSpacing: float, columnSpacing: float, batch: string, layer: string, depth: int) : unit =
-        let mutable stepX : float = float (float (this.width_jfield)) + columnSpacing
-        let mutable stepY : float = float (float (this.height_jfield)) + rowSpacing
+        let mutable stepX : float = (float (this.width)) + columnSpacing
+        let mutable stepY : float = (float (this.height)) + rowSpacing
         let mutable creation : int = 0
         let mutable row : int = 0
         while row < rows do
             let mutable column : int = 0
             while column < columns do
-                let mutable item : GDGameLayer = this.create(state, JR.d2i(float ((x + (float (float (column)) * stepX)))), JR.d2i(float ((y + (float (float (row)) * stepY)))), layer)
-                state.variables.set(item.gdObject, "RowID", (row + 1))
-                state.variables.set(item.gdObject, "ColumnID", (column + 1))
-                state.variables.set(item.gdObject, "CreationID", (creation <- creation + 1; creation))
+                let mutable item : GDGameLayer = this.create(state, JR.d2i(float ((x + ((float (column)) * stepX)))), JR.d2i(float ((y + ((float (row)) * stepY)))), layer)
+                state.variables.set(item.gdObject, "RowID", Integer.valueOf((row + 1)))
+                state.variables.set(item.gdObject, "ColumnID", Integer.valueOf((column + 1)))
+                state.variables.set(item.gdObject, "CreationID", Integer.valueOf((creation <- creation + 1; creation)))
                 state.variables.set(item.gdObject, "BatchID", batch)
                 if depth <> 0 then
                     item.gdObject.zOrder <- item.gdObject.placementDepthBase + depth
@@ -59,18 +59,18 @@ type GDExtensionObjectList =
     
     member this.fill(state: GDInstructionState, target: GDObject, rowSpacing: float, columnSpacing: float, layer: string, depth: int) : unit =
         let mutable jflow = 0
-        let mutable stepX : float = float (float (this.width_jfield)) + columnSpacing
-        let mutable stepY : float = float (float (this.height_jfield)) + rowSpacing
-        if (stepX <= float (0.0)) || (stepY <= float (0.0)) then
+        let mutable stepX : float = (float (this.width)) + columnSpacing
+        let mutable stepY : float = (float (this.height)) + rowSpacing
+        if (stepX <= (0.0)) || (stepY <= (0.0)) then
             jflow <- 1
         if jflow = 0 then
-            let mutable columns : int = JR.d2i(float (JMath.floor((float (float (target.width_jfield)) / stepX))))
-            let mutable rows : int = JR.d2i(float (JMath.floor((float (float (target.height_jfield)) / stepY))))
+            let mutable columns : int = JR.d2i(float (JMath.floor(((float (target.width)) / stepX))))
+            let mutable rows : int = JR.d2i(float (JMath.floor(((float (target.height)) / stepY))))
             let mutable row : int = 0
             while row < rows do
                 let mutable column : int = 0
                 while column < columns do
-                    let mutable item : GDGameLayer = this.create(state, (target.X() + JR.d2i(float ((float (float (column)) * stepX)))), (target.Y() + JR.d2i(float ((float (float (row)) * stepY)))), layer)
+                    let mutable item : GDGameLayer = this.create(state, (target.X() + JR.d2i(float (((float (column)) * stepX)))), (target.Y() + JR.d2i(float (((float (row)) * stepY)))), layer)
                     item.gdObject.zOrder <- item.gdObject.placementDepthBase + depth
                     item.moveDXYZ(0, 0, (item.gdObject.zOrder - item.getZP()))
                     state.updateDepth(item)
@@ -78,7 +78,7 @@ type GDExtensionObjectList =
                 row <- row + 1
     
     member this.create(state: GDInstructionState, x: int, y: int, layer: string) : GDGameLayer =
-        this.createSized(state, x, y, layer, this.width_jfield, this.height_jfield, GDObject.NO_SHARED_FRAME)
+        this.createSized(state, x, y, layer, this.width, this.height, GDObject.NO_SHARED_FRAME)
     
     member this.createSized(state: GDInstructionState, x: int, y: int, layer: string, width: int, height: int, frame: GDWorldImage[]) : GDGameLayer =
         let mutable anyType : GDObject = this.objects.get(width, height, this.name)

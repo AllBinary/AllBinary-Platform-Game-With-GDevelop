@@ -69,7 +69,7 @@ class GDMutableGrid
              {
 
     private: static JavaVar<GDMutableGrid*>& EMPTY_owner();
-    public: static /*final*/JavaFin<GDMutableGrid*> EMPTY;
+    public: static JavaOwned<JavaVar<GDMutableGrid*>, &EMPTY_owner> EMPTY;
 
     public: using JavaTwoStep = void;
     public: explicit GDMutableGrid(JavaBlank javaBlank);

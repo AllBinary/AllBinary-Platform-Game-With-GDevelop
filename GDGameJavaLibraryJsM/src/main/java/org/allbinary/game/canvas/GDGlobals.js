@@ -23,7 +23,7 @@ import { HashSet } from '../../../../java/util/HashSet.js';
 const BasicArrayList = globalThis.org.allbinary.util.BasicArrayList;
 //not plain js import { BasicArrayListD } 
 const BasicArrayListD = globalThis.org.allbinary.util.BasicArrayListD;
-import { Player } from '../../../../javax/microedition/media/Player.js';
+import { PlayerI } from '../../../../javax/microedition/media/Player.js';
 //not GWT import const CompositeSound
 import { NoPlayer } from '../../../../org/allbinary/media/audio/NoPlayer.js';
 //not GWT import const PlayerComposite
@@ -342,7 +342,7 @@ export class GDGlobals extends Object {
         //if statement needs to be on the same line and ternary does not work the same way.
         return music !=
             null
-            && !music.paused && music.player.getState() == Player.STARTED;
+            && !music.paused && music.player.getState() == PlayerI.STARTED;
     }
     soundPaused(index) {
         let channel = this.soundChannels.get(index);
@@ -367,7 +367,7 @@ export class GDGlobals extends Object {
         let state = channel.player.getState();
         ;
         //if statement needs to be on the same line and ternary does not work the same way.
-        return state == Player.PREFETCHED || state == Player.CLOSED;
+        return state == PlayerI.PREFETCHED || state == PlayerI.CLOSED;
     }
     channelIndex(expression, argument) {
         let objects = [

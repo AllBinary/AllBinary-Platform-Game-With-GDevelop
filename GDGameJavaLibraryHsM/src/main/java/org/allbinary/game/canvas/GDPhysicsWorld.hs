@@ -24,15 +24,23 @@ import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
 import qualified JavaForEach
 import qualified GDPhysicsPool -- same package or java.lang
-import qualified Entry -- same package or java.lang
-import qualified Config -- same package or java.lang
+import qualified GDPhysicsWorldEntry -- same package or java.lang
+import qualified GDPhysicsWorldConfig -- same package or java.lang
 import qualified GDInstructionState -- same package or java.lang
 import qualified GDPhysicsContacts -- same package or java.lang
 import qualified GDInstruction -- same package or java.lang
 import qualified Drive -- same package or java.lang
 import qualified GDPhysicsJoints -- same package or java.lang
 import qualified GDPhysicsJointSettings -- same package or java.lang
+import qualified Filter -- same package or java.lang
 import qualified GDEventForces -- same package or java.lang
+import qualified IWorldPool -- same package or java.lang
+import qualified Entry -- same package or java.lang
+import qualified Set -- same package or java.lang
+import qualified Collection -- same package or java.lang
+import qualified Box2dShape -- same package or java.lang
+import qualified JointDef -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified GDInstructionOperands -- same package or java.lang
 import qualified ArrayList -- java.util.ArrayList
 import qualified HashMap -- java.util.HashMap
@@ -218,17 +226,17 @@ newRecord_ = do
 initFields_ :: GDPhysicsWorld -> IO ()
 initFields_ this = do
     jset this.pool =<< (GDPhysicsPool.new_)
-    jset this.world =<< (World.withPool (jio (Vec2.of_ 0 (9.8))) (jget (this).pool))
+    jset this.world =<< (World.withPool (jio (Vec2.of_ (0 :: Float) (9.8))) (javaCast (jget (this).pool)))
     jset this.fixed =<< (World.createBody ((jget (this).world)) (jio (BodyDef.new_)))
     jset this.bodies =<< (IdentityHashMap.new_)
     jset this.contactQueries =<< (ArrayList.new_)
     jset this.joints =<< (HashMap.new_)
     jset this.cameraTargets =<< (HashMap.new_)
     jset this.templates =<< (HashMap.new_)
-    jset this.scale (100.0)
-    jset this.rate (1.0)
+    jset this.scale ((100 :: Float))
+    jset this.rate ((1 :: Double))
     jset this.drives =<< (IdentityHashMap.new_)
-    jset this.inverseStep (60.0)
+    jset this.inverseStep ((60 :: Float))
     pure ()
 
 new_ :: IO GDPhysicsWorld
@@ -273,7 +281,7 @@ timeScale_j1_super object_ a1 = (timeScale_j1_impl (javaCast object_ :: GDPhysic
 
 timeScale_j1_impl :: GDPhysicsWorld -> Double -> IO (())
 timeScale_j1_impl this !rate = do
-        when (rate >= 0.0) $ do
+        when (rate >= ((0 :: Double))) $ do
             jset (this).rate (rate)
         pure ()
 
@@ -294,9 +302,9 @@ gravity_super object_ a1 a2 = (gravity_impl (javaCast object_ :: GDPhysicsWorld)
 
 gravity_impl :: GDPhysicsWorld -> Double -> Double -> IO (())
 gravity_impl this !x !y = do
-        hoisted_N67226 <- (Vec2.of_ (jd2f x) (jd2f y))
-        Control.Monad.void (World.setGravity ((jget (this).world)) (hoisted_N67226))
-        (IdentityHashMap.values ((jget (this).bodies))) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: Entry.Entry) >>= \entry -> javaIteration (pure ()) $ do
+        hoisted_N67328 <- (Vec2.of_ (jd2f x) (jd2f y))
+        Control.Monad.void (World.setGravity ((jget (this).world)) (hoisted_N67328))
+        (IdentityHashMap.values ((jget (this).bodies))) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: GDPhysicsWorldEntry.GDPhysicsWorldEntry) >>= \entry -> javaIteration (pure ()) $ do
             Control.Monad.void (Body.setAwake ((jget ((jget entry)).body)) True)
         pure ()
 
@@ -323,7 +331,8 @@ restorePlacement_impl this layer = do
     javaCatchReturn $ do
         (IdentityHashMap.containsKey ((jget (this).bodies)) layer) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
             javaReturn (())
-        entry <- (fmap (\value_ -> javaCast value_ :: Entry.Entry) (IdentityHashMap.get ((jget (this).bodies)) layer))
+        hoisted_N68729 <- (IdentityHashMap.get ((jget (this).bodies)) layer)
+        entry <- jpure ((javaCast hoisted_N68729 :: GDPhysicsWorldEntry.GDPhysicsWorldEntry))
         anyType <- jpure ((jget (layer).gdObject))
         assignedValue <- (GDObject.x anyType)
         jset (entry).x (assignedValue)
@@ -331,11 +340,11 @@ restorePlacement_impl this layer = do
         jset (entry).y (assignedValue)
         assignedValue <- (GDObject.angle_j0 anyType)
         jset (entry).angle (assignedValue)
-        hoisted_N68767 <- (GDPhysicsWorld.center this anyType)
-        Control.Monad.void (Body.setTransform ((jget (entry).body)) (hoisted_N68767) (jd2f ((jget (entry).angle) * pi / 180)))
-        hoisted_N68863 <- (Vec2.new_)
-        Control.Monad.void (Body.setLinearVelocity ((jget (entry).body)) (hoisted_N68863))
-        Control.Monad.void (Body.setAngularVelocity ((jget (entry).body)) 0)
+        hoisted_N69024 <- (GDPhysicsWorld.center this anyType)
+        Control.Monad.void (Body.setTransform ((jget (entry).body)) (hoisted_N69024) (jd2f ((Prelude.fromIntegral (jget (entry).angle)) * pi / 180)))
+        hoisted_N69140 <- (Vec2.new_)
+        Control.Monad.void (Body.setLinearVelocity ((jget (entry).body)) (hoisted_N69140))
+        Control.Monad.void (Body.setAngularVelocity ((jget (entry).body)) (0 :: Float))
         Control.Monad.void (Body.setAwake ((jget (entry).body)) True)
     pure ()
 
@@ -350,9 +359,9 @@ begin_impl :: GDPhysicsWorld -> Double -> Double -> Double -> IO (())
 begin_impl this !scale !gravityX !gravityY = do
         Control.Monad.void (HashMap.clear ((jget (this).cameraTargets)))
         readIORef (this).frame >>= \javaGuardValue_ -> when (javaGuardValue_ == 0) $ do
-            jset (this).scale ((if (scale > 0.0) then (jd2f scale) else 100))
-            hoisted_N69132 <- (Vec2.of_ (jd2f gravityX) (jd2f gravityY))
-            Control.Monad.void (World.setGravity ((jget (this).world)) (hoisted_N69132))
+            jset (this).scale ((if (scale > ((0 :: Double))) then (jd2f scale) else (100 :: Float)))
+            hoisted_N69466 <- (Vec2.of_ (jd2f gravityX) (jd2f gravityY))
+            Control.Monad.void (World.setGravity ((jget (this).world)) (hoisted_N69466))
             Control.Monad.void (World.setAutoClearForces ((jget (this).world)) False)
         jset (this).frame (jint ((jget (this).frame) + 1))
         pure ()
@@ -368,9 +377,9 @@ bind_super object_ a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a1
 bind_impl :: GDPhysicsWorld -> BasicArrayList.BasicArrayList -> String -> String -> String -> Double -> Double -> Double -> Double -> Double -> Double -> Double -> Double -> Double -> Double -> Bool -> Bool -> Bool -> Int -> Int -> Bool -> String -> Double -> Double -> Double -> IO (())
 bind_impl this layers !name !bodyType !shape !width !height !offsetX !offsetY !density !friction !restitution !gravityScale !linearDamping !angularDamping !fixedRotation !bullet !canSleep !category !mask !draggable !button !force !frequency !damping = do
         (HashMap.containsKey ((jget (this).templates)) name) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
-            config <- (Config.new_)
-            hoisted_N69430 <- jpure ((jget (config).body))
-            jset (hoisted_N69430).type_ ((if ("Static" == bodyType) then BodyType.sTATIC else (if ("Kinematic" == bodyType) then BodyType.kINEMATIC else BodyType.dYNAMIC)))
+            config <- (GDPhysicsWorldConfig.new_)
+            hoisted_N69796 <- jpure ((jget (config).body))
+            jset (hoisted_N69796).type_ ((if ("Static" == bodyType) then BodyType.sTATIC else (if ("Kinematic" == bodyType) then BodyType.kINEMATIC else BodyType.dYNAMIC)))
             jset ((jget (config).body)).bullet (bullet)
             jset ((jget (config).body)).fixedRotation (fixedRotation)
             jset ((jget (config).body)).allowSleep (canSleep)
@@ -379,12 +388,12 @@ bind_impl this layers !name !bodyType !shape !width !height !offsetX !offsetY !d
             jset ((jget (config).body)).angularDamping ((jd2f angularDamping))
             jset ((jget ((jget (config).fixture)).filter)).categoryBits (category)
             jset ((jget ((jget (config).fixture)).filter)).maskBits (mask)
-            hoisted_N69933 <- jpure ((jget (config).fixture))
-            jset (hoisted_N69933).density ((jd2f (jmax (0) (density))))
-            hoisted_N70005 <- jpure ((jget (config).fixture))
-            jset (hoisted_N70005).friction ((jd2f (jmax (0) (friction))))
-            hoisted_N70077 <- jpure ((jget (config).fixture))
-            jset (hoisted_N70077).restitution ((jd2f (jmax (0) (restitution))))
+            hoisted_N70399 <- jpure ((jget (config).fixture))
+            jset (hoisted_N70399).density ((jd2f (jmax (0 :: Double) (density))))
+            hoisted_N70487 <- jpure ((jget (config).fixture))
+            jset (hoisted_N70487).friction ((jd2f (jmax (0 :: Double) (friction))))
+            hoisted_N70575 <- jpure ((jget (config).fixture))
+            jset (hoisted_N70575).restitution ((jd2f (jmax (0 :: Double) (restitution))))
             jset (config).circle (("Circle" == shape))
             jset (config).width (width)
             jset (config).height (height)
@@ -397,17 +406,17 @@ bind_impl this layers !name !bodyType !shape !width !height !offsetX !offsetY !d
             jset (config).damping (damping)
             Control.Monad.void (HashMap.put ((jget (this).templates)) name config)
         forM_ [0 .. (jio (BasicArrayList.size layers)) - 1] $ \i -> javaIteration (pure ()) $ do
-            hoisted_N70554 <- (BasicArrayList.get layers i)
-            layer <- jpure ((javaCast hoisted_N70554 :: GDGameLayer.GDGameLayer))
+            hoisted_N71134 <- (BasicArrayList.get layers i)
+            layer <- jpure ((javaCast hoisted_N71134 :: GDGameLayer.GDGameLayer))
             (GDGameLayer.isDestroyed layer) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
                 throwIO JavaContinue
             entry <- (GDPhysicsWorld.attach this layer name)
             anyType <- jpure ((jget (layer).gdObject))
             jset (entry).seen ((jget (this).frame))
-            when ((((jget (entry).x) /= (jio (GDObject.x anyType))) || ((jget (entry).y) /= (jio (GDObject.y anyType)))) || ((jget (entry).angle) /= (jio (GDObject.angle_j0 anyType)))) $ do
-                hoisted_N70943 <- (GDPhysicsWorld.center this anyType)
-                hoisted_N70985 <- (GDObject.angle_j0 anyType)
-                Control.Monad.void (Body.setTransform ((jget (entry).body)) (hoisted_N70943) (jd2f ((hoisted_N70985) * pi / 180)))
+            when ((((jget (entry).x) /= (jio (GDObject.x anyType))) || ((jget (entry).y) /= (jio (GDObject.y anyType)))) || (((Prelude.fromIntegral (Prelude.fromIntegral (jget (entry).angle) :: Int))) /= ((Prelude.fromIntegral (Prelude.fromIntegral (jio (GDObject.angle_j0 anyType)) :: Int))))) $ do
+                hoisted_N71592 <- (GDPhysicsWorld.center this anyType)
+                hoisted_N71644 <- (GDObject.angle_j0 anyType)
+                Control.Monad.void (Body.setTransform ((jget (entry).body)) (hoisted_N71592) (jd2f ((Prelude.fromIntegral hoisted_N71644) * pi / 180)))
                 Control.Monad.void (Body.setAwake ((jget (entry).body)) True)
         pure ()
 
@@ -420,8 +429,8 @@ configureActivation_super object_ a1 a2 = (configureActivation_impl (javaCast ob
 
 configureActivation_impl :: GDPhysicsWorld -> String -> String -> IO (())
 configureActivation_impl this !anyType !behavior = do
-        hoisted_N71676 <- (HashMap.get ((jget (this).templates)) anyType)
-        jset (hoisted_N71676).activationName (jforceString (behavior))
+        hoisted_N72363 <- (HashMap.get ((jget (this).templates)) anyType)
+        jset (((javaCast hoisted_N72363 :: GDPhysicsWorldConfig.GDPhysicsWorldConfig))).activationName (jforceString (behavior))
         pure ()
 
 
@@ -434,9 +443,9 @@ anchor_super object_ a1 a2 a3 a4 = (anchor_impl (javaCast object_ :: GDPhysicsWo
 anchor_impl :: GDPhysicsWorld -> String -> String -> Double -> Double -> IO (())
 anchor_impl this !anyType !point !x !y = do
         readIORef (this).frame >>= \javaGuardValue_ -> when (javaGuardValue_ == 1) $ do
-            hoisted_N71838 <- (HashMap.get ((jget (this).templates)) anyType)
-            hoisted_N71879 <- (Vec2.of_ (jd2f x) (jd2f y))
-            Control.Monad.void (HashMap.put ((jget (hoisted_N71838).anchors)) point (hoisted_N71879))
+            hoisted_N72561 <- (HashMap.get ((jget (this).templates)) anyType)
+            hoisted_N72622 <- (Vec2.of_ (jd2f x) (jd2f y))
+            Control.Monad.void (HashMap.put ((jget (((javaCast hoisted_N72561 :: GDPhysicsWorldConfig.GDPhysicsWorldConfig))).anchors)) point (hoisted_N72622))
         pure ()
 
 
@@ -448,8 +457,8 @@ hasAnchor_super object_ a1 a2 = (hasAnchor_impl (javaCast object_ :: GDPhysicsWo
 
 hasAnchor_impl :: GDPhysicsWorld -> GDGameLayer.GDGameLayer -> String -> IO (Bool)
 hasAnchor_impl this layer !name = do
-        hoisted_N72059 <- (IdentityHashMap.containsKey ((jget (this).bodies)) layer)
-        jpure ((hoisted_N72059 && ((((jio (HashMap.containsKey ((jget ((jget ((jio (IdentityHashMap.get ((jget (this).bodies)) layer))).config)).anchors)) name)) || (Prelude.map Data.Char.toLower "Centre" == Prelude.map Data.Char.toLower name)) || (Prelude.map Data.Char.toLower "Center" == Prelude.map Data.Char.toLower name)))))
+        hoisted_N72809 <- (IdentityHashMap.containsKey ((jget (this).bodies)) layer)
+        jpure ((hoisted_N72809 && ((((jio (HashMap.containsKey ((jget ((jget (((javaCast (jio (IdentityHashMap.get ((jget (this).bodies)) layer)) :: GDPhysicsWorldEntry.GDPhysicsWorldEntry))).config)).anchors)) name)) || (Prelude.map Data.Char.toLower "Centre" == Prelude.map Data.Char.toLower name)) || (Prelude.map Data.Char.toLower "Center" == Prelude.map Data.Char.toLower name)))))
 
 
 anchorValue :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> String -> Bool -> IO (Double)
@@ -461,18 +470,20 @@ anchorValue_super object_ a1 a2 a3 = (anchorValue_impl (javaCast object_ :: GDPh
 anchorValue_impl :: GDPhysicsWorld -> GDGameLayer.GDGameLayer -> String -> Bool -> IO (Double)
 anchorValue_impl this layer !name !horizontal = do
     javaCatchReturn $ do
-        entry <- (fmap (\value_ -> javaCast value_ :: Entry.Entry) (IdentityHashMap.get ((jget (this).bodies)) layer))
+        hoisted_N73107 <- (IdentityHashMap.get ((jget (this).bodies)) layer)
+        entry <- jpure ((javaCast hoisted_N73107 :: GDPhysicsWorldEntry.GDPhysicsWorldEntry))
         anyType <- jpure ((jget (layer).gdObject))
         (HashMap.containsKey ((jget ((jget (entry).config)).anchors)) name) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
             javaReturn ((Prelude.fromIntegral (if horizontal then (jio (GDObject.centerX anyType)) else (jio (GDObject.centerY anyType)))) :: Double)
-        point <- (fmap (\value_ -> javaCast value_ :: Vec2.Vec2) (HashMap.get ((jget ((jget (entry).config)).anchors)) name))
-        hoisted_N72624 <- jpure ((jget (point).x))
-        hoisted_N72657 <- jpure ((jget (anyType).scaleX))
-        hoisted_N72680 <- jpure ((jget (anyType).width))
-        hoisted_N72715 <- jpure ((jget (point).y))
-        local <- (GDPhysicsWorld.point this (Prelude.realToFrac (jnumericDouble ((hoisted_N72624 * (Prelude.abs (hoisted_N72657))) - ((Prelude.fromIntegral hoisted_N72680) * 0.5)))) (Prelude.realToFrac (jnumericDouble ((hoisted_N72715 * (Prelude.abs (jget (anyType).scaleY))) - ((Prelude.fromIntegral (jget (anyType).height)) * 0.5)))))
+        hoisted_N73376 <- (HashMap.get ((jget ((jget (entry).config)).anchors)) name)
+        point <- jpure ((javaCast hoisted_N73376 :: Vec2.Vec2))
+        hoisted_N73500 <- jpure ((jget (point).x))
+        hoisted_N73538 <- jpure ((jget (anyType).scaleX))
+        hoisted_N73573 <- jpure ((jget (anyType).width))
+        hoisted_N73622 <- jpure ((jget (point).y))
+        local <- (GDPhysicsWorld.point this (((jf2d (hoisted_N73500 * (Prelude.abs (hoisted_N73538))))) - (((Prelude.fromIntegral hoisted_N73573)) * 0.5)) (((jf2d (hoisted_N73622 * (Prelude.abs (jget (anyType).scaleY))))) - (((Prelude.fromIntegral (jget (anyType).height))) * 0.5)))
         worldPoint <- (Body.getWorldPoint ((jget (entry).body)) local)
-        jpure (((jget (this).scale) * ((if horizontal then (jget (worldPoint).x) else (jget (worldPoint).y)))))
+        jpure ((jf2d ((jget (this).scale) * ((if horizontal then (jget (worldPoint).x) else (jget (worldPoint).y))))))
 
 
 point :: (JavaObjectClass this_) => this_ -> Double -> Double -> IO (Vec2.Vec2)
@@ -483,7 +494,7 @@ point_super object_ a1 a2 = (point_impl (javaCast object_ :: GDPhysicsWorld)) a1
 
 point_impl :: GDPhysicsWorld -> Double -> Double -> IO (Vec2.Vec2)
 point_impl this !x !y = do
-        (Vec2.of_ (jd2f ((x / (jf2d (jget (this).scale))))) (jd2f ((y / (jf2d (jget (this).scale))))))
+        (Vec2.of_ (jd2f ((x / ((jf2d (jget (this).scale)))))) (jd2f ((y / ((jf2d (jget (this).scale)))))))
 
 
 center :: (JavaObjectClass this_) => this_ -> GDObject.GDObject -> IO (Vec2.Vec2)
@@ -494,52 +505,54 @@ center_super object_ a1 = (center_impl (javaCast object_ :: GDPhysicsWorld)) a1
 
 center_impl :: GDPhysicsWorld -> GDObject.GDObject -> IO (Vec2.Vec2)
 center_impl this anyType = do
-        hoisted_N73230 <- (GDObject.x anyType)
-        hoisted_N73250 <- jpure ((jget (anyType).width))
-        hoisted_N73281 <- (GDObject.y anyType)
-        (GDPhysicsWorld.point this ((Prelude.fromIntegral hoisted_N73230) + ((Prelude.fromIntegral hoisted_N73250) * 0.5)) ((Prelude.fromIntegral hoisted_N73281) + ((Prelude.fromIntegral (jget (anyType).height)) * 0.5)))
+        hoisted_N74232 <- (GDObject.x anyType)
+        hoisted_N74263 <- jpure ((jget (anyType).width))
+        hoisted_N74307 <- (GDObject.y anyType)
+        (GDPhysicsWorld.point this (((Prelude.fromIntegral hoisted_N74232)) + (((Prelude.fromIntegral hoisted_N74263)) * 0.5)) (((Prelude.fromIntegral hoisted_N74307)) + (((Prelude.fromIntegral (jget (anyType).height))) * 0.5)))
 
 
-attach :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> String -> IO (Entry.Entry)
+attach :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> String -> IO (GDPhysicsWorldEntry.GDPhysicsWorldEntry)
 attach object_ a1 a2 = jmethod object_ "attach" (\() -> (attach_impl (javaCast object_ :: GDPhysicsWorld))) () a1 a2
 
-attach_super :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> String -> IO (Entry.Entry)
+attach_super :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> String -> IO (GDPhysicsWorldEntry.GDPhysicsWorldEntry)
 attach_super object_ a1 a2 = (attach_impl (javaCast object_ :: GDPhysicsWorld)) a1 a2
 
-attach_impl :: GDPhysicsWorld -> GDGameLayer.GDGameLayer -> String -> IO (Entry.Entry)
+attach_impl :: GDPhysicsWorld -> GDGameLayer.GDGameLayer -> String -> IO (GDPhysicsWorldEntry.GDPhysicsWorldEntry)
 attach_impl this layer !name = do
     javaCatchReturn $ do
         (IdentityHashMap.containsKey ((jget (this).bodies)) layer) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
-            javaReturn =<< (IdentityHashMap.get ((jget (this).bodies)) layer)
-        config <- (fmap (\value_ -> javaCast value_ :: Config.Config) (HashMap.get ((jget (this).templates)) name))
+            hoisted_N74482 <- (IdentityHashMap.get ((jget (this).bodies)) layer)
+            javaReturn ((javaCast hoisted_N74482 :: GDPhysicsWorldEntry.GDPhysicsWorldEntry))
+        hoisted_N74554 <- (HashMap.get ((jget (this).templates)) name)
+        config <- jpure ((javaCast hoisted_N74554 :: GDPhysicsWorldConfig.GDPhysicsWorldConfig))
         when (config == javaNull) $ do
             javaThrow ((JavaException "IllegalStateException" (jconcatStrings [("Missing Physics2 definition "), (name)])))
         anyType <- jpure ((jget (layer).gdObject))
-        hoisted_N73655 <- jpure ((jget (config).body))
-        hoisted_N73674 <- (GDPhysicsWorld.center this anyType)
-        Control.Monad.void (set ((jget (hoisted_N73655).position)) (hoisted_N73674))
-        hoisted_N73713 <- jpure ((jget (config).body))
-        hoisted_N73750 <- (GDObject.angle_j0 anyType)
-        jset (hoisted_N73713).angle ((jd2f ((hoisted_N73750) * pi / 180)))
+        hoisted_N74769 <- jpure ((jget (config).body))
+        hoisted_N74792 <- (GDPhysicsWorld.center this anyType)
+        Control.Monad.void (Vec2.set ((jget (hoisted_N74769).position)) (hoisted_N74792))
+        hoisted_N74840 <- jpure ((jget (config).body))
+        hoisted_N74885 <- (GDObject.angle_j0 anyType)
+        jset (hoisted_N74840).angle ((jd2f ((Prelude.fromIntegral hoisted_N74885) * pi / 180)))
         body <- (World.createBody ((jget (this).world)) (jget (config).body))
         readIORef (config).circle >>= \javaGuardValue_ -> if javaGuardValue_ then do
             circle <- (CircleShape.new_)
-            hoisted_N74440 <- (GDPhysicsWorld.point this (jget (config).offsetX) (jget (config).offsetY))
-            Control.Monad.void (set ((jget (circle).m_p)) (hoisted_N74440))
-            radius <- jpure ((if ((jget (config).width) > 0.0) then (jget (config).width) else ((Prelude.fromIntegral ((jint ((jget (anyType).width) + (jget (anyType).height))))) * 0.25)))
-            jset (circle).m_radius ((jd2f (((jmax (0.1) (radius)) / (jf2d (jget (this).scale))))))
-            jset ((jget (config).fixture)).shape (circle)
+            hoisted_N75724 <- (GDPhysicsWorld.point this (jget (config).offsetX) (jget (config).offsetY))
+            Control.Monad.void (Vec2.set ((jget (circle).m_p)) (hoisted_N75724))
+            radius <- jpure ((if ((jget (config).width) > ((0 :: Double))) then (jget (config).width) else (((Prelude.fromIntegral ((jint ((jget (anyType).width) + (jget (anyType).height)))))) * 0.25)))
+            jset (javaCast (circle) :: Box2dShape.Box2dShape).m_radius ((jd2f (((jmax (0.1) (radius)) / ((jf2d (jget (this).scale)))))))
+            jset ((jget (config).fixture)).shape (javaCast (circle))
         else do
             rectangle <- (PolygonShape.new_)
-            w <- jpure ((if ((jget (config).width) > 0.0) then (jget (config).width) else (Prelude.fromIntegral (jget (anyType).width))))
-            h <- jpure ((if ((jget (config).height) > 0.0) then (jget (config).height) else (Prelude.fromIntegral (jget (anyType).height))))
-            hoisted_N74169 <- jpure ((jget (this).scale))
-            hoisted_N74237 <- jpure ((jget (this).scale))
-            hoisted_N74255 <- (GDPhysicsWorld.point this (jget (config).offsetX) (jget (config).offsetY))
-            Control.Monad.void (PolygonShape.setAsOrientedBox rectangle (jd2f ((((jmax (0.1) (w)) * 0.5) / (jf2d hoisted_N74169)))) (jd2f ((((jmax (0.1) (h)) * 0.5) / (jf2d hoisted_N74237)))) (hoisted_N74255) 0)
-            jset ((jget (config).fixture)).shape (rectangle)
+            w <- jpure ((if ((jget (config).width) > ((0 :: Double))) then (jget (config).width) else (Prelude.fromIntegral (jget (anyType).width))))
+            h <- jpure ((if ((jget (config).height) > ((0 :: Double))) then (jget (config).height) else (Prelude.fromIntegral (jget (anyType).height))))
+            hoisted_N75390 <- jpure ((jget (this).scale))
+            hoisted_N75477 <- jpure ((jget (this).scale))
+            hoisted_N75502 <- (GDPhysicsWorld.point this (jget (config).offsetX) (jget (config).offsetY))
+            Control.Monad.void (PolygonShape.setAsOrientedBox rectangle (jd2f ((((jmax (0.1) (w)) * 0.5) / ((jf2d hoisted_N75390))))) (jd2f ((((jmax (0.1) (h)) * 0.5) / ((jf2d hoisted_N75477))))) (hoisted_N75502) (0 :: Float))
+            jset ((jget (config).fixture)).shape (javaCast (rectangle))
         Control.Monad.void (Body.createFixture body (jget (config).fixture))
-        entry <- (Entry.new_3 body config anyType)
+        entry <- (GDPhysicsWorldEntry.new_3 body config anyType)
         jset (entry).seen ((jget (this).frame))
         Control.Monad.void (IdentityHashMap.put ((jget (this).bodies)) layer entry)
         jpure (entry)
@@ -561,18 +574,18 @@ connect_impl this !type_ first second data_ = do
         b <- (GDPhysicsWorld.body this second)
         when (type_ == "Physics2::AddMotorJoint") $ do
             link <- (FrictionJointDef.new_)
-            jset (link).bodyA (a)
-            jset (link).bodyB (b)
-            hoisted_N77607 <- (GDInstruction.p data_ 9)
-            assignedValue <- (GDPhysicsJoints.enabled (hoisted_N77607))
-            jset (link).collideConnected (assignedValue)
+            jset (javaCast (link) :: JointDef.JointDef).bodyA (a)
+            jset (javaCast (link) :: JointDef.JointDef).bodyB (b)
+            hoisted_N79385 <- (GDInstruction.p data_ 9)
+            assignedValue <- (GDPhysicsJoints.enabled (hoisted_N79385))
+            jset (javaCast (link) :: JointDef.JointDef).collideConnected (assignedValue)
             drive <- (Drive.new_2 data_ (jget (this).scale))
-            handle <- (World.createJoint ((jget (this).world)) link)
+            handle <- (World.createJoint ((jget (this).world)) (javaCast link))
             Control.Monad.void (IdentityHashMap.put ((jget (this).drives)) handle drive)
             javaReturn =<< (GDPhysicsWorld.add this handle)
-        hoisted_N77872 <- (GDPhysicsJoints.create type_ a b data_ (jget (this).scale))
-        hoisted_N77852 <- (World.createJoint ((jget (this).world)) (hoisted_N77872))
-        (GDPhysicsWorld.add this (hoisted_N77852))
+        hoisted_N79696 <- (GDPhysicsJoints.create type_ a b data_ (jget (this).scale))
+        hoisted_N79669 <- (World.createJoint ((jget (this).world)) (hoisted_N79696))
+        (GDPhysicsWorld.add this (hoisted_N79669))
 
 
 -- throws Exception
@@ -585,25 +598,27 @@ gear_super object_ a1 = (gear_impl (javaCast object_ :: GDPhysicsWorld)) a1
 gear_impl :: GDPhysicsWorld -> GDInstruction.GDInstruction -> IO (Int)
 gear_impl this data_ = do
     javaCatchReturn $ do
-        hoisted_N78114 <- (GDInstruction.n data_ 2)
-        first <- (fmap (\value_ -> javaCast value_ :: Joint.Joint) (HashMap.get ((jget (this).joints)) (jd2i hoisted_N78114)))
-        hoisted_N78201 <- (GDInstruction.n data_ 3)
-        second <- (fmap (\value_ -> javaCast value_ :: Joint.Joint) (HashMap.get ((jget (this).joints)) (jd2i hoisted_N78201)))
+        hoisted_N79973 <- (GDInstruction.n data_ 2)
+        hoisted_N79931 <- (HashMap.get ((jget (this).joints)) ((jd2i hoisted_N79973)))
+        first <- jpure ((javaCast hoisted_N79931 :: Joint.Joint))
+        hoisted_N80090 <- (GDInstruction.n data_ 3)
+        hoisted_N80048 <- (HashMap.get ((jget (this).joints)) ((jd2i hoisted_N80090)))
+        second <- jpure ((javaCast hoisted_N80048 :: Joint.Joint))
         when (((first == second) || (Prelude.not (((javaInstanceOf first "RevoluteJoint") || (javaInstanceOf first "PrismaticJoint"))))) || (Prelude.not (((javaInstanceOf second "RevoluteJoint") || (javaInstanceOf second "PrismaticJoint"))))) $ do
             javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral (0) :: Int32) :: Int) :: Int)
         gear <- (GearJointDef.new_)
         jset (gear).joint1 (first)
         jset (gear).joint2 (second)
         assignedValue <- (Joint.getBodyB first)
-        jset (gear).bodyA (assignedValue)
+        jset (javaCast (gear) :: JointDef.JointDef).bodyA (assignedValue)
         assignedValue <- (Joint.getBodyB second)
-        jset (gear).bodyB (assignedValue)
-        jset (gear).ratio ((if ((Prelude.length (jio (GDInstruction.p data_ 4))) == 0) then 1 else (jd2f (jio (GDInstruction.n data_ 4)))))
-        hoisted_N78743 <- (GDInstruction.p data_ 5)
-        assignedValue <- (GDPhysicsJoints.enabled (hoisted_N78743))
-        jset (gear).collideConnected (assignedValue)
-        hoisted_N78785 <- (World.createJoint ((jget (this).world)) gear)
-        (GDPhysicsWorld.add this (hoisted_N78785))
+        jset (javaCast (gear) :: JointDef.JointDef).bodyB (assignedValue)
+        jset (gear).ratio ((if ((Prelude.length (jio (GDInstruction.p data_ 4))) == 0) then (1 :: Float) else (jd2f (jio (GDInstruction.n data_ 4)))))
+        hoisted_N80740 <- (GDInstruction.p data_ 5)
+        assignedValue <- (GDPhysicsJoints.enabled (hoisted_N80740))
+        jset (javaCast (gear) :: JointDef.JointDef).collideConnected (assignedValue)
+        hoisted_N80790 <- (World.createJoint ((jget (this).world)) (javaCast gear))
+        (GDPhysicsWorld.add this (hoisted_N80790))
 
 
 sleeping :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> IO (Bool)
@@ -614,8 +629,8 @@ sleeping_super object_ a1 = (sleeping_impl (javaCast object_ :: GDPhysicsWorld))
 
 sleeping_impl :: GDPhysicsWorld -> GDGameLayer.GDGameLayer -> IO (Bool)
 sleeping_impl this layer = do
-        hoisted_N78912 <- (IdentityHashMap.containsKey ((jget (this).bodies)) layer)
-        jpure ((hoisted_N78912 && (Prelude.not (jio (Body.isAwake ((jio (GDPhysicsWorld.body this layer))))))))
+        hoisted_N80934 <- (IdentityHashMap.containsKey ((jget (this).bodies)) layer)
+        jpure ((hoisted_N80934 && (Prelude.not (jio (Body.isAwake ((jio (GDPhysicsWorld.body this layer))))))))
 
 
 firstJointBody :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> Int -> IO (Bool)
@@ -626,8 +641,8 @@ firstJointBody_super object_ a1 a2 = (firstJointBody_impl (javaCast object_ :: G
 
 firstJointBody_impl :: GDPhysicsWorld -> GDGameLayer.GDGameLayer -> Int -> IO (Bool)
 firstJointBody_impl this layer !id = do
-        hoisted_N79036 <- (HashMap.containsKey ((jget (this).joints)) id)
-        jpure (((hoisted_N79036 && (jio (IdentityHashMap.containsKey ((jget (this).bodies)) layer))) && ((jio (Joint.getBodyA ((jio (HashMap.get ((jget (this).joints)) id))))) == (jio (GDPhysicsWorld.body this layer)))))
+        hoisted_N81076 <- (HashMap.containsKey ((jget (this).joints)) (id))
+        jpure (((hoisted_N81076 && (jio (IdentityHashMap.containsKey ((jget (this).bodies)) layer))) && ((jio (Joint.getBodyA (((javaCast (jio (HashMap.get ((jget (this).joints)) (id))) :: Joint.Joint))))) == (jio (GDPhysicsWorld.body this layer)))))
 
 
 -- throws Exception
@@ -639,11 +654,11 @@ changeGravityY_super object_ a1 = (changeGravityY_impl (javaCast object_ :: GDPh
 
 changeGravityY_impl :: GDPhysicsWorld -> GDInstruction.GDInstruction -> IO (())
 changeGravityY_impl this data_ = do
-        hoisted_N79254 <- (World.getGravity ((jget (this).world)))
-        hoisted_N79247 <- jpure ((jget (hoisted_N79254).x))
-        hoisted_N79305 <- (World.getGravity ((jget (this).world)))
-        hoisted_N79279 <- (GDInstruction.speedValue data_ (Prelude.realToFrac (jnumericDouble (jget (hoisted_N79305).y))) 2)
-        Control.Monad.void (GDPhysicsWorld.gravity this (Prelude.realToFrac (jnumericDouble hoisted_N79247)) (hoisted_N79279))
+        hoisted_N81361 <- (World.getGravity ((jget (this).world)))
+        hoisted_N81352 <- jpure ((jget (hoisted_N81361).x))
+        hoisted_N81424 <- (World.getGravity ((jget (this).world)))
+        hoisted_N81393 <- (GDInstruction.speedValue data_ (jf2d (jget (hoisted_N81424).y)) 2)
+        Control.Monad.void (GDPhysicsWorld.gravity this (jf2d hoisted_N81352) (hoisted_N81393))
         pure ()
 
 
@@ -656,22 +671,24 @@ jointValue_super object_ a1 a2 = (jointValue_impl (javaCast object_ :: GDPhysics
 jointValue_impl :: GDPhysicsWorld -> String -> Int -> IO (Double)
 jointValue_impl this !property !id = do
     javaCatchReturn $ do
-        joint <- (fmap (\value_ -> javaCast value_ :: Joint.Joint) (HashMap.get ((jget (this).joints)) id))
+        hoisted_N81543 <- (HashMap.get ((jget (this).joints)) (id))
+        joint <- jpure ((javaCast hoisted_N81543 :: Joint.Joint))
         (IdentityHashMap.containsKey ((jget (this).drives)) joint) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
-            drive <- (fmap (\value_ -> javaCast value_ :: Drive.Drive) (IdentityHashMap.get ((jget (this).drives)) joint))
+            hoisted_N81679 <- (IdentityHashMap.get ((jget (this).drives)) joint)
+            drive <- jpure ((javaCast hoisted_N81679 :: Drive.Drive))
             when ("MotorJointOffsetX" == property) $ do
-                javaReturn (((jget ((jget (drive).offset)).x) * (jget (this).scale)) :: Double)
+                javaReturn ((jf2d ((jget ((jget (drive).offset)).x) * (jget (this).scale))) :: Double)
             when ("MotorJointOffsetY" == property) $ do
-                javaReturn (((jget ((jget (drive).offset)).y) * (jget (this).scale)) :: Double)
+                javaReturn ((jf2d ((jget ((jget (drive).offset)).y) * (jget (this).scale))) :: Double)
             when ("MotorJointAngularOffset" == property) $ do
-                javaReturn (((jget (drive).angle) * 180 / pi) :: Double)
+                javaReturn (((jf2d (jget (drive).angle)) * 180 / pi) :: Double)
             when ("MotorJointMaxForce" == property) $ do
                 javaReturn ((jf2d (jget (drive).force)) :: Double)
             when ("MotorJointMaxTorque" == property) $ do
                 javaReturn ((jf2d (jget (drive).torque)) :: Double)
             when ("MotorJointCorrectionFactor" == property) $ do
                 javaReturn ((jf2d (jget (drive).correction)) :: Double)
-            javaReturn (0.0 :: Double)
+            javaReturn ((0 :: Double) :: Double)
         (GDPhysicsJointSettings.read (jget (this).joints) joint property (jget (this).scale) (jget (this).inverseStep))
 
 
@@ -685,17 +702,18 @@ adjustJoint_super object_ a1 a2 = (adjustJoint_impl (javaCast object_ :: GDPhysi
 adjustJoint_impl :: GDPhysicsWorld -> String -> GDInstruction.GDInstruction -> IO (())
 adjustJoint_impl this !type_ data_ = do
     javaCatchReturn $ do
-        hoisted_N80133 <- (GDInstruction.n data_ 2)
-        id <- jpure ((jd2i hoisted_N80133))
-        (HashMap.containsKey ((jget (this).joints)) id) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
+        hoisted_N82434 <- (GDInstruction.n data_ 2)
+        id <- jpure ((jd2i hoisted_N82434))
+        (HashMap.containsKey ((jget (this).joints)) (id)) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
             javaReturn (())
-        joint <- (fmap (\value_ -> javaCast value_ :: Joint.Joint) (HashMap.get ((jget (this).joints)) id))
+        hoisted_N82566 <- (HashMap.get ((jget (this).joints)) (id))
+        joint <- jpure ((javaCast hoisted_N82566 :: Joint.Joint))
         property <- jpure ((Prelude.drop (Prelude.length "Physics2::") type_))
-        Control.Monad.void (Joint.setAwake ((jio (Joint.getBodyA joint))) True)
-        Control.Monad.void (Joint.setAwake ((jio (Joint.getBodyB joint))) True)
+        Control.Monad.void (Body.setAwake ((jio (Joint.getBodyA joint))) True)
+        Control.Monad.void (Body.setAwake ((jio (Joint.getBodyB joint))) True)
         if (Data.List.isPrefixOf "Enable" property) then do
-            hoisted_N81968 <- (GDInstruction.p data_ 3)
-            enabled <- (GDPhysicsJoints.enabled (hoisted_N81968))
+            hoisted_N84593 <- (GDInstruction.p data_ 3)
+            enabled <- (GDPhysicsJoints.enabled (hoisted_N84593))
             if (javaInstanceOf joint "RevoluteJoint") then do
                 if (property == "EnableRevoluteJointLimits") then do
                     Control.Monad.void (RevoluteJoint.enableLimit (((javaCast joint :: RevoluteJoint.RevoluteJoint))) enabled)
@@ -709,42 +727,43 @@ adjustJoint_impl this !type_ data_ = do
             else when ((javaInstanceOf joint "WheelJoint") && (property == "EnableWheelJointMotor")) $ do
                 Control.Monad.void (WheelJoint.enableMotor (((javaCast joint :: WheelJoint.WheelJoint))) enabled)
         else if ((property == "RevoluteJointLimits") && (javaInstanceOf joint "RevoluteJoint")) then do
-            hoisted_N81716 <- (GDInstruction.n data_ 3)
-            lower <- jpure ((jd2f ((hoisted_N81716) * pi / 180)))
-            hoisted_N81796 <- (GDInstruction.n data_ 4)
-            upper <- jpure ((jd2f ((hoisted_N81796) * pi / 180)))
+            hoisted_N84319 <- (GDInstruction.n data_ 3)
+            lower <- jpure ((jd2f ((hoisted_N84319) * pi / 180)))
+            hoisted_N84405 <- (GDInstruction.n data_ 4)
+            upper <- jpure ((jd2f ((hoisted_N84405) * pi / 180)))
             when (lower <= upper) $ do
                 Control.Monad.void (RevoluteJoint.setLimits (((javaCast joint :: RevoluteJoint.RevoluteJoint))) lower upper)
         else if ((property == "PrismaticJointLimits") && (javaInstanceOf joint "PrismaticJoint")) then do
-            hoisted_N81454 <- (GDInstruction.n data_ 3)
-            lower <- jpure (((jd2f hoisted_N81454) / (jget (this).scale)))
-            hoisted_N81531 <- (GDInstruction.n data_ 4)
-            upper <- jpure (((jd2f hoisted_N81531) / (jget (this).scale)))
+            hoisted_N84026 <- (GDInstruction.n data_ 3)
+            lower <- jpure (((jd2f hoisted_N84026) / (jget (this).scale)))
+            hoisted_N84113 <- (GDInstruction.n data_ 4)
+            upper <- jpure (((jd2f hoisted_N84113) / (jget (this).scale)))
             when (lower <= upper) $ do
                 Control.Monad.void (PrismaticJoint.setLimits (((javaCast joint :: PrismaticJoint.PrismaticJoint))) lower upper)
         else (IdentityHashMap.containsKey ((jget (this).drives)) joint) >>= \javaGuardValue_ -> if javaGuardValue_ then do
-            drive <- (fmap (\value_ -> javaCast value_ :: Drive.Drive) (IdentityHashMap.get ((jget (this).drives)) joint))
+            hoisted_N83148 <- (IdentityHashMap.get ((jget (this).drives)) joint)
+            drive <- jpure ((javaCast hoisted_N83148 :: Drive.Drive))
             if (property == "MotorJointOffset") then do
-                hoisted_N81328 <- (GDInstruction.n data_ 3)
-                hoisted_N81356 <- jpure ((jget (this).scale))
-                hoisted_N81375 <- (GDInstruction.n data_ 4)
-                Control.Monad.void (Vec2.setXY ((jget (drive).offset)) ((jd2f hoisted_N81328) / hoisted_N81356) ((jd2f hoisted_N81375) / (jget (this).scale)))
+                hoisted_N83880 <- (GDInstruction.n data_ 3)
+                hoisted_N83912 <- jpure ((jget (this).scale))
+                hoisted_N83937 <- (GDInstruction.n data_ 4)
+                Control.Monad.void (Vec2.setXY ((jget (drive).offset)) ((jd2f hoisted_N83880) / hoisted_N83912) ((jd2f hoisted_N83937) / (jget (this).scale)))
             else do
-                hoisted_N80847 <- (GDPhysicsWorld.jointValue this property id)
-                hoisted_N80828 <- (GDInstruction.speedValue data_ (hoisted_N80847) 3)
-                value <- jpure ((jd2f hoisted_N80828))
-                if ((property == "MotorJointMaxForce") && (value >= 0.0)) then do
+                hoisted_N83292 <- (GDPhysicsWorld.jointValue this property id)
+                hoisted_N83270 <- (GDInstruction.speedValue data_ (hoisted_N83292) 3)
+                value <- jpure ((jd2f hoisted_N83270))
+                if ((property == "MotorJointMaxForce") && (value >= ((0 :: Float)))) then do
                     jset (drive).force (value)
-                else if ((property == "MotorJointMaxTorque") && (value >= 0.0)) then do
+                else if ((property == "MotorJointMaxTorque") && (value >= ((0 :: Float)))) then do
                     jset (drive).torque (value)
-                else if (((property == "MotorJointCorrectionFactor") && (value >= 0.0)) && (value <= 1.0)) then do
+                else if (((property == "MotorJointCorrectionFactor") && (value >= ((0 :: Float)))) && (value <= ((1 :: Float)))) then do
                     jset (drive).correction (value)
                 else when (property == "MotorJointAngularOffset") $ do
-                    jset (drive).angle ((jd2f (value * pi / 180)))
+                    jset (drive).angle ((jd2f ((jf2d value) * pi / 180)))
         else do
-            hoisted_N80644 <- (GDPhysicsWorld.jointValue this property id)
-            hoisted_N80625 <- (GDInstruction.speedValue data_ (hoisted_N80644) 3)
-            Control.Monad.void (GDPhysicsJointSettings.update joint property (hoisted_N80625) (jget (this).scale))
+            hoisted_N83049 <- (GDPhysicsWorld.jointValue this property id)
+            hoisted_N83027 <- (GDInstruction.speedValue data_ (hoisted_N83049) 3)
+            Control.Monad.void (GDPhysicsJointSettings.update joint property (hoisted_N83027) (jget (this).scale))
     pure ()
 
 
@@ -757,8 +776,8 @@ add_super object_ a1 = (add_impl (javaCast object_ :: GDPhysicsWorld)) a1
 add_impl :: GDPhysicsWorld -> Joint.Joint -> IO (Int)
 add_impl this joint = do
         id <- jpure ((jpreIncrement (this).sequence (jint . (+ 1))))
-        Control.Monad.void (HashMap.put ((jget (this).joints)) id joint)
-        Control.Monad.void (Joint.setAwake ((jio (Joint.getBodyB joint))) True)
+        Control.Monad.void (HashMap.put ((jget (this).joints)) (id) joint)
+        Control.Monad.void (Body.setAwake ((jio (Joint.getBodyB joint))) True)
         jpure ((Prelude.fromIntegral (Prelude.fromIntegral (id) :: Int32) :: Int))
 
 
@@ -771,16 +790,16 @@ mouse_super object_ a1 a2 a3 a4 a5 a6 = (mouse_impl (javaCast object_ :: GDPhysi
 mouse_impl :: GDPhysicsWorld -> GDGameLayer.GDGameLayer -> Double -> Double -> Double -> Double -> Double -> IO (Int)
 mouse_impl this layer !x !y !force !frequency !damping = do
         joint <- (MouseJointDef.new_)
-        jset (joint).bodyA ((jget (this).fixed))
-        hoisted_N82880 <- (GDPhysicsWorld.attach this layer (jget ((jget (layer).gdObject)).name))
-        jset (joint).bodyB ((jget (hoisted_N82880).body))
-        hoisted_N82957 <- (GDPhysicsWorld.point this (x) (y))
-        Control.Monad.void (set ((jget (joint).target)) (hoisted_N82957))
-        jset (joint).maxForce ((jd2f (jmax (0) (force))))
-        jset (joint).frequencyHz ((if (frequency > 0.0) then (jd2f frequency) else 1))
-        jset (joint).dampingRatio ((jd2f (jmax (0) (damping))))
-        hoisted_N83209 <- (World.createJoint ((jget (this).world)) joint)
-        (GDPhysicsWorld.add this (hoisted_N83209))
+        jset (javaCast (joint) :: JointDef.JointDef).bodyA ((jget (this).fixed))
+        hoisted_N85637 <- (GDPhysicsWorld.attach this layer (jget ((jget (layer).gdObject)).name))
+        jset (javaCast (joint) :: JointDef.JointDef).bodyB ((jget (hoisted_N85637).body))
+        hoisted_N85735 <- (GDPhysicsWorld.point this (x) (y))
+        Control.Monad.void (Vec2.set ((jget (joint).target)) (hoisted_N85735))
+        jset (joint).maxForce ((jd2f (jmax (0 :: Double) (force))))
+        jset (joint).frequencyHz ((if (frequency > ((0 :: Double))) then (jd2f frequency) else (1 :: Float)))
+        jset (joint).dampingRatio ((jd2f (jmax (0 :: Double) (damping))))
+        hoisted_N86048 <- (World.createJoint ((jget (this).world)) (javaCast joint))
+        (GDPhysicsWorld.add this (hoisted_N86048))
 
 
 target :: (JavaObjectClass this_) => this_ -> Int -> Double -> Double -> IO (())
@@ -791,10 +810,10 @@ target_super object_ a1 a2 a3 = (target_impl (javaCast object_ :: GDPhysicsWorld
 
 target_impl :: GDPhysicsWorld -> Int -> Double -> Double -> IO (())
 target_impl this !id !x !y = do
-        when (javaInstanceOf (jio (HashMap.get ((jget (this).joints)) id)) "MouseJoint") $ do
-            hoisted_N83454 <- (HashMap.get ((jget (this).joints)) id)
-            hoisted_N83496 <- (GDPhysicsWorld.point this (x) (y))
-            Control.Monad.void (MouseJoint.setTarget (((javaCast hoisted_N83454 :: MouseJoint.MouseJoint))) (hoisted_N83496))
+        when (javaInstanceOf (javaCast (jio (HashMap.get ((jget (this).joints)) (id))) :: Joint.Joint) "MouseJoint") $ do
+            hoisted_N86333 <- (HashMap.get ((jget (this).joints)) (id))
+            hoisted_N86394 <- (GDPhysicsWorld.point this (x) (y))
+            Control.Monad.void (MouseJoint.setTarget (((javaCast hoisted_N86333 :: MouseJoint.MouseJoint))) (hoisted_N86394))
         pure ()
 
 
@@ -806,8 +825,9 @@ remove_super object_ a1 = (remove_impl (javaCast object_ :: GDPhysicsWorld)) a1
 
 remove_impl :: GDPhysicsWorld -> Int -> IO (())
 remove_impl this !id = do
-        (HashMap.containsKey ((jget (this).joints)) id) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
-            joint <- (fmap (\value_ -> javaCast value_ :: Joint.Joint) (HashMap.remove ((jget (this).joints)) id))
+        (HashMap.containsKey ((jget (this).joints)) (id)) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
+            hoisted_N86603 <- (HashMap.remove ((jget (this).joints)) (id))
+            joint <- jpure ((javaCast hoisted_N86603 :: Joint.Joint))
             Control.Monad.void (IdentityHashMap.remove ((jget (this).drives)) joint)
             Control.Monad.void (World.destroyJoint ((jget (this).world)) joint)
         pure ()
@@ -822,12 +842,12 @@ pivot_super object_ a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 = (pivot_impl (javaCast objec
 pivot_impl :: GDPhysicsWorld -> GDGameLayer.GDGameLayer -> Double -> Double -> Bool -> Double -> Double -> Double -> Bool -> Double -> Double -> IO (Int)
 pivot_impl this layer !x !y !limit !reference !lower !upper !motor !speed !torque = do
         joint <- (RevoluteJointDef.new_)
-        hoisted_N83903 <- jpure ((jget (this).fixed))
-        hoisted_N83941 <- jpure ((jget ((jget (layer).gdObject)).name))
-        hoisted_N83921 <- (GDPhysicsWorld.attach this layer (hoisted_N83941))
-        hoisted_N83914 <- jpure ((jget (hoisted_N83921).body))
-        hoisted_N83968 <- (GDPhysicsWorld.point this (x) (y))
-        Control.Monad.void (RevoluteJointDef.initialize joint hoisted_N83903 (hoisted_N83914) (hoisted_N83968))
+        hoisted_N86871 <- jpure ((jget (this).fixed))
+        hoisted_N86922 <- jpure ((jget ((jget (layer).gdObject)).name))
+        hoisted_N86897 <- (GDPhysicsWorld.attach this layer (hoisted_N86922))
+        hoisted_N86887 <- jpure ((jget (hoisted_N86897).body))
+        hoisted_N86957 <- (GDPhysicsWorld.point this (x) (y))
+        Control.Monad.void (RevoluteJointDef.initialize joint hoisted_N86871 (hoisted_N86887) (hoisted_N86957))
         jset (joint).referenceAngle ((jd2f (reference * pi / 180)))
         jset (joint).enableLimit (limit)
         jset (joint).lowerAngle ((jd2f (lower * pi / 180)))
@@ -835,8 +855,8 @@ pivot_impl this layer !x !y !limit !reference !lower !upper !motor !speed !torqu
         jset (joint).enableMotor (motor)
         jset (joint).motorSpeed ((jd2f (speed * pi / 180)))
         jset (joint).maxMotorTorque ((jd2f torque))
-        hoisted_N84373 <- (World.createJoint ((jget (this).world)) joint)
-        (GDPhysicsWorld.add this (hoisted_N84373))
+        hoisted_N87422 <- (World.createJoint ((jget (this).world)) (javaCast joint))
+        (GDPhysicsWorld.add this (hoisted_N87422))
 
 
 reactionForce :: (JavaObjectClass this_) => this_ -> Int -> IO (Double)
@@ -848,11 +868,13 @@ reactionForce_super object_ a1 = (reactionForce_impl (javaCast object_ :: GDPhys
 reactionForce_impl :: GDPhysicsWorld -> Int -> IO (Double)
 reactionForce_impl this !id = do
     javaCatchReturn $ do
-        (HashMap.containsKey ((jget (this).joints)) id) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
-            javaReturn (0.0 :: Double)
+        (HashMap.containsKey ((jget (this).joints)) (id)) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
+            javaReturn ((0 :: Double) :: Double)
         force <- (Vec2.new_)
-        Control.Monad.void (Joint.getReactionForce ((jio (HashMap.get ((jget (this).joints)) id))) 60 force)
-        (fmap Prelude.fromIntegral (Vec2.length force))
+        hoisted_N87831 <- (HashMap.get ((jget (this).joints)) (id))
+        Control.Monad.void (Joint.getReactionForce (((javaCast hoisted_N87831 :: Joint.Joint))) (60 :: Float) force)
+        hoisted_N87915 <- (Vec2.length force)
+        jpure ((jf2d hoisted_N87915))
 
 
 body :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> IO (Body.Body)
@@ -863,8 +885,8 @@ body_super object_ a1 = (body_impl (javaCast object_ :: GDPhysicsWorld)) a1
 
 body_impl :: GDPhysicsWorld -> GDGameLayer.GDGameLayer -> IO (Body.Body)
 body_impl this layer = do
-        hoisted_N84861 <- (GDPhysicsWorld.attach this layer (jget ((jget (layer).gdObject)).name))
-        jpure ((jget (hoisted_N84861).body))
+        hoisted_N87993 <- (GDPhysicsWorld.attach this layer (jget ((jget (layer).gdObject)).name))
+        jpure ((jget (hoisted_N87993).body))
 
 
 stationary :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> IO (Bool)
@@ -875,8 +897,8 @@ stationary_super object_ a1 = (stationary_impl (javaCast object_ :: GDPhysicsWor
 
 stationary_impl :: GDPhysicsWorld -> GDGameLayer.GDGameLayer -> IO (Bool)
 stationary_impl this layer = do
-        hoisted_N84973 <- (Body.getType ((jio (GDPhysicsWorld.body this layer))))
-        jpure ((hoisted_N84973 == BodyType.sTATIC))
+        hoisted_N88119 <- (Body.getType ((jio (GDPhysicsWorld.body this layer))))
+        jpure ((hoisted_N88119 == BodyType.sTATIC))
 
 
 stationaryMode :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> IO (())
@@ -902,7 +924,7 @@ fixedRotation_impl this layer !fixed = do
         body <- (GDPhysicsWorld.body this layer)
         (Body.isFixedRotation body) >>= \javaGuardValue_ -> when (javaGuardValue_ /= fixed) $ do
             when fixed $ do
-                Control.Monad.void (Body.setAngularVelocity body 0)
+                Control.Monad.void (Body.setAngularVelocity body (0 :: Float))
             Control.Monad.void (Body.setFixedRotation body fixed)
             Control.Monad.void (Body.setAwake body True)
         pure ()
@@ -917,21 +939,22 @@ resizeCircle_super object_ a1 a2 = (resizeCircle_impl (javaCast object_ :: GDPhy
 resizeCircle_impl :: GDPhysicsWorld -> GDGameLayer.GDGameLayer -> Int -> IO (())
 resizeCircle_impl this layer !diameter = do
     javaCatchReturn $ do
-        entry <- (fmap (\value_ -> javaCast value_ :: Entry.Entry) (IdentityHashMap.get ((jget (this).bodies)) layer))
+        hoisted_N88640 <- (IdentityHashMap.get ((jget (this).bodies)) layer)
+        entry <- jpure ((javaCast hoisted_N88640 :: GDPhysicsWorldEntry.GDPhysicsWorldEntry))
         when ((entry == javaNull) || (Prelude.not (jget ((jget (entry).config)).circle))) $ do
             javaReturn (())
         circle <- (CircleShape.new_)
-        hoisted_N85632 <- (GDPhysicsWorld.point this (jget ((jget (entry).config)).offsetX) (jget ((jget (entry).config)).offsetY))
-        Control.Monad.void (set ((jget (circle).m_p)) (hoisted_N85632))
-        jset (circle).m_radius ((jd2f (((jmax (0.1) ((Prelude.fromIntegral diameter) * 0.5)) / (jf2d (jget (this).scale))))))
-        jset ((jget ((jget (entry).config)).fixture)).shape (circle)
-        hoisted_N85877 <- (Body.getFixtureList ((jget (entry).body)))
-        Control.Monad.void (Body.destroyFixture ((jget (entry).body)) (hoisted_N85877))
+        hoisted_N88861 <- (GDPhysicsWorld.point this (jget ((jget (entry).config)).offsetX) (jget ((jget (entry).config)).offsetY))
+        Control.Monad.void (Vec2.set ((jget (circle).m_p)) (hoisted_N88861))
+        jset (javaCast (circle) :: Box2dShape.Box2dShape).m_radius ((jd2f (((jmax (0.1) (((Prelude.fromIntegral diameter)) * 0.5)) / ((jf2d (jget (this).scale)))))))
+        jset ((jget ((jget (entry).config)).fixture)).shape (javaCast (circle))
+        hoisted_N89168 <- (Body.getFixtureList ((jget (entry).body)))
+        Control.Monad.void (Body.destroyFixture ((jget (entry).body)) (hoisted_N89168))
         Control.Monad.void (Body.createFixture ((jget (entry).body)) (jget ((jget (entry).config)).fixture))
-        hoisted_N85999 <- jpure ((jget (layer).gdObject))
-        hoisted_N85987 <- (GDPhysicsWorld.center this (hoisted_N85999))
-        hoisted_N86017 <- (Body.getAngle ((jget (entry).body)))
-        Control.Monad.void (Body.setTransform ((jget (entry).body)) (hoisted_N85987) (hoisted_N86017))
+        hoisted_N89317 <- jpure ((jget (layer).gdObject))
+        hoisted_N89301 <- (GDPhysicsWorld.center this (hoisted_N89317))
+        hoisted_N89340 <- (Body.getAngle ((jget (entry).body)))
+        Control.Monad.void (Body.setTransform ((jget (entry).body)) (hoisted_N89301) (hoisted_N89340))
     pure ()
 
 
@@ -944,7 +967,7 @@ velocity_j2_super object_ a1 a2 = (velocity_j2_impl (javaCast object_ :: GDPhysi
 velocity_j2_impl :: GDPhysicsWorld -> GDGameLayer.GDGameLayer -> Bool -> IO (Double)
 velocity_j2_impl this layer !velocityX = do
         v <- (Body.getLinearVelocity ((jio (GDPhysicsWorld.body this layer))))
-        jpure ((((if velocityX then (jget (v).x) else (jget (v).y))) * (jget (this).scale)))
+        jpure ((jf2d (((if velocityX then (jget (v).x) else (jget (v).y))) * (jget (this).scale))))
 
 
 velocity_j3 :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> Double -> Double -> IO (())
@@ -956,8 +979,8 @@ velocity_j3_super object_ a1 a2 a3 = (velocity_j3_impl (javaCast object_ :: GDPh
 velocity_j3_impl :: GDPhysicsWorld -> GDGameLayer.GDGameLayer -> Double -> Double -> IO (())
 velocity_j3_impl this layer !x !y = do
         body <- (GDPhysicsWorld.body this layer)
-        hoisted_N86383 <- (GDPhysicsWorld.point this (x) (y))
-        Control.Monad.void (Body.setLinearVelocity body (hoisted_N86383))
+        hoisted_N89748 <- (GDPhysicsWorld.point this (x) (y))
+        Control.Monad.void (Body.setLinearVelocity body (hoisted_N89748))
         Control.Monad.void (Body.setAwake body True)
         pure ()
 
@@ -978,7 +1001,8 @@ damping_j1_super object_ a1 = (damping_j1_impl (javaCast object_ :: GDPhysicsWor
 
 damping_j1_impl :: GDPhysicsWorld -> GDGameLayer.GDGameLayer -> IO (Double)
 damping_j1_impl this layer = do
-        (Body.getLinearDamping ((jio (GDPhysicsWorld.body this layer))))
+        hoisted_N89917 <- (Body.getLinearDamping ((jio (GDPhysicsWorld.body this layer))))
+        jpure ((jf2d hoisted_N89917))
 
 
 damping_j2 :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> Double -> IO (())
@@ -989,8 +1013,8 @@ damping_j2_super object_ a1 a2 = (damping_j2_impl (javaCast object_ :: GDPhysics
 
 damping_j2_impl :: GDPhysicsWorld -> GDGameLayer.GDGameLayer -> Double -> IO (())
 damping_j2_impl this layer !value = do
-        hoisted_N86628 <- (GDPhysicsWorld.body this layer)
-        Control.Monad.void (Body.setLinearDamping hoisted_N86628 (jd2f (jmax (0) (value))))
+        hoisted_N90014 <- (GDPhysicsWorld.body this layer)
+        Control.Monad.void (Body.setLinearDamping hoisted_N90014 (jd2f (jmax (0 :: Double) (value))))
         pure ()
 
 -- The Java overloads of damping by their parameter count
@@ -1022,8 +1046,8 @@ dragging_super object_ a1 = (dragging_impl (javaCast object_ :: GDPhysicsWorld))
 
 dragging_impl :: GDPhysicsWorld -> GDGameLayer.GDGameLayer -> IO (Bool)
 dragging_impl this layer = do
-        hoisted_N86884 <- (IdentityHashMap.containsKey ((jget (this).bodies)) layer)
-        jpure ((hoisted_N86884 && ((jget ((jio (IdentityHashMap.get ((jget (this).bodies)) layer))).dragId) > 0)))
+        hoisted_N90294 <- (IdentityHashMap.containsKey ((jget (this).bodies)) layer)
+        jpure ((hoisted_N90294 && ((jget (((javaCast (jio (IdentityHashMap.get ((jget (this).bodies)) layer)) :: GDPhysicsWorldEntry.GDPhysicsWorldEntry))).dragId) > 0)))
 
 
 release :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> IO (())
@@ -1035,7 +1059,8 @@ release_super object_ a1 = (release_impl (javaCast object_ :: GDPhysicsWorld)) a
 release_impl :: GDPhysicsWorld -> GDGameLayer.GDGameLayer -> IO (())
 release_impl this layer = do
         (GDPhysicsWorld.dragging this layer) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
-            entry <- (fmap (\value_ -> javaCast value_ :: Entry.Entry) (IdentityHashMap.get ((jget (this).bodies)) layer))
+            hoisted_N90508 <- (IdentityHashMap.get ((jget (this).bodies)) layer)
+            entry <- jpure ((javaCast hoisted_N90508 :: GDPhysicsWorldEntry.GDPhysicsWorldEntry))
             Control.Monad.void (GDPhysicsWorld.remove this (jget (entry).dragId))
             jset (entry).dragId (0)
         pure ()
@@ -1050,8 +1075,8 @@ dragButton_super object_ a1 a2 = (dragButton_impl (javaCast object_ :: GDPhysics
 dragButton_impl :: GDPhysicsWorld -> GDGameLayer.GDGameLayer -> String -> IO (())
 dragButton_impl this layer !name = do
         (IdentityHashMap.containsKey ((jget (this).bodies)) layer) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
-            hoisted_N87278 <- (IdentityHashMap.get ((jget (this).bodies)) layer)
-            jset ((jget (hoisted_N87278).config)).button (jforceString (name))
+            hoisted_N90776 <- (IdentityHashMap.get ((jget (this).bodies)) layer)
+            jset ((jget (((javaCast hoisted_N90776 :: GDPhysicsWorldEntry.GDPhysicsWorldEntry))).config)).button (jforceString (name))
         pure ()
 
 
@@ -1066,8 +1091,8 @@ dragSetting_impl this layer !property !value = do
     javaCatchReturn $ do
         (IdentityHashMap.containsKey ((jget (this).bodies)) layer) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
             javaReturn (())
-        hoisted_N87466 <- (IdentityHashMap.get ((jget (this).bodies)) layer)
-        config <- jpure ((jget (hoisted_N87466).config))
+        hoisted_N90999 <- (IdentityHashMap.get ((jget (this).bodies)) layer)
+        config <- jpure ((jget (((javaCast hoisted_N90999 :: GDPhysicsWorldEntry.GDPhysicsWorldEntry))).config))
         when ("SetMaxForce" == property) $ do
             jset (config).force (value)
         when ("SetFrequency" == property) $ do
@@ -1087,10 +1112,11 @@ mass_impl :: GDPhysicsWorld -> GDGameLayer.GDGameLayer -> IO (Double)
 mass_impl this layer = do
     javaCatchReturn $ do
         when ((Prelude.not (jio (IdentityHashMap.containsKey ((jget (this).bodies)) layer))) && (Prelude.not (jio (HashMap.containsKey ((jget (this).templates)) (jget ((jget (layer).gdObject)).name))))) $ do
-            javaReturn (0.0 :: Double)
+            javaReturn ((0 :: Double) :: Double)
         body <- (GDPhysicsWorld.body this layer)
         Control.Monad.void (Body.setAwake body True)
-        (Body.getMass body)
+        hoisted_N91622 <- (Body.getMass body)
+        jpure ((jf2d hoisted_N91622))
 
 
 massCenter :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> Bool -> IO (Double)
@@ -1105,7 +1131,7 @@ massCenter_impl this layer !horizontal = do
         when ((Prelude.not (jio (IdentityHashMap.containsKey ((jget (this).bodies)) layer))) && (Prelude.not (jio (HashMap.containsKey ((jget (this).templates)) (jget ((jget (layer).gdObject)).name))))) $ do
             javaReturn ((Prelude.fromIntegral (if horizontal then (jio (GDObject.centerX ((jget (layer).gdObject)))) else (jio (GDObject.centerY ((jget (layer).gdObject)))))) :: Double)
         center <- (Body.getWorldCenter ((jio (GDPhysicsWorld.body this layer))))
-        jpure ((((if horizontal then (jget (center).x) else (jget (center).y))) * (jget (this).scale)))
+        jpure ((jf2d (((if horizontal then (jget (center).x) else (jget (center).y))) * (jget (this).scale))))
 
 
 impulseToward :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> Double -> Double -> Double -> Double -> Double -> IO (())
@@ -1117,7 +1143,7 @@ impulseToward_super object_ a1 a2 a3 a4 a5 a6 = (impulseToward_impl (javaCast ob
 impulseToward_impl :: GDPhysicsWorld -> GDGameLayer.GDGameLayer -> Double -> Double -> Double -> Double -> Double -> IO (())
 impulseToward_impl this layer !magnitude !x !y !px !py = do
         position <- (Body.getPosition ((jio (GDPhysicsWorld.body this layer))))
-        angle <- jpure ((atan2 (((y / (jf2d (jget (this).scale))) - (jget (position).y))) (((x / (jf2d (jget (this).scale))) - (jget (position).x)))))
+        angle <- jpure ((Prelude.atan2 (((y / ((jf2d (jget (this).scale)))) - ((jf2d (jget (position).y))))) (((x / ((jf2d (jget (this).scale)))) - ((jf2d (jget (position).x)))))))
         Control.Monad.void (GDPhysicsWorld.impulseAt this layer (magnitude * (Prelude.cos angle)) (magnitude * (Prelude.sin angle)) (px) (py))
         pure ()
 
@@ -1130,10 +1156,10 @@ impulseAt_super object_ a1 a2 a3 a4 a5 = (impulseAt_impl (javaCast object_ :: GD
 
 impulseAt_impl :: GDPhysicsWorld -> GDGameLayer.GDGameLayer -> Double -> Double -> Double -> Double -> IO (())
 impulseAt_impl this layer !x !y !px !py = do
-        hoisted_N88926 <- (GDPhysicsWorld.body this layer)
-        hoisted_N88950 <- (Vec2.of_ (jd2f x) (jd2f y))
-        hoisted_N89001 <- (GDPhysicsWorld.point this (px) (py))
-        Control.Monad.void (Body.applyLinearImpulse hoisted_N88926 (hoisted_N88950) (hoisted_N89001))
+        hoisted_N92701 <- (GDPhysicsWorld.body this layer)
+        hoisted_N92731 <- (Vec2.of_ (jd2f x) (jd2f y))
+        hoisted_N92788 <- (GDPhysicsWorld.point this (px) (py))
+        Control.Monad.void (Body.applyLinearImpulse hoisted_N92701 (hoisted_N92731) (hoisted_N92788))
         pure ()
 
 
@@ -1145,10 +1171,10 @@ forceAt_super object_ a1 a2 a3 a4 a5 = (forceAt_impl (javaCast object_ :: GDPhys
 
 forceAt_impl :: GDPhysicsWorld -> GDGameLayer.GDGameLayer -> Double -> Double -> Double -> Double -> IO (())
 forceAt_impl this layer !x !y !px !py = do
-        hoisted_N89179 <- (GDPhysicsWorld.body this layer)
-        hoisted_N89203 <- (Vec2.of_ (jd2f x) (jd2f y))
-        hoisted_N89254 <- (GDPhysicsWorld.point this (px) (py))
-        Control.Monad.void (Body.applyForce hoisted_N89179 (hoisted_N89203) (hoisted_N89254))
+        hoisted_N92972 <- (GDPhysicsWorld.body this layer)
+        hoisted_N93002 <- (Vec2.of_ (jd2f x) (jd2f y))
+        hoisted_N93059 <- (GDPhysicsWorld.point this (px) (py))
+        Control.Monad.void (Body.applyForce hoisted_N92972 (hoisted_N93002) (hoisted_N93059))
         pure ()
 
 
@@ -1160,8 +1186,8 @@ dynamic_super object_ a1 = (dynamic_impl (javaCast object_ :: GDPhysicsWorld)) a
 
 dynamic_impl :: GDPhysicsWorld -> GDGameLayer.GDGameLayer -> IO (())
 dynamic_impl this layer = do
-        hoisted_N89439 <- (GDPhysicsWorld.attach this layer (jget ((jget (layer).gdObject)).name))
-        Control.Monad.void (Body.setType ((jget (hoisted_N89439).body)) (BodyType.dYNAMIC))
+        hoisted_N93253 <- (GDPhysicsWorld.attach this layer (jget ((jget (layer).gdObject)).name))
+        Control.Monad.void (Body.setType ((jget (hoisted_N93253).body)) (BodyType.dYNAMIC))
         pure ()
 
 
@@ -1173,15 +1199,15 @@ force_super object_ a1 a2 a3 a4 a5 a6 = (force_impl (javaCast object_ :: GDPhysi
 
 force_impl :: GDPhysicsWorld -> GDGameLayer.GDGameLayer -> Double -> Double -> Double -> Double -> Double -> IO (())
 force_impl this layer !strength !x !y !px !py = do
-        hoisted_N89577 <- (GDPhysicsWorld.attach this layer (jget ((jget (layer).gdObject)).name))
-        body <- jpure ((jget (hoisted_N89577).body))
-        hoisted_N89665 <- (GDPhysicsWorld.point this (x) (y))
-        hoisted_N89707 <- (Body.getPosition body)
-        direction <- (Vec2.sub hoisted_N89665 (hoisted_N89707))
-        (Vec2.normalize direction) >>= \javaGuardValue_ -> when (javaGuardValue_ > 0) $ do
-            hoisted_N89794 <- (Vec2.mulLocal direction (jd2f strength))
-            hoisted_N89829 <- (GDPhysicsWorld.point this (px) (py))
-            Control.Monad.void (Body.applyForce body (hoisted_N89794) (hoisted_N89829))
+        hoisted_N93409 <- (GDPhysicsWorld.attach this layer (jget ((jget (layer).gdObject)).name))
+        body <- jpure ((jget (hoisted_N93409).body))
+        hoisted_N93512 <- (GDPhysicsWorld.point this (x) (y))
+        hoisted_N93560 <- (Body.getPosition body)
+        direction <- (Vec2.sub hoisted_N93512 (hoisted_N93560))
+        (Vec2.normalize direction) >>= \javaGuardValue_ -> when (javaGuardValue_ > ((0 :: Float))) $ do
+            hoisted_N93665 <- (Vec2.mulLocal direction (jd2f strength))
+            hoisted_N93706 <- (GDPhysicsWorld.point this (px) (py))
+            Control.Monad.void (Body.applyForce body (hoisted_N93665) (hoisted_N93706))
         pure ()
 
 
@@ -1220,12 +1246,13 @@ touching_overload2_impl this layer other !started = do
     javaCatchReturn $ do
         (IdentityHashMap.containsKey ((jget (this).bodies)) layer) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
             javaReturn (False :: Bool)
-        entry <- (fmap (\value_ -> javaCast value_ :: Entry.Entry) (IdentityHashMap.get ((jget (this).bodies)) layer))
+        hoisted_N94214 <- (IdentityHashMap.get ((jget (this).bodies)) layer)
+        entry <- jpure ((javaCast hoisted_N94214 :: GDPhysicsWorldEntry.GDPhysicsWorldEntry))
         readIORef (entry).trackingContacts >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
             jset (entry).trackingContacts (True)
             Control.Monad.void (GDPhysicsContacts.sample ((jget (entry).contacts)) (jget (entry).body))
-        hoisted_N90468 <- (IdentityHashMap.containsKey ((jget (this).bodies)) other)
-        jpure ((hoisted_N90468 && (jio (GDPhysicsContacts.touching ((jget (entry).contacts)) (jget ((jio (IdentityHashMap.get ((jget (this).bodies)) other))).body) started))))
+        hoisted_N94411 <- (IdentityHashMap.containsKey ((jget (this).bodies)) other)
+        jpure ((hoisted_N94411 && (jio (GDPhysicsContacts.touching ((jget (entry).contacts)) (jget (((javaCast (jio (IdentityHashMap.get ((jget (this).bodies)) other)) :: GDPhysicsWorldEntry.GDPhysicsWorldEntry))).body) started))))
 
 
 -- throws Exception
@@ -1239,24 +1266,27 @@ step_impl :: GDPhysicsWorld -> GDInstructionState.GDInstructionState -> Int64 ->
 step_impl this state !elapsed = do
     javaCatchReturn $ do
         Control.Monad.void (ArrayList.clear ((jget (this).contactQueries)))
-        it <- (IdentityHashMap.iterator ((jio (IdentityHashMap.keySet ((jget (this).bodies))))))
+        it <- (Set.iterator ((jio (IdentityHashMap.keySet ((jget (this).bodies))))))
         fix $ \loop -> pure () >>= \() -> (Iterator.hasNext it) >>= \javaGuardValue_ -> when javaGuardValue_ $ javaIteration (loop) $ do
-            layer <- newIORef =<< (fmap (\value_ -> javaCast value_ :: GDGameLayer.GDGameLayer) (Iterator.next it))
-            entry <- newIORef =<< (fmap (\value_ -> javaCast value_ :: Entry.Entry) (IdentityHashMap.get ((jget (this).bodies)) (jget layer)))
+            hoisted_N94782 <- (Iterator.next it)
+            layer <- newIORef =<< jpure ((javaCast hoisted_N94782 :: GDGameLayer.GDGameLayer))
+            hoisted_N94843 <- (IdentityHashMap.get ((jget (this).bodies)) (jget layer))
+            entry <- newIORef =<< jpure ((javaCast hoisted_N94843 :: GDPhysicsWorldEntry.GDPhysicsWorldEntry))
             when (((jget ((jget entry)).seen) == (jget (this).frame)) && (Prelude.not (jio (GDGameLayer.isDestroyed ((jget layer)))))) $ do
                 anyType <- jpure ((jget ((jget layer)).gdObject))
-                hoisted_N91029 <- jpure ((jget ((jget entry)).x))
-                hoisted_N91045 <- (GDObject.x anyType)
-                moved <- jpure (((((hoisted_N91029 /= hoisted_N91045) || ((jget ((jget entry)).y) /= (jio (GDObject.y anyType))))) && ((jio (GDEventForces.speed ((jget (state).eventForces)) (jget layer))) > 0.0)))
-                when (moved || ((jget ((jget entry)).angle) /= (jio (GDObject.angle_j0 anyType)))) $ do
+                hoisted_N95078 <- jpure ((jget ((jget entry)).x))
+                hoisted_N95097 <- (GDObject.x anyType)
+                moved <- jpure (((((hoisted_N95078 /= hoisted_N95097) || ((jget ((jget entry)).y) /= (jio (GDObject.y anyType))))) && ((jio (GDEventForces.speed ((jget (state).eventForces)) (jget layer))) > ((0 :: Double)))))
+                when (moved || (((Prelude.fromIntegral (Prelude.fromIntegral (jget ((jget entry)).angle) :: Int))) /= ((Prelude.fromIntegral (Prelude.fromIntegral (jio (GDObject.angle_j0 anyType)) :: Int))))) $ do
                     position <- jpure ((if moved then (jio (GDPhysicsWorld.center this anyType)) else (jio (Body.getPosition ((jget ((jget entry)).body))))))
-                    hoisted_N91364 <- (GDObject.angle_j0 anyType)
-                    Control.Monad.void (Body.setTransform ((jget ((jget entry)).body)) position (jd2f ((hoisted_N91364) * pi / 180)))
+                    hoisted_N95491 <- (GDObject.angle_j0 anyType)
+                    Control.Monad.void (Body.setTransform ((jget ((jget entry)).body)) position (jd2f ((Prelude.fromIntegral hoisted_N95491) * pi / 180)))
                     Control.Monad.void (Body.setAwake ((jget ((jget entry)).body)) True)
             when (((jget ((jget entry)).seen) /= (jget (this).frame)) || (jio (GDGameLayer.isDestroyed ((jget layer))))) $ do
-                joints <- (HashMap.iterator ((jio (HashMap.values ((jget (this).joints))))))
+                joints <- (Collection.iterator ((jio (HashMap.values ((jget (this).joints))))))
                 fix $ \loop -> pure () >>= \() -> (Iterator.hasNext joints) >>= \javaGuardValue_ -> when javaGuardValue_ $ javaIteration (loop) $ do
-                    joint <- newIORef =<< (fmap (\value_ -> javaCast value_ :: Joint.Joint) (Iterator.next joints))
+                    hoisted_N95755 <- (Iterator.next joints)
+                    joint <- newIORef =<< jpure ((javaCast hoisted_N95755 :: Joint.Joint))
                     when (((jio (Joint.getBodyB ((jget joint)))) == (jget ((jget entry)).body)) || ((jio (Joint.getBodyA ((jget joint)))) == (jget ((jget entry)).body))) $ do
                         Control.Monad.void (IdentityHashMap.remove ((jget (this).drives)) (jget joint))
                         Control.Monad.void (Iterator.remove joints)
@@ -1268,10 +1298,10 @@ step_impl this state !elapsed = do
                 active <- (GDInstructionState.enabled state (jget layer) (jget (config).activationName))
                 (Body.isActive ((jget ((jget entry)).body))) >>= \javaGuardValue_ -> when (javaGuardValue_ /= active) $ do
                     when active $ do
-                        hoisted_N92122 <- jpure ((jget ((jget layer)).gdObject))
-                        hoisted_N92110 <- (GDPhysicsWorld.center this (hoisted_N92122))
-                        hoisted_N92160 <- (GDObject.angle_j0 ((jget ((jget layer)).gdObject)))
-                        Control.Monad.void (Body.setTransform ((jget ((jget entry)).body)) (hoisted_N92110) (jd2f ((hoisted_N92160) * pi / 180)))
+                        hoisted_N96371 <- jpure ((jget ((jget layer)).gdObject))
+                        hoisted_N96355 <- (GDPhysicsWorld.center this (hoisted_N96371))
+                        hoisted_N96418 <- (GDObject.angle_j0 ((jget ((jget layer)).gdObject)))
+                        Control.Monad.void (Body.setTransform ((jget ((jget entry)).body)) (hoisted_N96355) (jd2f ((Prelude.fromIntegral hoisted_N96418) * pi / 180)))
                         Control.Monad.void (Body.setAwake ((jget ((jget entry)).body)) True)
                     Control.Monad.void (Body.setActive ((jget ((jget entry)).body)) active)
                 when (Prelude.not active) $ do
@@ -1288,75 +1318,78 @@ step_impl this state !elapsed = do
                 assignedValue <- (GDInstructionState.physicsPress state (jget layer))
                 jset ((jget entry)).dragPointer (assignedValue)
                 readIORef ((jget entry)).dragPointer >>= \javaGuardValue_ -> when (javaGuardValue_ /= GDInstructionState.nO_PHYSICS_POINTER) $ do
-                    hoisted_N92814 <- jpure ((jget ((jget entry)).dragPointer))
-                    hoisted_N92787 <- (GDInstructionState.physicsPointer state (jget layer) (hoisted_N92814) True True)
-                    hoisted_N92848 <- (GDInstructionState.physicsPointer state (jget layer) (jget ((jget entry)).dragPointer) True False)
-                    assignedValue <- (GDPhysicsWorld.mouse this (jget layer) (hoisted_N92787) (hoisted_N92848) (jget (config).force) (jget (config).frequency) (jget (config).damping))
+                    hoisted_N97177 <- jpure ((jget ((jget entry)).dragPointer))
+                    hoisted_N97145 <- (GDInstructionState.physicsPointer state (jget layer) (hoisted_N97177) True True)
+                    hoisted_N97216 <- (GDInstructionState.physicsPointer state (jget layer) (jget ((jget entry)).dragPointer) True False)
+                    assignedValue <- (GDPhysicsWorld.mouse this (jget layer) (hoisted_N97145) (hoisted_N97216) (jget (config).force) (jget (config).frequency) (jget (config).damping))
                     jset ((jget entry)).dragId (assignedValue)
             readIORef ((jget entry)).dragId >>= \javaGuardValue_ -> when (javaGuardValue_ > 0) $ do
                 (GDInstructionState.pointerDown_j1 state (jget (config).button)) >>= \javaGuardValue_ -> if (javaGuardValue_ && (jio (GDInstructionState.physicsHeld state (jget ((jget entry)).dragPointer)))) then do
-                    hoisted_N93193 <- jpure ((jget ((jget entry)).dragId))
-                    hoisted_N93241 <- jpure ((jget ((jget entry)).dragPointer))
-                    hoisted_N93214 <- (GDInstructionState.physicsPointer state (jget layer) (hoisted_N93241) False True)
-                    hoisted_N93275 <- (GDInstructionState.physicsPointer state (jget layer) (jget ((jget entry)).dragPointer) False False)
-                    Control.Monad.void (GDPhysicsWorld.target this (hoisted_N93193) (hoisted_N93214) (hoisted_N93275))
+                    hoisted_N97611 <- jpure ((jget ((jget entry)).dragId))
+                    hoisted_N97667 <- jpure ((jget ((jget entry)).dragPointer))
+                    hoisted_N97635 <- (GDInstructionState.physicsPointer state (jget layer) (hoisted_N97667) False True)
+                    hoisted_N97706 <- (GDInstructionState.physicsPointer state (jget layer) (jget ((jget entry)).dragPointer) False False)
+                    Control.Monad.void (GDPhysicsWorld.target this (hoisted_N97611) (hoisted_N97635) (hoisted_N97706))
                 else do
                     Control.Monad.void (GDPhysicsWorld.remove this (jget ((jget entry)).dragId))
                     jset ((jget entry)).dragId (0)
-        when (elapsed <= 0) $ do
+        when (elapsed <= ((0 :: Int64))) $ do
             javaReturn (())
-        readIORef (this).rate >>= \javaGuardValue_ -> when (javaGuardValue_ == 0.0) $ do
+        readIORef (this).rate >>= \javaGuardValue_ -> when (javaGuardValue_ == ((0 :: Double))) $ do
             Control.Monad.void (World.clearForces ((jget (this).world)))
             javaReturn (())
-        seconds <- jpure ((jd2f ((((Prelude.fromIntegral (jmin (100) (elapsed))) * (jget (this).rate)) / 1000.0))))
-        jpure ((jget (this).contactQueries)) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: Entry.Entry) >>= \entry -> javaIteration (pure ()) $ do
+        seconds <- jpure ((jd2f (((((Prelude.fromIntegral (jmin (100 :: Int64) (elapsed)))) * (jget (this).rate)) / ((1000 :: Double))))))
+        jpure ((jget (this).contactQueries)) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: GDPhysicsWorldEntry.GDPhysicsWorldEntry) >>= \entry -> javaIteration (pure ()) $ do
             Control.Monad.void (GDPhysicsContacts.begin ((jget ((jget entry)).contacts)) (jget ((jget entry)).body))
-        steps <- jpure ((jmin (60) (jmax (1) (jd2i (Prelude.fromIntegral (Prelude.ceiling (seconds * 60.0) :: Integer) :: Double)))))
+        steps <- jpure ((jmin (60) (jmax (1) (jd2i (Prelude.fromIntegral (Prelude.ceiling (jf2d (seconds * ((60 :: Float)))) :: Integer) :: Double)))))
         forM_ [0 .. steps - 1] $ \frameIndex -> javaIteration (pure ()) $ do
             (IdentityHashMap.isEmpty ((jget (this).drives))) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
                 (IdentityHashMap.keySet ((jget (this).drives))) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: Joint.Joint) >>= \joint -> javaIteration (pure ()) $ do
-                    Control.Monad.void (Drive.step ((jio (IdentityHashMap.get ((jget (this).drives)) (jget joint)))) (jget joint) (seconds / (Prelude.fromIntegral steps)))
-            when (seconds > 0.0) $ do
-                jset (this).inverseStep (((Prelude.fromIntegral steps) / seconds))
-            Control.Monad.void (GDPhysicsPool.step ((jget (this).pool)) (jget (this).world) (seconds / (Prelude.fromIntegral steps)) 8 4)
-            jpure ((jget (this).contactQueries)) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: Entry.Entry) >>= \entry -> javaIteration (pure ()) $ do
+                    hoisted_N98373 <- (IdentityHashMap.get ((jget (this).drives)) (jget joint))
+                    Control.Monad.void (Drive.step (((javaCast hoisted_N98373 :: Drive.Drive))) (jget joint) (seconds / ((Prelude.fromIntegral steps))))
+            when (seconds > ((0 :: Float))) $ do
+                jset (this).inverseStep ((((Prelude.fromIntegral steps)) / seconds))
+            Control.Monad.void (GDPhysicsPool.step ((jget (this).pool)) (jget (this).world) (seconds / ((Prelude.fromIntegral steps))) 8 4)
+            jpure ((jget (this).contactQueries)) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: GDPhysicsWorldEntry.GDPhysicsWorldEntry) >>= \entry -> javaIteration (pure ()) $ do
                 Control.Monad.void (GDPhysicsContacts.sample ((jget ((jget entry)).contacts)) (jget ((jget entry)).body))
         Control.Monad.void (World.clearForces ((jget (this).world)))
         (IdentityHashMap.keySet ((jget (this).bodies))) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: GDGameLayer.GDGameLayer) >>= \layer -> javaIteration (pure ()) $ do
-            entry <- newIORef =<< (fmap (\value_ -> javaCast value_ :: Entry.Entry) (IdentityHashMap.get ((jget (this).bodies)) (jget layer)))
+            hoisted_N98956 <- (IdentityHashMap.get ((jget (this).bodies)) (jget layer))
+            entry <- newIORef =<< jpure ((javaCast hoisted_N98956 :: GDPhysicsWorldEntry.GDPhysicsWorldEntry))
             when ((Prelude.not (jio (Body.isActive ((jget ((jget entry)).body))))) || ((jio (Body.getType ((jget ((jget entry)).body)))) == BodyType.sTATIC)) $ do
                 throwIO JavaContinue
             anyType <- jpure ((jget ((jget layer)).gdObject))
             position <- (Body.getPosition ((jget ((jget entry)).body)))
-            jset ((jget entry)).x ((Prelude.round (((jget (position).x) * (jget (this).scale)) - ((Prelude.fromIntegral (jget (anyType).width)) * 0.5))))
-            jset ((jget entry)).y ((Prelude.round (((jget (position).y) * (jget (this).scale)) - ((Prelude.fromIntegral (jget (anyType).height)) * 0.5))))
-            hoisted_N94821 <- (Body.getAngle ((jget ((jget entry)).body)))
-            jset ((jget entry)).angle ((Prelude.fromInteger (jnumericInteger (jroundd ((let { remainderLeft_ = ((hoisted_N94821) * 180 / pi); remainderRight_ = 360.0 } in remainderLeft_ - Prelude.fromIntegral (Prelude.truncate (remainderLeft_ / remainderRight_) :: Integer) * remainderRight_))))))
-            hoisted_N94883 <- jpure ((jget ((jget entry)).x))
-            hoisted_N94904 <- jpure ((jget ((jget entry)).y))
-            hoisted_N94923 <- (GDGameLayer.getZP ((jget layer)))
-            Control.Monad.void (GDGameLayer.setPosition ((jget layer)) (hoisted_N94883) (hoisted_N94904) (hoisted_N94923))
-            readIORef ((jget entry)).angle >>= \javaGuardValue_ -> when (javaGuardValue_ /= (jio (GDObject.angle_j0 anyType))) $ do
+            jset ((jget entry)).x ((jroundf (((jget (position).x) * (jget (this).scale)) - (((Prelude.fromIntegral (jget (anyType).width))) * 0.5))))
+            jset ((jget entry)).y ((jroundf (((jget (position).y) * (jget (this).scale)) - (((Prelude.fromIntegral (jget (anyType).height))) * 0.5))))
+            hoisted_N99590 <- (Body.getAngle ((jget ((jget entry)).body)))
+            jset ((jget entry)).angle ((Prelude.fromIntegral (Prelude.fromIntegral (jroundd ((let { remainderLeft_ = ((jf2d hoisted_N99590) * 180 / pi); remainderRight_ = ((360 :: Double)) } in remainderLeft_ - Prelude.fromIntegral (Prelude.truncate (remainderLeft_ / remainderRight_) :: Integer) * remainderRight_))) :: Int16)))
+            hoisted_N99670 <- jpure ((jget ((jget entry)).x))
+            hoisted_N99694 <- jpure ((jget ((jget entry)).y))
+            hoisted_N99716 <- (GDGameLayer.getZP ((jget layer)))
+            Control.Monad.void (GDGameLayer.setPosition ((jget layer)) (hoisted_N99670) (hoisted_N99694) (hoisted_N99716))
+            when (((Prelude.fromIntegral (Prelude.fromIntegral (jget ((jget entry)).angle) :: Int))) /= ((Prelude.fromIntegral (Prelude.fromIntegral (jio (GDObject.angle_j0 anyType)) :: Int)))) $ do
                 Control.Monad.void (GDObject.setAngle_j2 anyType (jget ((jget entry)).angle) (jget layer))
             Control.Monad.void (GDGameLayer.updateGDObject ((jget layer)) (elapsed))
             assignedValue <- (GDObject.angle_j0 anyType)
             jset ((jget entry)).angle (assignedValue)
         (HashMap.keySet ((jget (this).cameraTargets))) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: String) >>= \camera -> javaIteration (pure ()) $ do
-            target <- (fmap (\value_ -> javaCast value_ :: GDGameLayer.GDGameLayer) (HashMap.get ((jget (this).cameraTargets)) (jget camera)))
+            hoisted_N100035 <- (HashMap.get ((jget (this).cameraTargets)) (jget camera))
+            target <- jpure ((javaCast hoisted_N100035 :: GDGameLayer.GDGameLayer))
             (IdentityHashMap.containsKey ((jget (this).bodies)) target) >>= \javaGuardValue_ -> when (javaGuardValue_ && (Prelude.not (jio (GDGameLayer.isDestroyed target)))) $ do
                 focus <- jpure ((jget (target).gdObject))
                 util <- (GDUtil.getInstance)
-                hoisted_N95438 <- (GDObject.x focus)
-                hoisted_N95458 <- jpure ((jget (focus).width))
-                hoisted_N95484 <- (GDUtil.sceneWindowWidth util)
-                hoisted_N95514 <- (GDObject.y focus)
-                hoisted_N95534 <- jpure ((jget (focus).height))
-                hoisted_N95560 <- (GDUtil.sceneWindowHeight util)
-                Control.Monad.void (GDInstructionState.centerWorldView state (jget camera) (jint ((jint (hoisted_N95438 + (jidiv hoisted_N95458 2))) - (jidiv hoisted_N95484 2))) (jint ((jint (hoisted_N95514 + (jidiv hoisted_N95534 2))) - (jidiv hoisted_N95560 2))))
+                hoisted_N100321 <- (GDObject.x focus)
+                hoisted_N100345 <- jpure ((jget (focus).width))
+                hoisted_N100377 <- (GDUtil.sceneWindowWidth util)
+                hoisted_N100413 <- (GDObject.y focus)
+                hoisted_N100437 <- jpure ((jget (focus).height))
+                hoisted_N100469 <- (GDUtil.sceneWindowHeight util)
+                Control.Monad.void (GDInstructionState.centerWorldView state (jget camera) (jint ((jint (hoisted_N100321 + (jidiv hoisted_N100345 2))) - (jidiv hoisted_N100377 2))) (jint ((jint (hoisted_N100413 + (jidiv hoisted_N100437 2))) - (jidiv hoisted_N100469 2))))
         Control.Monad.void (HashMap.clear ((jget (this).cameraTargets)))
     pure ()
 
--- Java nested class Config: move it to its own module Config
--- Java nested class Entry: move it to its own module Entry
+-- Java nested class GDPhysicsWorldConfig: move it to its own module GDPhysicsWorldConfig
+-- Java nested class GDPhysicsWorldEntry: move it to its own module GDPhysicsWorldEntry
 -- Java nested class Drive: move it to its own module Drive
 

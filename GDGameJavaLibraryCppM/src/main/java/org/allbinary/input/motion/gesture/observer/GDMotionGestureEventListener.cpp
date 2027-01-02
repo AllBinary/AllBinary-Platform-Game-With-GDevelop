@@ -82,7 +82,7 @@ GDMotionGestureEventListener::GDMotionGestureEventListener(JavaBlank javaBlank) 
         }
 
         auto GDMotionGestureEventListener::NULL_GD_MOTION_GESTURE_EVENT_LISTENER_owner() -> JavaVar<GDMotionGestureEventListener*>& { static JavaOnce<JavaVar<GDMotionGestureEventListener*>> value; return value.get([](JavaVar<GDMotionGestureEventListener*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDMotionGestureEventListener>().get())); }); }
-/*final*/JavaFin<GDMotionGestureEventListener*> GDMotionGestureEventListener::NULL_GD_MOTION_GESTURE_EVENT_LISTENER = std::move(GDMotionGestureEventListener::NULL_GD_MOTION_GESTURE_EVENT_LISTENER_owner());
+decltype(GDMotionGestureEventListener::NULL_GD_MOTION_GESTURE_EVENT_LISTENER) GDMotionGestureEventListener::NULL_GD_MOTION_GESTURE_EVENT_LISTENER = std::move(GDMotionGestureEventListener::NULL_GD_MOTION_GESTURE_EVENT_LISTENER_owner());
 
     auto GDMotionGestureEventListener::onEvent(AllBinaryEventObject* eventObject) -> void{
 }

@@ -67,7 +67,7 @@ class GDMinimap
              {
 
     private: static JavaVar<GDMinimap*>& NONE_owner();
-    public: static /*final*/JavaFin<GDMinimap*> NONE;
+    public: static JavaOwned<JavaVar<GDMinimap*>, &NONE_owner> NONE;
 
 
             

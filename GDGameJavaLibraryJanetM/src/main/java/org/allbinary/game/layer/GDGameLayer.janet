@@ -649,7 +649,7 @@
     (put this :f_gamepadTester (GDGamepadTester/jstatic_NONE))
     (put this :f_weaponHud (GDWeaponHud/jstatic_EMPTY))
     (put this :f_characterSelector (GDCharacterSelector/jstatic_EMPTY))
-    (put this :f_questPanel ((GDQuestUI/jstatic_Panel) :f_EMPTY))
+    (put this :f_questPanel (JR/call jfile "../../../../org/allbinary/game/canvas/GDQuestUI" "Panel/jstatic_EMPTY" []))
     (put this :f_gameOverDialog (GDGameOverDialog/jstatic_EMPTY))
     (put this :f_dialogueBox (GDDialogueBox/jstatic_EMPTY))
     (put this :f_transition (GDFlashTransition/jstatic_NONE))
@@ -1158,7 +1158,7 @@
                     (do
                     (JR/invoke (this :f_gameOverDialog) :jm_paint _graphics _x _y ((this :f_gdObject) :f_width) ((this :f_gdObject) :f_height))
                     (return jreturn)))
-                (if (not= (this :f_questPanel) ((GDQuestUI/jstatic_Panel) :f_EMPTY))
+                (if (not= (this :f_questPanel) (JR/call jfile "../../../../org/allbinary/game/canvas/GDQuestUI" "Panel/jstatic_EMPTY" []))
                     (do
                     (JR/invoke (this :f_questPanel) :jm_paint _graphics _x _y)
                     (return jreturn)))

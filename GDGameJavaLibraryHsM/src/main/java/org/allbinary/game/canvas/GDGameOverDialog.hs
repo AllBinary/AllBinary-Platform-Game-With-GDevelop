@@ -23,6 +23,7 @@ import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
 import qualified GDInstructionState -- same package or java.lang
 import qualified GDSettingsDialog -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified Font -- javax.microedition.lcdui.Font
 import qualified Graphics -- javax.microedition.lcdui.Graphics
 import qualified GDGameLayer -- org.allbinary.game.layer.GDGameLayer
@@ -165,8 +166,8 @@ retryClicked_super object_ a1 a2 = (retryClicked_impl (javaCast object_ :: GDGam
 
 retryClicked_impl :: GDGameOverDialog -> GDInstructionState.GDInstructionState -> GDGameLayer.GDGameLayer -> IO (Bool)
 retryClicked_impl this state layer = do
-        hoisted_N66561 <- jpure ((jget (this).ready))
-        jpure (((hoisted_N66561 && (jio (GDGameLayer.isVisible layer))) && ((jio (GDInstructionState.titleHit state layer (jget (this).bounds))) == 0)))
+        hoisted_N66690 <- jpure ((jget (this).ready))
+        jpure (((hoisted_N66690 && (jio (GDGameLayer.isVisible layer))) && ((jio (GDInstructionState.titleHit state layer (jget (this).bounds))) == 0)))
 
 
 paint :: (JavaObjectClass this_) => this_ -> Graphics.Graphics -> Int -> Int -> Int -> Int -> IO (())
@@ -182,17 +183,17 @@ paint_impl this graphics !x !y !width !height = do
             javaReturn (())
         font <- (Graphics.getFont graphics)
         color <- (Graphics.getColor graphics)
-        flip Control.Exception.finally (do
+        (\cleanup_ action_ -> Control.Exception.finally action_ cleanup_) (do
             Control.Monad.void (Graphics.setFont graphics font)
-            Control.Monad.void (Graphics.setColor graphics color)
+            Control.Monad.void (Graphics.setColor_j1 graphics color)
             ) $ do
             center <- jpure ((jint (x + (jidiv width 2))))
             Control.Monad.void (GDSettingsDialog.box graphics x y width height 0x20213b)
-            hoisted_N67168 <- (Font.getFont (Font.fACE_SYSTEM) (Font.sTYLE_BOLD) (jmax (12) (jidiv height 11)))
-            Control.Monad.void (Graphics.setFont graphics (hoisted_N67168))
+            hoisted_N67377 <- (Font.getFont (Font.fACE_SYSTEM) (Font.sTYLE_BOLD) (jmax (12) (jidiv height 11)))
+            Control.Monad.void (Graphics.setFont graphics (hoisted_N67377))
             Control.Monad.void (GDSettingsDialog.center graphics (jget (this).header) center (jint (y + (jidiv height 4))))
-            hoisted_N67362 <- (Font.getFont (Font.fACE_SYSTEM) (Font.sTYLE_PLAIN) (jmax (10) (jidiv height 16)))
-            Control.Monad.void (Graphics.setFont graphics (hoisted_N67362))
+            hoisted_N67595 <- (Font.getFont (Font.fACE_SYSTEM) (Font.sTYLE_PLAIN) (jmax (10) (jidiv height 16)))
+            Control.Monad.void (Graphics.setFont graphics (hoisted_N67595))
             Control.Monad.void (GDSettingsDialog.center graphics (jget (this).scoreLabel) center (jint (y + (jidiv (jint (height * 2)) 5))))
             Control.Monad.void (GDSettingsDialog.center graphics (jget (this).challenge) center (jint (y + (jidiv (jint (height * 3)) 5))))
             left <- jpure ((jint (x + (jidiv (jint ((jindex ((jget (this).bounds)) (2)) * width)) (jindex ((jget (this).bounds)) (0))))))

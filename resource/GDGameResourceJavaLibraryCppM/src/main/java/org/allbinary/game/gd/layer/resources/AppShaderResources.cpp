@@ -71,7 +71,7 @@ AppShaderResources::AppShaderResources(JavaBlank javaBlank) {
         }
 
         auto AppShaderResources::instance_owner() -> JavaVar<AppShaderResources*>& { static JavaOnce<JavaVar<AppShaderResources*>> value; return value.get([](JavaVar<AppShaderResources*>& made) { made = (JavaTemps(), javaFresh(JavaNew<AppShaderResources>().get())); }); }
-/*final*/JavaFin<AppShaderResources*> AppShaderResources::instance = std::move(AppShaderResources::instance_owner());
+/*final*/JavaFin<AppShaderResources*> AppShaderResources::instance = nullptr;
 
     auto AppShaderResources::getInstance() -> AppShaderResources* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 

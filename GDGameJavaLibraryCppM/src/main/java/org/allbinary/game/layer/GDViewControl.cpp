@@ -74,7 +74,7 @@ GDViewControl::GDViewControl(JavaBlank javaBlank) {
         }
 
         auto GDViewControl::EMPTY_owner() -> JavaVar<GDViewControl*>& { static JavaOnce<JavaVar<GDViewControl*>> value; return value.get([](JavaVar<GDViewControl*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDViewControl>().get())); }); }
-/*final*/JavaFin<GDViewControl*> GDViewControl::EMPTY = std::move(GDViewControl::EMPTY_owner());
+decltype(GDViewControl::EMPTY) GDViewControl::EMPTY = std::move(GDViewControl::EMPTY_owner());
 
     auto GDViewControl::meter(int32_t width, int32_t height, double maximum, double value_) -> void{
 

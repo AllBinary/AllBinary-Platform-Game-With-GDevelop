@@ -81,7 +81,7 @@ PathFindingBehavior::PathFindingBehavior(JavaBlank javaBlank) : GDBehavior(javaB
         }
 
         auto PathFindingBehavior::instance_owner() -> JavaVar<PathFindingBehavior*>& { static JavaOnce<JavaVar<PathFindingBehavior*>> value; return value.get([](JavaVar<PathFindingBehavior*>& made) { made = (JavaTemps(), javaFresh(JavaNew<PathFindingBehavior>().get())); }); }
-/*final*/JavaFin<PathFindingBehavior*> PathFindingBehavior::instance = std::move(PathFindingBehavior::instance_owner());
+/*final*/JavaFin<PathFindingBehavior*> PathFindingBehavior::instance = nullptr;
 
     auto PathFindingBehavior::getInstance() -> PathFindingBehavior* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 

@@ -157,7 +157,7 @@ type GDPrimitiveDrawing =
     abstract rectangle : x: int * y: int * x2: int * y2: int -> unit
     default this.rectangle(x: int, y: int, x2: int, y2: int) : unit =
         this.draw(false, x, y, x2, y2, 1)
-        this.strokes.get((this.strokeIndex - 2)).rectangle <- true
+        ((box (this.strokes.get((this.strokeIndex - 2))) :?> Stroke)).rectangle <- true
     
     abstract color : changeFill: bool * value: int -> unit
     default this.color(changeFill: bool, value: int) : unit =
@@ -297,7 +297,7 @@ type Stroke =
     
     member this.paintWithOutline(graphics: Graphics, ax: int, ay: int, bx: int, by: int) : unit =
         let mutable jflow = 0
-        let mutable sizeRadius : float = (if this.rectangle then 0 else ((if this.circle then this.size else float (float (this.size)) * 0.5)))
+        let mutable sizeRadius : float = (if this.rectangle then 0.0 else ((if this.circle then float (this.size) else (float (this.size)) * 0.5)))
         let mutable extent : int = JR.d2i(float (JMath.ceil(sizeRadius))) + this.thickness
         let mutable minX : int = JMath.min(ax, bx)
         let mutable minY : int = JMath.min(ay, by)
@@ -319,7 +319,7 @@ type Stroke =
             let mutable dx : float = float (bx - ax)
             let mutable dy : float = float (by - ay)
             let mutable length : float = (dx * dx) + (dy * dy)
-            let mutable edge : float = sizeRadius + float (float (this.thickness))
+            let mutable edge : float = sizeRadius + (float (this.thickness))
             let mutable index : int = 0
             let mutable row : int = top
             while row < bottom do
@@ -329,9 +329,9 @@ type Stroke =
                         let mutable distance : int = JMath.max(JMath.max((minX - col), ((col - maxX) + 1)), JMath.max((minY - row), ((row - maxY) + 1)))
                         this.pixels.[(let jt = index in index <- index + 1; jt)] <- (if distance <= 0 then inside else (if distance <= this.thickness then outside else 0))
                     else
-                        let mutable s : float = (if length = float (0.0) then float (0) else JMath.min(1.0, JMath.max(0.0, (((float (float ((col - ax))) * dx) + (float (float ((row - ay))) * dy)) / length))))
-                        let mutable x : float = float (float (col - ax)) - (s * dx)
-                        let mutable y : float = float (float (row - ay)) - (s * dy)
+                        let mutable s : float = (if length = (0.0) then 0.0 else JMath.min(1.0, JMath.max(0.0, ((((float ((col - ax))) * dx) + ((float ((row - ay))) * dy)) / length))))
+                        let mutable x : float = (float (col - ax)) - (s * dx)
+                        let mutable y : float = (float (row - ay)) - (s * dy)
                         let mutable square : float = (x * x) + (y * y)
                         this.pixels.[(let jt = index in index <- index + 1; jt)] <- (if square <= (sizeRadius * sizeRadius) then inside else (if square <= (edge * edge) then outside else 0))
                     col <- col + 1
@@ -379,15 +379,15 @@ type Stroke =
             let mutable dx : float = float (bx - ax)
             let mutable dy : float = float (by - ay)
             let mutable length : float = (dx * dx) + (dy * dy)
-            let mutable extent : float = (if this.circle then this.size else float (float (this.size)) * 0.5)
+            let mutable extent : float = (if this.circle then float (this.size) else (float (this.size)) * 0.5)
             let mutable row : int = top
             while row < bottom do
                 let mutable index : int = (((row - minY) * width) + left) - minX
                 let mutable col : int = left
                 while col < right do
-                    let mutable t : float = (if length = float (0.0) then float (0) else JMath.max(0.0, JMath.min(1.0, (((float (float ((col - ax))) * dx) + (float (float ((row - ay))) * dy)) / length))))
-                    let mutable x : float = float (float (col - ax)) - (t * dx)
-                    let mutable y : float = float (float (row - ay)) - (t * dy)
+                    let mutable t : float = (if length = (0.0) then 0.0 else JMath.max(0.0, JMath.min(1.0, ((((float ((col - ax))) * dx) + ((float ((row - ay))) * dy)) / length))))
+                    let mutable x : float = (float (col - ax)) - (t * dx)
+                    let mutable y : float = (float (row - ay)) - (t * dy)
                     if ((x * x) + (y * y)) <= (extent * extent) then
                         buffer.[index] <- GDPrimitiveDrawing.over(color, buffer.[index])
                     index <- index + 1
@@ -482,9 +482,9 @@ type Band =
                 let mutable end_ : int = JMath.min(max_, this.x.[i])
                 let mutable column : int = JMath.max(min_, start)
                 while column < end_ do
-                    let mutable fraction : float = float (float ((column - start))) / float (width)
-                    let mutable a : int = this.upper.[i - 1] + int (JMath.round((fraction * float (float ((this.upper.[i] - this.upper.[i - 1]))))))
-                    let mutable b : int = this.lower.[i - 1] + int (JMath.round((fraction * float (float ((this.lower.[i] - this.lower.[i - 1]))))))
+                    let mutable fraction : float = (float ((column - start))) / float (width)
+                    let mutable a : int = this.upper.[i - 1] + int (JMath.round((fraction * (float ((this.upper.[i] - this.upper.[i - 1]))))))
+                    let mutable b : int = this.lower.[i - 1] + int (JMath.round((fraction * (float ((this.lower.[i] - this.lower.[i - 1]))))))
                     graphics.drawLine((left + column), (top + a), (left + column), (top + b))
                     column <- column + 1
                 i <- i + 1

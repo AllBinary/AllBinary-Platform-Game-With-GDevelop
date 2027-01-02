@@ -48,26 +48,28 @@ class GDJointConnector : JObjectBase
         string angle = Integer::toString(second.gdObject.Angle() - first.gdObject.Angle());
         string[]@ args;
         string type = "";
-        switch (operation) {
-        case "CreateRevoluteJoints":
+        { string jswitch0 = operation; int jcase0 = -1;
+        if (jswitch0 == "CreateRevoluteJoints") { jcase0 = 0; } else if (jswitch0 == "CreateWeldJoints") { jcase0 = 1; } else if (jswitch0 == "CreateDistanceJoints") { jcase0 = 2; } else if (jswitch0 == "CreateRopeJoints") { jcase0 = 3; }
+        switch (jcase0) {
+        case 0:
                 type = "Physics2::AddRevoluteJointBetweenTwoBodies";
                 @args = array<string> = {"", "", x1, y1, "", x2, y2, Boolean::toString(this.limits_GDJointConnector), angle, GDJointConnector::number(this.lower_GDJointConnector), GDJointConnector::number(this.upper_GDJointConnector), Boolean::toString(this.motor_GDJointConnector), GDJointConnector::number(this.speed_GDJointConnector), GDJointConnector::number(this.torque_GDJointConnector), "no", ""};
                 break;
-        case "CreateWeldJoints":
+        case 1:
                 type = "Physics2::AddWeldJoint";
                 @args = array<string> = {"", "", x1, y1, "", x2, y2, angle, GDJointConnector::number(GDJointConnector::WELD_FREQUENCY), GDJointConnector::number(GDJointConnector::WELD_DAMPING), "no", ""};
                 break;
-        case "CreateDistanceJoints":
+        case 2:
                 type = "Physics2::AddDistanceJoint";
                 @args = array<string> = {"", "", x1, y1, "", x2, y2, GDJointConnector::number(this.distance_GDJointConnector), GDJointConnector::number(this.frequency_GDJointConnector), GDJointConnector::number(this.damping_GDJointConnector), "no", ""};
                 break;
-        case "CreateRopeJoints":
+        case 3:
                 type = "Physics2::AddRopeJoint";
                 @args = array<string> = {"", "", x1, y1, "", x2, y2, GDJointConnector::number(this.distance_GDJointConnector), "no", ""};
                 break;
         default:
                 return 0;
-        }
+        } }
         GDInstruction@ action = GDInstruction().jinit_GDInstruction(data.scene, data.game, array<BasicArrayList@>(0), type, false, args);
         return data.state.physics().connect(type, first, second, action);
     }
@@ -105,39 +107,50 @@ class GDJointConnector : JObjectBase
 
     bool update(GDInstruction@ data, string operation)
     {
-        switch (operation) {
-        case "SetBreakingForce":
+        { string jswitch1 = operation; int jcase1 = -1;
+        switch (int(jswitch1.length())) {
+        case 16: if (jswitch1 == "SetBreakingForce") { jcase1 = 0; } else if (jswitch1 == "SetMotorStrength") { jcase1 = 3; } break;
+        case 14: if (jswitch1 == "SetEnableMotor") { jcase1 = 1; } else if (jswitch1 == "SetMaxDistance") { jcase1 = 10; } break;
+        case 15: if (jswitch1 == "SetMotorEnabled") { jcase1 = 2; } else if (jswitch1 == "SetDampingRatio") { jcase1 = 9; } break;
+        case 13: if (jswitch1 == "SetMotorSpeed") { jcase1 = 4; } break;
+        case 20: if (jswitch1 == "SetEnableAngleLimits") { jcase1 = 5; } break;
+        case 22: if (jswitch1 == "SetClockwiseAngleLimit") { jcase1 = 6; } break;
+        case 29: if (jswitch1 == "SetCounterClockwiseAngleLimit") { jcase1 = 7; } break;
+        case 12: if (jswitch1 == "SetFrequency") { jcase1 = 8; } break;
+        case 18: if (jswitch1 == "BreakJointIfNeeded") { jcase1 = 11; } break; }
+        switch (jcase1) {
+        case 0:
                 this.breakingForce_GDJointConnector = data.n(2);
                 break;
-        case "SetEnableMotor":
-        case "SetMotorEnabled":
+        case 1:
+        case 2:
                 this.motor_GDJointConnector = GDPhysicsJoints::enabled(data.p(2));
                 break;
-        case "SetMotorStrength":
+        case 3:
                 this.torque_GDJointConnector = data.n(2);
                 break;
-        case "SetMotorSpeed":
+        case 4:
                 this.speed_GDJointConnector = data.n(2);
                 break;
-        case "SetEnableAngleLimits":
+        case 5:
                 this.limits_GDJointConnector = GDPhysicsJoints::enabled(data.p(2));
                 break;
-        case "SetClockwiseAngleLimit":
+        case 6:
                 this.upper_GDJointConnector = data.n(2);
                 break;
-        case "SetCounterClockwiseAngleLimit":
+        case 7:
                 this.lower_GDJointConnector = data.n(2);
                 break;
-        case "SetFrequency":
+        case 8:
                 this.frequency_GDJointConnector = data.n(2);
                 break;
-        case "SetDampingRatio":
+        case 9:
                 this.damping_GDJointConnector = data.n(2);
                 break;
-        case "SetMaxDistance":
+        case 10:
                 this.distance_GDJointConnector = data.n(2);
                 break;
-        case "BreakJointIfNeeded":
+        case 11:
                 if (this.joint_GDJointConnector > 0 && this.breakingForce_GDJointConnector <= data.state.physics().reactionForce(this.joint_GDJointConnector)) {
                     data.state.physics().remove(this.joint_GDJointConnector);
                     this.joint_GDJointConnector = -1;
@@ -145,7 +158,7 @@ class GDJointConnector : JObjectBase
                 break;
         default:
                 return false;
-        }
+        } }
         return true;
     }
 }

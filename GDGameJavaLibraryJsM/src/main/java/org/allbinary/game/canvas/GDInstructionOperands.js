@@ -41,8 +41,8 @@ import { GDCharacterSelector } from './GDCharacterSelector.js';
 import { GDDirectories } from './GDDirectories.js';
 //sameFolderImports - not GWT import - same folder const Hsl
 import { GDRecolorizer } from './GDRecolorizer.js';
-//sameFolderImports - not GWT import - same folder const GDRecolorizer
-import { GDInstruction } from './GDInstruction.js';
+let GDInstruction;
+import('./GDInstruction.js').then(module => { GDInstruction = module.GDInstruction; });
 //sameFolderImports - not GWT import - same folder const Channel
 import { GDWeaponHud } from './GDWeaponHud.js';
 //sameFolderImports - not GWT import - same folder const GDWeaponHud
@@ -739,7 +739,7 @@ export class GDInstructionOperands extends Object {
             if (this.variables.has(owner, base)) {
                 let array = this.variables.get(owner, base);
                 ;
-                if (Array.isArray(array)) {
+                if (globalThis.Array.isArray(array)) {
                     let index = jr$d2i(this.number(path.substring((open + 1 | 0), (path.length - 1 | 0))));
                     ;
                     if (index < 0 || index >= Array.getLength(array)) {
@@ -840,7 +840,7 @@ export class GDInstructionOperands extends Object {
             ;
             let arrayOwner = this.owner(base);
             ;
-            if (start == 0 && this.variables.has(arrayOwner, base) && Array.isArray(this.variables.get(arrayOwner, base))) {
+            if (start == 0 && this.variables.has(arrayOwner, base) && globalThis.Array.isArray(this.variables.get(arrayOwner, base))) {
                 result.append(base).append('.').append(jr$d2i(this.number(identifier)));
             }
             else if (identifier.indexOf('.') > 0 && !identifier.startsWith("\"")) {
@@ -1119,7 +1119,7 @@ export class GDInstructionOperands extends Object {
                     ;
                     let values = this.variables.get(this.scope(source), GDInstructionOperands.path(source));
                     ;
-                    if (!(((value) => Array.isArray(value))(values))) {
+                    if (!(((value) => globalThis.Array.isArray(value))(values))) {
                         //if statement needs to be on the same line and ternary does not work the same way.
                         return "";
                     }
@@ -2121,7 +2121,7 @@ export class GDInstructionOperands extends Object {
                 case "ExtendedMath::Map":
                 case "ExtendedMath::this.gdUtil.Map":
                     {
-                        let numbers = new Array(5).fill(0);
+                        let numbers = new globalThis.Array(5).fill(0);
                         ;
                         let end = arg.length;
                         ;
@@ -2357,7 +2357,7 @@ export class GDInstructionOperands extends Object {
                     ;
                     let items = this.variables.get(this.scope(sourceName), sourceName);
                     ;
-                    if (!Array.isArray(items)) {
+                    if (!globalThis.Array.isArray(items)) {
                         //if statement needs to be on the same line and ternary does not work the same way.
                         return -1;
                     }
@@ -2925,7 +2925,7 @@ export class GDInstructionOperands extends Object {
                     ;
                     let index = jr$d2i(this.number(path.substring((bracket + 1 | 0), (path.length - 1 | 0))));
                     ;
-                    if (!Array.isArray(array) || index < 0 || index >= Array.getLength(array)) {
+                    if (!globalThis.Array.isArray(array) || index < 0 || index >= Array.getLength(array)) {
                         //if statement needs to be on the same line and ternary does not work the same way.
                         return 0;
                     }
@@ -2953,14 +2953,14 @@ export class GDInstructionOperands extends Object {
             }
             let values = this.variables.get(parent, field);
             ;
-            if (!Array.isArray(values) && expression.substring(bracketStart).includes(".")) {
+            if (!globalThis.Array.isArray(values) && expression.substring(bracketStart).includes(".")) {
                 //if statement needs to be on the same line and ternary does not work the same way.
                 return this.numericVariable(parent, this.structurePath(expression));
                 ;
             }
             let nested = expression.indexOf("][", (bracketStart + 1 | 0));
             ;
-            if (nested > 0 && ((value) => Array.isArray(value))(values)) {
+            if (nested > 0 && ((value) => globalThis.Array.isArray(value))(values)) {
                 let row = jr$d2i(this.number(expression.substring((bracketStart + 1 | 0), nested)));
                 ;
                 let col = jr$d2i(this.number(expression.substring((nested + 2 | 0), (expression.length - 1 | 0))));
@@ -2977,7 +2977,7 @@ export class GDInstructionOperands extends Object {
             }
             let index = jr$d2i(this.number(expression.substring((bracketStart + 1 | 0), (expression.length - 1 | 0))));
             ;
-            if (!Array.isArray(values) || index < 0 || index >= Array.getLength(values)) {
+            if (!globalThis.Array.isArray(values) || index < 0 || index >= Array.getLength(values)) {
                 //if statement needs to be on the same line and ternary does not work the same way.
                 return 0;
             }

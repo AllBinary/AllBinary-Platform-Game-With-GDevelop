@@ -76,7 +76,7 @@ GDDialogueBox::GDDialogueBox(JavaBlank javaBlank) {
         }
 
         auto GDDialogueBox::EMPTY_owner() -> JavaVar<GDDialogueBox*>& { static JavaOnce<JavaVar<GDDialogueBox*>> value; return value.get([](JavaVar<GDDialogueBox*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDDialogueBox>(javaOrdered(int32_t(0)),javaOrdered( false),javaOrdered( false),javaOrdered( false),javaOrdered( false),javaOrdered( false),javaOrdered( false),javaOrdered( false),javaOrdered( ""),javaOrdered( int32_t(0)), JavaTemps().keep((JavaArray<int32_t>(0)))).get())); }); }
-/*final*/JavaFin<GDDialogueBox*> GDDialogueBox::EMPTY = std::move(GDDialogueBox::EMPTY_owner());
+decltype(GDDialogueBox::EMPTY) GDDialogueBox::EMPTY = std::move(GDDialogueBox::EMPTY_owner());
 
 GDDialogueBox::Line::Line(JavaBlank javaBlank) {
             (void) javaBlank;

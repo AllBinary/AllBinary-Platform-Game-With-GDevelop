@@ -83,7 +83,7 @@ public: class Renderer
 
             
     private: static JavaVar<GDRichText*>& NONE_owner();
-    public: static /*final*/JavaFin<GDRichText*> NONE;
+    public: static JavaOwned<JavaVar<GDRichText*>, &NONE_owner> NONE;
 
     private: static JavaVar<Renderer*>& renderer_owner();
     private: static JavaVar<Renderer*> renderer;

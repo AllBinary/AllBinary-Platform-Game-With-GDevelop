@@ -21,7 +21,7 @@ type GDEventForces =
         ()
     
     member this.setVelocity(layer: GDGameLayer, x: float, y: float) : unit =
-        let mutable motion : Motion = (new Motion())
+        let mutable motion : GDEventForces_Motion = (new GDEventForces_Motion())
         motion.vx <- x
         motion.vy <- y
         ignore (this.motions.put(layer.gdObject, motion))
@@ -29,8 +29,8 @@ type GDEventForces =
     
     member this.add(layer: GDGameLayer, degrees: float, speed: float) : unit =
         if not (this.motions.containsKey(layer.gdObject)) then
-            ignore (this.motions.put(layer.gdObject, (new Motion())))
-        let mutable motion : Motion = (box (this.motions.get(layer.gdObject)) :?> Motion)
+            ignore (this.motions.put(layer.gdObject, (new GDEventForces_Motion())))
+        let mutable motion : GDEventForces_Motion = (box (this.motions.get(layer.gdObject)) :?> GDEventForces_Motion)
         motion.vx <- motion.vx + (JMath.cos(JMath.toRadians(degrees)) * speed)
         motion.vy <- motion.vy + (JMath.sin(JMath.toRadians(degrees)) * speed)
     
@@ -41,7 +41,7 @@ type GDEventForces =
             jret <- 0.0
             jflow <- 1
         if jflow = 0 then
-            let mutable motion : Motion = (box (this.motions.get(layer.gdObject)) :?> Motion)
+            let mutable motion : GDEventForces_Motion = (box (this.motions.get(layer.gdObject)) :?> GDEventForces_Motion)
             jret <- JMath.hypot(motion.vx, motion.vy)
             jflow <- 1
         jret
@@ -53,8 +53,8 @@ type GDEventForces =
             jret <- float (layer.gdObject.ForceAngle())
             jflow <- 1
         if jflow = 0 then
-            let mutable motion : Motion = (box (this.motions.get(layer.gdObject)) :?> Motion)
-            jret <- (float (360.0) + JMath.toDegrees(JMath.atan2(motion.vy, motion.vx))) % float (360.0)
+            let mutable motion : GDEventForces_Motion = (box (this.motions.get(layer.gdObject)) :?> GDEventForces_Motion)
+            jret <- ((360.0) + JMath.toDegrees(JMath.atan2(motion.vy, motion.vx))) % (360.0)
             jflow <- 1
         jret
     
@@ -63,13 +63,13 @@ type GDEventForces =
         if not (this.motions.containsKey(layer.gdObject)) then
             jflow <- 1
         if jflow = 0 then
-            let mutable motion : Motion = (box (this.motions.get(layer.gdObject)) :?> Motion)
+            let mutable motion : GDEventForces_Motion = (box (this.motions.get(layer.gdObject)) :?> GDEventForces_Motion)
             let mutable dot : float = (motion.vx * nx) + (motion.vy * ny)
-            if dot >= float (0.0) then
+            if dot >= (0.0) then
                 jflow <- 1
             if jflow = 0 then
-                motion.vx <- motion.vx - ((float (2.0) * dot) * nx)
-                motion.vy <- motion.vy - ((float (2.0) * dot) * ny)
+                motion.vx <- motion.vx - (((2.0) * dot) * nx)
+                motion.vy <- motion.vy - (((2.0) * dot) * ny)
                 motion.xFraction <- 0.0
                 motion.yFraction <- 0.0
     
@@ -78,12 +78,12 @@ type GDEventForces =
         if not (this.motions.containsKey(layer.gdObject)) then
             jflow <- 1
         if jflow = 0 then
-            let mutable motion : Motion = (box (this.motions.get(layer.gdObject)) :?> Motion)
+            let mutable motion : GDEventForces_Motion = (box (this.motions.get(layer.gdObject)) :?> GDEventForces_Motion)
             if horizontal then
-                motion.vx <- float (float (sign)) * JMath.abs(motion.vx)
+                motion.vx <- (float (sign)) * JMath.abs(motion.vx)
                 motion.xFraction <- 0.0
             else
-                motion.vy <- float (float (sign)) * JMath.abs(motion.vy)
+                motion.vy <- (float (sign)) * JMath.abs(motion.vy)
                 motion.yFraction <- 0.0
     
     member this.stop(layer: GDGameLayer) : unit =
@@ -93,20 +93,20 @@ type GDEventForces =
     
     member this.impulse(layer: GDGameLayer, degrees: float, speed: float, elapsed: int64) : unit =
         let mutable jflow = 0
-        if (elapsed <= int64 (0L)) || layer.isDestroyed() then
+        if (elapsed <= (0L)) || layer.isDestroyed() then
             jflow <- 1
         if jflow = 0 then
             if not (this.motions.containsKey(layer.gdObject)) then
-                ignore (this.motions.put(layer.gdObject, (new Motion())))
-            let mutable motion : Motion = (box (this.motions.get(layer.gdObject)) :?> Motion)
-            let mutable distance : float = (speed * float (float (elapsed))) / 1000.0
+                ignore (this.motions.put(layer.gdObject, (new GDEventForces_Motion())))
+            let mutable motion : GDEventForces_Motion = (box (this.motions.get(layer.gdObject)) :?> GDEventForces_Motion)
+            let mutable distance : float = (speed * (float (elapsed))) / 1000.0
             this.advance(layer, motion, (JMath.cos(JMath.toRadians(degrees)) * distance), (JMath.sin(JMath.toRadians(degrees)) * distance), elapsed)
         ()
     
     member this.component_(layer: GDGameLayer, horizontal: bool, frame: int64) : float =
         let mutable jflow = 0
         let mutable jret : float = Unchecked.defaultof<float>
-        let mutable motion : Motion = (box (this.motions.get(layer.gdObject)) :?> Motion)
+        let mutable motion : GDEventForces_Motion = (box (this.motions.get(layer.gdObject)) :?> GDEventForces_Motion)
         if (JR.same(motion, null)) then
             jret <- 0.0
             jflow <- 1
@@ -121,12 +121,12 @@ type GDEventForces =
         jret
     
     member this.impulseXY(layer: GDGameLayer, vx: float, vy: float, elapsed: int64) : unit =
-        this.moveBy(layer, ((vx * float (float (elapsed))) / 1000.0), ((vy * float (float (elapsed))) / 1000.0), elapsed)
+        this.moveBy(layer, ((vx * (float (elapsed))) / 1000.0), ((vy * (float (elapsed))) / 1000.0), elapsed)
         ()
     
     member this.impulseXY(layer: GDGameLayer, vx: float, vy: float, elapsed: int64, frame: int64) : unit =
         this.impulseXY(layer, vx, vy, elapsed)
-        let mutable motion : Motion = (box (this.motions.get(layer.gdObject)) :?> Motion)
+        let mutable motion : GDEventForces_Motion = (box (this.motions.get(layer.gdObject)) :?> GDEventForces_Motion)
         if motion.impulseFrame <> frame then
             motion.frameX <- 0.0
             motion.frameY <- 0.0
@@ -136,21 +136,21 @@ type GDEventForces =
     
     member this.moveBy(layer: GDGameLayer, dx: float, dy: float, elapsed: int64) : unit =
         if not (this.motions.containsKey(layer.gdObject)) then
-            ignore (this.motions.put(layer.gdObject, (new Motion())))
-        this.advance(layer, this.motions.get(layer.gdObject), dx, dy, elapsed)
+            ignore (this.motions.put(layer.gdObject, (new GDEventForces_Motion())))
+        this.advance(layer, (box (this.motions.get(layer.gdObject)) :?> GDEventForces_Motion), dx, dy, elapsed)
         ()
     
     member this.rotate(layer: GDGameLayer, degrees: float) : unit =
         if not (this.motions.containsKey(layer.gdObject)) then
-            ignore (this.motions.put(layer.gdObject, (new Motion())))
-        let mutable motion : Motion = (box (this.motions.get(layer.gdObject)) :?> Motion)
+            ignore (this.motions.put(layer.gdObject, (new GDEventForces_Motion())))
+        let mutable motion : GDEventForces_Motion = (box (this.motions.get(layer.gdObject)) :?> GDEventForces_Motion)
         motion.angleFraction <- motion.angleFraction + degrees
         let mutable turn : int = int (JMath.round(motion.angleFraction))
         motion.angleFraction <- motion.angleFraction - float (turn)
         if turn <> 0 then
-            layer.gdObject.setAngle(int16 ((int (int (layer.gdObject.Angle())) + turn)), layer)
+            layer.gdObject.setAngle(int16 (((int (layer.gdObject.Angle())) + turn)), layer)
     
-    member this.advance(layer: GDGameLayer, motion: Motion, x: float, y: float, elapsed: int64) : unit =
+    member this.advance(layer: GDGameLayer, motion: GDEventForces_Motion, x: float, y: float, elapsed: int64) : unit =
         motion.xFraction <- motion.xFraction + x
         motion.yFraction <- motion.yFraction + y
         let mutable dx : int = int (JMath.round(motion.xFraction))
@@ -163,7 +163,7 @@ type GDEventForces =
     
     member this.step(layers: BasicArrayList, elapsed: int64) : unit =
         let mutable jflow = 0
-        if elapsed <= int64 (0L) then
+        if elapsed <= (0L) then
             jflow <- 1
         if jflow = 0 then
             let mutable i : int = 0
@@ -172,8 +172,8 @@ type GDEventForces =
                 if (not (this.motions.containsKey(layer.gdObject))) || layer.isDestroyed() then
                     jflow <- 200001
                 if jflow = 0 then
-                    let mutable motion : Motion = (box (this.motions.get(layer.gdObject)) :?> Motion)
-                    this.advance(layer, motion, ((motion.vx * float (float (elapsed))) / 1000.0), ((motion.vy * float (float (elapsed))) / 1000.0), elapsed)
+                    let mutable motion : GDEventForces_Motion = (box (this.motions.get(layer.gdObject)) :?> GDEventForces_Motion)
+                    this.advance(layer, motion, ((motion.vx * (float (elapsed))) / 1000.0), ((motion.vy * (float (elapsed))) / 1000.0), elapsed)
                 if jflow = 200001 then jflow <- 0
                 if jflow = 0 then i <- i + 1
             if jflow = 100001 then jflow <- 0
@@ -184,7 +184,7 @@ type GDEventForces =
 
 
 [<AllowNullLiteral>]
-type Motion =
+type GDEventForces_Motion =
     [<DefaultValue(false)>] val mutable vx : float
     [<DefaultValue(false)>] val mutable vy : float
     [<DefaultValue(false)>] val mutable xFraction : float
@@ -195,16 +195,16 @@ type Motion =
     [<DefaultValue(false)>] val mutable frameY : float
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not Motion.jclinitDone then
-            Motion.jclinitDone <- true
-            Motion.jclinitBody()
+        if not GDEventForces_Motion.jclinitDone then
+            GDEventForces_Motion.jclinitDone <- true
+            GDEventForces_Motion.jclinitBody()
     static member private jclinitBody() : unit =
         ()
     new () as this =
         {  }
         then
-            this.jfields_Motion()
-    member this.jfields_Motion() : unit =
+            this.jfields_GDEventForces_Motion()
+    member this.jfields_GDEventForces_Motion() : unit =
         this.impulseFrame <- int64 (-1)
         ()
 

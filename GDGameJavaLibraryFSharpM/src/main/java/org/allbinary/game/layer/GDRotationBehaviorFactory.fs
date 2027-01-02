@@ -23,16 +23,19 @@ type GDRotationBehaviorFactory =
     static member instance with get() : GDRotationBehaviorFactory = (GDRotationBehaviorFactory.jclinit(); GDRotationBehaviorFactory.jcell_instance) and set (jvalue: GDRotationBehaviorFactory) = (GDRotationBehaviorFactory.jclinit(); GDRotationBehaviorFactory.jcell_instance <- jvalue)
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not GDRotationBehaviorFactory.jclinitDone then
-            GDRotationBehaviorFactory.jclinitDone <- true
-            GDRotationBehaviorFactory.jclinitBody()
+        if not GDRotationBehaviorFactory.jclinitDone then GDRotationBehaviorFactory.jclinitRun()
+    static member private jclinitRun() : unit =
+        GDRotationBehaviorFactory.jclinitDone <- true
+        try GDRotationBehaviorFactory.jclinitBody() with jex -> JR.clinitFailed(jex)
     static member private jclinitBody() : unit =
         GDRotationBehaviorFactory.jcell_instance <- (new GDRotationBehaviorFactory())
         ()
     new () =
+        GDRotationBehaviorFactory.jclinit()
         { inherit GDAnimationBehaviorBaseFactory() }
     
     static member getInstance() : GDAnimationBehaviorBaseFactory =
+        GDRotationBehaviorFactory.jclinit()
         GDRotationBehaviorFactory.instance
     
     override this.create() : GDAnimationBehaviorBase =

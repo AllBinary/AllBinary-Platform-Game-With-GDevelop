@@ -30,7 +30,7 @@ type GDPanelControls =
             if not (this.values.containsKey(slider)) then
                 let mutable range : Range = (new Range(min_, max_, step))
                 ignore (this.values.put(slider, range))
-                range.assign(slider, (if this.pending.containsKey(slider) then this.pending.remove(slider) else initial))
+                range.assign(slider, (if this.pending.containsKey(slider) then ((box (this.pending.remove(slider)) :?> Double)).doubleValue() else initial))
             let mutable range : Range = (box (this.values.get(slider)) :?> Range)
             if not (state.enabled(slider, "PanelSpriteSlider")) then
                 if slider.Value() <> range.percent then
@@ -40,21 +40,21 @@ type GDPanelControls =
                 if state.pressing(slider) then
                     let mutable x : int = state.pressingX(slider)
                     let mutable width : int = JMath.max(1, (slider.getX2() - slider.getXP()))
-                    range.assign(slider, (min_ + (((max_ - min_) * float (float ((x - slider.getXP())))) / float (float (width)))))
+                    range.assign(slider, (min_ + (((max_ - min_) * (float ((x - slider.getXP())))) / (float (width)))))
                 elif slider.Value() <> range.percent then
-                    range.assign(slider, (min_ + (((max_ - min_) * float (float (slider.Value()))) / 100.0)))
+                    range.assign(slider, (min_ + (((max_ - min_) * (float (slider.Value()))) / 100.0)))
             if jflow = 200001 then jflow <- 0
             if jflow = 0 then i <- i + 1
         if jflow = 100001 then jflow <- 0
     
     member this.set(layer: GDGameLayer, value: float) : unit =
         if this.values.containsKey(layer) then
-            this.values.get(layer).assign(layer, value)
+            ((box (this.values.get(layer)) :?> Range)).assign(layer, value)
         else
-            ignore (this.pending.put(layer, value))
+            ignore (this.pending.put(layer, Double.valueOf(value)))
     
     member this.get(layer: GDGameLayer) : float =
-        (if this.values.containsKey(layer) then this.values.get(layer).value_jfield else layer.Value())
+        (if this.values.containsKey(layer) then ((box (this.values.get(layer)) :?> Range)).value else float (layer.Value()))
     
     member this.reset() : unit =
         this.values.clear()
@@ -67,7 +67,7 @@ type Range =
     [<DefaultValue(false)>] val mutable min : float
     [<DefaultValue(false)>] val mutable max : float
     [<DefaultValue(false)>] val mutable step : float
-    [<DefaultValue(false)>] val mutable value_jfield : float
+    [<DefaultValue(false)>] val mutable value : float
     [<DefaultValue(false)>] val mutable percent : int
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
@@ -88,9 +88,9 @@ type Range =
         ()
     
     member this.assign(layer: GDGameLayer, input: float) : unit =
-        let mutable normalized : float = (if this.step > float (0.0) then this.min + (float (float (JMath.round(((input - this.min) / this.step)))) * this.step) else input)
-        this.value_jfield <- JMath.max(this.min, JMath.min(this.max, normalized))
-        this.percent <- (if this.max > this.min then int (JMath.round((((this.value_jfield - this.min) * float (100.0)) / (this.max - this.min)))) else 0)
+        let mutable normalized : float = (if this.step > (0.0) then this.min + ((float (JMath.round(((input - this.min) / this.step)))) * this.step) else input)
+        this.value <- JMath.max(this.min, JMath.min(this.max, normalized))
+        this.percent <- (if this.max > this.min then int (JMath.round((((this.value - this.min) * (100.0)) / (this.max - this.min)))) else 0)
         layer.setValue(this.percent)
         ()
 

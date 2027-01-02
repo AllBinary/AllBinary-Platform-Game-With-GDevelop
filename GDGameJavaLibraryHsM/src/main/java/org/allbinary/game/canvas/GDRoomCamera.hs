@@ -23,6 +23,7 @@ import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
 import qualified JavaForEach
 import qualified GDInstructionState -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified ArrayList -- java.util.ArrayList
 import qualified GDGameLayer -- org.allbinary.game.layer.GDGameLayer
 import qualified GDObject -- org.allbinary.game.layout.GDObject
@@ -126,9 +127,9 @@ reset_impl this = do
 target :: Double -> Int -> Int -> Int -> Double -> IO (Double)
 target !position !start !size !view !margin = do
     javaCatchReturn $ do
-        when (((Prelude.fromIntegral size) + (2.0 * margin)) <= (Prelude.fromIntegral view)) $ do
-            javaReturn (((Prelude.fromIntegral start) + ((Prelude.fromIntegral size) * 0.5)) :: Double)
-        jpure ((jmax (((Prelude.fromIntegral start) - margin) + ((Prelude.fromIntegral view) * 0.5)) (jmin (position) (((Prelude.fromIntegral (jint (start + size))) + margin) - ((Prelude.fromIntegral view) * 0.5)))))
+        when ((((Prelude.fromIntegral size)) + (((2 :: Double)) * margin)) <= ((Prelude.fromIntegral view))) $ do
+            javaReturn ((((Prelude.fromIntegral start)) + (((Prelude.fromIntegral size)) * 0.5)) :: Double)
+        jpure ((jmax ((((Prelude.fromIntegral start)) - margin) + (((Prelude.fromIntegral view)) * 0.5)) (jmin (position) ((((Prelude.fromIntegral (jint (start + size)))) + margin) - (((Prelude.fromIntegral view)) * 0.5)))))
 
 
 -- throws Exception
@@ -151,30 +152,30 @@ follow_impl this state rooms trigger !camera !speed !maxZoom !minZoom !margin !w
             when (((((jio (GDGameLayer.isDestroyed ((jget layer)))) || (x < (jio (GDObject.x room)))) || (x >= (jint ((jio (GDObject.x room)) + (jget (room).width))))) || (y < (jio (GDObject.y room)))) || (y >= (jint ((jio (GDObject.y room)) + (jget (room).height))))) $ do
                 throwIO JavaContinue
             (ArrayList.isEmpty ((jget (this).active))) >>= \javaGuardValue_ -> if javaGuardValue_ then do
-                hoisted_N66875 <- (GDInstructionState.cameraLeft state camera)
-                jset (this).centerX (((Prelude.fromIntegral hoisted_N66875) + ((Prelude.fromIntegral width) * 0.5)))
-                hoisted_N66944 <- (GDInstructionState.cameraTop state camera)
-                jset (this).centerY (((Prelude.fromIntegral hoisted_N66944) + ((Prelude.fromIntegral height) * 0.5)))
-            else (ArrayList.get ((jget (this).active)) 0) >>= \javaGuardValue_ -> when ((jtoObject javaGuardValue_) /= (jtoObject (jget layer))) $ do
+                hoisted_N67108 <- (GDInstructionState.cameraLeft state camera)
+                jset (this).centerX ((((Prelude.fromIntegral hoisted_N67108)) + (((Prelude.fromIntegral width)) * 0.5)))
+                hoisted_N67205 <- (GDInstructionState.cameraTop state camera)
+                jset (this).centerY ((((Prelude.fromIntegral hoisted_N67205)) + (((Prelude.fromIntegral height)) * 0.5)))
+            else when (((javaCast (jio (ArrayList.get ((jget (this).active)) 0)) :: GDGameLayer.GDGameLayer)) /= (jget layer)) $ do
                 jset (this).changed (True)
             Control.Monad.void (ArrayList.clear ((jget (this).active)))
             Control.Monad.void (ArrayList.add ((jget (this).active)) (jget layer))
-            hoisted_N67099 <- (GDObject.x room)
-            goalX <- (GDRoomCamera.target (Prelude.fromIntegral x) (hoisted_N67099) (jget (room).width) width (margin))
-            hoisted_N67219 <- (GDObject.y room)
-            goalY <- (GDRoomCamera.target (Prelude.fromIntegral y) (hoisted_N67219) (jget (room).height) height (margin))
-            fit <- jpure ((jmin ((Prelude.fromIntegral width) / (((Prelude.fromIntegral (jget (room).width)) + (2.0 * margin)))) ((Prelude.fromIntegral height) / (((Prelude.fromIntegral (jget (room).height)) + (2.0 * margin))))))
-            goalZoom <- jpure ((jmax (minZoom) (jmin (if (maxZoom > 0.0) then maxZoom else 1) (fit))))
-            ratio <- jpure ((if (speed > 0.0) then speed else 0.1))
+            hoisted_N67394 <- (GDObject.x room)
+            goalX <- (GDRoomCamera.target (Prelude.fromIntegral x) (hoisted_N67394) (jget (room).width) width (margin))
+            hoisted_N67525 <- (GDObject.y room)
+            goalY <- (GDRoomCamera.target (Prelude.fromIntegral y) (hoisted_N67525) (jget (room).height) height (margin))
+            fit <- jpure ((jmin (((Prelude.fromIntegral width)) / ((((Prelude.fromIntegral (jget (room).width))) + (((2 :: Double)) * margin)))) (((Prelude.fromIntegral height)) / ((((Prelude.fromIntegral (jget (room).height))) + (((2 :: Double)) * margin))))))
+            goalZoom <- jpure ((jmax (minZoom) (jmin (if (maxZoom > ((0 :: Double))) then maxZoom else (1 :: Double)) (fit))))
+            ratio <- jpure ((if (speed > ((0 :: Double))) then speed else 0.1))
             zoom <- (GDInstructionState.cameraZoom state camera)
-            nextZoom <- jpure (((Prelude.fromIntegral (Prelude.ceiling (((zoom + (((goalZoom - zoom)) * ratio))) * 1000.0) :: Integer) :: Double) / 1000.0))
-            nextX <- jpure (((Prelude.fromIntegral (Prelude.ceiling ((((jget (this).centerX) + (((goalX - (jget (this).centerX))) * ratio))) * 100.0) :: Integer) :: Double) / 100.0))
-            nextY <- jpure (((Prelude.fromIntegral (Prelude.ceiling ((((jget (this).centerY) + (((goalY - (jget (this).centerY))) * ratio))) * 100.0) :: Integer) :: Double) / 100.0))
+            nextZoom <- jpure (((Prelude.fromIntegral (Prelude.ceiling (((zoom + (((goalZoom - zoom)) * ratio))) * ((1000 :: Double))) :: Integer) :: Double) / ((1000 :: Double))))
+            nextX <- jpure (((Prelude.fromIntegral (Prelude.ceiling ((((jget (this).centerX) + (((goalX - (jget (this).centerX))) * ratio))) * ((100 :: Double))) :: Integer) :: Double) / ((100 :: Double))))
+            nextY <- jpure (((Prelude.fromIntegral (Prelude.ceiling ((((jget (this).centerY) + (((goalY - (jget (this).centerY))) * ratio))) * ((100 :: Double))) :: Integer) :: Double) / ((100 :: Double))))
             jset (this).moving (((nextX /= (jget (this).centerX)) || (nextY /= (jget (this).centerY))))
             jset (this).zooming ((nextZoom /= zoom))
             jset (this).centerX (nextX)
             jset (this).centerY (nextY)
-            Control.Monad.void (GDInstructionState.easeView state camera (nextX - ((Prelude.fromIntegral width) * 0.5)) (nextY - ((Prelude.fromIntegral height) * 0.5)) (nextZoom) (1 :: Double))
+            Control.Monad.void (GDInstructionState.easeView state camera (nextX - (((Prelude.fromIntegral width)) * 0.5)) (nextY - (((Prelude.fromIntegral height)) * 0.5)) (nextZoom) (1 :: Double))
             javaReturn (())
     pure ()
 

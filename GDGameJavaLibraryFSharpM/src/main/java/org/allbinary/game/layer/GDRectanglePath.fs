@@ -4,9 +4,9 @@ namespace rec AllBinary
 
 [<AllowNullLiteral>]
 type GDRectanglePath =
-    [<DefaultValue(false)>] val mutable left_jfield : float
+    [<DefaultValue(false)>] val mutable left : float
     [<DefaultValue(false)>] val mutable right : float
-    [<DefaultValue(false)>] val mutable top_jfield : float
+    [<DefaultValue(false)>] val mutable top : float
     [<DefaultValue(false)>] val mutable bottom : float
     [<DefaultValue(false)>] val mutable horizontal : float
     [<DefaultValue(false)>] val mutable vertical : float
@@ -45,10 +45,10 @@ type GDRectanglePath =
     member this.jctor2(layer: GDGameLayer, width: float, height: float, horizontal: float, vertical: float, clockwise: bool, corner: string, easing: string) : unit =
         this.previousX <- layer.getXP()
         this.previousY <- layer.getYP()
-        this.left_jfield <- this.previousX - ((if JString.contains(corner, "right") then width else float (0)))
-        this.top_jfield <- this.previousY - ((if JString.startsWith(corner, "Bottom") then height else float (0)))
-        this.right <- this.left_jfield + width
-        this.bottom <- this.top_jfield + height
+        this.left <- (float (this.previousX)) - ((if JString.contains(corner, "right") then width else 0.0))
+        this.top <- (float (this.previousY)) - ((if JString.startsWith(corner, "Bottom") then height else 0.0))
+        this.right <- this.left + width
+        this.bottom <- this.top + height
         this.horizontal <- JMath.max(0.001, horizontal)
         this.vertical <- JMath.max(0.001, vertical)
         this.clockwise <- clockwise
@@ -57,11 +57,11 @@ type GDRectanglePath =
         ()
     
     member this.duration() : float =
-        float (2.0) * (this.horizontal + this.vertical)
+        (2.0) * (this.horizontal + this.vertical)
     
     member this.nearestCorner(x: float, y: float) : unit =
-        let mutable rightSide : bool = JMath.abs((this.right - x)) < JMath.abs((this.left_jfield - x))
-        let mutable bottomSide : bool = JMath.abs((this.bottom - y)) < JMath.abs((this.top_jfield - y))
+        let mutable rightSide : bool = JMath.abs((this.right - x)) < JMath.abs((this.left - x))
+        let mutable bottomSide : bool = JMath.abs((this.bottom - y)) < JMath.abs((this.top - y))
         if bottomSide then
             this.corner((if rightSide then "Bottom-right corner" else "Bottom-left corner"))
         else
@@ -100,7 +100,7 @@ type GDRectanglePath =
                 jret <- 1
                 jflow <- 1
             if jflow = 0 then
-                if t < ((float (2.0) * this.horizontal) + this.vertical) then
+                if t < (((2.0) * this.horizontal) + this.vertical) then
                     jret <- 2
                     jflow <- 1
                 if jflow = 0 then
@@ -171,7 +171,7 @@ type GDRectanglePath =
             jflow <- 1
             jfall3 <- true
         if jflow = 0 && (jfall3 || jsw3 = "Left") then
-            jret <- this.left_jfield
+            jret <- this.left
             jflow <- 1
             jfall3 <- true
         if jflow = 0 && (jfall3 || jsw3 = "Right") then
@@ -179,7 +179,7 @@ type GDRectanglePath =
             jflow <- 1
             jfall3 <- true
         if jflow = 0 && (jfall3 || jsw3 = "Top") then
-            jret <- this.top_jfield
+            jret <- this.top
             jflow <- 1
             jfall3 <- true
         if jflow = 0 && (jfall3 || jsw3 = "Bottom") then
@@ -187,11 +187,11 @@ type GDRectanglePath =
             jflow <- 1
             jfall3 <- true
         if jflow = 0 && (jfall3 || jsw3 = "Width") then
-            jret <- this.right - this.left_jfield
+            jret <- this.right - this.left
             jflow <- 1
             jfall3 <- true
         if jflow = 0 && (jfall3 || jsw3 = "Height") then
-            jret <- this.bottom - this.top_jfield
+            jret <- this.bottom - this.top
             jflow <- 1
             jfall3 <- true
         if jflow = 0 && (jfall3 || jsw3 = "LoopDuration") then
@@ -216,7 +216,7 @@ type GDRectanglePath =
         let jsw4 = property
         let mutable jfall4 = false
         if jflow = 0 && (jfall4 || jsw4 = "SetLeft") then
-            this.left_jfield <- value
+            this.left <- value
             jflow <- 100004
             jfall4 <- true
         if jflow = 0 && (jfall4 || jsw4 = "SetRight") then
@@ -224,7 +224,7 @@ type GDRectanglePath =
             jflow <- 100004
             jfall4 <- true
         if jflow = 0 && (jfall4 || jsw4 = "SetTop") then
-            this.top_jfield <- value
+            this.top <- value
             jflow <- 100004
             jfall4 <- true
         if jflow = 0 && (jfall4 || jsw4 = "SetBottom") then
@@ -248,17 +248,17 @@ type GDRectanglePath =
         let mutable jflow = 0
         let mutable jret : float = Unchecked.defaultof<float>
         if JString.equals("easeInOutSine", this.easing) then
-            jret <- (float (1.0) - JMath.cos((JMath.PI * t))) * 0.5
+            jret <- ((1.0) - JMath.cos((JMath.PI * t))) * 0.5
             jflow <- 1
         if jflow = 0 then
             if JString.equals("easeInOutBack", this.easing) then
                 let mutable s : float = 1.70158 * 1.525
-                let mutable x : float = (if t < 0.5 then float (2.0) * t else (float (2.0) * t) - float (2.0))
-                jret <- (if t < 0.5 then ((x * x) * (((s + float (1.0)) * x) - s)) / float (2.0) else (((x * x) * (((s + float (1.0)) * x) + s)) + float (2.0)) / float (2.0))
+                let mutable x : float = (if t < 0.5 then (2.0) * t else ((2.0) * t) - (2.0))
+                jret <- (if t < 0.5 then ((x * x) * (((s + (1.0)) * x) - s)) / (2.0) else (((x * x) * (((s + (1.0)) * x) + s)) + (2.0)) / (2.0))
                 jflow <- 1
             if jflow = 0 then
                 if JString.equals("easeInOutQuad", this.easing) then
-                    jret <- (if t < 0.5 then (float (2.0) * t) * t else float (1.0) - ((float (2.0) * (float (1.0) - t)) * (float (1.0) - t)))
+                    jret <- (if t < 0.5 then ((2.0) * t) * t else (1.0) - (((2.0) * ((1.0) - t)) * ((1.0) - t)))
                     jflow <- 1
                 if jflow = 0 then
                     jret <- t
@@ -272,16 +272,16 @@ type GDRectanglePath =
         if jflow = 0 then
             let mutable dx : int = layer.getXP() - this.previousX
             let mutable dy : int = layer.getYP() - this.previousY
-            this.left_jfield <- this.left_jfield + float (dx)
+            this.left <- this.left + float (dx)
             this.right <- this.right + float (dx)
-            this.top_jfield <- this.top_jfield + float (dy)
+            this.top <- this.top + float (dy)
             this.bottom <- this.bottom + float (dy)
             let mutable time : float = this.duration() * this.progress
             let mutable edge : int = this.edge()
-            let mutable x : float = this.left_jfield
-            let mutable y : float = this.top_jfield
-            let mutable width : float = this.right - this.left_jfield
-            let mutable height : float = this.bottom - this.top_jfield
+            let mutable x : float = this.left
+            let mutable y : float = this.top
+            let mutable width : float = this.right - this.left
+            let mutable height : float = this.bottom - this.top
             let jsw5 = edge
             let mutable jfall5 = false
             if jflow = 0 && (jfall5 || jsw5 = 0) then
@@ -299,7 +299,7 @@ type GDRectanglePath =
                 jflow <- 100005
                 jfall5 <- true
             if jflow = 0 && (jfall5 || jsw5 = 3) then
-                y <- this.bottom - (height * this.ease((((time - (float (2.0) * this.horizontal)) - this.vertical) / this.vertical)))
+                y <- this.bottom - (height * this.ease((((time - ((2.0) * this.horizontal)) - this.vertical) / this.vertical)))
                 jflow <- 100005
                 jfall5 <- true
             if jflow = 0 && (jfall5 || not (false || jsw5 = 0 || jsw5 = 1 || jsw5 = 2 || jsw5 = 3)) then
@@ -312,7 +312,7 @@ type GDRectanglePath =
                 layer.gdObject.setX(this.previousX)
                 layer.gdObject.setY(this.previousY)
                 layer.updatePosition()
-                this.progress <- this.progress + (float (float (int64 (int64 (((if this.clockwise then 1 else -1)))) * millis)) / (float (1000.0) * this.duration()))
+                this.progress <- this.progress + ((float ((int64 (((if this.clockwise then 1 else -1)))) * millis)) / ((1000.0) * this.duration()))
                 this.progress <- this.progress - JMath.floor(this.progress)
 
 

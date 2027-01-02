@@ -52,19 +52,19 @@ type DestroyOutsideBehavior =
             jret <- false
             jflow <- 1
         if jflow = 0 then
-            if float (float (gdObject.xP)) > (float (float (sceneWidth + gdObject.Width(graphics))) + border) then
+            if (float (gdObject.xP)) > ((float (sceneWidth + gdObject.Width(graphics))) + border) then
                 jret <- true
                 jflow <- 1
             if jflow = 0 then
-                if float (float (gdObject.yP)) > (float (float (sceneHeight + gdObject.Height(graphics))) + border) then
+                if (float (gdObject.yP)) > ((float (sceneHeight + gdObject.Height(graphics))) + border) then
                     jret <- true
                     jflow <- 1
                 if jflow = 0 then
-                    if float (float (gdObject.yP + gdObject.Height(graphics))) < (-(border)) then
+                    if (float (gdObject.yP + gdObject.Height(graphics))) < (-(border)) then
                         jret <- true
                         jflow <- 1
                     if jflow = 0 then
-                        if float (float (gdObject.xP + gdObject.Width(graphics))) < (-(border)) then
+                        if (float (gdObject.xP + gdObject.Width(graphics))) < (-(border)) then
                             jret <- true
                             jflow <- 1
                         if jflow = 0 then

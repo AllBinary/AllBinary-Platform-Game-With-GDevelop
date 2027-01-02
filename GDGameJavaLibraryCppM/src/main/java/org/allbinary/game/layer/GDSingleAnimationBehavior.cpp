@@ -86,7 +86,7 @@ GDSingleAnimationBehavior::GDSingleAnimationBehavior(JavaBlank javaBlank) : GDAn
         }
 
         auto GDSingleAnimationBehavior::instance_owner() -> JavaVar<GDSingleAnimationBehavior*>& { static JavaOnce<JavaVar<GDSingleAnimationBehavior*>> value; return value.get([](JavaVar<GDSingleAnimationBehavior*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDSingleAnimationBehavior>().get())); }); }
-/*final*/JavaFin<GDSingleAnimationBehavior*> GDSingleAnimationBehavior::instance = std::move(GDSingleAnimationBehavior::instance_owner());
+/*final*/JavaFin<GDSingleAnimationBehavior*> GDSingleAnimationBehavior::instance = nullptr;
 
     auto GDSingleAnimationBehavior::getInstance() -> GDSingleAnimationBehavior* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 

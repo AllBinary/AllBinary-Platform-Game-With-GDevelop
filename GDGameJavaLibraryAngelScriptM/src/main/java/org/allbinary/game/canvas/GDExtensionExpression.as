@@ -105,7 +105,7 @@ class GDExtensionExpression : GDNode
             JObject@[]@ args = array<JObject@>(int(this.names_GDExtensionExpression.length()));
             @args[1] = layer;
             for (int p = 1; p < int(types.length()) && p < int(params.length()); p++) {
-                if ((("objectListOrEmptyIfJustDeclared" == types[p]) || ("objectList" == types[p])) && factories.length > 0) {
+                if ((("objectListOrEmptyIfJustDeclared" == types[p]) || ("objectList" == types[p])) && int(factories.length()) > 0) {
                     @args[p + 1] = factories[0];
                 } else if (("expression" == types[p])) {
                     @args[p + 1] = Double::valueOf(frame.number(params[p]));
@@ -462,7 +462,7 @@ class GDExtensionExpression_Frame : GDInstructionOperands
         void readNoiseFrequency()
         {
             string name = this.extension + "/" + jstr(this.arguments.get(jbox("Name")));
-            @this.result_GDExtensionExpression = (cast<JDouble>(this.state.noiseFrequencies.getOrDefault(jbox(name), Double::valueOf(0.0)))).doubleValue();
+            this.result_GDExtensionExpression = (cast<JDouble>(this.state.noiseFrequencies.getOrDefault(jbox(name), Double::valueOf(0.0)))).doubleValue();
         }
         
 
@@ -480,22 +480,24 @@ class GDExtensionExpression_Frame : GDInstructionOperands
                 return;
             }
             double left = (this.variables.has(owner, path) ? (cast<Number>(this.variables.get(owner, path))).doubleValue() : 0);
-            switch (op) {
-            case "+":
+            { string jswitch0 = op; int jcase0 = -1;
+            if (jswitch0 == "+") { jcase0 = 0; } else if (jswitch0 == "-") { jcase0 = 1; } else if (jswitch0 == "*") { jcase0 = 2; } else if (jswitch0 == "/") { jcase0 = 3; }
+            switch (jcase0) {
+            case 0:
                     this.variables.set(owner, path, Double::valueOf(left + right));
                     break;
-            case "-":
+            case 1:
                     this.variables.set(owner, path, Double::valueOf(left - right));
                     break;
-            case "*":
+            case 2:
                     this.variables.set(owner, path, Double::valueOf(left * right));
                     break;
-            case "/":
+            case 3:
                     this.variables.set(owner, path, Double::valueOf((right == 0 ? jdiv(right, left) : left / right)));
                     break;
             default:
                     jthrow(IllegalArgumentException().jinit_IllegalArgumentException("Assignment " + op));
-            }
+            } }
         }
         
 
@@ -519,7 +521,7 @@ class GDExtensionExpression_Frame : GDInstructionOperands
 
         JObject@ dispatch(string type, string[]@ parameters)
         {
-            GDNode@ function = this.game_GDExtensionExpression.extensionNode(String::replace(type, "::", "__") + "GDNode", this.registry_GDExtensionExpression);
+            GDNode@ function = this.game.extensionNode(String::replace(type, "::", "__") + "GDNode", this.registry_GDExtensionExpression);
             bool callerSlot = (cast<GDExtensionExpression>(function) !is null) && String::indexOf(type, "::") == String::lastIndexOf(type, "::") && int(parameters.length()) > int((cast<GDExtensionExpression>(function)).names_GDExtensionExpression.length()) && (cast<GDGameLayer>(this.arguments.get(jbox(parameters[0]))) !is null);
             int start = (int(parameters.length()) > 0 && (parameters[0].isEmpty() || callerSlot) ? 1 : 0);
             JObject@[]@ args = array<JObject@>(int(parameters.length()) + 1);
@@ -550,25 +552,27 @@ class GDExtensionExpression_Frame : GDInstructionOperands
                     System::arraycopy(@args, 3, @args, 1, target - 1);
                     double value = operand;
                     if (!("=" == operator)) {
-                        GDNode@ getter = this.game_GDExtensionExpression.extensionNode(getterName, this.registry_GDExtensionExpression);
+                        GDNode@ getter = this.game.extensionNode(getterName, this.registry_GDExtensionExpression);
                         getter.processExtensionParams(args, array<int>(int(args.length())), array<int64>(int(args.length())), array<float>(int(args.length())));
                         double previous = (cast<Number>(getter.getReturnValue())).doubleValue();
-                        switch (operator) {
-                        case "+":
+                        { string jswitch1 = operator; int jcase1 = -1;
+                        if (jswitch1 == "+") { jcase1 = 0; } else if (jswitch1 == "-") { jcase1 = 1; } else if (jswitch1 == "*") { jcase1 = 2; } else if (jswitch1 == "/") { jcase1 = 3; }
+                        switch (jcase1) {
+                        case 0:
                                 value = previous + operand;
                                 break;
-                        case "-":
+                        case 1:
                                 value = previous - operand;
                                 break;
-                        case "*":
+                        case 2:
                                 value = previous * operand;
                                 break;
-                        case "/":
+                        case 3:
                                 value = (operand == 0 ? jdiv(operand, previous) : previous / operand);
                                 break;
                         default:
                                 jthrow(IllegalArgumentException().jinit_IllegalArgumentException("Unsupported operator " + operator));
-                        }
+                        } }
                     }
                     @args[target] = Double::valueOf(value);
                 }
@@ -587,7 +591,7 @@ class GDExtensionExpression_Frame : GDInstructionOperands
                 auto jo24 = this.target(parameters[0]); return inverted != this.checkCard(jo24, type, jstr(this.arguments.getOrDefault(jbox(parameters[1]), jbox(parameters[1]))), parameters[2]);
             }
             if (("GlobalVolume" == type)) {
-                auto jo25 = this.game_GDExtensionExpression.masterVolume(); auto jo26 = parameters[1]; return inverted != GDInstructionOperands::compare(jo25, jo26, this.number(parameters[2]));
+                auto jo25 = this.game.masterVolume(); auto jo26 = parameters[1]; return inverted != GDInstructionOperands::compare(jo25, jo26, this.number(parameters[2]));
             }
             if (("SpriteToggleSwitch::SpriteToggleSwitch::HasJustBeenChecked" == type) || ("SpriteToggleSwitch::SpriteToggleSwitch::HasJustBeenUnchecked" == type)) {
                 auto jo27 = this.target(parameters[0]); return inverted != this.state.justSwitched(jo27, String::endsWith(type, "BeenChecked"));
@@ -602,31 +606,54 @@ class GDExtensionExpression_Frame : GDInstructionOperands
             if (("CompareObjectTimer" == type)) {
                 auto jo29 = this.timerSeconds(parameters); auto jo30 = parameters[2]; return inverted != GDInstructionOperands::compare(jo29, jo30, this.number(parameters[3]));
             }
-            switch (type) {
-            case "VarGlobal": {
-                    auto jo31 = this.numericVariable(this.game_GDExtensionExpression, this.indexedPath(parameters[0])); auto jo32 = parameters[1]; return inverted != GDInstructionOperands::compare(jo31, jo32, this.number(parameters[2]));
+            { string jswitch2 = type; int jcase2 = -1;
+            switch (int(jswitch2.length())) {
+            case 9: if (jswitch2 == "VarGlobal") { jcase2 = 0; } break;
+            case 14: if (jswitch2 == "NumberVariable") { jcase2 = 1; } else if (jswitch2 == "StringVariable") { jcase2 = 13; } else if (jswitch2 == "BoundingBoxTop") { jcase2 = 33; } break;
+            case 41: if (jswitch2 == "BuiltinCommonInstructions::CompareNumbers") { jcase2 = 2; } break;
+            case 17: if (jswitch2 == "BehaviorActivated") { jcase2 = 3; } else if (jswitch2 == "CompareObjectText") { jcase2 = 8; } else if (jswitch2 == "BoundingBoxBottom") { jcase2 = 34; } break;
+            case 5: if (jswitch2 == "Speed") { jcase2 = 4; } break;
+            case 7: if (jswitch2 == "Vitesse") { jcase2 = 5; } break;
+            case 18: if (jswitch2 == "MouseButtonPressed") { jcase2 = 6; } else if (jswitch2 == "TextObject::String") { jcase2 = 9; } else if (jswitch2 == "KeyFromTextPressed") { jcase2 = 18; } else if (jswitch2 == "BoundingBoxCenterX") { jcase2 = 29; } else if (jswitch2 == "BoundingBoxCenterY") { jcase2 = 32; } break;
+            case 16: if (jswitch2 == "IsCursorOnObject") { jcase2 = 7; } else if (jswitch2 == "BoundingBoxRight") { jcase2 = 31; } break;
+            case 8: if (jswitch2 == "VarObjet") { jcase2 = 10; } else if (jswitch2 == "FlippedY") { jcase2 = 22; } else if (jswitch2 == "FlippedX") { jcase2 = 24; } else if (jswitch2 == "Distance") { jcase2 = 25; } break;
+            case 20: if (jswitch2 == "VariableChildExists2") { jcase2 = 11; } else if (jswitch2 == "PickedInstancesCount") { jcase2 = 35; } else if (jswitch2 == "GetArgumentAsBoolean") { jcase2 = 39; } break;
+            case 15: if (jswitch2 == "BooleanVariable") { jcase2 = 12; } else if (jswitch2 == "BoundingBoxLeft") { jcase2 = 30; } break;
+            case 23: if (jswitch2 == "CompareArgumentAsString") { jcase2 = 14; } else if (jswitch2 == "ObjectVariableAsBoolean") { jcase2 = 26; } break;
+            case 26: if (jswitch2 == "TiledSpriteObject::Opacity") { jcase2 = 15; } break;
+            case 22: if (jswitch2 == "SceneVariableAsBoolean") { jcase2 = 16; } break;
+            case 11: if (jswitch2 == "DepartScene") { jcase2 = 17; } else if (jswitch2 == "CollisionNP") { jcase2 = 20; } break;
+            case 19: if (jswitch2 == "KeyFromTextReleased") { jcase2 = 19; } break;
+            case 48: if (jswitch2 == "FlippableCapability::FlippableBehavior::FlippedY") { jcase2 = 21; } else if (jswitch2 == "FlippableCapability::FlippableBehavior::FlippedX") { jcase2 = 23; } break;
+            case 4: if (jswitch2 == "PosX") { jcase2 = 27; } else if (jswitch2 == "PosY") { jcase2 = 28; } break;
+            case 63: if (jswitch2 == "PlatformBehavior::PlatformerObjectBehavior::IsMovingEvenALittle") { jcase2 = 36; } break;
+            case 25: if (jswitch2 == "PlatformBehavior::CanJump") { jcase2 = 37; } break;
+            case 27: if (jswitch2 == "PlatformBehavior::IsJumping") { jcase2 = 38; } break; }
+            switch (jcase2) {
+            case 0: {
+                    auto jo31 = this.numericVariable(this.game, this.indexedPath(parameters[0])); auto jo32 = parameters[1]; return inverted != GDInstructionOperands::compare(jo31, jo32, this.number(parameters[2]));
                 }
-            case "NumberVariable":
-            case "BuiltinCommonInstructions::CompareNumbers": {
+            case 1:
+            case 2: {
                     auto jo33 = this.number(parameters[0]); auto jo34 = parameters[1]; return inverted != GDInstructionOperands::compare(jo33, jo34, this.number(parameters[2]));
                 }
-            case "BehaviorActivated": {
+            case 3: {
                     auto jo35 = this.target(parameters[0]); return inverted != this.state.enabled(jo35, jstr(this.arguments.getOrDefault(jbox(parameters[1]), jbox(parameters[1]))));
                 }
-            case "Speed":
-            case "Vitesse": {
+            case 4:
+            case 5: {
                     auto jo36 = this.state.eventForces.speed(this.target(parameters[0])); auto jo37 = parameters[1]; return inverted != GDInstructionOperands::compare(jo36, jo37, this.number(parameters[2]));
                 }
-            case "MouseButtonPressed":
+            case 6:
                     return inverted != this.state.pointerDown();
-            case "IsCursorOnObject": {
+            case 7: {
                     auto jo38 = this.target(parameters[0]); auto jo39 = this.util.MouseX(); return inverted != this.state.hovered(jo38, jo39, this.util.MouseY());
                 }
-            case "CompareObjectText":
-            case "TextObject::String": {
+            case 8:
+            case 9: {
                     auto jo40 = this.target(parameters[0]).Text(); auto jo41 = String::compareTo(jo40, this.text(parameters[2])); return inverted != GDInstructionOperands::compare(jo41, parameters[1], 0);
                 }
-            case "VarObjet": {
+            case 10: {
                     GDGameLayer@ layer = this.target(parameters[0]);
                     string path = this.indexedPath(parameters[1]);
                     JObject@ current = (this.variables.has(layer.gdObject, path) ? this.variables.get(layer.gdObject, path) : Integer::valueOf(0));
@@ -634,12 +661,12 @@ class GDExtensionExpression_Frame : GDInstructionOperands
                     double number = (numericText.isEmpty() ? 0 : Double::parseDouble(numericText));
                     auto jo42 = parameters[2]; return inverted != GDInstructionOperands::compare(number, jo42, this.number(parameters[3]));
                 }
-            case "VariableChildExists2":
+            case 11:
                     if (this.arguments.containsKey(jbox(parameters[0]))) {
                         auto jo43 = this.arguments.get(jbox(parameters[0])); return inverted != this.variables.has(jo43, this.text(parameters[1]));
                     }
                     break;
-            case "BooleanVariable":
+            case 12:
                     if (String::contains(parameters[0], "[")) {
                         auto jo44 = this.scene; return inverted != (Boolean::TRUE.equals(this.variables.get(jo44, this.indexedPath(parameters[0]))) == this.truth(parameters[1]));
                     }
@@ -650,74 +677,74 @@ class GDExtensionExpression_Frame : GDInstructionOperands
                         return inverted != (Boolean::TRUE.equals(this.behaviorField(parameters[0])) == this.truth(parameters[1]));
                     }
                     break;
-            case "StringVariable": {
+            case 13: {
                     if (this.arguments.containsKey(jbox(parameters[0])) || this.hasBehaviorField(parameters[0])) {
                         JObject@ source = (this.arguments.containsKey(jbox(parameters[0])) ? this.arguments.get(jbox(parameters[0])) : this.behaviorField(parameters[0]));
                         auto jo45 = jstr(source); auto jo46 = String::compareTo(jo45, this.text(parameters[2])); return inverted != GDInstructionOperands::compare(jo46, parameters[1], 0);
                     }
                     break;
                 }
-            case "CompareArgumentAsString": {
+            case 14: {
                     string argument = jstr(this.arguments.getOrDefault(jbox(this.text(parameters[0])), jbox("")));
                     auto jo47 = String::compareTo(argument, this.text(parameters[2])); return inverted != GDInstructionOperands::compare(jo47, parameters[1], 0);
                 }
-            case "TiledSpriteObject::Opacity": {
-                    auto jo48 = this.target(parameters[0]).gdObject.opacity_Frame; auto jo49 = parameters[1]; return inverted != GDInstructionOperands::compare(jo48, jo49, this.number(parameters[2]));
+            case 15: {
+                    auto jo48 = this.target(parameters[0]).gdObject.opacity; auto jo49 = parameters[1]; return inverted != GDInstructionOperands::compare(jo48, jo49, this.number(parameters[2]));
                 }
-            case "SceneVariableAsBoolean":
+            case 16:
                     return inverted != (Boolean::TRUE.equals(this.variables.get(this.scene, parameters[0])) == this.truth(parameters[1]));
-            case "DepartScene":
+            case 17:
                     return inverted != this.state.sceneStarted;
-            case "KeyFromTextPressed": {
+            case 18: {
                     auto jo50 = this.state; return inverted != jo50.held(this.text(parameters[1]));
                 }
-            case "KeyFromTextReleased": {
+            case 19: {
                     auto jo51 = this.state; return inverted != jo51.justReleased(this.text(parameters[1]));
                 }
-            case "CollisionNP":
+            case 20:
                     return inverted != this.collides(parameters[0], parameters[1]);
-            case "FlippableCapability::FlippableBehavior::FlippedY":
-            case "FlippedY":
+            case 21:
+            case 22:
                     return inverted != (this.target(parameters[0]).gdObject.scaleY < 0);
-            case "FlippableCapability::FlippableBehavior::FlippedX":
-            case "FlippedX":
+            case 23:
+            case 24:
                     return inverted != (this.target(parameters[0]).gdObject.scaleX < 0);
-            case "Distance": {
+            case 25: {
                     double dx = this.number(parameters[0] + ".CenterX()") - this.number(parameters[1] + ".CenterX()");
                     double dy = this.number(parameters[0] + ".CenterY()") - this.number(parameters[1] + ".CenterY()");
                     return inverted != (Math::hypot(dx, dy) <= this.number(parameters[2]));
                 }
-            case "ObjectVariableAsBoolean": {
+            case 26: {
                     JObject@ flag = this.variables.get(this.target(parameters[0]).gdObject, parameters[1]);
                     return inverted != (Boolean::TRUE.equals(flag) == this.truth(parameters[2]));
                 }
-            case "PosX":
-            case "PosY": {
+            case 27:
+            case 28: {
                     double position = this.number(parameters[0] + "." + String::substring(type, 3) + "()");
                     auto jo52 = parameters[1]; return inverted != GDInstructionOperands::compare(position, jo52, this.number(parameters[2]));
                 }
-            case "BoundingBoxCenterX":
-            case "BoundingBoxLeft":
-            case "BoundingBoxRight":
-            case "BoundingBoxCenterY":
-            case "BoundingBoxTop":
-            case "BoundingBoxBottom": {
+            case 29:
+            case 30:
+            case 31:
+            case 32:
+            case 33:
+            case 34: {
                     auto jo53 = GDInstructionOperands::property(this.target(parameters[0]).gdObject, type); auto jo54 = parameters[1]; return inverted != GDInstructionOperands::compare(jo53, jo54, this.number(parameters[2]));
                 }
-            case "PickedInstancesCount": {
+            case 35: {
                     auto jo55 = this.layers(parameters[0]).size(); auto jo56 = parameters[1]; return inverted != GDInstructionOperands::compare(jo55, jo56, this.number(parameters[2]));
                 }
-            case "PlatformBehavior::PlatformerObjectBehavior::IsMovingEvenALittle":
+            case 36:
                     return inverted != this.scene.instructions.platforms.moving(this.target(parameters[0]));
-            case "PlatformBehavior::CanJump":
+            case 37:
                     return inverted != this.state.platforms.canJump(this.target(parameters[0]));
-            case "PlatformBehavior::IsJumping":
+            case 38:
                     return inverted != this.state.platforms.jumping(this.target(parameters[0]));
-            case "GetArgumentAsBoolean":
+            case 39:
                     return inverted != this.truth(jstr(this.arguments.get(jbox(GDInstructionOperands::unquote(parameters[0])))));
             default:
                     break;
-            }
+            } }
             if ((type == "LayerVisible")) {
                 GDGameLayer@ layer = this.target("Object");
                 string jo57; return inverted != (layer.isVisible() && (((jo57 = layer.gdObject.gdLayerName) == jo57 || true) && (jo57 == this.text(parameters[1]))));
@@ -763,7 +790,7 @@ class GDExtensionExpression_Frame : GDInstructionOperands
                 GDGameLayer@ layer = cast<GDGameLayer>(this.arguments.get(jbox(parameters[0])));
                 auto jo67 = layer.gdObject.Angle(); auto jo68 = parameters[1]; return inverted != GDInstructionOperands::compare(jo67, jo68, this.number(parameters[2]));
             }
-            GDInstruction@ instruction = GDInstruction().jinit_GDInstruction(this.scene, this.game_GDExtensionExpression, array<BasicArrayList@>(0), type, inverted, parameters);
+            GDInstruction@ instruction = GDInstruction().jinit_GDInstruction(this.scene, this.game, array<BasicArrayList@>(0), type, inverted, parameters);
             instruction.arguments.putAll(this.arguments);
             return instruction.execute();
         }
@@ -904,7 +931,7 @@ class GDExtensionExpression_Frame : GDInstructionOperands
                 return this.variables.get(owner.gdObject, this.propertyPath(behavior, String::substring(member, 8)));
             }
             string type = (("Behavior" == name) && !this.behaviorType.isEmpty() ? this.behaviorType : behavior);
-            GDNode@ node = this.game_GDExtensionExpression.extensionNode(this.extension + "__" + type + "__" + member + "GDNode", this.registry_GDExtensionExpression);
+            GDNode@ node = this.game.extensionNode(this.extension + "__" + type + "__" + member + "GDNode", this.registry_GDExtensionExpression);
             node.processExtensionParams(array<JObject@> = {this, owner, jbox(behavior)}, array<int>(3), array<int64>(3), array<float>(3));
             return node.getReturnValue();
         }
@@ -955,23 +982,30 @@ class GDExtensionExpression_Frame : GDInstructionOperands
         void draw(string kind, string[]@ args)
         {
             GDPrimitiveDrawing@ drawing = cast<GDPrimitiveDrawing>(this.target(args[0]).primitiveDrawing);
-            switch (kind) {
-            case "FillOpacity":
+            { string jswitch3 = kind; int jcase3 = -1;
+            switch (int(jswitch3.length())) {
+            case 11: if (jswitch3 == "FillOpacity") { jcase3 = 0; } else if (jswitch3 == "OutlineSize") { jcase3 = 2; } break;
+            case 14: if (jswitch3 == "OutlineOpacity") { jcase3 = 1; } break;
+            case 9: if (jswitch3 == "FillColor") { jcase3 = 3; } else if (jswitch3 == "Rectangle") { jcase3 = 5; } break;
+            case 12: if (jswitch3 == "OutlineColor") { jcase3 = 4; } break;
+            case 6: if (jswitch3 == "Circle") { jcase3 = 6; } break; }
+            switch (jcase3) {
+            case 0:
                     this.opacity_Frame = int(jdoubleToInt(this.number(args[2])));
                     return;
-            case "OutlineOpacity":
+            case 1:
                     this.outlineOpacity_Frame = int(jdoubleToInt(this.number(args[2])));
                     return;
-            case "OutlineSize":
+            case 2:
                     this.outlineWidth_Frame = int(jdoubleToInt(this.number(args[2])));
                     return;
-            case "FillColor":
+            case 3:
                     this.fillColor_Frame = this.color(args[1]);
                     return;
-            case "OutlineColor":
+            case 4:
                     this.outlineColor_Frame = this.color(args[1]);
                     return;
-            case "Rectangle": {
+            case 5: {
                     int x = int(jdoubleToInt(this.number(args[1])));
                     int y = int(jdoubleToInt(this.number(args[2])));
                     int right = int(jdoubleToInt(this.number(args[3])));
@@ -985,7 +1019,7 @@ class GDExtensionExpression_Frame : GDInstructionOperands
                     drawing.addFillRectangle(x + border, y + border, right - border, bottom - border);
                     return;
                 }
-            case "Circle": {
+            case 6: {
                     int cx = int(jdoubleToInt(this.number(args[1])));
                     int cy = int(jdoubleToInt(this.number(args[2])));
                     int radius = int(jdoubleToInt(this.number(args[3])));
@@ -998,7 +1032,7 @@ class GDExtensionExpression_Frame : GDInstructionOperands
                 }
             default:
                     jthrow(UnsupportedOperationException().jinit_UnsupportedOperationException("Primitive drawing " + kind));
-            }
+            } }
         }
         
 
@@ -1013,61 +1047,94 @@ class GDExtensionExpression_Frame : GDInstructionOperands
             if (this.receiverDeleted_Frame) {
                 return;
             }
-            switch (type) {
-            case "PlayingCard::PlayingCard::SetCardId": {
+            { string jswitch4 = type; int jcase4 = -1;
+            switch (int(jswitch4.length())) {
+            case 35: if (jswitch4 == "PlayingCard::PlayingCard::SetCardId") { jcase4 = 0; } break;
+            case 42: if (jswitch4 == "Tween::TweenBehavior::AddObjectWidthTween2") { jcase4 = 1; } break;
+            case 43: if (jswitch4 == "Tween::TweenBehavior::AddObjectHeightTween2") { jcase4 = 2; } break;
+            case 23: if (jswitch4 == "TextObject::ChangeColor") { jcase4 = 3; } else if (jswitch4 == "SceneVariablePushNumber") { jcase4 = 23; } else if (jswitch4 == "CopyVariableToArgument2") { jcase4 = 29; } else if (jswitch4 == "CopyArgumentToVariable2") { jcase4 = 31; } else if (jswitch4 == "SetStringObjectVariable") { jcase4 = 62; } else if (jswitch4 == "SetNumberObjectVariable") { jcase4 = 63; } break;
+            case 22: if (jswitch4 == "TextObject::ShowShadow") { jcase4 = 4; } else if (jswitch4 == "TextObject::SetOutline") { jcase4 = 5; } else if (jswitch4 == "AddForceTowardPosition") { jcase4 = 14; } else if (jswitch4 == "GlobalVariableRemoveAt") { jcase4 = 25; } else if (jswitch4 == "CopyVariableToArgument") { jcase4 = 28; } else if (jswitch4 == "CopyArgumentToVariable") { jcase4 = 30; } break;
+            case 21: if (jswitch4 == "TextObject::SetShadow") { jcase4 = 6; } else if (jswitch4 == "SceneVariableRemoveAt") { jcase4 = 24; } break;
+            case 29: if (jswitch4 == "TextObject::Text::SetFontSize") { jcase4 = 7; } break;
+            case 18: if (jswitch4 == "TextObject::String") { jcase4 = 8; } else if (jswitch4 == "SetBooleanVariable") { jcase4 = 20; } break;
+            case 26: if (jswitch4 == "TiledSpriteObject::Opacity") { jcase4 = 9; } else if (jswitch4 == "PushStringToObjectVariable") { jcase4 = 27; } else if (jswitch4 == "SetGlobalVariableAsBoolean") { jcase4 = 38; } else if (jswitch4 == "PlatformBehavior::MaxSpeed") { jcase4 = 56; } else if (jswitch4 == "SetObjectVariableAsBoolean") { jcase4 = 60; } break;
+            case 4: if (jswitch4 == "SetX") { jcase4 = 10; } else if (jswitch4 == "SetY") { jcase4 = 11; } break;
+            case 17: if (jswitch4 == "RotateTowardAngle") { jcase4 = 12; } else if (jswitch4 == "SetNumberVariable") { jcase4 = 19; } else if (jswitch4 == "SetStringVariable") { jcase4 = 21; } else if (jswitch4 == "RemoveObjectTimer") { jcase4 = 40; } break;
+            case 8: if (jswitch4 == "SetAngle") { jcase4 = 13; } break;
+            case 20: if (jswitch4 == "RotateTowardPosition") { jcase4 = 15; } break;
+            case 10: if (jswitch4 == "AddForceAL") { jcase4 = 16; } else if (jswitch4 == "ResetTimer") { jcase4 = 34; } break;
+            case 11: if (jswitch4 == "ClearForces") { jcase4 = 17; } else if (jswitch4 == "RemoveTimer") { jcase4 = 35; } else if (jswitch4 == "ChangeWidth") { jcase4 = 47; } else if (jswitch4 == "ModVarObjet") { jcase4 = 64; } break;
+            case 7: if (jswitch4 == "Arreter") { jcase4 = 18; } break;
+            case 9: if (jswitch4 == "PlaySound") { jcase4 = 22; } else if (jswitch4 == "SetZOrder") { jcase4 = 32; } break;
+            case 24: if (jswitch4 == "GlobalVariablePushString") { jcase4 = 26; } else if (jswitch4 == "SetEffectStringParameter") { jcase4 = 44; } else if (jswitch4 == "SetBooleanObjectVariable") { jcase4 = 59; } break;
+            case 19: if (jswitch4 == "VariableRemoveChild") { jcase4 = 33; } else if (jswitch4 == "SeparateFromObjects") { jcase4 = 61; } break;
+            case 12: if (jswitch4 == "ModVarGlobal") { jcase4 = 36; } else if (jswitch4 == "EnableEffect") { jcase4 = 43; } else if (jswitch4 == "ChangeHeight") { jcase4 = 48; } break;
+            case 15: if (jswitch4 == "ModVarGlobalTxt") { jcase4 = 37; } else if (jswitch4 == "SetReturnString") { jcase4 = 42; } break;
+            case 16: if (jswitch4 == "ResetObjectTimer") { jcase4 = 39; } else if (jswitch4 == "SetReturnBoolean") { jcase4 = 41; } break;
+            case 25: if (jswitch4 == "SetSceneVariableAsBoolean") { jcase4 = 45; } break;
+            case 6: if (jswitch4 == "Create") { jcase4 = 46; } else if (jswitch4 == "Delete") { jcase4 = 49; } break;
+            case 40: if (jswitch4 == "TopDownMovementBehavior::SimulateLeftKey") { jcase4 = 50; } else if (jswitch4 == "TopDownMovementBehavior::SimulateDownKey") { jcase4 = 53; } break;
+            case 41: if (jswitch4 == "TopDownMovementBehavior::SimulateRightKey") { jcase4 = 51; } break;
+            case 38: if (jswitch4 == "TopDownMovementBehavior::SimulateUpKey") { jcase4 = 52; } break;
+            case 34: if (jswitch4 == "PlatformBehavior::SimulateRightKey") { jcase4 = 54; } break;
+            case 33: if (jswitch4 == "PlatformBehavior::SimulateLeftKey") { jcase4 = 55; } break;
+            case 39: if (jswitch4 == "PlatformBehavior::IgnoreDefaultControls") { jcase4 = 57; } break;
+            case 36: if (jswitch4 == "PlatformBehavior::ChangePlatformType") { jcase4 = 58; } break; }
+            switch (jcase4) {
+            case 0: {
                     auto jo73 = this.target(parameters[0]); auto jo74 = jstr(this.arguments.getOrDefault(jbox(parameters[1]), jbox(parameters[1]))); this.setCardId(jo73, jo74, this.number(parameters[2]));
                     return;
                 }
-            case "Tween::TweenBehavior::AddObjectWidthTween2":
-            case "Tween::TweenBehavior::AddObjectHeightTween2": {
+            case 1:
+            case 2: {
                     auto jo75 = this.state.tweens; auto jo76 = this.target(parameters[0]); auto jo77 = this.text(parameters[2]); auto jo78 = String::endsWith(type, "WidthTween2"); auto jo79 = this.number(parameters[3]); auto jo80 = this.text(parameters[4]); auto jo81 = this.state.sceneTime(); auto jo82 = jdoubleToLong((1000.0 * this.number(parameters[5]))); jo75.startSize(jo76, jo77, jo78, jo79, jo80, jo81, jo82, this.truth(parameters[6]));
                     return;
                 }
-            case "TextObject::ChangeColor": {
+            case 3: {
                     auto jo83 = this.target(parameters[0]).textStyle(); jo83.color = GDRichText::rgb(this.text(parameters[1]));
                     return;
                 }
-            case "TextObject::ShowShadow": {
+            case 4: {
                     auto jo84 = this.target(parameters[0]).textStyle(); jo84.shadow = ("yes" == parameters[1]) || Boolean::parseBoolean(parameters[1]);
                     return;
                 }
-            case "TextObject::SetOutline": {
+            case 5: {
                     GDRichText@ outline = this.target(parameters[0]).textStyle();
                     outline.outline = GDRichText::rgb(this.text(parameters[1]));
                     outline.outlineWidth = int(jdoubleToInt(this.number(parameters[2])));
                     return;
                 }
-            case "TextObject::SetShadow": {
+            case 6: {
                     GDRichText@ shadow = this.target(parameters[0]).textStyle();
                     shadow.shadowColor = GDRichText::rgb(this.text(parameters[1]));
                     shadow.distance = int(jdoubleToInt(this.number(parameters[3])));
                     shadow.direction = this.number(parameters[4]);
                     return;
                 }
-            case "TextObject::Text::SetFontSize": {
+            case 7: {
                     auto jo85 = this.target(parameters[0]).textStyle(); jo85.size = Math::max(1, int(jdoubleToInt(this.number(parameters[2]))));
                     return;
                 }
-            case "TextObject::String": {
+            case 8: {
                     GDGameLayer@ label = this.target(parameters[0]);
                     string content = this.text(parameters[2]);
                     label.setText((("+" == parameters[1]) ? label.Text() + content : content));
                     return;
                 }
-            case "TiledSpriteObject::Opacity":
-            case "SetX":
-            case "SetY": {
+            case 9:
+            case 10:
+            case 11: {
                     string eventAction = ((type == "SetX") ? "MettreX" : ((type == "SetY") ? "MettreY" : ((type == "TiledSpriteObject::Opacity") ? "Opacity" : type)));
                     string[]@ actionArgs = jarrayOf_String(Arrays::copyOf(parameters, int(parameters.length())));
                     if ((type == "SetX") || (type == "SetY")) {
                         actionArgs[2] = Double::toString(this.number(parameters[2]));
                     }
-                    GDInstruction@ action = GDInstruction().jinit_GDInstruction(this.scene, this.game_GDExtensionExpression, array<BasicArrayList@>(0), eventAction, false, actionArgs);
+                    GDInstruction@ action = GDInstruction().jinit_GDInstruction(this.scene, this.game, array<BasicArrayList@>(0), eventAction, false, actionArgs);
                     action.arguments.putAll(this.arguments);
                     action.execute();
                     return;
                 }
-            case "RotateTowardAngle": {
+            case 12: {
                     GDGameLayer@ turning = this.target(parameters[0]);
                     double difference = Math::IEEEremainder(this.number(parameters[1]) - double(turning.gdObject.Angle()), 360.0);
                     double speedLimit = Math::abs(this.number(parameters[2]));
@@ -1075,13 +1142,13 @@ class GDExtensionExpression_Frame : GDInstructionOperands
                     this.state.eventForces.rotate(turning, Math::max(-maxTurn, Math::min(maxTurn, difference)));
                     return;
                 }
-            case "SetAngle": {
+            case 13: {
                     GDGameLayer@ rotated = this.target(parameters[0]);
                     auto jo86 = rotated.gdObject; jo86.setAngle(int16(Math::round(this.number(parameters[2]))), rotated);
                     return;
                 }
-            case "AddForceTowardPosition":
-            case "RotateTowardPosition": {
+            case 14:
+            case 15: {
                     GDGameLayer@ aimed = this.target(parameters[0]);
                     double dx = this.number(parameters[1]) - double(aimed.gdObject.CenterX());
                     double dy = this.number(parameters[2]) - double(aimed.gdObject.CenterY());
@@ -1100,28 +1167,28 @@ class GDExtensionExpression_Frame : GDInstructionOperands
                     }
                     return;
                 }
-            case "AddForceAL": {
+            case 16: {
                     auto jo88 = this.state.eventForces; auto jo89 = this.target(parameters[0]); auto jo90 = this.number(parameters[1]); jo88.add(jo89, jo90, this.number(parameters[2]));
                     return;
                 }
-            case "ClearForces":
-            case "Arreter":
+            case 17:
+            case 18:
                     this.state.eventForces.stop(this.target(parameters[0]));
                     return;
-            case "SetNumberVariable":
+            case 19:
                     if (this.hasBehaviorField(parameters[0])) {
                         auto jo91 = this.target("Object").gdObject; this.assign(jo91, this.fieldPath(parameters[0]), parameters[1], parameters[2]);
                         return;
                     }
                     this.assign(parameters[0], parameters[1], parameters[2]);
                     return;
-            case "SetBooleanVariable":
+            case 20:
                     if (this.hasBehaviorField(parameters[0])) {
                         auto jo92 = this.target("Object").gdObject; auto jo93 = this.fieldPath(parameters[0]); this.variables.set(jo92, jo93, Boolean::valueOf(this.truth(parameters[1])));
                         return;
                     }
                     break;
-            case "SetStringVariable": {
+            case 21: {
                     if (!this.hasBehaviorField(parameters[0]) && ("=" == parameters[1])) {
                         auto jo94 = this.scene; auto jo95 = this.indexedPath(parameters[0]); this.variables.set(jo94, jo95, jbox(this.text(parameters[2])));
                         return;
@@ -1133,80 +1200,80 @@ class GDExtensionExpression_Frame : GDInstructionOperands
                     }
                     break;
                 }
-            case "PlaySound":
-                    this.game_GDExtensionExpression.playExtensionSound(parameters[1]);
+            case 22:
+                    this.game.playExtensionSound(parameters[1]);
                     return;
-            case "SceneVariablePushNumber":
-            case "SceneVariableRemoveAt":
-            case "GlobalVariableRemoveAt":
-            case "GlobalVariablePushString":
-            case "PushStringToObjectVariable":
-            case "CopyVariableToArgument":
-            case "CopyVariableToArgument2":
-            case "CopyArgumentToVariable":
-            case "CopyArgumentToVariable2":
-            case "SetZOrder":
-            case "VariableRemoveChild": {
+            case 23:
+            case 24:
+            case 25:
+            case 26:
+            case 27:
+            case 28:
+            case 29:
+            case 30:
+            case 31:
+            case 32:
+            case 33: {
                     string operation = (("CopyArgumentToVariable" == type) ? "CopyArgumentToVariable2" : type);
                     bool copyOut = (type == "CopyVariableToArgument") || (type == "CopyVariableToArgument2");
                     string[]@ operands = (copyOut ? array<string> = {parameters[0], this.indexedPath(parameters[1])} : parameters);
-                    GDInstruction@ instruction = GDInstruction().jinit_GDInstruction(this.scene, this.game_GDExtensionExpression, array<BasicArrayList@>(0), operation, false, operands);
+                    GDInstruction@ instruction = GDInstruction().jinit_GDInstruction(this.scene, this.game, array<BasicArrayList@>(0), operation, false, operands);
                     instruction.arguments.putAll(this.arguments);
                     instruction.execute();
                     return;
                 }
-            case "ResetTimer": {
+            case 34: {
                     auto jo98 = this.state; jo98.resetTimer(this.text(parameters[1]));
                     return;
                 }
-            case "RemoveTimer": {
+            case 35: {
                     auto jo99 = this.state; jo99.removeTimer(this.text(parameters[1]));
                     return;
                 }
-            case "ModVarGlobal": {
-                    auto jo100 = this.indexedPath(parameters[0]); this.assign(this.game_GDExtensionExpression, jo100, parameters[1], parameters[2]);
+            case 36: {
+                    auto jo100 = this.indexedPath(parameters[0]); this.assign(this.game, jo100, parameters[1], parameters[2]);
                     return;
                 }
-            case "ModVarGlobalTxt": {
+            case 37: {
                     {
                         string path = this.indexedPath(parameters[0]);
-                        string before = (("+" == parameters[1]) && this.variables.has(this.game_GDExtensionExpression, path) ? this.variables.get(this.game_GDExtensionExpression, path).toString() : "");
-                        this.variables.set(this.game_GDExtensionExpression, path, jbox(before + this.text(parameters[2])));
+                        string before = (("+" == parameters[1]) && this.variables.has(this.game, path) ? this.variables.get(this.game, path).toString() : "");
+                        this.variables.set(this.game, path, jbox(before + this.text(parameters[2])));
                         return;
                     }
                 }
-            case "SetGlobalVariableAsBoolean": {
-                    auto jo101 = this.indexedPath(parameters[0]); this.variables.set(this.game_GDExtensionExpression, jo101, Boolean::valueOf(this.truth(parameters[1])));
+            case 38: {
+                    auto jo101 = this.indexedPath(parameters[0]); this.variables.set(this.game, jo101, Boolean::valueOf(this.truth(parameters[1])));
                     return;
                 }
-            case "ResetObjectTimer": {
+            case 39: {
                     auto jo102 = this.state; auto jo103 = this.target(parameters[0]); jo102.resetObjectTimer(jo103, this.text(parameters[1]));
                     return;
                 }
-            case "RemoveObjectTimer": {
+            case 40: {
                     auto jo104 = this.state; auto jo105 = this.target(parameters[0]); jo104.removeObjectTimer(jo105, this.text(parameters[1]));
                     return;
                 }
-            case "SetReturnBoolean":
+            case 41:
                     @this.returned_Frame = Boolean::valueOf(this.truth(parameters[0]));
                     this.hasReturn_Frame = true;
                     return;
-            case "SetReturnString":
-                    @this.returned_Frame = this.text(parameters[0]);
+            case 42:
+                    @this.returned_Frame = jbox(this.text(parameters[0]));
                     this.hasReturn_Frame = true;
                     return;
-            case "EnableEffect":
-            case "SetEffectStringParameter": {
-                    GDInstruction@ effect = GDInstruction().jinit_GDInstruction(this.scene, this.game_GDExtensionExpression, array<BasicArrayList@>(0), type, false, parameters);
+            case 43:
+            case 44: {
+                    GDInstruction@ effect = GDInstruction().jinit_GDInstruction(this.scene, this.game, array<BasicArrayList@>(0), type, false, parameters);
                     effect.arguments.putAll(this.arguments);
                     effect.execute();
                     return;
                 }
-            case "SetSceneVariableAsBoolean": {
+            case 45: {
                     auto jo106 = this.scene; auto jo107 = this.indexedPath(parameters[0]); this.variables.set(jo106, jo107, Boolean::valueOf(this.truth(parameters[1])));
                     return;
                 }
-            case "Create": {
+            case 46: {
                     string name = parameters[1];
                     if (!this.factories_Frame.containsKey(jbox(name))) {
                         jthrow(IllegalArgumentException().jinit_IllegalArgumentException("No creation binding for " + name));
@@ -1216,8 +1283,8 @@ class GDExtensionExpression_Frame : GDInstructionOperands
                     this.select(name, created);
                     return;
                 }
-            case "ChangeWidth":
-            case "ChangeHeight": {
+            case 47:
+            case 48: {
                     GDGameLayer@ target = this.target(parameters[0]);
                     int size = int(jdoubleToInt(this.number(parameters[2])));
                     if (!("=" == parameters[1])) {
@@ -1227,7 +1294,7 @@ class GDExtensionExpression_Frame : GDInstructionOperands
                     target.updateSize();
                     return;
                 }
-            case "Delete": {
+            case 49: {
                     { Iterator@ jeach8 = this.layers(parameters[0]).iterator(); while (jeach8.hasNext()) {
                         GDGameLayer@ anyType = cast<GDGameLayer>(jeach8.next());
                         if (!anyType.isDestroyed()) {
@@ -1241,56 +1308,56 @@ class GDExtensionExpression_Frame : GDInstructionOperands
                     this.arguments.remove(jbox(parameters[0]));
                     return;
                 }
-            case "TopDownMovementBehavior::SimulateLeftKey":
-            case "TopDownMovementBehavior::SimulateRightKey":
-            case "TopDownMovementBehavior::SimulateUpKey":
-            case "TopDownMovementBehavior::SimulateDownKey": {
+            case 50:
+            case 51:
+            case 52:
+            case 53: {
                     auto jo113 = this.target(parameters[0]); auto jo114 = String::indexOf(type, "::Simulate") + 10; this.state.topDown.control(jo113, String::substring(type, jo114, int(type.length()) - 3));
                     return;
                 }
-            case "PlatformBehavior::SimulateRightKey":
-            case "PlatformBehavior::SimulateLeftKey": {
+            case 54:
+            case 55: {
                     auto jo115 = this.target(parameters[0]); this.state.platforms.control(jo115, (String::endsWith(type, "RightKey") ? "Right" : "Left"));
                     return;
                 }
-            case "PlatformBehavior::MaxSpeed": {
+            case 56: {
                     auto jo116 = this.state.platforms; auto jo117 = this.target(parameters[0]); jo116.setMaximumSpeed(jo117, this.number(parameters[3]));
                     return;
                 }
-            case "PlatformBehavior::IgnoreDefaultControls": {
+            case 57: {
                     auto jo118 = this.target(parameters[0]); this.state.platforms.ignoreControls(jo118, this.truth(parameters[2]));
                     return;
                 }
-            case "PlatformBehavior::ChangePlatformType": {
+            case 58: {
                     auto jo119 = this.state.platforms; auto jo120 = this.target(parameters[0]); jo119.jumpThrough(jo120, ("Jumpthru" == this.text(parameters[2])));
                     return;
                 }
-            case "SetBooleanObjectVariable":
-            case "SetObjectVariableAsBoolean": {
+            case 59:
+            case 60: {
                     auto jo121 = this.target(parameters[0]).gdObject; auto jo122 = parameters[1]; this.variables.set(jo121, jo122, Boolean::valueOf(this.truth(parameters[2])));
                     return;
                 }
-            case "SeparateFromObjects": {
+            case 61: {
                     { Iterator@ jeach9 = this.layers(parameters[1]).iterator(); while (jeach9.hasNext()) {
                         GDGameLayer@ other = cast<GDGameLayer>(jeach9.next());
                         this.separate(this.target(parameters[0]), other);
                     } }
                     return;
                 }
-            case "SetStringObjectVariable": {
+            case 62: {
                     GDGameLayer@ ownerLayer = this.target(parameters[0]);
                     string fieldName = this.indexedPath(parameters[1]);
                     string prefix = (("+" == parameters[2]) && this.variables.has(ownerLayer.gdObject, fieldName) ? jstr(this.variables.get(ownerLayer.gdObject, fieldName)) : "");
                     auto jo123 = ownerLayer.gdObject; this.variables.set(jo123, fieldName, jbox(prefix + this.text(parameters[3])));
                     return;
                 }
-            case "SetNumberObjectVariable":
-            case "ModVarObjet":
+            case 63:
+            case 64:
                     this.assign(this.target(parameters[0]).gdObject, parameters[1], parameters[2], parameters[3]);
                     return;
             default:
                     break;
-            }
+            } }
             if (String::startsWith(type, "PrimitiveDrawing::")) {
                 this.draw(String::substring(type, int("PrimitiveDrawing::".length())), parameters);
                 return;
@@ -1320,7 +1387,7 @@ class GDExtensionExpression_Frame : GDInstructionOperands
                     return;
                 }
                 if (int(parameters.length()) >= 4 && (parameters[2] == "=")) {
-                    GDNode@ node = this.game_GDExtensionExpression.extensionNode(String::replace(type, "::", "__") + "GDNode", this.registry_GDExtensionExpression);
+                    GDNode@ node = this.game.extensionNode(String::replace(type, "::", "__") + "GDNode", this.registry_GDExtensionExpression);
                     JObject@[]@ objects = array<JObject@> = {this, this.target(parameters[0]), jbox(parameters[1]), Double::valueOf(this.number(parameters[3]))};
                     node.processExtensionParams(objects, array<int>(4), array<int64>(4), array<float>(4));
                     return;
@@ -1336,7 +1403,7 @@ class GDExtensionExpression_Frame : GDInstructionOperands
 
         void setResult(string expression)
         {
-            @this.result_GDExtensionExpression = this.number(expression);
+            this.result_GDExtensionExpression = Double::valueOf(this.number(expression));
         }
 }
 

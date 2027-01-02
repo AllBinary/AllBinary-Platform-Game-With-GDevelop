@@ -26,9 +26,10 @@ type GDGameLayerManager =
     static member MAX_LEVEL with get() : int = (GDGameLayerManager.jclinit(); GDGameLayerManager.jcell_MAX_LEVEL) and set (jvalue: int) = (GDGameLayerManager.jclinit(); GDGameLayerManager.jcell_MAX_LEVEL <- jvalue)
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not GDGameLayerManager.jclinitDone then
-            GDGameLayerManager.jclinitDone <- true
-            GDGameLayerManager.jclinitBody()
+        if not GDGameLayerManager.jclinitDone then GDGameLayerManager.jclinitRun()
+    static member private jclinitRun() : unit =
+        GDGameLayerManager.jclinitDone <- true
+        try GDGameLayerManager.jclinitBody() with jex -> JR.clinitFailed(jex)
     static member private jclinitBody() : unit =
         GDGameLayerManager.jcell_MAX_LEVEL <- 7
         ()
@@ -39,6 +40,7 @@ type GDGameLayerManager =
         ()
     
     new (backgroundBasicColor: BasicColor, foregroundBasicColor: BasicColor, gameInfo: GameInfo) as this =
+        GDGameLayerManager.jclinit()
         { inherit AllBinaryGameLayerManager(backgroundBasicColor, foregroundBasicColor, gameInfo) }
         then
             this.jfields_GDGameLayerManager()

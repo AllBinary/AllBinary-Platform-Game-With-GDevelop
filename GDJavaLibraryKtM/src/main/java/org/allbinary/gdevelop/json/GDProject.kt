@@ -112,9 +112,16 @@ this.maxFPS= properties.getInt(gdProjectStrings!!.MAX_FPS)
 this.minFPS= properties.getInt(gdProjectStrings!!.MIN_FPS)
 this.verticalSyncActivatedByDefault= properties.getBoolean(gdProjectStrings!!.VERTICAL_SYNC)
 this.scaleMode= properties.getString(gdProjectStrings!!.SCALE_MODE)!!
-this.adaptGameResolutionAtRuntime= properties.getBoolean(gdProjectStrings!!.ADAPT_GAME_RESOLUTION_AT_RUNTIME)
+this.adaptGameResolutionAtRuntime= properties.has(gdProjectStrings!!.ADAPT_GAME_RESOLUTION_AT_RUNTIME) && properties.getBoolean(gdProjectStrings!!.ADAPT_GAME_RESOLUTION_AT_RUNTIME)
 this.sizeOnStartupMode= properties.getString(gdProjectStrings!!.SIZE_ON_STARTUP_MODE)!!
-this.projectUuid= properties.getString(gdProjectStrings!!.PROJECT_UUID)!!
+this.projectUuid= if(properties.has(gdProjectStrings!!.PROJECT_UUID)) {
+                            
+                            properties.getString(gdProjectStrings!!.PROJECT_UUID)
+                        
+                            } else {
+                            StringUtil.getInstance()!!.EMPTY_STRING
+                            }
+    
 
     var resourceJSONObject: JSONObject = gameAsConfiguration!!.getJSONObject(gdProjectStrings!!.RESOURCES)!!
 

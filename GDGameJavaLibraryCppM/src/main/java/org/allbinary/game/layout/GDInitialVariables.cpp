@@ -68,7 +68,7 @@ GDInitialVariables::GDInitialVariables(JavaBlank javaBlank) {
         }
 
         auto GDInitialVariables::instance_owner() -> JavaVar<GDInitialVariables*>& { static JavaOnce<JavaVar<GDInitialVariables*>> value; return value.get([](JavaVar<GDInitialVariables*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDInitialVariables>().get())); }); }
-/*final*/JavaFin<GDInitialVariables*> GDInitialVariables::instance = std::move(GDInitialVariables::instance_owner());
+/*final*/JavaFin<GDInitialVariables*> GDInitialVariables::instance = nullptr;
 
     auto GDInitialVariables::getInstance() -> GDInitialVariables* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 

@@ -15,7 +15,7 @@ class GDInstructionState : JObjectBase
     HashMap@ cameraX;
     HashMap@ cameraY;
     WeakHashMap@ originalColors;
-    WeakHashMap@ effects;
+    WeakHashMap@ effects_jfield;
     HashMap@ storage_GDInstructionState;
     HashSet@ down_GDInstructionState;
     HashSet@ pressed_GDInstructionState;
@@ -190,7 +190,7 @@ class GDInstructionState : JObjectBase
     @this.cameraX = HashMap().jinit_HashMap();
     @this.cameraY = HashMap().jinit_HashMap();
     @this.originalColors = WeakHashMap().jinit_WeakHashMap();
-    @this.effects = WeakHashMap().jinit_WeakHashMap();
+    @this.effects_jfield = WeakHashMap().jinit_WeakHashMap();
     @this.storage_GDInstructionState = HashMap().jinit_HashMap();
     @this.down_GDInstructionState = HashSet().jinit_HashSet();
     @this.pressed_GDInstructionState = HashSet().jinit_HashSet();
@@ -1228,8 +1228,8 @@ class GDInstructionState : JObjectBase
         }
         int x = layer.getXP();
         int y = layer.getYP();
-        { auto@ jeach10 = this.pressedPoints_GDInstructionState.keySet(); for (uint jindex10 = 0; jindex10 < jeach10.length(); jindex10++) {
-            int id = jeach10[jindex10];
+        { Iterator@ jeach10 = this.pressedPoints_GDInstructionState.keySet().iterator(); while (jeach10.hasNext()) {
+            int id = cast<JInteger>(jeach10.next()).intValue();
             GPoint@ start = cast<GPoint>(this.pressedPoints_GDInstructionState.get(Integer::valueOf(id)));
             if (this.touchPoints_GDInstructionState.containsKey(Integer::valueOf(id))) {
                 auto jo30 = start.getX() - x; auto jo31 = start.getY() - y; layer.scrollView.drag(id, jo30, jo31, (cast<GPoint>(this.touchPoints_GDInstructionState.get(Integer::valueOf(id)))).getY() - y, false);
@@ -1427,7 +1427,7 @@ class GDInstructionState : JObjectBase
         if (!this.sampled_GDInstructionState || this.sampledX_GDInstructionState != x || this.sampledY_GDInstructionState != y) {
             JObject@ frame;
             try {
-                JObject@ device = jclass_forName("org.microemu.device.DeviceFactory").getMethod("getDevice").invoke(null);
+                JObject@ device = jclass_getMethod(jclass_forName("org.microemu.device.DeviceFactory"), "getDevice").invoke(null);
                 JObject@ display = jclass_getMethod(jClassName(device), "getDeviceDisplay").invoke(device);
                 @frame = jclass_getMethod(jClassName(display), "getDisplayImage").invoke(display);
             } catch {
@@ -2034,7 +2034,7 @@ class GDInstructionState : JObjectBase
     GDWorldImage@[]@ worldImage(string resource)
     {
         if (!this.worldImages_GDInstructionState.containsKey(jbox(resource))) {
-            this.worldImages_GDInstructionState.put(jbox(resource), jboxRef(ref(@array<GDWorldImage@> = {GDWorldImage().jinit_GDWorldImage(resource)})));
+            this.worldImages_GDInstructionState.put(jbox(resource), jboxRef(ref(@(array<GDWorldImage@> = {GDWorldImage().jinit_GDWorldImage(resource)}))));
         }
         return (cast<array<GDWorldImage@>>(jrefOf(this.worldImages_GDInstructionState.get(jbox(resource)))));
     }
@@ -2049,7 +2049,7 @@ class GDInstructionState : JObjectBase
         }
         string key = resource + "/" + type + "/" + jstr(size) + "/" + color;
         if (!this.worldImages_GDInstructionState.containsKey(jbox(key))) {
-            auto jo44 = int(Math::round(size)); this.worldImages_GDInstructionState.put(jbox(key), jboxRef(ref(@array<GDWorldImage@> = {base[0].filter(type, jo44, GDInstruction::tintColor(color))})));
+            auto jo44 = int(Math::round(size)); this.worldImages_GDInstructionState.put(jbox(key), jboxRef(ref(@(array<GDWorldImage@> = {base[0].filter(type, jo44, GDInstruction::tintColor(color))}))));
         }
         @layer.worldImage = cast<array<GDWorldImage@>>(jrefOf(this.worldImages_GDInstructionState.get(jbox(key))));
     }
@@ -2256,7 +2256,7 @@ class GDInstructionState : JObjectBase
             layer.setBasicColor(layer.gdObject.basicColor);
         } }
         this.originalColors.clear();
-        this.effects.clear();
+        this.effects_jfield.clear();
         this.cameraZooms_GDInstructionState.clear();
         this.dungeonLayers.clear();
         this.layersVisible_GDInstructionState.clear();
@@ -2773,7 +2773,7 @@ class GDInstructionState : JObjectBase
         ArrayList@ layers = ArrayList().jinit_ArrayList();
         this.variables.collect(scene, name, layers);
         this.picks(node).restrict(layers);
-        return (GDInstructionState::jarrayCast_GDGameLayer_Object(layers.toArray(array<GDGameLayer@>(0))));
+        return (GDInstructionState::jarrayCast_GDGameLayer_Object(layers.toArray()));
     }
     
 
@@ -3094,10 +3094,10 @@ class GDInstructionState : JObjectBase
 
     HashMap@ effects(GDGameLayer@ layer)
     {
-        if (!this.effects.containsKey(layer)) {
-            this.effects.put(layer, HashMap().jinit_HashMap());
+        if (!this.effects_jfield.containsKey(layer)) {
+            this.effects_jfield.put(layer, HashMap().jinit_HashMap());
         }
-        return (cast<HashMap>(this.effects.get(layer)));
+        return (cast<HashMap>(this.effects_jfield.get(layer)));
     }
     
 
@@ -3348,7 +3348,7 @@ class GDInstructionState_Swipe : JObjectBase
     bool enabled;
     bool active;
     int pointer;
-    int64 start_Fade;
+    int64 start;
     int64 end;
     int64 endFrame;
     int x;
@@ -3387,7 +3387,7 @@ class GDInstructionState_Swipe : JObjectBase
             }
             this.active = true;
             this.pointer = pointer;
-            this.start_Fade = now;
+            this.start = now;
             this.x = point.getX();
             this.y = point.getY();
             this.lastX = this.x;
@@ -3415,30 +3415,38 @@ class GDInstructionState_Swipe : JObjectBase
             int dx = this.lastX - this.x;
             int dy = this.lastY - this.y;
             double length = Math::ceil(Math::hypot(dx, dy));
-            switch (String::replace(String::replace(String::substring(expression, String::lastIndexOf(expression, uint16(':')) + 1), "this.gdUtil.", ""), "()", "")) {
-            case "StartPointX":
+            { string jswitch0 = String::replace(String::replace(String::substring(expression, String::lastIndexOf(expression, uint16(':')) + 1), "this.gdUtil.", ""), "()", ""); int jcase0 = -1;
+            switch (int(jswitch0.length())) {
+            case 11: if (jswitch0 == "StartPointX") { jcase0 = 0; } else if (jswitch0 == "StartPointY") { jcase0 = 1; } break;
+            case 9: if (jswitch0 == "EndPointX") { jcase0 = 2; } else if (jswitch0 == "EndPointY") { jcase0 = 3; } break;
+            case 10: if (jswitch0 == "DirectionX") { jcase0 = 4; } else if (jswitch0 == "DirectionY") { jcase0 = 5; } break;
+            case 14: if (jswitch0 == "DirectionNormX") { jcase0 = 6; } else if (jswitch0 == "DirectionNormY") { jcase0 = 7; } break;
+            case 6: if (jswitch0 == "Length") { jcase0 = 8; } break;
+            case 5: if (jswitch0 == "Angle") { jcase0 = 9; } break; }
+            switch (jcase0) {
+            case 0:
                     return double(this.x);
-            case "StartPointY":
+            case 1:
                     return double(this.y);
-            case "EndPointX":
+            case 2:
                     return this.lastX;
-            case "EndPointY":
+            case 3:
                     return this.lastY;
-            case "DirectionX":
+            case 4:
                     return double(dx);
-            case "DirectionY":
+            case 5:
                     return double(dy);
-            case "DirectionNormX":
+            case 6:
                     return (length == 0.0 ? 0 : (length == 0 ? jdiv(length, double(dx)) : double(dx) / length));
-            case "DirectionNormY":
+            case 7:
                     return (length == 0.0 ? 0 : (length == 0 ? jdiv(length, double(dy)) : double(dy) / length));
-            case "Length":
+            case 8:
                     return length;
-            case "Angle":
+            case 9:
                     return Math::toDegrees(Math::atan2(dy, dx));
             default:
                     jthrow(IllegalArgumentException().jinit_IllegalArgumentException(expression));
-            }
+            } }
             return 0.0;
         }
         
@@ -3446,7 +3454,7 @@ class GDInstructionState_Swipe : JObjectBase
         string average(bool diagonal)
         {
             int index = Math::floorMod(int(jdoubleToInt(Math::floor(jdiv(double(((diagonal ? 45 : 90))), this.measure("Angle")) + 0.5))), (diagonal ? 8 : 4));
-            return (diagonal ? array<string> = {"RIGHT", "DOWN-RIGHT", "DOWN", "DOWN-LEFT", "LEFT", "UP-LEFT", "UP", "UP-RIGHT"}[index] : array<string> = {"RIGHT", "DOWN", "LEFT", "UP"}[index]);
+            return (diagonal ? (array<string> = {"RIGHT", "DOWN-RIGHT", "DOWN", "DOWN-LEFT", "LEFT", "UP-LEFT", "UP", "UP-RIGHT"})[index] : (array<string> = {"RIGHT", "DOWN", "LEFT", "UP"})[index]);
         }
         
 
@@ -3454,28 +3462,35 @@ class GDInstructionState_Swipe : JObjectBase
         {
             int dx = this.lastX - this.x;
             int dy = this.lastY - this.y;
-            switch (String::replace(String::substring(function, String::lastIndexOf(function, uint16(':')) + 1), "this.gdUtil.", "")) {
-            case "StartX":
+            { string jswitch1 = String::replace(String::substring(function, String::lastIndexOf(function, uint16(':')) + 1), "this.gdUtil.", ""); int jcase1 = -1;
+            switch (int(jswitch1.length())) {
+            case 6: if (jswitch1 == "StartX") { jcase1 = 0; } else if (jswitch1 == "StartY") { jcase1 = 1; } break;
+            case 4: if (jswitch1 == "EndX") { jcase1 = 2; } else if (jswitch1 == "EndY") { jcase1 = 3; } break;
+            case 9: if (jswitch1 == "DistanceX") { jcase1 = 4; } else if (jswitch1 == "DistanceY") { jcase1 = 5; } break;
+            case 8: if (jswitch1 == "Distance") { jcase1 = 6; } else if (jswitch1 == "Duration") { jcase1 = 8; } break;
+            case 5: if (jswitch1 == "Angle") { jcase1 = 7; } break; }
+            switch (jcase1) {
+            case 0:
                     return double(this.x);
-            case "StartY":
+            case 1:
                     return double(this.y);
-            case "EndX":
+            case 2:
                     return (this.active ? 0 : this.lastX);
-            case "EndY":
+            case 3:
                     return (this.active ? 0 : this.lastY);
-            case "DistanceX":
+            case 4:
                     return Math::abs(dx);
-            case "DistanceY":
+            case 5:
                     return Math::abs(dy);
-            case "Distance":
+            case 6:
                     return Math::sqrt(double(dx) * double(dx) + double(dy) * double(dy));
-            case "Angle":
+            case 7:
                     return Math::toDegrees(Math::atan2(dy, dx));
-            case "Duration":
-                    return (((this.active ? now : this.end)) - this.start_Fade) * (4611686018427388.0 / 1125899906842624.0 / 4096.0);
+            case 8:
+                    return (((this.active ? now : this.end)) - this.start) * (4611686018427388.0 / 1125899906842624.0 / 4096.0);
             default:
                     jthrow(IllegalArgumentException().jinit_IllegalArgumentException(function));
-            }
+            } }
             return 0.0;
         }
         
@@ -3621,7 +3636,7 @@ class GDInstructionState_OrientationSource : JObjectBase
 
 class GDInstructionState_ObjectTimer : JObjectBase
 {
-    int64 start_Fade;
+    int64 start;
     int64 pausedAt;
 
     // Java field initializers run after the super constructor
@@ -3635,14 +3650,14 @@ class GDInstructionState_ObjectTimer : JObjectBase
         GDInstructionState_ObjectTimer@ jinit_GDInstructionState_ObjectTimer(int64 now)
         {
             this.jfields_GDInstructionState_ObjectTimer();
-            this.start_Fade = now;
+            this.start = now;
             return this;
         }
         
 
         int64 elapsed(int64 now)
         {
-            return ((this.pausedAt < 0 ? now : this.pausedAt)) - this.start_Fade;
+            return ((this.pausedAt < 0 ? now : this.pausedAt)) - this.start;
         }
 }
 
@@ -3687,7 +3702,7 @@ class GDInstructionState_Attachment : JObjectBase
     GDGameLayer@ base;
     int dx;
     int dy;
-    int start_Fade;
+    int start;
     int offset;
     float baseX;
     float baseY;
@@ -3698,12 +3713,12 @@ class GDInstructionState_Attachment : JObjectBase
         GDInstructionState_Attachment@ jinit_GDInstructionState_Attachment(GDGameLayer@ child, GDGameLayer@ base)
         {
             @this.base = base;
-            this.start_Fade = base.gdObject.Angle();
+            this.start = base.gdObject.Angle();
             this.baseX = Math::max(0.0001f, Math::abs(base.gdObject.scaleX));
             this.baseY = Math::max(0.0001f, Math::abs(base.gdObject.scaleY));
             this.lastX = this.baseX;
             this.lastY = this.baseY;
-            this.offset = child.gdObject.Angle() - this.start_Fade;
+            this.offset = child.gdObject.Angle() - this.start;
             this.dx = child.gdObject.CenterX() - base.gdObject.CenterX();
             this.dy = child.gdObject.CenterY() - base.gdObject.CenterY();
             return this;
@@ -3713,7 +3728,7 @@ class GDInstructionState_Attachment : JObjectBase
         void apply(GDGameLayer@ child)
         {
             int angle = int(this.base.gdObject.Angle());
-            double radians = Math::toRadians(angle - this.start_Fade);
+            double radians = Math::toRadians(angle - this.start);
             double cos = Math::cos(radians);
             double sin = Math::sin(radians);
             float sx = Math::max(0.0001f, Math::abs(this.base.gdObject.scaleX));
@@ -3784,7 +3799,7 @@ class GDInstructionState_Fade : JObjectBase
 
 class GDInstructionState_Response : JObjectBase
 {
-    int generation_GDInstructionState;
+    int generation;
     string destination;
     string body;
     GDNode@[]@ continuation;
@@ -3793,7 +3808,7 @@ class GDInstructionState_Response : JObjectBase
         GDInstructionState_Response@ jinit_GDInstructionState_Response(int generation, string destination, string body, GDNode@[]@ continuation)
         {
             @this.continuation = continuation;
-            this.generation_GDInstructionState = generation;
+            this.generation = generation;
             this.destination = destination;
             this.body = body;
             return this;

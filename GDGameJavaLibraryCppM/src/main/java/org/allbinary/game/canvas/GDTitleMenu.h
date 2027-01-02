@@ -56,7 +56,7 @@ class GDTitleMenu
              {
 
     private: static JavaVar<GDTitleMenu*>& EMPTY_owner();
-    public: static /*final*/JavaFin<GDTitleMenu*> EMPTY;
+    public: static JavaOwned<JavaVar<GDTitleMenu*>, &EMPTY_owner> EMPTY;
 
     public: using JavaTwoStep = void;
     public: explicit GDTitleMenu(JavaBlank javaBlank);

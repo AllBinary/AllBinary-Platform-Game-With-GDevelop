@@ -31,17 +31,17 @@ type GDQuestUI =
     
     member this.quantity(data: GDInstruction, inventory: string, id_: string, count: int) : unit =
         if not (this.items.containsKey(id_)) then
-            ignore (this.items.put(id_, (new Item(id_, false))))
+            ignore (this.items.put(id_, (new GDQuestUI_Item(id_, false))))
         let mutable total : int = JMath.max(0, count)
-        this.items.get(id_).count <- total
-        data.variables.set(data.scene, (JR.nn(JR.nn(JR.nn(JR.nn("Inventories.") + JR.nn(inventory)) + JR.nn(".")) + JR.nn(id_)) + JR.nn(".Count")), total)
+        ((box (this.items.get(id_)) :?> GDQuestUI_Item)).count <- total
+        data.variables.set(data.scene, (JR.nn(JR.nn(JR.nn(JR.nn("Inventories.") + JR.nn(inventory)) + JR.nn(".")) + JR.nn(id_)) + JR.nn(".Count")), Integer.valueOf(total))
         ()
     
     member this.process_(data: GDInstruction, instruction: string) : bool =
         let mutable jflow = 0
         let mutable jret : bool = Unchecked.defaultof<bool>
         if JString.equals("InventoryUI::DefineItem", instruction) then
-            ignore (this.items.put(data.text(data.p(1)), (new Item(data.text(data.p(2)), JString.equals("Consumable", data.text(data.p(5)))))))
+            ignore (this.items.put(data.text(data.p(1)), (new GDQuestUI_Item(data.text(data.p(2)), JString.equals("Consumable", data.text(data.p(5)))))))
             jret <- true
             jflow <- 1
         if jflow = 0 then
@@ -52,18 +52,18 @@ type GDQuestUI =
             if jflow = 0 then
                 if JString.equals("InventoryUI::AddItems", instruction) || JString.equals("Inventories::RemoveItem", instruction) then
                     let mutable id_ : string = data.text(data.p(2))
-                    let mutable current : int = (if this.items.containsKey(id_) then this.items.get(id_).count else 0)
+                    let mutable current : int = (if this.items.containsKey(id_) then ((box (this.items.get(id_)) :?> GDQuestUI_Item)).count else 0)
                     this.quantity(data, data.text(data.p(1)), id_, (current + ((if JString.endsWith(instruction, "RemoveItem") then -1 else JR.d2i(float (data.n(3)))))))
                     jret <- true
                     jflow <- 1
                 if jflow = 0 then
                     if JString.equals("Inventories::SetIsItemEquipped", instruction) then
-                        let mutable item : Item = (box (this.items.get(data.text(data.p(2)))) :?> Item)
+                        let mutable item : GDQuestUI_Item = (box (this.items.get(data.text(data.p(2)))) :?> GDQuestUI_Item)
                         if (JR.same(item, null)) then
                             jret <- false
                             jflow <- 1
                         if jflow = 0 then
-                            item.equipped_jfield <- JString.equalsIgnoreCase("yes", data.p(3))
+                            item.equipped <- JString.equalsIgnoreCase("yes", data.p(3))
                             jret <- true
                             jflow <- 1
                     if jflow = 0 then
@@ -85,7 +85,7 @@ type GDQuestUI =
 [<AllowNullLiteral>]
 type Task =
     [<DefaultValue(false)>] val mutable title : string
-    [<DefaultValue(false)>] val mutable target_jfield : int
+    [<DefaultValue(false)>] val mutable target : int
     [<DefaultValue(false)>] val mutable reward : int
     [<DefaultValue(false)>] val mutable progress : int
     [<DefaultValue(false)>] val mutable claimed : bool
@@ -103,22 +103,22 @@ type Task =
             this.jctor1(title, target, reward)
     member this.jctor1(title: string, target: int, reward: int) : unit =
         this.title <- title
-        this.target_jfield <- JMath.max(1, target)
+        this.target <- JMath.max(1, target)
         this.reward <- reward
         ()
 
 
 [<AllowNullLiteral>]
-type Item =
+type GDQuestUI_Item =
     [<DefaultValue(false)>] val mutable name : string
     [<DefaultValue(false)>] val mutable consumable : bool
     [<DefaultValue(false)>] val mutable count : int
-    [<DefaultValue(false)>] val mutable equipped_jfield : bool
+    [<DefaultValue(false)>] val mutable equipped : bool
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not Item.jclinitDone then
-            Item.jclinitDone <- true
-            Item.jclinitBody()
+        if not GDQuestUI_Item.jclinitDone then
+            GDQuestUI_Item.jclinitDone <- true
+            GDQuestUI_Item.jclinitBody()
     static member private jclinitBody() : unit =
         ()
     
@@ -138,12 +138,12 @@ type Panel =
     [<DefaultValue(false)>] val mutable type_ : string
     [<DefaultValue(false)>] val mutable title : string
     [<DefaultValue(false)>] val mutable inventory : string
-    [<DefaultValue(false)>] val mutable width_jfield : int
-    [<DefaultValue(false)>] val mutable height_jfield : int
+    [<DefaultValue(false)>] val mutable width : int
+    [<DefaultValue(false)>] val mutable height : int
     [<DefaultValue(false)>] val mutable tasks : LinkedHashMap
     [<DefaultValue(false)>] val mutable opened : bool
     [<DefaultValue(false)>] val mutable interactive : bool
-    [<DefaultValue(false)>] val mutable closed_jfield : int64
+    [<DefaultValue(false)>] val mutable closed : int64
     [<DefaultValue(false)>] val mutable used : int64
     [<DefaultValue(false)>] val mutable claimed : int64
     [<DefaultValue(false)>] val mutable sampled : int64
@@ -167,7 +167,7 @@ type Panel =
     member this.jfields_Panel() : unit =
         this.tasks <- (new LinkedHashMap())
         this.interactive <- true
-        this.closed_jfield <- int64 (-1)
+        this.closed <- int64 (-1)
         this.used <- int64 (-1)
         this.claimed <- int64 (-1)
         this.sampled <- int64 (-1)
@@ -186,8 +186,8 @@ type Panel =
         this.type_ <- type_
         this.title <- title
         this.inventory <- inventory
-        this.width_jfield <- width
-        this.height_jfield <- height
+        this.width <- width
+        this.height <- height
         ()
     
     member this.show(state: GDInstructionState, open_: bool) : unit =
@@ -198,10 +198,10 @@ type Panel =
             if JString.equals("PauseDialog", this.type_) then
                 if open_ then
                     this.previousScale <- state.timeScale
-                state.timeScale <- (if open_ then float (0) else this.previousScale)
+                state.timeScale <- (if open_ then 0.0 else this.previousScale)
             this.opened <- open_
             if not (open_) then
-                this.closed_jfield <- state.frameIndex()
+                this.closed <- state.frameIndex()
     
     member this.input(data: GDInstruction, layer: GDGameLayer) : unit =
         let mutable jflow = 0
@@ -223,13 +223,13 @@ type Panel =
                     while ji2 < jarr2.Length do
                         let mutable task : Task = (box (jarr2.[ji2]) :?> Task)
                         ji2 <- ji2 + 1
-                        if ((not (task.claimed)) && (task.progress >= task.target_jfield)) && (state.titleHit(layer, ([| this.width_jfield; this.height_jfield; 12; 54 + (row * 44); this.width_jfield - 24; 40 |] : int[])) = 0) then
+                        if ((not (task.claimed)) && (task.progress >= task.target)) && (state.titleHit(layer, ([| this.width; this.height; 12; 54 + (row * 44); this.width - 24; 40 |] : int[])) = 0) then
                             this.claimed <- frame
                             task.claimed <- true
-                            data.variables.set(layer.gdObject, "ClaimedAmount", task.reward)
+                            data.variables.set(layer.gdObject, "ClaimedAmount", Integer.valueOf(task.reward))
                         row <- row + 1
                 elif JString.equals("PauseDialog", this.type_) then
-                    if state.titleHit(layer, ([| this.width_jfield; this.height_jfield; 0; 50; this.width_jfield; this.height_jfield - 50 |] : int[])) = 0 then
+                    if state.titleHit(layer, ([| this.width; this.height; 0; 50; this.width; this.height - 50 |] : int[])) = 0 then
                         this.show(state, false)
                 elif this.interactive then
                     let mutable slot : int = 0
@@ -238,15 +238,15 @@ type Panel =
                     while jflow = 0 && (ji1 < jarr1.Length) do
                         let mutable key : string = (box (jarr1.[ji1]) :?> string)
                         ji1 <- ji1 + 1
-                        let mutable item : Item = (box (this.ui.items.get(key)) :?> Item)
+                        let mutable item : GDQuestUI_Item = (box (this.ui.items.get(key)) :?> GDQuestUI_Item)
                         if item.count < 1 then
                             jflow <- 200001
                         if jflow = 0 then
                             let mutable bar : bool = JString.equals("InventoryBar", this.type_)
                             let mutable x : int = (if bar then slot * 84 else 12)
                             let mutable y : int = (if bar then 8 else 54 + (slot * 44))
-                            let mutable w : int = (if bar then 80 else this.width_jfield - 24)
-                            if item.consumable && (state.justPressed((JR.nn("Num") + JR.str((slot + 1)))) || (state.titleHit(layer, ([| this.width_jfield; this.height_jfield; x; y; w; (if bar then 88 else 40) |] : int[])) = 0)) then
+                            let mutable w : int = (if bar then 80 else this.width - 24)
+                            if item.consumable && (state.justPressed((JR.nn("Num") + JR.str((slot + 1)))) || (state.titleHit(layer, ([| this.width; this.height; x; y; w; (if bar then 88 else 40) |] : int[])) = 0)) then
                                 this.ui.quantity(data, this.inventory, key, (item.count - 1))
                                 this.used <- frame
                                 jflow <- 100001
@@ -267,7 +267,7 @@ type Panel =
             jflow <- 1
             jfall3 <- true
         if jflow = 0 && (jfall3 || jsw3 = "WasClosed") then
-            jret <- this.closed_jfield = state.frameIndex()
+            jret <- this.closed = state.frameIndex()
             jflow <- 1
             jfall3 <- true
         if jflow = 0 && (jfall3 || jsw3 = "WasItemUsed") then
@@ -296,12 +296,12 @@ type Panel =
             jfall3 <- true
         if jflow = 0 && (jfall3 || jsw3 = "StartMission") then
             this.banner <- JR.nn(JR.nn(data.text(data.p(1))) + JR.nn("  -  ")) + JR.nn(data.text(data.p(2)))
-            this.until <- JSystem.currentTimeMillis() + int64 (4000L)
+            this.until <- JSystem.currentTimeMillis() + (4000L)
             jflow <- 100003
             jfall3 <- true
         if jflow = 0 && (jfall3 || jsw3 = "CompleteMission") then
             this.banner <- "Mission complete!"
-            this.until <- JSystem.currentTimeMillis() + int64 (4000L)
+            this.until <- JSystem.currentTimeMillis() + (4000L)
             jflow <- 100003
             jfall3 <- true
         if jflow = 0 && (jfall3 || jsw3 = "AddMission" || jsw3 = "AddObjective") then
@@ -316,7 +316,7 @@ type Panel =
                 jflow <- 1
             if jflow = 0 then
                 if JString.equals(op, "CompleteObjective") then
-                    task.progress <- task.target_jfield
+                    task.progress <- task.target
                 elif JString.equals(op, "SetMissionProgress") then
                     task.progress <- JR.d2i(float (data.n(2)))
                 else
@@ -328,8 +328,8 @@ type Panel =
             data.collect(data.p(2), targets)
             this.pointing <- not (targets.isEmpty())
             if this.pointing then
-                this.markerX <- targets.get(0).gdObject.CenterX()
-                this.markerY <- targets.get(0).gdObject.Y() - 16
+                this.markerX <- ((box (targets.get(0)) :?> GDGameLayer)).gdObject.CenterX()
+                this.markerY <- ((box (targets.get(0)) :?> GDGameLayer)).gdObject.Y() - 16
             jflow <- 100003
             jfall3 <- true
         if jflow = 0 && (jfall3 || jsw3 = "ClearTarget") then
@@ -354,7 +354,7 @@ type Panel =
             let mutable oldFont : Font = graphics.getFont()
             let mutable oldColor : int = graphics.getColor()
             try
-                graphics.setFont(Font.getFont_jstatic(Font.FACE_SYSTEM, Font.STYLE_BOLD, 16))
+                graphics.setFont(Font.getFont(Font.FACE_SYSTEM, Font.STYLE_BOLD, 16))
                 if JString.equals(this.type_, "ObjectiveMarker") then
                     if this.pointing then
                         GDSettingsDialog.center(graphics, "V", this.markerX, this.markerY)
@@ -362,20 +362,20 @@ type Panel =
                 if jflow = 0 then
                     if JString.equals(this.type_, "MissionBanner") then
                         if JSystem.currentTimeMillis() < this.until then
-                            GDSettingsDialog.box(graphics, x, y, this.width_jfield, 46, 0x263e5b)
-                            GDSettingsDialog.center(graphics, this.banner, (x + (this.width_jfield / 2)), (y + 23))
+                            GDSettingsDialog.box(graphics, x, y, this.width, 46, 0x263e5b)
+                            GDSettingsDialog.center(graphics, this.banner, (x + (this.width / 2)), (y + 23))
                         jflow <- 1
                     if jflow = 0 then
-                        GDSettingsDialog.box(graphics, x, y, this.width_jfield, this.height_jfield, 0x162840)
-                        GDSettingsDialog.center(graphics, this.title, (x + (this.width_jfield / 2)), (y + 18))
+                        GDSettingsDialog.box(graphics, x, y, this.width, this.height, 0x162840)
+                        GDSettingsDialog.center(graphics, this.title, (x + (this.width / 2)), (y + 18))
                         if JString.equals(this.type_, "PauseDialog") then
-                            GDSettingsDialog.center(graphics, "Resume", (x + (this.width_jfield / 2)), (y + (this.height_jfield / 2)))
+                            GDSettingsDialog.center(graphics, "Resume", (x + (this.width / 2)), (y + (this.height / 2)))
                         elif JString.startsWith(this.type_, "Inventory") then
                             let mutable slot : int = 0
                             let jarr5 = JR.toArray(this.ui.items.values())
                             let mutable ji5 = 0
                             while jflow = 0 && (ji5 < jarr5.Length) do
-                                let mutable item : Item = (box (jarr5.[ji5]) :?> Item)
+                                let mutable item : GDQuestUI_Item = (box (jarr5.[ji5]) :?> GDQuestUI_Item)
                                 ji5 <- ji5 + 1
                                 if item.count < 1 then
                                     jflow <- 200005
@@ -383,8 +383,8 @@ type Panel =
                                     let mutable bar : bool = JString.equals(this.type_, "InventoryBar")
                                     let mutable left : int = (if bar then (x + (slot * 84)) + 2 else x + 12)
                                     let mutable top : int = (if bar then y + 10 else (y + 54) + (slot * 44))
-                                    let mutable w : int = (if bar then 80 else this.width_jfield - 24)
-                                    GDSettingsDialog.box(graphics, left, top, w, (if bar then 86 else 40), (if item.equipped_jfield then 0x236e72 else 0x34516c))
+                                    let mutable w : int = (if bar then 80 else this.width - 24)
+                                    GDSettingsDialog.box(graphics, left, top, w, (if bar then 86 else 40), (if item.equipped then 0x236e72 else 0x34516c))
                                     GDSettingsDialog.center(graphics, item.name, (left + (w / 2)), (top + ((if bar then 26 else 20))))
                                     if bar then
                                         GDSettingsDialog.center(graphics, (JR.nn("x") + JR.str(item.count)), (left + (w / 2)), (top + 60))
@@ -398,10 +398,10 @@ type Panel =
                             while ji4 < jarr4.Length do
                                 let mutable task : Task = (box (jarr4.[ji4]) :?> Task)
                                 ji4 <- ji4 + 1
-                                let mutable progress : string = JR.nn(JR.str(JMath.min(task.progress, task.target_jfield)) + JR.nn(" / ")) + JR.str(task.target_jfield)
-                                let mutable done_ : bool = task.progress >= task.target_jfield
+                                let mutable progress : string = JR.nn(JR.str(JMath.min(task.progress, task.target)) + JR.nn(" / ")) + JR.str(task.target)
+                                let mutable done_ : bool = task.progress >= task.target
                                 let mutable claim : bool = ((not (task.claimed)) && done_) && (task.reward > 0)
-                                GDSettingsDialog.text(graphics, (JR.nn(JR.nn(task.title) + JR.nn("   ")) + JR.str(((if claim then JR.nn("Claim ") + JR.str(task.reward) else progress)))), (x + 15), (y + ((if this.opened then 74 + (44 * row) else 45 + (25 * row)))), (if done_ then 0x8ce6aa else 0xe4edf4))
+                                GDSettingsDialog.text(graphics, (JR.nn(JR.nn(task.title) + JR.nn("   ")) + JR.nn(((if claim then JR.nn("Claim ") + JR.str(task.reward) else progress)))), (x + 15), (y + ((if this.opened then 74 + (44 * row) else 45 + (25 * row)))), (if done_ then 0x8ce6aa else 0xe4edf4))
                                 row <- row + 1
             finally
                 graphics.setFont(oldFont)

@@ -171,7 +171,7 @@ getScaleHack_super object_ = (getScaleHack_impl (javaCast object_ :: GDConfig))
 getScaleHack_impl :: GDConfig -> IO (Int)
 getScaleHack_impl this = do
     javaCatchReturn $ do
-        if (SWTUtil.isSWT || (jio (AndroidUtil.isAndroid))) then do
+        readIORef SWTUtil.isSWT >>= \javaGuardValue_ -> if (javaGuardValue_ || (jio (AndroidUtil.isAndroid))) then do
             javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral (2) :: Int32) :: Int) :: Int)
         else do
             javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral (3) :: Int32) :: Int) :: Int)
@@ -189,7 +189,7 @@ getFontScale_impl this !fontSize = do
         (AndroidUtil.isAndroid) >>= \javaGuardValue_ -> if javaGuardValue_ then do
             javaReturn (fontSize :: Float)
         else do
-            javaReturn ((fontSize / 2.0) :: Float)
+            javaReturn ((fontSize / ((2 :: Float))) :: Float)
 
 
 getGameScale :: (JavaObjectClass this_) => this_ -> Float -> Float -> Float -> IO (Float)
@@ -253,8 +253,8 @@ getTextScale_super object_ a1 = (getTextScale_impl (javaCast object_ :: GDConfig
 
 getTextScale_impl :: GDConfig -> Float -> IO (Float)
 getTextScale_impl this !layoutScale = do
-        hoisted_N66703 <- jpure ((jget (this).exactText))
-        jpure ((if hoisted_N66703 then 1.0 else (jio (GDConfig.getScaleThreed this (layoutScale)))))
+        hoisted_N66758 <- jpure ((jget (this).exactText))
+        jpure ((if hoisted_N66758 then 1.0 else (jio (GDConfig.getScaleThreed this (layoutScale)))))
 
 
 getScaleThreed :: (JavaObjectClass this_) => this_ -> Float -> IO (Float)
@@ -269,7 +269,7 @@ getScaleThreed_impl this !layoutScale = do
         features <- (Features.getInstance)
         openGLFeatureFactory <- (OpenGLFeatureFactory.getInstance)
         isThreed <- newIORef =<< jpure (False :: Bool)
-        (Features.isFeature features (jget (openGLFeatureFactory).oPENGL_2D_AND_3D)) >>= \javaGuardValue_ -> when (javaGuardValue_ || (jio (Features.isFeature features (jget (openGLFeatureFactory).oPENGL_3D)))) $ do
+        (Features.isFeature features (javaCast (jget (openGLFeatureFactory).oPENGL_2D_AND_3D))) >>= \javaGuardValue_ -> when (javaGuardValue_ || (jio (Features.isFeature features (javaCast (jget (openGLFeatureFactory).oPENGL_3D))))) $ do
             jset isThreed (True)
         (AndroidUtil.isAndroid) >>= \javaGuardValue_ -> if (javaGuardValue_ && (jget isThreed)) then do
             javaReturn (layoutScale :: Float)

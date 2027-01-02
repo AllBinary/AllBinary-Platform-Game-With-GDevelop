@@ -65,7 +65,7 @@ class GDConditionWithGroupActions
              {
 
     private: static JavaVar<GDConditionWithGroupActions*>& NULL_GD_CONDITION_WITH_GROUP_ACTIONS_owner();
-    public: static /*final*/JavaFin<GDConditionWithGroupActions*> NULL_GD_CONDITION_WITH_GROUP_ACTIONS;
+    public: static JavaOwned<JavaVar<GDConditionWithGroupActions*>, &NULL_GD_CONDITION_WITH_GROUP_ACTIONS_owner> NULL_GD_CONDITION_WITH_GROUP_ACTIONS;
 
     public: using JavaTwoStep = void;
     public: explicit GDConditionWithGroupActions(JavaBlank javaBlank);

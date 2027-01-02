@@ -203,7 +203,7 @@ class GDGameLayer : MultiPlayerGameLayer
     @this.gamepadTester = GDGamepadTester::NONE;
     @this.weaponHud = GDWeaponHud::EMPTY;
     @this.characterSelector = GDCharacterSelector::EMPTY;
-    @this.questPanel = GDQuestUI::Panel.EMPTY;
+    @this.questPanel = GDQuestUI_Panel::EMPTY;
     @this.gameOverDialog = GDGameOverDialog::EMPTY;
     @this.dialogueBox = GDDialogueBox::EMPTY;
     @this.transition = GDFlashTransition::NONE;
@@ -1218,7 +1218,7 @@ class GDGameLayer : MultiPlayerGameLayer
                 }
             } return; }
                 }
-                if (this.questPanel !is GDQuestUI::Panel.EMPTY) {
+                if (this.questPanel !is GDQuestUI_Panel::EMPTY) {
                     this.questPanel.paint(graphics, x, y);
                     { jfdone2 = true; {
                 if (fade) {

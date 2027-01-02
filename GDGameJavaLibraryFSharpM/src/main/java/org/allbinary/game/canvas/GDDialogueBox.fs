@@ -22,7 +22,7 @@ type GDDialogueBox =
     [<DefaultValue(false)>] val mutable style : int[]
     [<DefaultValue(false)>] val mutable bounds : int[]
     [<DefaultValue(false)>] val mutable current : int
-    [<DefaultValue(false)>] val mutable focused_jfield : int
+    [<DefaultValue(false)>] val mutable focused : int
     [<DefaultValue(false)>] val mutable speed : float
     [<DefaultValue(false)>] val mutable revealed : float
     [<DefaultValue(false)>] val mutable priorScale : float
@@ -117,7 +117,7 @@ type GDDialogueBox =
         ignore (this.ids.clear())
         ignore (this.labels.clear())
         this.current <- 0
-        this.focused_jfield <- 0
+        this.focused <- 0
         this.revealed <- 0.0
         this.layoutDirty <- true
         this.bounds <- (Array.zeroCreate<int> (0))
@@ -137,7 +137,7 @@ type GDDialogueBox =
     
     member this.setSpeed(speed: float) : unit =
         this.speed <- speed
-        if speed <= float (0.0) then
+        if speed <= (0.0) then
             this.skip()
     
     member this.open_(state: GDInstructionState) : unit =
@@ -161,7 +161,7 @@ type GDDialogueBox =
     member this.addLine(state: GDInstructionState, speaker: string, body: string, portrait: string, replace: bool) : unit =
         if replace then
             this.clear()
-        ignore (this.lines.add((new Line(speaker, body, portrait))))
+        ignore (this.lines.add((new GDDialogueBox_Line(speaker, body, portrait))))
         this.pendingClose <- false
         if (not (this.open__jfield)) && (this.openOnAdd || replace) then
             this.open_(state)
@@ -174,18 +174,18 @@ type GDDialogueBox =
         this.layoutDirty <- true
     
     member this.loadLine() : unit =
-        this.focused_jfield <- 0
+        this.focused <- 0
         this.revealed <- 0.0
         this.layoutDirty <- true
-        if this.speed <= float (0.0) then
+        if this.speed <= (0.0) then
             this.skip()
     
     member this.skip() : unit =
         if this.current < this.lines.size() then
-            this.revealed <- float (JString.length(this.lines.get(this.current).body))
+            this.revealed <- float (JString.length(((box (this.lines.get(this.current)) :?> GDDialogueBox_Line)).body))
     
     member this.typing() : bool =
-        (this.open__jfield && (this.current < this.lines.size())) && (this.revealed < float (float (JString.length(this.lines.get(this.current).body))))
+        (this.open__jfield && (this.current < this.lines.size())) && (this.revealed < (float (JString.length(((box (this.lines.get(this.current)) :?> GDDialogueBox_Line)).body))))
     
     member this.waiting() : bool =
         ((this.open__jfield && (not (this.typing()))) && ((this.current + 1) = this.lines.size())) && (not (this.ids.isEmpty()))
@@ -209,13 +209,13 @@ type GDDialogueBox =
         (if this.chose(frame) then this.picked_jfield else "")
     
     member this.focusedChoice() : string =
-        (if this.waiting() then this.ids.get(this.focused_jfield) else "")
+        (if this.waiting() then ((box (this.ids.get(this.focused)) :?> string)) else "")
     
     member this.speaker() : string =
-        (if this.lines.isEmpty() then "" else this.lines.get(this.current).speaker)
+        (if this.lines.isEmpty() then "" else ((box (this.lines.get(this.current)) :?> GDDialogueBox_Line)).speaker)
     
     member this.portrait() : string =
-        (if this.lines.isEmpty() then "" else this.lines.get(this.current).portrait_jfield)
+        (if this.lines.isEmpty() then "" else ((box (this.lines.get(this.current)) :?> GDDialogueBox_Line)).portrait)
     
     member this.lineIndex() : int =
         this.current
@@ -231,7 +231,7 @@ type GDDialogueBox =
             if this.typing() then
                 this.skip()
             elif this.waiting() then
-                this.picked_jfield <- this.ids.get(this.focused_jfield)
+                this.picked_jfield <- (box (this.ids.get(this.focused)) :?> string)
                 this.pickedFrame <- state.frameIndex()
                 this.clear()
                 this.pendingClose <- this.closeAtEnd
@@ -258,10 +258,10 @@ type GDDialogueBox =
             if jflow = 0 then
                 if this.typing() then
                     let mutable before : int = JR.d2i(float (this.revealed))
-                    this.revealed <- JMath.min(float (JString.length(this.lines.get(this.current).body)), (this.revealed + (this.speed * state.dialogueDelta)))
+                    this.revealed <- JMath.min(float (JString.length(((box (this.lines.get(this.current)) :?> GDDialogueBox_Line)).body)), (this.revealed + (this.speed * state.dialogueDelta)))
                     if JR.d2i(float (this.revealed)) > before then
                         this.typedFrame <- frame
-                if (((not (this.controls)) || (not (layer.isVisible()))) || (not (state.layerVisible(layer.gdObject.gdLayerName)))) || ((frame - this.openedFrame) < int64 (2L)) then
+                if (((not (this.controls)) || (not (layer.isVisible()))) || (not (state.layerVisible(layer.gdObject.gdLayerName)))) || ((frame - this.openedFrame) < (2L)) then
                     jflow <- 1
                 if jflow = 0 then
                     if this.escape && state.justPressed("Escape") then
@@ -273,14 +273,14 @@ type GDDialogueBox =
                                 this.choiceBounds(layer.getYP(), (Array.zeroCreate<int> (0)))
                             let mutable hit : int = state.titleHit(layer, this.bounds)
                             if hit >= 0 then
-                                this.focused_jfield <- hit
+                                this.focused <- hit
                                 this.advance(state)
                                 jflow <- 1
                             if jflow = 0 then
                                 if state.justPressed("Up") || state.justPressed("w") then
-                                    this.focused_jfield <- JR.irem(((this.focused_jfield + this.ids.size()) - 1), this.ids.size())
+                                    this.focused <- JR.irem(((this.focused + this.ids.size()) - 1), this.ids.size())
                                 elif state.justPressed("Down") || state.justPressed("s") then
-                                    this.focused_jfield <- JR.irem((this.focused_jfield + 1), this.ids.size())
+                                    this.focused <- JR.irem((this.focused + 1), this.ids.size())
                         elif (if this.anywhere then state.hasDialogueClick() else state.clicked(layer)) then
                             this.advance(state)
                             jflow <- 1
@@ -328,24 +328,24 @@ type GDDialogueBox =
         while jflow = 0 && (first < JString.length(text)) do
             let mutable end_ : int = first
             let mutable space : int = -1
-            while jflow = 0 && ((end_ < JString.length(text)) && (JString.charAt(text, end_) <> '\n')) do
+            while jflow = 0 && ((end_ < JString.length(text)) && ((int (JString.charAt(text, end_))) <> int ('\n'))) do
                 if (end_ > first) && (font.stringWidth(JString.substring(text, first, (end_ + 1))) > width) then
                     jflow <- 100004
                 if jflow = 0 then
-                    if JString.charAt(text, end_) = ' ' then
+                    if (int (JString.charAt(text, end_))) = int (' ') then
                         space <- end_
                     end_ <- end_ + 1
                 if jflow = 200004 then jflow <- 0
             if jflow = 100004 then jflow <- 0
             if jflow = 0 then
-                if ((end_ < JString.length(text)) && (JString.charAt(text, end_) <> '\n')) && (space > first) then
+                if ((end_ < JString.length(text)) && ((int (JString.charAt(text, end_))) <> int ('\n'))) && (space > first) then
                     end_ <- space
-                ignore (this.starts.add(first))
-                ignore (this.ends.add(end_))
+                ignore (this.starts.add(Integer.valueOf(first)))
+                ignore (this.ends.add(Integer.valueOf(end_)))
                 first <- end_
-                while (first < JString.length(text)) && (JString.charAt(text, first) = ' ') do
+                while (first < JString.length(text)) && ((int (JString.charAt(text, first))) = int (' ')) do
                     first <- first + 1
-                if (first < JString.length(text)) && (JString.charAt(text, first) = '\n') then
+                if (first < JString.length(text)) && ((int (JString.charAt(text, first))) = int ('\n')) then
                     first <- first + 1
             if jflow = 200003 then jflow <- 0
         if jflow = 100003 then jflow <- 0
@@ -355,27 +355,27 @@ type GDDialogueBox =
         if (((not (this.open__jfield)) || this.lines.isEmpty()) || (width <= 0)) || (height <= 0) then
             jflow <- 1
         if jflow = 0 then
-            let mutable line : Line = (box (this.lines.get(this.current)) :?> Line)
+            let mutable line : GDDialogueBox_Line = (box (this.lines.get(this.current)) :?> GDDialogueBox_Line)
             let mutable previous : Font = graphics.getFont()
             let mutable color : int = graphics.getColor()
-            let mutable sx : float = float (width) / float (float (this.style.[GDDialogueBox.WIDTH]))
-            let mutable sy : float = float (height) / float (float (this.style.[GDDialogueBox.HEIGHT]))
-            let mutable hasPortrait : bool = (this.portrait_jfield && (not (JString.isEmpty(line.portrait_jfield)))) && (this.style.[GDDialogueBox.FULL_LEFT] < this.style.[GDDialogueBox.BODY_LEFT])
+            let mutable sx : float = float (width) / (float (this.style.[GDDialogueBox.WIDTH]))
+            let mutable sy : float = float (height) / (float (this.style.[GDDialogueBox.HEIGHT]))
+            let mutable hasPortrait : bool = (this.portrait_jfield && (not (JString.isEmpty(line.portrait)))) && (this.style.[GDDialogueBox.FULL_LEFT] < this.style.[GDDialogueBox.BODY_LEFT])
             let mutable left : int = (if hasPortrait then this.style.[GDDialogueBox.BODY_LEFT] else this.style.[GDDialogueBox.FULL_LEFT])
-            let mutable textWidth : int = JMath.max(1, JR.d2i(float ((float (float (((this.style.[GDDialogueBox.BODY_WIDTH] + this.style.[GDDialogueBox.BODY_LEFT]) - left))) * sx))))
-            let mutable top : int = y + JR.d2i(float ((float (float (this.style.[GDDialogueBox.BODY_TOP])) * sy)))
+            let mutable textWidth : int = JMath.max(1, JR.d2i(float (((float (((this.style.[GDDialogueBox.BODY_WIDTH] + this.style.[GDDialogueBox.BODY_LEFT]) - left))) * sx))))
+            let mutable top : int = y + JR.d2i(float (((float (this.style.[GDDialogueBox.BODY_TOP])) * sy)))
             let mutable accent : int = (if this.style.[GDDialogueBox.WIDTH] > 800 then 0x296451 else 0x246181)
             try
-                let mutable normal : Font = Font.getFont_jstatic(Font.FACE_SYSTEM, Font.STYLE_PLAIN, JMath.max(10, (height / 11)))
-                let mutable bold : Font = Font.getFont_jstatic(Font.FACE_SYSTEM, Font.STYLE_BOLD, JMath.max(10, (height / 11)))
+                let mutable normal : Font = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, JMath.max(10, (height / 11)))
+                let mutable bold : Font = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_BOLD, JMath.max(10, (height / 11)))
                 if this.layoutDirty then
                     this.layoutBodyText(line.body, normal, textWidth)
                     let mutable widths : int[] = (Array.zeroCreate<int> (this.labels.size()))
                     let mutable i : int = 0
                     while i < widths.Length do
-                        widths.[i] <- JR.d2i(float (JMath.ceil((float (float (bold.stringWidth(this.labels.get(i)))) / sx))))
+                        widths.[i] <- JR.d2i(float (JMath.ceil(((float (bold.stringWidth((box (this.labels.get(i)) :?> string)))) / sx))))
                         i <- i + 1
-                    this.choiceBounds(JR.d2i(float ((float (float (y)) / sy))), widths)
+                    this.choiceBounds(JR.d2i(float (((float (y)) / sy))), widths)
                     this.layoutDirty <- false
                 GDSettingsDialog.box(graphics, x, (y + (height / 8)), width, ((height * 7) / 8), accent)
                 GDSettingsDialog.box(graphics, (x + 4), ((y + (height / 8)) + 4), (width - 8), (((height * 7) / 8) - 8), 0x162338)
@@ -385,19 +385,19 @@ type GDDialogueBox =
                     GDSettingsDialog.box(graphics, (x + (width / 16)), y, plate, (height / 4), accent)
                     GDSettingsDialog.center(graphics, line.speaker, ((x + (width / 16)) + (plate / 2)), (y + (height / 8)))
                 if hasPortrait then
-                    let mutable inset : int = x + JR.d2i(float ((float (float (this.style.[GDDialogueBox.FULL_LEFT])) * sx)))
-                    let mutable size : int = JR.d2i(float ((float (float ((left - this.style.[GDDialogueBox.FULL_LEFT]))) * sx))) - 14
+                    let mutable inset : int = x + JR.d2i(float (((float (this.style.[GDDialogueBox.FULL_LEFT])) * sx)))
+                    let mutable size : int = JR.d2i(float (((float ((left - this.style.[GDDialogueBox.FULL_LEFT]))) * sx))) - 14
                     GDSettingsDialog.box(graphics, inset, top, size, size, accent)
-                    GDSettingsDialog.center(graphics, line.portrait_jfield, (inset + (size / 2)), (top + (size / 2)))
+                    GDSettingsDialog.center(graphics, line.portrait, (inset + (size / 2)), (top + (size / 2)))
                 graphics.setFont(normal)
                 let mutable i : int = 0
                 while jflow = 0 && (i < this.starts.size()) do
-                    let mutable start : int = this.starts.get(i)
-                    let mutable end_ : int = JMath.min(this.ends.get(i), JR.d2i(float (this.revealed)))
+                    let mutable start : int = ((box (this.starts.get(i)) :?> Integer)).intValue()
+                    let mutable end_ : int = JMath.min(((box (this.ends.get(i)) :?> Integer)).intValue(), JR.d2i(float (this.revealed)))
                     if end_ <= start then
                         jflow <- 200007
                     if jflow = 0 then
-                        GDSettingsDialog.text(graphics, JString.substring(line.body, start, end_), (x + JR.d2i(float ((float (float (left)) * sx)))), ((top + (i * normal.getHeight())) + (normal.getHeight() / 2)), 0xffffff)
+                        GDSettingsDialog.text(graphics, JString.substring(line.body, start, end_), (x + JR.d2i(float (((float (left)) * sx)))), ((top + (i * normal.getHeight())) + (normal.getHeight() / 2)), 0xffffff)
                     if jflow = 200007 then jflow <- 0
                     if jflow = 0 then i <- i + 1
                 if jflow = 100007 then jflow <- 0
@@ -407,12 +407,12 @@ type GDDialogueBox =
                         let mutable i : int = 0
                         while i < this.ids.size() do
                             let mutable start : int = 2 + (4 * i)
-                            let mutable bx : int = x + JR.d2i(float ((float (float (this.bounds.[start])) * sx)))
-                            let mutable by : int = y + JR.d2i(float ((float (float (this.bounds.[start + 1])) * sy)))
-                            let mutable w : int = JR.d2i(float ((float (float (this.bounds.[start + 2])) * sx)))
-                            let mutable h : int = JR.d2i(float ((float (float (this.bounds.[start + 3])) * sy)))
-                            GDSettingsDialog.box(graphics, bx, by, w, h, (if i = this.focused_jfield then 0x8c5b26 else accent))
-                            GDSettingsDialog.center(graphics, this.labels.get(i), (bx + (w / 2)), (by + (h / 2)))
+                            let mutable bx : int = x + JR.d2i(float (((float (this.bounds.[start])) * sx)))
+                            let mutable by : int = y + JR.d2i(float (((float (this.bounds.[start + 1])) * sy)))
+                            let mutable w : int = JR.d2i(float (((float (this.bounds.[start + 2])) * sx)))
+                            let mutable h : int = JR.d2i(float (((float (this.bounds.[start + 3])) * sy)))
+                            GDSettingsDialog.box(graphics, bx, by, w, h, (if i = this.focused then 0x8c5b26 else accent))
+                            GDSettingsDialog.center(graphics, (box (this.labels.get(i)) :?> string), (bx + (w / 2)), (by + (h / 2)))
                             i <- i + 1
                     elif not (this.typing()) then
                         GDSettingsDialog.text(graphics, ">", ((x + width) - 46), ((y + height) - 34), 0xffdc84)
@@ -422,15 +422,15 @@ type GDDialogueBox =
 
 
 [<AllowNullLiteral>]
-type Line =
+type GDDialogueBox_Line =
     [<DefaultValue(false)>] val mutable speaker : string
     [<DefaultValue(false)>] val mutable body : string
-    [<DefaultValue(false)>] val mutable portrait_jfield : string
+    [<DefaultValue(false)>] val mutable portrait : string
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not Line.jclinitDone then
-            Line.jclinitDone <- true
-            Line.jclinitBody()
+        if not GDDialogueBox_Line.jclinitDone then
+            GDDialogueBox_Line.jclinitDone <- true
+            GDDialogueBox_Line.jclinitBody()
     static member private jclinitBody() : unit =
         ()
     
@@ -441,7 +441,7 @@ type Line =
     member this.jctor1(speaker: string, body: string, portrait: string) : unit =
         this.speaker <- speaker
         this.body <- body
-        this.portrait_jfield <- portrait
+        this.portrait <- portrait
         ()
 
 

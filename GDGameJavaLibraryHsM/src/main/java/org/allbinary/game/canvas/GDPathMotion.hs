@@ -29,8 +29,9 @@ import qualified GridNavigationFactory -- same package or java.lang
 import qualified Comparable -- same package or java.lang
 import qualified GDPathMotionNode -- same package or java.lang
 import qualified Route -- same package or java.lang
-import qualified Obstacle -- same package or java.lang
+import qualified GDPathMotionObstacle -- same package or java.lang
 import qualified GDInstructionState -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified Graphics -- javax.microedition.lcdui.Graphics
 import qualified ArrayList -- java.util.ArrayList
 import qualified Collections -- java.util.Collections
@@ -208,8 +209,9 @@ movingAround_super object_ a1 a2 a3 = (movingAround_impl (javaCast object_ :: GD
 
 movingAround_impl :: GDPathMotion -> GDGameLayer.GDGameLayer -> Double -> Double -> IO (Bool)
 movingAround_impl this layer !angle !tolerance = do
-        route <- (fmap (\value_ -> javaCast value_ :: Route.Route) (WeakHashMap.get ((jget (this).routes)) layer))
-        jpure ((((route /= javaNull) && ((jget (route).speed) > 0.0)) && ((Prelude.abs (jio (Math.iEEEremainder ((jget (route).heading) - angle) 360))) <= tolerance)))
+        hoisted_N67773 <- (WeakHashMap.get ((jget (this).routes)) layer)
+        route <- jpure ((javaCast hoisted_N67773 :: Route.Route))
+        jpure ((((route /= javaNull) && ((jget (route).speed) > ((0 :: Double)))) && ((Prelude.abs (jieeeRemainder ((jget (route).heading) - angle) (360 :: Double))) <= tolerance)))
 
 
 speed :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> IO (Double)
@@ -220,7 +222,8 @@ speed_super object_ a1 = (speed_impl (javaCast object_ :: GDPathMotion)) a1
 
 speed_impl :: GDPathMotion -> GDGameLayer.GDGameLayer -> IO (Double)
 speed_impl this layer = do
-        route <- (fmap (\value_ -> javaCast value_ :: Route.Route) (WeakHashMap.get ((jget (this).routes)) layer))
+        hoisted_N68120 <- (WeakHashMap.get ((jget (this).routes)) layer)
+        route <- jpure ((javaCast hoisted_N68120 :: Route.Route))
         jpure ((if (route == javaNull) then 0.0 else (jget (route).speed)))
 
 
@@ -232,7 +235,8 @@ found_super object_ a1 = (found_impl (javaCast object_ :: GDPathMotion)) a1
 
 found_impl :: GDPathMotion -> GDGameLayer.GDGameLayer -> IO (Bool)
 found_impl this layer = do
-        route <- (fmap (\value_ -> javaCast value_ :: Route.Route) (WeakHashMap.get ((jget (this).routes)) layer))
+        hoisted_N68308 <- (WeakHashMap.get ((jget (this).routes)) layer)
+        route <- jpure ((javaCast hoisted_N68308 :: Route.Route))
         jpure (((((route /= javaNull) && (Prelude.not (jget (route).pending))) && (Prelude.not (jget (route).failedRefresh))) && (Prelude.not (jio (ArrayList.isEmpty ((jget (route).points)))))))
 
 
@@ -245,26 +249,28 @@ paint_super object_ a1 a2 a3 a4 = (paint_impl (javaCast object_ :: GDPathMotion)
 paint_impl :: GDPathMotion -> GDGameLayer.GDGameLayer -> Graphics.Graphics -> Int -> Int -> IO (())
 paint_impl this layer graphics !x !y = do
     javaCatchReturn $ do
-        route <- (fmap (\value_ -> javaCast value_ :: Route.Route) (WeakHashMap.get ((jget (this).routes)) layer))
+        hoisted_N68570 <- (WeakHashMap.get ((jget (this).routes)) layer)
+        route <- jpure ((javaCast hoisted_N68570 :: Route.Route))
         when ((route == javaNull) || (jget (route).pending)) $ do
             javaReturn (())
         previous <- (Graphics.getColor graphics)
-        Control.Monad.void (Graphics.setColor graphics 0x4a4a4a)
+        Control.Monad.void (Graphics.setColor_j1 graphics 0x4a4a4a)
         startX <- newIORef =<< jpure ((jint (x + (jidiv (jget ((jget (layer).gdObject)).width) 2))) :: Int)
         startY <- newIORef =<< jpure ((jint (y + (jidiv (jget ((jget (layer).gdObject)).height) 2))) :: Int)
         forM_ [(jget (route).next) .. (jio (ArrayList.size ((jget (route).points)))) - 1] $ \index -> javaIteration (pure ()) $ do
-            node <- (fmap (\value_ -> javaCast value_ :: JavaArray (Int)) (ArrayList.get ((jget (route).points)) index))
-            hoisted_N68768 <- jpure ((jindex node (0)))
-            hoisted_N68785 <- (GDObject.x ((jget (layer).gdObject)))
-            nextX <- jpure ((jint ((jint ((jint (x + hoisted_N68768)) - hoisted_N68785)) + (jidiv (jget ((jget (layer).gdObject)).width) 2))))
-            hoisted_N68894 <- jpure ((jindex node (1)))
-            hoisted_N68911 <- (GDObject.y ((jget (layer).gdObject)))
-            nextY <- jpure ((jint ((jint ((jint (y + hoisted_N68894)) - hoisted_N68911)) + (jidiv (jget ((jget (layer).gdObject)).height) 2))))
+            hoisted_N68958 <- (ArrayList.get ((jget (route).points)) index)
+            node <- jpure ((javaCast hoisted_N68958 :: JavaArray (Int)))
+            hoisted_N69064 <- jpure ((jindex node (0)))
+            hoisted_N69085 <- (GDObject.x ((jget (layer).gdObject)))
+            nextX <- jpure ((jint ((jint ((jint (x + hoisted_N69064)) - hoisted_N69085)) + (jidiv (jget ((jget (layer).gdObject)).width) 2))))
+            hoisted_N69213 <- jpure ((jindex node (1)))
+            hoisted_N69234 <- (GDObject.y ((jget (layer).gdObject)))
+            nextY <- jpure ((jint ((jint ((jint (y + hoisted_N69213)) - hoisted_N69234)) + (jidiv (jget ((jget (layer).gdObject)).height) 2))))
             Control.Monad.void (Graphics.drawLine graphics (jget startX) (jget startY) nextX nextY)
             Control.Monad.void (Graphics.drawLine graphics (jget startX) (jint ((jget startY) + 1)) nextX (jint (nextY + 1)))
             jset startX (nextX)
             jset startY (nextY)
-        Control.Monad.void (Graphics.setColor graphics previous)
+        Control.Monad.void (Graphics.setColor_j1 graphics previous)
     pure ()
 
 
@@ -276,7 +282,8 @@ limit_super object_ a1 = (limit_impl (javaCast object_ :: GDPathMotion)) a1
 
 limit_impl :: GDPathMotion -> GDGameLayer.GDGameLayer -> IO (Double)
 limit_impl this layer = do
-        (WeakHashMap.getOrDefault ((jget (this).speedLimits)) layer (0.0))
+        hoisted_N69974 <- (WeakHashMap.getOrDefault ((jget (this).speedLimits)) layer (Prelude.realToFrac (0.0) :: Double))
+        jpure (((javaCast hoisted_N69974 :: Double)))
 
 
 setSpeedLimit :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> Double -> IO (())
@@ -287,7 +294,7 @@ setSpeedLimit_super object_ a1 a2 = (setSpeedLimit_impl (javaCast object_ :: GDP
 
 setSpeedLimit_impl :: GDPathMotion -> GDGameLayer.GDGameLayer -> Double -> IO (())
 setSpeedLimit_impl this layer !limit = do
-        Control.Monad.void (WeakHashMap.put ((jget (this).speedLimits)) layer (jmax (0) (limit)))
+        Control.Monad.void (WeakHashMap.put ((jget (this).speedLimits)) layer (Prelude.realToFrac (jmax (0 :: Double) (limit)) :: Double))
         pure ()
 
 
@@ -311,8 +318,8 @@ traversable_super object_ a1 a2 = (traversable_impl (javaCast object_ :: GDPathM
 
 traversable_impl :: GDPathMotion -> Int -> Int -> IO (Bool)
 traversable_impl this !x !y = do
-        hoisted_N70314 <- (GDPathMotion.cost this x y 0 0)
-        jpure ((hoisted_N70314 > 0.0))
+        hoisted_N70812 <- (GDPathMotion.cost this x y 0 0)
+        jpure ((hoisted_N70812 > ((0 :: Double))))
 
 
 setNavigation :: (JavaObjectClass this_) => this_ -> String -> Int -> Int -> Int -> Int -> Int -> Int -> String -> IO (())
@@ -350,13 +357,14 @@ distanceSquared_super object_ a1 = (distanceSquared_impl (javaCast object_ :: GD
 distanceSquared_impl :: GDPathMotion -> GDGameLayer.GDGameLayer -> IO (Int)
 distanceSquared_impl this layer = do
     javaCatchReturn $ do
-        route <- (fmap (\value_ -> javaCast value_ :: Route.Route) (WeakHashMap.get ((jget (this).routes)) layer))
+        hoisted_N71971 <- (WeakHashMap.get ((jget (this).routes)) layer)
+        route <- jpure ((javaCast hoisted_N71971 :: Route.Route))
         when (route == javaNull) $ do
             javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral (0) :: Int32) :: Int) :: Int)
-        hoisted_N71416 <- (GDObject.x ((jget (layer).gdObject)))
-        dx <- jpure ((Prelude.fromIntegral (jint (hoisted_N71416 - (jget (route).targetX)))))
-        hoisted_N71491 <- (GDObject.y ((jget (layer).gdObject)))
-        dy <- jpure ((Prelude.fromIntegral (jint (hoisted_N71491 - (jget (route).targetY)))))
+        hoisted_N72098 <- (GDObject.x ((jget (layer).gdObject)))
+        dx <- jpure ((Prelude.fromIntegral (jint (hoisted_N72098 - (jget (route).targetX)))))
+        hoisted_N72188 <- (GDObject.y ((jget (layer).gdObject)))
+        dy <- jpure ((Prelude.fromIntegral (jint (hoisted_N72188 - (jget (route).targetY)))))
         jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jd2i (((dx * dx) + (dy * dy))))) :: Int32) :: Int))
 
 
@@ -368,8 +376,8 @@ moving_super object_ a1 = (moving_impl (javaCast object_ :: GDPathMotion)) a1
 
 moving_impl :: GDPathMotion -> GDGameLayer.GDGameLayer -> IO (Bool)
 moving_impl this layer = do
-        hoisted_N71667 <- (GDPathMotion.found this layer)
-        jpure ((hoisted_N71667 && ((jio (GDPathMotion.speed this layer)) > 0.0)))
+        hoisted_N72386 <- (GDPathMotion.found this layer)
+        jpure ((hoisted_N72386 && ((jio (GDPathMotion.speed this layer)) > ((0 :: Double)))))
 
 
 reached :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> IO (Bool)
@@ -380,8 +388,8 @@ reached_super object_ a1 = (reached_impl (javaCast object_ :: GDPathMotion)) a1
 
 reached_impl :: GDPathMotion -> GDGameLayer.GDGameLayer -> IO (Bool)
 reached_impl this layer = do
-        hoisted_N71782 <- (WeakHashMap.containsKey ((jget (this).routes)) layer)
-        jpure ((Prelude.not hoisted_N71782))
+        hoisted_N72521 <- (WeakHashMap.containsKey ((jget (this).routes)) layer)
+        jpure ((Prelude.not hoisted_N72521))
 
 
 -- throws Exception
@@ -402,9 +410,10 @@ stepNavigation_impl this layer state !behavior !elapsed !speed !acceleration !ro
         Control.Monad.void (GDPathMotion.step this layer (elapsed) width height True (speed) (acceleration) rotate (rotation) (offset) 0 (jget (this).originX) (jget (this).originY))
         when (((Prelude.not (jio (GDPathMotion.moving this layer))) || (directions <= 0)) || (Prelude.null prefix)) $ do
             javaReturn (())
-        route <- (fmap (\value_ -> javaCast value_ :: Route.Route) (WeakHashMap.get ((jget (this).routes)) layer))
+        hoisted_N73144 <- (WeakHashMap.get ((jget (this).routes)) layer)
+        route <- jpure ((javaCast hoisted_N73144 :: Route.Route))
         angle <- jpure (((jget (route).heading) - directionOffset))
-        direction <- (Math.floorMod (Prelude.fromInteger (jnumericInteger (jroundd ((angle * (Prelude.fromIntegral directions)) / 360.0)))) directions)
+        direction <- jpure ((jfloorMod (jint (Prelude.fromIntegral (jroundd ((angle * ((Prelude.fromIntegral directions))) / 360.0)))) directions))
         animation <- (GDObject.getAnimation ((jget (layer).gdObject)) (jconcatStrings [(prefix), (javaToString direction)]))
         (GDObject.setAnimation ((jget (layer).gdObject)) animation) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
             Control.Monad.void (GDGameLayer.resetAnimation layer)
@@ -448,8 +457,8 @@ obstacles_super object_ a1 a2 a3 = (obstacles_impl (javaCast object_ :: GDPathMo
 
 obstacles_impl :: GDPathMotion -> BasicArrayList.BasicArrayList -> Bool -> Double -> IO (())
 obstacles_impl this objects !blocked !cost = do
-        hoisted_N73240 <- (Obstacle.new_2 objects (if blocked then (Prelude.fromIntegral ((Prelude.negate 1) :: Int)) else (jmax (1) (cost))))
-        Control.Monad.void (ArrayList.add ((jget (this).obstaclesField)) (hoisted_N73240))
+        hoisted_N74162 <- (GDPathMotionObstacle.new_2 objects (if blocked then (Prelude.fromIntegral ((Prelude.negate 1) :: Int)) else (jmax (1 :: Double) (cost))))
+        Control.Monad.void (ArrayList.add ((jget (this).obstaclesField)) (hoisted_N74162))
         pure ()
 
 
@@ -463,22 +472,24 @@ destination_super object_ a1 a2 a3 = (destination_impl (javaCast object_ :: GDPa
 destination_impl :: GDPathMotion -> GDGameLayer.GDGameLayer -> Int -> Int -> IO (())
 destination_impl this layer !x !y = do
     javaCatchReturn $ do
-        previous <- (fmap (\value_ -> javaCast value_ :: Route.Route) (WeakHashMap.get ((jget (this).routes)) layer))
+        hoisted_N74372 <- (WeakHashMap.get ((jget (this).routes)) layer)
+        previous <- jpure ((javaCast hoisted_N74372 :: Route.Route))
         when (((previous /= javaNull) && ((jget (previous).targetX) == x)) && ((jget (previous).targetY) == y)) $ do
             jset (previous).failedRefresh (False)
             javaReturn (())
         route <- (Route.new_3 (jget (layer).gdObject) x y)
-        when (((previous /= javaNull) && ((jroundd (jget (previous).x)) == (jio (GDObject.x ((jget (layer).gdObject)))))) && ((jroundd (jget (previous).y)) == (jio (GDObject.y ((jget (layer).gdObject)))))) $ do
+        when (((previous /= javaNull) && ((jroundd (jget (previous).x)) == ((Prelude.fromIntegral (jio (GDObject.x ((jget (layer).gdObject)))))))) && ((jroundd (jget (previous).y)) == ((Prelude.fromIntegral (jio (GDObject.y ((jget (layer).gdObject)))))))) $ do
             jset (route).x ((jget (previous).x))
             jset (route).y ((jget (previous).y))
             jset (route).speed ((jget (previous).speed))
             jset (route).angle ((jget (previous).angle))
             jset (route).heading ((jget (previous).heading))
         Control.Monad.void (WeakHashMap.put ((jget (this).routes)) layer route)
-        grid <- (fmap (\value_ -> javaCast value_ :: JavaArray (Int)) (WeakHashMap.get ((jget (this).grids)) layer))
+        hoisted_N75192 <- (WeakHashMap.get ((jget (this).grids)) layer)
+        grid <- jpure ((javaCast hoisted_N75192 :: JavaArray (Int)))
         when (grid /= javaNull) $ do
             Control.Monad.void (GDPathMotion.plan this route layer (jindex grid (0)) (jindex grid (1)) ((jindex grid (2)) /= 0) (jindex grid (3)) (jindex grid (4)) (jindex grid (5)))
-            when (((((jio (ArrayList.isEmpty ((jget (route).points)))) && (previous /= javaNull)) && ((jget (previous).next) < (jio (ArrayList.size ((jget (previous).points)))))) && ((jroundd (jget (previous).x)) == (jio (GDObject.x ((jget (layer).gdObject)))))) && ((jroundd (jget (previous).y)) == (jio (GDObject.y ((jget (layer).gdObject)))))) $ do
+            when (((((jio (ArrayList.isEmpty ((jget (route).points)))) && (previous /= javaNull)) && ((jget (previous).next) < (jio (ArrayList.size ((jget (previous).points)))))) && ((jroundd (jget (previous).x)) == ((Prelude.fromIntegral (jio (GDObject.x ((jget (layer).gdObject)))))))) && ((jroundd (jget (previous).y)) == ((Prelude.fromIntegral (jio (GDObject.y ((jget (layer).gdObject)))))))) $ do
                 jset (previous).failedRefresh (True)
                 Control.Monad.void (WeakHashMap.put ((jget (this).routes)) layer previous)
     pure ()
@@ -493,7 +504,7 @@ cellCost_super object_ a1 a2 a3 a4 a5 a6 = (cellCost_impl (javaCast object_ :: G
 
 cellCost_impl :: GDPathMotion -> JavaArray (Double) -> Int -> Int -> Int -> Int -> Int -> IO (Double)
 cellCost_impl this costs !index !x !y !borderX !borderY = do
-        when ((jindex costs (index)) == 0.0) $ do
+        when ((jindex costs (index)) == ((0 :: Double))) $ do
             assignedValue <- (GDPathMotion.cost this x y borderX borderY)
             jsetIndex costs (index) (assignedValue)
         jpure ((jindex costs (index)))
@@ -510,21 +521,21 @@ cost_impl :: GDPathMotion -> Int -> Int -> Int -> Int -> IO (Double)
 cost_impl this !x !y !borderX !borderY = do
     javaCatchReturn $ do
         when (Prelude.not (Prelude.null (jget (this).navigationCells))) $ do
-            col <- (Math.floorDiv (jint (x - (jget (this).originX))) (jget (this).cellWidth))
-            row <- (Math.floorDiv (jint (y - (jget (this).originY))) (jget (this).cellHeight))
+            col <- jpure ((jfloorDiv (jint (x - (jget (this).originX))) (jget (this).cellWidth)))
+            row <- jpure ((jfloorDiv (jint (y - (jget (this).originY))) (jget (this).cellHeight)))
             when ((((col < 0) || (row < 0)) || (col >= (jget (this).columns))) || (row >= (jget (this).rows))) $ do
                 javaReturn ((Prelude.fromIntegral ((Prelude.negate 1) :: Int)) :: Double)
-            javaReturn ((Prelude.fromIntegral (if (((jget (this).navigationCells) Prelude.!! (jint ((jint (row * (jget (this).columns))) + col))) == '1') then (Prelude.negate 1) else 1)) :: Double)
-        rate <- newIORef =<< jpure (1.0 :: Double)
-        jpure ((jget (this).obstaclesField)) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: Obstacle.Obstacle) >>= \set -> javaIteration (pure ()) $ do
+            javaReturn ((Prelude.fromIntegral (if (((Prelude.fromIntegral (Prelude.fromEnum ((jget (this).navigationCells) Prelude.!! (jint ((jint (row * (jget (this).columns))) + col)))))) == (Prelude.fromIntegral (Prelude.fromEnum ('1' :: Char)))) then (Prelude.negate 1) else 1)) :: Double)
+        rate <- newIORef =<< jpure ((1 :: Double) :: Double)
+        jpure ((jget (this).obstaclesField)) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: GDPathMotionObstacle.GDPathMotionObstacle) >>= \set -> javaIteration (pure ()) $ do
             forM_ [0 .. (jio (BasicArrayList.size ((jget ((jget set)).objects)))) - 1] $ \i -> javaIteration (pure ()) $ do
-                hoisted_N75536 <- (BasicArrayList.get ((jget ((jget set)).objects)) i)
-                obstacle <- jpure ((javaCast hoisted_N75536 :: GDGameLayer.GDGameLayer))
+                hoisted_N76857 <- (BasicArrayList.get ((jget ((jget set)).objects)) i)
+                obstacle <- jpure ((javaCast hoisted_N76857 :: GDGameLayer.GDGameLayer))
                 (GDGameLayer.isDestroyed obstacle) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
                     throwIO JavaContinue
                 obj <- jpure ((jget (obstacle).gdObject))
                 when ((((x >= (jint ((jio (GDObject.x obj)) - borderX))) && (x < (jint ((jint ((jio (GDObject.x obj)) + (jget (obj).width))) + borderX)))) && (y >= (jint ((jio (GDObject.y obj)) - borderY)))) && (y < (jint ((jint ((jio (GDObject.y obj)) + (jget (obj).height))) + borderY)))) $ do
-                    readIORef ((jget set)).cost >>= \javaGuardValue_ -> when (javaGuardValue_ < 0.0) $ do
+                    readIORef ((jget set)).cost >>= \javaGuardValue_ -> when (javaGuardValue_ < ((0 :: Double))) $ do
                         javaReturn ((Prelude.fromIntegral ((Prelude.negate 1) :: Int)) :: Double)
                     jset rate ((jmax (jget rate) (jget ((jget set)).cost)))
         jpure ((jget rate))
@@ -543,29 +554,29 @@ plan_impl this route layer !width !height !diagonal !border !offsetX !offsetY = 
         jset (route).pending (False)
         obj <- jpure ((jget (layer).gdObject))
         readIORef (this).provider >>= \javaGuardValue_ -> when (javaGuardValue_ /= GDPathMotion.gRID) $ do
-            hoisted_N76413 <- (GDObject.x obj)
-            hoisted_N76429 <- (GDObject.y obj)
-            Control.Monad.void (GDPathMotion.findRoute this (hoisted_N76413) (hoisted_N76429) (jget (route).targetX) (jget (route).targetY) (jget (route).points))
+            hoisted_N77850 <- (GDObject.x obj)
+            hoisted_N77869 <- (GDObject.y obj)
+            Control.Monad.void (GDPathMotion.findRoute this (hoisted_N77850) (hoisted_N77869) (jget (route).targetX) (jget (route).targetY) (jget (route).points))
             javaReturn (())
-        hoisted_N76537 <- (GDGameLayer.hasPathOrigin layer)
-        halfWidth <- jpure ((if (hoisted_N76537 || (Prelude.not (Prelude.null (jget (this).navigationCells)))) then 0 else (jidiv (jget (obj).width) 2)))
-        hoisted_N76649 <- (GDGameLayer.hasPathOrigin layer)
-        halfHeight <- jpure ((if (hoisted_N76649 || (Prelude.not (Prelude.null (jget (this).navigationCells)))) then 0 else (jidiv (jget (obj).height) 2)))
+        hoisted_N77992 <- (GDGameLayer.hasPathOrigin layer)
+        halfWidth <- jpure ((if (hoisted_N77992 || (Prelude.not (Prelude.null (jget (this).navigationCells)))) then 0 else (jidiv (jget (obj).width) 2)))
+        hoisted_N78123 <- (GDGameLayer.hasPathOrigin layer)
+        halfHeight <- jpure ((if (hoisted_N78123 || (Prelude.not (Prelude.null (jget (this).navigationCells)))) then 0 else (jidiv (jget (obj).height) 2)))
         borderX <- jpure ((jint (halfWidth + border)))
         borderY <- jpure ((jint (halfHeight + border)))
-        hoisted_N76877 <- (GDObject.x obj)
-        sx <- (Math.floorDiv (jint ((jint (hoisted_N76877 + halfWidth)) - offsetX)) width)
-        hoisted_N76976 <- (GDObject.y obj)
-        sy <- (Math.floorDiv (jint ((jint (hoisted_N76976 + halfHeight)) - offsetY)) height)
-        tx <- (Math.floorDiv (jint ((jint ((jget (route).targetX) + halfWidth)) - offsetX)) width)
-        ty <- (Math.floorDiv (jint ((jint ((jget (route).targetY) + halfHeight)) - offsetY)) height)
-        when ((((sx /= tx) || (sy /= ty))) && ((jio (GDPathMotion.cost this (jint ((jint (offsetX + (jint (tx * width)))) + (jidiv width 2))) (jint ((jint (offsetY + (jint (ty * height)))) + (jidiv height 2))) borderX borderY)) < 0.0)) $ do
+        hoisted_N78377 <- (GDObject.x obj)
+        sx <- jpure ((jfloorDiv (jint ((jint (hoisted_N78377 + halfWidth)) - offsetX)) width))
+        hoisted_N78485 <- (GDObject.y obj)
+        sy <- jpure ((jfloorDiv (jint ((jint (hoisted_N78485 + halfHeight)) - offsetY)) height))
+        tx <- jpure ((jfloorDiv (jint ((jint ((jget (route).targetX) + halfWidth)) - offsetX)) width))
+        ty <- jpure ((jfloorDiv (jint ((jint ((jget (route).targetY) + halfHeight)) - offsetY)) height))
+        when ((((sx /= tx) || (sy /= ty))) && ((jio (GDPathMotion.cost this (jint ((jint (offsetX + (jint (tx * width)))) + (jidiv width 2))) (jint ((jint (offsetY + (jint (ty * height)))) + (jidiv height 2))) borderX borderY)) < ((0 :: Double)))) $ do
             javaReturn (())
         left <- jpure ((jint ((jmin (sx) (tx)) - 32)))
         top <- jpure ((jint ((jmin (sy) (ty)) - 32)))
         cols <- jpure ((jint ((Prelude.abs (jint (tx - sx))) + 65)))
         rows <- jpure ((jint ((Prelude.abs (jint (ty - sy))) + 65)))
-        when (((cols < 1) || (rows < 1)) || (((Prelude.fromIntegral cols) * (Prelude.fromIntegral rows)) > 1000000)) $ do
+        when (((cols < 1) || (rows < 1)) || (((Prelude.fromIntegral cols) * ((Prelude.fromIntegral rows))) > ((1000000 :: Int64)))) $ do
             javaReturn (())
         size <- jpure ((jint (cols * rows)))
         start <- jpure ((jint ((jint ((jint (((jint (sy - top))) * cols)) + sx)) - left)))
@@ -575,11 +586,11 @@ plan_impl this route layer !width !height !diagonal !border !offsetX !offsetY = 
         parent <- jpure ((jnewArray (size) 0 :: JavaArray (Int)))
         visited <- jpure ((jnewArray (size) False :: JavaArray (Bool)))
         queue <- (PriorityQueue.new_)
-        hoisted_N78403 <- (GDPathMotionNode.new_2 start 0)
-        Control.Monad.void (PriorityQueue.add queue (hoisted_N78403))
+        hoisted_N80068 <- (GDPathMotionNode.new_2 start (0 :: Double))
+        Control.Monad.void (PriorityQueue.add queue (hoisted_N80068))
         Control.Exception.handle (\JavaBreak -> pure ()) $ fix $ \loop -> pure () >>= \() -> (PriorityQueue.isEmpty queue) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ javaIteration (loop) $ do
-            hoisted_N78466 <- (PriorityQueue.remove queue)
-            id <- jpure ((jget (hoisted_N78466).id))
+            hoisted_N80145 <- (PriorityQueue.remove_1 queue)
+            id <- jpure ((jget (((javaCast hoisted_N80145 :: GDPathMotionNode.GDPathMotionNode))).id))
             when (jindex visited (id)) $ do
                 throwIO JavaContinue
             jsetIndex visited (id) (True)
@@ -597,18 +608,16 @@ plan_impl this route layer !width !height !diagonal !border !offsetX !offsetY = 
                     px <- jpure ((jint ((jint (offsetX + (jint (((jint ((jint (x + dx)) + left))) * width)))) + (jidiv width 2))))
                     py <- jpure ((jint ((jint (offsetY + (jint (((jint ((jint (y + dy)) + top))) * height)))) + (jidiv height 2))))
                     cost <- (GDPathMotion.cellCost this costs next px py borderX borderY)
-                    when ((cost < 0.0) || ((((jint (dx * dy)) /= 0) && ((((jio (GDPathMotion.cellCost this costs (jint (next - dx)) (jint (px - (jint (dx * width)))) py borderX borderY)) < 0.0) || ((jio (GDPathMotion.cellCost this costs (jint (next - (jint (dy * cols)))) px (jint (py - (jint (dy * height)))) borderX borderY)) < 0.0)))))) $ do
+                    when ((cost < ((0 :: Double))) || ((((jint (dx * dy)) /= 0) && ((((jio (GDPathMotion.cellCost this costs (jint (next - dx)) (jint (px - (jint (dx * width)))) py borderX borderY)) < ((0 :: Double))) || ((jio (GDPathMotion.cellCost this costs (jint (next - (jint (dy * cols)))) px (jint (py - (jint (dy * height)))) borderX borderY)) < ((0 :: Double)))))))) $ do
                         throwIO JavaContinue
-                    hoisted_N79703 <- jpure ((jindex distances (id)))
-                    hoisted_N79727 <- (Math.hypot (jint (dx * width)) (jint (dy * height)))
-                    d <- jpure ((hoisted_N79703 + (hoisted_N79727 * cost)))
-                    when (((jindex distances (next)) /= 0.0) && ((jindex distances (next)) <= d)) $ do
+                    hoisted_N81569 <- jpure ((jindex distances (id)))
+                    d <- jpure ((hoisted_N81569 + ((jhypot (Prelude.fromIntegral (jint (dx * width))) (Prelude.fromIntegral (jint (dy * height)))) * cost)))
+                    when (((jindex distances (next)) /= ((0 :: Double))) && ((jindex distances (next)) <= d)) $ do
                         throwIO JavaContinue
                     jsetIndex distances (next) (d)
                     jsetIndex parent (next) (id)
-                    hoisted_N80018 <- (Math.hypot (jint (((jint ((jint ((jint (tx - x)) - dx)) - left))) * width)) (jint (((jint ((jint ((jint (ty - y)) - dy)) - top))) * height)))
-                    hoisted_N79985 <- (GDPathMotionNode.new_2 next (d + hoisted_N80018))
-                    Control.Monad.void (PriorityQueue.add queue (hoisted_N79985))
+                    hoisted_N81910 <- (GDPathMotionNode.new_2 next (d + (jhypot (Prelude.fromIntegral (jint (((jint ((jint ((jint (tx - x)) - dx)) - left))) * width))) (Prelude.fromIntegral (jint (((jint ((jint ((jint (ty - y)) - dy)) - top))) * height))))))
+                    Control.Monad.void (PriorityQueue.add queue (hoisted_N81910))
         when (Prelude.not (jindex visited (end))) $ do
             javaReturn (())
         Control.Monad.void (ArrayList.add ((jget (route).points)) (jarrayFromList [(jget (route).targetX), (jget (route).targetY)] :: JavaArray Int))
@@ -632,25 +641,21 @@ findRoute_impl this !x !y !tx !ty points = do
     javaCatchReturn $ do
         when ((Prelude.not (jio (GDPathMotion.traversable this x y))) || (Prelude.not (jio (GDPathMotion.traversable this tx ty)))) $ do
             javaReturn (())
-        hoisted_N81250 <- jpure ((jget (this).originX))
-        hoisted_N81262 <- jpure ((jget (this).cellWidth))
-        hoisted_N81221 <- (Math.floorDiv (jint (x - hoisted_N81250)) hoisted_N81262)
-        hoisted_N81313 <- jpure ((jget (this).originY))
-        hoisted_N81325 <- jpure ((jget (this).cellHeight))
-        hoisted_N81284 <- (Math.floorDiv (jint (y - hoisted_N81313)) hoisted_N81325)
-        hoisted_N81376 <- jpure ((jget (this).originX))
-        hoisted_N81388 <- jpure ((jget (this).cellWidth))
-        hoisted_N81347 <- (Math.floorDiv (jint (tx - hoisted_N81376)) hoisted_N81388)
-        hoisted_N81410 <- (Math.floorDiv (jint (ty - (jget (this).originY))) (jget (this).cellHeight))
-        path <- (Navigation.findPath ((jget (this).provider)) (hoisted_N81221 + 0.5) (hoisted_N81284 + 0.5) (hoisted_N81347 + 0.5) (hoisted_N81410 + 0.5))
+        hoisted_N83338 <- jpure ((jget (this).originX))
+        hoisted_N83354 <- jpure ((jget (this).cellWidth))
+        hoisted_N83421 <- jpure ((jget (this).originY))
+        hoisted_N83437 <- jpure ((jget (this).cellHeight))
+        hoisted_N83504 <- jpure ((jget (this).originX))
+        hoisted_N83520 <- jpure ((jget (this).cellWidth))
+        path <- (Navigation.findPath ((jget (this).provider)) (((Prelude.fromIntegral (jfloorDiv (jint (x - hoisted_N83338)) hoisted_N83354))) + 0.5) (((Prelude.fromIntegral (jfloorDiv (jint (y - hoisted_N83421)) hoisted_N83437))) + 0.5) (((Prelude.fromIntegral (jfloorDiv (jint (tx - hoisted_N83504)) hoisted_N83520))) + 0.5) (((Prelude.fromIntegral (jfloorDiv (jint (ty - (jget (this).originY))) (jget (this).cellHeight)))) + 0.5))
         when ((jlength path) == 0) $ do
             javaReturn (())
         forM_ [3, 3 + (3) .. (jint ((jlength path) - 3)) - 1] $ \i -> javaIteration (pure ()) $ do
-            hoisted_N81571 <- jpure ((jget (this).originX))
-            hoisted_N81603 <- jpure ((jindex path (i)))
-            hoisted_N81623 <- jpure ((jget (this).cellWidth))
-            hoisted_N81642 <- jpure ((jget (this).originY))
-            Control.Monad.void (ArrayList.add points (jarrayFromList [(hoisted_N81571 + (jroundf (hoisted_N81603 * (Prelude.fromIntegral hoisted_N81623)))), (hoisted_N81642 + (jroundf ((jindex path ((jint (i + 1)))) * (Prelude.fromIntegral (jget (this).cellHeight)))))] :: JavaArray Int))
+            hoisted_N83745 <- jpure ((jget (this).originX))
+            hoisted_N83783 <- jpure ((jindex path (i)))
+            hoisted_N83811 <- jpure ((jget (this).cellWidth))
+            hoisted_N83838 <- jpure ((jget (this).originY))
+            Control.Monad.void (ArrayList.add points (jarrayFromList [(jint (hoisted_N83745 + (jroundf (hoisted_N83783 * ((Prelude.fromIntegral hoisted_N83811)))))), (jint (hoisted_N83838 + (jroundf ((jindex path ((jint (i + 1)))) * ((Prelude.fromIntegral (jget (this).cellHeight)))))))] :: JavaArray Int))
         Control.Monad.void (ArrayList.add points (jarrayFromList [tx, ty] :: JavaArray Int))
     pure ()
 
@@ -665,30 +670,33 @@ step_super object_ a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 = (step_impl (java
 step_impl :: GDPathMotion -> GDGameLayer.GDGameLayer -> Int64 -> Int -> Int -> Bool -> Double -> Double -> Bool -> Double -> Double -> Int -> Int -> Int -> IO (())
 step_impl this layer !milliseconds !cellWidth !cellHeight !diagonal !speed !acceleration !rotate !rotationSpeed !offset !border !offsetX !offsetY = do
     javaCatchReturn $ do
-        route <- (fmap (\value_ -> javaCast value_ :: Route.Route) (WeakHashMap.get ((jget (this).routes)) layer))
+        hoisted_N84289 <- (WeakHashMap.get ((jget (this).routes)) layer)
+        route <- jpure ((javaCast hoisted_N84289 :: Route.Route))
         (WeakHashMap.containsKey ((jget (this).grids)) layer) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
             Control.Monad.void (WeakHashMap.put ((jget (this).grids)) layer (jarrayFromList [(jmax (1) (cellWidth)), (jmax (1) (cellHeight)), (if diagonal then 1 else 0), border, offsetX, offsetY] :: JavaArray Int))
-        when ((route == javaNull) || (milliseconds <= 0)) $ do
+        when ((route == javaNull) || (milliseconds <= ((0 :: Int64)))) $ do
             javaReturn (())
         obj <- jpure ((jget (layer).gdObject))
         readIORef (route).pending >>= \javaGuardValue_ -> when javaGuardValue_ $ do
             Control.Monad.void (GDPathMotion.plan this route layer (jmax (1) (cellWidth)) (jmax (1) (cellHeight)) diagonal border offsetX offsetY)
-        seconds <- jpure (((Prelude.fromIntegral milliseconds) * 0.001))
-        limitSpeed <- (WeakHashMap.getOrDefault ((jget (this).speedLimits)) layer speed)
-        jset (route).speed ((if (acceleration > 0.0) then (jmin (limitSpeed) ((jget (route).speed) + (acceleration * seconds))) else limitSpeed))
+        seconds <- jpure ((((Prelude.fromIntegral milliseconds)) * 0.001))
+        hoisted_N84974 <- (WeakHashMap.getOrDefault ((jget (this).speedLimits)) layer (Prelude.realToFrac speed :: Double))
+        limitSpeed <- jpure (((javaCast hoisted_N84974 :: Double)))
+        jset (route).speed ((if (acceleration > ((0 :: Double))) then (jmin (limitSpeed) ((jget (route).speed) + (acceleration * seconds))) else limitSpeed))
         remaining <- newIORef =<< jpure (((jget (route).speed) * seconds) :: Double)
-        Control.Exception.handle (\JavaBreak -> pure ()) $ fix $ \loop -> pure () >>= \() -> when (((jget (route).next) < (jio (ArrayList.size ((jget (route).points))))) && ((jget remaining) > 0.0)) $ javaIteration (loop) $ do
-            point <- (fmap (\value_ -> javaCast value_ :: JavaArray (Int)) (ArrayList.get ((jget (route).points)) (jget (route).next)))
-            dx <- jpure (((Prelude.fromIntegral (jindex point (0))) - (jget (route).x)))
-            dy <- jpure (((Prelude.fromIntegral (jindex point (1))) - (jget (route).y)))
-            distance <- (Math.hypot dx dy)
-            when (distance > 0.0) $ do
-                jset (route).heading (((atan2 (dy) (dx)) * 180 / pi))
-            when (rotate && (distance > 0.0)) $ do
-                turn <- (Math.iEEEremainder (((jget (route).heading) + offset) - (jget (route).angle)) 360)
+        Control.Exception.handle (\JavaBreak -> pure ()) $ fix $ \loop -> pure () >>= \() -> when (((jget (route).next) < (jio (ArrayList.size ((jget (route).points))))) && ((jget remaining) > ((0 :: Double)))) $ javaIteration (loop) $ do
+            hoisted_N85283 <- (ArrayList.get ((jget (route).points)) (jget (route).next))
+            point <- jpure ((javaCast hoisted_N85283 :: JavaArray (Int)))
+            dx <- jpure ((((Prelude.fromIntegral (jindex point (0)))) - (jget (route).x)))
+            dy <- jpure ((((Prelude.fromIntegral (jindex point (1)))) - (jget (route).y)))
+            distance <- jpure ((jhypot dx dy))
+            when (distance > ((0 :: Double))) $ do
+                jset (route).heading (((Prelude.atan2 (dy) (dx)) * 180 / pi))
+            when (rotate && (distance > ((0 :: Double)))) $ do
+                turn <- jpure ((jieeeRemainder (((jget (route).heading) + offset) - (jget (route).angle)) (360 :: Double)))
                 limit <- jpure ((rotationSpeed * seconds))
                 jset (route).angle (((jget (route).angle) + (jmax (Prelude.negate limit) (jmin (turn) (limit)))))
-                Control.Monad.void (GDObject.setAngle_j2 obj (Prelude.fromInteger (jnumericInteger (jroundd (jget (route).angle)))) layer)
+                Control.Monad.void (GDObject.setAngle_j2 obj (Prelude.fromIntegral (Prelude.fromIntegral (jroundd (jget (route).angle)) :: Int16)) layer)
             if (distance <= (jget remaining)) then do
                 jset (route).x ((Prelude.fromIntegral (jindex point (0))))
                 jset (route).y ((Prelude.fromIntegral (jindex point (1))))
@@ -699,8 +707,8 @@ step_impl this layer !milliseconds !cellWidth !cellHeight !diagonal !speed !acce
                 jset (route).y (((jget (route).y) + ((dy * (jget remaining)) / distance)))
                 throwIO JavaBreak
         (ArrayList.isEmpty ((jget (route).points))) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
-            Control.Monad.void (GDObject.setX obj (Prelude.fromInteger (jnumericInteger (jroundd (jget (route).x)))))
-            Control.Monad.void (GDObject.setY obj (Prelude.fromInteger (jnumericInteger (jroundd (jget (route).y)))))
+            Control.Monad.void (GDObject.setX obj (jint (Prelude.fromIntegral (jroundd (jget (route).x)))))
+            Control.Monad.void (GDObject.setY obj (jint (Prelude.fromIntegral (jroundd (jget (route).y)))))
             Control.Monad.void (GDGameLayer.updatePosition layer)
         readIORef (route).next >>= \javaGuardValue_ -> when (javaGuardValue_ >= (jio (ArrayList.size ((jget (route).points))))) $ do
             Control.Monad.void (WeakHashMap.remove ((jget (this).routes)) layer)
@@ -710,7 +718,7 @@ step_impl this layer !milliseconds !cellWidth !cellHeight !diagonal !speed !acce
 -- Java nested class NavigationFactory: move it to its own module NavigationFactory
 -- Java nested class GridNavigation: move it to its own module GridNavigation
 -- Java nested class GridNavigationFactory: move it to its own module GridNavigationFactory
--- Java nested class Obstacle: move it to its own module Obstacle
+-- Java nested class GDPathMotionObstacle: move it to its own module GDPathMotionObstacle
 -- Java nested class GDPathMotionNode: move it to its own module GDPathMotionNode
 -- Java nested class Route: move it to its own module Route
 

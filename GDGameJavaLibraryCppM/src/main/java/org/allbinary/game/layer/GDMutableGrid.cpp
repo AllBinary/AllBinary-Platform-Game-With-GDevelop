@@ -75,7 +75,7 @@ GDMutableGrid::GDMutableGrid(JavaBlank javaBlank) {
         }
 
         auto GDMutableGrid::EMPTY_owner() -> JavaVar<GDMutableGrid*>& { static JavaOnce<JavaVar<GDMutableGrid*>> value; return value.get([](JavaVar<GDMutableGrid*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDMutableGrid>().get())); }); }
-/*final*/JavaFin<GDMutableGrid*> GDMutableGrid::EMPTY = std::move(GDMutableGrid::EMPTY_owner());
+decltype(GDMutableGrid::EMPTY) GDMutableGrid::EMPTY = std::move(GDMutableGrid::EMPTY_owner());
 
 GDMutableGrid::GDMutableGrid() : GDMutableGrid(javaBlankValue) {
             (JavaTemps(), this->javaConstruct());

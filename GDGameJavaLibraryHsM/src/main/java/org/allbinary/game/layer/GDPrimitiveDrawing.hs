@@ -253,8 +253,8 @@ paintStrokes_impl this graphics list !start !x !y = do
         right <- newIORef =<< jpure (((-2147483648) :: Int) :: Int)
         bottom <- newIORef =<< jpure (((-2147483648) :: Int) :: Int)
         Control.Exception.handle (\JavaBreak -> pure ()) $ fix $ \loop -> pure () >>= \() -> when (((jget end) < (jio (BasicArrayList.size list))) && (javaInstanceOf (jio (BasicArrayList.get list (jget end))) "Stroke")) $ javaIteration (loop) $ do
-            hoisted_N75944 <- (BasicArrayList.get list (jget end))
-            stroke <- jpure ((javaCast hoisted_N75944 :: Stroke.Stroke))
+            hoisted_N77179 <- (BasicArrayList.get list (jget end))
+            stroke <- jpure ((javaCast hoisted_N77179 :: Stroke.Stroke))
             when (((((jget (stroke).rectangle) || ((jget (stroke).outlineAlpha) < 255)) || ((((jget (stroke).opacity) == 255) && (jget (this).clearBetweenFrames)))) || ((jget (stroke).thickness) > 0)) || ((jget (stroke).fill) < 0)) $ do
                 throwIO JavaBreak
             radius <- jpure ((if (jget (stroke).circle) then (jget (stroke).size) else (jidiv ((jint ((jget (stroke).size) + 1))) 2)))
@@ -267,16 +267,16 @@ paintStrokes_impl this graphics list !start !x !y = do
             jset end (jint ((jget end) + 1))
         readIORef end >>= \javaGuardValue_ -> when (javaGuardValue_ <= (jint (start + 1))) $ do
             javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral (start) :: Int32) :: Int) :: Int)
-        hoisted_N77090 <- (Graphics.getClipX graphics)
-        jset left ((jmax (jget left) (hoisted_N77090)))
-        hoisted_N77150 <- (Graphics.getClipY graphics)
-        jset top ((jmax (jget top) (hoisted_N77150)))
-        hoisted_N77214 <- (Graphics.getClipX graphics)
-        hoisted_N77230 <- (Graphics.getClipWidth graphics)
-        jset right ((jmin (jget right) (hoisted_N77214 + hoisted_N77230)))
-        hoisted_N77295 <- (Graphics.getClipY graphics)
-        hoisted_N77311 <- (Graphics.getClipHeight graphics)
-        jset bottom ((jmin (jget bottom) (hoisted_N77295 + hoisted_N77311)))
+        hoisted_N78478 <- (Graphics.getClipX graphics)
+        jset left ((jmax (jget left) (hoisted_N78478)))
+        hoisted_N78545 <- (Graphics.getClipY graphics)
+        jset top ((jmax (jget top) (hoisted_N78545)))
+        hoisted_N78617 <- (Graphics.getClipX graphics)
+        hoisted_N78636 <- (Graphics.getClipWidth graphics)
+        jset right ((jmin (jget right) (jint (hoisted_N78617 + hoisted_N78636))))
+        hoisted_N78709 <- (Graphics.getClipY graphics)
+        hoisted_N78728 <- (Graphics.getClipHeight graphics)
+        jset bottom ((jmin (jget bottom) (jint (hoisted_N78709 + hoisted_N78728))))
         width <- jpure ((jint ((jget right) - (jget left))))
         height <- jpure ((jint ((jget bottom) - (jget top))))
         when ((width <= 0) || (height <= 0)) $ do
@@ -285,8 +285,8 @@ paintStrokes_impl this graphics list !start !x !y = do
             jset (this).composite ((jnewArray ((jint (width * height))) 0 :: JavaArray (Int)))
         Control.Monad.void (Arrays.fill (jget (this).composite) 0 (jint (width * height)) 0)
         forM_ [start .. (jget end) - 1] $ \i -> javaIteration (pure ()) $ do
-            hoisted_N77700 <- (BasicArrayList.get list i)
-            stroke <- jpure ((javaCast hoisted_N77700 :: Stroke.Stroke))
+            hoisted_N79167 <- (BasicArrayList.get list i)
+            stroke <- jpure ((javaCast hoisted_N79167 :: Stroke.Stroke))
             Control.Monad.void (Stroke.raster stroke (jget (this).composite) (jget left) (jget top) width height x y)
         Control.Monad.void (Graphics.drawRGB graphics (jget (this).composite) 0 width (jget left) (jget top) width height True)
         jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jget end)) :: Int32) :: Int))
@@ -303,10 +303,10 @@ drawBand_impl this x upper lower = do
     javaCatchReturn $ do
         when ((((jlength x) < 2) || ((jlength x) /= (jlength upper))) || ((jlength x) /= (jlength lower))) $ do
             javaReturn (())
-        hoisted_N81399 <- jpure ((jget (this).animationListArray))
-        hoisted_N81380 <- (CircularIndexUtil.getIndex ((jget (this).circularIndexUtil)))
-        hoisted_N81413 <- (Band.new_4 x upper lower this)
-        Control.Monad.void (BasicArrayList.add ((jindex hoisted_N81399 (hoisted_N81380))) (hoisted_N81413))
+        hoisted_N83354 <- jpure ((jget (this).animationListArray))
+        hoisted_N83329 <- (CircularIndexUtil.getIndex ((jget (this).circularIndexUtil)))
+        hoisted_N83373 <- (Band.new_4 x upper lower this)
+        Control.Monad.void (BasicArrayList.add ((jindex hoisted_N83354 (hoisted_N83329))) (hoisted_N83373))
     pure ()
 
 
@@ -318,9 +318,9 @@ clearShapes_super object_ = (clearShapes_impl (javaCast object_ :: GDPrimitiveDr
 
 clearShapes_impl :: GDPrimitiveDrawing -> IO (())
 clearShapes_impl this = do
-        hoisted_N81593 <- jpure ((jget (this).animationListArray))
-        hoisted_N81574 <- (CircularIndexUtil.getIndex ((jget (this).circularIndexUtil)))
-        Control.Monad.void (BasicArrayList.clear ((jindex hoisted_N81593 (hoisted_N81574))))
+        hoisted_N83570 <- jpure ((jget (this).animationListArray))
+        hoisted_N83545 <- (CircularIndexUtil.getIndex ((jget (this).circularIndexUtil)))
+        Control.Monad.void (BasicArrayList.clear ((jindex hoisted_N83570 (hoisted_N83545))))
         jset (this).strokeIndex ((jget (this).nextStroke))
         pure ()
 
@@ -334,8 +334,8 @@ rectangle_super object_ a1 a2 a3 a4 = (rectangle_impl (javaCast object_ :: GDPri
 rectangle_impl :: GDPrimitiveDrawing -> Int -> Int -> Int -> Int -> IO (())
 rectangle_impl this !x !y !x2 !y2 = do
         Control.Monad.void (GDPrimitiveDrawing.draw this False x y x2 y2 1)
-        hoisted_N81735 <- (ArrayList.get ((jget (this).strokes)) (jint ((jget (this).strokeIndex) - 2)))
-        jset (hoisted_N81735).rectangle (True)
+        hoisted_N83741 <- (ArrayList.get ((jget (this).strokes)) (jint ((jget (this).strokeIndex) - 2)))
+        jset (((javaCast hoisted_N83741 :: Stroke.Stroke))).rectangle (True)
         pure ()
 
 
@@ -363,9 +363,10 @@ draw_super object_ a1 a2 a3 a4 a5 a6 = (draw_impl (javaCast object_ :: GDPrimiti
 draw_impl :: GDPrimitiveDrawing -> Bool -> Int -> Int -> Int -> Int -> Int -> IO (())
 draw_impl this !circle !x !y !endX !endY !size = do
         fix $ \loop -> pure () >>= \() -> (ArrayList.size ((jget (this).strokes))) >>= \javaGuardValue_ -> when (javaGuardValue_ <= (jget (this).strokeIndex)) $ javaIteration (loop) $ do
-            hoisted_N82073 <- (Stroke.new_)
-            Control.Monad.void (ArrayList.add ((jget (this).strokes)) (hoisted_N82073))
-        stroke <- (fmap (\value_ -> javaCast value_ :: Stroke.Stroke) (ArrayList.get ((jget (this).strokes)) (jget (this).strokeIndex)))
+            hoisted_N84122 <- (Stroke.new_)
+            Control.Monad.void (ArrayList.add ((jget (this).strokes)) (hoisted_N84122))
+        hoisted_N84211 <- (ArrayList.get ((jget (this).strokes)) (jget (this).strokeIndex))
+        stroke <- jpure ((javaCast hoisted_N84211 :: Stroke.Stroke))
         jset (this).strokeIndex ((jint ((jget (this).strokeIndex) + 2)))
         jset (stroke).circle (circle)
         jset (stroke).rectangle (False)
@@ -379,9 +380,9 @@ draw_impl this !circle !x !y !endX !endY !size = do
         jset (stroke).opacity ((jget (this).fillOpacity))
         jset (stroke).outline ((jget (this).outline))
         jset (stroke).thickness ((jget (this).outlineSize))
-        hoisted_N82707 <- jpure ((jget (this).animationListArray))
-        hoisted_N82688 <- (CircularIndexUtil.getIndex ((jget (this).circularIndexUtil)))
-        Control.Monad.void (BasicArrayList.add ((jindex hoisted_N82707 (hoisted_N82688))) stroke)
+        hoisted_N84890 <- jpure ((jget (this).animationListArray))
+        hoisted_N84865 <- (CircularIndexUtil.getIndex ((jget (this).circularIndexUtil)))
+        Control.Monad.void (BasicArrayList.add ((jindex hoisted_N84890 (hoisted_N84865))) stroke)
         pure ()
 
 
@@ -395,19 +396,19 @@ nextFrame_impl :: GDPrimitiveDrawing -> IO (())
 nextFrame_impl this = do
     javaCatchReturn $ do
         readIORef (this).clearBetweenFrames >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
-            hoisted_N82944 <- jpure ((jget (this).animationListArray))
-            hoisted_N82925 <- (CircularIndexUtil.getIndex ((jget (this).circularIndexUtil)))
-            jset (this).animationList ((jindex hoisted_N82944 (hoisted_N82925)))
+            hoisted_N85153 <- jpure ((jget (this).animationListArray))
+            hoisted_N85128 <- (CircularIndexUtil.getIndex ((jget (this).circularIndexUtil)))
+            jset (this).animationList ((jindex hoisted_N85153 (hoisted_N85128)))
             javaReturn (())
         jset (this).nextStroke (((jget (this).nextStroke) `Data.Bits.xor` 1))
         jset (this).strokeIndex ((jget (this).nextStroke))
-        hoisted_N83059 <- jpure ((jget (this).animationListArray))
-        hoisted_N83040 <- (CircularIndexUtil.getIndex ((jget (this).circularIndexUtil)))
-        jset (this).animationList ((jindex hoisted_N83059 (hoisted_N83040)))
+        hoisted_N85303 <- jpure ((jget (this).animationListArray))
+        hoisted_N85278 <- (CircularIndexUtil.getIndex ((jget (this).circularIndexUtil)))
+        jset (this).animationList ((jindex hoisted_N85303 (hoisted_N85278)))
         Control.Monad.void (CircularIndexUtil.next ((jget (this).circularIndexUtil)))
-        hoisted_N83128 <- jpure ((jget (this).animationListArray))
-        hoisted_N83109 <- (CircularIndexUtil.getIndex ((jget (this).circularIndexUtil)))
-        Control.Monad.void (BasicArrayList.clear ((jindex hoisted_N83128 (hoisted_N83109))))
+        hoisted_N85392 <- jpure ((jget (this).animationListArray))
+        hoisted_N85367 <- (CircularIndexUtil.getIndex ((jget (this).circularIndexUtil)))
+        Control.Monad.void (BasicArrayList.clear ((jindex hoisted_N85392 (hoisted_N85367))))
         Control.Monad.void (BasicArrayList.addAllList ((jget (this).colorAnimationCacheList)) (jget (this).colorAnimationInUseList))
         Control.Monad.void (BasicArrayList.clear ((jget (this).colorAnimationInUseList)))
         Control.Monad.void (BasicArrayList.addAllList ((jget (this).aRetangleFilledAnimationCacheList)) (jget (this).aRetangleFilledAnimationInUseList))
@@ -426,18 +427,18 @@ addFillColor_impl this basicColor = do
         (BasicArrayList.size ((jget (this).colorAnimationCacheList))) >>= \javaGuardValue_ -> if (javaGuardValue_ == 0) then do
             colorAnimation <- (Animation.new_)
             Control.Monad.void (Animation.setBasicColorP colorAnimation basicColor)
-            hoisted_N83672 <- jpure ((jget (this).animationListArray))
-            hoisted_N83653 <- (CircularIndexUtil.getIndex ((jget (this).circularIndexUtil)))
-            Control.Monad.void (BasicArrayList.add ((jindex hoisted_N83672 (hoisted_N83653))) colorAnimation)
+            hoisted_N86046 <- jpure ((jget (this).animationListArray))
+            hoisted_N86021 <- (CircularIndexUtil.getIndex ((jget (this).circularIndexUtil)))
+            Control.Monad.void (BasicArrayList.add ((jindex hoisted_N86046 (hoisted_N86021))) colorAnimation)
             Control.Monad.void (BasicArrayList.add ((jget (this).colorAnimationInUseList)) colorAnimation)
         else do
-            hoisted_N83383 <- (BasicArrayList.size ((jget (this).colorAnimationCacheList)))
-            hoisted_N83359 <- (BasicArrayList.removeAt ((jget (this).colorAnimationCacheList)) (jint (hoisted_N83383 - 1)))
-            colorAnimation <- jpure ((javaCast hoisted_N83359 :: Animation.Animation))
+            hoisted_N85704 <- (BasicArrayList.size ((jget (this).colorAnimationCacheList)))
+            hoisted_N85672 <- (BasicArrayList.removeAt ((jget (this).colorAnimationCacheList)) (jint (hoisted_N85704 - 1)))
+            colorAnimation <- jpure ((javaCast hoisted_N85672 :: Animation.Animation))
             Control.Monad.void (Animation.setBasicColorP colorAnimation basicColor)
-            hoisted_N83497 <- jpure ((jget (this).animationListArray))
-            hoisted_N83478 <- (CircularIndexUtil.getIndex ((jget (this).circularIndexUtil)))
-            Control.Monad.void (BasicArrayList.add ((jindex hoisted_N83497 (hoisted_N83478))) colorAnimation)
+            hoisted_N85839 <- jpure ((jget (this).animationListArray))
+            hoisted_N85814 <- (CircularIndexUtil.getIndex ((jget (this).circularIndexUtil)))
+            Control.Monad.void (BasicArrayList.add ((jindex hoisted_N85839 (hoisted_N85814))) colorAnimation)
             Control.Monad.void (BasicArrayList.add ((jget (this).colorAnimationInUseList)) colorAnimation)
         pure ()
 
@@ -456,21 +457,21 @@ addFillRectangle_impl this !x !y !x2 !y2 = do
             jset (rectangleFilledAnimation).y (y)
             Control.Monad.void (ARectangleFilledAnimation.setWidth rectangleFilledAnimation (jint (x2 - x)))
             Control.Monad.void (ARectangleFilledAnimation.setHeight rectangleFilledAnimation (jint (y2 - y)))
-            hoisted_N84402 <- jpure ((jget (this).animationListArray))
-            hoisted_N84383 <- (CircularIndexUtil.getIndex ((jget (this).circularIndexUtil)))
-            Control.Monad.void (BasicArrayList.add ((jindex hoisted_N84402 (hoisted_N84383))) rectangleFilledAnimation)
+            hoisted_N86899 <- jpure ((jget (this).animationListArray))
+            hoisted_N86874 <- (CircularIndexUtil.getIndex ((jget (this).circularIndexUtil)))
+            Control.Monad.void (BasicArrayList.add ((jindex hoisted_N86899 (hoisted_N86874))) rectangleFilledAnimation)
             Control.Monad.void (BasicArrayList.add ((jget (this).aRetangleFilledAnimationInUseList)) rectangleFilledAnimation)
         else do
-            hoisted_N83867 <- (BasicArrayList.size ((jget (this).aRetangleFilledAnimationCacheList)))
-            hoisted_N83843 <- (BasicArrayList.removeAt ((jget (this).aRetangleFilledAnimationCacheList)) (jint (hoisted_N83867 - 1)))
-            rectangleFilledAnimation <- jpure ((javaCast hoisted_N83843 :: ARectangleFilledAnimation.ARectangleFilledAnimation))
+            hoisted_N86275 <- (BasicArrayList.size ((jget (this).aRetangleFilledAnimationCacheList)))
+            hoisted_N86243 <- (BasicArrayList.removeAt ((jget (this).aRetangleFilledAnimationCacheList)) (jint (hoisted_N86275 - 1)))
+            rectangleFilledAnimation <- jpure ((javaCast hoisted_N86243 :: ARectangleFilledAnimation.ARectangleFilledAnimation))
             jset (rectangleFilledAnimation).x (x)
             jset (rectangleFilledAnimation).y (y)
             Control.Monad.void (ARectangleFilledAnimation.setWidth rectangleFilledAnimation (jint (x2 - x)))
             Control.Monad.void (ARectangleFilledAnimation.setHeight rectangleFilledAnimation (jint (y2 - y)))
-            hoisted_N84104 <- jpure ((jget (this).animationListArray))
-            hoisted_N84085 <- (CircularIndexUtil.getIndex ((jget (this).circularIndexUtil)))
-            Control.Monad.void (BasicArrayList.add ((jindex hoisted_N84104 (hoisted_N84085))) rectangleFilledAnimation)
+            hoisted_N86551 <- jpure ((jget (this).animationListArray))
+            hoisted_N86526 <- (CircularIndexUtil.getIndex ((jget (this).circularIndexUtil)))
+            Control.Monad.void (BasicArrayList.add ((jindex hoisted_N86551 (hoisted_N86526))) rectangleFilledAnimation)
             Control.Monad.void (BasicArrayList.add ((jget (this).aRetangleFilledAnimationInUseList)) rectangleFilledAnimation)
         pure ()
 
@@ -492,8 +493,8 @@ paintXY_impl this graphics !x !y = do
                 when (end > (jget index)) $ do
                     jset index ((jint (end - 1)))
                     throwIO JavaContinue
-            hoisted_N84890 <- (BasicArrayList.get animationList (jget index))
-            Control.Monad.void (Animation.paintXY (((javaCast hoisted_N84890 :: Animation.Animation))) graphics x y)
+            hoisted_N87439 <- (BasicArrayList.get animationList (jget index))
+            Control.Monad.void (Animation.paintXY (((javaCast hoisted_N87439 :: Animation.Animation))) graphics x y)
         pure ()
 
 
@@ -509,8 +510,8 @@ paintThreedXYZ_impl this graphics !x !y !z = do
         size <- (BasicArrayList.size animationList)
         animation <- newIORef =<< jpure (javaNull)
         forM_ [0 .. size - 1] $ \index -> javaIteration (pure ()) $ do
-            hoisted_N85277 <- (BasicArrayList.get animationList index)
-            jset animation ((javaCast hoisted_N85277 :: Animation.Animation))
+            hoisted_N87855 <- (BasicArrayList.get animationList index)
+            jset animation ((javaCast hoisted_N87855 :: Animation.Animation))
             Control.Monad.void (Animation.paintThreedXYZ ((jget animation)) graphics x y z)
         pure ()
 

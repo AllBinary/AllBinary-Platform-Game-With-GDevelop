@@ -75,7 +75,7 @@ OffsetBehavior::OffsetBehavior(JavaBlank javaBlank) : BaseOffsetBehavior(javaBla
     auto OffsetBehavior::getInstance() -> OffsetBehavior* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 
 auto OffsetBehavior::instance_owner() -> JavaVar<OffsetBehavior*>& { static JavaOnce<JavaVar<OffsetBehavior*>> value; return value.get([](JavaVar<OffsetBehavior*>& made) { made = (JavaTemps(), javaFresh(JavaNew<OffsetBehavior>().get())); }); }
-/*final*/JavaFin<OffsetBehavior*> OffsetBehavior::instance = std::move(OffsetBehavior::instance_owner());
+/*final*/JavaFin<OffsetBehavior*> OffsetBehavior::instance = nullptr;
 
     auto OffsetBehavior::PointX(int32_t value) -> int32_t{
 

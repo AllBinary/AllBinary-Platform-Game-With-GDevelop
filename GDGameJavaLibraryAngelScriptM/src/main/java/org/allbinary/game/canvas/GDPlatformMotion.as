@@ -512,7 +512,7 @@ class GDPlatformMotion : JObjectBase
             this.control(layer, "Jump");
         }
         body.touchJumpHeld = pressed;
-        body.jumpHeld |= pressed;
+        body.jumpHeld = (pressed) || body.jumpHeld;
     }
     
 
@@ -665,7 +665,7 @@ class GDPlatformMotion : JObjectBase
                 }
                 bool field = platform.field !is GDMarchingField::EMPTY;
                 bool grid = platform.grid !is GDMutableGrid::EMPTY;
-                int[]@ rectangles = (field ? platform.field.hitboxes() : (grid ? platform.grid.bounds_GDPlatformMotion : fixed));
+                int[]@ rectangles = (field ? platform.field.hitboxes() : (grid ? platform.grid.bounds : fixed));
                 bool whole = int(rectangles.length()) == 0;
                 if ((field || grid) && whole) {
                     continue;

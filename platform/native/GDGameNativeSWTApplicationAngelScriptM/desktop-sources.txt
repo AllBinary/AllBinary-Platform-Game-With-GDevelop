@@ -274,4 +274,12 @@ xml working_thirdpartyjavaparserxml/graphics/map/TileMapGeneratorJavaLibraryM/sr
 AllBinary-Platform-Integrationangelscript/data/json/j2me-jsonAngelScript/src
 AllBinary-Platform-Integrationangelscript/embedded/j2me/microemulator/custom/MicroEmulatorCustomGameJavaLibraryAngelScriptM/src/main/java
 AllBinary-Platform-Integrationangelscript/communication/XmlRpc/XmlRpcJavaLibraryAngelScriptM/src/main/java/org/apache/xmlrpc/Base64.as
+# org.jbox2d.common.Timer and its users get the class alias (java.util.Timer has the name)
+xml working_thirdpartyjavaparserxml/physics/jbox2d/jbox2d-library/src/main/java/org/jbox2d/common/Timer.xml
+xml working_thirdpartyjavaparserxml/physics/jbox2d/jbox2d-library/src/main/java/org/jbox2d/dynamics/Island.xml
+xml working_thirdpartyjavaparserxml/physics/jbox2d/jbox2d-library/src/main/java/org/jbox2d/dynamics/World.xml
 working_thirdpartyangelscript/physics/jbox2d/jbox2d-libraryAngelScript/src/main/java
+# java.awt.font text classes (LineBreakMeasurer, TextLayout) for a class that no class of the game names
+unused org/allbinary/game/init/GDSwtRichText.as
+unused org/allbinary/game/init/GDSwtScreenshot.as
+unused org/allbinary/game/canvas/GDNativePreview.as

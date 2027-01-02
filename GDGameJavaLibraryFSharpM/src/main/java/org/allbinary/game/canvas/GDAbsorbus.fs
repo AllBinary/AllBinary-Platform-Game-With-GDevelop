@@ -34,7 +34,7 @@ type GDAbsorbus =
                 if jflow = 200001 then jflow <- 0
             if jflow = 100001 then jflow <- 0
             if jflow = 0 then
-                jret <- candidates.get((if newest then candidates.size() - 1 else 0))
+                jret <- (box (candidates.get((if newest then candidates.size() - 1 else 0))) :?> GDGameLayer)
                 jflow <- 1
         jret
     
@@ -77,7 +77,7 @@ type GDAbsorbus =
                         jflow <- 1
                     if jflow = 0 then
                         if place then
-                            let mutable scale : float32 = float32 (first.gdObject.width_jfield) / GDAbsorbus.REFERENCE_DIAMETER
+                            let mutable scale : float32 = (float32 (first.gdObject.width)) / GDAbsorbus.REFERENCE_DIAMETER
                             second.gdObject.scaleX <- scale
                             second.gdObject.scaleY <- scale
                             second.setScalable()
@@ -97,13 +97,13 @@ type GDAbsorbus =
                                 let mutable otherX : float = physics.velocity(second, true)
                                 let mutable otherY : float = physics.velocity(second, false)
                                 if JString.equals(action, "Absorbus::AreGoingNearer") then
-                                    jret <- ((dx * (vx - otherX)) + (dy * (vy - otherY))) > float (0.0)
+                                    jret <- ((dx * (vx - otherX)) + (dy * (vy - otherY))) > (0.0)
                                     jflow <- 1
                                 if jflow = 0 then
-                                    let mutable diameter : float = first.gdObject.width_jfield
-                                    let mutable other : float = second.gdObject.width_jfield
-                                    let mutable reduced : float = JMath.max(0, (float (2 * JMath.hypot(dx, dy)) - diameter))
-                                    if (reduced >= other) || (diameter <= float (0.0)) then
+                                    let mutable diameter : float = float (first.gdObject.width)
+                                    let mutable other : float = float (second.gdObject.width)
+                                    let mutable reduced : float = JMath.max(0.0, (((2.0) * JMath.hypot(dx, dy)) - diameter))
+                                    if (reduced >= other) || (diameter <= (0.0)) then
                                         jret <- false
                                         jflow <- 1
                                     if jflow = 0 then
@@ -126,8 +126,8 @@ type GDAbsorbus =
         let mutable anyType : GDObject = layer.gdObject
         let mutable x : int = anyType.CenterX()
         let mutable y : int = anyType.CenterY()
-        anyType.scaleX <- anyType.scaleX * (float32 (size) / float32 (float32 (JMath.max(1, anyType.width_jfield))))
-        anyType.scaleY <- anyType.scaleY * (float32 (size) / float32 (float32 (JMath.max(1, anyType.height_jfield))))
+        anyType.scaleX <- anyType.scaleX * (float32 (size) / (float32 (JMath.max(1, anyType.width))))
+        anyType.scaleY <- anyType.scaleY * (float32 (size) / (float32 (JMath.max(1, anyType.height))))
         anyType.updateSize(size, size)
         layer.updateSize()
         layer.setScalable()

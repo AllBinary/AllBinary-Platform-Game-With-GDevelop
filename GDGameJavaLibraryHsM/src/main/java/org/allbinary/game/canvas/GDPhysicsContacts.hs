@@ -21,6 +21,7 @@ import Numeric (showHex)
 import System.IO
 import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
+import qualified Contact -- same package or java.lang
 import qualified IdentityHashMap -- java.util.IdentityHashMap
 import qualified Body -- org.jbox2d.dynamics.Body
 import qualified ContactEdge -- org.jbox2d.dynamics.contacts.ContactEdge
@@ -99,7 +100,7 @@ begin_impl this body = do
         Control.Monad.void (IdentityHashMap.clear ((jget (this).previous)))
         edge <- newIORef =<< (Body.getContactList body)
         fix $ \loop -> pure () >>= \() -> when ((jget edge) /= javaNull) $ javaIteration (do { jset edge ((jget ((jget edge)).next)); loop }) $ do
-            (isTouching ((jget ((jget edge)).contact))) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
+            (Contact.isTouching ((jget ((jget edge)).contact))) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
                 Control.Monad.void (IdentityHashMap.put ((jget (this).previous)) (jget ((jget edge)).other) (True))
         Control.Monad.void (IdentityHashMap.clear ((jget (this).current)))
         pure ()
@@ -115,7 +116,7 @@ sample_impl :: GDPhysicsContacts -> Body.Body -> IO (())
 sample_impl this body = do
         edge <- newIORef =<< (Body.getContactList body)
         fix $ \loop -> pure () >>= \() -> when ((jget edge) /= javaNull) $ javaIteration (do { jset edge ((jget ((jget edge)).next)); loop }) $ do
-            (isTouching ((jget ((jget edge)).contact))) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
+            (Contact.isTouching ((jget ((jget edge)).contact))) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
                 Control.Monad.void (IdentityHashMap.put ((jget (this).current)) (jget ((jget edge)).other) (True))
         pure ()
 

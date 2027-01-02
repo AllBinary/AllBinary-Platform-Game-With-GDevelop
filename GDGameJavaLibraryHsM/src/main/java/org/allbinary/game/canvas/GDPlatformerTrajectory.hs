@@ -75,23 +75,23 @@ init_ this = do
 jumpY :: Double -> Double -> Double -> Double -> Double -> IO (Double)
 jumpY !time !sustain !speed !gravity !maxFall = do
     javaCatchReturn $ do
-        when (gravity <= 0.0) $ do
+        when (gravity <= ((0 :: Double))) $ do
             javaReturn (((Prelude.negate speed) * time) :: Double)
         fallTime <- jpure ((jmin (time) (maxFall / gravity)))
-        falling <- jpure (((((gravity * fallTime) * fallTime) / 2.0) + (maxFall * ((time - fallTime)))))
+        falling <- jpure (((((gravity * fallTime) * fallTime) / ((2 :: Double))) + (maxFall * ((time - fallTime)))))
         held <- jpure ((jmin (time) (sustain)))
         decay <- jpure ((jmin (time - held) (speed / gravity)))
-        jpure (((falling - (speed * ((held + decay)))) + (((gravity * decay) * decay) / 2.0)))
+        jpure (((falling - (speed * ((held + decay)))) + (((gravity * decay) * decay) / ((2 :: Double)))))
 
 
 peakTime :: Double -> Double -> Double -> Double -> IO (Double)
 peakTime !sustain !speed !gravity !maxFall = do
     javaCatchReturn $ do
-        when (gravity <= 0.0) $ do
-            javaReturn (0.0 :: Double)
+        when (gravity <= ((0 :: Double))) $ do
+            javaReturn ((0 :: Double) :: Double)
         when (speed <= (jmin (maxFall) (gravity * sustain))) $ do
             javaReturn ((speed / gravity) :: Double)
-        peak <- jpure ((((sustain + (speed / gravity))) / 2.0))
+        peak <- jpure ((((sustain + (speed / gravity))) / ((2 :: Double))))
         when (peak <= (maxFall / gravity)) $ do
             javaReturn (peak :: Double)
         jpure ((sustain + (((speed - maxFall)) / gravity)))
@@ -100,41 +100,41 @@ peakTime !sustain !speed !gravity !maxFall = do
 speedForHeight :: Double -> Double -> Double -> Double -> IO (Double)
 speedForHeight !height !sustain !gravity !maxFall = do
     javaCatchReturn $ do
-        when (gravity <= 0.0) $ do
-            javaReturn (0.0 :: Double)
-        energy <- jpure (((2.0 * (Prelude.abs height)) * gravity))
+        when (gravity <= ((0 :: Double))) $ do
+            javaReturn ((0 :: Double) :: Double)
+        energy <- jpure (((((2 :: Double)) * (Prelude.abs height)) * gravity))
         heldSpeed <- jpure ((Prelude.sqrt energy))
         change <- jpure ((gravity * sustain))
         when (heldSpeed <= (jmin (change) (maxFall))) $ do
             javaReturn (heldSpeed :: Double)
-        common <- jpure ((Prelude.sqrt (2.0 * (((change * change) + energy)))))
-        when (common <= (2.0 * maxFall)) $ do
+        common <- jpure ((Prelude.sqrt (((2 :: Double)) * (((change * change) + energy)))))
+        when (common <= (((2 :: Double)) * maxFall)) $ do
             javaReturn ((common - change) :: Double)
-        jpure (((maxFall - change) + (Prelude.sqrt (jmax (0) (((change * change) + energy) - (maxFall * maxFall))))))
+        jpure (((maxFall - change) + (Prelude.sqrt (jmax (0 :: Double) (((change * change) + energy) - (maxFall * maxFall))))))
 
 
 crossingTime :: Double -> Bool -> Double -> Double -> Double -> Double -> IO (Double)
 crossingTime !y !descending !sustain !speed !gravity !maxFall = do
     javaCatchReturn $ do
-        when ((gravity <= 0.0) || (maxFall <= 0.0)) $ do
-            javaReturn (0.0 :: Double)
+        when ((gravity <= ((0 :: Double))) || (maxFall <= ((0 :: Double)))) $ do
+            javaReturn ((0 :: Double) :: Double)
         peak <- (GDPlatformerTrajectory.peakTime (sustain) (speed) (gravity) (maxFall))
         when (y <= (jio (GDPlatformerTrajectory.jumpY (peak) (sustain) (speed) (gravity) (maxFall)))) $ do
             javaReturn (peak :: Double)
-        when ((Prelude.not descending) && (y >= 0.0)) $ do
-            javaReturn (0.0 :: Double)
-        left <- newIORef =<< jpure ((if descending then peak else 0) :: Double)
+        when ((Prelude.not descending) && (y >= ((0 :: Double)))) $ do
+            javaReturn ((0 :: Double) :: Double)
+        left <- newIORef =<< jpure ((if descending then peak else (0 :: Double)) :: Double)
         right <- newIORef =<< jpure ((if descending then (jmax (sustain + (speed / gravity)) (maxFall / gravity)) else peak) :: Double)
         when descending $ do
             terminalY <- (GDPlatformerTrajectory.jumpY (jget right) (sustain) (speed) (gravity) (maxFall))
             when (y >= terminalY) $ do
                 javaReturn (((jget right) + (((y - terminalY)) / maxFall)) :: Double)
         forM_ [0 .. 48 - 1] $ \i -> javaIteration (pure ()) $ do
-            middle <- jpure (((((jget left) + (jget right))) / 2.0))
+            middle <- jpure (((((jget left) + (jget right))) / ((2 :: Double))))
             if ((((jio (GDPlatformerTrajectory.jumpY (middle) (sustain) (speed) (gravity) (maxFall))) < y)) == descending) then do
                 jset left (middle)
             else do
                 jset right (middle)
-        jpure (((((jget left) + (jget right))) / 2.0))
+        jpure (((((jget left) + (jget right))) / ((2 :: Double))))
 
 

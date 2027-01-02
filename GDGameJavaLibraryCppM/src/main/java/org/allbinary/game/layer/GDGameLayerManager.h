@@ -87,12 +87,12 @@ public: void javaConstruct(BasicColor* backgroundBasicColor, BasicColor* foregro
             
     public: virtual void remove(AllBinaryLayer* layerInterface);
 
-    public: JavaArray<BasicGeographicMap*> getGeographicMapInterface();
+    public: virtual JavaArray<BasicGeographicMap*> getGeographicMapInterface();
 
     public: virtual void setGeographicMapInterface(JavaArray<BasicGeographicMap*> geographicMapInterfaceArray);
     public: //array parameters by reference: temporaries
 
-    public: JavaArray<GeographicMapCellType*> geographicMapCellTypeArray();
+    public: virtual JavaArray<GeographicMapCellType*> geographicMapCellTypeArray();
 
     private: void javaFields();
 

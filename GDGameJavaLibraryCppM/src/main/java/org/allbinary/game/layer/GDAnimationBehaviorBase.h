@@ -90,7 +90,7 @@ class GDAnimationBehaviorBase
         
     /*protected*/ public: /*final*/JavaFin<LogUtil*> logUtil = {};
 
-    public: JavaArray<IndexedAnimation*> init(GDObject* gdObject, JavaArray<AnimationInterfaceFactoryInterface*> animationInterfaceFactoryInterfaceArray);
+    public: virtual JavaArray<IndexedAnimation*> init(GDObject* gdObject, JavaArray<AnimationInterfaceFactoryInterface*> animationInterfaceFactoryInterfaceArray);
     public: //array parameters by reference: temporaries
 
     public: virtual void setAnimationArray(JavaArray<IndexedAnimation*> rotationAnimationInterfaceArray);

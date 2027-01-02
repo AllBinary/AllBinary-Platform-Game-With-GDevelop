@@ -162,7 +162,7 @@ type GDWorldImage =
     
     member this.panel(graphics: Graphics, x: int, y: int, w: int, h: int, borders: int[], tiled: bool) : unit =
         let mutable jflow = 0
-        if ((w <= 0) || (h <= 0)) || ((int64 (w) * int64 (int64 (h))) > 4194304L) then
+        if ((w <= 0) || (h <= 0)) || ((int64 (w) * (int64 (h))) > 4194304L) then
             jflow <- 1
         if jflow = 0 then
             if (((this.panelWidth <> w) || (this.panelHeight <> h)) || (not (JR.same(this.panelBorders, borders)))) || (this.tiledPanel <> tiled) then
@@ -230,7 +230,7 @@ type GDWorldImage =
         if opacity <= 0 then
             jflow <- 1
         if jflow = 0 then
-            let mutable repeat : bool = ((((((not (this.suppliedFrame)) && (opacity >= 255)) && (this.width > 0)) && (this.height > 0)) && (this.width <= 128)) && (this.height <= 128)) && ((int64 (w) * int64 (int64 (h))) > (256L * int64 (256L)))
+            let mutable repeat : bool = ((((((not (this.suppliedFrame)) && (opacity >= 255)) && (this.width > 0)) && (this.height > 0)) && (this.width <= 128)) && (this.height <= 128)) && ((int64 (w) * (int64 (h))) > (256L * (256L)))
             let mutable tile : Image = (if this.suppliedFrame then this.source else (if repeat then this.repeatedTile() else this.tileImage(opacity)))
             let mutable tileWidth : int = tile.getWidth()
             let mutable tileHeight : int = tile.getHeight()
@@ -290,7 +290,7 @@ type GDWorldImage =
                 graphics.drawRGB(this.original, 0, w, x, y, w, h, true)
                 jflow <- 1
             if jflow = 0 then
-                if (not (this.suppliedFrame)) && (((((tint = 0xffffffff) && (heading = 0)) && (w = this.width)) && (h = this.height)) || ((int64 (w) * int64 (int64 (h))) > int64 (1048576L))) then
+                if (not (this.suppliedFrame)) && (((((tint = 0xffffffff) && (heading = 0)) && (w = this.width)) && (h = this.height)) || ((int64 (w) * (int64 (h))) > (1048576L))) then
                     let mutable left : int = JMath.max(x, graphics.getClipX())
                     let mutable top : int = JMath.max(y, graphics.getClipY())
                     let mutable right : int = JMath.min((x + this.width), (graphics.getClipX() + graphics.getClipWidth()))
@@ -299,7 +299,7 @@ type GDWorldImage =
                         graphics.drawRegion(this.source, (left - x), (top - y), (right - left), (bottom - top), 0, left, top, (Graphics.LEFT ||| Graphics.TOP))
                     jflow <- 1
                 if jflow = 0 then
-                    let mutable columns : int = (if heading = 0 then w else JR.d2i(float (JMath.ceil(float (JMath.hypot(float (w), float (h)))))))
+                    let mutable columns : int = (if heading = 0 then w else JR.d2i(float (JMath.ceil(JMath.hypot(float (w), float (h))))))
                     let mutable rows : int = (if heading = 0 then h else columns)
                     let mutable drawX : int = x + ((w - columns) / 2)
                     let mutable drawY : int = y + ((h - rows) / 2)
@@ -316,12 +316,12 @@ type GDWorldImage =
                             let mutable sin : float = JMath.sin(JMath.toRadians(float (heading)))
                             let mutable row : int = 0
                             while row < rows do
-                                let mutable dy : float = (float (float (row)) + 0.5) - (float (float (rows)) * 0.5)
+                                let mutable dy : float = ((float (row)) + 0.5) - ((float (rows)) * 0.5)
                                 let mutable col : int = 0
                                 while col < columns do
-                                    let mutable dx : float = (float (float (col)) + 0.5) - (float (float (columns)) * 0.5)
-                                    let mutable sx : int = JR.d2i(float (JMath.floor(((float (float (this.width)) * 0.5) + ((((cos * dx) + (sin * dy)) * float (float (this.width))) / float (float (w)))))))
-                                    let mutable sy : int = JR.d2i(float (JMath.floor(((float (float (this.height)) * 0.5) + (((((-(sin)) * dx) + (cos * dy)) * float (float (this.height))) / float (float (h)))))))
+                                    let mutable dx : float = ((float (col)) + 0.5) - ((float (columns)) * 0.5)
+                                    let mutable sx : int = JR.d2i(float (JMath.floor((((float (this.width)) * 0.5) + ((((cos * dx) + (sin * dy)) * (float (this.width))) / (float (w)))))))
+                                    let mutable sy : int = JR.d2i(float (JMath.floor((((float (this.height)) * 0.5) + (((((-(sin)) * dx) + (cos * dy)) * (float (this.height))) / (float (h)))))))
                                     this.rotated.[(row * columns) + col] <- (if (((sx < 0) || (sy < 0)) || (sx >= this.width)) || (sy >= this.height) then 0 else GDWorldImage.tint(this.original.[(sy * this.width) + sx], tint))
                                     col <- col + 1
                                 row <- row + 1

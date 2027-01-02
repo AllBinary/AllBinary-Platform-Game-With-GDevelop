@@ -71,7 +71,7 @@ GDStructure::GDStructure(JavaBlank javaBlank) {
         }
 
         auto GDStructure::instance_owner() -> JavaVar<GDStructure*>& { static JavaOnce<JavaVar<GDStructure*>> value; return value.get([](JavaVar<GDStructure*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDStructure>().get())); }); }
-/*final*/JavaFin<GDStructure*> GDStructure::instance = std::move(GDStructure::instance_owner());
+/*final*/JavaFin<GDStructure*> GDStructure::instance = nullptr;
 
     auto GDStructure::getInstance() -> GDStructure* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 

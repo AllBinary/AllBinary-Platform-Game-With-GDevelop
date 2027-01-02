@@ -25,6 +25,7 @@ import qualified GDUpgradePickerCard -- same package or java.lang
 import qualified GDInstructionState -- same package or java.lang
 import qualified GDSettingsDialog -- same package or java.lang
 import qualified GDObject -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified ArrayList -- java.util.ArrayList
 import qualified Font -- javax.microedition.lcdui.Font
 import qualified Graphics -- javax.microedition.lcdui.Graphics
@@ -193,7 +194,7 @@ initFields_ this = do
     jset this.rerollFrame ((Prelude.fromIntegral ((Prelude.negate 1) :: Int)))
     jset this.pickedField ("")
     jset this.bounds ((jnewArray (0) 0 :: JavaArray (Int)))
-    jset this.previousScale (1.0)
+    jset this.previousScale ((1 :: Double))
     pure ()
 
 new_8 :: String -> String -> String -> Int -> Int -> Bool -> Bool -> Bool -> IO GDUpgradePicker
@@ -260,8 +261,8 @@ add_super object_ a1 a2 a3 a4 a5 a6 a7 = (add_impl (javaCast object_ :: GDUpgrad
 
 add_impl :: GDUpgradePicker -> String -> String -> String -> String -> String -> String -> String -> IO (())
 add_impl this !id !title !description !icon !rarity !badge !stat = do
-        hoisted_N68135 <- (GDUpgradePickerCard.new_7 id title description icon rarity badge stat)
-        Control.Monad.void (ArrayList.add ((jget (this).cards)) (hoisted_N68135))
+        hoisted_N68481 <- (GDUpgradePickerCard.new_7 id title description icon rarity badge stat)
+        Control.Monad.void (ArrayList.add ((jget (this).cards)) (hoisted_N68481))
         pure ()
 
 
@@ -317,8 +318,8 @@ picked_super object_ a1 a2 = (picked_impl (javaCast object_ :: GDUpgradePicker))
 
 picked_impl :: GDUpgradePicker -> Int64 -> String -> IO (Bool)
 picked_impl this !frame !id = do
-        hoisted_N68621 <- (GDUpgradePicker.wasPicked this (frame))
-        jpure ((hoisted_N68621 && ((jget (this).pickedField) == id)))
+        hoisted_N69005 <- (GDUpgradePicker.wasPicked this (frame))
+        jpure ((hoisted_N69005 && ((jget (this).pickedField) == id)))
 
 
 open :: (JavaObjectClass this_) => this_ -> GDInstructionState.GDInstructionState -> IO (())
@@ -331,7 +332,7 @@ open_impl :: GDUpgradePicker -> GDInstructionState.GDInstructionState -> IO (())
 open_impl this state = do
         when ((Prelude.not (jget (this).opened)) && (jget (this).pause)) $ do
             jset (this).previousScale ((jget (state).timeScale))
-            jset (state).timeScale (0.0)
+            jset (state).timeScale ((0 :: Double))
         jset (this).opened (True)
         assignedValue <- (GDInstructionState.frameIndex state)
         jset (this).lastFrame (assignedValue)
@@ -421,8 +422,8 @@ input_impl this state layer = do
             (GDInstructionState.justPressed state "Space") >>= \javaGuardValue_ -> when (javaGuardValue_ || (jio (GDInstructionState.justPressed state "Return"))) $ do
                 jset selection ((jget (this).focused))
         when (((jget selection) >= 0) && ((jget selection) < count)) $ do
-            hoisted_N71699 <- (ArrayList.get ((jget (this).cards)) (jget selection))
-            jset (this).pickedField (jforceString ((jget (hoisted_N71699).id)))
+            hoisted_N72617 <- (ArrayList.get ((jget (this).cards)) (jget selection))
+            jset (this).pickedField (jforceString ((jget (((javaCast hoisted_N72617 :: GDUpgradePickerCard.GDUpgradePickerCard))).id)))
             jset (this).pickedFrame (frame)
             Control.Monad.void (GDUpgradePicker.close this state)
     pure ()
@@ -438,13 +439,13 @@ description graphics !text !center !y !width = do
             fix $ \loop -> pure () >>= \() -> when (((jget end) > (jint ((jget start) + 1))) && ((jio (Font.stringWidth font (Prelude.take (((jget end)) - ((jget start))) (Prelude.drop ((jget start)) text)))) > width)) $ javaIteration (loop) $ do
                 jset end (jint ((jget end) - 1))
             readIORef end >>= \javaGuardValue_ -> when (javaGuardValue_ < (Prelude.length text)) $ do
-                space <- (String.lastIndexOf text ' ' (jget end))
+                space <- jpure ((jstringLastIndexOfFrom text ' ' (jget end)))
                 when (space > (jget start)) $ do
                     jset end (space)
-            hoisted_N72365 <- (Font.getHeight font)
-            Control.Monad.void (GDSettingsDialog.center graphics (Prelude.take (((jget end)) - ((jget start))) (Prelude.drop ((jget start)) text)) center (jint (y + ((jget row) * hoisted_N72365))))
+            hoisted_N73366 <- (Font.getHeight font)
+            Control.Monad.void (GDSettingsDialog.center graphics (Prelude.take (((jget end)) - ((jget start))) (Prelude.drop ((jget start)) text)) center (jint (y + (jint ((jget row) * hoisted_N73366)))))
             jset start ((jget end))
-            fix $ \loop -> pure () >>= \() -> when (((jget start) < (Prelude.length text)) && ((text Prelude.!! (jget start)) == ' ')) $ javaIteration (loop) $ do
+            fix $ \loop -> pure () >>= \() -> when (((jget start) < (Prelude.length text)) && (((Prelude.fromIntegral (Prelude.fromEnum (text Prelude.!! (jget start))))) == (Prelude.fromIntegral (Prelude.fromEnum (' ' :: Char))))) $ javaIteration (loop) $ do
                 jset start (jint ((jget start) + 1))
         pure ()
 
@@ -463,35 +464,36 @@ paint_impl this graphics !x !y !width !height = do
         Control.Monad.void (GDUpgradePicker.layout this width height)
         font <- (Graphics.getFont graphics)
         color <- (Graphics.getColor graphics)
-        flip Control.Exception.finally (do
+        (\cleanup_ action_ -> Control.Exception.finally action_ cleanup_) (do
             Control.Monad.void (Graphics.setFont graphics font)
-            Control.Monad.void (Graphics.setColor graphics color)
+            Control.Monad.void (Graphics.setColor_j1 graphics color)
             ) $ do
             readIORef (this).darken >>= \javaGuardValue_ -> when javaGuardValue_ $ do
                 Control.Monad.void (GDSettingsDialog.box graphics x y width height 0x141a30)
-            hoisted_N73135 <- (Font.getFont (Font.fACE_SYSTEM) (Font.sTYLE_BOLD) (jmax (12) (jidiv height 16)))
-            Control.Monad.void (Graphics.setFont graphics (hoisted_N73135))
+            hoisted_N74219 <- (Font.getFont (Font.fACE_SYSTEM) (Font.sTYLE_BOLD) (jmax (12) (jidiv height 16)))
+            Control.Monad.void (Graphics.setFont graphics (hoisted_N74219))
             Control.Monad.void (GDSettingsDialog.center graphics (jget (this).title) (jint (x + (jidiv width 2))) (jint (y + (jidiv height 15))))
             regular <- (Font.getFont (Font.fACE_SYSTEM) (Font.sTYLE_PLAIN) (jmax (10) (jidiv height 30)))
             Control.Monad.void (Graphics.setFont graphics regular)
             Control.Monad.void (GDSettingsDialog.center graphics (jget (this).subtitle) (jint (x + (jidiv width 2))) (jint (y + (jidiv height 7))))
             forM_ [0 .. (jio (ArrayList.size ((jget (this).cards)))) - 1] $ \i -> javaIteration (pure ()) $ do
-                card <- (fmap (\value_ -> javaCast value_ :: GDUpgradePickerCard.GDUpgradePickerCard) (ArrayList.get ((jget (this).cards)) i))
+                hoisted_N74757 <- (ArrayList.get ((jget (this).cards)) i)
+                card <- jpure ((javaCast hoisted_N74757 :: GDUpgradePickerCard.GDUpgradePickerCard))
                 offset <- jpure ((jint (2 + (jint (4 * i)))))
                 left <- jpure ((jint (x + (jindex ((jget (this).bounds)) (offset)))))
                 top <- jpure ((jint (y + (jindex ((jget (this).bounds)) ((jint (offset + 1)))))))
                 w <- jpure ((jindex ((jget (this).bounds)) ((jint (offset + 2)))))
                 h <- jpure ((jindex ((jget (this).bounds)) ((jint (offset + 3)))))
                 center <- jpure ((jint (left + (jidiv w 2))))
-                hoisted_N74117 <- jpure ((jget (this).focused))
-                Control.Monad.void (GDSettingsDialog.box graphics left top w h (if (i == hoisted_N74117) then 0xffffff else (jio (GDUpgradePickerCard.color card))))
+                hoisted_N75333 <- jpure ((jget (this).focused))
+                Control.Monad.void (GDSettingsDialog.box graphics left top w h (if (i == hoisted_N75333) then 0xffffff else (jio (GDUpgradePickerCard.color card))))
                 Control.Monad.void (GDSettingsDialog.box graphics (jint (left + 4)) (jint (top + 4)) (jint (w - 8)) (jint (h - 8)) (if (i == (jget (this).focused)) then 0x394575 else 0x283253))
-                hoisted_N74350 <- jpure ((jget (card).rarity))
-                hoisted_N74414 <- (GDUpgradePickerCard.color card)
-                Control.Monad.void (GDSettingsDialog.text graphics (jconcatStrings [(javaToString ((jint (i + 1)))), ("  "), (hoisted_N74350)]) (jint (left + 14)) (jint (top + (jidiv h 10))) (hoisted_N74414))
+                hoisted_N75608 <- jpure ((jget (card).rarity))
+                hoisted_N75684 <- (GDUpgradePickerCard.color card)
+                Control.Monad.void (GDSettingsDialog.text graphics (jconcatStrings [(javaToString ((jint (i + 1)))), ("  "), (hoisted_N75608)]) (jint (left + 14)) (jint (top + (jidiv h 10))) (hoisted_N75684))
                 Control.Monad.void (GDSettingsDialog.center graphics (jget (card).badge) center (jint (top + (jidiv h 4))))
-                hoisted_N74538 <- (Font.getFont (Font.fACE_SYSTEM) (Font.sTYLE_BOLD) (jmax (11) (jmin (jidiv w 10) (jidiv h 13))))
-                Control.Monad.void (Graphics.setFont graphics (hoisted_N74538))
+                hoisted_N75824 <- (Font.getFont (Font.fACE_SYSTEM) (Font.sTYLE_BOLD) (jmax (11) (jmin (jidiv w 10) (jidiv h 13))))
+                Control.Monad.void (Graphics.setFont graphics (hoisted_N75824))
                 Control.Monad.void (GDSettingsDialog.center graphics (jget (card).title) center (jint (top + (jidiv (jint (h * 2)) 5))))
                 Control.Monad.void (Graphics.setFont graphics regular)
                 Control.Monad.void (GDUpgradePicker.description graphics (jget (card).description) center (jint (top + (jidiv (jint (h * 11)) 20))) (jint (w - 26)))

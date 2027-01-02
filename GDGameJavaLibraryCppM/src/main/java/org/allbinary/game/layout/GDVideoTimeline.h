@@ -53,7 +53,7 @@ class GDVideoTimeline
              {
 
     private: static JavaVar<GDVideoTimeline*>& EMPTY_owner();
-    public: static /*final*/JavaFin<GDVideoTimeline*> EMPTY;
+    public: static JavaOwned<JavaVar<GDVideoTimeline*>, &EMPTY_owner> EMPTY;
 
     public: using JavaTwoStep = void;
     public: explicit GDVideoTimeline(JavaBlank javaBlank);

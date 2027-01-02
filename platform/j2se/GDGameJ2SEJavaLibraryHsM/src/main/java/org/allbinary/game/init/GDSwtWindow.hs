@@ -23,6 +23,7 @@ import System.IO
 import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
 import qualified Runnable -- same package or java.lang
+import qualified Widget -- same package or java.lang
 import qualified GDProjectEditor -- org.allbinary.game.canvas.GDProjectEditor
 import qualified GDWindow -- org.allbinary.game.layout.GDWindow
 import qualified SWT -- org.eclipse.swt.SWT
@@ -116,7 +117,7 @@ watch_impl this display = do
             javaReturn (())
         jset (this).isWatching (True)
         hoisted_N66140 <- jpure (SWT.close)
-        Control.Monad.void (EclipseDisplay.addFilter display (hoisted_N66140) (jio (Listener.new_ >>= anonymousGDSwtWindow1_ this)))
+        Control.Monad.void (EclipseDisplay.addFilter display (hoisted_N66140) (jio (jnewInterfaceObject Listener.registerInterface_ Listener.fromHeader_ >>= anonymousGDSwtWindow1_ this)))
     pure ()
 
 

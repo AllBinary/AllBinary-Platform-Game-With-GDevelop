@@ -73,7 +73,7 @@ GDWeaponHud::GDWeaponHud(JavaBlank javaBlank) {
         }
 
         auto GDWeaponHud::EMPTY_owner() -> JavaVar<GDWeaponHud*>& { static JavaOnce<JavaVar<GDWeaponHud*>> value; return value.get([](JavaVar<GDWeaponHud*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDWeaponHud>(javaOrdered(int32_t(0)), int32_t(0), false).get())); }); }
-/*final*/JavaFin<GDWeaponHud*> GDWeaponHud::EMPTY = std::move(GDWeaponHud::EMPTY_owner());
+decltype(GDWeaponHud::EMPTY) GDWeaponHud::EMPTY = std::move(GDWeaponHud::EMPTY_owner());
 
 GDWeaponHud::Slot::Slot() : Slot(javaBlankValue) {
             (JavaTemps(), this->javaConstruct());

@@ -831,11 +831,11 @@ linearVelocityAngle(This) ->
 'StopForce'(This) ->
         (fun(Target_N90099) -> (erlang:get({Target_N90099, '$class'})):setVelocityi(Target_N90099, 0, 0, 0) end)(erlang:get({This, velocityInterface})).
 
-'AddForce'(This, X, Y) when is_number(X), is_number(Y) ->
-        (erlang:get({This, '$class'})):'AddForce'(This, trunc(erlang:round(X)), trunc(erlang:round(Y)));
 'AddForce'(This, X, Y) when is_integer(X), is_integer(Y) ->
         (fun(Target_N90318) -> (erlang:get({Target_N90318, '$class'})):setint(Target_N90318, (((X * erlang:get({This, 'SCALE_FACTOR2'})) + 16#80000000) band 16#FFFFFFFF - 16#80000000)) end)((fun(Target_N90325) -> (erlang:get({Target_N90325, '$class'})):getVelocityXBasicDecimalP(Target_N90325) end)(erlang:get({This, velocityInterface}))),
         (fun(Target_N90376) -> (erlang:get({Target_N90376, '$class'})):setint(Target_N90376, (((Y * erlang:get({This, 'SCALE_FACTOR2'})) + 16#80000000) band 16#FFFFFFFF - 16#80000000)) end)((fun(Target_N90383) -> (erlang:get({Target_N90383, '$class'})):getVelocityYBasicDecimalP(Target_N90383) end)(erlang:get({This, velocityInterface})));
+'AddForce'(This, X, Y) when is_number(X), is_number(Y) ->
+        (erlang:get({This, '$class'})):'AddForce'(This, trunc(erlang:round(X)), trunc(erlang:round(Y)));
 'AddForce'(This, Argument1, Argument2) ->
     'MultiPlayerGameLayer':'AddForce'(This, Argument1, Argument2).
 

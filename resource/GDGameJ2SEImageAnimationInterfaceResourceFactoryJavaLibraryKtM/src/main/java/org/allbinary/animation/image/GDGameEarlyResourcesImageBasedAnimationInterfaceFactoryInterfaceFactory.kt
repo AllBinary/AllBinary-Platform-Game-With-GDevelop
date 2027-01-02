@@ -37,7 +37,12 @@ import org.allbinary.logic.StdUtil
 
 open public class GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory : BaseResourceAnimationInterfaceFactoryInterfaceFactory {
         
-public constructor (name: String)                        
+companion object {
+            
+    val DEFAULT_EARLY_IMAGE_ANIMATIONS: String = "Early Image Animations"
+
+        }
+            public constructor (name: String)                        
 
                             : super(name, StdUtil.getInstance()!!.createHashtable(), StdUtil.getInstance()!!.createHashtable(), StdUtil.getInstance()!!.createHashtable()){
 var name = name

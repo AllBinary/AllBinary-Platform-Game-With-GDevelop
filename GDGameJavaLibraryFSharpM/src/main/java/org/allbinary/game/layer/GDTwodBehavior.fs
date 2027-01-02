@@ -49,11 +49,11 @@ type GDTwodBehavior =
     abstract updateRotation : gameLayer: GDGameLayer * timeDelta: int64 -> unit
     default this.updateRotation(gameLayer: GDGameLayer, timeDelta: int64) : unit =
         let mutable gdObject : GDObject = gameLayer.gdObject
-        let mutable newPortion : float32 = ((gdObject.rotationP * float32 (float32 (timeDelta))) / 1000.0f)
+        let mutable newPortion : float32 = ((gdObject.rotationP * (float32 (timeDelta))) / 1000.0f)
         this.rotationRemainder <- this.rotationRemainder + newPortion
         let mutable angleAdjustment : int16 = int16 (JR.d2i(float (this.rotationRemainder)))
-        if int (int (angleAdjustment)) <> 0 then
-            let mutable adjustedAngle2 : int = int (gdObject.angleP) + int (angleAdjustment)
+        if (int (angleAdjustment)) <> 0 then
+            let mutable adjustedAngle2 : int = (int (gdObject.angleP)) + (int (angleAdjustment))
             while adjustedAngle2 > 359 do
                 adjustedAngle2 <- adjustedAngle2 - 360
             while adjustedAngle2 < 0 do

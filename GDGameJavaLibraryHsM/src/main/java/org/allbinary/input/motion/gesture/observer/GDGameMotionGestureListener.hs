@@ -34,6 +34,10 @@ import System.IO
 import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
 import qualified MotionGestureEvent -- same package or java.lang
+import qualified LayerManager -- same package or java.lang
+import qualified AllBinaryGameLayer -- same package or java.lang
+import qualified Layer -- same package or java.lang
+import qualified GameInput -- same package or java.lang
 import qualified ABToGBUtil -- org.allbinary.game.canvas.ABToGBUtil
 import qualified AllBinaryGameLayerManager -- org.allbinary.game.layer.AllBinaryGameLayerManager
 import qualified CollidableDestroyableDamageableLayer -- org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer

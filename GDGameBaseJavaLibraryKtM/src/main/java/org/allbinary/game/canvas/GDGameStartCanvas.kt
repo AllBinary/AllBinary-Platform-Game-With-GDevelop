@@ -29,6 +29,7 @@
 import org.allbinary.game.canvas.GDGameSoftwareInfo
 import org.allbinary.game.canvas.GDGameMenuPaintable
 import javax.microedition.lcdui.CommandListener
+import javax.microedition.lcdui.NullCommandListener
 import org.allbinary.game.init.GDGameStaticInitializerFactory
 import org.allbinary.game.layer.GDGameLayerManager
 import org.allbinary.logic.communication.log.PreLogUtil
@@ -113,7 +114,7 @@ var randomValue = randomValue
 var randomValue = randomValue
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return GDGameGameCanvas(this.abeClientInformation, this.createGameLayerManager(this.getNextRandom()))
+                        return GDGameGameCanvas(this.abeClientInformation, NullCommandListener.NULL_COMMAND_LISTENER, this.createGameLayerManager(this.getNextRandom()))
 }
 
 

@@ -64,7 +64,7 @@ class GDGameOverDialog
              {
 
     private: static JavaVar<GDGameOverDialog*>& EMPTY_owner();
-    public: static /*final*/JavaFin<GDGameOverDialog*> EMPTY;
+    public: static JavaOwned<JavaVar<GDGameOverDialog*>, &EMPTY_owner> EMPTY;
 
     public: using JavaTwoStep = void;
     public: explicit GDGameOverDialog(JavaBlank javaBlank);

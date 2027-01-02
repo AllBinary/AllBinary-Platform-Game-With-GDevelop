@@ -129,7 +129,7 @@ export class GDExtensionExpression extends GDNode {
         try {
             if (objects !=
                 null
-                && objects.length > 0 && ((value) => Array.isArray(value))(objects[0])) {
+                && objects.length > 0 && ((value) => globalThis.Array.isArray(value))(objects[0])) {
                 for (const entry of objects[0]) {
                     frame.defaultValue(entry[0], entry[1], entry[2]);
                 }
@@ -148,7 +148,7 @@ export class GDExtensionExpression extends GDNode {
     }
     //@Throws(Exception.constructor)
     applyTo(caller, layer, defaults) {
-        let args = new Array(this.names.length).fill(null);
+        let args = new globalThis.Array(this.names.length).fill(null);
         ;
         args[0] = defaults;
         args[1] = layer;
@@ -163,7 +163,7 @@ export class GDExtensionExpression extends GDNode {
                 args[i] = argument;
             }
         }
-        this.processExtensionParams(args, new Array(args.length).fill(0), new Array(args.length).fill(0), new Array(args.length).fill(0));
+        this.processExtensionParams(args, new globalThis.Array(args.length).fill(0), new globalThis.Array(args.length).fill(0), new globalThis.Array(args.length).fill(0));
     }
     //@Throws(Exception.constructor)
     processBehavior(scene, params, types, index, picks, factories) {
@@ -182,7 +182,7 @@ export class GDExtensionExpression extends GDNode {
             if (picks.length > 0 && !GDExtensionExpression.contains(picks, layer) && GDExtensionExpression.hasSelection(picks, layers)) {
                 continue;
             }
-            let args = new Array(this.names.length).fill(null);
+            let args = new globalThis.Array(this.names.length).fill(null);
             ;
             args[1] = layer;
             for (let p = 1; p < types.length && p < params.length; p = p + 1 | 0) {
@@ -203,7 +203,7 @@ export class GDExtensionExpression extends GDNode {
                     args[args.length - 1] = frame.number(params[valueIndex]);
                 }
             }
-            this.processExtensionParams(args, new Array(args.length).fill(0), new Array(args.length).fill(0), new Array(args.length).fill(0));
+            this.processExtensionParams(args, new globalThis.Array(args.length).fill(0), new globalThis.Array(args.length).fill(0), new globalThis.Array(args.length).fill(0));
         }
         //if statement needs to be on the same line and ternary does not work the same way.
         return true;
@@ -224,7 +224,7 @@ export class GDExtensionExpression extends GDNode {
                 defaults, layer, behavior
             ];
             ;
-            this.processExtensionParams(parameters, new Array(3).fill(0), new Array(3).fill(0), new Array(3).fill(0));
+            this.processExtensionParams(parameters, new globalThis.Array(3).fill(0), new globalThis.Array(3).fill(0), new globalThis.Array(3).fill(0));
             variables.set(layer.gdObject, initialized, true);
         }
     }
@@ -239,7 +239,7 @@ export class GDExtensionExpression extends GDNode {
                 defaults, layer, behavior
             ];
             ;
-            this.processExtensionParams(parameters, new Array(3).fill(0), new Array(3).fill(0), new Array(3).fill(0));
+            this.processExtensionParams(parameters, new globalThis.Array(3).fill(0), new globalThis.Array(3).fill(0), new globalThis.Array(3).fill(0));
         }
     }
     operatorGetter() {
@@ -346,7 +346,7 @@ GDExtensionExpression.Frame = class Frame extends GDInstructionOperands {
                 layers.add(group.get(i));
             }
         }
-        else if (((value) => Array.isArray(value))(value)) {
+        else if (((value) => globalThis.Array.isArray(value))(value)) {
             for (const layer of value) {
                 if (layer !=
                     null) {
@@ -416,7 +416,7 @@ GDExtensionExpression.Frame = class Frame extends GDInstructionOperands {
                 keys.add(String(key));
             }
         }
-        else if (Array.isArray(container)) {
+        else if (globalThis.Array.isArray(container)) {
             for (let i = 0; i < Array.getLength(container); i++) {
                 keys.add(i.toString());
             }
@@ -583,7 +583,7 @@ GDExtensionExpression.Frame = class Frame extends GDInstructionOperands {
         ;
         let start = (parameters.length > 0 && ((parameters[0].length === 0) || callerSlot) ? 1 : 0);
         ;
-        let args = new Array((parameters.length + 1 | 0)).fill(null);
+        let args = new globalThis.Array((parameters.length + 1 | 0)).fill(null);
         ;
         for (let i = start; i < parameters.length; i++) {
             let token = parameters[i];
@@ -627,7 +627,7 @@ GDExtensionExpression.Frame = class Frame extends GDInstructionOperands {
                 if (!("=" === operator)) {
                     let getter = this.game.extensionNode(getterName, this.registry);
                     ;
-                    getter.processExtensionParams(args, new Array(args.length).fill(0), new Array(args.length).fill(0), new Array(args.length).fill(0));
+                    getter.processExtensionParams(args, new globalThis.Array(args.length).fill(0), new globalThis.Array(args.length).fill(0), new globalThis.Array(args.length).fill(0));
                     let previous = jr$num(getter.getReturnValue());
                     ;
                     switch (operator) {
@@ -655,7 +655,7 @@ GDExtensionExpression.Frame = class Frame extends GDInstructionOperands {
                 args[target] = value;
             }
         }
-        function_.processExtensionParams(args, new Array(args.length).fill(0), new Array(args.length).fill(0), new Array(args.length).fill(0));
+        function_.processExtensionParams(args, new globalThis.Array(args.length).fill(0), new globalThis.Array(args.length).fill(0), new globalThis.Array(args.length).fill(0));
         //if statement needs to be on the same line and ternary does not work the same way.
         return function_.getReturnValue();
         ;
@@ -1093,7 +1093,7 @@ GDExtensionExpression.Frame = class Frame extends GDInstructionOperands {
         ;
         node.processExtensionParams([
             this, owner, behavior
-        ], new Array(3).fill(0), new Array(3).fill(0), new Array(3).fill(0));
+        ], new globalThis.Array(3).fill(0), new globalThis.Array(3).fill(0), new globalThis.Array(3).fill(0));
         //if statement needs to be on the same line and ternary does not work the same way.
         return node.getReturnValue();
         ;
@@ -1652,7 +1652,7 @@ GDExtensionExpression.Frame = class Frame extends GDInstructionOperands {
                     this, this.target(parameters[0]), parameters[1], (this.number(parameters[3]))
                 ];
                 ;
-                node.processExtensionParams(objects, new Array(4).fill(0), new Array(4).fill(0), new Array(4).fill(0));
+                node.processExtensionParams(objects, new globalThis.Array(4).fill(0), new globalThis.Array(4).fill(0), new globalThis.Array(4).fill(0));
                 //if statement needs to be on the same line and ternary does not work the same way.
                 return;
             }

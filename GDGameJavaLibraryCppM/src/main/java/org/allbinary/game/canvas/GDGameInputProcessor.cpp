@@ -135,9 +135,9 @@ GDGameInputProcessor::GDGameInputProcessor(JavaBlank javaBlank) {
         }
 
         auto GDGameInputProcessor::LETTER_SCENES_owner() -> JavaVar<WeakHashMap<GDSceneGlobals*, ConcurrentLinkedQueue<int32_t>*>*>& { static JavaOnce<JavaVar<WeakHashMap<GDSceneGlobals*, ConcurrentLinkedQueue<int32_t>*>*>> value; return value.get([](JavaVar<WeakHashMap<GDSceneGlobals*, ConcurrentLinkedQueue<int32_t>*>*>& made) { made = (JavaTemps(), javaFresh(JavaNew<WeakHashMap<GDSceneGlobals*, ConcurrentLinkedQueue<int32_t>*>>().get())); }); }
-/*final*/JavaFin<WeakHashMap<GDSceneGlobals*, ConcurrentLinkedQueue<int32_t>*>*> GDGameInputProcessor::LETTER_SCENES = std::move(GDGameInputProcessor::LETTER_SCENES_owner());
+/*final*/JavaFin<WeakHashMap<GDSceneGlobals*, ConcurrentLinkedQueue<int32_t>*>*> GDGameInputProcessor::LETTER_SCENES __attribute__((init_priority(1000))) = std::move(GDGameInputProcessor::LETTER_SCENES_owner());
 auto GDGameInputProcessor::NO_LETTERS_owner() -> JavaVar<ConcurrentLinkedQueue<int32_t>*>& { static JavaOnce<JavaVar<ConcurrentLinkedQueue<int32_t>*>> value; return value.get([](JavaVar<ConcurrentLinkedQueue<int32_t>*>& made) { made = (JavaTemps(), javaFresh(JavaNew<ConcurrentLinkedQueue<int32_t>>().get())); }); }
-/*final*/JavaFin<ConcurrentLinkedQueue<int32_t>*> GDGameInputProcessor::NO_LETTERS = std::move(GDGameInputProcessor::NO_LETTERS_owner());
+/*final*/JavaFin<ConcurrentLinkedQueue<int32_t>*> GDGameInputProcessor::NO_LETTERS __attribute__((init_priority(1000))) = std::move(GDGameInputProcessor::NO_LETTERS_owner());
 decltype(GDGameInputProcessor::activeLetters) GDGameInputProcessor::activeLetters = GDGameInputProcessor::NO_LETTERS;
 
     auto GDGameInputProcessor::enqueueBoundLetter(int32_t letter, bool down) -> bool{

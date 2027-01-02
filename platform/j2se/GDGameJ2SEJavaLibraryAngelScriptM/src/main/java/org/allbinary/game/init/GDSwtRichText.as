@@ -149,34 +149,41 @@ class GDSwtRichText_Span : JObjectBase
             string token = (equal < 0 ? tag : String::substring(tag, 0, equal));
             string value = String::substring(tag, equal + 1);
             try {
-                switch (token) {
-                case "b":
+                { string jswitch1 = token; int jcase1 = -1;
+                switch (int(jswitch1.length())) {
+                case 1: if (jswitch1 == "b") { jcase1 = 0; } else if (jswitch1 == "i") { jcase1 = 1; } break;
+                case 5: if (jswitch1 == "color") { jcase1 = 2; } break;
+                case 7: if (jswitch1 == "outline") { jcase1 = 3; } else if (jswitch1 == "spacing") { jcase1 = 7; } break;
+                case 6: if (jswitch1 == "shadow") { jcase1 = 4; } break;
+                case 4: if (jswitch1 == "font") { jcase1 = 5; } else if (jswitch1 == "size") { jcase1 = 6; } break; }
+                switch (jcase1) {
+                case 0:
                         this.style |= Font::BOLD;
                         break;
-                case "i":
+                case 1:
                         this.style |= Font::ITALIC;
                         break;
-                case "color":
+                case 2:
                         this.color = GDSwtRichText_Span::color(value);
                         break;
-                case "outline":
+                case 3:
                         this.outline = GDSwtRichText_Span::color(value);
                         break;
-                case "shadow":
+                case 4:
                         this.shadow = GDSwtRichText_Span::color(value);
                         break;
-                case "font":
+                case 5:
                         this.family = (String::equalsIgnoreCase("times", value) ? "Serif" : value);
                         break;
-                case "size":
+                case 6:
                         this.size = Math::min(512, Math::max(1, Integer::parseInt(value)));
                         break;
-                case "spacing":
+                case 7:
                         this.spacing = Float::parseFloat(value) / Math::max(1, this.size);
                         break;
                 default:
                         return false;
-                }
+                } }
                 return true;
             } catch {
                 Throwable@ jex0 = jcatch();
@@ -214,22 +221,28 @@ namespace GDSwtRichText_Span
 
         int color(string value)
         {
-            switch (String::toLowerCase(value, Locale::ROOT)) {
-            case "red":
+            { string jswitch0 = String::toLowerCase(value, Locale::ROOT); int jcase0 = -1;
+            switch (int(jswitch0.length())) {
+            case 3: if (jswitch0 == "red") { jcase0 = 0; } break;
+            case 4: if (jswitch0 == "blue") { jcase0 = 1; } break;
+            case 5: if (jswitch0 == "green") { jcase0 = 2; } else if (jswitch0 == "white") { jcase0 = 4; } else if (jswitch0 == "black") { jcase0 = 5; } break;
+            case 6: if (jswitch0 == "yellow") { jcase0 = 3; } break; }
+            switch (jcase0) {
+            case 0:
                     return int(0xff0000);
-            case "blue":
+            case 1:
                     return int(0x0000ff);
-            case "green":
+            case 2:
                     return int(0x008000);
-            case "yellow":
+            case 3:
                     return int(0xffff00);
-            case "white":
+            case 4:
                     return int(0xffffff);
-            case "black":
+            case 5:
                     return 0;
             default:
                     return GDRichText::rgb(value);
-            }
+            } }
             return 0;
         }
 }

@@ -97,7 +97,7 @@ new_9 layer name path variables target easing start duration destroy = do
 
 init_9 :: VariableTransition -> GDGameLayer.GDGameLayer -> String -> String -> GDInstructionVariables.GDInstructionVariables -> Double -> String -> Int64 -> Int64 -> Bool -> IO ()
 init_9 this layer name path variables target easing start duration destroy = do
-        Transition.init_8 this.base (layer) (name) (True) (jio (GDGameLayer.getXP layer)) (easing) (start) (duration) (destroy)
+        Transition.init_8 this.base (layer) (name) (True) (Prelude.fromIntegral (jio (GDGameLayer.getXP layer))) (easing) (start) (duration) (destroy)
         initFields_ this
         pure () -- super(...) is in the record above
         jset (this).variables (variables)
@@ -117,7 +117,9 @@ apply_super object_ a1 = (apply_impl (javaCast object_ :: VariableTransition)) a
 
 apply_impl :: VariableTransition -> Double -> IO (())
 apply_impl this !progress = do
-        Control.Monad.void (GDInstructionVariables.set ((jget (this).variables)) (jget (this).base.owner) (jget (this).path) (if (progress == 1.0) then (jget (this).target) else ((jget (this).initial) + ((((jget (this).target) - (jget (this).initial))) * progress))))
+        hoisted_N66483 <- jpure ((jget (this).base.owner))
+        hoisted_N66498 <- jpure ((jget (this).path))
+        Control.Monad.void (GDInstructionVariables.set ((jget (this).variables)) hoisted_N66483 hoisted_N66498 (Prelude.realToFrac (if (progress == 1.0) then (jget (this).target) else ((jget (this).initial) + ((((jget (this).target) - (jget (this).initial))) * progress))) :: Double))
         pure ()
 
 

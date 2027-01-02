@@ -23,6 +23,7 @@ import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
 import qualified GDGameLayer -- same package or java.lang
 import qualified GDObject -- same package or java.lang
+import qualified Layer -- same package or java.lang
 
 default (Int, Int64, Double)
 
@@ -156,10 +157,10 @@ init_8 this layer width height horizontal vertical clockwise corner easing = do
         jset (this).previousX (assignedValue)
         assignedValue <- (GDGameLayer.getYP layer)
         jset (this).previousY (assignedValue)
-        hoisted_N66044 <- jpure ((jget (this).previousX))
-        jset (this).left ((Prelude.fromIntegral (hoisted_N66044 - ((if (Data.List.isInfixOf "right" corner) then width else 0)))))
-        hoisted_N66123 <- jpure ((jget (this).previousY))
-        jset (this).top ((Prelude.fromIntegral (hoisted_N66123 - ((if (Data.List.isPrefixOf "Bottom" corner) then height else 0)))))
+        hoisted_N66086 <- jpure ((jget (this).previousX))
+        jset (this).left ((((Prelude.fromIntegral hoisted_N66086)) - ((if (Data.List.isInfixOf "right" corner) then width else (0 :: Double)))))
+        hoisted_N66196 <- jpure ((jget (this).previousY))
+        jset (this).top ((((Prelude.fromIntegral hoisted_N66196)) - ((if (Data.List.isPrefixOf "Bottom" corner) then height else (0 :: Double)))))
         jset (this).right (((jget (this).left) + width))
         jset (this).bottom (((jget (this).top) + height))
         jset (this).horizontal ((jmax (0.001) (horizontal)))
@@ -178,7 +179,7 @@ duration_super object_ = (duration_impl (javaCast object_ :: GDRectanglePath))
 
 duration_impl :: GDRectanglePath -> IO (Double)
 duration_impl this = do
-        jpure ((2.0 * (((jget (this).horizontal) + (jget (this).vertical)))))
+        jpure ((((2 :: Double)) * (((jget (this).horizontal) + (jget (this).vertical)))))
 
 
 nearestCorner :: (JavaObjectClass this_) => this_ -> Double -> Double -> IO (())
@@ -189,10 +190,10 @@ nearestCorner_super object_ a1 a2 = (nearestCorner_impl (javaCast object_ :: GDR
 
 nearestCorner_impl :: GDRectanglePath -> Double -> Double -> IO (())
 nearestCorner_impl this !x !y = do
-        hoisted_N66762 <- jpure ((jget (this).right))
-        rightSide <- jpure (((Prelude.abs (hoisted_N66762 - x)) < (Prelude.abs ((jget (this).left) - x))))
-        hoisted_N66883 <- jpure ((jget (this).bottom))
-        bottomSide <- jpure (((Prelude.abs (hoisted_N66883 - y)) < (Prelude.abs ((jget (this).top) - y))))
+        hoisted_N66935 <- jpure ((jget (this).right))
+        rightSide <- jpure (((Prelude.abs (hoisted_N66935 - x)) < (Prelude.abs ((jget (this).left) - x))))
+        hoisted_N67071 <- jpure ((jget (this).bottom))
+        bottomSide <- jpure (((Prelude.abs (hoisted_N67071 - y)) < (Prelude.abs ((jget (this).top) - y))))
         if bottomSide then do
             Control.Monad.void (GDRectanglePath.corner this (if rightSide then "Bottom-right corner" else "Bottom-left corner"))
         else do
@@ -210,20 +211,20 @@ corner_impl :: GDRectanglePath -> String -> IO (())
 corner_impl this !corner = do
         case corner of
             switchValue | switchValue == "Top-right corner" -> do
-                hoisted_N67180 <- jpure ((jget (this).horizontal))
-                hoisted_N67191 <- (GDRectanglePath.duration this)
-                jset (this).progress ((hoisted_N67180 / hoisted_N67191))
+                hoisted_N67409 <- jpure ((jget (this).horizontal))
+                hoisted_N67424 <- (GDRectanglePath.duration this)
+                jset (this).progress ((hoisted_N67409 / hoisted_N67424))
                 pure ()
             switchValue | switchValue == "Bottom-right corner" -> do
                 jset (this).progress (0.5)
                 pure ()
             switchValue | switchValue == "Bottom-left corner" -> do
-                hoisted_N67297 <- jpure ((jget (this).horizontal))
-                hoisted_N67308 <- (GDRectanglePath.duration this)
-                jset (this).progress ((0.5 + (hoisted_N67297 / hoisted_N67308)))
+                hoisted_N67551 <- jpure ((jget (this).horizontal))
+                hoisted_N67566 <- (GDRectanglePath.duration this)
+                jset (this).progress ((0.5 + (hoisted_N67551 / hoisted_N67566)))
                 pure ()
             _ -> do
-                jset (this).progress (0.0)
+                jset (this).progress ((0 :: Double))
         pure ()
 
 
@@ -236,14 +237,14 @@ edge_super object_ = (edge_impl (javaCast object_ :: GDRectanglePath))
 edge_impl :: GDRectanglePath -> IO (Int)
 edge_impl this = do
     javaCatchReturn $ do
-        hoisted_N67437 <- jpure ((jget (this).progress))
-        hoisted_N67448 <- (GDRectanglePath.duration this)
-        t <- jpure ((hoisted_N67437 * hoisted_N67448))
+        hoisted_N67710 <- jpure ((jget (this).progress))
+        hoisted_N67725 <- (GDRectanglePath.duration this)
+        t <- jpure ((hoisted_N67710 * hoisted_N67725))
         when (t < (jget (this).horizontal)) $ do
             javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral (0) :: Int32) :: Int) :: Int)
         when (t < ((jget (this).horizontal) + (jget (this).vertical))) $ do
             javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral (1) :: Int32) :: Int) :: Int)
-        when (t < ((2.0 * (jget (this).horizontal)) + (jget (this).vertical))) $ do
+        when (t < ((((2 :: Double)) * (jget (this).horizontal)) + (jget (this).vertical))) $ do
             javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral (2) :: Int32) :: Int) :: Int)
         jpure ((Prelude.fromIntegral (Prelude.fromIntegral (3) :: Int32) :: Int))
 
@@ -311,9 +312,9 @@ value_impl this !property = do
             switchValue | switchValue == "LoopDuration" -> do
                 javaReturn =<< (GDRectanglePath.duration this)
             switchValue | switchValue == "CurrentTime" -> do
-                hoisted_N68576 <- jpure ((jget (this).progress))
-                hoisted_N68587 <- (GDRectanglePath.duration this)
-                javaReturn ((hoisted_N68576 * hoisted_N68587) :: Double)
+                hoisted_N69033 <- jpure ((jget (this).progress))
+                hoisted_N69048 <- (GDRectanglePath.duration this)
+                javaReturn ((hoisted_N69033 * hoisted_N69048) :: Double)
             _ -> do
                 javaThrow ((JavaException "IllegalArgumentException" property))
 
@@ -372,13 +373,13 @@ ease_impl :: GDRectanglePath -> Double -> IO (Double)
 ease_impl this !t = do
     javaCatchReturn $ do
         when ("easeInOutSine" == (jget (this).easing)) $ do
-            javaReturn ((((1.0 - (Prelude.cos ((Prelude.pi :: Double) * t)))) * 0.5) :: Double)
+            javaReturn ((((((1 :: Double)) - (Prelude.cos ((Prelude.pi :: Double) * t)))) * 0.5) :: Double)
         when ("easeInOutBack" == (jget (this).easing)) $ do
             s <- jpure ((1.70158 * 1.525))
-            x <- jpure ((if (t < 0.5) then (2.0 * t) else ((2.0 * t) - 2.0)))
-            javaReturn ((if (t < 0.5) then (((x * x) * (((((s + 1.0)) * x) - s))) / 2.0) else (((((x * x) * (((((s + 1.0)) * x) + s))) + 2.0)) / 2.0)) :: Double)
+            x <- jpure ((if (t < 0.5) then (((2 :: Double)) * t) else ((((2 :: Double)) * t) - ((2 :: Double)))))
+            javaReturn ((if (t < 0.5) then (((x * x) * (((((s + ((1 :: Double)))) * x) - s))) / ((2 :: Double))) else (((((x * x) * (((((s + ((1 :: Double)))) * x) + s))) + ((2 :: Double)))) / ((2 :: Double)))) :: Double)
         when ("easeInOutQuad" == (jget (this).easing)) $ do
-            javaReturn ((if (t < 0.5) then ((2.0 * t) * t) else (1.0 - ((2.0 * ((1.0 - t))) * ((1.0 - t))))) :: Double)
+            javaReturn ((if (t < 0.5) then ((((2 :: Double)) * t) * t) else (((1 :: Double)) - ((((2 :: Double)) * ((((1 :: Double)) - t))) * ((((1 :: Double)) - t))))) :: Double)
         jpure (t)
 
 
@@ -394,16 +395,16 @@ step_impl this layer !millis = do
     javaCatchReturn $ do
         when (this == GDRectanglePath.eMPTY) $ do
             javaReturn (())
-        hoisted_N69978 <- (GDGameLayer.getXP layer)
-        dx <- jpure ((hoisted_N69978 - (jget (this).previousX)))
-        hoisted_N70040 <- (GDGameLayer.getYP layer)
-        dy <- jpure ((hoisted_N70040 - (jget (this).previousY)))
+        hoisted_N70726 <- (GDGameLayer.getXP layer)
+        dx <- jpure ((jint (hoisted_N70726 - (jget (this).previousX))))
+        hoisted_N70796 <- (GDGameLayer.getYP layer)
+        dy <- jpure ((jint (hoisted_N70796 - (jget (this).previousY))))
         jset (this).left (((jget (this).left) + (Prelude.fromIntegral dx)))
         jset (this).right (((jget (this).right) + (Prelude.fromIntegral dx)))
         jset (this).top (((jget (this).top) + (Prelude.fromIntegral dy)))
         jset (this).bottom (((jget (this).bottom) + (Prelude.fromIntegral dy)))
-        hoisted_N70214 <- (GDRectanglePath.duration this)
-        time <- jpure ((hoisted_N70214 * (jget (this).progress)))
+        hoisted_N71002 <- (GDRectanglePath.duration this)
+        time <- jpure ((hoisted_N71002 * (jget (this).progress)))
         edge <- (GDRectanglePath.edge this)
         x <- newIORef =<< jpure ((jget (this).left) :: Double)
         y <- newIORef =<< jpure ((jget (this).top) :: Double)
@@ -411,35 +412,35 @@ step_impl this layer !millis = do
         height <- jpure (((jget (this).bottom) - (jget (this).top)))
         case edge of
             switchValue | switchValue == 0 -> do
-                hoisted_N70526 <- (GDRectanglePath.ease this (time / (jget (this).horizontal)))
-                jset x (((jget x) + (width * hoisted_N70526)))
+                hoisted_N71356 <- (GDRectanglePath.ease this (time / (jget (this).horizontal)))
+                jset x (((jget x) + (width * hoisted_N71356)))
                 pure ()
             switchValue | switchValue == 1 -> do
                 jset x ((jget (this).right))
-                hoisted_N70646 <- (GDRectanglePath.ease this (((time - (jget (this).horizontal))) / (jget (this).vertical)))
-                jset y (((jget y) + (height * hoisted_N70646)))
+                hoisted_N71496 <- (GDRectanglePath.ease this (((time - (jget (this).horizontal))) / (jget (this).vertical)))
+                jset y (((jget y) + (height * hoisted_N71496)))
                 pure ()
             switchValue | switchValue == 2 -> do
                 jset y ((jget (this).bottom))
-                hoisted_N70778 <- jpure ((jget (this).right))
-                hoisted_N70801 <- (GDRectanglePath.ease this ((((time - (jget (this).horizontal)) - (jget (this).vertical))) / (jget (this).horizontal)))
-                jset x ((hoisted_N70778 - (width * hoisted_N70801)))
+                hoisted_N71653 <- jpure ((jget (this).right))
+                hoisted_N71682 <- (GDRectanglePath.ease this ((((time - (jget (this).horizontal)) - (jget (this).vertical))) / (jget (this).horizontal)))
+                jset x ((hoisted_N71653 - (width * hoisted_N71682)))
                 pure ()
             switchValue | switchValue == 3 -> do
-                hoisted_N70922 <- jpure ((jget (this).bottom))
-                hoisted_N70945 <- (GDRectanglePath.ease this ((((time - (2.0 * (jget (this).horizontal))) - (jget (this).vertical))) / (jget (this).vertical)))
-                jset y ((hoisted_N70922 - (height * hoisted_N70945)))
+                hoisted_N71827 <- jpure ((jget (this).bottom))
+                hoisted_N71856 <- (GDRectanglePath.ease this ((((time - (((2 :: Double)) * (jget (this).horizontal))) - (jget (this).vertical))) / (jget (this).vertical)))
+                jset y ((hoisted_N71827 - (height * hoisted_N71856)))
                 pure ()
             _ -> do
                 javaThrow ((JavaException "IllegalStateException" ""))
-        jset (this).previousX ((Prelude.fromInteger (jnumericInteger (jroundd (jget x)))))
-        jset (this).previousY ((Prelude.fromInteger (jnumericInteger (jroundd (jget y)))))
+        jset (this).previousX ((jint (Prelude.fromIntegral (jroundd (jget x)))))
+        jset (this).previousY ((jint (Prelude.fromIntegral (jroundd (jget y)))))
         Control.Monad.void (GDObject.setX ((jget (layer).gdObject)) (jget (this).previousX))
         Control.Monad.void (GDObject.setY ((jget (layer).gdObject)) (jget (this).previousY))
         Control.Monad.void (GDGameLayer.updatePosition layer)
-        hoisted_N71315 <- jpure ((jget (this).clockwise))
-        hoisted_N71361 <- (GDRectanglePath.duration this)
-        jset (this).progress (((jget (this).progress) + ((Prelude.fromIntegral ((Prelude.fromIntegral ((if hoisted_N71315 then 1 else (Prelude.negate 1)))) * millis)) / ((1000.0 * hoisted_N71361)))))
+        hoisted_N72310 <- jpure ((jget (this).clockwise))
+        hoisted_N72380 <- (GDRectanglePath.duration this)
+        jset (this).progress (((jget (this).progress) + (((Prelude.fromIntegral (((Prelude.fromIntegral ((if hoisted_N72310 then 1 else (Prelude.negate 1))))) * millis))) / ((((1000 :: Double)) * hoisted_N72380)))))
         jset (this).progress (((jget (this).progress) - (Prelude.fromIntegral (Prelude.floor (jget (this).progress) :: Integer) :: Double)))
     pure ()
 

@@ -82,7 +82,7 @@ GDRotationBehaviorFactory::GDRotationBehaviorFactory(JavaBlank javaBlank) : GDAn
         }
 
         auto GDRotationBehaviorFactory::instance_owner() -> JavaVar<GDRotationBehaviorFactory*>& { static JavaOnce<JavaVar<GDRotationBehaviorFactory*>> value; return value.get([](JavaVar<GDRotationBehaviorFactory*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDRotationBehaviorFactory>().get())); }); }
-/*final*/JavaFin<GDRotationBehaviorFactory*> GDRotationBehaviorFactory::instance = std::move(GDRotationBehaviorFactory::instance_owner());
+/*final*/JavaFin<GDRotationBehaviorFactory*> GDRotationBehaviorFactory::instance = nullptr;
 
     auto GDRotationBehaviorFactory::getInstance() -> GDAnimationBehaviorBaseFactory* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 

@@ -24,6 +24,7 @@ import qualified GHC.Float
 import qualified GDInstructionState -- same package or java.lang
 import qualified GDExtensionObjectList -- same package or java.lang
 import qualified GDEventForces -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified ByteArrayOutputStream -- java.io.ByteArrayOutputStream
 import qualified InputStream -- java.io.InputStream
 import qualified OutputStream -- java.io.OutputStream
@@ -167,55 +168,57 @@ animate_impl :: Orbit -> GDInstructionState.GDInstructionState -> GDGameLayer.GD
 animate_impl this state center factory !seconds = do
         children <- (ArrayList.new_)
         forM_ [0 .. (jio (BasicArrayList.size ((jget (factory).instances)))) - 1] $ \index -> javaIteration (pure ()) $ do
-            hoisted_N66825 <- (BasicArrayList.get ((jget (factory).instances)) index)
-            child <- jpure ((javaCast hoisted_N66825 :: GDGameLayer.GDGameLayer))
+            hoisted_N66840 <- (BasicArrayList.get ((jget (factory).instances)) index)
+            child <- jpure ((javaCast hoisted_N66840 :: GDGameLayer.GDGameLayer))
             when ((Prelude.not (jio (GDGameLayer.isDestroyed child))) && (jio (BasicArrayList.contains ((jget (center).linkedGDGameLayerList)) child))) $ do
                 Control.Monad.void (ArrayList.add children child)
         count <- jpure ((jmax (0) (jd2i (jget (this).quantity))))
-        hoisted_N67172 <- (ArrayList.size children)
-        changed <- jpure ((count /= hoisted_N67172))
+        hoisted_N67233 <- (ArrayList.size children)
+        changed <- jpure ((count /= hoisted_N67233))
         fix $ \loop -> pure () >>= \() -> (ArrayList.size children) >>= \javaGuardValue_ -> when (javaGuardValue_ > count) $ javaIteration (loop) $ do
-            hoisted_N67248 <- (ArrayList.size children)
-            removed <- (fmap (\value_ -> javaCast value_ :: GDGameLayer.GDGameLayer) (ArrayList.remove children (jint (hoisted_N67248 - 1))))
+            hoisted_N67319 <- (ArrayList.size children)
+            hoisted_N67293 <- (ArrayList.remove children (jint (hoisted_N67319 - 1)))
+            removed <- jpure ((javaCast hoisted_N67293 :: GDGameLayer.GDGameLayer))
             Control.Monad.void (BasicArrayList.remove ((jget (center).linkedGDGameLayerList)) removed)
             Control.Monad.void (BasicArrayList.remove ((jget (removed).linkedGDGameLayerList)) center)
             Control.Monad.void (WeakHashMap.remove ((jget (this).offsets)) removed)
             Control.Monad.void (GDGameLayer.setDestroyed removed True)
         fix $ \loop -> pure () >>= \() -> (ArrayList.size children) >>= \javaGuardValue_ -> when (javaGuardValue_ < count) $ javaIteration (loop) $ do
-            hoisted_N67509 <- (GDGameLayer.getXP center)
-            hoisted_N67525 <- (GDGameLayer.getYP center)
-            child <- (GDExtensionObjectList.create factory state (hoisted_N67509) (hoisted_N67525) (jget ((jget (center).gdObject)).gdLayerName))
+            hoisted_N67630 <- (GDGameLayer.getXP center)
+            hoisted_N67649 <- (GDGameLayer.getYP center)
+            child <- (GDExtensionObjectList.create factory state (hoisted_N67630) (hoisted_N67649) (jget ((jget (center).gdObject)).gdLayerName))
             Control.Monad.void (BasicArrayList.add ((jget (center).linkedGDGameLayerList)) child)
             Control.Monad.void (BasicArrayList.add ((jget (child).linkedGDGameLayerList)) center)
             Control.Monad.void (ArrayList.add children child)
-        jset (this).angle (((let { remainderLeft_ = (((jget (this).angle) + ((jget (this).speed) * seconds))); remainderRight_ = 360.0 } in remainderLeft_ - Prelude.fromIntegral (Prelude.truncate (remainderLeft_ / remainderRight_) :: Integer) * remainderRight_)))
+        jset (this).angle (((let { remainderLeft_ = (((jget (this).angle) + ((jget (this).speed) * seconds))); remainderRight_ = ((360 :: Double)) } in remainderLeft_ - Prelude.fromIntegral (Prelude.truncate (remainderLeft_ / remainderRight_) :: Integer) * remainderRight_)))
         forM_ [0 .. count - 1] $ \index -> javaIteration (pure ()) $ do
-            child <- (fmap (\value_ -> javaCast value_ :: GDGameLayer.GDGameLayer) (ArrayList.get children index))
+            hoisted_N68012 <- (ArrayList.get children index)
+            child <- jpure ((javaCast hoisted_N68012 :: GDGameLayer.GDGameLayer))
             when ((Prelude.not (jio (WeakHashMap.containsKey ((jget (this).offsets)) child))) || ((changed && (jget (this).fillGap)))) $ do
-                Control.Monad.void (WeakHashMap.put ((jget (this).offsets)) child ((360.0 * (Prelude.fromIntegral ((jint (index + 1))))) / (Prelude.fromIntegral count)))
-            hoisted_N68061 <- jpure ((jget (this).angle))
-            hoisted_N68072 <- (WeakHashMap.get ((jget (this).offsets)) child)
-            radians <- jpure (((hoisted_N68061 + hoisted_N68072) * pi / 180))
-            hoisted_N68139 <- (GDGameLayer.getXP center)
-            hoisted_N68190 <- jpure ((jget ((jget (center).gdObject)).width))
-            hoisted_N68214 <- jpure ((jget ((jget (child).gdObject)).width))
-            hoisted_N68249 <- jpure ((jget (this).radiusX))
-            x <- jpure ((hoisted_N68139 + (Prelude.fromInteger (jnumericInteger (jroundd (((Prelude.fromIntegral ((jint (hoisted_N68190 - hoisted_N68214)))) * 0.5) + (hoisted_N68249 * (Prelude.cos radians))))))))
-            hoisted_N68331 <- (GDGameLayer.getYP center)
-            hoisted_N68382 <- jpure ((jget ((jget (center).gdObject)).height))
-            hoisted_N68406 <- jpure ((jget ((jget (child).gdObject)).height))
-            hoisted_N68441 <- jpure ((jget (this).radiusY))
-            y <- jpure ((hoisted_N68331 + (Prelude.fromInteger (jnumericInteger (jroundd (((Prelude.fromIntegral ((jint (hoisted_N68382 - hoisted_N68406)))) * 0.5) + (hoisted_N68441 * (Prelude.sin radians))))))))
-            hoisted_N68523 <- (GDGameLayer.getZP center)
-            z <- jpure ((hoisted_N68523 + (jget (this).depth)))
-            hoisted_N68585 <- (GDGameLayer.getZP child)
-            reorder <- jpure ((hoisted_N68585 /= z))
+                Control.Monad.void (WeakHashMap.put ((jget (this).offsets)) child (Prelude.realToFrac ((360.0 * ((Prelude.fromIntegral ((jint (index + 1)))))) / ((Prelude.fromIntegral count))) :: Double))
+            hoisted_N68319 <- jpure ((jget (this).angle))
+            hoisted_N68343 <- (WeakHashMap.get ((jget (this).offsets)) child)
+            radians <- jpure (((hoisted_N68319 + ((javaCast hoisted_N68343 :: Double))) * pi / 180))
+            hoisted_N68424 <- (GDGameLayer.getXP center)
+            hoisted_N68488 <- jpure ((jget ((jget (center).gdObject)).width))
+            hoisted_N68519 <- jpure ((jget ((jget (child).gdObject)).width))
+            hoisted_N68566 <- jpure ((jget (this).radiusX))
+            x <- jpure ((jint (hoisted_N68424 + (jint (Prelude.fromIntegral (jroundd ((((Prelude.fromIntegral ((jint (hoisted_N68488 - hoisted_N68519))))) * 0.5) + (hoisted_N68566 * (Prelude.cos radians)))))))))
+            hoisted_N68654 <- (GDGameLayer.getYP center)
+            hoisted_N68718 <- jpure ((jget ((jget (center).gdObject)).height))
+            hoisted_N68749 <- jpure ((jget ((jget (child).gdObject)).height))
+            hoisted_N68796 <- jpure ((jget (this).radiusY))
+            y <- jpure ((jint (hoisted_N68654 + (jint (Prelude.fromIntegral (jroundd ((((Prelude.fromIntegral ((jint (hoisted_N68718 - hoisted_N68749))))) * 0.5) + (hoisted_N68796 * (Prelude.sin radians)))))))))
+            hoisted_N68884 <- (GDGameLayer.getZP center)
+            z <- jpure ((jint (hoisted_N68884 + (jget (this).depth))))
+            hoisted_N68953 <- (GDGameLayer.getZP child)
+            reorder <- jpure ((hoisted_N68953 /= z))
             Control.Monad.void (GDGameLayer.setPosition child x y z)
             jset ((jget (child).gdObject)).zOrder (z)
             Control.Monad.void (GDGameLayer.updateGDObject child (0 :: Int64))
             when reorder $ do
                 Control.Monad.void (GDInstructionState.updateDepth state child)
-            readIORef (this).spin >>= \javaGuardValue_ -> when (javaGuardValue_ /= 0.0) $ do
+            readIORef (this).spin >>= \javaGuardValue_ -> when (javaGuardValue_ /= ((0 :: Double))) $ do
                 Control.Monad.void (GDEventForces.rotate ((jget (state).eventForces)) child ((jget (this).spin) * seconds))
         pure ()
 

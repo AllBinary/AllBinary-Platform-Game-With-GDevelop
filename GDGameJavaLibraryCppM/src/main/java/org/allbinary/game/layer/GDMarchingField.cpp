@@ -64,7 +64,7 @@ GDMarchingField::GDMarchingField(JavaBlank javaBlank) {
         }
 
         auto GDMarchingField::EMPTY_owner() -> JavaVar<GDMarchingField*>& { static JavaOnce<JavaVar<GDMarchingField*>> value; return value.get([](JavaVar<GDMarchingField*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDMarchingField>(javaOrdered(int32_t(0)), int32_t(0), 1, 1).get())); }); }
-/*final*/JavaFin<GDMarchingField*> GDMarchingField::EMPTY = std::move(GDMarchingField::EMPTY_owner());
+decltype(GDMarchingField::EMPTY) GDMarchingField::EMPTY = std::move(GDMarchingField::EMPTY_owner());
 
     auto GDMarchingField::setFill(int32_t red, int32_t green, int32_t blue, int32_t alpha) -> void{
 this->fill= (alpha<<24) | (red<<16) | (green<<8) | blue;

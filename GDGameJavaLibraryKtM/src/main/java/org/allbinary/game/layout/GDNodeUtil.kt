@@ -1,81 +1,46 @@
+/*
+ * AllBinary Open License Version 1
+ * Copyright (c) 2022 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ * 
+ */
 
-        /*
-                *  
-                *  AllBinary Open License Version 1 
-                *  Copyright (c) 2022 AllBinary 
-                *   
-                *  By agreeing to this license you and any business entity you represent are 
-                *  legally bound to the AllBinary Open License Version 1 legal agreement. 
-                *   
-                *  You may obtain the AllBinary Open License Version 1 legal agreement from 
-                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-                *   
-                *  Created By: Travis Berthelot    
-        */
-        
-        /* Generated Code Do Not Modify */
-        package org.allbinary.game.layout
+/* Generated Code Do Not Modify */
+package org.allbinary.game.layout
 
-
-
-
-        import java.lang.Object        
-        
-        import java.lang.Integer
-        
-        
-        import kotlin.Array
-        import kotlin.reflect.KClass
-                    
-        
 import org.allbinary.util.BasicArrayList
 import org.allbinary.util.BasicArrayListD
 
-open public class GDNodeUtil
-            : Object
-         {
-        
-companion object {
-            
-    private val instance: GDNodeUtil = GDNodeUtil()
+open class GDNodeUtil : java.lang.Object {
+    companion object {
+        private val instance: GDNodeUtil = GDNodeUtil()
 
-    open fun getInstance()
-        //nullable =  from not(true or (false and true)) = 
-: GDNodeUtil{
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return GDNodeUtil.instance
-}
-
-
+        fun getInstance(): GDNodeUtil {
+            return GDNodeUtil.instance
         }
-            
-            //Auto Generated
-            public constructor() : super()
-            {
-            }            
-        
-    val NULL_GDNODE: GDNode = GDNode(Integer.MIN_VALUE)
 
-    val gdNodesList: BasicArrayList = BasicArrayListD()
+    }
 
-    open fun getInstance(index: Int)
-        //nullable =  from not(true or (false and false)) = 
-: GDNodes{
-    //var index = index
+    constructor() : super()
 
-        while(index > this.gdNodesList!!.size() -1)
-        {
-this.gdNodesList!!.add(GDNodes())
-}
+    @JvmField val NULL_GDNODE: GDNode = GDNode(java.lang.Integer.MIN_VALUE)
 
+    @JvmField val gdNodesList: BasicArrayList = BasicArrayListD()
 
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.gdNodesList!!.get(index) as GDNodes
-}
-
+    open fun getOrCreateInstance(index: Int): GDNodes {
+        while (index > this.gdNodesList.size() - 1) {
+            this.gdNodesList.add(GDNodes())
+        }
+        return this.gdNodesList.get(index) as GDNodes
+    }
 
 }
-                
-            
+
 

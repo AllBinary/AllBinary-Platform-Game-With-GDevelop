@@ -36,6 +36,8 @@ import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
 import qualified Any -- same package or java.lang
 import qualified GDInstructionState -- same package or java.lang
+import qualified GPoint -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified Date -- java.util.Date
 import qualified GDSceneGlobals -- org.allbinary.game.canvas.GDSceneGlobals
 import qualified BasicColor -- org.allbinary.graphics.color.BasicColor
@@ -121,12 +123,6 @@ instance (a ~ (StringMaker.StringMaker)) => JavaFieldOf.JFieldOf "fStringMaker" 
 instance_ :: GDUtil
 {-# NOINLINE instance_ #-}
 instance_ = unsafePerformIO ((new_))
-
-toString :: (JavaObjectClass this_) => this_ -> IO (String)
-toString object_ = jmethod object_ "toString" (\() -> jobjectToString object_) ()
-
-toString_super :: (JavaObjectClass this_) => this_ -> IO (String)
-toString_super object_ = jobjectToString object_
 
 newRecord_ :: IO GDUtil
 newRecord_ = do
@@ -323,7 +319,7 @@ timeDelta_super object_ = (timeDelta_impl (javaCast object_ :: GDUtil))
 
 timeDelta_impl :: GDUtil -> IO (Double)
 timeDelta_impl this = do
-        jpure (((jget ((jget (this).globalsGameTickTimeDelayHelper)).timeDelta) * 0.001))
+        jpure ((((Prelude.fromIntegral (jget ((jget (this).globalsGameTickTimeDelayHelper)).timeDelta))) * 0.001))
 
 
 setAdaptResolution :: (JavaObjectClass this_) => this_ -> Bool -> Int -> Int -> IO (())
@@ -439,8 +435,8 @@ sceneWindowWidth_impl this = do
     javaCatchReturn $ do
         physical <- (GameTickDisplayInfoSingleton.getLastWidth ((jget (this).gameTickDisplayInfoSingleton)))
         other <- (GameTickDisplayInfoSingleton.getLastHeight ((jget (this).gameTickDisplayInfoSingleton)))
-        when (((((jget (this).adaptResolution) && ((jget (this).resolutionHeight) > 0)) && (physical > 0)) && (other > 0)) && ((("adaptWidth" == (jget (this).resizeMode)) || ((("scaleOuter" == (jget (this).resizeMode)) && (((Prelude.fromIntegral physical) * (Prelude.fromIntegral (jget (this).resolutionHeight))) > ((Prelude.fromIntegral other) * (Prelude.fromIntegral (jget (this).resolutionWidth))))))))) $ do
-            javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (Prelude.fromIntegral ((jldiv ((Prelude.fromIntegral (jget (this).resolutionHeight)) * (Prelude.fromIntegral physical)) (Prelude.fromIntegral other)))))) :: Int32) :: Int) :: Int)
+        when (((((jget (this).adaptResolution) && ((jget (this).resolutionHeight) > 0)) && (physical > 0)) && (other > 0)) && ((("adaptWidth" == (jget (this).resizeMode)) || ((("scaleOuter" == (jget (this).resizeMode)) && (((Prelude.fromIntegral physical) * ((Prelude.fromIntegral (jget (this).resolutionHeight)))) > ((Prelude.fromIntegral other) * ((Prelude.fromIntegral (jget (this).resolutionWidth)))))))))) $ do
+            javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (Prelude.fromIntegral ((jldiv ((Prelude.fromIntegral (jget (this).resolutionHeight)) * ((Prelude.fromIntegral physical))) ((Prelude.fromIntegral other))))))) :: Int32) :: Int) :: Int)
         jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((if ((jget (this).resolutionWidth) > 0) then (jget (this).resolutionWidth) else physical)) :: Int32) :: Int))
 
 
@@ -453,7 +449,7 @@ getWindowHeightScale_super object_ a1 = (getWindowHeightScale_impl (javaCast obj
 getWindowHeightScale_impl :: GDUtil -> Int -> IO (Float)
 getWindowHeightScale_impl this !designHeight = do
         height <- (GameTickDisplayInfoSingleton.getLastHeight ((jget (this).gameTickDisplayInfoSingleton)))
-        jpure ((if (height > 0) then (((Prelude.fromIntegral height)) / (Prelude.fromIntegral designHeight)) else 1.0))
+        jpure ((if (height > 0) then (((Prelude.fromIntegral height)) / ((Prelude.fromIntegral designHeight))) else 1.0))
 
 
 sceneWindowHeight :: (JavaObjectClass this_) => this_ -> IO (Int)
@@ -467,8 +463,8 @@ sceneWindowHeight_impl this = do
     javaCatchReturn $ do
         physical <- (GameTickDisplayInfoSingleton.getLastHeight ((jget (this).gameTickDisplayInfoSingleton)))
         other <- (GameTickDisplayInfoSingleton.getLastWidth ((jget (this).gameTickDisplayInfoSingleton)))
-        when (((((jget (this).adaptResolution) && ((jget (this).resolutionWidth) > 0)) && (physical > 0)) && (other > 0)) && ((("adaptHeight" == (jget (this).resizeMode)) || ((("scaleOuter" == (jget (this).resizeMode)) && (((Prelude.fromIntegral physical) * (Prelude.fromIntegral (jget (this).resolutionWidth))) > ((Prelude.fromIntegral other) * (Prelude.fromIntegral (jget (this).resolutionHeight))))))))) $ do
-            javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (Prelude.fromIntegral ((jldiv ((Prelude.fromIntegral (jget (this).resolutionWidth)) * (Prelude.fromIntegral physical)) (Prelude.fromIntegral other)))))) :: Int32) :: Int) :: Int)
+        when (((((jget (this).adaptResolution) && ((jget (this).resolutionWidth) > 0)) && (physical > 0)) && (other > 0)) && ((("adaptHeight" == (jget (this).resizeMode)) || ((("scaleOuter" == (jget (this).resizeMode)) && (((Prelude.fromIntegral physical) * ((Prelude.fromIntegral (jget (this).resolutionWidth)))) > ((Prelude.fromIntegral other) * ((Prelude.fromIntegral (jget (this).resolutionHeight)))))))))) $ do
+            javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (Prelude.fromIntegral ((jldiv ((Prelude.fromIntegral (jget (this).resolutionWidth)) * ((Prelude.fromIntegral physical))) ((Prelude.fromIntegral other))))))) :: Int32) :: Int) :: Int)
         jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((if ((jget (this).resolutionHeight) > 0) then (jget (this).resolutionHeight) else physical)) :: Int32) :: Int))
 
 
@@ -491,8 +487,8 @@ randomInRange_super object_ a1 a2 = (randomInRange_impl (javaCast object_ :: GDU
 
 randomInRange_impl :: GDUtil -> Int -> Int -> IO (Int)
 randomInRange_impl this !a !b = do
-        hoisted_N68809 <- (GDUtil.random this (Prelude.abs (jint (b - a))))
-        jpure (((jmin (a) (b)) + hoisted_N68809))
+        hoisted_N69257 <- (GDUtil.random_overload1 this (Prelude.abs (jint (b - a))))
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint ((jmin (a) (b)) + hoisted_N69257))) :: Int32) :: Int))
 
 
 cameraBorderLeft_j0 :: (JavaObjectClass this_) => this_ -> IO (Int)
@@ -503,9 +499,9 @@ cameraBorderLeft_j0_super object_ = (cameraBorderLeft_j0_impl (javaCast object_ 
 
 cameraBorderLeft_j0_impl :: GDUtil -> IO (Int)
 cameraBorderLeft_j0_impl this = do
-        hoisted_N68941 <- (GDUtil.cameraX_j2 this "" 0)
-        hoisted_N68967 <- (GDUtil.sceneWindowWidth this)
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N68941 - (jidiv hoisted_N68967 2)))) :: Int32) :: Int))
+        hoisted_N69397 <- (GDUtil.cameraX_j2 this "" 0)
+        hoisted_N69430 <- (GDUtil.sceneWindowWidth this)
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N69397 - (jidiv hoisted_N69430 2)))) :: Int32) :: Int))
 
 
 cameraBorderLeft_j1 :: (JavaObjectClass this_) => this_ -> String -> IO (Int)
@@ -549,8 +545,8 @@ cameraZoom_super object_ a1 a2 = (cameraZoom_impl (javaCast object_ :: GDUtil)) 
 
 cameraZoom_impl :: GDUtil -> String -> Int -> IO (Double)
 cameraZoom_impl this !layer !camera = do
-        hoisted_N69266 <- (GDSceneGlobals.hasCurrent)
-        jpure ((if hoisted_N69266 then (jio (GDInstructionState.cameraZoom ((jget ((jio (GDSceneGlobals.current))).instructions)) layer)) else 1.0))
+        hoisted_N69752 <- (GDSceneGlobals.hasCurrent)
+        jpure ((if hoisted_N69752 then (jio (GDInstructionState.cameraZoom ((jget ((jio (GDSceneGlobals.current))).instructions)) layer)) else 1.0))
 
 
 cameraBorderLeft_j2 :: (JavaObjectClass this_) => this_ -> String -> Int -> IO (Int)
@@ -561,9 +557,9 @@ cameraBorderLeft_j2_super object_ a1 a2 = (cameraBorderLeft_j2_impl (javaCast ob
 
 cameraBorderLeft_j2_impl :: GDUtil -> String -> Int -> IO (Int)
 cameraBorderLeft_j2_impl this !layer !camera = do
-        hoisted_N69411 <- (GDUtil.cameraX_j2 this layer camera)
-        hoisted_N69445 <- (GDUtil.sceneWindowWidth this)
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N69411 - (jidiv hoisted_N69445 2)))) :: Int32) :: Int))
+        hoisted_N69908 <- (GDUtil.cameraX_j2 this layer camera)
+        hoisted_N69949 <- (GDUtil.sceneWindowWidth this)
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N69908 - (jidiv hoisted_N69949 2)))) :: Int32) :: Int))
 
 -- The Java overloads of CameraBorderLeft by their parameter count
 class JArity_GDUtil_cameraBorderLeft f_ where
@@ -584,9 +580,9 @@ cameraBorderTop_j2_super object_ a1 a2 = (cameraBorderTop_j2_impl (javaCast obje
 
 cameraBorderTop_j2_impl :: GDUtil -> String -> Int -> IO (Int)
 cameraBorderTop_j2_impl this !layer !camera = do
-        hoisted_N69543 <- (GDUtil.cameraY this layer camera)
-        hoisted_N69577 <- (GDUtil.sceneWindowHeight this)
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N69543 - (jidiv hoisted_N69577 2)))) :: Int32) :: Int))
+        hoisted_N70052 <- (GDUtil.cameraY this layer camera)
+        hoisted_N70093 <- (GDUtil.sceneWindowHeight this)
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N70052 - (jidiv hoisted_N70093 2)))) :: Int32) :: Int))
 
 
 cameraBorderRight_j2 :: (JavaObjectClass this_) => this_ -> String -> Int -> IO (Int)
@@ -597,9 +593,9 @@ cameraBorderRight_j2_super object_ a1 a2 = (cameraBorderRight_j2_impl (javaCast 
 
 cameraBorderRight_j2_impl :: GDUtil -> String -> Int -> IO (Int)
 cameraBorderRight_j2_impl this !layer !camera = do
-        hoisted_N69675 <- (GDUtil.cameraBorderLeft_j2 this layer camera)
-        hoisted_N69705 <- (GDUtil.sceneWindowWidth this)
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N69675 + hoisted_N69705))) :: Int32) :: Int))
+        hoisted_N70196 <- (GDUtil.cameraBorderLeft_j2 this layer camera)
+        hoisted_N70232 <- (GDUtil.sceneWindowWidth this)
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N70196 + hoisted_N70232))) :: Int32) :: Int))
 
 
 cameraBorderBottom_j2 :: (JavaObjectClass this_) => this_ -> String -> Int -> IO (Int)
@@ -610,9 +606,9 @@ cameraBorderBottom_j2_super object_ a1 a2 = (cameraBorderBottom_j2_impl (javaCas
 
 cameraBorderBottom_j2_impl :: GDUtil -> String -> Int -> IO (Int)
 cameraBorderBottom_j2_impl this !layer !camera = do
-        hoisted_N69798 <- (GDUtil.cameraBorderTop_j2 this layer camera)
-        hoisted_N69828 <- (GDUtil.sceneWindowHeight this)
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N69798 + hoisted_N69828))) :: Int32) :: Int))
+        hoisted_N70329 <- (GDUtil.cameraBorderTop_j2 this layer camera)
+        hoisted_N70365 <- (GDUtil.sceneWindowHeight this)
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N70329 + hoisted_N70365))) :: Int32) :: Int))
 
 
 cameraBorderTop_j0 :: (JavaObjectClass this_) => this_ -> IO (Int)
@@ -623,9 +619,9 @@ cameraBorderTop_j0_super object_ = (cameraBorderTop_j0_impl (javaCast object_ ::
 
 cameraBorderTop_j0_impl :: GDUtil -> IO (Int)
 cameraBorderTop_j0_impl this = do
-        hoisted_N69921 <- (GDUtil.cameraY this "" 0)
-        hoisted_N69947 <- (GDUtil.sceneWindowHeight this)
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N69921 - (jidiv hoisted_N69947 2)))) :: Int32) :: Int))
+        hoisted_N70462 <- (GDUtil.cameraY this "" 0)
+        hoisted_N70495 <- (GDUtil.sceneWindowHeight this)
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N70462 - (jidiv hoisted_N70495 2)))) :: Int32) :: Int))
 
 -- The Java overloads of CameraBorderTop by their parameter count
 class JArity_GDUtil_cameraBorderTop f_ where
@@ -646,9 +642,9 @@ cameraBorderRight_j0_super object_ = (cameraBorderRight_j0_impl (javaCast object
 
 cameraBorderRight_j0_impl :: GDUtil -> IO (Int)
 cameraBorderRight_j0_impl this = do
-        hoisted_N69998 <- (GDUtil.cameraBorderLeft_j0 this)
-        hoisted_N70009 <- (GDUtil.sceneWindowWidth this)
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N69998 + hoisted_N70009))) :: Int32) :: Int))
+        hoisted_N70551 <- (GDUtil.cameraBorderLeft_j0 this)
+        hoisted_N70565 <- (GDUtil.sceneWindowWidth this)
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N70551 + hoisted_N70565))) :: Int32) :: Int))
 
 
 cameraBorderRight_j1 :: (JavaObjectClass this_) => this_ -> String -> IO (Int)
@@ -660,8 +656,8 @@ cameraBorderRight_j1_super object_ a1 = (cameraBorderRight_j1_impl (javaCast obj
 cameraBorderRight_j1_impl :: GDUtil -> String -> IO (Int)
 cameraBorderRight_j1_impl this !layer = do
         width <- (GDUtil.sceneWindowWidth this)
-        hoisted_N70100 <- (GDUtil.cameraX_j2 this layer 0)
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint ((jint (hoisted_N70100 - (jidiv width 2))) + width))) :: Int32) :: Int))
+        hoisted_N70664 <- (GDUtil.cameraX_j2 this layer 0)
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint ((jint (hoisted_N70664 - (jidiv width 2))) + width))) :: Int32) :: Int))
 
 -- The Java overloads of CameraBorderRight by their parameter count
 class JArity_GDUtil_cameraBorderRight f_ where
@@ -682,9 +678,9 @@ cameraBorderBottom_j0_super object_ = (cameraBorderBottom_j0_impl (javaCast obje
 
 cameraBorderBottom_j0_impl :: GDUtil -> IO (Int)
 cameraBorderBottom_j0_impl this = do
-        hoisted_N70214 <- (GDUtil.cameraBorderTop_j0 this)
-        hoisted_N70225 <- (GDUtil.sceneWindowHeight this)
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N70214 + hoisted_N70225))) :: Int32) :: Int))
+        hoisted_N70789 <- (GDUtil.cameraBorderTop_j0 this)
+        hoisted_N70803 <- (GDUtil.sceneWindowHeight this)
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N70789 + hoisted_N70803))) :: Int32) :: Int))
 
 -- The Java overloads of CameraBorderBottom by their parameter count
 class JArity_GDUtil_cameraBorderBottom f_ where
@@ -705,9 +701,9 @@ cursorX_j0_super object_ = (cursorX_j0_impl (javaCast object_ :: GDUtil))
 
 cursorX_j0_impl :: GDUtil -> IO (Int)
 cursorX_j0_impl this = do
-        hoisted_N70271 <- (GDUtil.mouseX_j0 this)
-        hoisted_N70282 <- (GDUtil.cameraBorderLeft_j0 this)
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N70271 + hoisted_N70282))) :: Int32) :: Int))
+        hoisted_N70853 <- (GDUtil.mouseX_j0 this)
+        hoisted_N70867 <- (GDUtil.cameraBorderLeft_j0 this)
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N70853 + hoisted_N70867))) :: Int32) :: Int))
 
 
 cursorY_j0 :: (JavaObjectClass this_) => this_ -> IO (Int)
@@ -718,9 +714,9 @@ cursorY_j0_super object_ = (cursorY_j0_impl (javaCast object_ :: GDUtil))
 
 cursorY_j0_impl :: GDUtil -> IO (Int)
 cursorY_j0_impl this = do
-        hoisted_N70328 <- (GDUtil.mouseY_j0 this)
-        hoisted_N70339 <- (GDUtil.cameraBorderTop_j0 this)
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N70328 + hoisted_N70339))) :: Int32) :: Int))
+        hoisted_N70917 <- (GDUtil.mouseY_j0 this)
+        hoisted_N70931 <- (GDUtil.cameraBorderTop_j0 this)
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N70917 + hoisted_N70931))) :: Int32) :: Int))
 
 
 cursorX_j2 :: (JavaObjectClass this_) => this_ -> String -> Int -> IO (Int)
@@ -731,9 +727,9 @@ cursorX_j2_super object_ a1 a2 = (cursorX_j2_impl (javaCast object_ :: GDUtil)) 
 
 cursorX_j2_impl :: GDUtil -> String -> Int -> IO (Int)
 cursorX_j2_impl this !layer !camera = do
-        hoisted_N70385 <- (GDUtil.mouseX_j0 this)
-        hoisted_N70396 <- (GDUtil.cameraBorderLeft_j2 this layer camera)
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N70385 + hoisted_N70396))) :: Int32) :: Int))
+        hoisted_N70981 <- (GDUtil.mouseX_j0 this)
+        hoisted_N70995 <- (GDUtil.cameraBorderLeft_j2 this layer camera)
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N70981 + hoisted_N70995))) :: Int32) :: Int))
 
 -- The Java overloads of CursorX by their parameter count
 class JArity_GDUtil_cursorX f_ where
@@ -752,9 +748,9 @@ cursorY_j2_super object_ a1 a2 = (cursorY_j2_impl (javaCast object_ :: GDUtil)) 
 
 cursorY_j2_impl :: GDUtil -> String -> Int -> IO (Int)
 cursorY_j2_impl this !layer !camera = do
-        hoisted_N70508 <- (GDUtil.mouseY_j0 this)
-        hoisted_N70519 <- (GDUtil.cameraBorderTop_j2 this layer camera)
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N70508 + hoisted_N70519))) :: Int32) :: Int))
+        hoisted_N71114 <- (GDUtil.mouseY_j0 this)
+        hoisted_N71128 <- (GDUtil.cameraBorderTop_j2 this layer camera)
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N71114 + hoisted_N71128))) :: Int32) :: Int))
 
 -- The Java overloads of CursorY by their parameter count
 class JArity_GDUtil_cursorY f_ where
@@ -805,7 +801,7 @@ lerp_super object_ a1 a2 a3 = (lerp_impl (javaCast object_ :: GDUtil)) a1 a2 a3
 
 lerp_impl :: GDUtil -> Int -> Int -> Double -> IO (Int)
 lerp_impl this !start !end !fraction = do
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((Prelude.fromInteger (jnumericInteger (jroundd ((Prelude.fromIntegral start) + ((((Prelude.fromIntegral end) - (Prelude.fromIntegral start))) * fraction)))))) :: Int32) :: Int))
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (Prelude.fromIntegral (jroundd (((Prelude.fromIntegral start)) + ((((Prelude.fromIntegral end) - ((Prelude.fromIntegral start)))) * fraction)))))) :: Int32) :: Int))
 
 
 -- Java overloads of RandomWithStep: calls the overload for the types of the arguments
@@ -825,13 +821,12 @@ randomWithStep_overload1_super object_ a1 a2 a3 = (randomWithStep_overload1_impl
 randomWithStep_overload1_impl :: GDUtil -> Double -> Double -> Double -> IO (Double)
 randomWithStep_overload1_impl this !min !max !step = do
     javaCatchReturn $ do
-        when ((max <= min) || (step <= 0.0)) $ do
+        when ((max <= min) || (step <= ((0 :: Double)))) $ do
             javaReturn (min :: Double)
         intervals <- jpure ((((max - min)) / step))
-        hoisted_N71361 <- (Math.ulp intervals)
-        choices <- jpure (((Prelude.fromIntegral (Prelude.floor (intervals + hoisted_N71361) :: Integer) :: Double) + 1))
-        hoisted_N71473 <- jrandom
-        jpure ((jmin (max) (min + ((Prelude.fromIntegral (Prelude.floor (hoisted_N71473 * choices) :: Integer) :: Double) * step))))
+        choices <- jpure (((Prelude.fromIntegral (Prelude.floor (intervals + (julp intervals)) :: Integer) :: Double) + ((1 :: Double))))
+        hoisted_N72178 <- jrandom
+        jpure ((jmin (max) (min + ((Prelude.fromIntegral (Prelude.floor (hoisted_N72178 * choices) :: Integer) :: Double) * step))))
 
 
 randomWithStep_overload2 :: (JavaObjectClass this_) => this_ -> Int -> Int -> Int -> IO (Int)
@@ -846,12 +841,12 @@ randomWithStep_overload2_impl this !min !max !step = do
         when (max <= min) $ do
             javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral (min) :: Int32) :: Int) :: Int)
         stride <- jpure ((Prelude.fromIntegral (jmax (1) (step))))
-        choices <- jpure (((jldiv (((Prelude.fromIntegral max) - (Prelude.fromIntegral min))) stride) + 1))
-        when (choices <= (Prelude.fromIntegral (2147483647 :: Int))) $ do
-            hoisted_N71854 <- (GDUtil.random this (jint ((jint (Prelude.fromIntegral choices)) - 1)))
-            javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (Prelude.fromIntegral (((Prelude.fromIntegral min) + (hoisted_N71854 * stride)))))) :: Int32) :: Int) :: Int)
-        hoisted_N71948 <- jrandom
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (Prelude.fromIntegral (((Prelude.fromIntegral min) + ((jd2l ((hoisted_N71948 * (Prelude.fromIntegral choices)))) * stride)))))) :: Int32) :: Int))
+        choices <- jpure (((jldiv (((Prelude.fromIntegral max) - ((Prelude.fromIntegral min)))) stride) + ((1 :: Int64))))
+        when (choices <= ((Prelude.fromIntegral (2147483647 :: Int)))) $ do
+            hoisted_N72623 <- (GDUtil.random_overload1 this (jint ((jint (Prelude.fromIntegral choices)) - 1)))
+            javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (Prelude.fromIntegral ((((Prelude.fromIntegral min)) + (((Prelude.fromIntegral hoisted_N72623)) * stride)))))) :: Int32) :: Int) :: Int)
+        hoisted_N72743 <- jrandom
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (Prelude.fromIntegral ((((Prelude.fromIntegral min)) + ((jd2l ((hoisted_N72743 * ((Prelude.fromIntegral choices))))) * stride)))))) :: Int32) :: Int))
 
 
 randomFloat :: (JavaObjectClass this_) => this_ -> Double -> IO (Float)
@@ -863,8 +858,8 @@ randomFloat_super object_ a1 = (randomFloat_impl (javaCast object_ :: GDUtil)) a
 randomFloat_impl :: GDUtil -> Double -> IO (Float)
 randomFloat_impl this !range = do
     javaCatchReturn $ do
-        when (range <= 0.0) $ do
-            javaReturn (0.0 :: Float)
+        when (range <= ((0 :: Double))) $ do
+            javaReturn ((0 :: Float) :: Float)
         (GDUtil.random_overload2 this range)
 
 
@@ -876,8 +871,8 @@ random_overload2_super object_ a1 = (random_overload2_impl (javaCast object_ :: 
 
 random_overload2_impl :: GDUtil -> Double -> IO (Float)
 random_overload2_impl this !range = do
-        hoisted_N72209 <- (MyRandomFactory.getAbsoluteNextInt ((jget (this).randomFactory)) (jd2i ((range * 1000.0))))
-        jpure ((((Prelude.realToFrac (jnumericDouble hoisted_N72209))) / 1000.0))
+        hoisted_N73037 <- (MyRandomFactory.getAbsoluteNextInt ((jget (this).randomFactory)) (jd2i ((range * ((1000 :: Double))))))
+        jpure ((((Prelude.fromIntegral hoisted_N73037)) / ((1000 :: Float))))
 
 
 -- Java overloads of RandomFloatInRange: calls the overload for the types of the arguments
@@ -898,11 +893,11 @@ randomFloatInRange_overload1_super object_ a1 a2 = (randomFloatInRange_overload1
 randomFloatInRange_overload1_impl :: GDUtil -> Double -> Double -> IO (Float)
 randomFloatInRange_overload1_impl this !min !max = do
         next <- jpure (((max - min)))
-        nextF <- jpure (((jd2f next) * 1000.0))
+        nextF <- jpure (((jd2f next) * ((1000 :: Float))))
         nextI <- jpure ((jroundf nextF))
         random <- (MyRandomFactory.getAbsoluteNextInt ((jget (this).randomFactory)) nextI)
         randomF <- jpure ((Prelude.fromIntegral random))
-        result <- jpure (((jd2f min) + ((randomF / 1000.0))))
+        result <- jpure (((jd2f min) + ((randomF / ((1000 :: Float))))))
         jpure (result)
 
 
@@ -914,11 +909,11 @@ randomFloatInRange_overload2_super object_ a1 a2 = (randomFloatInRange_overload2
 
 randomFloatInRange_overload2_impl :: GDUtil -> Float -> Float -> IO (Float)
 randomFloatInRange_overload2_impl this !min !max = do
-        nextF <- jpure ((((max - min)) * 1000.0))
+        nextF <- jpure ((((max - min)) * ((1000 :: Float))))
         nextI <- jpure ((jroundf nextF))
         random <- (MyRandomFactory.getAbsoluteNextInt ((jget (this).randomFactory)) nextI)
         randomF <- jpure ((Prelude.fromIntegral random))
-        result <- jpure ((min + ((randomF / 1000.0))))
+        result <- jpure ((min + ((randomF / ((1000 :: Float))))))
         jpure (result)
 
 
@@ -1318,7 +1313,7 @@ mouseX_j0_super object_ = (mouseX_j0_impl (javaCast object_ :: GDUtil))
 
 mouseX_j0_impl :: GDUtil -> IO (Int)
 mouseX_j0_impl this = do
-        (getX ((jget ((jget (this).gameGlobalsFactory)).point)))
+        (GPoint.getX ((jget ((jget (this).gameGlobalsFactory)).point)))
 
 
 mouseY_j0 :: (JavaObjectClass this_) => this_ -> IO (Int)
@@ -1329,7 +1324,7 @@ mouseY_j0_super object_ = (mouseY_j0_impl (javaCast object_ :: GDUtil))
 
 mouseY_j0_impl :: GDUtil -> IO (Int)
 mouseY_j0_impl this = do
-        (getY ((jget ((jget (this).gameGlobalsFactory)).point)))
+        (GPoint.getY ((jget ((jget (this).gameGlobalsFactory)).point)))
 
 
 mouseX_j2 :: (JavaObjectClass this_) => this_ -> String -> Int -> IO (Int)
@@ -1340,13 +1335,13 @@ mouseX_j2_super object_ a1 a2 = (mouseX_j2_impl (javaCast object_ :: GDUtil)) a1
 
 mouseX_j2_impl :: GDUtil -> String -> Int -> IO (Int)
 mouseX_j2_impl this !layer !camera = do
-        hoisted_N75325 <- (GDSceneGlobals.hasCurrent)
-        zoom <- jpure ((if hoisted_N75325 then (jio (GDInstructionState.cameraZoom ((jget ((jio (GDSceneGlobals.current))).instructions)) layer)) else 1.0))
-        hoisted_N75423 <- (GDUtil.mouseX_j0 this)
-        hoisted_N75438 <- (GDUtil.sceneWindowWidth this)
-        offset <- jpure ((jint (hoisted_N75423 - (jidiv hoisted_N75438 2))))
-        hoisted_N75474 <- (GDUtil.cameraX_j2 this layer camera)
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N75474 + (Prelude.fromInteger (jnumericInteger (jroundd ((Prelude.fromIntegral offset) / zoom))))))) :: Int32) :: Int))
+        hoisted_N76343 <- (GDSceneGlobals.hasCurrent)
+        zoom <- jpure ((if hoisted_N76343 then (jio (GDInstructionState.cameraZoom ((jget ((jio (GDSceneGlobals.current))).instructions)) layer)) else 1.0))
+        hoisted_N76452 <- (GDUtil.mouseX_j0 this)
+        hoisted_N76471 <- (GDUtil.sceneWindowWidth this)
+        offset <- jpure ((jint (hoisted_N76452 - (jidiv hoisted_N76471 2))))
+        hoisted_N76512 <- (GDUtil.cameraX_j2 this layer camera)
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N76512 + (jint (Prelude.fromIntegral (jroundd (((Prelude.fromIntegral offset)) / zoom))))))) :: Int32) :: Int))
 
 -- The Java overloads of MouseX by their parameter count
 class JArity_GDUtil_mouseX f_ where
@@ -1365,13 +1360,13 @@ mouseY_j2_super object_ a1 a2 = (mouseY_j2_impl (javaCast object_ :: GDUtil)) a1
 
 mouseY_j2_impl :: GDUtil -> String -> Int -> IO (Int)
 mouseY_j2_impl this !layer !camera = do
-        hoisted_N75648 <- (GDSceneGlobals.hasCurrent)
-        zoom <- jpure ((if hoisted_N75648 then (jio (GDInstructionState.cameraZoom ((jget ((jio (GDSceneGlobals.current))).instructions)) layer)) else 1.0))
-        hoisted_N75746 <- (GDUtil.mouseY_j0 this)
-        hoisted_N75761 <- (GDUtil.sceneWindowHeight this)
-        offset <- jpure ((jint (hoisted_N75746 - (jidiv hoisted_N75761 2))))
-        hoisted_N75797 <- (GDUtil.cameraY this layer camera)
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N75797 + (Prelude.fromInteger (jnumericInteger (jroundd ((Prelude.fromIntegral offset) / zoom))))))) :: Int32) :: Int))
+        hoisted_N76705 <- (GDSceneGlobals.hasCurrent)
+        zoom <- jpure ((if hoisted_N76705 then (jio (GDInstructionState.cameraZoom ((jget ((jio (GDSceneGlobals.current))).instructions)) layer)) else 1.0))
+        hoisted_N76814 <- (GDUtil.mouseY_j0 this)
+        hoisted_N76833 <- (GDUtil.sceneWindowHeight this)
+        offset <- jpure ((jint (hoisted_N76814 - (jidiv hoisted_N76833 2))))
+        hoisted_N76874 <- (GDUtil.cameraY this layer camera)
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N76874 + (jint (Prelude.fromIntegral (jroundd (((Prelude.fromIntegral offset)) / zoom))))))) :: Int32) :: Int))
 
 -- The Java overloads of MouseY by their parameter count
 class JArity_GDUtil_mouseY f_ where
@@ -1487,9 +1482,9 @@ cameraX_j2_super object_ a1 a2 = (cameraX_j2_impl (javaCast object_ :: GDUtil)) 
 
 cameraX_j2_impl :: GDUtil -> String -> Int -> IO (Int)
 cameraX_j2_impl this !layer !camera = do
-        hoisted_N76499 <- (GDSceneGlobals.hasCurrent)
-        hoisted_N76568 <- (GDUtil.sceneWindowWidth this)
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (((if hoisted_N76499 then (jio (GDInstructionState.cameraLeft ((jget ((jio (GDSceneGlobals.current))).instructions)) layer)) else 0)) + (jidiv hoisted_N76568 2)))) :: Int32) :: Int))
+        hoisted_N77639 <- (GDSceneGlobals.hasCurrent)
+        hoisted_N77719 <- (GDUtil.sceneWindowWidth this)
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (((if hoisted_N77639 then (jio (GDInstructionState.cameraLeft ((jget ((jio (GDSceneGlobals.current))).instructions)) layer)) else 0)) + (jidiv hoisted_N77719 2)))) :: Int32) :: Int))
 
 -- The Java overloads of CameraX by their parameter count
 class JArity_GDUtil_cameraX f_ where
@@ -1508,9 +1503,9 @@ cameraY_super object_ a1 a2 = (cameraY_impl (javaCast object_ :: GDUtil)) a1 a2
 
 cameraY_impl :: GDUtil -> String -> Int -> IO (Int)
 cameraY_impl this !layer !camera = do
-        hoisted_N76672 <- (GDSceneGlobals.hasCurrent)
-        hoisted_N76741 <- (GDUtil.sceneWindowHeight this)
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (((if hoisted_N76672 then (jio (GDInstructionState.cameraTop ((jget ((jio (GDSceneGlobals.current))).instructions)) layer)) else 0)) + (jidiv hoisted_N76741 2)))) :: Int32) :: Int))
+        hoisted_N77830 <- (GDSceneGlobals.hasCurrent)
+        hoisted_N77910 <- (GDUtil.sceneWindowHeight this)
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (((if hoisted_N77830 then (jio (GDInstructionState.cameraTop ((jget ((jio (GDSceneGlobals.current))).instructions)) layer)) else 0)) + (jidiv hoisted_N77910 2)))) :: Int32) :: Int))
 
 
 cameraWidth_j0 :: (JavaObjectClass this_) => this_ -> IO (Int)
@@ -1581,8 +1576,8 @@ timerElapsedTime_super object_ a1 = (timerElapsedTime_impl (javaCast object_ :: 
 
 timerElapsedTime_impl :: GDUtil -> TimeDelayHelper.TimeDelayHelper -> IO (Int64)
 timerElapsedTime_impl this timeDelayHelper = do
-        hoisted_N77119 <- (TimeDelayHelper.getElapsed timeDelayHelper (jget ((jget (this).globalsGameTickTimeDelayHelper)).lastStartTime))
-        jpure ((jquot hoisted_N77119 1000))
+        hoisted_N78311 <- (TimeDelayHelper.getElapsed timeDelayHelper (jget ((jget (this).globalsGameTickTimeDelayHelper)).lastStartTime))
+        jpure ((jldiv hoisted_N78311 ((1000 :: Int64))))
 
 
 getArgumentAsNumber :: (JavaObjectClass this_) => this_ -> Int -> IO (Int)
@@ -1649,7 +1644,7 @@ floor_overload3_super object_ a1 = (floor_overload3_impl (javaCast object_ :: GD
 
 floor_overload3_impl :: GDUtil -> Float -> IO (Float)
 floor_overload3_impl this !value = do
-        jpure ((Prelude.realToFrac (jnumericDouble (Prelude.fromIntegral (Prelude.floor (jf2d value) :: Integer) :: Double))))
+        jpure ((jd2f (Prelude.fromIntegral (Prelude.floor (jf2d value) :: Integer) :: Double)))
 
 
 floor_overload4 :: (JavaObjectClass this_) => this_ -> Double -> IO (Int)
@@ -1660,7 +1655,7 @@ floor_overload4_super object_ a1 = (floor_overload4_impl (javaCast object_ :: GD
 
 floor_overload4_impl :: GDUtil -> Double -> IO (Int)
 floor_overload4_impl this !value = do
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((Prelude.fromInteger (jnumericInteger (Prelude.fromIntegral (Prelude.floor value :: Integer) :: Double)))) :: Int32) :: Int))
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jd2i (Prelude.fromIntegral (Prelude.floor value :: Integer) :: Double))) :: Int32) :: Int))
 
 
 -- Java overloads of mod: calls the overload for the types of the arguments
@@ -1723,7 +1718,7 @@ angleDifference_super object_ a1 a2 = (angleDifference_impl (javaCast object_ ::
 
 angleDifference_impl :: GDUtil -> Double -> Double -> IO (Double)
 angleDifference_impl this !first !second = do
-        (Math.iEEEremainder (first - second) (360.0))
+        jpure ((jieeeRemainder (first - second) (360.0)))
 
 
 angleBetweenPositions :: (JavaObjectClass this_) => this_ -> Double -> Double -> Double -> Double -> IO (Double)
@@ -1734,7 +1729,7 @@ angleBetweenPositions_super object_ a1 a2 a3 a4 = (angleBetweenPositions_impl (j
 
 angleBetweenPositions_impl :: GDUtil -> Double -> Double -> Double -> Double -> IO (Double)
 angleBetweenPositions_impl this !x1 !y1 !x2 !y2 = do
-        jpure (((atan2 ((y2 - y1)) ((x2 - x1))) * 180 / pi))
+        jpure (((Prelude.atan2 ((y2 - y1)) ((x2 - x1))) * 180 / pi))
 
 
 clamp :: (JavaObjectClass this_) => this_ -> Int -> Int -> Int -> IO (Int)
@@ -1801,7 +1796,7 @@ round_overload4_super object_ a1 = (round_overload4_impl (javaCast object_ :: GD
 
 round_overload4_impl :: GDUtil -> Float -> IO (Float)
 round_overload4_impl this !value = do
-        jpure ((Prelude.realToFrac (jnumericDouble (jroundf value))))
+        jpure ((Prelude.fromIntegral (jroundf value)))
 
 
 -- Java overloads of abs: calls the overload for the types of the arguments
@@ -1985,28 +1980,35 @@ time_impl this !field = do
         now <- (Date.new_)
         case field of
             switchValue | switchValue == "timestamp" -> do
-                javaReturn =<< (fmap Prelude.fromIntegral (Date.getTime now))
+                javaReturn =<< (Date.getTime now)
             switchValue | switchValue == "hour" -> do
-                javaReturn =<< (fmap Prelude.fromIntegral (Date.getHours now))
+                hoisted_N81467 <- (Date.getHours now)
+                javaReturn ((Prelude.fromIntegral hoisted_N81467) :: Int64)
             switchValue | switchValue == "min" -> do
-                javaReturn =<< (fmap Prelude.fromIntegral (Date.getMinutes now))
+                hoisted_N81513 <- (Date.getMinutes now)
+                javaReturn ((Prelude.fromIntegral hoisted_N81513) :: Int64)
             switchValue | switchValue == "sec" -> do
-                javaReturn =<< (fmap Prelude.fromIntegral (Date.getSeconds now))
+                hoisted_N81559 <- (Date.getSeconds now)
+                javaReturn ((Prelude.fromIntegral hoisted_N81559) :: Int64)
             switchValue | switchValue == "mday" -> do
-                javaReturn =<< (fmap Prelude.fromIntegral (Date.getDate now))
+                hoisted_N81605 <- (Date.getDate now)
+                javaReturn ((Prelude.fromIntegral hoisted_N81605) :: Int64)
             switchValue | switchValue == "mon" -> do
-                javaReturn =<< (fmap Prelude.fromIntegral (Date.getMonth now))
+                hoisted_N81651 <- (Date.getMonth now)
+                javaReturn ((Prelude.fromIntegral hoisted_N81651) :: Int64)
             switchValue | switchValue == "year" -> do
-                javaReturn =<< (fmap Prelude.fromIntegral (Date.getYear now))
+                hoisted_N81697 <- (Date.getYear now)
+                javaReturn ((Prelude.fromIntegral hoisted_N81697) :: Int64)
             switchValue | switchValue == "wday" -> do
-                javaReturn =<< (fmap Prelude.fromIntegral (Date.getDay now))
+                hoisted_N81743 <- (Date.getDay now)
+                javaReturn ((Prelude.fromIntegral hoisted_N81743) :: Int64)
             switchValue | switchValue == "yday" -> do
-                hoisted_N80415 <- (Date.getTime now)
-                hoisted_N80451 <- (Date.getYear now)
-                hoisted_N80431 <- (Date.getTime ((jio (Date.new_3 (hoisted_N80451) 0 0))))
-                javaReturn ((jquot ((hoisted_N80415 - hoisted_N80431)) 86400000) :: Int64)
+                hoisted_N81801 <- (Date.getTime now)
+                hoisted_N81843 <- (Date.getYear now)
+                hoisted_N81820 <- (Date.getTime ((jio (Date.new_3 (hoisted_N81843) 0 0))))
+                javaReturn ((jldiv ((hoisted_N81801 - hoisted_N81820)) 86400000) :: Int64)
             _ -> do
-                javaReturn (0 :: Int64)
+                javaReturn ((0 :: Int64) :: Int64)
 
 
 timeFromStart :: (JavaObjectClass this_) => this_ -> IO (Int64)
@@ -2017,8 +2019,8 @@ timeFromStart_super object_ = (timeFromStart_impl (javaCast object_ :: GDUtil))
 
 timeFromStart_impl :: GDUtil -> IO (Int64)
 timeFromStart_impl this = do
-        hoisted_N80586 <- (GameTickTimeDelayHelper.getTimeFromStart ((jget (this).globalsGameTickTimeDelayHelper)))
-        jpure ((jquot hoisted_N80586 100))
+        hoisted_N81991 <- (GameTickTimeDelayHelper.getTimeFromStart ((jget (this).globalsGameTickTimeDelayHelper)))
+        jpure ((jldiv hoisted_N81991 ((100 :: Int64))))
 
 
 newLine :: (JavaObjectClass this_) => this_ -> IO (String)
@@ -2062,8 +2064,8 @@ startedTouchCount_super object_ = (startedTouchCount_impl (javaCast object_ :: G
 
 startedTouchCount_impl :: GDUtil -> IO (Int)
 startedTouchCount_impl this = do
-        hoisted_N80775 <- (GDSceneGlobals.current)
-        (GDInstructionState.startedTouches ((jget (hoisted_N80775).instructions)))
+        hoisted_N82208 <- (GDSceneGlobals.current)
+        (GDInstructionState.startedTouches ((jget (hoisted_N82208).instructions)))
 
 
 startedTouchId :: (JavaObjectClass this_) => this_ -> Int -> IO (Int)
@@ -2074,8 +2076,8 @@ startedTouchId_super object_ a1 = (startedTouchId_impl (javaCast object_ :: GDUt
 
 startedTouchId_impl :: GDUtil -> Int -> IO (Int)
 startedTouchId_impl this !index = do
-        hoisted_N80837 <- (GDSceneGlobals.current)
-        (GDInstructionState.startedId ((jget (hoisted_N80837).instructions)) index)
+        hoisted_N82276 <- (GDSceneGlobals.current)
+        (GDInstructionState.startedId ((jget (hoisted_N82276).instructions)) index)
 
 
 touchX_j1 :: (JavaObjectClass this_) => this_ -> Int -> IO (Int)
@@ -2086,8 +2088,8 @@ touchX_j1_super object_ a1 = (touchX_j1_impl (javaCast object_ :: GDUtil)) a1
 
 touchX_j1_impl :: GDUtil -> Int -> IO (Int)
 touchX_j1_impl this !touchId = do
-        hoisted_N80933 <- (GDSceneGlobals.current)
-        (GDInstructionState.touchCoordinate ((jget (hoisted_N80933).instructions)) touchId True)
+        hoisted_N82379 <- (GDSceneGlobals.current)
+        (GDInstructionState.touchCoordinate ((jget (hoisted_N82379).instructions)) touchId True)
 
 
 touchY_j1 :: (JavaObjectClass this_) => this_ -> Int -> IO (Int)
@@ -2098,8 +2100,8 @@ touchY_j1_super object_ a1 = (touchY_j1_impl (javaCast object_ :: GDUtil)) a1
 
 touchY_j1_impl :: GDUtil -> Int -> IO (Int)
 touchY_j1_impl this !touchId = do
-        hoisted_N81033 <- (GDSceneGlobals.current)
-        (GDInstructionState.touchCoordinate ((jget (hoisted_N81033).instructions)) touchId False)
+        hoisted_N82487 <- (GDSceneGlobals.current)
+        (GDInstructionState.touchCoordinate ((jget (hoisted_N82487).instructions)) touchId False)
 
 
 touchX_j3 :: (JavaObjectClass this_) => this_ -> Int -> String -> Int -> IO (Int)
@@ -2110,10 +2112,10 @@ touchX_j3_super object_ a1 a2 a3 = (touchX_j3_impl (javaCast object_ :: GDUtil))
 
 touchX_j3_impl :: GDUtil -> Int -> String -> Int -> IO (Int)
 touchX_j3_impl this !touchId !name !unknown = do
-        hoisted_N81123 <- (GDUtil.touchX_j1 this touchId)
-        hoisted_N81159 <- (GDSceneGlobals.current)
-        hoisted_N81145 <- (GDInstructionState.cameraLeft ((jget (hoisted_N81159).instructions)) name)
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N81123 + hoisted_N81145))) :: Int32) :: Int))
+        hoisted_N82582 <- (GDUtil.touchX_j1 this touchId)
+        hoisted_N82626 <- (GDSceneGlobals.current)
+        hoisted_N82608 <- (GDInstructionState.cameraLeft ((jget (hoisted_N82626).instructions)) name)
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N82582 + hoisted_N82608))) :: Int32) :: Int))
 
 -- The Java overloads of TouchX by their parameter count
 class JArity_GDUtil_touchX f_ where
@@ -2132,10 +2134,10 @@ touchY_j3_super object_ a1 a2 a3 = (touchY_j3_impl (javaCast object_ :: GDUtil))
 
 touchY_j3_impl :: GDUtil -> Int -> String -> Int -> IO (Int)
 touchY_j3_impl this !touchId !name !unknown = do
-        hoisted_N81290 <- (GDUtil.touchY_j1 this touchId)
-        hoisted_N81326 <- (GDSceneGlobals.current)
-        hoisted_N81312 <- (GDInstructionState.cameraTop ((jget (hoisted_N81326).instructions)) name)
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N81290 + hoisted_N81312))) :: Int32) :: Int))
+        hoisted_N82762 <- (GDUtil.touchY_j1 this touchId)
+        hoisted_N82806 <- (GDSceneGlobals.current)
+        hoisted_N82788 <- (GDInstructionState.cameraTop ((jget (hoisted_N82806).instructions)) name)
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N82762 + hoisted_N82788))) :: Int32) :: Int))
 
 -- The Java overloads of TouchY by their parameter count
 class JArity_GDUtil_touchY f_ where
@@ -2233,7 +2235,7 @@ toString_overload2_super object_ a1 = (toString_overload2_impl (javaCast object_
 toString_overload2_impl :: GDUtil -> Int -> IO (String)
 toString_overload2_impl this !value = do
     javaCatchReturn $ do
-        (GDUtil.abs this value) >>= \javaGuardValue_ -> if (javaGuardValue_ > 499) then do
+        (GDUtil.abs_overload1 this value) >>= \javaGuardValue_ -> if (javaGuardValue_ > 499) then do
             javaReturn ((javaToString value))
         else do
             javaReturn =<< (SmallIntegerSingletonFactory.getString ((jget (this).smallIntegerSingletonFactory)) value)
@@ -2289,9 +2291,9 @@ toString_overload4_super object_ a1 = (toString_overload4_impl (javaCast object_
 
 toString_overload4_impl :: GDUtil -> Float -> IO (String)
 toString_overload4_impl this !value = do
-        hoisted_N82576 <- (StringMaker.length ((jget (this).fStringMaker)))
-        Control.Monad.void (StringMaker.delete ((jget (this).fStringMaker)) 0 (hoisted_N82576))
-        (StringMaker.toString ((jio (StringMaker.appendfloat ((jget (this).fStringMaker)) value))))
+        hoisted_N84126 <- (StringMaker.length ((jget (this).fStringMaker)))
+        Control.Monad.void (StringMaker.delete ((jget (this).fStringMaker)) 0 (hoisted_N84126))
+        (StringMaker.toString ((jio (StringMaker.appendfloat ((jget (this).fStringMaker)) (value)))))
 
 
 toNotString :: (JavaObjectClass this_) => this_ -> Int -> IO (Int)

@@ -31,6 +31,7 @@ import qualified GDInstruction -- same package or java.lang
 import qualified GDSettingsDialog -- same package or java.lang
 import qualified GDObject -- same package or java.lang
 import qualified GDInstructionVariables -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified GDInstructionOperands -- same package or java.lang
 import qualified ArrayList -- java.util.ArrayList
 import qualified LinkedHashMap -- java.util.LinkedHashMap
@@ -183,7 +184,7 @@ initFields_ this = do
     jset this.claimed ((Prelude.fromIntegral ((Prelude.negate 1) :: Int)))
     jset this.sampled ((Prelude.fromIntegral ((Prelude.negate 1) :: Int)))
     jset this.banner ("")
-    jset this.previousScale (1.0)
+    jset this.previousScale ((1 :: Double))
     pure ()
 
 new_6 :: GDQuestUI.GDQuestUI -> String -> String -> String -> Int -> Int -> IO Panel
@@ -218,7 +219,7 @@ show_impl this state !open = do
         when ("PauseDialog" == (jget (this).type_)) $ do
             when open $ do
                 jset (this).previousScale ((jget (state).timeScale))
-            jset (state).timeScale ((if open then 0 else (jget (this).previousScale)))
+            jset (state).timeScale ((if open then (0 :: Double) else (jget (this).previousScale)))
         jset (this).opened (open)
         when (Prelude.not open) $ do
             assignedValue <- (GDInstructionState.frameIndex state)
@@ -251,15 +252,17 @@ input_impl this data_ layer = do
                 when (((Prelude.not (jget ((jget task)).claimed)) && ((jget ((jget task)).progress) >= (jget ((jget task)).target))) && ((jio (GDInstructionState.titleHit state layer (jarrayFromList [(jget (this).width), (jget (this).height), 12, (jint (54 + (jint ((jget row) * 44)))), (jint ((jget (this).width) - 24)), 40] :: JavaArray Int))) == 0)) $ do
                     jset (this).claimed (frame)
                     jset ((jget task)).claimed (True)
-                    Control.Monad.void (GDInstructionVariables.set ((jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).variables)) (jget (layer).gdObject) "ClaimedAmount" (jget ((jget task)).reward))
+                    hoisted_N69263 <- jpure ((jget (layer).gdObject))
+                    Control.Monad.void (GDInstructionVariables.set ((jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).variables)) (hoisted_N69263) "ClaimedAmount" ((jget ((jget task)).reward)))
                 jset row (jint ((jget row) + 1))
         else if ("PauseDialog" == (jget (this).type_)) then do
             (GDInstructionState.titleHit state layer (jarrayFromList [(jget (this).width), (jget (this).height), 0, 50, (jget (this).width), (jint ((jget (this).height) - 50))] :: JavaArray Int)) >>= \javaGuardValue_ -> when (javaGuardValue_ == 0) $ do
                 Control.Monad.void (Panel.show this state False)
         else readIORef (this).interactive >>= \javaGuardValue_ -> when javaGuardValue_ $ do
             slot <- newIORef =<< jpure (0 :: Int)
-            Control.Exception.handle (\JavaBreak -> pure ()) $ (keySet ((jget ((jget (this).ui)).items))) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: String) >>= \key -> javaIteration (pure ()) $ do
-                item <- (fmap (\value_ -> javaCast value_ :: GDQuestUIItem.GDQuestUIItem) (get ((jget ((jget (this).ui)).items)) (jget key)))
+            Control.Exception.handle (\JavaBreak -> pure ()) $ (LinkedHashMap.keySet ((jget ((jget (this).ui)).items))) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: String) >>= \key -> javaIteration (pure ()) $ do
+                hoisted_N67793 <- (LinkedHashMap.get ((jget ((jget (this).ui)).items)) (jget key))
+                item <- jpure ((javaCast hoisted_N67793 :: GDQuestUIItem.GDQuestUIItem))
                 readIORef (item).count >>= \javaGuardValue_ -> when (javaGuardValue_ < 1) $ do
                     throwIO JavaContinue
                 bar <- jpure (("InventoryBar" == (jget (this).type_)))
@@ -293,17 +296,17 @@ process_impl this data_ layer !op = do
             switchValue | switchValue == "IsOpen" -> do
                 javaReturn ((jget (this).opened) :: Bool)
             switchValue | switchValue == "WasClosed" -> do
-                hoisted_N69266 <- jpure ((jget (this).closed))
-                hoisted_N69277 <- (GDInstructionState.frameIndex state)
-                javaReturn ((hoisted_N69266 == hoisted_N69277) :: Bool)
+                hoisted_N69768 <- jpure ((jget (this).closed))
+                hoisted_N69782 <- (GDInstructionState.frameIndex state)
+                javaReturn ((hoisted_N69768 == hoisted_N69782) :: Bool)
             switchValue | switchValue == "WasItemUsed" -> do
-                hoisted_N69318 <- jpure ((jget (this).used))
-                hoisted_N69329 <- (GDInstructionState.frameIndex state)
-                javaReturn ((hoisted_N69318 == hoisted_N69329) :: Bool)
+                hoisted_N69829 <- jpure ((jget (this).used))
+                hoisted_N69843 <- (GDInstructionState.frameIndex state)
+                javaReturn ((hoisted_N69829 == hoisted_N69843) :: Bool)
             switchValue | switchValue == "WasRewardClaimed" -> do
-                hoisted_N69370 <- jpure ((jget (this).claimed))
-                hoisted_N69381 <- (GDInstructionState.frameIndex state)
-                javaReturn ((hoisted_N69370 == hoisted_N69381) :: Bool)
+                hoisted_N69890 <- jpure ((jget (this).claimed))
+                hoisted_N69904 <- (GDInstructionState.frameIndex state)
+                javaReturn ((hoisted_N69890 == hoisted_N69904) :: Bool)
             switchValue | switchValue == "Toggle" -> do
                 Control.Monad.void (Panel.show this state (Prelude.not (jget (this).opened)))
                 pure ()
@@ -314,63 +317,63 @@ process_impl this data_ layer !op = do
                 Control.Monad.void (Panel.show this state False)
                 pure ()
             switchValue | switchValue == "SetInteractive" -> do
-                hoisted_N69605 <- (GDInstruction.p data_ 1)
-                jset (this).interactive ((Prelude.map Data.Char.toLower "yes" == Prelude.map Data.Char.toLower (hoisted_N69605)))
+                hoisted_N70161 <- (GDInstruction.p data_ 1)
+                jset (this).interactive ((Prelude.map Data.Char.toLower "yes" == Prelude.map Data.Char.toLower (hoisted_N70161)))
                 pure ()
             switchValue | switchValue == "StartMission" -> do
-                hoisted_N69694 <- (GDInstruction.p data_ 1)
-                hoisted_N69677 <- (GDInstruction.text data_ (hoisted_N69694))
-                hoisted_N69741 <- (GDInstruction.p data_ 2)
-                hoisted_N69724 <- (GDInstruction.text data_ (hoisted_N69741))
-                jset (this).banner ((jconcatStrings [(hoisted_N69677), ("  -  "), (hoisted_N69724)]))
-                hoisted_N69791 <- jcurrentTimeMillis
-                jset (this).until ((hoisted_N69791 + 4000))
+                hoisted_N70271 <- (GDInstruction.p data_ 1)
+                hoisted_N70250 <- (GDInstruction.text data_ (hoisted_N70271))
+                hoisted_N70329 <- (GDInstruction.p data_ 2)
+                hoisted_N70308 <- (GDInstruction.text data_ (hoisted_N70329))
+                jset (this).banner ((jconcatStrings [(hoisted_N70250), ("  -  "), (hoisted_N70308)]))
+                hoisted_N70389 <- jcurrentTimeMillis
+                jset (this).until ((hoisted_N70389 + ((4000 :: Int64))))
                 pure ()
             switchValue | switchValue == "CompleteMission" -> do
                 jset (this).banner (jforceString ("Mission complete!"))
-                hoisted_N69879 <- jcurrentTimeMillis
-                jset (this).until ((hoisted_N69879 + 4000))
+                hoisted_N70501 <- jcurrentTimeMillis
+                jset (this).until ((hoisted_N70501 + ((4000 :: Int64))))
                 pure ()
             switchValue | switchValue == "AddMission" || switchValue == "AddObjective" -> do
                 jset mission ((op == "AddMission"))
-                hoisted_N70007 <- (GDInstruction.p data_ 1)
-                hoisted_N69990 <- (GDInstruction.text data_ (hoisted_N70007))
-                hoisted_N70062 <- (GDInstruction.p data_ 2)
-                hoisted_N70045 <- (GDInstruction.text data_ (hoisted_N70062))
-                hoisted_N70090 <- (GDInstruction.n data_ (if (jget mission) then 4 else 3))
-                hoisted_N70032 <- (Task.new_3 (hoisted_N70045) (jd2i hoisted_N70090) (if (jget mission) then (jd2i (jio (GDInstruction.n data_ 5))) else 0))
-                Control.Monad.void (LinkedHashMap.put ((jget (this).tasks)) (hoisted_N69990) (hoisted_N70032))
+                hoisted_N70657 <- (GDInstruction.p data_ 1)
+                hoisted_N70636 <- (GDInstruction.text data_ (hoisted_N70657))
+                hoisted_N70722 <- (GDInstruction.p data_ 2)
+                hoisted_N70701 <- (GDInstruction.text data_ (hoisted_N70722))
+                hoisted_N70756 <- (GDInstruction.n data_ (if (jget mission) then 4 else 3))
+                hoisted_N70687 <- (Task.new_3 (hoisted_N70701) (jd2i hoisted_N70756) (if (jget mission) then (jd2i (jio (GDInstruction.n data_ 5))) else 0))
+                Control.Monad.void (LinkedHashMap.put ((jget (this).tasks)) (hoisted_N70636) (hoisted_N70687))
                 pure ()
             switchValue | switchValue == "AddObjectiveProgress" || switchValue == "CompleteObjective" || switchValue == "SetMissionProgress" || switchValue == "AddMissionProgress" -> do
-                hoisted_N70291 <- (GDInstruction.p data_ 1)
-                hoisted_N70274 <- (GDInstruction.text data_ (hoisted_N70291))
-                assignedValue <- (fmap javaCast (LinkedHashMap.get ((jget (this).tasks)) (hoisted_N70274)))
-                jset task (assignedValue)
+                hoisted_N70991 <- (GDInstruction.p data_ 1)
+                hoisted_N70970 <- (GDInstruction.text data_ (hoisted_N70991))
+                hoisted_N70945 <- (LinkedHashMap.get ((jget (this).tasks)) (hoisted_N70970))
+                jset task ((javaCast hoisted_N70945 :: Task.Task))
                 readIORef task >>= \javaGuardValue_ -> when (javaGuardValue_ == javaNull) $ do
                     javaReturn (False :: Bool)
                 if (op == "CompleteObjective") then do
                     jset ((jget task)).progress ((jget ((jget task)).target))
                 else if (op == "SetMissionProgress") then do
-                    hoisted_N70499 <- (GDInstruction.n data_ 2)
-                    jset ((jget task)).progress ((jd2i hoisted_N70499))
+                    hoisted_N71241 <- (GDInstruction.n data_ 2)
+                    jset ((jget task)).progress ((jd2i hoisted_N71241))
                 else do
-                    hoisted_N70436 <- (GDInstruction.n data_ 2)
-                    jset ((jget task)).progress ((jint ((jget ((jget task)).progress) + (jd2i hoisted_N70436))))
+                    hoisted_N71169 <- (GDInstruction.n data_ 2)
+                    jset ((jget task)).progress ((jint ((jget ((jget task)).progress) + (jd2i hoisted_N71169))))
                 pure ()
             switchValue | switchValue == "PointToObject" -> do
                 assignedValue <- (ArrayList.new_)
                 jset targets (assignedValue)
-                hoisted_N70644 <- (GDInstruction.p data_ 2)
-                Control.Monad.void (GDInstruction.collect data_ (hoisted_N70644) (jget targets))
-                hoisted_N70700 <- (ArrayList.isEmpty ((jget targets)))
-                jset (this).pointing ((Prelude.not hoisted_N70700))
+                hoisted_N71403 <- (GDInstruction.p data_ 2)
+                Control.Monad.void (GDInstruction.collect data_ (hoisted_N71403) (jget targets))
+                hoisted_N71471 <- (ArrayList.isEmpty ((jget targets)))
+                jset (this).pointing ((Prelude.not hoisted_N71471))
                 readIORef (this).pointing >>= \javaGuardValue_ -> when javaGuardValue_ $ do
-                    hoisted_N70770 <- (ArrayList.get ((jget targets)) 0)
-                    assignedValue <- (GDObject.centerX ((jget (hoisted_N70770).gdObject)))
+                    hoisted_N71559 <- (ArrayList.get ((jget targets)) 0)
+                    assignedValue <- (GDObject.centerX ((jget (((javaCast hoisted_N71559 :: GDGameLayer.GDGameLayer))).gdObject)))
                     jset (this).markerX (assignedValue)
-                    hoisted_N70833 <- (ArrayList.get ((jget targets)) 0)
-                    hoisted_N70819 <- (GDObject.y ((jget (hoisted_N70833).gdObject)))
-                    jset (this).markerY ((jint (hoisted_N70819 - 16)))
+                    hoisted_N71645 <- (ArrayList.get ((jget targets)) 0)
+                    hoisted_N71623 <- (GDObject.y ((jget (((javaCast hoisted_N71645 :: GDGameLayer.GDGameLayer))).gdObject)))
+                    jset (this).markerY ((jint (hoisted_N71623 - 16)))
                 pure ()
             switchValue | switchValue == "ClearTarget" -> do
                 jset (this).pointing (False)
@@ -393,12 +396,12 @@ paint_impl this graphics !x !y = do
             javaReturn (())
         oldFont <- (Graphics.getFont graphics)
         oldColor <- (Graphics.getColor graphics)
-        flip Control.Exception.finally (do
+        (\cleanup_ action_ -> Control.Exception.finally action_ cleanup_) (do
             Control.Monad.void (Graphics.setFont graphics oldFont)
-            Control.Monad.void (Graphics.setColor graphics oldColor)
+            Control.Monad.void (Graphics.setColor_j1 graphics oldColor)
             ) $ do
-            hoisted_N71309 <- (Font.getFont (Font.fACE_SYSTEM) (Font.sTYLE_BOLD) 16)
-            Control.Monad.void (Graphics.setFont graphics (hoisted_N71309))
+            hoisted_N72169 <- (Font.getFont (Font.fACE_SYSTEM) (Font.sTYLE_BOLD) 16)
+            Control.Monad.void (Graphics.setFont graphics (hoisted_N72169))
             when ((jget (this).type_) == "ObjectiveMarker") $ do
                 readIORef (this).pointing >>= \javaGuardValue_ -> when javaGuardValue_ $ do
                     Control.Monad.void (GDSettingsDialog.center graphics "V" (jget (this).markerX) (jget (this).markerY))
@@ -414,7 +417,7 @@ paint_impl this graphics !x !y = do
                 Control.Monad.void (GDSettingsDialog.center graphics "Resume" (jint (x + (jidiv (jget (this).width) 2))) (jint (y + (jidiv (jget (this).height) 2))))
             else if (Data.List.isPrefixOf "Inventory" (jget (this).type_)) then do
                 slot <- newIORef =<< jpure (0 :: Int)
-                (values ((jget ((jget (this).ui)).items))) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: GDQuestUIItem.GDQuestUIItem) >>= \item -> javaIteration (pure ()) $ do
+                (LinkedHashMap.values ((jget ((jget (this).ui)).items))) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: GDQuestUIItem.GDQuestUIItem) >>= \item -> javaIteration (pure ()) $ do
                     readIORef ((jget item)).count >>= \javaGuardValue_ -> when (javaGuardValue_ < 1) $ do
                         throwIO JavaContinue
                     bar <- jpure (((jget (this).type_) == "InventoryBar"))

@@ -64,7 +64,7 @@ GDLevelSelector::GDLevelSelector(JavaBlank javaBlank) {
         }
 
         auto GDLevelSelector::NONE_owner() -> JavaVar<GDLevelSelector*>& { static JavaOnce<JavaVar<GDLevelSelector*>> value; return value.get([](JavaVar<GDLevelSelector*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDLevelSelector>().get())); }); }
-/*final*/JavaFin<GDLevelSelector*> GDLevelSelector::NONE = std::move(GDLevelSelector::NONE_owner());
+decltype(GDLevelSelector::NONE) GDLevelSelector::NONE = std::move(GDLevelSelector::NONE_owner());
 
 GDLevelSelector::GDLevelSelector() : GDLevelSelector(javaBlankValue) {
             (JavaTemps(), this->javaConstruct());

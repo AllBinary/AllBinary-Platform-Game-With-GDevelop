@@ -1,4 +1,4 @@
-workhaskell/j2me/GDGameDesktopCompatibilityHsM/src/main/java
+workhaskell/j2me/GDGameDesktopCompatibilityHsM/src/main/java/org/allbinary/game/layer/GDLayerBounds.hs
 AllBinary-Platform-Integrationhaskell/graphics/layer/TiledJSONJavaLibraryHsM/src/main/java/org/mapeditor/core/MapData.hs
 GDGamesP/platform/j2se/GDGameJ2SEWithSWTHsM/src/main/java
 GDGamesP/platform/j2se/GDGameJ2SEJavaLibraryHsM/src/main/java

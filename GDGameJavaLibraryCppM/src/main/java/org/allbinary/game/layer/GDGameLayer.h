@@ -686,12 +686,12 @@ public: void javaConstruct(Animation* primitiveDrawing, BasicArrayList* gameLaye
 
     public: virtual void setRotation(int16_t angleAdjustment);
 
-    /*protected*/ public: JavaArray<IndexedAnimation*> getInitIndexedAnimationInterfaceArray();
+    /*protected*/ public: virtual JavaArray<IndexedAnimation*> getInitIndexedAnimationInterfaceArray();
 
     /*protected*/ public: virtual void setIndexedAnimationInterfaceArray(JavaArray<IndexedAnimation*> animationInterface);
     /*protected*/ public: //array parameters by reference: temporaries
 
-    public: JavaArray<IndexedAnimation*> getIndexedAnimationInterfaceArray();
+    public: virtual JavaArray<IndexedAnimation*> getIndexedAnimationInterfaceArray();
 
     public: virtual IndexedAnimation* getIndexedAnimationInterface();
 

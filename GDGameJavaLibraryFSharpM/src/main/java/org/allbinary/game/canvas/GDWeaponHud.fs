@@ -6,8 +6,8 @@ namespace rec AllBinary
 type GDWeaponHud =
     [<DefaultValue(false)>] val mutable slots : ArrayList
     [<DefaultValue(false)>] val mutable hotkeys : bool
-    [<DefaultValue(false)>] val mutable width_jfield : int
-    [<DefaultValue(false)>] val mutable height_jfield : int
+    [<DefaultValue(false)>] val mutable width : int
+    [<DefaultValue(false)>] val mutable height : int
     [<DefaultValue(false)>] val mutable bounds : int[]
     [<DefaultValue(false)>] val mutable selected_jfield : int
     [<DefaultValue(false)>] val mutable changedFrame : int64
@@ -47,8 +47,8 @@ type GDWeaponHud =
             this.jfields_GDWeaponHud()
             this.jctor1(width, height, hotkeys)
     member this.jctor1(width: int, height: int, hotkeys: bool) : unit =
-        this.width_jfield <- width
-        this.height_jfield <- height
+        this.width <- width
+        this.height <- height
         this.hotkeys <- hotkeys
         ()
     
@@ -58,32 +58,32 @@ type GDWeaponHud =
             jflow <- 1
         if jflow = 0 then
             while this.slots.size() < index do
-                ignore (this.slots.add((new Slot())))
-            let mutable slot : Slot = (box (this.slots.get((index - 1))) :?> Slot)
+                ignore (this.slots.add((new GDWeaponHud_Slot())))
+            let mutable slot : GDWeaponHud_Slot = (box (this.slots.get((index - 1))) :?> GDWeaponHud_Slot)
             slot.name <- name
             slot.locked <- locked
             GDWeaponHud.ammo_jstatic(slot, magazine, capacity, reserve)
             if (this.selected_jfield = 0) && (not (locked)) then
                 this.selected_jfield <- index
             this.bounds <- (Array.zeroCreate<int> (2 + (this.slots.size() * 4)))
-            let mutable step : int = JR.idiv(this.width_jfield, this.slots.size())
+            let mutable step : int = JR.idiv(this.width, this.slots.size())
             let mutable i : int = 0
             while i < this.slots.size() do
                 let mutable at : int = 2 + (4 * i)
                 this.bounds.[at] <- step * i
-                this.bounds.[at + 1] <- (this.height_jfield * 2) / 3
+                this.bounds.[at + 1] <- (this.height * 2) / 3
                 this.bounds.[at + 2] <- step - 2
-                this.bounds.[at + 3] <- this.height_jfield / 3
+                this.bounds.[at + 3] <- this.height / 3
                 i <- i + 1
     
-    static member ammo_jstatic(slot: Slot, magazine: int, capacity: int, reserve: int) : unit =
-        slot.capacity_jfield <- JMath.max(1, capacity)
-        slot.magazine <- JMath.min(slot.capacity_jfield, magazine)
+    static member ammo_jstatic(slot: GDWeaponHud_Slot, magazine: int, capacity: int, reserve: int) : unit =
+        slot.capacity <- JMath.max(1, capacity)
+        slot.magazine <- JMath.min(slot.capacity, magazine)
         slot.reserve <- reserve
     
     member this.select_(index: int, frame: int64) : unit =
         let mutable jflow = 0
-        if (((index < 1) || (index > this.slots.size())) || (this.selected_jfield = index)) || this.slots.get((index - 1)).locked then
+        if (((index < 1) || (index > this.slots.size())) || (this.selected_jfield = index)) || ((box (this.slots.get((index - 1))) :?> GDWeaponHud_Slot)).locked then
             jflow <- 1
         if jflow = 0 then
             this.selected_jfield <- index
@@ -111,14 +111,14 @@ type GDWeaponHud =
     
     member this.ammo(magazine: int, capacity: int, reserve: int) : unit =
         if this.selected_jfield > 0 then
-            GDWeaponHud.ammo_jstatic(this.slots.get((this.selected_jfield - 1)), magazine, capacity, reserve)
+            GDWeaponHud.ammo_jstatic((box (this.slots.get((this.selected_jfield - 1))) :?> GDWeaponHud_Slot), magazine, capacity, reserve)
     
     member this.reload(remaining: float, duration: float) : unit =
         this.remaining <- JMath.max(0.0, remaining)
         this.duration <- JMath.max(0.0, duration)
     
     member this.flash(now: int64, empty: bool) : unit =
-        this.flashUntil <- now + int64 (int64 (GDWeaponHud.FLASH_MILLIS))
+        this.flashUntil <- now + (int64 (GDWeaponHud.FLASH_MILLIS))
         this.flashColor <- (if empty then GDWeaponHud.LOW else GDWeaponHud.TEXT)
     
     member this.paint(graphics: Graphics, x: int, y: int, now: int64) : unit =
@@ -126,16 +126,16 @@ type GDWeaponHud =
         if this.selected_jfield = 0 then
             jflow <- 1
         if jflow = 0 then
-            let mutable slot : Slot = (box (this.slots.get((this.selected_jfield - 1))) :?> Slot)
+            let mutable slot : GDWeaponHud_Slot = (box (this.slots.get((this.selected_jfield - 1))) :?> GDWeaponHud_Slot)
             let mutable color : int = graphics.getColor()
-            let mutable accent : int = (if now < this.flashUntil then this.flashColor else (if (slot.magazine >= 0) && ((slot.magazine * 4) <= slot.capacity_jfield) then GDWeaponHud.LOW else GDWeaponHud.ACTIVE))
-            GDSettingsDialog.box(graphics, x, y, this.width_jfield, this.height_jfield, GDWeaponHud.PANEL)
-            let mutable label : string = (if slot.magazine < 0 then "Unlimited" else JR.nn(JR.str(slot.magazine) + JR.nn(" / ")) + JR.str(((if slot.reserve < 0 then "Unlimited" else slot.reserve))))
-            GDSettingsDialog.text(graphics, slot.name, (x + 8), (y + (this.height_jfield / 6)), GDWeaponHud.TEXT)
-            GDSettingsDialog.text(graphics, label, (x + 8), (y + ((this.height_jfield * 2) / 5)), accent)
-            let mutable fill : float = (if (this.remaining > float (0.0)) && (this.duration > float (0.0)) then JMath.max(0.0, (float (1.0) - (this.remaining / this.duration))) else (if slot.magazine < 0 then float (1) else float (slot.magazine) / float (float (slot.capacity_jfield))))
+            let mutable accent : int = (if now < this.flashUntil then this.flashColor else (if (slot.magazine >= 0) && ((slot.magazine * 4) <= slot.capacity) then GDWeaponHud.LOW else GDWeaponHud.ACTIVE))
+            GDSettingsDialog.box(graphics, x, y, this.width, this.height, GDWeaponHud.PANEL)
+            let mutable label : string = (if slot.magazine < 0 then "Unlimited" else JR.nn(JR.str(slot.magazine) + JR.nn(" / ")) + JR.str(((if slot.reserve < 0 then (box ("Unlimited")) else (box (Integer.valueOf(slot.reserve)))))))
+            GDSettingsDialog.text(graphics, slot.name, (x + 8), (y + (this.height / 6)), GDWeaponHud.TEXT)
+            GDSettingsDialog.text(graphics, label, (x + 8), (y + ((this.height * 2) / 5)), accent)
+            let mutable fill : float = (if (this.remaining > (0.0)) && (this.duration > (0.0)) then JMath.max(0.0, ((1.0) - (this.remaining / this.duration))) else (if slot.magazine < 0 then 1.0 else float (slot.magazine) / (float (slot.capacity))))
             graphics.setColor((0xff000000 ||| accent))
-            graphics.fillRect((x + 8), (y + ((this.height_jfield * 11) / 20)), JR.d2i(float ((float (float ((this.width_jfield - 16))) * fill))), 4)
+            graphics.fillRect((x + 8), (y + ((this.height * 11) / 20)), JR.d2i(float (((float ((this.width - 16))) * fill))), 4)
             let mutable i : int = 0
             while i < this.slots.size() do
                 let mutable at : int = 2 + (4 * i)
@@ -144,31 +144,31 @@ type GDWeaponHud =
                 let mutable w : int = this.bounds.[at + 2]
                 let mutable h : int = this.bounds.[at + 3]
                 GDSettingsDialog.box(graphics, left, top, w, h, (if this.selected_jfield = (i + 1) then accent else GDWeaponHud.DISABLED))
-                GDSettingsDialog.text(graphics, (if this.slots.get(i).locked then "-" else Integer.toString_jstatic((i + 1))), ((left + (w / 2)) - 4), (top + (h / 2)), (if this.selected_jfield = (i + 1) then GDWeaponHud.PANEL else GDWeaponHud.TEXT))
+                GDSettingsDialog.text(graphics, (if ((box (this.slots.get(i)) :?> GDWeaponHud_Slot)).locked then "-" else Integer.toString_jstatic((i + 1))), ((left + (w / 2)) - 4), (top + (h / 2)), (if this.selected_jfield = (i + 1) then GDWeaponHud.PANEL else GDWeaponHud.TEXT))
                 i <- i + 1
             graphics.setColor(color)
         ()
 
 
 [<AllowNullLiteral>]
-type Slot =
+type GDWeaponHud_Slot =
     [<DefaultValue(false)>] val mutable name : string
     [<DefaultValue(false)>] val mutable magazine : int
-    [<DefaultValue(false)>] val mutable capacity_jfield : int
+    [<DefaultValue(false)>] val mutable capacity : int
     [<DefaultValue(false)>] val mutable reserve : int
     [<DefaultValue(false)>] val mutable locked : bool
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not Slot.jclinitDone then
-            Slot.jclinitDone <- true
-            Slot.jclinitBody()
+        if not GDWeaponHud_Slot.jclinitDone then
+            GDWeaponHud_Slot.jclinitDone <- true
+            GDWeaponHud_Slot.jclinitBody()
     static member private jclinitBody() : unit =
         ()
     new () as this =
         {  }
         then
-            this.jfields_Slot()
-    member this.jfields_Slot() : unit =
+            this.jfields_GDWeaponHud_Slot()
+    member this.jfields_GDWeaponHud_Slot() : unit =
         this.name <- ""
         ()
 

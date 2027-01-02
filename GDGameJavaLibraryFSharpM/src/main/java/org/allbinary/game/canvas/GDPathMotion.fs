@@ -14,8 +14,8 @@ type GDPathMotion =
     [<DefaultValue(false)>] val mutable originY : int
     [<DefaultValue(false)>] val mutable columns : int
     [<DefaultValue(false)>] val mutable rows : int
-    [<DefaultValue(false)>] val mutable cellWidth_jfield : int
-    [<DefaultValue(false)>] val mutable cellHeight_jfield : int
+    [<DefaultValue(false)>] val mutable cellWidth : int
+    [<DefaultValue(false)>] val mutable cellHeight : int
     [<DefaultValue(false)>] val mutable navigationObstacles : string
     [<DefaultValue(false)>] static val mutable private jcell_GRID : Navigation
     static member GRID with get() : Navigation = (GDPathMotion.jclinit(); GDPathMotion.jcell_GRID) and set (jvalue: Navigation) = (GDPathMotion.jclinit(); GDPathMotion.jcell_GRID <- jvalue)
@@ -55,7 +55,7 @@ type GDPathMotion =
     
     member this.movingAround(layer: GDGameLayer, angle: float, tolerance: float) : bool =
         let mutable route : Route = (box (this.routes.get(layer)) :?> Route)
-        ((not (JR.same(route, null))) && (route.speed > float (0.0))) && (float (JMath.abs(JMath.IEEEremainder((route.heading - angle), 360))) <= tolerance)
+        ((not (JR.same(route, null))) && (route.speed > (0.0))) && (JMath.abs(JMath.IEEEremainder((route.heading - angle), 360.0)) <= tolerance)
     
     member this.speed(layer: GDGameLayer) : float =
         let mutable route : Route = (box (this.routes.get(layer)) :?> Route)
@@ -73,13 +73,13 @@ type GDPathMotion =
         if jflow = 0 then
             let mutable previous : int = graphics.getColor()
             graphics.setColor(0x4a4a4a)
-            let mutable startX : int = x + (layer.gdObject.width_jfield / 2)
-            let mutable startY : int = y + (layer.gdObject.height_jfield / 2)
+            let mutable startX : int = x + (layer.gdObject.width / 2)
+            let mutable startY : int = y + (layer.gdObject.height / 2)
             let mutable index : int = route.next
             while index < route.points.size() do
-                let mutable node : int[] = route.points.get(index)
-                let mutable nextX : int = ((x + node.[0]) - layer.gdObject.X()) + (layer.gdObject.width_jfield / 2)
-                let mutable nextY : int = ((y + node.[1]) - layer.gdObject.Y()) + (layer.gdObject.height_jfield / 2)
+                let mutable node : int[] = (box (route.points.get(index)) :?> int[])
+                let mutable nextX : int = ((x + node.[0]) - layer.gdObject.X()) + (layer.gdObject.width / 2)
+                let mutable nextY : int = ((y + node.[1]) - layer.gdObject.Y()) + (layer.gdObject.height / 2)
                 graphics.drawLine(startX, startY, nextX, nextY)
                 graphics.drawLine(startX, (startY + 1), nextX, (nextY + 1))
                 startX <- nextX
@@ -89,21 +89,21 @@ type GDPathMotion =
         ()
     
     member this.limit(layer: GDGameLayer) : float =
-        this.speedLimits.getOrDefault(layer, 0.0)
+        ((box (this.speedLimits.getOrDefault(layer, Double.valueOf(0.0))) :?> Double)).doubleValue()
     
     member this.setSpeedLimit(layer: GDGameLayer, limit: float) : unit =
-        ignore (this.speedLimits.put(layer, JMath.max(0.0, limit)))
+        ignore (this.speedLimits.put(layer, Double.valueOf(JMath.max(0.0, limit))))
         ()
     
     member this.containsObstacle(obstacle: GDGameLayer) : bool =
         (not (JString.isEmpty(this.navigationCells))) && JString.contains(this.navigationObstacles, (JR.nn(JR.nn("|") + JR.nn(obstacle.gdObject.name)) + JR.nn("|")))
     
     member this.traversable(x: int, y: int) : bool =
-        this.cost(x, y, 0, 0) > float (0.0)
+        this.cost(x, y, 0, 0) > (0.0)
     
     member this.setNavigation(cells: string, x: int, y: int, width: int, height: int, cellWidth: int, cellHeight: int, obstacles: string) : unit =
         let mutable jflow = 0
-        if (((((((this.columns = width) && (this.rows = height)) && (this.originX = x)) && (this.originY = y)) && (this.cellWidth_jfield = cellWidth)) && (this.cellHeight_jfield = cellHeight)) && JString.equals(this.navigationCells, cells)) && JString.equals(this.navigationObstacles, obstacles) then
+        if (((((((this.columns = width) && (this.rows = height)) && (this.originX = x)) && (this.originY = y)) && (this.cellWidth = cellWidth)) && (this.cellHeight = cellHeight)) && JString.equals(this.navigationCells, cells)) && JString.equals(this.navigationObstacles, obstacles) then
             jflow <- 1
         if jflow = 0 then
             if ((JString.length(cells) <> (width * height)) || (cellWidth < 1)) || (cellHeight < 1) then
@@ -115,8 +115,8 @@ type GDPathMotion =
             this.originY <- y
             this.columns <- width
             this.rows <- height
-            this.cellWidth_jfield <- cellWidth
-            this.cellHeight_jfield <- cellHeight
+            this.cellWidth <- cellWidth
+            this.cellHeight <- cellHeight
     
     member this.distanceSquared(layer: GDGameLayer) : int =
         let mutable jflow = 0
@@ -133,7 +133,7 @@ type GDPathMotion =
         jret
     
     member this.moving(layer: GDGameLayer) : bool =
-        this.found(layer) && (this.speed(layer) > float (0.0))
+        this.found(layer) && (this.speed(layer) > (0.0))
     
     member this.reached(layer: GDGameLayer) : bool =
         not (this.routes.containsKey(layer))
@@ -144,15 +144,15 @@ type GDPathMotion =
             ignore (this.routes.remove(layer))
             jflow <- 1
         if jflow = 0 then
-            let mutable width : int = JMath.max(1, this.cellWidth_jfield)
-            let mutable height : int = JMath.max(1, this.cellHeight_jfield)
+            let mutable width : int = JMath.max(1, this.cellWidth)
+            let mutable height : int = JMath.max(1, this.cellHeight)
             this.step(layer, elapsed, width, height, true, speed, acceleration, rotate, rotation, offset, 0, this.originX, this.originY)
             if ((not (this.moving(layer))) || (directions <= 0)) || JString.isEmpty(prefix) then
                 jflow <- 1
             if jflow = 0 then
                 let mutable route : Route = (box (this.routes.get(layer)) :?> Route)
                 let mutable angle : float = route.heading - directionOffset
-                let mutable direction : int = JMath.floorMod(int (JMath.round(((angle * float (float (directions))) / 360.0))), directions)
+                let mutable direction : int = JMath.floorMod(int (JMath.round(((angle * (float (directions))) / 360.0))), directions)
                 let mutable animation : string = layer.gdObject.getAnimation((JR.nn(prefix) + JR.str(direction)))
                 if layer.gdObject.setAnimation(animation) then
                     layer.resetAnimation()
@@ -171,7 +171,7 @@ type GDPathMotion =
         ()
     
     member this.obstacles(objects: BasicArrayList, blocked: bool, cost: float) : unit =
-        ignore (this.obstacles_jfield.add((new Obstacle(objects, (if blocked then float (-1) else JMath.max(1.0, cost))))))
+        ignore (this.obstacles_jfield.add((new GDPathMotion_Obstacle(objects, (if blocked then float (-1) else JMath.max(1.0, cost))))))
         ()
     
     member this.destination(layer: GDGameLayer, x: int, y: int) : unit =
@@ -182,22 +182,22 @@ type GDPathMotion =
             jflow <- 1
         if jflow = 0 then
             let mutable route : Route = (new Route(layer.gdObject, x, y))
-            if ((not (JR.same(previous, null))) && (JMath.round(previous.x) = int64 (int64 (layer.gdObject.X())))) && (JMath.round(previous.y) = int64 (int64 (layer.gdObject.Y()))) then
+            if ((not (JR.same(previous, null))) && (JMath.round(previous.x) = (int64 (layer.gdObject.X())))) && (JMath.round(previous.y) = (int64 (layer.gdObject.Y()))) then
                 route.x <- previous.x
                 route.y <- previous.y
                 route.speed <- previous.speed
-                route.angle_jfield <- previous.angle_jfield
+                route.angle <- previous.angle
                 route.heading <- previous.heading
             ignore (this.routes.put(layer, route))
-            let mutable grid : int[] = this.grids.get(layer)
+            let mutable grid : int[] = (box (this.grids.get(layer)) :?> int[])
             if not (JR.same(grid, null)) then
                 this.plan(route, layer, grid.[0], grid.[1], (grid.[2] <> 0), grid.[3], grid.[4], grid.[5])
-                if (((route.points.isEmpty() && (not (JR.same(previous, null)))) && (previous.next < previous.points.size())) && (JMath.round(previous.x) = int64 (int64 (layer.gdObject.X())))) && (JMath.round(previous.y) = int64 (int64 (layer.gdObject.Y()))) then
+                if (((route.points.isEmpty() && (not (JR.same(previous, null)))) && (previous.next < previous.points.size())) && (JMath.round(previous.x) = (int64 (layer.gdObject.X())))) && (JMath.round(previous.y) = (int64 (layer.gdObject.Y()))) then
                     previous.failedRefresh <- true
                     ignore (this.routes.put(layer, previous))
     
     member this.cellCost(costs: float[], index: int, x: int, y: int, borderX: int, borderY: int) : float =
-        if costs.[index] = float (0.0) then
+        if costs.[index] = (0.0) then
             costs.[index] <- this.cost(x, y, borderX, borderY)
         costs.[index]
     
@@ -205,20 +205,20 @@ type GDPathMotion =
         let mutable jflow = 0
         let mutable jret : float = Unchecked.defaultof<float>
         if not (JString.isEmpty(this.navigationCells)) then
-            let mutable col : int = JMath.floorDiv((x - this.originX), this.cellWidth_jfield)
-            let mutable row : int = JMath.floorDiv((y - this.originY), this.cellHeight_jfield)
+            let mutable col : int = JMath.floorDiv((x - this.originX), this.cellWidth)
+            let mutable row : int = JMath.floorDiv((y - this.originY), this.cellHeight)
             if (((col < 0) || (row < 0)) || (col >= this.columns)) || (row >= this.rows) then
                 jret <- float (-1)
                 jflow <- 1
             if jflow = 0 then
-                jret <- float ((if JString.charAt(this.navigationCells, ((row * this.columns) + col)) = '1' then -1 else 1))
+                jret <- float ((if (int (JString.charAt(this.navigationCells, ((row * this.columns) + col)))) = int ('1') then -1 else 1))
                 jflow <- 1
         if jflow = 0 then
             let mutable rate : float = 1.0
             let jarr2 = JR.toArray(this.obstacles_jfield)
             let mutable ji2 = 0
             while jflow = 0 && (ji2 < jarr2.Length) do
-                let mutable set : Obstacle = (box (jarr2.[ji2]) :?> Obstacle)
+                let mutable set : GDPathMotion_Obstacle = (box (jarr2.[ji2]) :?> GDPathMotion_Obstacle)
                 ji2 <- ji2 + 1
                 let mutable i : int = 0
                 while jflow = 0 && (i < set.objects.size()) do
@@ -227,8 +227,8 @@ type GDPathMotion =
                         jflow <- 200003
                     if jflow = 0 then
                         let mutable obj_ : GDObject = obstacle.gdObject
-                        if (((x >= (obj_.X() - borderX)) && (x < ((obj_.X() + obj_.width_jfield) + borderX))) && (y >= (obj_.Y() - borderY))) && (y < ((obj_.Y() + obj_.height_jfield) + borderY)) then
-                            if set.cost < float (0.0) then
+                        if (((x >= (obj_.X() - borderX)) && (x < ((obj_.X() + obj_.width) + borderX))) && (y >= (obj_.Y() - borderY))) && (y < ((obj_.Y() + obj_.height) + borderY)) then
+                            if set.cost < (0.0) then
                                 jret <- float (-1)
                                 jflow <- 1
                             if jflow = 0 then
@@ -251,22 +251,22 @@ type GDPathMotion =
             this.findRoute(obj_.X(), obj_.Y(), route.targetX, route.targetY, route.points)
             jflow <- 1
         if jflow = 0 then
-            let mutable halfWidth : int = (if layer.hasPathOrigin() || (not (JString.isEmpty(this.navigationCells))) then 0 else obj_.width_jfield / 2)
-            let mutable halfHeight : int = (if layer.hasPathOrigin() || (not (JString.isEmpty(this.navigationCells))) then 0 else obj_.height_jfield / 2)
+            let mutable halfWidth : int = (if layer.hasPathOrigin() || (not (JString.isEmpty(this.navigationCells))) then 0 else obj_.width / 2)
+            let mutable halfHeight : int = (if layer.hasPathOrigin() || (not (JString.isEmpty(this.navigationCells))) then 0 else obj_.height / 2)
             let mutable borderX : int = halfWidth + border
             let mutable borderY : int = halfHeight + border
             let mutable sx : int = JMath.floorDiv(((obj_.X() + halfWidth) - offsetX), width)
             let mutable sy : int = JMath.floorDiv(((obj_.Y() + halfHeight) - offsetY), height)
             let mutable tx : int = JMath.floorDiv(((route.targetX + halfWidth) - offsetX), width)
             let mutable ty : int = JMath.floorDiv(((route.targetY + halfHeight) - offsetY), height)
-            if ((sx <> tx) || (sy <> ty)) && (this.cost(((offsetX + (tx * width)) + (width / 2)), ((offsetY + (ty * height)) + (height / 2)), borderX, borderY) < float (0.0)) then
+            if ((sx <> tx) || (sy <> ty)) && (this.cost(((offsetX + (tx * width)) + (width / 2)), ((offsetY + (ty * height)) + (height / 2)), borderX, borderY) < (0.0)) then
                 jflow <- 1
             if jflow = 0 then
                 let mutable left : int = JMath.min(sx, tx) - 32
                 let mutable top : int = JMath.min(sy, ty) - 32
                 let mutable cols : int = JMath.abs((tx - sx)) + 65
                 let mutable rows : int = JMath.abs((ty - sy)) + 65
-                if ((cols < 1) || (rows < 1)) || ((int64 (cols) * int64 (int64 (rows))) > int64 (1000000L)) then
+                if ((cols < 1) || (rows < 1)) || ((int64 (cols) * (int64 (rows))) > (1000000L)) then
                     jflow <- 1
                 if jflow = 0 then
                     let mutable size : int = cols * rows
@@ -277,9 +277,9 @@ type GDPathMotion =
                     let mutable parent : int[] = (Array.zeroCreate<int> (size))
                     let mutable visited : bool[] = (Array.zeroCreate<bool> (size))
                     let mutable queue : PriorityQueue = (new PriorityQueue())
-                    ignore (queue.add((new Node(start, 0.0))))
+                    ignore (queue.add((new GDPathMotion_Node(start, 0.0))))
                     while jflow = 0 && (not (queue.isEmpty())) do
-                        let mutable id_ : int = queue.remove().id
+                        let mutable id_ : int = ((box (queue.remove()) :?> GDPathMotion_Node)).id
                         if visited.[id_] then
                             jflow <- 200004
                         if jflow = 0 then
@@ -303,16 +303,16 @@ type GDPathMotion =
                                                 let mutable px : int = (offsetX + (((x + dx) + left) * width)) + (width / 2)
                                                 let mutable py : int = (offsetY + (((y + dy) + top) * height)) + (height / 2)
                                                 let mutable cost : float = this.cellCost(costs, next, px, py, borderX, borderY)
-                                                if (cost < float (0.0)) || (((dx * dy) <> 0) && ((this.cellCost(costs, (next - dx), (px - (dx * width)), py, borderX, borderY) < float (0.0)) || (this.cellCost(costs, (next - (dy * cols)), px, (py - (dy * height)), borderX, borderY) < float (0.0)))) then
+                                                if (cost < (0.0)) || (((dx * dy) <> 0) && ((this.cellCost(costs, (next - dx), (px - (dx * width)), py, borderX, borderY) < (0.0)) || (this.cellCost(costs, (next - (dy * cols)), px, (py - (dy * height)), borderX, borderY) < (0.0)))) then
                                                     jflow <- 200006
                                                 if jflow = 0 then
-                                                    let mutable d : float = distances.[id_] + float (float (JMath.hypot(float (dx * width), float (dy * height))) * cost)
-                                                    if (distances.[next] <> float (0.0)) && (distances.[next] <= d) then
+                                                    let mutable d : float = distances.[id_] + (JMath.hypot(float (dx * width), float (dy * height)) * cost)
+                                                    if (distances.[next] <> (0.0)) && (distances.[next] <= d) then
                                                         jflow <- 200006
                                                     if jflow = 0 then
                                                         distances.[next] <- d
                                                         parent.[next] <- id_
-                                                        ignore (queue.add((new Node(next, (d + float (JMath.hypot(float ((((tx - x) - dx) - left) * width), float ((((ty - y) - dy) - top) * height))))))))
+                                                        ignore (queue.add((new GDPathMotion_Node(next, (d + JMath.hypot(float ((((tx - x) - dx) - left) * width), float ((((ty - y) - dy) - top) * height)))))))
                                         if jflow = 200006 then jflow <- 0
                                         if jflow = 0 then dx <- dx + 1
                                     if jflow = 100006 then jflow <- 0
@@ -339,13 +339,13 @@ type GDPathMotion =
         if (not (this.traversable(x, y))) || (not (this.traversable(tx, ty))) then
             jflow <- 1
         if jflow = 0 then
-            let mutable path : float32[] = this.provider.findPath((float32 (JMath.floorDiv((x - this.originX), this.cellWidth_jfield)) + 0.5f), (float32 (JMath.floorDiv((y - this.originY), this.cellHeight_jfield)) + 0.5f), (float32 (JMath.floorDiv((tx - this.originX), this.cellWidth_jfield)) + 0.5f), (float32 (JMath.floorDiv((ty - this.originY), this.cellHeight_jfield)) + 0.5f))
+            let mutable path : float32[] = this.provider.findPath(((float32 (JMath.floorDiv((x - this.originX), this.cellWidth))) + 0.5f), ((float32 (JMath.floorDiv((y - this.originY), this.cellHeight))) + 0.5f), ((float32 (JMath.floorDiv((tx - this.originX), this.cellWidth))) + 0.5f), ((float32 (JMath.floorDiv((ty - this.originY), this.cellHeight))) + 0.5f))
             if path.Length = 0 then
                 jflow <- 1
             if jflow = 0 then
                 let mutable i : int = 3
                 while i < (path.Length - 3) do
-                    ignore (points.add(([| this.originX + JMath.round((path.[i] * float32 (float32 (this.cellWidth_jfield)))); this.originY + JMath.round((path.[i + 1] * float32 (float32 (this.cellHeight_jfield)))) |] : int[])))
+                    ignore (points.add(([| this.originX + JMath.round((path.[i] * (float32 (this.cellWidth)))); this.originY + JMath.round((path.[i + 1] * (float32 (this.cellHeight)))) |] : int[])))
                     i <- i + 3
                 ignore (points.add(([| tx; ty |] : int[])))
         ()
@@ -355,28 +355,28 @@ type GDPathMotion =
         let mutable route : Route = (box (this.routes.get(layer)) :?> Route)
         if not (this.grids.containsKey(layer)) then
             ignore (this.grids.put(layer, ([| JMath.max(1, cellWidth); JMath.max(1, cellHeight); (if diagonal then 1 else 0); border; offsetX; offsetY |] : int[])))
-        if ((JR.same(route, null))) || (milliseconds <= int64 (0L)) then
+        if ((JR.same(route, null))) || (milliseconds <= (0L)) then
             jflow <- 1
         if jflow = 0 then
             let mutable obj_ : GDObject = layer.gdObject
             if route.pending then
                 this.plan(route, layer, JMath.max(1, cellWidth), JMath.max(1, cellHeight), diagonal, border, offsetX, offsetY)
-            let mutable seconds : float = float (float (milliseconds)) * 0.001
-            let mutable limitSpeed : float = this.speedLimits.getOrDefault(layer, speed)
-            route.speed <- (if acceleration > float (0.0) then JMath.min(limitSpeed, (route.speed + (acceleration * seconds))) else limitSpeed)
+            let mutable seconds : float = (float (milliseconds)) * 0.001
+            let mutable limitSpeed : float = ((box (this.speedLimits.getOrDefault(layer, Double.valueOf(speed))) :?> Double)).doubleValue()
+            route.speed <- (if acceleration > (0.0) then JMath.min(limitSpeed, (route.speed + (acceleration * seconds))) else limitSpeed)
             let mutable remaining : float = route.speed * seconds
-            while jflow = 0 && ((route.next < route.points.size()) && (remaining > float (0.0))) do
-                let mutable point : int[] = route.points.get(route.next)
-                let mutable dx : float = float (float (point.[0])) - route.x
-                let mutable dy : float = float (float (point.[1])) - route.y
+            while jflow = 0 && ((route.next < route.points.size()) && (remaining > (0.0))) do
+                let mutable point : int[] = (box (route.points.get(route.next)) :?> int[])
+                let mutable dx : float = (float (point.[0])) - route.x
+                let mutable dy : float = (float (point.[1])) - route.y
                 let mutable distance : float = JMath.hypot(dx, dy)
-                if distance > float (0.0) then
+                if distance > (0.0) then
                     route.heading <- JMath.toDegrees(JMath.atan2(dy, dx))
-                if rotate && (distance > float (0.0)) then
-                    let mutable turn : float = JMath.IEEEremainder(((route.heading + offset) - route.angle_jfield), 360)
+                if rotate && (distance > (0.0)) then
+                    let mutable turn : float = JMath.IEEEremainder(((route.heading + offset) - route.angle), 360.0)
                     let mutable limit : float = rotationSpeed * seconds
-                    route.angle_jfield <- route.angle_jfield + JMath.max(-(limit), JMath.min(turn, limit))
-                    obj_.setAngle(int16 (JMath.round(route.angle_jfield)), layer)
+                    route.angle <- route.angle + JMath.max(-(limit), JMath.min(turn, limit))
+                    obj_.setAngle(int16 (JMath.round(route.angle)), layer)
                 if distance <= remaining then
                     route.x <- float (point.[0])
                     route.y <- float (point.[1])
@@ -444,14 +444,14 @@ type GridNavigationFactory =
 
 
 [<AllowNullLiteral>]
-type Obstacle =
+type GDPathMotion_Obstacle =
     [<DefaultValue(false)>] val mutable objects : BasicArrayList
     [<DefaultValue(false)>] val mutable cost : float
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not Obstacle.jclinitDone then
-            Obstacle.jclinitDone <- true
-            Obstacle.jclinitBody()
+        if not GDPathMotion_Obstacle.jclinitDone then
+            GDPathMotion_Obstacle.jclinitDone <- true
+            GDPathMotion_Obstacle.jclinitBody()
     static member private jclinitBody() : unit =
         ()
     
@@ -466,14 +466,14 @@ type Obstacle =
 
 
 [<AllowNullLiteral>]
-type Node =
+type GDPathMotion_Node =
     [<DefaultValue(false)>] val mutable id : int
-    [<DefaultValue(false)>] val mutable score_jfield : float
+    [<DefaultValue(false)>] val mutable score : float
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not Node.jclinitDone then
-            Node.jclinitDone <- true
-            Node.jclinitBody()
+        if not GDPathMotion_Node.jclinitDone then
+            GDPathMotion_Node.jclinitDone <- true
+            GDPathMotion_Node.jclinitBody()
     static member private jclinitBody() : unit =
         ()
     
@@ -483,13 +483,13 @@ type Node =
             this.jctor1(id_, score)
     member this.jctor1(id_: int, score: float) : unit =
         this.id <- id_
-        this.score_jfield <- score
+        this.score <- score
         ()
     
-    member this.compareTo(other: Node) : int =
-        Double.compare(this.score_jfield, other.score_jfield)
+    member this.compareTo(other: GDPathMotion_Node) : int =
+        Double.compare(this.score, other.score)
     interface Comparable with
-        member this.compareTo(jp0: obj) : int = this.compareTo(jp0 :?> Node)
+        member this.compareTo(jp0: obj) : int = this.compareTo(jp0 :?> GDPathMotion_Node)
 
 
 [<AllowNullLiteral>]
@@ -498,7 +498,7 @@ type Route =
     [<DefaultValue(false)>] val mutable x : float
     [<DefaultValue(false)>] val mutable y : float
     [<DefaultValue(false)>] val mutable speed : float
-    [<DefaultValue(false)>] val mutable angle_jfield : float
+    [<DefaultValue(false)>] val mutable angle : float
     [<DefaultValue(false)>] val mutable heading : float
     [<DefaultValue(false)>] val mutable targetX : int
     [<DefaultValue(false)>] val mutable targetY : int
@@ -525,7 +525,7 @@ type Route =
     member this.jctor1(anyType: GDObject, x: int, y: int) : unit =
         this.x <- float (anyType.X())
         this.y <- float (anyType.Y())
-        this.angle_jfield <- float (anyType.Angle())
+        this.angle <- float (anyType.Angle())
         this.targetX <- x
         this.targetY <- y
         ()

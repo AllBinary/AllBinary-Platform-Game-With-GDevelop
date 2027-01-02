@@ -112,7 +112,7 @@ offsetX_super object_ a1 = (offsetX_impl (javaCast object_ :: GDSkeletalSprite))
 
 offsetX_impl :: GDSkeletalSprite -> Int -> IO (Int)
 offsetX_impl this !width = do
-        jpure ((jroundf ((Prelude.fromIntegral width) * (jget (this).horizontalAnchor))))
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jroundf (((Prelude.fromIntegral width)) * (jget (this).horizontalAnchor)))) :: Int32) :: Int))
 
 
 offsetY :: (JavaObjectClass this_) => this_ -> Int -> IO (Int)
@@ -123,7 +123,7 @@ offsetY_super object_ a1 = (offsetY_impl (javaCast object_ :: GDSkeletalSprite))
 
 offsetY_impl :: GDSkeletalSprite -> Int -> IO (Int)
 offsetY_impl this !height = do
-        jpure ((jroundf ((Prelude.fromIntegral height) * (jget (this).verticalAnchor))))
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jroundf (((Prelude.fromIntegral height)) * (jget (this).verticalAnchor)))) :: Int32) :: Int))
 
 
 scaledMillis :: (JavaObjectClass this_) => this_ -> Int64 -> Float -> IO (Int64)
@@ -135,12 +135,12 @@ scaledMillis_super object_ a1 a2 = (scaledMillis_impl (javaCast object_ :: GDSke
 scaledMillis_impl :: GDSkeletalSprite -> Int64 -> Float -> IO (Int64)
 scaledMillis_impl this !elapsed !speed = do
     javaCatchReturn $ do
-        when ((elapsed <= 0) || (speed == 0.0)) $ do
-            javaReturn (0 :: Int64)
-        hoisted_N66115 <- jpure ((jget (this).fractionalMillis))
-        scaled <- jpure ((hoisted_N66115 + ((Prelude.fromIntegral elapsed) * (Prelude.abs (jf2d speed)))))
+        when ((elapsed <= ((0 :: Int64))) || (speed == ((0 :: Float)))) $ do
+            javaReturn ((0 :: Int64) :: Int64)
+        hoisted_N66180 <- jpure ((jget (this).fractionalMillis))
+        scaled <- jpure ((hoisted_N66180 + (((Prelude.fromIntegral elapsed)) * (Prelude.abs (jf2d speed)))))
         whole <- jpure ((jd2l scaled))
-        jset (this).fractionalMillis ((scaled - (Prelude.fromIntegral whole)))
+        jset (this).fractionalMillis ((scaled - ((Prelude.fromIntegral whole))))
         jpure (whole)
 
 
@@ -155,7 +155,8 @@ update :: GDGameLayer.GDGameLayer -> String -> Int64 -> IO (())
 update layer !key !millis = do
     javaCatchReturn $ do
         readIORef (layer).skeleton >>= \javaGuardValue_ -> when (javaGuardValue_ == GDSkeletalSprite.eMPTY) $ do
-            factory <- (fmap (\value_ -> javaCast value_ :: Factory.Factory) (HashMap.get GDSkeletalSprite.fACTORIES key))
+            hoisted_N67300 <- (HashMap.get GDSkeletalSprite.fACTORIES key)
+            factory <- jpure ((javaCast hoisted_N67300 :: Factory.Factory))
             when (factory == javaNull) $ do
                 javaThrow ((JavaException "IllegalStateException" (jconcatStrings [("Missing skeletal sprite factory "), (key)])))
             width <- jpure ((jget ((jget (layer).gdObject)).width))
@@ -166,13 +167,13 @@ update layer !key !millis = do
             jset (layer).skeleton (assignedValue)
         clip <- (GDObject.getAnimationFromIndex ((jget (layer).gdObject)) (jget ((jget (layer).gdObject)).animation))
         Control.Monad.void (GDSkeletalSprite.setMixDuration ((jget (layer).skeleton)) (jget ((jget (layer).gdObject)).animationMixingDuration))
-        hoisted_N67660 <- jpure ((jget (layer).animationPaused))
-        pixels <- (GDSkeletalSprite.advance ((jget (layer).skeleton)) clip (if hoisted_N67660 then 0 else (jio (GDSkeletalSprite.scaledMillis ((jget (layer).skeleton)) millis (jget ((jget (layer).gdObject)).timeScale)))))
+        hoisted_N67926 <- jpure ((jget (layer).animationPaused))
+        pixels <- (GDSkeletalSprite.advance ((jget (layer).skeleton)) clip (if hoisted_N67926 then (0 :: Int64) else (jio (GDSkeletalSprite.scaledMillis ((jget (layer).skeleton)) millis (jget ((jget (layer).gdObject)).timeScale)))))
         when ((jlength pixels) /= 0) $ do
             when ((jlength (jget (layer).worldImage)) == 0) $ do
                 first <- (Image.createRGBImage pixels (jget ((jget (layer).gdObject)).width) (jget ((jget (layer).gdObject)).height) True)
-                hoisted_N67985 <- (GDWorldImage.new_1 first)
-                jset (layer).worldImage ((jarrayFromList [hoisted_N67985]))
+                hoisted_N68318 <- (GDWorldImage.new_1 first)
+                jset (layer).worldImage ((jarrayFromList [hoisted_N68318]))
             Control.Monad.void (GDWorldImage.setFrame ((jindex ((jget (layer).worldImage)) (0))) pixels)
     pure ()
 
@@ -200,5 +201,5 @@ advance_impl this !clip !millis = do
         jpure ((jnewArray (0) 0 :: JavaArray (Int)))
 
 -- Java nested class Factory: move it to its own module Factory
--- Java nested class Texture: move it to its own module Texture
+-- Java nested class GDSkeletalSpriteTexture: move it to its own module GDSkeletalSpriteTexture
 

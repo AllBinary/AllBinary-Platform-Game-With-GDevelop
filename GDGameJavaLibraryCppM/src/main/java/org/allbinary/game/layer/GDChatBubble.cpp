@@ -69,7 +69,7 @@ GDChatBubble::GDChatBubble(JavaBlank javaBlank) {
         }
 
         auto GDChatBubble::NONE_owner() -> JavaVar<GDChatBubble*>& { static JavaOnce<JavaVar<GDChatBubble*>> value; return value.get([](JavaVar<GDChatBubble*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDChatBubble>("255;255;255", "").get())); }); }
-/*final*/JavaFin<GDChatBubble*> GDChatBubble::NONE = std::move(GDChatBubble::NONE_owner());
+decltype(GDChatBubble::NONE) GDChatBubble::NONE = std::move(GDChatBubble::NONE_owner());
 
 GDChatBubble::GDChatBubble(std::string background, std::string tag) : GDChatBubble(javaBlankValue) {
             (JavaTemps(), this->javaConstruct(background, tag));

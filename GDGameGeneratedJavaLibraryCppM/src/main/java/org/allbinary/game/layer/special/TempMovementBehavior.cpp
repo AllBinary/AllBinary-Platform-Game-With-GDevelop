@@ -68,7 +68,7 @@ TempMovementBehavior::TempMovementBehavior(JavaBlank javaBlank) {
         }
 
         auto TempMovementBehavior::NULL_TEMP_MOVEMENT_BEHAVIOR_owner() -> JavaVar<TempMovementBehavior*>& { static JavaOnce<JavaVar<TempMovementBehavior*>> value; return value.get([](JavaVar<TempMovementBehavior*>& made) { made = (JavaTemps(), javaFresh(JavaNew<TempMovementBehavior>().get())); }); }
-/*final*/JavaFin<TempMovementBehavior*> TempMovementBehavior::NULL_TEMP_MOVEMENT_BEHAVIOR = std::move(TempMovementBehavior::NULL_TEMP_MOVEMENT_BEHAVIOR_owner());
+decltype(TempMovementBehavior::NULL_TEMP_MOVEMENT_BEHAVIOR) TempMovementBehavior::NULL_TEMP_MOVEMENT_BEHAVIOR = std::move(TempMovementBehavior::NULL_TEMP_MOVEMENT_BEHAVIOR_owner());
 
 
 

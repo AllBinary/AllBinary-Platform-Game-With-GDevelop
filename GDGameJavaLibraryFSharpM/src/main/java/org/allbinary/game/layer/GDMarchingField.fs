@@ -90,7 +90,7 @@ type GDMarchingField =
     
     member this.setCellSize(width: float, height: float) : unit =
         let mutable jflow = 0
-        if (((((JR.same(this, GDMarchingField.EMPTY))) || (width < float (1.0))) || (height < float (1.0))) || Double.isNaN_jstatic(width)) || Double.isNaN_jstatic(height) then
+        if (((((JR.same(this, GDMarchingField.EMPTY))) || (width < (1.0))) || (height < (1.0))) || Double.isNaN_jstatic(width)) || Double.isNaN_jstatic(height) then
             jflow <- 1
         if jflow = 0 then
             if (width <> this.cellWidth_jfield) || (height <> this.cellHeight_jfield) then
@@ -126,13 +126,13 @@ type GDMarchingField =
                     while jflow = 0 && (v <= (row + 1)) do
                         let mutable u : int = column
                         while jflow = 0 && (u <= (column + 1)) do
-                            let mutable distance : float = JMath.hypot((float (float (u)) - gridX), (float (float (v)) - gridY))
-                            if distance = float (0.0) then
+                            let mutable distance : float = JMath.hypot(((float (u)) - gridX), ((float (v)) - gridY))
+                            if distance = (0.0) then
                                 jret <- this.values.[v].[u]
                                 jflow <- 1
                             if jflow = 0 then
                                 weighted <- weighted + (this.values.[v].[u] / distance)
-                                total <- total + (float (1.0) / distance)
+                                total <- total + ((1.0) / distance)
                             if jflow = 200002 then jflow <- 0
                             if jflow = 0 then u <- u + 1
                         if jflow = 100002 then jflow <- 0
@@ -172,14 +172,14 @@ type GDMarchingField =
     
     member this.completion() : int =
         let mutable start : float = this.territoryBorder * 1.5
-        let mutable strideX : float = (float (float (this.width_jfield)) - (float (2.0) * start)) / float (9.0)
-        let mutable strideY : float = (float (float (this.height_jfield)) - (float (2.0) * start)) / float (9.0)
+        let mutable strideX : float = ((float (this.width_jfield)) - ((2.0) * start)) / (9.0)
+        let mutable strideY : float = ((float (this.height_jfield)) - ((2.0) * start)) / (9.0)
         let mutable count : int = 0
         let mutable y : int = 0
         while y < 10 do
             let mutable x : int = 0
             while x < 10 do
-                if this.valueAt((start + (float (float (x)) * strideX)), (start + (float (float (y)) * strideY))) > float (1.0) then
+                if this.valueAt((start + ((float (x)) * strideX)), (start + ((float (y)) * strideY))) > (1.0) then
                     count <- count + 1
                 x <- x + 1
             y <- y + 1
@@ -213,7 +213,7 @@ type GDMarchingField =
             if this.floodQueue.Length < (rows * columns) then
                 this.floodQueue <- (Array.zeroCreate<int> (rows * columns))
             let mutable radius : float = thickness / this.cellWidth_jfield
-            let mutable fillValue : float = (if erase then float (0) else JMath.max(limit, (((radius * radius) * float (1024.0)) * float (1024.0))))
+            let mutable fillValue : float = (if erase then 0.0 else JMath.max(limit, (((radius * radius) * (1024.0)) * (1024.0))))
             let mutable count : int = this.visit(int (JMath.round((originX / this.cellWidth_jfield))), int (JMath.round((originY / this.cellHeight_jfield))), limit, fillValue, erase, 0)
             if count = 0 then
                 jflow <- 1
@@ -227,13 +227,13 @@ type GDMarchingField =
                     count <- this.visit(x, (y - 1), limit, fillValue, erase, count)
                     count <- this.visit(x, (y + 1), limit, fillValue, erase, count)
                     i <- i + 1
-                if (cappingRatio > float (0.0)) && (thickness > float (0.0)) then
+                if (cappingRatio > (0.0)) && (thickness > (0.0)) then
                     let mutable i : int = 0
                     while i < count do
                         let mutable x : int = JR.irem(this.floodQueue.[i], columns)
                         let mutable y : int = JR.idiv(this.floodQueue.[i], columns)
                         if ((((x > 0) && (this.values.[y].[x - 1] <> fillValue)) || (((x + 1) < columns) && (this.values.[y].[x + 1] <> fillValue))) || ((y > 0) && (this.values.[y - 1].[x] <> fillValue))) || (((y + 1) < rows) && (this.values.[y + 1].[x] <> fillValue)) then
-                            this.stroke((float (float (x)) * this.cellWidth_jfield), (float (float (y)) * this.cellHeight_jfield), (float (float (x)) * this.cellWidth_jfield), (float (float (y)) * this.cellHeight_jfield), thickness, cappingRatio, erase)
+                            this.stroke(((float (x)) * this.cellWidth_jfield), ((float (y)) * this.cellHeight_jfield), ((float (x)) * this.cellWidth_jfield), ((float (y)) * this.cellHeight_jfield), thickness, cappingRatio, erase)
                             this.values.[y].[x] <- fillValue
                         i <- i + 1
                 this.dirty <- true
@@ -273,7 +273,7 @@ type GDMarchingField =
                 ji7 <- ji7 + 1
                 let mutable x : int = 0
                 while x < row.Length do
-                    row.[x] <- (if coefficient = float (0.0) then offset else (coefficient * row.[x]) + offset)
+                    row.[x] <- (if coefficient = (0.0) then offset else (coefficient * row.[x]) + offset)
                     x <- x + 1
             this.dirty <- true
             this.hitboxesDirty <- true
@@ -325,7 +325,7 @@ type GDMarchingField =
     
     member this.hill(centerX: float, centerY: float, height: float, radius: float, opacity: float, cappingRatio: float, operation: string) : unit =
         let mutable jflow = 0
-        if ((JR.same(this, GDMarchingField.EMPTY))) || (radius <= float (0.0)) then
+        if ((JR.same(this, GDMarchingField.EMPTY))) || (radius <= (0.0)) then
             jflow <- 1
         if jflow = 0 then
             let mutable peak : float = JMath.max(1.0, height)
@@ -337,11 +337,11 @@ type GDMarchingField =
             let mutable lastY : int = JMath.min((this.rows() - 1), JR.d2i(float (JMath.ceil(((centerY + reach) / this.cellHeight_jfield)))))
             let mutable y : int = firstY
             while y <= lastY do
-                let mutable dy : float = float (float (y)) - (centerY / this.cellHeight_jfield)
+                let mutable dy : float = (float (y)) - (centerY / this.cellHeight_jfield)
                 let mutable x : int = firstX
                 while x <= lastX do
-                    let mutable dx : float = float (float (x)) - (centerX / this.cellWidth_jfield)
-                    let mutable distanceSquared : float = JMath.max((1.0 / float (float ((1024 * 1024)))), ((dx * dx) + (dy * dy)))
+                    let mutable dx : float = (float (x)) - (centerX / this.cellWidth_jfield)
+                    let mutable distanceSquared : float = JMath.max((1.0 / (float ((1024 * 1024)))), ((dx * dx) + (dy * dy)))
                     let mutable strength : float = (opacity * peak) * JMath.exp(((-(distanceSquared)) * scale))
                     this.setGridValue(x, y, GDMarchingField.combine(this.values.[y].[x], strength, operation))
                     x <- x + 1
@@ -350,7 +350,7 @@ type GDMarchingField =
     member this.normal(pointX: float, pointY: float, component_: int) : float =
         let mutable jflow = 0
         let mutable jret : float = Unchecked.defaultof<float>
-        if (((pointX < float (0.0)) || (pointY < float (0.0))) || (pointX > float (float (this.width_jfield)))) || (pointY > float (float (this.height_jfield))) then
+        if (((pointX < (0.0)) || (pointY < (0.0))) || (pointX > (float (this.width_jfield)))) || (pointY > (float (this.height_jfield))) then
             jret <- 0.0
             jflow <- 1
         if jflow = 0 then
@@ -366,27 +366,27 @@ type GDMarchingField =
                 let mutable ny : float = 0.0
                 let mutable nz : float = 0.0
                 let mutable y : int = row
-                while float (float (y)) <= JMath.ceil(gridY) do
+                while (float (y)) <= JMath.ceil(gridY) do
                     let mutable x : int = column
-                    while float (float (x)) <= JMath.ceil(gridX) do
+                    while (float (x)) <= JMath.ceil(gridX) do
                         let mutable z : float = this.values.[y].[x]
                         let mutable left : float = this.values.[y].[x - 1] - z
                         let mutable right : float = this.values.[y].[x + 1] - z
                         let mutable top : float = this.values.[y - 1].[x] - z
                         let mutable bottom : float = this.values.[y + 1].[x] - z
-                        let mutable l : float = JR.idiv(1, JMath.hypot(float (1), left))
-                        let mutable r : float = JR.idiv(1, JMath.hypot(float (1), right))
-                        let mutable t : float = JR.idiv(1, JMath.hypot(float (1), top))
-                        let mutable b : float = JR.idiv(1, JMath.hypot(float (1), bottom))
-                        let mutable distance : float = JMath.hypot((gridX - float (float (x))), (gridY - float (float (y))))
-                        let mutable weight : float = (if distance = float (0.0) then float (1) else float (1.0) / distance)
+                        let mutable l : float = (1.0) / JMath.hypot(1.0, left)
+                        let mutable r : float = (1.0) / JMath.hypot(1.0, right)
+                        let mutable t : float = (1.0) / JMath.hypot(1.0, top)
+                        let mutable b : float = (1.0) / JMath.hypot(1.0, bottom)
+                        let mutable distance : float = JMath.hypot((gridX - (float (x))), (gridY - (float (y))))
+                        let mutable weight : float = (if distance = (0.0) then 1.0 else (1.0) / distance)
                         nx <- nx + ((((left * l) - (right * r)) * (t + b)) * weight)
                         ny <- ny + ((((top * t) - (bottom * b)) * (l + r)) * weight)
                         nz <- nz + (((l + r) * (t + b)) * weight)
                         x <- x + 1
                     y <- y + 1
                 let mutable length : float = JMath.sqrt((((nx * nx) + (ny * ny)) + (nz * nz)))
-                if length = float (0.0) then
+                if length = (0.0) then
                     jret <- float ((if component_ = 2 then 1 else 0))
                     jflow <- 1
                 if jflow = 0 then
@@ -417,8 +417,8 @@ type GDMarchingField =
                 row <- row + 1
     
     member this.clear() : unit =
-        let mutable columns : int = 1 + JR.d2i(float (JMath.ceil((float (float (this.width_jfield)) / this.cellWidth_jfield))))
-        let mutable rows : int = 1 + JR.d2i(float (JMath.ceil((float (float (this.height_jfield)) / this.cellHeight_jfield))))
+        let mutable columns : int = 1 + JR.d2i(float (JMath.ceil(((float (this.width_jfield)) / this.cellWidth_jfield))))
+        let mutable rows : int = 1 + JR.d2i(float (JMath.ceil(((float (this.height_jfield)) / this.cellHeight_jfield))))
         if (this.values.Length <> rows) || (this.values.[0].Length <> columns) then
             this.values <- (JR.newArray2<float>(rows, columns))
         else
@@ -442,7 +442,7 @@ type GDMarchingField =
         this.height_jfield <- height
         this.cellWidth_jfield <- float (JMath.max(1, cellWidth))
         this.cellHeight_jfield <- float (JMath.max(1, cellHeight))
-        this.values <- (JR.newArray2<float>(1 + JR.d2i(float (JMath.ceil((float (float (height)) / this.cellHeight_jfield)))), 1 + JR.d2i(float (JMath.ceil((float (float (width)) / this.cellWidth_jfield))))))
+        this.values <- (JR.newArray2<float>(1 + JR.d2i(float (JMath.ceil(((float (height)) / this.cellHeight_jfield)))), 1 + JR.d2i(float (JMath.ceil(((float (width)) / this.cellWidth_jfield))))))
         ()
     
     member this.stroke(startX: float, startY: float, endX: float, endY: float, radius: float, cap: float, erase: bool) : unit =
@@ -451,29 +451,29 @@ type GDMarchingField =
     
     member this.stroke(startX: float, startY: float, endX: float, endY: float, radius: float, cap: float, erase: bool, additive: bool) : unit =
         let mutable jflow = 0
-        if (radius <= float (0.0)) || ((JR.same(this, GDMarchingField.EMPTY))) then
+        if (radius <= (0.0)) || ((JR.same(this, GDMarchingField.EMPTY))) then
             jflow <- 1
         if jflow = 0 then
             let mutable dx : float = endX - startX
             let mutable dy : float = endY - startY
             let mutable length2 : float = (dx * dx) + (dy * dy)
             let mutable r2 : float = radius * radius
-            let mutable reach : float = (if cap <= float (0.0) then Double.POSITIVE_INFINITY else cap * radius)
+            let mutable reach : float = (if cap <= (0.0) then Double.POSITIVE_INFINITY else cap * radius)
             let mutable firstX : int = JMath.max(0, JR.d2i(float (JMath.ceil(((JMath.min(startX, endX) - reach) / this.cellWidth_jfield)))))
             let mutable lastX : int = JMath.min((this.values.[0].Length - 1), JR.d2i(float (JMath.floor(((JMath.max(startX, endX) + reach) / this.cellWidth_jfield)))))
             let mutable firstY : int = JMath.max(0, JR.d2i(float (JMath.ceil(((JMath.min(startY, endY) - reach) / this.cellHeight_jfield)))))
             let mutable lastY : int = JMath.min((this.values.Length - 1), JR.d2i(float (JMath.floor(((JMath.max(startY, endY) + reach) / this.cellHeight_jfield)))))
             let mutable row : int = firstY
             while jflow = 0 && (row <= lastY) do
-                let mutable y : float = (float (float (row)) * this.cellHeight_jfield) - startY
+                let mutable y : float = ((float (row)) * this.cellHeight_jfield) - startY
                 let mutable col : int = firstX
                 while jflow = 0 && (col <= lastX) do
-                    let mutable x : float = (float (float (col)) * this.cellWidth_jfield) - startX
-                    let mutable t : float = (if length2 = float (0.0) then float (0) else JMath.max(0.0, JMath.min(1.0, (((x * dx) + (y * dy)) / length2))))
+                    let mutable x : float = ((float (col)) * this.cellWidth_jfield) - startX
+                    let mutable t : float = (if length2 = (0.0) then 0.0 else JMath.max(0.0, JMath.min(1.0, (((x * dx) + (y * dy)) / length2))))
                     let mutable a : float = x - (t * dx)
                     let mutable b : float = y - (t * dy)
                     let mutable d2 : float = (a * a) + (b * b)
-                    if (cap > float (0.0)) && (d2 > ((cap * cap) * r2)) then
+                    if (cap > (0.0)) && (d2 > ((cap * cap) * r2)) then
                         jflow <- 200020
                     if jflow = 0 then
                         let mutable old : float = this.values.[row].[col]
@@ -505,11 +505,11 @@ type GDMarchingField =
         let mutable size : int = 0
         let mutable offset : int = 0
         while jflow = 0 && (offset < along) do
-            let mutable index : int = JR.d2i(float ((float (float (offset)) / stride)))
+            let mutable index : int = JR.d2i(float (((float (offset)) / stride)))
             if index >= strips then
                 jflow <- 100021
             if jflow = 0 then
-                let mutable fraction : float = JMath.min(1.0, (((float (float (offset)) % stride) + 0.5) / stride))
+                let mutable fraction : float = JMath.min(1.0, ((((float (offset)) % stride) + 0.5) / stride))
                 let mutable start : int = -1
                 let mutable previous : float = 0.0
                 let mutable wasInside : bool = false
@@ -526,7 +526,7 @@ type GDMarchingField =
                         elif i = 0 then
                             edge <- 0
                         else
-                            edge <- JMath.min(across, int (JMath.round(((float (float (i - 1)) + ((this.threshold_jfield - previous) / (value - previous))) * step))))
+                            edge <- JMath.min(across, int (JMath.round((((float (i - 1)) + ((this.threshold_jfield - previous) / (value - previous))) * step))))
                         if inside && (not (wasInside)) then
                             start <- edge
                         wasInside <- inside

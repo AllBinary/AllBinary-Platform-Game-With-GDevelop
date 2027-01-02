@@ -47,11 +47,11 @@ type GDSceneGlobals =
     
     static member hasCurrent() : bool =
         GDSceneGlobals.jclinit()
-        not (JR.same(GDSceneGlobals.ACTIVE.get(), null))
+        not (JR.same(((box (GDSceneGlobals.ACTIVE.get()) :?> GDSceneGlobals)), null))
     
     abstract deactivate : unit -> unit
     default this.deactivate() : unit =
-        if (JR.same(GDSceneGlobals.ACTIVE.get(), this)) then
+        if (JR.same(((box (GDSceneGlobals.ACTIVE.get()) :?> GDSceneGlobals)), this)) then
             GDSceneGlobals.ACTIVE.remove()
     
     static member current() : GDSceneGlobals =

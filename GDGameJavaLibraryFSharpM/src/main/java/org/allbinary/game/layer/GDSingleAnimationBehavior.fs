@@ -24,13 +24,15 @@ type GDSingleAnimationBehavior =
     static member instance with get() : GDSingleAnimationBehavior = (GDSingleAnimationBehavior.jclinit(); GDSingleAnimationBehavior.jcell_instance) and set (jvalue: GDSingleAnimationBehavior) = (GDSingleAnimationBehavior.jclinit(); GDSingleAnimationBehavior.jcell_instance <- jvalue)
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not GDSingleAnimationBehavior.jclinitDone then
-            GDSingleAnimationBehavior.jclinitDone <- true
-            GDSingleAnimationBehavior.jclinitBody()
+        if not GDSingleAnimationBehavior.jclinitDone then GDSingleAnimationBehavior.jclinitRun()
+    static member private jclinitRun() : unit =
+        GDSingleAnimationBehavior.jclinitDone <- true
+        try GDSingleAnimationBehavior.jclinitBody() with jex -> JR.clinitFailed(jex)
     static member private jclinitBody() : unit =
         GDSingleAnimationBehavior.jcell_instance <- (new GDSingleAnimationBehavior())
         ()
     new () as this =
+        GDSingleAnimationBehavior.jclinit()
         { inherit GDAnimationBehaviorBase() }
         then
             this.jfields_GDSingleAnimationBehavior()
@@ -39,13 +41,14 @@ type GDSingleAnimationBehavior =
         ()
     
     static member getInstance() : GDSingleAnimationBehavior =
+        GDSingleAnimationBehavior.jclinit()
         GDSingleAnimationBehavior.instance
     
     override this.animate(gdObject: GDObject, initIndexedAnimationInterfaceArray: IndexedAnimation[], timeDelta: int64) : unit =
         try
             this.elapsedTime <- this.elapsedTime + timeDelta
-            if this.elapsedTime > int64 (200L) then
-                this.elapsedTime <- this.elapsedTime - int64 (200L)
+            if this.elapsedTime > (200L) then
+                this.elapsedTime <- this.elapsedTime - (200L)
                 initIndexedAnimationInterfaceArray.[gdObject.animation].nextFrame()
         with jex ->
             match JR.throwable(jex) with

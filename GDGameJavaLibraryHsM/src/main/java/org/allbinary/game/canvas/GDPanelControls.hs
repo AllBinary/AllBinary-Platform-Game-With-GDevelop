@@ -23,6 +23,7 @@ import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
 import qualified Range -- same package or java.lang
 import qualified GDInstructionState -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified WeakHashMap -- java.util.WeakHashMap
 import qualified GDGameLayer -- org.allbinary.game.layer.GDGameLayer
 import qualified BasicArrayList -- org.allbinary.util.BasicArrayList
@@ -100,28 +101,29 @@ update_super object_ a1 a2 a3 a4 a5 a6 = (update_impl (javaCast object_ :: GDPan
 update_impl :: GDPanelControls -> GDInstructionState.GDInstructionState -> BasicArrayList.BasicArrayList -> Double -> Double -> Double -> Double -> IO (())
 update_impl this state sliders !min !max !step !initial = do
         forM_ [0 .. (jio (BasicArrayList.size sliders)) - 1] $ \i -> javaIteration (pure ()) $ do
-            hoisted_N66636 <- (BasicArrayList.get sliders i)
-            slider <- jpure ((javaCast hoisted_N66636 :: GDGameLayer.GDGameLayer))
+            hoisted_N66763 <- (BasicArrayList.get sliders i)
+            slider <- jpure ((javaCast hoisted_N66763 :: GDGameLayer.GDGameLayer))
             (WeakHashMap.containsKey ((jget (this).values)) slider) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
                 range <- (Range.new_3 min max step)
                 Control.Monad.void (WeakHashMap.put ((jget (this).values)) slider range)
-                hoisted_N66877 <- (WeakHashMap.containsKey ((jget (this).pending)) slider)
-                Control.Monad.void (Range.assign range slider (if hoisted_N66877 then (jio (WeakHashMap.remove ((jget (this).pending)) slider)) else initial))
-            range <- (fmap (\value_ -> javaCast value_ :: Range.Range) (WeakHashMap.get ((jget (this).values)) slider))
+                hoisted_N67036 <- (WeakHashMap.containsKey ((jget (this).pending)) slider)
+                Control.Monad.void (Range.assign range slider (if hoisted_N67036 then ((javaCast (jio (WeakHashMap.remove ((jget (this).pending)) slider)) :: Double)) else initial))
+            hoisted_N67164 <- (WeakHashMap.get ((jget (this).values)) slider)
+            range <- jpure ((javaCast hoisted_N67164 :: Range.Range))
             (GDInstructionState.enabled state slider "PanelSpriteSlider") >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
                 (GDGameLayer.value slider) >>= \javaGuardValue_ -> when (javaGuardValue_ /= (jget (range).percent)) $ do
                     Control.Monad.void (GDGameLayer.setValue slider (jget (range).percent))
                 throwIO JavaContinue
             (GDInstructionState.pressing state slider) >>= \javaGuardValue_ -> if javaGuardValue_ then do
                 x <- (GDInstructionState.pressingX state slider)
-                hoisted_N67440 <- (GDGameLayer.getX2 slider)
-                hoisted_N67456 <- (GDGameLayer.getXP slider)
-                width <- jpure ((jmax (1) (hoisted_N67440 - hoisted_N67456)))
-                hoisted_N67575 <- (GDGameLayer.getXP slider)
-                Control.Monad.void (Range.assign range slider (min + ((((max - min)) * (Prelude.fromIntegral ((x - hoisted_N67575)))) / (Prelude.fromIntegral width))))
+                hoisted_N67714 <- (GDGameLayer.getX2 slider)
+                hoisted_N67733 <- (GDGameLayer.getXP slider)
+                width <- jpure ((jmax (1) (jint (hoisted_N67714 - hoisted_N67733))))
+                hoisted_N67873 <- (GDGameLayer.getXP slider)
+                Control.Monad.void (Range.assign range slider (min + ((((max - min)) * ((Prelude.fromIntegral ((jint (x - hoisted_N67873)))))) / ((Prelude.fromIntegral width)))))
             else (GDGameLayer.value slider) >>= \javaGuardValue_ -> when (javaGuardValue_ /= (jget (range).percent)) $ do
-                hoisted_N67306 <- (GDGameLayer.value slider)
-                Control.Monad.void (Range.assign range slider (min + ((((max - min)) * (Prelude.fromIntegral hoisted_N67306)) / 100.0)))
+                hoisted_N67565 <- (GDGameLayer.value slider)
+                Control.Monad.void (Range.assign range slider (min + ((((max - min)) * ((Prelude.fromIntegral hoisted_N67565))) / 100.0)))
         pure ()
 
 
@@ -134,9 +136,10 @@ set_super object_ a1 a2 = (set_impl (javaCast object_ :: GDPanelControls)) a1 a2
 set_impl :: GDPanelControls -> GDGameLayer.GDGameLayer -> Double -> IO (())
 set_impl this layer !value = do
         (WeakHashMap.containsKey ((jget (this).values)) layer) >>= \javaGuardValue_ -> if javaGuardValue_ then do
-            Control.Monad.void (Range.assign ((jio (WeakHashMap.get ((jget (this).values)) layer))) layer value)
+            hoisted_N68291 <- (WeakHashMap.get ((jget (this).values)) layer)
+            Control.Monad.void (Range.assign (((javaCast hoisted_N68291 :: Range.Range))) layer value)
         else do
-            Control.Monad.void (WeakHashMap.put ((jget (this).pending)) layer value)
+            Control.Monad.void (WeakHashMap.put ((jget (this).pending)) layer (Prelude.realToFrac value :: Double))
         pure ()
 
 
@@ -148,8 +151,8 @@ get_super object_ a1 = (get_impl (javaCast object_ :: GDPanelControls)) a1
 
 get_impl :: GDPanelControls -> GDGameLayer.GDGameLayer -> IO (Double)
 get_impl this layer = do
-        hoisted_N68062 <- (WeakHashMap.containsKey ((jget (this).values)) layer)
-        jpure ((if hoisted_N68062 then (jget ((jio (WeakHashMap.get ((jget (this).values)) layer))).value) else (Prelude.fromIntegral (jio (GDGameLayer.value layer)))))
+        hoisted_N68438 <- (WeakHashMap.containsKey ((jget (this).values)) layer)
+        jpure ((if hoisted_N68438 then (jget (((javaCast (jio (WeakHashMap.get ((jget (this).values)) layer)) :: Range.Range))).value) else (Prelude.fromIntegral (jio (GDGameLayer.value layer)))))
 
 
 reset :: (JavaObjectClass this_) => this_ -> IO (())

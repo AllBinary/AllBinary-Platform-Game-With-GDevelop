@@ -46,10 +46,10 @@ type GDSwtPointer =
     member this.updateShells(display: EclipseDisplay, show: bool) : unit =
         let mutable jflow = 0
         let mutable key : string = "GDSwtPointer"
-        let jarr1 = JR.toArray(display.getShells())
+        let jarr1 = display.getShells()
         let mutable ji1 = 0
         while jflow = 0 && (ji1 < jarr1.Length) do
-            let mutable shell : Shell = (box (jarr1.[ji1]) :?> Shell)
+            let mutable shell : Shell = jarr1.[ji1]
             ji1 <- ji1 + 1
             if shell.isDisposed() || (not (JR.same(shell.getParent(), null))) then
                 jflow <- 200001

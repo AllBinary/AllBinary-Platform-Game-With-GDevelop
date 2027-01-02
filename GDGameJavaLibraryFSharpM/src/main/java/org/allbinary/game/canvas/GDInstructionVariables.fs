@@ -34,21 +34,21 @@ type GDInstructionVariables =
         let mutable type_ : string = JR.getClass(owner)
         if not (this.fields.containsKey(type_)) then
             let mutable names : HashMap = (new HashMap())
-            let jarr1 = JR.toArray(JClass.getFields(type_))
+            let jarr1 = JClass.getFields(type_)
             let mutable ji1 = 0
             while ji1 < jarr1.Length do
-                let mutable field : JField = (box (jarr1.[ji1]) :?> JField)
+                let mutable field : JField = jarr1.[ji1]
                 ji1 <- ji1 + 1
                 if not (Modifier.isStatic(field.getModifiers())) then
                     let mutable previous : JField = (box (names.get(field.getName())) :?> JField)
-                    if ((JR.same(previous, null))) || previous.getDeclaringClass().isAssignableFrom(field.getDeclaringClass()) then
+                    if ((JR.same(previous, null))) || JClass.isAssignableFrom(previous.getDeclaringClass(), field.getDeclaringClass()) then
                         ignore (names.put(field.getName(), field))
             ignore (this.fields.put(type_, names))
         if (not (JString.isEmpty(key))) && Character.isDigit(JString.charAt(key, 0)) then
-            jret <- this.fields.get(type_).get((JR.nn("_") + JR.nn(key)))
+            jret <- (box (((box (this.fields.get(type_)) :?> HashMap)).get((JR.nn("_") + JR.nn(key)))) :?> JField)
             jflow <- 1
         if jflow = 0 then
-            jret <- this.fields.get(type_).get(key)
+            jret <- (box (((box (this.fields.get(type_)) :?> HashMap)).get(key)) :?> JField)
             jflow <- 1
         jret
     
@@ -66,8 +66,8 @@ type GDInstructionVariables =
             if jflow = 0 then
                 if (JClass.isArray(JR.getClass(owner)) && (not (JString.isEmpty(path)))) && Character.isDigit(JString.charAt(path, 0)) then
                     let mutable index : int = Integer.parseInt(path)
-                    if (index >= 0) && (index < Array.getLength(owner)) then
-                        jret <- box (Array.get(owner, index))
+                    if (index >= 0) && (index < JArray.getLength(owner)) then
+                        jret <- box (JArray.get(owner, index))
                         jflow <- 1
                 if jflow = 0 then
                     if ((((box (owner) :? ArrayList)) || ((box (owner) :? BasicArrayList))) && (not (JString.isEmpty(path)))) && Character.isDigit(JString.charAt(path, 0)) then
@@ -85,8 +85,8 @@ type GDInstructionVariables =
                             jret <- box (((box (owner) :?> Map)).get(path))
                             jflow <- 1
                         if jflow = 0 then
-                            if this.dynamic.containsKey(owner) && this.dynamic.get(owner).containsKey(path) then
-                                jret <- box (this.dynamic.get(owner).get(path))
+                            if this.dynamic.containsKey(owner) && ((box (this.dynamic.get(owner)) :?> HashMap)).containsKey(path) then
+                                jret <- box (((box (this.dynamic.get(owner)) :?> HashMap)).get(path))
                                 jflow <- 1
                             if jflow = 0 then
                                 let mutable field : JField = this.field(owner, path)
@@ -127,23 +127,23 @@ type GDInstructionVariables =
             if (box (value) :? Number) then
                 let mutable number : Number = (box (value) :?> Number)
                 if (JR.same(type_, Integer.TYPE)) then
-                    jret <- box (number.intValue())
+                    jret <- box (Integer.valueOf(number.intValue()))
                     jflow <- 1
                 if jflow = 0 then
                     if (JR.same(type_, Long.TYPE)) then
-                        jret <- box (number.longValue())
+                        jret <- box (Long.valueOf(number.longValue()))
                         jflow <- 1
                     if jflow = 0 then
                         if (JR.same(type_, Float.TYPE)) then
-                            jret <- box (number.floatValue())
+                            jret <- box (Float.valueOf(number.floatValue()))
                             jflow <- 1
                         if jflow = 0 then
                             if (JR.same(type_, Double.TYPE)) then
-                                jret <- box (number.doubleValue())
+                                jret <- box (Double.valueOf(number.doubleValue()))
                                 jflow <- 1
                             if jflow = 0 then
                                 if (JR.same(type_, Short.TYPE)) then
-                                    jret <- box (number.shortValue())
+                                    jret <- box (Short.valueOf(number.shortValue()))
                                     jflow <- 1
             if jflow = 0 then
                 jret <- box (value)
@@ -165,8 +165,8 @@ type GDInstructionVariables =
             if jflow = 0 then
                 if (JClass.isArray(JR.getClass(owner)) && Character.isDigit(JString.charAt(path, 0))) && (not (JR.same(value, this.removed))) then
                     let mutable index : int = Integer.parseInt(path)
-                    if (index >= 0) && (index < Array.getLength(owner)) then
-                        Array.set(owner, index, GDInstructionVariables.convert(JClass.getComponentType(JR.getClass(owner)), value))
+                    if (index >= 0) && (index < JArray.getLength(owner)) then
+                        JArray.set(owner, index, GDInstructionVariables.convert(JClass.getComponentType(JR.getClass(owner)), value))
                         jflow <- 1
                 if jflow = 0 then
                     if (box (owner) :? Map) then
@@ -181,17 +181,17 @@ type GDInstructionVariables =
                         if ((((JR.same(field, null))) && (not (JR.same(value, this.removed)))) && ((box (owner) :? GDVariableNames))) && ((box (owner) :?> GDVariableNames)).setVariableByName(path, value) then
                             jflow <- 1
                         if jflow = 0 then
-                            if ((((not (JR.same(field, null))) && (not (JR.same(value, this.removed)))) && (not (Modifier.isFinal(field.getModifiers())))) && ((not (field.getType().isPrimitive())) || (not (((box (value) :? string)))))) && ((not (JClass.isArray(JR.getClass(value)))) || field.getType().isAssignableFrom(JR.getClass(value))) then
+                            if ((((not (JR.same(field, null))) && (not (JR.same(value, this.removed)))) && (not (Modifier.isFinal(field.getModifiers())))) && ((not (JClass.isPrimitive(field.getType()))) || (not (((box (value) :? string)))))) && ((not (JClass.isArray(JR.getClass(value)))) || JClass.isAssignableFrom(field.getType(), JR.getClass(value))) then
                                 ignore (field.set(owner, GDInstructionVariables.convert(field.getType(), value)))
                                 if this.dynamic.containsKey(owner) then
-                                    ignore (this.dynamic.get(owner).remove(path))
+                                    ignore (((box (this.dynamic.get(owner)) :?> HashMap)).remove(path))
                             else
                                 this.putDynamic(owner, path, value)
     
     member this.putDynamic(owner: obj, path: string, value: obj) : unit =
         if not (this.dynamic.containsKey(owner)) then
             ignore (this.dynamic.put(owner, (new HashMap())))
-        ignore (this.dynamic.get(owner).put(path, value))
+        ignore (((box (this.dynamic.get(owner)) :?> HashMap)).put(path, value))
         ()
     
     member this.appendAll(owner: obj, source: string, name: string) : unit =
@@ -205,54 +205,54 @@ type GDInstructionVariables =
             JSystem.arraycopy(previous, 0, joined, 0, previous.Length)
             let mutable index : int = 0
             while index < rows.Length do
-                joined.[previous.Length + index] <- Arrays.copyOf(rows.[index], rows.[index].Length)
+                joined.[previous.Length + index] <- (box (Arrays.copyOf((box (rows.[index]) :?> obj[]), rows.[index].Length)) :?> string[])
                 index <- index + 1
             this.set(owner, name, joined)
             jflow <- 1
         if jflow = 0 then
-            let mutable start : int = Array.getLength(target)
-            let mutable size : int = Array.getLength(array_)
-            let mutable result : obj = Array.newInstance(JClass.getComponentType(JR.getClass(target)), (start + size))
+            let mutable start : int = JArray.getLength(target)
+            let mutable size : int = JArray.getLength(array_)
+            let mutable result : obj = JArray.newInstance(JClass.getComponentType(JR.getClass(target)), (start + size))
             JSystem.arraycopy(target, 0, result, 0, start)
             let mutable i : int = 0
             while i < size do
-                let mutable value : obj = Array.get(array_, i)
+                let mutable value : obj = JArray.get(array_, i)
                 if (box (value) :? string[]) then
-                    Array.set(result, (start + i), Arrays.copyOf((box (value) :?> string[]), ((box (value) :?> string[])).Length))
+                    JArray.set(result, (start + i), Arrays.copyOf((box ((box (value) :?> string[])) :?> obj[]), ((box (value) :?> string[])).Length))
                 else
-                    Array.set(result, (start + i), value)
+                    JArray.set(result, (start + i), value)
                 i <- i + 1
             this.set(owner, name, result)
         ()
     
     member this.reorder(owner: obj, name: string, shuffle: bool) : unit =
         let mutable array_ : obj = this.get(owner, name)
-        let mutable i : int = Array.getLength(array_) - 1
+        let mutable i : int = JArray.getLength(array_) - 1
         while i > 0 do
             if shuffle then
-                let mutable pick : int = JR.d2i(float ((JMath.random() * float (float ((i + 1))))))
-                let mutable value : obj = Array.get(array_, i)
-                Array.set(array_, i, Array.get(array_, pick))
-                Array.set(array_, pick, value)
+                let mutable pick : int = JR.d2i(float ((JMath.random() * (float ((i + 1))))))
+                let mutable value : obj = JArray.get(array_, i)
+                JArray.set(array_, i, JArray.get(array_, pick))
+                JArray.set(array_, pick, value)
             else
                 let mutable minimum : int = i
                 let mutable j : int = 0
                 while j < i do
-                    if Double.parseDouble(Array.get(array_, j).ToString()) < Double.parseDouble(Array.get(array_, minimum).ToString()) then
+                    if Double.parseDouble(JArray.get(array_, j).ToString()) < Double.parseDouble(JArray.get(array_, minimum).ToString()) then
                         minimum <- j
                     j <- j + 1
-                let mutable value : obj = Array.get(array_, i)
-                Array.set(array_, i, Array.get(array_, minimum))
-                Array.set(array_, minimum, value)
+                let mutable value : obj = JArray.get(array_, i)
+                JArray.set(array_, i, JArray.get(array_, minimum))
+                JArray.set(array_, minimum, value)
             i <- i - 1
     
     member this.pushString(owner: obj, path: string, value: string) : unit =
         let mutable current : obj = this.get(owner, path)
-        let mutable size : int = (if (not (JR.same(current, null))) && JClass.isArray(JR.getClass(current)) then Array.getLength(current) else 0)
+        let mutable size : int = (if (not (JR.same(current, null))) && JClass.isArray(JR.getClass(current)) then JArray.getLength(current) else 0)
         let mutable result : string[] = (Array.zeroCreate<string> (size + 1))
         let mutable index : int = 0
         while index < size do
-            result.[index] <- JString.valueOf(Array.get(current, index))
+            result.[index] <- JString.valueOf(JArray.get(current, index))
             index <- index + 1
         result.[size] <- value
         this.set(owner, path, result)
@@ -278,7 +278,7 @@ type GDInstructionVariables =
                     let mutable key : obj = (box (jarr7.[ji7]) :?> obj)
                     ji7 <- ji7 + 1
                     ignore (names.add(JString.valueOf(key)))
-                jret <- names.toArray((box ((Array.zeroCreate<string> (0))) :?> obj[]))
+                jret <- (box ((box (names.toArray((box ((Array.zeroCreate<string> (0))) :?> obj[]))) :?> string[])) :?> string[])
                 jflow <- 1
             if jflow = 0 then
                 if (JClass.isArray(JR.getClass(value)) || ((box (value) :? ArrayList))) || ((box (value) :? BasicArrayList)) then
@@ -295,14 +295,14 @@ type GDInstructionVariables =
                         jflow <- 1
                     if jflow = 0 then
                         let mutable names : ArrayList = (new ArrayList())
-                        let jarr9 = JR.toArray(JClass.getFields(JR.getClass(value)))
+                        let jarr9 = JClass.getFields(JR.getClass(value))
                         let mutable ji9 = 0
                         while ji9 < jarr9.Length do
-                            let mutable field : JField = (box (jarr9.[ji9]) :?> JField)
+                            let mutable field : JField = jarr9.[ji9]
                             ji9 <- ji9 + 1
                             if not (Modifier.isStatic(field.getModifiers())) then
                                 ignore (names.add(field.getName()))
-                        jret <- this.structureKeys(value, names.toArray((box ((Array.zeroCreate<string> (0))) :?> obj[])))
+                        jret <- this.structureKeys(value, (box ((box (names.toArray((box ((Array.zeroCreate<string> (0))) :?> obj[]))) :?> string[])) :?> string[]))
                         jflow <- 1
         jret
     
@@ -316,14 +316,14 @@ type GDInstructionVariables =
             if this.has(structure, name) then
                 ignore (names.add(name))
         if this.dynamic.containsKey(structure) then
-            let jarr11 = JR.toArray(this.dynamic.get(structure).keySet())
+            let jarr11 = JR.toArray(((box (this.dynamic.get(structure)) :?> HashMap)).keySet())
             let mutable ji11 = 0
             while ji11 < jarr11.Length do
                 let mutable name : string = (box (jarr11.[ji11]) :?> string)
                 ji11 <- ji11 + 1
                 if (not (names.contains(name))) && this.has(structure, name) then
                     ignore (names.add(name))
-        names.toArray((box ((Array.zeroCreate<string> (0))) :?> obj[]))
+        (box ((box (names.toArray((box ((Array.zeroCreate<string> (0))) :?> obj[]))) :?> string[])) :?> string[])
     
     member this.count(owner: obj, name: string) : int =
         let mutable jflow = 0
@@ -334,7 +334,7 @@ type GDInstructionVariables =
         if jflow = 0 then
             let mutable value : obj = this.get(owner, name)
             if JClass.isArray(JR.getClass(value)) then
-                jret <- Array.getLength(value)
+                jret <- JArray.getLength(value)
                 jflow <- 1
             if jflow = 0 then
                 if (box (value) :? Map) then
@@ -354,10 +354,10 @@ type GDInstructionVariables =
                                 jflow <- 1
                             if jflow = 0 then
                                 let mutable count : int = 0
-                                let jarr12 = JR.toArray(JClass.getDeclaredFields(JR.getClass(value)))
+                                let jarr12 = JClass.getDeclaredFields(JR.getClass(value))
                                 let mutable ji12 = 0
                                 while ji12 < jarr12.Length do
-                                    let mutable field : JField = (box (jarr12.[ji12]) :?> JField)
+                                    let mutable field : JField = jarr12.[ji12]
                                     ji12 <- ji12 + 1
                                     if (Modifier.isPublic(field.getModifiers()) && (not (Modifier.isStatic(field.getModifiers())))) && this.has(value, field.getName()) then
                                         count <- count + 1
@@ -403,16 +403,16 @@ type GDInstructionVariables =
                     if push then
                         ignore (list_.add(Double.valueOf(number)))
                     else
-                        ignore (list_.remove(index))
+                        ignore (list_.remove(Integer.valueOf(index)))
                     jflow <- 1
                 if jflow = 0 then
                     let mutable type_ : string = JClass.getComponentType(JR.getClass(array_))
                     if (JR.same(type_, null)) then
                         raise ((new JIllegalArgumentException((JR.nn("Expected array ") + JR.nn(name)))))
-                    let mutable result : obj = Array.newInstance(type_, (if push then size + 1 else size - 1))
+                    let mutable result : obj = JArray.newInstance(type_, (if push then size + 1 else size - 1))
                     if push then
                         JSystem.arraycopy(array_, 0, result, 0, size)
-                        Array.set(result, size, GDInstructionVariables.convert(type_, number))
+                        JArray.set(result, size, GDInstructionVariables.convert(type_, Double.valueOf(number)))
                     else
                         JSystem.arraycopy(array_, 0, result, 0, index)
                         JSystem.arraycopy(array_, (index + 1), result, index, ((size - index) - 1))
@@ -428,7 +428,7 @@ type GDInstructionVariables =
         elif (box (owner) :? GDSceneGlobals) then
             let mutable state : GDInstructionState = ((box (owner) :?> GDSceneGlobals)).instructions
             if state.layerListMap.containsKey(anyType) then
-                this.collectList(state.layerListMap.get(anyType), layers)
+                this.collectList((box (state.layerListMap.get(anyType)) :?> BasicArrayList), layers)
     
     member this.collectList(list_: BasicArrayList, layers: ArrayList) : unit =
         let mutable index : int = 0

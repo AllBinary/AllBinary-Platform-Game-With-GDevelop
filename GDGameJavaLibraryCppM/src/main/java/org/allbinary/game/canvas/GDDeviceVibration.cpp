@@ -104,7 +104,7 @@ GDDeviceVibration::platformInstalled= true;
                                 
 }
 
-decltype(GDDeviceVibration::EMPTY) GDDeviceVibration::EMPTY = (JavaTemps(), JavaArray<int32_t>(0));
+decltype(GDDeviceVibration::EMPTY) GDDeviceVibration::EMPTY __attribute__((init_priority(1000))) = (JavaTemps(), JavaArray<int32_t>(0));
 
     auto GDDeviceVibration::pulseCount() -> int32_t{
 

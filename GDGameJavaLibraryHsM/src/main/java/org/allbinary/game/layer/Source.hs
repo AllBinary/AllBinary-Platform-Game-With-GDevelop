@@ -82,6 +82,6 @@ load_super object_ a1 = (load_impl (javaCast object_ :: Source)) a1
 
 load_impl :: Source -> String -> IO (Image.Image)
 load_impl this !resource = do
-        (Image.createImage (jconcatStrings [("/"), (resource)]))
+        (Image.createImage_j1 (jconcatStrings [("/"), (resource)]))
 
 

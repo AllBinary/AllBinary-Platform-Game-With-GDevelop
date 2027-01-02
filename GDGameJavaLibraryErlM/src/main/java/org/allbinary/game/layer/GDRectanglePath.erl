@@ -199,7 +199,7 @@ ease(This, T) when is_number(T) ->
         try
         case ("easeInOutSine" =:= erlang:get({This, 'easing_pGDRectanglePath'})) of
             true ->
-            throw({'$return', (((1 - math:cos((erlang:get(allbinary_java:static_key('Math', 'PI')) * T)))) * 0.5)});
+            throw({'$return', (((1 - math:cos((math:pi() * T)))) * 0.5)});
             false -> ok
         end,
         case ("easeInOutBack" =:= erlang:get({This, 'easing_pGDRectanglePath'})) of

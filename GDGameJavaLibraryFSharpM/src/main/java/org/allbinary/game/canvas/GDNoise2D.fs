@@ -21,8 +21,8 @@ type GDNoise2D =
         GDNoise2D.jclinitDone <- true
         try GDNoise2D.jclinitBody() with jex -> JR.clinitFailed(jex)
     static member private jclinitBody() : unit =
-        GDNoise2D.jcell_SKEW <- (JMath.sqrt(float (3)) - float (1.0)) / float (2.0)
-        GDNoise2D.jcell_UNSKEW <- (float (3.0) - JMath.sqrt(float (3))) / float (6.0)
+        GDNoise2D.jcell_SKEW <- (JMath.sqrt(3.0) - (1.0)) / (2.0)
+        GDNoise2D.jcell_UNSKEW <- ((3.0) - JMath.sqrt(3.0)) / (6.0)
         GDNoise2D.jcell_X <- ([| 1; -1; 1; -1; 1; -1; 1; -1; 0; 0; 0; 0 |] : int[])
         GDNoise2D.jcell_Y <- ([| 1; 1; -1; -1; 0; 0; 0; 0; 1; -1; 1; -1 |] : int[])
         ()
@@ -57,13 +57,13 @@ type GDNoise2D =
         let mutable jflow = 0
         let mutable jret : float = Unchecked.defaultof<float>
         let mutable weight : float = (0.5 - (x * x)) - (y * y)
-        if weight <= float (0.0) then
+        if weight <= (0.0) then
             jret <- 0.0
             jflow <- 1
         if jflow = 0 then
             let mutable gradient : int = JR.irem(this.permutation.[(i + this.permutation.[j &&& 255]) &&& 255], GDNoise2D.X.Length)
             let mutable square : float = weight * weight
-            jret <- (square * square) * ((x * float (float (GDNoise2D.X.[gradient]))) + (y * float (float (GDNoise2D.Y.[gradient]))))
+            jret <- (square * square) * ((x * (float (GDNoise2D.X.[gradient]))) + (y * (float (GDNoise2D.Y.[gradient]))))
             jflow <- 1
         jret
     
@@ -71,13 +71,13 @@ type GDNoise2D =
         let mutable skew : float = (x + y) * GDNoise2D.SKEW
         let mutable i : int = JR.d2i(float (JMath.floor((x + skew))))
         let mutable j : int = JR.d2i(float (JMath.floor((y + skew))))
-        let mutable unskew : float = float (float ((i + j))) * GDNoise2D.UNSKEW
-        let mutable a : float = (x - float (float (i))) + unskew
-        let mutable b : float = (y - float (float (j))) + unskew
+        let mutable unskew : float = (float ((i + j))) * GDNoise2D.UNSKEW
+        let mutable a : float = (x - (float (i))) + unskew
+        let mutable b : float = (y - (float (j))) + unskew
         let mutable stepX : int = (if a > b then 1 else 0)
         let mutable stepY : int = 1 - stepX
-        let mutable far : float = (float (2.0) * GDNoise2D.UNSKEW) - float (1.0)
-        let mutable total : float = (this.contribution(i, j, a, b) + this.contribution((i + stepX), (j + stepY), ((a - float (float (stepX))) + GDNoise2D.UNSKEW), ((b - float (float (stepY))) + GDNoise2D.UNSKEW))) + this.contribution((i + 1), (j + 1), (a + far), (b + far))
-        JMath.max(-1.0, JMath.min(1.0, (float (70.0) * total)))
+        let mutable far : float = ((2.0) * GDNoise2D.UNSKEW) - (1.0)
+        let mutable total : float = (this.contribution(i, j, a, b) + this.contribution((i + stepX), (j + stepY), ((a - (float (stepX))) + GDNoise2D.UNSKEW), ((b - (float (stepY))) + GDNoise2D.UNSKEW))) + this.contribution((i + 1), (j + 1), (a + far), (b + far))
+        JMath.max(-1.0, JMath.min(1.0, ((70.0) * total)))
 
 

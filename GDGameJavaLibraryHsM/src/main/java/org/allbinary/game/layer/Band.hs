@@ -143,25 +143,25 @@ paintXY_impl :: Band -> Graphics.Graphics -> Int -> Int -> IO (())
 paintXY_impl this graphics !left !top = do
     javaCatchReturn $ do
         readIORef (this).fill >>= \javaGuardValue_ -> when (javaGuardValue_ >= 0) $ do
-            Control.Monad.void (Graphics.setColor graphics ((0xff000000 - 0x100000000) Data.Bits..|. (jget (this).fill)))
-            hoisted_N66590 <- (Graphics.getClipX graphics)
-            min <- jpure ((hoisted_N66590 - left))
-            hoisted_N66657 <- (Graphics.getClipWidth graphics)
-            max <- jpure ((min + hoisted_N66657))
+            Control.Monad.void (Graphics.setColor_j1 graphics ((0xff000000 - 0x100000000) Data.Bits..|. (jget (this).fill)))
+            hoisted_N66680 <- (Graphics.getClipX graphics)
+            min <- jpure ((jint (hoisted_N66680 - left)))
+            hoisted_N66753 <- (Graphics.getClipWidth graphics)
+            max <- jpure ((jint (min + hoisted_N66753)))
             forM_ [1 .. (jlength (jget (this).x)) - 1] $ \i -> javaIteration (pure ()) $ do
                 start <- jpure ((jindex ((jget (this).x)) ((jint (i - 1)))))
                 width <- jpure ((jint ((jindex ((jget (this).x)) (i)) - start)))
                 end <- jpure ((jmin (max) (jindex ((jget (this).x)) (i))))
                 forM_ [(jmax (min) (start)) .. end - 1] $ \column -> javaIteration (pure ()) $ do
-                    fraction <- jpure (((Prelude.fromIntegral ((jint (column - start)))) / (Prelude.fromIntegral width)))
-                    hoisted_N67008 <- jpure ((jindex ((jget (this).upper)) ((jint (i - 1)))))
-                    a <- jpure ((jint (hoisted_N67008 + (Prelude.fromInteger (jnumericInteger (jroundd (fraction * (Prelude.fromIntegral ((jint ((jindex ((jget (this).upper)) (i)) - (jindex ((jget (this).upper)) ((jint (i - 1)))))))))))))))
-                    hoisted_N67179 <- jpure ((jindex ((jget (this).lower)) ((jint (i - 1)))))
-                    b <- jpure ((jint (hoisted_N67179 + (Prelude.fromInteger (jnumericInteger (jroundd (fraction * (Prelude.fromIntegral ((jint ((jindex ((jget (this).lower)) (i)) - (jindex ((jget (this).lower)) ((jint (i - 1)))))))))))))))
+                    fraction <- jpure ((((Prelude.fromIntegral ((jint (column - start))))) / (Prelude.fromIntegral width)))
+                    hoisted_N67146 <- jpure ((jindex ((jget (this).upper)) ((jint (i - 1)))))
+                    a <- jpure ((jint (hoisted_N67146 + (jint (Prelude.fromIntegral (jroundd (fraction * ((Prelude.fromIntegral ((jint ((jindex ((jget (this).upper)) (i)) - (jindex ((jget (this).upper)) ((jint (i - 1))))))))))))))))
+                    hoisted_N67353 <- jpure ((jindex ((jget (this).lower)) ((jint (i - 1)))))
+                    b <- jpure ((jint (hoisted_N67353 + (jint (Prelude.fromIntegral (jroundd (fraction * ((Prelude.fromIntegral ((jint ((jindex ((jget (this).lower)) (i)) - (jindex ((jget (this).lower)) ((jint (i - 1))))))))))))))))
                     Control.Monad.void (Graphics.drawLine graphics (jint (left + column)) (jint (top + a)) (jint (left + column)) (jint (top + b)))
         readIORef (this).outline >>= \javaGuardValue_ -> when (javaGuardValue_ < 0) $ do
             javaReturn (())
-        Control.Monad.void (Graphics.setColor graphics ((0xff000000 - 0x100000000) Data.Bits..|. (jget (this).outline)))
+        Control.Monad.void (Graphics.setColor_j1 graphics ((0xff000000 - 0x100000000) Data.Bits..|. (jget (this).outline)))
         forM_ [0 .. (jget (this).thickness) - 1] $ \offset -> javaIteration (pure ()) $ do
             forM_ [1 .. (jlength (jget (this).x)) - 1] $ \i -> javaIteration (pure ()) $ do
                 Control.Monad.void (Graphics.drawLine graphics (jint (left + (jindex ((jget (this).x)) ((jint (i - 1)))))) (jint ((jint (top + (jindex ((jget (this).upper)) ((jint (i - 1)))))) - offset)) (jint (left + (jindex ((jget (this).x)) (i)))) (jint ((jint (top + (jindex ((jget (this).upper)) (i)))) - offset)))

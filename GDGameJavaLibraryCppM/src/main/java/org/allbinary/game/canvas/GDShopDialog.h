@@ -76,7 +76,7 @@ class GDShopDialog
 public: class Item;
 
     private: static JavaVar<GDShopDialog*>& EMPTY_owner();
-    public: static /*final*/JavaFin<GDShopDialog*> EMPTY;
+    public: static JavaOwned<JavaVar<GDShopDialog*>, &EMPTY_owner> EMPTY;
 
 //inner= member=true isStatic=static
 public: class Item

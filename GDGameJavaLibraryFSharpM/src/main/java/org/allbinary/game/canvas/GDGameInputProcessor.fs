@@ -108,7 +108,7 @@ type GDGameInputProcessor =
             jret <- false
             jflow <- 1
         if jflow = 0 then
-            ignore (events.offer((if down then letter else -(letter))))
+            ignore (events.offer(Integer.valueOf((if down then letter else -(letter)))))
             jret <- true
             jflow <- 1
         jret
@@ -130,7 +130,7 @@ type GDGameInputProcessor =
                     if jflow = 0 then key <- key + 1
                 if jflow = 100001 then jflow <- 0
             if jflow = 0 then
-                events <- GDGameInputProcessor.LETTER_SCENES.getOrDefault(globals, GDGameInputProcessor.NO_LETTERS))
+                events <- (box (GDGameInputProcessor.LETTER_SCENES.getOrDefault(globals, GDGameInputProcessor.NO_LETTERS)) :?> ConcurrentLinkedQueue))
         if jflow = 0 then
             if not (JR.same(this.currentLetters, events)) then
                 let mutable i : int = 0
@@ -145,9 +145,9 @@ type GDGameInputProcessor =
             if jflow = 0 then
                 let mutable edge : Integer = (box (events.poll()) :?> Integer)
                 if not (JR.same(edge, null)) then
-                    let mutable letter : int = JMath.abs(edge)
-                    globals.instructions.key(letter, (edge > 0))
-                    this.heldLetters.[letter - int ('A')] <- edge > 0
+                    let mutable letter : int = JMath.abs((edge).intValue())
+                    globals.instructions.key(letter, ((edge).intValue() > 0))
+                    this.heldLetters.[letter - int ('A')] <- (edge).intValue() > 0
                 let mutable bindings : int = polled
                 let mutable i : int = 0
                 while jflow = 0 && (i < this.heldLetters.Length) do
@@ -156,7 +156,7 @@ type GDGameInputProcessor =
                         jflow <- 200003
                     if jflow = 0 then
                         bindings <- bindings ||| (1 <<< i)
-                        let mutable released : bool = (not (JR.same(edge, null))) && (edge = (-((int ('A') + i))))
+                        let mutable released : bool = (not (JR.same(edge, null))) && ((edge).intValue() = (-((int ('A') + i))))
                         if (not (this.heldLetters.[i])) && (not (released)) then
                             jflow <- 200003
                         if jflow = 0 then
@@ -305,7 +305,7 @@ type PhysicalKey =
             jret <- false
             jflow <- 1
         if jflow = 0 then
-            ignore (this.edges.offer(down))
+            ignore (this.edges.offer(Boolean.valueOf(down)))
             jret <- true
             jflow <- 1
         jret
@@ -323,7 +323,7 @@ type PhysicalKey =
             this.bound <- true
             let mutable edge : Boolean = (box (this.edges.poll()) :?> Boolean)
             if not (JR.same(edge, null)) then
-                this.held <- edge
+                this.held <- (edge).booleanValue()
                 globals.instructions.key(this.code, this.held)
                 if (not (this.held)) && hasHandler then
                     globals.inputProcessorArray.[this.code].processReleasedEvent(manager, key)

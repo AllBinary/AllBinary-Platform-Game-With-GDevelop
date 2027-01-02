@@ -27,6 +27,7 @@ import qualified GDInstructionState -- same package or java.lang
 import qualified GDExtensionObjectList -- same package or java.lang
 import qualified BasicArrayList -- same package or java.lang
 import qualified IndexedAnimation -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified ArrayList -- java.util.ArrayList
 import qualified GDGameLayer -- org.allbinary.game.layer.GDGameLayer
 import qualified GDObject -- org.allbinary.game.layout.GDObject
@@ -116,8 +117,9 @@ trim_super object_ a1 = (trim_impl (javaCast object_ :: GDShadowClones)) a1
 trim_impl :: GDShadowClones -> Int -> IO (())
 trim_impl this !count = do
         fix $ \loop -> pure () >>= \() -> (ArrayList.size ((jget (this).clones))) >>= \javaGuardValue_ -> when (javaGuardValue_ > count) $ javaIteration (loop) $ do
-            hoisted_N66541 <- (ArrayList.size ((jget (this).clones)))
-            clone <- (fmap (\value_ -> javaCast value_ :: GDGameLayer.GDGameLayer) (ArrayList.remove ((jget (this).clones)) (jint (hoisted_N66541 - 1))))
+            hoisted_N66635 <- (ArrayList.size ((jget (this).clones)))
+            hoisted_N66603 <- (ArrayList.remove ((jget (this).clones)) (jint (hoisted_N66635 - 1)))
+            clone <- jpure ((javaCast hoisted_N66603 :: GDGameLayer.GDGameLayer))
             Control.Monad.void (BasicArrayList.remove ((jget ((jget (this).owner)).linkedGDGameLayerList)) clone)
             Control.Monad.void (BasicArrayList.remove ((jget (clone).linkedGDGameLayerList)) (jget (this).owner))
             (GDGameLayer.isDestroyed clone) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
@@ -143,8 +145,8 @@ expired_impl this = do
 
 scale :: Float -> Double -> Double -> Bool -> Bool -> IO (Float)
 scale !value !end !ratio !copyScale !copyFlip = do
-        magnitude <- jpure ((if (end /= 1.0) then (((jf2d (Prelude.abs value)) * ((1.0 - ratio))) + (end * ratio)) else (if copyScale then (Prelude.abs value) else 1)))
-        jpure ((jd2f ((if (copyFlip && (value < 0.0)) then (Prelude.negate magnitude) else magnitude))))
+        magnitude <- jpure ((if (end /= ((1 :: Double))) then ((((jf2d (Prelude.abs value))) * ((((1 :: Double)) - ratio))) + (end * ratio)) else (jf2d (if copyScale then (Prelude.abs value) else (1 :: Float)))))
+        jpure ((jd2f ((if (copyFlip && (value < ((0 :: Float)))) then (Prelude.negate magnitude) else magnitude))))
 
 
 -- throws Exception
@@ -156,7 +158,7 @@ animate_super object_ a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 = (animate_
 
 animate_impl :: GDShadowClones -> GDInstructionState.GDInstructionState -> GDExtensionObjectList.GDExtensionObjectList -> Int -> Int -> Double -> Double -> Double -> Bool -> Bool -> Bool -> Bool -> Bool -> Bool -> Bool -> IO (())
 animate_impl this state factory !count !gap !start !end !targetScale !scaleX !scaleY !angle !animation !frame !horizontal !vertical = do
-        when (((count < 0) || (gap < 0)) || (((Prelude.fromIntegral count) * (Prelude.fromIntegral (jmax (gap) (1)))) >= (Prelude.fromIntegral (2147483647 :: Int)))) $ do
+        when (((count < 0) || (gap < 0)) || (((Prelude.fromIntegral count) * ((Prelude.fromIntegral (jmax (gap) (1))))) >= ((Prelude.fromIntegral (2147483647 :: Int))))) $ do
             javaThrow ((JavaException "IllegalArgumentException" "Invalid shadow history size"))
         source <- jpure ((jget ((jget (this).owner)).gdObject))
         size <- jpure ((jint ((jint (count * gap)) + 1)))
@@ -167,32 +169,35 @@ animate_impl this state factory !count !gap !start !end !targetScale !scaleX !sc
                 initial <- (Pose.new_)
                 Control.Monad.void (Pose.read initial (jget (this).owner))
                 Control.Monad.void (ArrayList.add ((jget (this).history)) initial)
-        Control.Monad.void (Pose.read ((jio (ArrayList.get ((jget (this).history)) (jget (this).head)))) (jget (this).owner))
+        hoisted_N68169 <- (ArrayList.get ((jget (this).history)) (jget (this).head))
+        Control.Monad.void (Pose.read (((javaCast hoisted_N68169 :: Pose.Pose))) (jget (this).owner))
         Control.Monad.void (GDShadowClones.trim this count)
-        lastOpacity <- jpure ((jmax (end) (((start - end)) / (Prelude.fromIntegral ((jint (count + 1)))))))
-        lastScale <- jpure ((jmax (targetScale) (1.0 / (Prelude.fromIntegral ((jint (count + 1)))))))
+        lastOpacity <- jpure ((jmax (end) (((start - end)) / ((Prelude.fromIntegral ((jint (count + 1))))))))
+        lastScale <- jpure ((jmax (targetScale) (1.0 / ((Prelude.fromIntegral ((jint (count + 1))))))))
         forM_ [0 .. count - 1] $ \i -> javaIteration (pure ()) $ do
-            pose <- (fmap (\value_ -> javaCast value_ :: Pose.Pose) (ArrayList.get ((jget (this).history)) (jirem ((jint ((jint ((jget (this).head) + size)) - (jint (((jint (i + 1))) * gap))))) size)))
-            when (((jio (ArrayList.size ((jget (this).clones)))) == i) || (jio (GDGameLayer.isDestroyed ((jio (ArrayList.get ((jget (this).clones)) i)))))) $ do
+            hoisted_N68528 <- (ArrayList.get ((jget (this).history)) (jirem ((jint ((jint ((jget (this).head) + size)) - (jint (((jint (i + 1))) * gap))))) size))
+            pose <- jpure ((javaCast hoisted_N68528 :: Pose.Pose))
+            when (((jio (ArrayList.size ((jget (this).clones)))) == i) || (jio (GDGameLayer.isDestroyed (((javaCast (jio (ArrayList.get ((jget (this).clones)) i)) :: GDGameLayer.GDGameLayer)))))) $ do
                 next <- (GDExtensionObjectList.create factory state (jget (pose).x) (jget (pose).y) (jget (source).gdLayerName))
                 (ArrayList.size ((jget (this).clones))) >>= \javaGuardValue_ -> if (javaGuardValue_ == i) then do
                     Control.Monad.void (ArrayList.add ((jget (this).clones)) next)
                 else do
-                    hoisted_N68525 <- jpure ((jget (this).owner))
-                    hoisted_N68539 <- (ArrayList.set ((jget (this).clones)) i next)
-                    Control.Monad.void (BasicArrayList.remove ((jget (hoisted_N68525).linkedGDGameLayerList)) (hoisted_N68539))
+                    hoisted_N68994 <- jpure ((jget (this).owner))
+                    hoisted_N69015 <- (ArrayList.set ((jget (this).clones)) i next)
+                    Control.Monad.void (BasicArrayList.remove ((jget (hoisted_N68994).linkedGDGameLayerList)) (javaCast hoisted_N69015 :: GDGameLayer.GDGameLayer))
                 Control.Monad.void (BasicArrayList.add ((jget ((jget (this).owner)).linkedGDGameLayerList)) next)
                 Control.Monad.void (BasicArrayList.add ((jget (next).linkedGDGameLayerList)) (jget (this).owner))
                 jset ((jget (next).gdObject)).zOrder ((jint ((jget (source).zOrder) - 1)))
-                hoisted_N68798 <- jpure ((jget ((jget (next).gdObject)).zOrder))
-                hoisted_N68822 <- (GDGameLayer.getZP next)
-                Control.Monad.void (GDGameLayer.moveDXYZ next 0 0 (hoisted_N68798 - hoisted_N68822))
+                hoisted_N69341 <- jpure ((jget ((jget (next).gdObject)).zOrder))
+                hoisted_N69372 <- (GDGameLayer.getZP next)
+                Control.Monad.void (GDGameLayer.moveDXYZ next 0 0 (jint (hoisted_N69341 - hoisted_N69372)))
                 Control.Monad.void (GDInstructionState.updateDepth state next)
-            clone <- (fmap (\value_ -> javaCast value_ :: GDGameLayer.GDGameLayer) (ArrayList.get ((jget (this).clones)) i))
+            hoisted_N69453 <- (ArrayList.get ((jget (this).clones)) i)
+            clone <- jpure ((javaCast hoisted_N69453 :: GDGameLayer.GDGameLayer))
             anyType <- jpure ((jget (clone).gdObject))
-            ratio <- jpure (((((Prelude.fromIntegral i) + 1.0)) / (Prelude.fromIntegral count)))
+            ratio <- jpure ((((((Prelude.fromIntegral i)) + 1.0)) / ((Prelude.fromIntegral count))))
             Control.Monad.void (GDGameLayer.setPosition clone (jget (pose).x) (jget (pose).y) (jget (anyType).zOrder))
-            jset (anyType).opacity ((jd2f (((jf2d (jget (source).opacity)) * (((start * ((1.0 - ratio))) + (lastOpacity * ratio)))))))
+            jset (anyType).opacity ((jd2f ((((jf2d (jget (source).opacity))) * (((start * ((((1 :: Double)) - ratio))) + (lastOpacity * ratio)))))))
             assignedValue <- (GDShadowClones.scale (jget (pose).scaleX) (lastScale) (ratio) scaleX horizontal)
             jset (anyType).scaleX (assignedValue)
             assignedValue <- (GDShadowClones.scale (jget (pose).scaleY) (lastScale) (ratio) scaleY vertical)

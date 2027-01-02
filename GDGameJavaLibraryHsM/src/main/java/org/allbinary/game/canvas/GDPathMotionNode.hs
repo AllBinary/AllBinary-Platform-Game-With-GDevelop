@@ -104,6 +104,6 @@ compareTo_super object_ a1 = (compareTo_impl (javaCast object_ :: GDPathMotionNo
 
 compareTo_impl :: GDPathMotionNode -> GDPathMotionNode -> IO (Int)
 compareTo_impl this other = do
-        (Double.compare (jget (this).score) (jget (other).score))
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jcompareNumbers (jget (this).score) (jget (other).score))) :: Int32) :: Int))
 
 

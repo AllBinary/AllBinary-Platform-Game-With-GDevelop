@@ -144,15 +144,15 @@ new(Width, Height, Name, Type) when is_integer(Width), is_integer(Height), (is_l
             allbinary_java:rput({This, 'offsetBehavior_pGDObject'}, 'OffsetBehavior':getInstance())
         end.
 
-set(This, Unknown, X, Y, ZOrder) when (is_list(Unknown) orelse Unknown =:= undefined), is_number(X), is_number(Y), is_integer(ZOrder) ->
-        (erlang:get({This, '$class'})):set(This, Unknown, allbinary_java:d2i(X), allbinary_java:d2i(Y), ZOrder);
 set(This, Unknown, X, Y, ZOrder) when (is_list(Unknown) orelse Unknown =:= undefined), is_integer(X), is_integer(Y), is_integer(ZOrder) ->
         erlang:put({This, xP}, X),
         erlang:put({This, yP}, Y),
         erlang:put({This, 'remainderX_pGDObject'}, 0.0),
         erlang:put({This, 'remainderY_pGDObject'}, 0.0),
         erlang:put({This, zOrder}, ZOrder),
-        erlang:put({This, placementDepthBase}, 0).
+        erlang:put({This, placementDepthBase}, 0);
+set(This, Unknown, X, Y, ZOrder) when (is_list(Unknown) orelse Unknown =:= undefined), is_number(X), is_number(Y), is_integer(ZOrder) ->
+        (erlang:get({This, '$class'})):set(This, Unknown, allbinary_java:d2i(X), allbinary_java:d2i(Y), ZOrder).
 
 
 updateScale(This, ScaleX, ScaleY) when is_number(ScaleX), is_number(ScaleY) ->
@@ -220,10 +220,10 @@ addX(This, Change) when is_number(Change) ->
         erlang:put({This, 'remainderX_pGDObject'}, (erlang:get({This, 'remainderX_pGDObject'}) - float(Delta))),
         erlang:put({This, xP}, (((erlang:get({This, xP}) + Delta) + 16#80000000) band 16#FFFFFFFF - 16#80000000)).
 
-setX(This, X) when is_number(X) ->
-        (erlang:get({This, '$class'})):setX(This, allbinary_java:d2i(X));
 setX(This, X) when is_integer(X) ->
-        erlang:put({This, xP}, X).
+        erlang:put({This, xP}, X);
+setX(This, X) when is_number(X) ->
+        (erlang:get({This, '$class'})):setX(This, allbinary_java:d2i(X)).
 
 
 addY(This, Change) when is_number(Change) ->
@@ -232,10 +232,10 @@ addY(This, Change) when is_number(Change) ->
         erlang:put({This, 'remainderY_pGDObject'}, (erlang:get({This, 'remainderY_pGDObject'}) - float(Delta))),
         erlang:put({This, yP}, (((erlang:get({This, yP}) + Delta) + 16#80000000) band 16#FFFFFFFF - 16#80000000)).
 
-setY(This, Y) when is_number(Y) ->
-        (erlang:get({This, '$class'})):setY(This, allbinary_java:d2i(Y));
 setY(This, Y) when is_integer(Y) ->
-        erlang:put({This, yP}, Y).
+        erlang:put({This, yP}, Y);
+setY(This, Y) when is_number(Y) ->
+        (erlang:get({This, '$class'})):setY(This, allbinary_java:d2i(Y)).
 
 
 'X'(This) ->

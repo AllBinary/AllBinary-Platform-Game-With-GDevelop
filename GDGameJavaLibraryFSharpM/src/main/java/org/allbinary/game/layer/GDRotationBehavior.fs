@@ -53,7 +53,7 @@ type GDRotationBehavior =
                 | _ -> reraise ()
             index <- index + 1
         this.rotationAnimationInterfaceArrayP <- initIndexedAnimationInterfaceArray
-        initIndexedAnimationInterfaceArray
+        (box (initIndexedAnimationInterfaceArray) :?> IndexedAnimation[])
     
     override this.setAnimationArray(rotationAnimationInterfaceArray: IndexedAnimation[]) : unit =
         this.rotationAnimationInterfaceArrayP <- (box (rotationAnimationInterfaceArray) :?> RotationAnimation[])
@@ -73,20 +73,20 @@ type GDRotationBehavior =
         let mutable gdObject : GDObject = gameLayer.gdObject
         let mutable rotationAnimation : RotationAnimation = null
         rotationAnimation <- this.rotationAnimationInterfaceArrayP.[gdObject.animation]
-        if int (int (angleAdjustment)) > 0 then
+        if (int (angleAdjustment)) > 0 then
             let mutable value : int16 = angleAdjustment
-            while int (int (value)) > 0 do
+            while (int (value)) > 0 do
                 rotationAnimation.nextRotation()
                 value <- value - 1s
         else
             let mutable value : int16 = angleAdjustment
-            while int (int (value)) < 0 do
+            while (int (value)) < 0 do
                 rotationAnimation.previousRotation()
                 value <- value + 1s
     
     override this.toString(gdObject: GDObject, stringBuffer: StringMaker) : unit =
         let mutable rotationAnimation : RotationAnimation = this.rotationAnimationInterfaceArrayP.[gdObject.animation]
-        ignore (stringBuffer.append(GraphicsStrings.getInstance().ANGLE).appendint(int (int (rotationAnimation.getAngleInfoP().getAngle()))))
+        ignore (stringBuffer.append(GraphicsStrings.getInstance().ANGLE).appendint(int (rotationAnimation.getAngleInfoP().getAngle())))
         ()
 
 

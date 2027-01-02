@@ -32,7 +32,7 @@ type GDVideoTimeline =
         then
             this.jctor1(frames, stripSize, rate, loop, volume)
     member this.jctor1(frames: int, stripSize: int, rate: float, loop: bool, volume: float) : unit =
-        if ((frames < 0) || (stripSize < 1)) || (not ((rate > float (0.0)))) then
+        if ((frames < 0) || (stripSize < 1)) || (not ((rate > (0.0)))) then
             raise ((new JIllegalArgumentException("Invalid video dimensions")))
         this.frames <- frames
         this.stripSize <- stripSize
@@ -88,7 +88,7 @@ type GDVideoTimeline =
         this.volume_jfield
     
     member this.duration() : float =
-        float (float (this.frames)) / this.rate
+        (float (this.frames)) / this.rate
     
     member this.time() : float =
         this.time_jfield
@@ -99,10 +99,10 @@ type GDVideoTimeline =
     
     member this.advance(milliseconds: int64) : unit =
         let mutable jflow = 0
-        if (not (this.playing_jfield)) || (milliseconds <= int64 (0L)) then
+        if (not (this.playing_jfield)) || (milliseconds <= (0L)) then
             jflow <- 1
         if jflow = 0 then
-            this.time_jfield <- this.time_jfield + (float (float (milliseconds)) * 0.001)
+            this.time_jfield <- this.time_jfield + ((float (milliseconds)) * 0.001)
             if this.time_jfield >= this.duration() then
                 if this.loop_jfield then
                     this.time_jfield <- this.time_jfield % this.duration()

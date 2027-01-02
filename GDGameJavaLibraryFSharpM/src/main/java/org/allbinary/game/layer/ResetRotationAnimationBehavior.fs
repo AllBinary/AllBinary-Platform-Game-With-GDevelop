@@ -24,13 +24,15 @@ type ResetRotationAnimationBehavior =
     static member instance with get() : ResetRotationAnimationBehavior = (ResetRotationAnimationBehavior.jclinit(); ResetRotationAnimationBehavior.jcell_instance) and set (jvalue: ResetRotationAnimationBehavior) = (ResetRotationAnimationBehavior.jclinit(); ResetRotationAnimationBehavior.jcell_instance <- jvalue)
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not ResetRotationAnimationBehavior.jclinitDone then
-            ResetRotationAnimationBehavior.jclinitDone <- true
-            ResetRotationAnimationBehavior.jclinitBody()
+        if not ResetRotationAnimationBehavior.jclinitDone then ResetRotationAnimationBehavior.jclinitRun()
+    static member private jclinitRun() : unit =
+        ResetRotationAnimationBehavior.jclinitDone <- true
+        try ResetRotationAnimationBehavior.jclinitBody() with jex -> JR.clinitFailed(jex)
     static member private jclinitBody() : unit =
         ResetRotationAnimationBehavior.jcell_instance <- (new ResetRotationAnimationBehavior())
         ()
     new () as this =
+        ResetRotationAnimationBehavior.jclinit()
         { inherit ResetAnimationBehavior() }
         then
             this.jfields_ResetRotationAnimationBehavior()
@@ -39,6 +41,7 @@ type ResetRotationAnimationBehavior =
         ()
     
     static member getInstance() : ResetRotationAnimationBehavior =
+        ResetRotationAnimationBehavior.jclinit()
         ResetRotationAnimationBehavior.instance
     
     override this.resetAnimation(indexedAnimationInterfaceArray: IndexedAnimation[], animationIndex: int) : unit =

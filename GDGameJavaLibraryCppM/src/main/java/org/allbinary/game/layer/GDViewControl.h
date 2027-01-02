@@ -62,7 +62,7 @@ class GDViewControl
              {
 
     private: static JavaVar<GDViewControl*>& EMPTY_owner();
-    public: static /*final*/JavaFin<GDViewControl*> EMPTY;
+    public: static JavaOwned<JavaVar<GDViewControl*>, &EMPTY_owner> EMPTY;
 
 
             

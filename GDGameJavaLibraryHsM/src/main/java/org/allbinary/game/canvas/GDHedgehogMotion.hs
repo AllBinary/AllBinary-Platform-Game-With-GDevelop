@@ -23,8 +23,9 @@ import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
 import qualified GDHedgehogMotionBody -- same package or java.lang
 import qualified GDInstructionState -- same package or java.lang
-import qualified Profile -- same package or java.lang
+import qualified GDHedgehogMotionProfile -- same package or java.lang
 import qualified GDInstructionVariables -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified ArrayList -- java.util.ArrayList
 import qualified IdentityHashMap -- java.util.IdentityHashMap
 import qualified GDGameLayer -- org.allbinary.game.layer.GDGameLayer
@@ -97,9 +98,10 @@ body_super object_ a1 = (body_impl (javaCast object_ :: GDHedgehogMotion)) a1
 body_impl :: GDHedgehogMotion -> GDGameLayer.GDGameLayer -> IO (GDHedgehogMotionBody.GDHedgehogMotionBody)
 body_impl this layer = do
         (IdentityHashMap.containsKey ((jget (this).bodies)) layer) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
-            hoisted_N67413 <- (GDHedgehogMotionBody.new_1 layer)
-            Control.Monad.void (IdentityHashMap.put ((jget (this).bodies)) layer (hoisted_N67413))
-        (IdentityHashMap.get ((jget (this).bodies)) layer)
+            hoisted_N67649 <- (GDHedgehogMotionBody.new_1 layer)
+            Control.Monad.void (IdentityHashMap.put ((jget (this).bodies)) layer (hoisted_N67649))
+        hoisted_N67686 <- (IdentityHashMap.get ((jget (this).bodies)) layer)
+        jpure ((javaCast hoisted_N67686 :: GDHedgehogMotionBody.GDHedgehogMotionBody))
 
 
 reset :: (JavaObjectClass this_) => this_ -> IO (())
@@ -138,13 +140,13 @@ approach !value !target !change = do
 
 
 -- throws Exception
-step :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> GDInstructionState.GDInstructionState -> Profile.Profile -> Int64 -> String -> Bool -> Double -> Double -> Double -> Double -> Double -> Double -> Double -> Double -> Double -> Double -> Double -> IO (())
+step :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> GDInstructionState.GDInstructionState -> GDHedgehogMotionProfile.GDHedgehogMotionProfile -> Int64 -> String -> Bool -> Double -> Double -> Double -> Double -> Double -> Double -> Double -> Double -> Double -> Double -> Double -> IO (())
 step object_ a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 = jmethod object_ "step" (\() -> (step_impl (javaCast object_ :: GDHedgehogMotion))) () a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17
 
-step_super :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> GDInstructionState.GDInstructionState -> Profile.Profile -> Int64 -> String -> Bool -> Double -> Double -> Double -> Double -> Double -> Double -> Double -> Double -> Double -> Double -> Double -> IO (())
+step_super :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> GDInstructionState.GDInstructionState -> GDHedgehogMotionProfile.GDHedgehogMotionProfile -> Int64 -> String -> Bool -> Double -> Double -> Double -> Double -> Double -> Double -> Double -> Double -> Double -> Double -> Double -> IO (())
 step_super object_ a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 = (step_impl (javaCast object_ :: GDHedgehogMotion)) a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17
 
-step_impl :: GDHedgehogMotion -> GDGameLayer.GDGameLayer -> GDInstructionState.GDInstructionState -> Profile.Profile -> Int64 -> String -> Bool -> Double -> Double -> Double -> Double -> Double -> Double -> Double -> Double -> Double -> Double -> Double -> IO (())
+step_impl :: GDHedgehogMotion -> GDGameLayer.GDGameLayer -> GDInstructionState.GDInstructionState -> GDHedgehogMotionProfile.GDHedgehogMotionProfile -> Int64 -> String -> Bool -> Double -> Double -> Double -> Double -> Double -> Double -> Double -> Double -> Double -> Double -> Double -> IO (())
 step_impl this layer state profile !milliseconds !name !controls !gravity !jump !maxSpeed !fallLimit !acceleration !airAcceleration !friction !braking !jumpReducer !originToFoot !sensor = do
         body <- (GDHedgehogMotion.body this layer)
         anyType <- jpure ((jget (layer).gdObject))
@@ -156,11 +158,11 @@ step_impl this layer state profile !milliseconds !name !controls !gravity !jump 
             jset (body).right (((jget (body).right) || assignedValue))
             assignedValue <- (GDInstructionState.held state "Space")
             jset (body).jump (((jget (body).jump) || assignedValue))
-        when (((jroundd (jget (body).x)) /= (jio (GDGameLayer.getXP layer))) || ((jroundd (jget (body).y)) /= (jio (GDGameLayer.getYP layer)))) $ do
-            assignedValue <- (GDGameLayer.getXP layer)
-            jset (body).x (assignedValue)
-            assignedValue <- (GDGameLayer.getYP layer)
-            jset (body).y (assignedValue)
+        when (((jroundd (jget (body).x)) /= ((Prelude.fromIntegral (jio (GDGameLayer.getXP layer))))) || ((jroundd (jget (body).y)) /= ((Prelude.fromIntegral (jio (GDGameLayer.getYP layer)))))) $ do
+            hoisted_N68966 <- (GDGameLayer.getXP layer)
+            jset (body).x ((Prelude.fromIntegral hoisted_N68966))
+            hoisted_N69019 <- (GDGameLayer.getYP layer)
+            jset (body).y ((Prelude.fromIntegral hoisted_N69019))
             jset (body).grounded (False)
         readIORef (body).placed >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
             jset (body).y (((jget (body).y) - (foot - originToFoot)))
@@ -168,13 +170,13 @@ step_impl this layer state profile !milliseconds !name !controls !gravity !jump 
         direction <- jpure ((jint (((if (jget (body).right) then 1 else 0)) - ((if (jget (body).left) then 1 else 0)))))
         when (((Prelude.not (jget (body).jump)) && (jget (body).previousJump)) && ((jget (body).vy) < ((Prelude.negate jump) * jumpReducer))) $ do
             jset (body).vy (((Prelude.negate jump) * jumpReducer))
-        steps <- jpure ((jmax (1) (jd2i (Prelude.fromIntegral (Prelude.ceiling ((Prelude.fromIntegral (jmin (100) (milliseconds))) / 8.0) :: Integer) :: Double))))
-        dt <- jpure ((((Prelude.fromIntegral (jmin (100) (milliseconds))) * 0.001) / (Prelude.fromIntegral steps)))
+        steps <- jpure ((jmax (1) (jd2i (Prelude.fromIntegral (Prelude.ceiling (((Prelude.fromIntegral (jmin (100 :: Int64) (milliseconds)))) / 8.0) :: Integer) :: Double))))
+        dt <- jpure (((((Prelude.fromIntegral (jmin (100 :: Int64) (milliseconds)))) * 0.001) / ((Prelude.fromIntegral steps))))
         forM_ [0 .. steps - 1] $ \i -> javaIteration (pure ()) $ do
             bottom <- jpure (((jget (body).y) + foot))
-            rate <- jpure ((if (jget (body).grounded) then ((if (direction == 0) then friction else ((if (((jget (body).vx) * (Prelude.fromIntegral direction)) < 0.0) then braking else acceleration)))) else airAcceleration))
+            rate <- jpure ((if (jget (body).grounded) then ((if (direction == 0) then friction else ((if (((jget (body).vx) * ((Prelude.fromIntegral direction))) < ((0 :: Double))) then braking else acceleration)))) else airAcceleration))
             when ((direction /= 0) || (jget (body).grounded)) $ do
-                assignedValue <- (GDHedgehogMotion.approach (jget (body).vx) ((Prelude.fromIntegral direction) * maxSpeed) (rate * dt))
+                assignedValue <- (GDHedgehogMotion.approach (jget (body).vx) (((Prelude.fromIntegral direction)) * maxSpeed) (rate * dt))
                 jset (body).vx (assignedValue)
             when (((jget (body).grounded) && (jget (body).jump)) && (Prelude.not (jget (body).previousJump))) $ do
                 jset (body).vy ((Prelude.negate jump))
@@ -183,28 +185,28 @@ step_impl this layer state profile !milliseconds !name !controls !gravity !jump 
             jset (body).x (((jget (body).x) + dx))
             jset (body).vy ((jmin (fallLimit) ((jget (body).vy) + (gravity * dt))))
             dy <- jpure (((jget (body).vy) * dt))
-            hoisted_N70022 <- jpure ((jget (body).grounded))
-            snap <- jpure ((if hoisted_N70022 then (jmax (3) ((Prelude.abs dx) + 1.0)) else 1))
-            hoisted_N70153 <- jpure ((jget (body).x))
-            surface <- (Profile.support profile (hoisted_N70153 + sensor) bottom snap (jmax (snap) (dy)))
-            if (((jget (body).vy) >= 0.0) && (jio (Double.isFinite surface))) then do
+            hoisted_N70666 <- jpure ((jget (body).grounded))
+            snap <- jpure ((if hoisted_N70666 then (jmax (3 :: Double) ((Prelude.abs dx) + ((1 :: Double)))) else (1 :: Double)))
+            hoisted_N70827 <- jpure ((jget (body).x))
+            surface <- (GDHedgehogMotionProfile.support profile (hoisted_N70827 + sensor) bottom snap (jmax (snap) (dy)))
+            if (((jget (body).vy) >= ((0 :: Double))) && (jisFinite surface)) then do
                 jset (body).y ((surface - foot))
-                jset (body).vy (0.0)
+                jset (body).vy ((0 :: Double))
                 jset (body).grounded (True)
             else do
                 jset (body).grounded (False)
                 jset (body).y (((jget (body).y) + dy))
-        Control.Monad.void (GDObject.setX anyType (Prelude.fromInteger (jnumericInteger (jroundd (jget (body).x)))))
-        Control.Monad.void (GDObject.setY anyType (Prelude.fromInteger (jnumericInteger (jroundd (jget (body).y)))))
+        Control.Monad.void (GDObject.setX anyType (jint (Prelude.fromIntegral (jroundd (jget (body).x)))))
+        Control.Monad.void (GDObject.setY anyType (jint (Prelude.fromIntegral (jroundd (jget (body).y)))))
         Control.Monad.void (GDGameLayer.updatePosition layer)
         prefix <- jpure ((jconcatStrings [("__behavior."), (name), (".")]))
-        Control.Monad.void (GDInstructionVariables.set ((jget (state).variables)) anyType (jconcatStrings [(prefix), ("GroundSpeed")]) (jget (body).vx))
-        Control.Monad.void (GDInstructionVariables.set ((jget (state).variables)) anyType (jconcatStrings [(prefix), ("SpeedX")]) (jget (body).vx))
-        Control.Monad.void (GDInstructionVariables.set ((jget (state).variables)) anyType (jconcatStrings [(prefix), ("SpeedY")]) (jget (body).vy))
-        Control.Monad.void (GDInstructionVariables.set ((jget (state).variables)) anyType (jconcatStrings [(prefix), ("IsOnFloor")]) (jget (body).grounded))
-        Control.Monad.void (GDInstructionVariables.set ((jget (state).variables)) anyType (jconcatStrings [(prefix), ("IsJumping")]) ((Prelude.not (jget (body).grounded)) && ((jget (body).vy) < 0.0)))
-        Control.Monad.void (GDInstructionVariables.set ((jget (state).variables)) anyType (jconcatStrings [(prefix), ("IsLeftKeyPressed")]) (jget (body).left))
-        Control.Monad.void (GDInstructionVariables.set ((jget (state).variables)) anyType (jconcatStrings [(prefix), ("IsRightKeyPressed")]) (jget (body).right))
+        Control.Monad.void (GDInstructionVariables.set ((jget (state).variables)) anyType (jconcatStrings [(prefix), ("GroundSpeed")]) (Prelude.realToFrac (jget (body).vx) :: Double))
+        Control.Monad.void (GDInstructionVariables.set ((jget (state).variables)) anyType (jconcatStrings [(prefix), ("SpeedX")]) (Prelude.realToFrac (jget (body).vx) :: Double))
+        Control.Monad.void (GDInstructionVariables.set ((jget (state).variables)) anyType (jconcatStrings [(prefix), ("SpeedY")]) (Prelude.realToFrac (jget (body).vy) :: Double))
+        Control.Monad.void (GDInstructionVariables.set ((jget (state).variables)) anyType (jconcatStrings [(prefix), ("IsOnFloor")]) ((jget (body).grounded)))
+        Control.Monad.void (GDInstructionVariables.set ((jget (state).variables)) anyType (jconcatStrings [(prefix), ("IsJumping")]) (((Prelude.not (jget (body).grounded)) && ((jget (body).vy) < ((0 :: Double))))))
+        Control.Monad.void (GDInstructionVariables.set ((jget (state).variables)) anyType (jconcatStrings [(prefix), ("IsLeftKeyPressed")]) ((jget (body).left)))
+        Control.Monad.void (GDInstructionVariables.set ((jget (state).variables)) anyType (jconcatStrings [(prefix), ("IsRightKeyPressed")]) ((jget (body).right)))
         jset (body).previousJump ((jget (body).jump))
         jset (body).left (False)
         jset (body).right (False)
@@ -212,5 +214,5 @@ step_impl this layer state profile !milliseconds !name !controls !gravity !jump 
         pure ()
 
 -- Java nested class GDHedgehogMotionBody: move it to its own module GDHedgehogMotionBody
--- Java nested class Profile: move it to its own module Profile
+-- Java nested class GDHedgehogMotionProfile: move it to its own module GDHedgehogMotionProfile
 

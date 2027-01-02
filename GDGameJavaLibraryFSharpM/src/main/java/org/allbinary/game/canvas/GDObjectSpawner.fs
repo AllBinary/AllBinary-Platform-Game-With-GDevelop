@@ -63,7 +63,7 @@ type GDObjectSpawner =
             if this.full || (now < this.last) then
                 this.last <- now
                 this.full <- false
-            if ((not (this.unlimited)) && (this.capacity_jfield <= 0)) || (float (float (now - this.last)) <= (float (1000.0) * this.period_jfield)) then
+            if ((not (this.unlimited)) && (this.capacity_jfield <= 0)) || ((float (now - this.last)) <= ((1000.0) * this.period_jfield)) then
                 jflow <- 1
             if jflow = 0 then
                 let mutable child : GDGameLayer = target.create(state, (owner.gdObject.BoundingBoxCenterX() + this.offsetX), (owner.gdObject.BoundingBoxCenterY() + this.offsetY), owner.gdObject.gdLayerName)

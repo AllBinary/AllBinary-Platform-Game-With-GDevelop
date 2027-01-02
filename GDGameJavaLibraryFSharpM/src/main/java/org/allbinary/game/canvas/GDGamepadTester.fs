@@ -8,8 +8,8 @@ type GDGamepadTester =
     [<DefaultValue(false)>] val mutable controls : ArrayList
     [<DefaultValue(false)>] val mutable sceneWidth : int
     [<DefaultValue(false)>] val mutable sceneHeight : int
-    [<DefaultValue(false)>] val mutable width_jfield : int
-    [<DefaultValue(false)>] val mutable height_jfield : int
+    [<DefaultValue(false)>] val mutable width : int
+    [<DefaultValue(false)>] val mutable height : int
     [<DefaultValue(false)>] val mutable player : int
     [<DefaultValue(false)>] static val mutable private jcell_NONE : GDGamepadTester[]
     static member NONE with get() : GDGamepadTester[] = (GDGamepadTester.jclinit(); GDGamepadTester.jcell_NONE) and set (jvalue: GDGamepadTester[]) = (GDGamepadTester.jclinit(); GDGamepadTester.jcell_NONE <- jvalue)
@@ -39,8 +39,8 @@ type GDGamepadTester =
     member this.jctor1(state: GDInstructionState, player: int, specs: string[][], width: int, height: int, sceneWidth: int, sceneHeight: int) : unit =
         this.state <- state
         this.player <- player
-        this.width_jfield <- width
-        this.height_jfield <- height
+        this.width <- width
+        this.height <- height
         this.sceneWidth <- sceneWidth
         this.sceneHeight <- sceneHeight
         let jarr1 = specs
@@ -49,7 +49,7 @@ type GDGamepadTester =
             let mutable spec : string[] = jarr1.[ji1]
             ji1 <- ji1 + 1
             if (spec.Length = 5) && (not (JString.isEmpty(spec.[2]))) then
-                ignore (this.controls.add((new Control(state, spec))))
+                ignore (this.controls.add((new GDGamepadTester_Control(state, spec))))
         ()
     
     member this.connected() : bool =
@@ -79,9 +79,9 @@ type GDGamepadTester =
         jret
     
     member this.offset(right: bool, vertical: bool) : int =
-        JMath.round((float32 (float32 (GDGamepadTester.TRAVEL)) * this.state.axisValue(this.player, (if right then "Right" else "Left"), (if vertical then "Vertical" else "Horizontal"))))
+        JMath.round(((float32 (GDGamepadTester.TRAVEL)) * this.state.axisValue(this.player, (if right then "Right" else "Left"), (if vertical then "Vertical" else "Horizontal"))))
     
-    member this.draw(graphics: Graphics, control: Control, left: int, top: int, scale: float, alpha: int, direction: string) : unit =
+    member this.draw(graphics: Graphics, control: GDGamepadTester_Control, left: int, top: int, scale: float, alpha: int, direction: string) : unit =
         let mutable jflow = 0
         if JString.equals("Dpad", control.name) && (not (JString.equals(direction, control.frame))) then
             jflow <- 1
@@ -106,10 +106,10 @@ type GDGamepadTester =
                     w <- 72
                     h <- 6
             if jflow = 0 then
-                let mutable screenX : int = left + int (JMath.round((float (float (x)) * scale)))
-                let mutable screenY : int = top + int (JMath.round((float (float (y)) * scale)))
-                let mutable screenW : int = int (JMath.round((float (float (w)) * scale)))
-                let mutable screenH : int = int (JMath.round((float (float (h)) * scale)))
+                let mutable screenX : int = left + int (JMath.round(((float (x)) * scale)))
+                let mutable screenY : int = top + int (JMath.round(((float (y)) * scale)))
+                let mutable screenW : int = int (JMath.round(((float (w)) * scale)))
+                let mutable screenH : int = int (JMath.round(((float (h)) * scale)))
                 if down && (not (JString.equals("Bar", control.frame))) then
                     graphics.setColor(0xfff7bd53)
                     graphics.fillRect(screenX, screenY, screenW, screenH)
@@ -120,41 +120,41 @@ type GDGamepadTester =
     
     member this.paint(graphics: Graphics, layer: GDGameLayer, x: int, y: int) : unit =
         let mutable jflow = 0
-        let mutable alpha : int = int (layer.gdObject.opacity)
+        let mutable alpha : int = JR.d2i(float (layer.gdObject.opacity))
         if alpha <= 0 then
             jflow <- 1
         if jflow = 0 then
             let mutable availableWidth : int = graphics.getClipWidth()
             let mutable availableHeight : int = graphics.getClipHeight()
-            let mutable scale : float = (if (((this.sceneWidth > 0) && (this.sceneHeight > 0)) && (availableWidth > 0)) && (availableHeight > 0) then JMath.min(1.0, JMath.min((float (availableWidth) / float (float (this.sceneWidth))), (float (availableHeight) / float (float (this.sceneHeight))))) else float (1))
-            let mutable left : int = int (JMath.round((float (float (x)) * scale)))
-            let mutable top : int = int (JMath.round((float (float (y)) * scale)))
+            let mutable scale : float = (if (((this.sceneWidth > 0) && (this.sceneHeight > 0)) && (availableWidth > 0)) && (availableHeight > 0) then JMath.min(1.0, JMath.min((float (availableWidth) / (float (this.sceneWidth))), (float (availableHeight) / (float (this.sceneHeight))))) else 1.0)
+            let mutable left : int = int (JMath.round(((float (x)) * scale)))
+            let mutable top : int = int (JMath.round(((float (y)) * scale)))
             let mutable oldColor : int = graphics.getColor()
             let mutable oldFont : Font = graphics.getFont()
             try
                 let mutable online : bool = this.connected()
                 graphics.setColor((if online then 0xff404040 else 0xff292929))
-                graphics.fillRect(left, top, int (JMath.round((float (float (this.width_jfield)) * scale))), int (JMath.round((float (float (this.height_jfield)) * scale))))
+                graphics.fillRect(left, top, int (JMath.round(((float (this.width)) * scale))), int (JMath.round(((float (this.height)) * scale))))
                 let mutable direction : string = this.direction()
                 let jarr2 = JR.toArray(this.controls)
                 let mutable ji2 = 0
                 while ji2 < jarr2.Length do
-                    let mutable control : Control = (box (jarr2.[ji2]) :?> Control)
+                    let mutable control : GDGamepadTester_Control = (box (jarr2.[ji2]) :?> GDGamepadTester_Control)
                     ji2 <- ji2 + 1
                     this.draw(graphics, control, left, top, scale, alpha, direction)
-                let mutable center : int = left + int (JMath.round((float (65.0) * scale)))
+                let mutable center : int = left + int (JMath.round(((65.0) * scale)))
                 graphics.setColor((if online then 0xffe4e4e4 else 0xff989898))
-                graphics.setFont(Font.getFont_jstatic(Font.FACE_SYSTEM, Font.STYLE_BOLD, JMath.max(12, JR.d2i(float ((float (46.0) * scale))))))
-                graphics.drawString((JR.nn("P") + JR.str(this.player)), center, (top + JR.d2i(float ((float (53.0) * scale)))), (Graphics.HCENTER ||| Graphics.TOP))
-                graphics.setFont(Font.getFont_jstatic(Font.FACE_SYSTEM, Font.STYLE_PLAIN, JMath.max(9, JR.d2i(float ((float (16.0) * scale))))))
-                graphics.drawString((if online then "Connected" else "Disconnected"), center, (top + JR.d2i(float ((float (123.0) * scale)))), (Graphics.HCENTER ||| Graphics.TOP))
+                graphics.setFont(Font.getFont(Font.FACE_SYSTEM, Font.STYLE_BOLD, JMath.max(12, JR.d2i(float (((46.0) * scale))))))
+                graphics.drawString((JR.nn("P") + JR.str(this.player)), center, (top + JR.d2i(float (((53.0) * scale)))), (Graphics.HCENTER ||| Graphics.TOP))
+                graphics.setFont(Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, JMath.max(9, JR.d2i(float (((16.0) * scale))))))
+                graphics.drawString((if online then "Connected" else "Disconnected"), center, (top + JR.d2i(float (((123.0) * scale)))), (Graphics.HCENTER ||| Graphics.TOP))
             finally
                 graphics.setFont(oldFont)
                 graphics.setColor(oldColor)
 
 
 [<AllowNullLiteral>]
-type Control =
+type GDGamepadTester_Control =
     [<DefaultValue(false)>] val mutable name : string
     [<DefaultValue(false)>] val mutable frame : string
     [<DefaultValue(false)>] val mutable button : string
@@ -163,9 +163,9 @@ type Control =
     [<DefaultValue(false)>] val mutable image : GDWorldImage
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not Control.jclinitDone then
-            Control.jclinitDone <- true
-            Control.jclinitBody()
+        if not GDGamepadTester_Control.jclinitDone then
+            GDGamepadTester_Control.jclinitDone <- true
+            GDGamepadTester_Control.jclinitBody()
     static member private jclinitBody() : unit =
         ()
     

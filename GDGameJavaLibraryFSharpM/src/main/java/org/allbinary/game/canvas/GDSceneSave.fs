@@ -48,13 +48,13 @@ type GDSceneSave =
     
     member this.elapsed(save: bool, now: int64) : float =
         let mutable then_ : int64 = (if save then this.lastSave else this.lastLoad)
-        (if then_ < int64 (0L) then float (-1) else float (float ((now - then_))) * 0.001)
+        (if then_ < (0L) then float (-1) else (float ((now - then_))) * 0.001)
     
     member this.allowed(variable: string, profile: string) : bool =
         let mutable jflow = 0
         let mutable jret : bool = Unchecked.defaultof<bool>
         if this.settings.containsKey(variable) then
-            jret <- this.settings.get(variable).allows(profile)
+            jret <- ((box (this.settings.get(variable)) :?> Profiles)).allows(profile)
             jflow <- 1
         if jflow = 0 then
             jret <- JString.isEmpty(profile) || JString.equals(GDSceneSave.DEFAULT, profile)
@@ -154,7 +154,7 @@ type GDSceneSave =
             while jflow = 0 && (ji7 < jarr7.Length) do
                 let mutable type_ : string = (box (jarr7.[ji7]) :?> string)
                 ji7 <- ji7 + 1
-                if not (definition.profiles.get(type_).allows(profile)) then
+                if not (((box (definition.profiles.get(type_)) :?> Profiles)).allows(profile)) then
                     jflow <- 200007
                 if jflow = 0 then
                     let mutable factory : GDExtensionObjectList = (box (definition.types.get(type_)) :?> GDExtensionObjectList)
@@ -214,10 +214,10 @@ type Profiles =
     member this.allows(profile: string) : bool =
         let mutable jflow = 0
         let mutable jret : bool = Unchecked.defaultof<bool>
-        let jarr1 = JR.toArray(JString.split(profile, ","))
+        let jarr1 = JString.split(profile, ",")
         let mutable ji1 = 0
         while jflow = 0 && (ji1 < jarr1.Length) do
-            let mutable candidate : string = (box (jarr1.[ji1]) :?> string)
+            let mutable candidate : string = jarr1.[ji1]
             ji1 <- ji1 + 1
             let mutable value : string = JString.trim(candidate)
             if (JString.isEmpty(value) || JString.equals(GDSceneSave.DEFAULT, value)) && this.standard then

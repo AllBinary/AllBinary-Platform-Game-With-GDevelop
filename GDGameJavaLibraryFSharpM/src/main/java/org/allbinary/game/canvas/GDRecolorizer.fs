@@ -82,7 +82,7 @@ type GDRecolorizer =
             let mutable mapped : GDWorldImage = (new GDWorldImage(image))
             mapped.setFrame(pixels)
             ignore (this.rendered.put(source, mapped))
-        this.rendered.get(source)
+        (box (this.rendered.get(source)) :?> GDWorldImage)
 
 
 [<AllowNullLiteral>]
@@ -107,24 +107,24 @@ type Hsl =
         ()
     
     member this.set(color: int) : unit =
-        let mutable r : float = float (float (((color >>> 16) &&& 255))) / 255.0
-        let mutable g : float = float (float (((color >>> 8) &&& 255))) / 255.0
-        let mutable b : float = float (float ((color &&& 255))) / 255.0
+        let mutable r : float = (float (((color >>> 16) &&& 255))) / 255.0
+        let mutable g : float = (float (((color >>> 8) &&& 255))) / 255.0
+        let mutable b : float = (float ((color &&& 255))) / 255.0
         let mutable high : float = JMath.max(r, JMath.max(g, b))
         let mutable low : float = JMath.min(r, JMath.min(g, b))
         let mutable range : float = high - low
-        this.lightness <- (high + low) / float (2.0)
-        if range = float (0.0) then
+        this.lightness <- (high + low) / (2.0)
+        if range = (0.0) then
             this.hue <- 0.0
             this.saturation <- 0.0
         else
-            this.saturation <- range / ((if this.lightness > 0.5 then (float (2.0) - high) - low else high + low))
+            this.saturation <- range / ((if this.lightness > 0.5 then ((2.0) - high) - low else high + low))
             if high = r then
-                this.hue <- ((g - b) / range) + float (float (((if g < b then 6 else 0))))
+                this.hue <- ((g - b) / range) + (float (((if g < b then 6 else 0))))
             elif high = g then
-                this.hue <- ((b - r) / range) + float (2.0)
+                this.hue <- ((b - r) / range) + (2.0)
             else
-                this.hue <- ((r - g) / range) + float (4.0)
+                this.hue <- ((r - g) / range) + (4.0)
             this.hue <- this.hue / 6.0
 
 
@@ -150,9 +150,9 @@ type Rule =
     member this.jctor1(from: int, to_: int, hue: float, saturation: float, lightness: float) : unit =
         this.from <- (new Hsl(from))
         this.to_ <- (new Hsl(to_))
-        this.hueScope <- JMath.max(0.0, (hue / float (360.0)))
-        this.saturationScope <- JMath.max(0.0, (saturation / float (100.0)))
-        this.lightnessScope <- JMath.max(0.0, (lightness / float (100.0)))
+        this.hueScope <- JMath.max(0.0, (hue / (360.0)))
+        this.saturationScope <- JMath.max(0.0, (saturation / (100.0)))
+        this.lightnessScope <- JMath.max(0.0, (lightness / (100.0)))
         ()
     
     static member clamp(value: float) : float =
@@ -162,13 +162,13 @@ type Rule =
         value - JMath.floor(value)
     
     member this.matches(pixel: Hsl) : bool =
-        let mutable difference : float = float (Rule.wrap((float (pixel.hue - float (this.from.hue)) + 0.5))) - 0.5
-        (((this.hueScope >= 0.5) || (JMath.abs(difference) <= this.hueScope)) && (float (JMath.abs((pixel.saturation - float (this.from.saturation)))) <= this.saturationScope)) && (float (JMath.abs((pixel.lightness - float (this.from.lightness)))) <= this.lightnessScope)
+        let mutable difference : float = Rule.wrap(((pixel.hue - this.from.hue) + 0.5)) - 0.5
+        (((this.hueScope >= 0.5) || (JMath.abs(difference) <= this.hueScope)) && (JMath.abs((pixel.saturation - this.from.saturation)) <= this.saturationScope)) && (JMath.abs((pixel.lightness - this.from.lightness)) <= this.lightnessScope)
     
     member this.rgb(pixel: Hsl) : int =
-        let mutable hue : float = 360 * ((if pixel.saturation = float (0.0) then this.to_.hue else Rule.wrap(((pixel.hue - float (this.from.hue)) + this.to_.hue))))
-        let mutable saturation : float = (if pixel.lightness > 0.999 then this.to_.saturation else Rule.clamp(((pixel.saturation + float (this.to_.saturation)) - this.from.saturation)))
-        let mutable lightness : float = Rule.clamp(((pixel.lightness + float (this.to_.lightness)) - this.from.lightness))
+        let mutable hue : float = (360.0) * ((if pixel.saturation = (0.0) then this.to_.hue else Rule.wrap(((pixel.hue - this.from.hue) + this.to_.hue))))
+        let mutable saturation : float = (if pixel.lightness > 0.999 then this.to_.saturation else Rule.clamp(((pixel.saturation + this.to_.saturation) - this.from.saturation)))
+        let mutable lightness : float = Rule.clamp(((pixel.lightness + this.to_.lightness) - this.from.lightness))
         ((GDInstructionOperands.channel(hue, saturation, lightness, 0) <<< 16) ||| (GDInstructionOperands.channel(hue, saturation, lightness, 8) <<< 8)) ||| GDInstructionOperands.channel(hue, saturation, lightness, 4)
 
 

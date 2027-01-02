@@ -173,19 +173,19 @@ init_5 this asset width height track thumb = do
         jset (this).thumb (thumb)
         assignedValue <- (Image.getWidth atlas)
         jset (this).stride (assignedValue)
-        hoisted_N66365 <- (Image.getHeight atlas)
-        jset (this).limit ((hoisted_N66365 - height))
+        hoisted_N66432 <- (Image.getHeight atlas)
+        jset (this).limit ((jint (hoisted_N66432 - height)))
         when ((((jget (this).limit) < 0) || ((jget (this).stride) < (jint (width + track)))) || (thumb > height)) $ do
             javaThrow ((JavaException "IllegalArgumentException" asset))
-        hoisted_N66552 <- jpure ((jget (this).stride))
-        hoisted_N66563 <- (Image.getHeight atlas)
-        jset (this).pixels ((jnewArray ((hoisted_N66552 * hoisted_N66563)) 0 :: JavaArray (Int)))
+        hoisted_N66656 <- jpure ((jget (this).stride))
+        hoisted_N66671 <- (Image.getHeight atlas)
+        jset (this).pixels ((jnewArray ((jint (hoisted_N66656 * hoisted_N66671))) 0 :: JavaArray (Int)))
         jset (this).view ((jnewArray ((jint (width * height))) 0 :: JavaArray (Int)))
-        hoisted_N66661 <- jpure ((jget (this).pixels))
-        hoisted_N66676 <- jpure ((jget (this).stride))
-        hoisted_N66695 <- jpure ((jget (this).stride))
-        hoisted_N66706 <- (Image.getHeight atlas)
-        Control.Monad.void (Image.getRGB atlas hoisted_N66661 0 hoisted_N66676 0 0 hoisted_N66695 (hoisted_N66706))
+        hoisted_N66786 <- jpure ((jget (this).pixels))
+        hoisted_N66807 <- jpure ((jget (this).stride))
+        hoisted_N66832 <- jpure ((jget (this).stride))
+        hoisted_N66847 <- (Image.getHeight atlas)
+        Control.Monad.void (Image.getRGB atlas hoisted_N66786 0 hoisted_N66807 0 0 hoisted_N66832 (hoisted_N66847))
         pure ()
 
 
@@ -219,8 +219,8 @@ thumbY_super object_ a1 = (thumbY_impl (javaCast object_ :: GDScrollView)) a1
 
 thumbY_impl :: GDScrollView -> Int -> IO (Int)
 thumbY_impl this !position = do
-        hoisted_N66957 <- jpure ((jget (this).limit))
-        jpure ((if (hoisted_N66957 == 0) then 0 else (jroundf (((Prelude.fromIntegral position) * (Prelude.fromIntegral ((jint ((jget (this).height) - (jget (this).thumb)))))) / (Prelude.fromIntegral (jget (this).limit))))))
+        hoisted_N67111 <- jpure ((jget (this).limit))
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((if (hoisted_N67111 == 0) then 0 else (jroundf (((Prelude.fromIntegral position) * ((Prelude.fromIntegral ((jint ((jget (this).height) - (jget (this).thumb))))))) / ((Prelude.fromIntegral (jget (this).limit))))))) :: Int32) :: Int))
 
 
 drag :: (JavaObjectClass this_) => this_ -> Int -> Int -> Int -> Int -> Bool -> IO (())
@@ -245,12 +245,12 @@ drag_impl this !id !x !y !currentY !released = do
             javaReturn (())
         readIORef (this).page >>= \javaGuardValue_ -> if javaGuardValue_ then do
             when released $ do
-                hoisted_N68045 <- (GDScrollView.thumbY this (jget (this).initial))
-                jset (this).offset ((if (currentY < hoisted_N68045) then 0 else (jget (this).limit)))
+                hoisted_N68431 <- (GDScrollView.thumbY this (jget (this).initial))
+                jset (this).offset ((if (currentY < hoisted_N68431) then 0 else (jget (this).limit)))
         else do
             delta <- jpure ((jint (currentY - (jget (this).start))))
-            hoisted_N67749 <- jpure ((jget (this).thumbDrag))
-            change <- jpure ((if hoisted_N67749 then (jroundf (((Prelude.fromIntegral delta) * (Prelude.fromIntegral (jget (this).limit))) / (Prelude.fromIntegral (jmax (1) (jint ((jget (this).height) - (jget (this).thumb))))))) else (jint (Prelude.negate delta))))
+            hoisted_N68068 <- jpure ((jget (this).thumbDrag))
+            change <- jpure ((if hoisted_N68068 then (jroundf (((Prelude.fromIntegral delta) * ((Prelude.fromIntegral (jget (this).limit)))) / ((Prelude.fromIntegral (jmax (1) (jint ((jget (this).height) - (jget (this).thumb)))))))) else (jint (Prelude.negate delta))))
             jset (this).offset ((jmax (0) (jmin (jget (this).limit) (jint ((jget (this).initial) + change)))))
         when released $ do
             jset (this).pointer ((Prelude.negate 1))

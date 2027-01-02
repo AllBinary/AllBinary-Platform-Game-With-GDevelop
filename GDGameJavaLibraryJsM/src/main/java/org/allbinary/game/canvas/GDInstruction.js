@@ -122,7 +122,7 @@ import { GDGamepadTester } from './GDGamepadTester.js';
 //sameFolderImports - not GWT import - same folder const RayMask
 function jr$big(a) { return globalThis.BigInt(a); }
 function jr$class(a) { if (a === null || a === undefined)
-    jr$null(); const kind = (b) => { if (!Array.isArray(b))
+    jr$null(); const kind = (b) => { if (!globalThis.Array.isArray(b))
     return typeof b === 'bigint' ? 'number' : typeof b; const first = b.find((c) => c !== null && c !== undefined); return (first === undefined ? 'object' : kind(first)) + '[]'; }; const b = kind(a); return jr$type(b === 'object' || b === 'function' ? a.constructor : b); }
 function jr$d2i(a) { return a > -2147483649 && a < 2147483648 ? a | 0 : a !== a ? 0 : a > 0 ? 2147483647 : -2147483648; }
 function jr$d2l(a) { return jr$safe(a) ? globalThis.Math.trunc(a) + 0 : a !== a ? 0 : a >= 9223372036854775807 ? jr$big('9223372036854775807') : a <= -9223372036854775808 ? jr$big('-9223372036854775808') : jr$big(globalThis.Math.trunc(a)); }
@@ -192,7 +192,7 @@ export class GDInstruction extends GDInstructionOperands {
             //if statement needs to be on the same line and ternary does not work the same way.
             return copy;
         }
-        if (Array.isArray(source)) {
+        if (globalThis.Array.isArray(source)) {
             let length = Array.getLength(source);
             ;
             let component = jr$class(source).getComponentType();
@@ -649,7 +649,7 @@ export class GDInstruction extends GDInstructionOperands {
         this.previousPointerX = 0;
         this.previousPointerY = 0;
         this.distanceTargets = false;
-        this.spawnTarget = new Array(1).fill(null);
+        this.spawnTarget = new globalThis.Array(1).fill(null);
         this.rayMasks = GDInstruction.NO_MASKS;
         //For kotlin this is before the body of the constructor.
         this.type = type;
@@ -686,7 +686,7 @@ export class GDInstruction extends GDInstructionOperands {
             if (this.recolorNames.length == 0) {
                 throw new IllegalStateException("Missing Recolorizer frames " + layer.gdObject.name);
             }
-            let images = new Array(this.recolorNames.length).fill(null);
+            let images = new globalThis.Array(this.recolorNames.length).fill(null);
             ;
             for (let i = 0; i < this.recolorNames.length; i++) {
                 let names = this.recolorNames[i];
@@ -694,7 +694,7 @@ export class GDInstruction extends GDInstructionOperands {
                 if (names.length == 0) {
                     throw new IllegalStateException("Empty Recolorizer animation " + i);
                 }
-                images[i] = new Array(names.length).fill(null);
+                images[i] = new globalThis.Array(names.length).fill(null);
                 for (let j = 0; j < names.length; j++) {
                     images[i][j] = this.state.worldImage(names[j])[0];
                 }
@@ -756,7 +756,7 @@ export class GDInstruction extends GDInstructionOperands {
         ;
         let dy = Math.max(1, Math.round(jr$fround(jr$fround(height) / jr$fround(rows))));
         ;
-        let pixels = new Array(jr$imul(image.getWidth(), image.getHeight())).fill(0);
+        let pixels = new globalThis.Array(jr$imul(image.getWidth(), image.getHeight())).fill(0);
         ;
         image.getRGB(pixels, 0, image.getWidth(), 0, 0, image.getWidth(), image.getHeight());
         let surface = [
@@ -899,9 +899,9 @@ export class GDInstruction extends GDInstructionOperands {
     withBubbleText(binding, initial) {
         let count = this.bubbleText.length;
         ;
-        let labels = new Array((count + 1 | 0)).fill(null);
+        let labels = new globalThis.Array((count + 1 | 0)).fill(null);
         ;
-        let initialValues = new Array((count + 1 | 0)).fill(null);
+        let initialValues = new globalThis.Array((count + 1 | 0)).fill(null);
         ;
         System.arraycopy(this.bubbleText, 0, labels, 0, count);
         System.arraycopy(this.bubbleInitial, 0, initialValues, 0, count);
@@ -1041,7 +1041,7 @@ export class GDInstruction extends GDInstructionOperands {
             this.instanceFilters = inputs;
         }
         else if (inputs.length > 0) {
-            let combined = new Array((this.instanceFilters.length + inputs.length | 0)).fill(0);
+            let combined = new globalThis.Array((this.instanceFilters.length + inputs.length | 0)).fill(0);
             ;
             System.arraycopy(this.instanceFilters, 0, combined, 0, this.instanceFilters.length);
             System.arraycopy(inputs, 0, combined, this.instanceFilters.length, inputs.length);
@@ -1217,7 +1217,7 @@ export class GDInstruction extends GDInstructionOperands {
                 null) {
                 let argument = objects[i];
                 ;
-                if ((this.type === "CopyArgumentToVariable2") && Array.isArray(argument)) {
+                if ((this.type === "CopyArgumentToVariable2") && globalThis.Array.isArray(argument)) {
                     let length = Array.getLength(argument);
                     ;
                     let copy = Array.newInstance(jr$class(argument).getComponentType(), length);
@@ -1364,7 +1364,7 @@ export class GDInstruction extends GDInstructionOperands {
             //if statement needs to be on the same line and ternary does not work the same way.
             return fields;
         }
-        if (Array.isArray(value)) {
+        if (globalThis.Array.isArray(value)) {
             let items = new JSONArray();
             ;
             for (let index = 0; index < Array.getLength(value); index++) {
@@ -1501,7 +1501,7 @@ export class GDInstruction extends GDInstructionOperands {
             //if statement needs to be on the same line and ternary does not work the same way.
             return true;
         }
-        if (jr$class(target) == jr$class(copy) && Array.isArray(target) && Array.getLength(target) == Array.getLength(copy)) {
+        if (jr$class(target) == jr$class(copy) && globalThis.Array.isArray(target) && Array.getLength(target) == Array.getLength(copy)) {
             System.arraycopy(copy, 0, target, 0, Array.getLength(copy));
             //if statement needs to be on the same line and ternary does not work the same way.
             return true;
@@ -1636,7 +1636,7 @@ export class GDInstruction extends GDInstructionOperands {
         if (item instanceof JSONArray) {
             let array = item;
             ;
-            let values = new Array(array.length()).fill(null);
+            let values = new globalThis.Array(array.length()).fill(null);
             ;
             for (let i = 0; i < array.length(); i++) {
                 values[i] = this.jsonValue(array.get(i));
@@ -1788,7 +1788,7 @@ export class GDInstruction extends GDInstructionOperands {
         let node = this.behaviorExpressions.get(this.type);
         ;
         if (this.sceneConditionArguments == 0) {
-            node.processExtensionParams(new Array(1).fill(null), new Array(1).fill(0), new Array(1).fill(0), new Array(1).fill(0));
+            node.processExtensionParams(new globalThis.Array(1).fill(null), new globalThis.Array(1).fill(0), new globalThis.Array(1).fill(0), new globalThis.Array(1).fill(0));
             //if statement needs to be on the same line and ternary does not work the same way.
             return this.inverted != jr$eq(true, node.getReturnValue());
         }
@@ -1804,7 +1804,7 @@ export class GDInstruction extends GDInstructionOperands {
             }
             node.processExtensionParams([
                 "", layer
-            ], new Array(2).fill(0), new Array(2).fill(0), new Array(2).fill(0));
+            ], new globalThis.Array(2).fill(0), new globalThis.Array(2).fill(0), new globalThis.Array(2).fill(0));
             if (jr$eq(true, node.getReturnValue())) {
                 //if statement needs to be on the same line and ternary does not work the same way.
                 return !this.inverted;
@@ -2880,12 +2880,12 @@ export class GDInstruction extends GDInstructionOperands {
                 ;
                 let children = this.variables.get(owner, name);
                 ;
-                if (((value) => Array.isArray(value))(children)) {
-                    this.variables.set(owner, name, new Array(0).fill(null).map(() => new Array(0).fill(null)));
+                if (((value) => globalThis.Array.isArray(value))(children)) {
+                    this.variables.set(owner, name, new globalThis.Array(0).fill(null).map(() => new globalThis.Array(0).fill(null)));
                 }
                 else if (children !=
                     null
-                    && Array.isArray(children)) {
+                    && globalThis.Array.isArray(children)) {
                     this.variables.set(owner, name, Array.newInstance(jr$class(children).getComponentType(), 0));
                 }
                 else if (children instanceof HashMap) {
@@ -4043,7 +4043,7 @@ export class GDInstruction extends GDInstructionOperands {
                 //if statement needs to be on the same line and ternary does not work the same way.
                 return this.behaviorExpressions.get(this.type).processExtensionParams([
                     "", this.s(1), this.s(2)
-                ], new Array(3).fill(0), new Array(3).fill(0), new Array(3).fill(0));
+                ], new globalThis.Array(3).fill(0), new globalThis.Array(3).fill(0), new globalThis.Array(3).fill(0));
                 ;
             }
             case "Sticker::IsStuck":
@@ -4636,7 +4636,7 @@ export class GDInstruction extends GDInstructionOperands {
             "", layer, behavior, this.number(argument)
         ]);
         ;
-        expression.processExtensionParams(arguments_, new Array(arguments_.length).fill(0), new Array(arguments_.length).fill(0), new Array(arguments_.length).fill(0));
+        expression.processExtensionParams(arguments_, new globalThis.Array(arguments_.length).fill(0), new globalThis.Array(arguments_.length).fill(0), new globalThis.Array(arguments_.length).fill(0));
         //if statement needs to be on the same line and ternary does not work the same way.
         return jr$num(expression.getReturnValue());
     }
@@ -5841,7 +5841,7 @@ export class GDInstruction extends GDInstructionOperands {
         if (this.behaviorExpressions.containsKey(this.type)) {
             let node = this.behaviorExpressions.get(this.type);
             ;
-            let args = new Array((this.parameters.length + 1 | 0)).fill(null);
+            let args = new globalThis.Array((this.parameters.length + 1 | 0)).fill(null);
             ;
             args[1] = layer;
             args[2] = this.p(1);
@@ -5851,7 +5851,7 @@ export class GDInstruction extends GDInstructionOperands {
                 this.collect(this.p(p), others);
                 args[p + 1] = (others.isEmpty() ? this.s(p) : others.get(0));
             }
-            node.processExtensionParams(args, new Array(args.length).fill(0), new Array(args.length).fill(0), new Array(args.length).fill(0));
+            node.processExtensionParams(args, new globalThis.Array(args.length).fill(0), new globalThis.Array(args.length).fill(0), new globalThis.Array(args.length).fill(0));
             let result = node.getReturnValue();
             ;
             if (((value) => typeof value === 'string' || value instanceof String)(result) && this.parameters.length >= 4) {
@@ -6505,7 +6505,7 @@ export class GDInstruction extends GDInstructionOperands {
                 continue;
             }
             if (obstacle.field != GDMarchingField.EMPTY) {
-                let shift = new Array(2).fill(0);
+                let shift = new globalThis.Array(2).fill(0);
                 ;
                 if (!GDInstruction.fieldContact(obstacle.field, layer, shift)) {
                     continue;
@@ -6531,7 +6531,7 @@ export class GDInstruction extends GDInstructionOperands {
                 break;
             }
             if (obstacle.gdObject.orbitSurface && layer.gdObject.Angle$overload2() == 0 && this.state.eventForces.speed(layer) > 0 && (this.type === "Bounce::Bounce::BounceOff")) {
-                let contact = new Array(3).fill(0);
+                let contact = new globalThis.Array(3).fill(0);
                 ;
                 if (!GDInstruction.orbitContact(obstacle.gdObject, layer.gdObject, contact)) {
                     continue;
@@ -7746,7 +7746,7 @@ export class GDInstruction extends GDInstructionOperands {
                 ;
                 let stars = this.variables.get(this.owner(starPath), starPath);
                 ;
-                if (((value) => Array.isArray(value))(stars)) {
+                if (((value) => globalThis.Array.isArray(value))(stars)) {
                     layer.selector.setStars(stars);
                 }
                 break;
@@ -7774,7 +7774,7 @@ export class GDInstruction extends GDInstructionOperands {
                     this.healthDefaults, layer, this.p(1), this.n(2), this.p(3), this.p(4)
                 ];
                 ;
-                this.behaviorExpressions.get(this.type).processExtensionParams(hitArgs, new Array(6).fill(0), new Array(6).fill(0), new Array(6).fill(0));
+                this.behaviorExpressions.get(this.type).processExtensionParams(hitArgs, new globalThis.Array(6).fill(0), new globalThis.Array(6).fill(0), new globalThis.Array(6).fill(0));
                 break;
             }
             case "Health::Health::SetHealth": {
@@ -7782,7 +7782,7 @@ export class GDInstruction extends GDInstructionOperands {
                     "", layer, this.p(1), this.n(2)
                 ];
                 ;
-                this.behaviorExpressions.get(this.type).processExtensionParams(healthArgs, new Array(4).fill(0), new Array(4).fill(0), new Array(4).fill(0));
+                this.behaviorExpressions.get(this.type).processExtensionParams(healthArgs, new globalThis.Array(4).fill(0), new globalThis.Array(4).fill(0), new globalThis.Array(4).fill(0));
                 break;
             }
             case "Turret::Turret::MoveClockwise": {
@@ -8570,7 +8570,7 @@ export class GDInstruction extends GDInstructionOperands {
         return true;
     }
     withRayMask(name, animation, polygons) {
-        let masks = new Array((this.rayMasks.length + 1 | 0)).fill(null);
+        let masks = new globalThis.Array((this.rayMasks.length + 1 | 0)).fill(null);
         ;
         System.arraycopy(this.rayMasks, 0, masks, 0, this.rayMasks.length);
         masks[this.rayMasks.length] = new GDInstruction.RayMask(name, animation, polygons);
@@ -8679,12 +8679,12 @@ GDInstruction.RayMask = class RayMask extends Object {
 };
 GDInstruction.NO_PICK = [];
 GDInstruction.NO_ORBIT = new GDInstructionState.Orbit();
-GDInstruction.NO_RECOLOR_IMAGES = new Array(0).fill(null).map(() => new Array(0).fill(null));
-GDInstruction.NO_RECOLOR_NAMES = new Array(0).fill(null).map(() => new Array(0).fill(null));
+GDInstruction.NO_RECOLOR_IMAGES = new globalThis.Array(0).fill(null).map(() => new globalThis.Array(0).fill(null));
+GDInstruction.NO_RECOLOR_NAMES = new globalThis.Array(0).fill(null).map(() => new globalThis.Array(0).fill(null));
 GDInstruction.NO_SAVE_BINDINGS = new GDSceneSave.Definition();
-GDInstruction.NO_TESTER_CONTROLS = new Array(0).fill(null).map(() => new Array(0).fill(null));
+GDInstruction.NO_TESTER_CONTROLS = new globalThis.Array(0).fill(null).map(() => new globalThis.Array(0).fill(null));
 GDInstruction.NO_DEFAULTS = [];
-GDInstruction.NO_HEALTH_DEFAULTS = new Array(0).fill(null).map(() => new Array(0).fill(null));
+GDInstruction.NO_HEALTH_DEFAULTS = new globalThis.Array(0).fill(null).map(() => new globalThis.Array(0).fill(null));
 GDInstruction.NO_CONTACT = [];
 GDInstruction.BOMB_CELL = 48;
 GDInstruction.BOMB_CLEARANCE = 59;

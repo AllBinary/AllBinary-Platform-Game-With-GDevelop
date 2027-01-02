@@ -30,6 +30,7 @@ import qualified GDObject -- same package or java.lang
 import qualified GDInstructionState -- same package or java.lang
 import qualified GDInstructionVariables -- same package or java.lang
 import qualified WeakHashMap -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified GDInstructionOperands -- same package or java.lang
 import qualified ArrayList -- java.util.ArrayList
 import qualified IdentityHashMap -- java.util.IdentityHashMap
@@ -95,31 +96,33 @@ enqueue open node = do
         right <- newIORef =<< (ArrayList.size open)
         fix $ \loop -> pure () >>= \() -> readIORef left >>= \javaGuardValue_ -> when (javaGuardValue_ < (jget right)) $ javaIteration (loop) $ do
             middle <- jpure ((jidiv ((jint ((jget left) + (jget right)))) 2))
-            current <- (fmap (\value_ -> javaCast value_ :: GDLinkedGridNode.GDLinkedGridNode) (ArrayList.get open middle))
+            hoisted_N66209 <- (ArrayList.get open middle)
+            current <- jpure ((javaCast hoisted_N66209 :: GDLinkedGridNode.GDLinkedGridNode))
             if (((jget (current).cost) < (jget (node).cost)) || ((((jget (current).cost) == (jget (node).cost)) && ((jget (current).depth) < (jget (node).depth))))) then do
                 jset right (middle)
             else do
                 jset left ((jint (middle + 1)))
-        Control.Monad.void (ArrayList.add open (jget left) node)
+        Control.Monad.void (ArrayList.add_2 open (jget left) node)
         pure ()
 
 
 -- throws Exception
 pathAction :: GDInstruction.GDInstruction -> String -> IO (Bool)
 pathAction data_ !operation = do
-        hoisted_N70598 <- (GDInstruction.p data_ 0)
-        Control.Monad.void (GDInstruction.collect data_ (hoisted_N70598) (jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).selection))
+        hoisted_N71265 <- (GDInstruction.p data_ 0)
+        Control.Monad.void (GDInstruction.collect data_ (hoisted_N71265) (jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).selection))
         terrain <- (ArrayList.new_)
         destinations <- (ArrayList.new_)
         when (operation == "MoveTo") $ do
-            hoisted_N70809 <- (GDInstruction.p data_ 2)
-            Control.Monad.void (GDInstruction.collect data_ (hoisted_N70809) terrain)
-            hoisted_N70863 <- (GDInstruction.p data_ 3)
-            Control.Monad.void (GDInstruction.collect data_ (hoisted_N70863) destinations)
+            hoisted_N71497 <- (GDInstruction.p data_ 2)
+            Control.Monad.void (GDInstruction.collect data_ (hoisted_N71497) terrain)
+            hoisted_N71560 <- (GDInstruction.p data_ 3)
+            Control.Monad.void (GDInstruction.collect data_ (hoisted_N71560) destinations)
         result <- newIORef =<< jpure (False :: Bool)
         jset (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).selected (0)
         fix $ \loop -> pure () >>= \() -> when ((jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).selected) < (jio (ArrayList.size ((jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).selection))))) $ javaIteration (do { jset (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).selected (jint ((jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).selected) + 1)); loop }) $ do
-            actor <- (fmap (\value_ -> javaCast value_ :: GDGameLayer.GDGameLayer) (ArrayList.get ((jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).selection)) (jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).selected)))
+            hoisted_N71660 <- (ArrayList.get ((jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).selection)) (jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).selected))
+            actor <- jpure ((javaCast hoisted_N71660 :: GDGameLayer.GDGameLayer))
             (GDGameLayer.isDestroyed actor) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
                 throwIO JavaContinue
             when (operation == "MoveTo") $ do
@@ -130,7 +133,8 @@ pathAction data_ !operation = do
                 else do
                     Control.Monad.void (WeakHashMap.remove ((jget ((jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).state)).linkMotion)) actor)
                 throwIO JavaContinue
-            motion <- (fmap (\value_ -> javaCast value_ :: Motion.Motion) (WeakHashMap.get ((jget ((jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).state)).linkMotion)) actor))
+            hoisted_N72158 <- (WeakHashMap.get ((jget ((jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).state)).linkMotion)) actor)
+            motion <- jpure ((javaCast hoisted_N72158 :: Motion.Motion))
             when (motion == javaNull) $ do
                 throwIO JavaContinue
             if (operation == "ForgetPath") then do
@@ -148,25 +152,25 @@ reach data_ !node !weighted = do
         matches <- (GDInstructionState.picks ((jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).state)) node)
         Control.Monad.void (GDInstanceSelection.reset matches)
         candidates <- (ArrayList.new_)
-        hoisted_N72110 <- (GDInstruction.p data_ 1)
-        Control.Monad.void (GDInstruction.collectScene data_ (hoisted_N72110) candidates)
+        hoisted_N73001 <- (GDInstruction.p data_ 1)
+        Control.Monad.void (GDInstruction.collectScene data_ (hoisted_N73001) candidates)
         jpure (candidates) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: GDGameLayer.GDGameLayer) >>= \layer -> javaIteration (pure ()) $ do
             Control.Monad.void (GDInstanceSelection.consider matches (jget layer))
-        hoisted_N72244 <- (GDInstruction.p data_ 1)
-        Control.Monad.void (GDInstruction.collect data_ (hoisted_N72244) candidates)
+        hoisted_N73150 <- (GDInstruction.p data_ 1)
+        Control.Monad.void (GDInstruction.collect data_ (hoisted_N73150) candidates)
         available <- (IdentityHashMap.new_)
         jpure (candidates) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: GDGameLayer.GDGameLayer) >>= \layer -> javaIteration (pure ()) $ do
             (GDGameLayer.isDestroyed ((jget layer))) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
                 Control.Monad.void (IdentityHashMap.put available (jget layer) (True))
         targets <- (ArrayList.new_)
-        hoisted_N72552 <- (GDInstruction.p data_ 2)
-        Control.Monad.void (GDInstruction.collect data_ (hoisted_N72552) targets)
+        hoisted_N73486 <- (GDInstruction.p data_ 2)
+        Control.Monad.void (GDInstruction.collect data_ (hoisted_N73486) targets)
         (ArrayList.isEmpty targets) >>= \javaGuardValue_ -> when (javaGuardValue_ || (jio (IdentityHashMap.isEmpty available))) $ do
             javaReturn (False :: Bool)
         initial <- jpure ((if weighted then (jio (GDInstruction.text data_ (jio (GDInstruction.p data_ 3)))) else ""))
         limit <- (GDInstruction.n data_ (if weighted then 4 else 3))
-        hoisted_N72838 <- (GDInstruction.p data_ (if weighted then 5 else 4))
-        costClass <- (GDInstruction.text data_ (hoisted_N72838))
+        hoisted_N73812 <- (GDInstruction.p data_ (if weighted then 5 else 4))
+        costClass <- (GDInstruction.text data_ (hoisted_N73812))
         maxDepth <- jpure ((if weighted then (jio (GDInstruction.n data_ 6)) else (Prelude.fromIntegral (2147483647 :: Int))))
         skipFirst <- jpure ((weighted && (((Prelude.map Data.Char.toLower "yes" == Prelude.map Data.Char.toLower (jio (GDInstruction.p data_ 7))) || (Prelude.map Data.Char.toLower "true" == Prelude.map Data.Char.toLower (jio (GDInstruction.p data_ 7)))))))
         path <- jpure ((jconcatStrings [("linktools_Cost."), (costClass)]))
@@ -174,35 +178,38 @@ reach data_ !node !weighted = do
         jpure (targets) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: GDGameLayer.GDGameLayer) >>= \target -> javaIteration (pure ()) $ do
             (GDGameLayer.isDestroyed ((jget target))) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
                 throwIO JavaContinue
-            start <- jpure ((if (Prelude.null initial) then 0 else (jio (GDInstruction.numericVariable data_ (jget ((jget target)).gdObject) initial))))
-            Control.Monad.void (GDInstructionVariables.set ((jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).variables)) (jget ((jget target)).gdObject) (GDLinkedGrid.dISTANCE) start)
-            hoisted_N73448 <- (GDLinkedGridNode.new_3 (jget target) start 0)
-            Control.Monad.void (GDLinkedGrid.enqueue open (hoisted_N73448))
+            start <- jpure ((if (Prelude.null initial) then (0 :: Double) else (jio (GDInstruction.numericVariable data_ (jget ((jget target)).gdObject) initial))))
+            hoisted_N74427 <- jpure ((jget ((jget target)).gdObject))
+            Control.Monad.void (GDInstructionVariables.set ((jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).variables)) (hoisted_N74427) (GDLinkedGrid.dISTANCE) (Prelude.realToFrac start :: Double))
+            hoisted_N74519 <- (GDLinkedGridNode.new_3 (jget target) start 0)
+            Control.Monad.void (GDLinkedGrid.enqueue open (hoisted_N74519))
         found <- newIORef =<< jpure (False :: Bool)
         fix $ \loop -> pure () >>= \() -> (ArrayList.isEmpty open) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ javaIteration (loop) $ do
-            hoisted_N73601 <- (ArrayList.size open)
-            current <- (fmap (\value_ -> javaCast value_ :: GDLinkedGridNode.GDLinkedGridNode) (ArrayList.remove open (jint (hoisted_N73601 - 1))))
-            readIORef (current).depth >>= \javaGuardValue_ -> when ((Prelude.fromIntegral javaGuardValue_) >= maxDepth) $ do
+            hoisted_N74686 <- (ArrayList.size open)
+            hoisted_N74661 <- (ArrayList.remove open (jint (hoisted_N74686 - 1)))
+            current <- jpure ((javaCast hoisted_N74661 :: GDLinkedGridNode.GDLinkedGridNode))
+            when (((Prelude.fromIntegral (jget (current).depth))) >= maxDepth) $ do
                 throwIO JavaContinue
             links <- jpure ((jget ((jget (current).layer)).linkedGDGameLayerList))
             forM_ [0 .. (jio (BasicArrayList.size links)) - 1] $ \i -> javaIteration (pure ()) $ do
-                hoisted_N73770 <- (BasicArrayList.get links i)
-                next <- jpure ((javaCast hoisted_N73770 :: GDGameLayer.GDGameLayer))
+                hoisted_N74890 <- (BasicArrayList.get links i)
+                next <- jpure ((javaCast hoisted_N74890 :: GDGameLayer.GDGameLayer))
                 (IdentityHashMap.containsKey available next) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
                     throwIO JavaContinue
                 when ((Prelude.not (Prelude.null costClass)) && (Prelude.not (jio (GDInstructionVariables.has ((jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).variables)) (jget (next).gdObject) path)))) $ do
                     throwIO JavaContinue
-                terrain <- jpure ((if (Prelude.null costClass) then 1 else (jio (GDInstruction.numericVariable data_ (jget (next).gdObject) path))))
-                cost <- jpure ((if ((terrain == 0.0) || weighted) then terrain else 1))
+                terrain <- jpure ((if (Prelude.null costClass) then (1 :: Double) else (jio (GDInstruction.numericVariable data_ (jget (next).gdObject) path))))
+                cost <- jpure ((if ((terrain == ((0 :: Double))) || weighted) then terrain else (1 :: Double)))
                 when (((jget (current).cost) + cost) > limit) $ do
                     throwIO JavaContinue
                 sum <- jpure ((if (skipFirst && ((jget (current).depth) == 0)) then (jget (current).cost) else ((jget (current).cost) + cost)))
                 Control.Monad.void (IdentityHashMap.remove available next)
                 Control.Monad.void (GDInstanceSelection.include matches next)
                 jset found (True)
-                Control.Monad.void (GDInstructionVariables.set ((jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).variables)) (jget (next).gdObject) (GDLinkedGrid.dISTANCE) sum)
-                hoisted_N74496 <- (GDLinkedGridNode.new_3 next sum (jint ((jget (current).depth) + 1)))
-                Control.Monad.void (GDLinkedGrid.enqueue open (hoisted_N74496))
+                hoisted_N75657 <- jpure ((jget (next).gdObject))
+                Control.Monad.void (GDInstructionVariables.set ((jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).variables)) (hoisted_N75657) (GDLinkedGrid.dISTANCE) (Prelude.realToFrac sum :: Double))
+                hoisted_N75749 <- (GDLinkedGridNode.new_3 next sum (jint ((jget (current).depth) + 1)))
+                Control.Monad.void (GDLinkedGrid.enqueue open (hoisted_N75749))
         jpure ((jget found))
 
 
@@ -212,30 +219,30 @@ snap data_ = do
     javaCatchReturn $ do
         width <- (GDInstruction.n data_ 2)
         height <- (GDInstruction.n data_ 3)
-        when (Prelude.not (((width > 0.0) && (height > 0.0)))) $ do
+        when (Prelude.not (((width > ((0 :: Double))) && (height > ((0 :: Double)))))) $ do
             javaReturn (False :: Bool)
         offsetX <- (GDInstruction.n data_ 4)
         offsetY <- (GDInstruction.n data_ 5)
-        hoisted_N75068 <- (GDInstruction.p data_ 1)
-        Control.Monad.void (GDInstruction.collect data_ (hoisted_N75068) (jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).selection))
+        hoisted_N76385 <- (GDInstruction.p data_ 1)
+        Control.Monad.void (GDInstruction.collect data_ (hoisted_N76385) (jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).selection))
         jpure ((jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).selection)) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: GDGameLayer.GDGameLayer) >>= \layer -> javaIteration (pure ()) $ do
             (GDGameLayer.isDestroyed ((jget layer))) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
                 throwIO JavaContinue
-            hoisted_N75177 <- (GDObject.x ((jget ((jget layer)).gdObject)))
-            x <- jpure (((((Prelude.fromIntegral hoisted_N75177) - offsetX)) / width))
-            hoisted_N75261 <- (GDObject.y ((jget ((jget layer)).gdObject)))
-            y <- jpure (((((Prelude.fromIntegral hoisted_N75261) - offsetY)) / height))
-            col <- newIORef =<< jpure ((jroundd (2.0 * x)) :: Int64)
-            row <- newIORef =<< jpure ((jroundd (2.0 * y)) :: Int64)
-            when ((jlrem (((jget col) + (jget row))) 2) /= 0) $ do
-                dx <- jpure ((x - ((Prelude.fromIntegral (jget col)) * 0.5)))
-                dy <- jpure ((y - ((Prelude.fromIntegral (jget row)) * 0.5)))
+            hoisted_N76514 <- (GDObject.x ((jget ((jget layer)).gdObject)))
+            x <- jpure ((((((Prelude.fromIntegral hoisted_N76514)) - offsetX)) / width))
+            hoisted_N76616 <- (GDObject.y ((jget ((jget layer)).gdObject)))
+            y <- jpure ((((((Prelude.fromIntegral hoisted_N76616)) - offsetY)) / height))
+            col <- newIORef =<< jpure ((jroundd (((2 :: Double)) * x)) :: Int64)
+            row <- newIORef =<< jpure ((jroundd (((2 :: Double)) * y)) :: Int64)
+            when ((jlrem (((jget col) + (jget row))) ((2 :: Int64))) /= ((0 :: Int64))) $ do
+                dx <- jpure ((x - (((Prelude.fromIntegral (jget col))) * 0.5)))
+                dy <- jpure ((y - (((Prelude.fromIntegral (jget row))) * 0.5)))
                 if ((Prelude.abs dx) > (Prelude.abs dy)) then do
-                    jset col (((jget col) + (Prelude.fromIntegral (if (dx > 0.0) then 1 else (Prelude.negate 1)))))
+                    jset col (((jget col) + (Prelude.fromIntegral (if (dx > ((0 :: Double))) then 1 else (Prelude.negate 1)))))
                 else do
-                    jset row (((jget row) + (Prelude.fromIntegral (if (dy > 0.0) then 1 else (Prelude.negate 1)))))
-            hoisted_N75947 <- (GDGameLayer.getZP ((jget layer)))
-            Control.Monad.void (GDGameLayer.setPosition ((jget layer)) (Prelude.fromInteger (jnumericInteger (jroundd (offsetX + (((Prelude.fromIntegral (jget col)) * 0.5) * width))))) (Prelude.fromInteger (jnumericInteger (jroundd (offsetY + (((Prelude.fromIntegral (jget row)) * 0.5) * height))))) (hoisted_N75947))
+                    jset row (((jget row) + (Prelude.fromIntegral (if (dy > ((0 :: Double))) then 1 else (Prelude.negate 1)))))
+            hoisted_N77452 <- (GDGameLayer.getZP ((jget layer)))
+            Control.Monad.void (GDGameLayer.setPosition ((jget layer)) (jint (Prelude.fromIntegral (jroundd (offsetX + ((((Prelude.fromIntegral (jget col))) * 0.5) * width))))) (jint (Prelude.fromIntegral (jroundd (offsetY + ((((Prelude.fromIntegral (jget row))) * 0.5) * height))))) (hoisted_N77452))
             Control.Monad.void (GDGameLayer.updateGDObject ((jget layer)) (0 :: Int64))
         jpure (True)
 
@@ -246,27 +253,27 @@ linkIsometric data_ = do
     javaCatchReturn $ do
         width <- (GDInstruction.n data_ 3)
         height <- (GDInstruction.n data_ 4)
-        when (Prelude.not (((width > 0.0) && (height > 0.0)))) $ do
+        when (Prelude.not (((width > ((0 :: Double))) && (height > ((0 :: Double)))))) $ do
             javaReturn (False :: Bool)
-        hoisted_N76327 <- (GDInstruction.p data_ 5)
-        diagonal <- jpure (((Prelude.map Data.Char.toLower "yes" == Prelude.map Data.Char.toLower (hoisted_N76327)) || (Prelude.map Data.Char.toLower "true" == Prelude.map Data.Char.toLower (jio (GDInstruction.p data_ 5)))))
+        hoisted_N77880 <- (GDInstruction.p data_ 5)
+        diagonal <- jpure (((Prelude.map Data.Char.toLower "yes" == Prelude.map Data.Char.toLower (hoisted_N77880)) || (Prelude.map Data.Char.toLower "true" == Prelude.map Data.Char.toLower (jio (GDInstruction.p data_ 5)))))
         neighbors <- (ArrayList.new_)
-        hoisted_N76482 <- (GDInstruction.p data_ 1)
-        Control.Monad.void (GDInstruction.collect data_ (hoisted_N76482) (jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).selection))
-        hoisted_N76544 <- (GDInstruction.p data_ 2)
-        Control.Monad.void (GDInstruction.collect data_ (hoisted_N76544) neighbors)
+        hoisted_N78052 <- (GDInstruction.p data_ 1)
+        Control.Monad.void (GDInstruction.collect data_ (hoisted_N78052) (jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).selection))
+        hoisted_N78126 <- (GDInstruction.p data_ 2)
+        Control.Monad.void (GDInstruction.collect data_ (hoisted_N78126) neighbors)
         jpure ((jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).selection)) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: GDGameLayer.GDGameLayer) >>= \source -> javaIteration (pure ()) $ do
             (GDGameLayer.isDestroyed ((jget source))) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
                 throwIO JavaContinue
             jpure (neighbors) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: GDGameLayer.GDGameLayer) >>= \neighbor -> javaIteration (pure ()) $ do
                 when (((jget source) == (jget neighbor)) || (jio (GDGameLayer.isDestroyed ((jget neighbor))))) $ do
                     throwIO JavaContinue
-                hoisted_N76719 <- (GDObject.x ((jget ((jget source)).gdObject)))
-                hoisted_N76743 <- (GDObject.x ((jget ((jget neighbor)).gdObject)))
-                x <- jpure ((Prelude.fromIntegral (Prelude.abs (jint (hoisted_N76719 - hoisted_N76743)))))
-                hoisted_N76821 <- (GDObject.y ((jget ((jget source)).gdObject)))
-                hoisted_N76845 <- (GDObject.y ((jget ((jget neighbor)).gdObject)))
-                y <- jpure ((Prelude.fromIntegral (Prelude.abs (jint (hoisted_N76821 - hoisted_N76845)))))
+                hoisted_N78324 <- (GDObject.x ((jget ((jget source)).gdObject)))
+                hoisted_N78354 <- (GDObject.x ((jget ((jget neighbor)).gdObject)))
+                x <- jpure ((Prelude.fromIntegral (Prelude.abs (jint (hoisted_N78324 - hoisted_N78354)))))
+                hoisted_N78445 <- (GDObject.y ((jget ((jget source)).gdObject)))
+                hoisted_N78475 <- (GDObject.y ((jget ((jget neighbor)).gdObject)))
+                y <- jpure ((Prelude.fromIntegral (Prelude.abs (jint (hoisted_N78445 - hoisted_N78475)))))
                 (GDLinkedGrid.inCell (x - (width * 0.5)) (y - (height * 0.5)) (width) (height)) >>= \javaGuardValue_ -> when (javaGuardValue_ || ((diagonal && (((jio (GDLinkedGrid.inCell (x - width) (y) (width) (height))) || (jio (GDLinkedGrid.inCell (x) (y - height) (width) (height)))))))) $ do
                     Control.Monad.void (GDInstruction.link (jget source) (jget neighbor))
         jpure (True)

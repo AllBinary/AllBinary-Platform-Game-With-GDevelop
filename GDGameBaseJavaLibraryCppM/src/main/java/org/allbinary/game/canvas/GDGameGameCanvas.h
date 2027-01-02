@@ -150,32 +150,32 @@ class GDGameGameCanvas: public AllBinaryGameCanvas {
 public: GDGameGameCanvas(AbeClientInformationInterface* abeClientInformation, CommandListener* commandListener, AllBinaryGameLayerManager* allBinaryGameLayerManager);
 public: void javaConstruct(AbeClientInformationInterface* abeClientInformation, CommandListener* commandListener, AllBinaryGameLayerManager* allBinaryGameLayerManager);
 
-    /*protected*/ public: void initSpecialPaint();
+    /*protected*/ public: virtual void initSpecialPaint();
 
                 //@Throws(Exception.constructor)
             
-    public: void mediaInit();
+    public: virtual void mediaInit();
 
                 //@Throws(Exception.constructor)
             
-    /*protected*/ public: void updateTouch();
+    /*protected*/ public: virtual void updateTouch();
 
                 //@Throws(Exception.constructor)
             //@Synchronized
 
-    /*protected*/ public: void initConfigurable(AbeClientInformationInterface* abeClientInformation);
+    /*protected*/ public: virtual void initConfigurable(AbeClientInformationInterface* abeClientInformation);
 
                 //@Throws(Exception.constructor)
             
-    /*protected*/ public: void threadInit();
+    /*protected*/ public: virtual void threadInit();
 
                 //@Throws(Exception.constructor)
             
-    public: void buildGameInit(bool isProgress);
+    public: virtual void buildGameInit(bool isProgress);
 
                 //@Throws(Exception.constructor)
             
-    public: void setGameState(GameState* gameState);
+    public: virtual void setGameState(GameState* gameState);
 
     private: /*final*/JavaFin<GamePerformanceInitUpdatePaintable*> gamePerformanceInitUpdatePaintable = {};
 
@@ -183,7 +183,7 @@ public: void javaConstruct(AbeClientInformationInterface* abeClientInformation, 
 
     private: /*final*/JavaFin<AllBinaryOrientationSensor*> accelerometerOrientationSensor = {};
 
-    public: void draw(Graphics* graphics);
+    public: virtual void draw(Graphics* graphics);
 
     private: JavaVar<TimeDelayHelper*> playerTimeDelayHelper = {};
 
@@ -197,49 +197,49 @@ public: void javaConstruct(AbeClientInformationInterface* abeClientInformation, 
 
                 //@Throws(Exception.constructor)
             
-    /*protected*/ public: void processGame();
+    /*protected*/ public: virtual void processGame();
 
     private: void javaFields();
 
-    /*protected*/ public: void setStartIntermissionPaintable_construct(InitUpdatePaintable* startIntermissionPaintable);
+    /*protected*/ public: virtual void setStartIntermissionPaintable_construct(InitUpdatePaintable* startIntermissionPaintable);
 
-    /*protected*/ public: SensorGameUpdateProcessor* getSensorGameUpdateProcessor_construct();
+    /*protected*/ public: virtual SensorGameUpdateProcessor* getSensorGameUpdateProcessor_construct();
 
-    /*protected*/ public: int32_t getStartLevel_construct();
+    /*protected*/ public: virtual int32_t getStartLevel_construct();
 
-    /*protected*/ public: void updateCurrentTouchInputFactory_construct(BaseTouchInput* nextTouchInput);
+    /*protected*/ public: virtual void updateCurrentTouchInputFactory_construct(BaseTouchInput* nextTouchInput);
 
-    /*protected*/ public: bool isRunning_construct();
+    /*protected*/ public: virtual bool isRunning_construct();
 
-    /*protected*/ public: bool isInitialized_construct();
+    /*protected*/ public: virtual bool isInitialized_construct();
 
-    /*protected*/ public: void setWait_construct(int32_t wait);
+    /*protected*/ public: virtual void setWait_construct(int32_t wait);
 
-    /*protected*/ public: void loadState_construct();
+    /*protected*/ public: virtual void loadState_construct();
 
-    /*protected*/ public: void buildGameInit_construct(bool isProgress);
+    /*protected*/ public: virtual void buildGameInit_construct(bool isProgress);
 
-    /*protected*/ public: void loadResources_construct(int32_t level);
+    /*protected*/ public: virtual void loadResources_construct(int32_t level);
 
-    /*protected*/ public: bool isMainCanvas_construct();
+    /*protected*/ public: virtual bool isMainCanvas_construct();
 
-    /*protected*/ public: CommandListener* getCustomCommandListener_construct();
+    /*protected*/ public: virtual CommandListener* getCustomCommandListener_construct();
 
-    /*protected*/ public: IntermissionInterface* getStartIntermissionInterface_construct();
+    /*protected*/ public: virtual IntermissionInterface* getStartIntermissionInterface_construct();
 
-    /*protected*/ public: IntermissionInterface* getEndLevelIntermissionInterface_construct();
+    /*protected*/ public: virtual IntermissionInterface* getEndLevelIntermissionInterface_construct();
 
-    /*protected*/ public: void setGameState_construct(GameState* gameState);
+    /*protected*/ public: virtual void setGameState_construct(GameState* gameState);
 
-    /*protected*/ public: GameState* getGameState_construct();
+    /*protected*/ public: virtual GameState* getGameState_construct();
 
-    /*protected*/ public: void setMainStateProcessor_construct(Processor* mainStateProcessor);
+    /*protected*/ public: virtual void setMainStateProcessor_construct(Processor* mainStateProcessor);
 
-    /*protected*/ public: Processor* getProcessGameProcessor_construct();
+    /*protected*/ public: virtual Processor* getProcessGameProcessor_construct();
 
-    /*protected*/ public: void clear_construct(Graphics* graphics);
+    /*protected*/ public: virtual void clear_construct(Graphics* graphics);
 
-    /*protected*/ public: Paintable* getTouchPaintableP_construct();
+    /*protected*/ public: virtual Paintable* getTouchPaintableP_construct();
 
 
 };

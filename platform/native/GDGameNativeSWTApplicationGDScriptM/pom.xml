@@ -116,13 +116,6 @@
                             </arguments>
                         </configuration>
                     </execution>
-                                    <execution>
-                        <id>desktop-rendering</id><phase>prepare-package</phase><goals><goal>exec</goal></goals>
-                        <configuration><executable>${java.home}/bin/java</executable>
-                        <arguments><argument>${gdscript.tools}/GDScriptDesktopAdjustments.java</argument>
-                            <argument>${app}</argument><argument>${compatibility}</argument><argument>render</argument>
-                        </arguments></configuration>
-                    </execution>
                     <execution>
                         <id>export-desktop</id><phase>package</phase><goals><goal>exec</goal></goals>
                         <configuration><executable>${java.home}/bin/java</executable>

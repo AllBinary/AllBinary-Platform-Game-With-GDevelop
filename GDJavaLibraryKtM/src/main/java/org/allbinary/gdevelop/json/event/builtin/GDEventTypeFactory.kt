@@ -88,7 +88,7 @@ companion object {
                                 
                              else 
     
-                        if(type.compareTo(this.FOR_EACH_CHILD) == 0)
+                        if(this.FOR_EACH_CHILD.equals(type) || "BuiltinCommonInstructions::ForEachChildVariable".equals(type))
                         
                                     {
                                     

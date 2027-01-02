@@ -50,11 +50,11 @@ type GDShadowClones =
         jret
     
     static member scale(value: float32, end_: float, ratio: float, copyScale: bool, copyFlip: bool) : float32 =
-        let mutable magnitude : float = (if end_ <> float (1.0) then (float (float (JMath.abs(value))) * (float (1.0) - ratio)) + (end_ * ratio) else (if copyScale then JMath.abs(value) else float32 (1)))
-        float32 (((if copyFlip && (value < float32 (0.0f)) then -(magnitude) else magnitude)))
+        let mutable magnitude : float = (if end_ <> (1.0) then ((float (JMath.abs(value))) * ((1.0) - ratio)) + (end_ * ratio) else float ((if copyScale then JMath.abs(value) else 1.0f)))
+        float32 (((if copyFlip && (value < (0.0f)) then -(magnitude) else magnitude)))
     
     member this.animate(state: GDInstructionState, factory: GDExtensionObjectList, count: int, gap: int, start: float, end_: float, targetScale: float, scaleX: bool, scaleY: bool, angle: bool, animation: bool, frame: bool, horizontal: bool, vertical: bool) : unit =
-        if ((count < 0) || (gap < 0)) || ((int64 (count) * int64 (int64 (JMath.max(gap, 1)))) >= int64 (int64 (Integer.MAX_VALUE))) then
+        if ((count < 0) || (gap < 0)) || ((int64 (count) * (int64 (JMath.max(gap, 1)))) >= (int64 (Integer.MAX_VALUE))) then
             raise ((new JIllegalArgumentException("Invalid shadow history size")))
         let mutable source : GDObject = this.owner.gdObject
         let mutable size : int = (count * gap) + 1
@@ -67,19 +67,19 @@ type GDShadowClones =
                 initial.read(this.owner)
                 ignore (this.history.add(initial))
                 i <- i + 1
-        this.history.get(this.head).read(this.owner)
+        ((box (this.history.get(this.head)) :?> Pose)).read(this.owner)
         this.trim(count)
-        let mutable lastOpacity : float = JMath.max(end_, ((start - end_) / float (float ((count + 1)))))
-        let mutable lastScale : float = JMath.max(targetScale, (1.0 / float (float ((count + 1)))))
+        let mutable lastOpacity : float = JMath.max(end_, ((start - end_) / (float ((count + 1)))))
+        let mutable lastScale : float = JMath.max(targetScale, (1.0 / (float ((count + 1)))))
         let mutable i : int = 0
         while i < count do
             let mutable pose : Pose = (box (this.history.get((JR.irem(((this.head + size) - ((i + 1) * gap)), size)))) :?> Pose)
-            if (this.clones.size() = i) || this.clones.get(i).isDestroyed() then
+            if (this.clones.size() = i) || ((box (this.clones.get(i)) :?> GDGameLayer)).isDestroyed() then
                 let mutable next : GDGameLayer = factory.create(state, pose.x, pose.y, source.gdLayerName)
                 if this.clones.size() = i then
                     ignore (this.clones.add(next))
                 else
-                    ignore (this.owner.linkedGDGameLayerList.remove(this.clones.set(i, next)))
+                    ignore (this.owner.linkedGDGameLayerList.remove((box (this.clones.set(i, next)) :?> GDGameLayer)))
                 ignore (this.owner.linkedGDGameLayerList.add(next))
                 ignore (next.linkedGDGameLayerList.add(this.owner))
                 next.gdObject.zOrder <- source.zOrder - 1
@@ -87,13 +87,13 @@ type GDShadowClones =
                 state.updateDepth(next)
             let mutable clone : GDGameLayer = (box (this.clones.get(i)) :?> GDGameLayer)
             let mutable anyType : GDObject = clone.gdObject
-            let mutable ratio : float = (float (float (i)) + 1.0) / float (float (count))
+            let mutable ratio : float = ((float (i)) + 1.0) / (float (count))
             clone.setPosition(pose.x, pose.y, anyType.zOrder)
-            anyType.opacity <- float32 ((float (float (source.opacity)) * ((start * (float (1.0) - ratio)) + (lastOpacity * ratio))))
+            anyType.opacity <- float32 (((float (source.opacity)) * ((start * ((1.0) - ratio)) + (lastOpacity * ratio))))
             anyType.scaleX <- GDShadowClones.scale(pose.scaleX, lastScale, ratio, scaleX, horizontal)
             anyType.scaleY <- GDShadowClones.scale(pose.scaleY, lastScale, ratio, scaleY, vertical)
             if angle then
-                anyType.setAngle(pose.angle_jfield, clone)
+                anyType.setAngle(pose.angle, clone)
             if animation && anyType.setAnimationByIndex(pose.animation) then
                 clone.resetAnimation()
             if frame then
@@ -108,7 +108,7 @@ type GDShadowClones =
 type Pose =
     [<DefaultValue(false)>] val mutable x : int
     [<DefaultValue(false)>] val mutable y : int
-    [<DefaultValue(false)>] val mutable angle_jfield : int16
+    [<DefaultValue(false)>] val mutable angle : int16
     [<DefaultValue(false)>] val mutable scaleX : float32
     [<DefaultValue(false)>] val mutable scaleY : float32
     [<DefaultValue(false)>] val mutable animation : int
@@ -127,7 +127,7 @@ type Pose =
         let mutable anyType : GDObject = owner.gdObject
         this.x <- anyType.X()
         this.y <- anyType.Y()
-        this.angle_jfield <- anyType.Angle()
+        this.angle <- anyType.Angle()
         this.scaleX <- anyType.scaleX
         this.scaleY <- anyType.scaleY
         this.animation <- anyType.animation

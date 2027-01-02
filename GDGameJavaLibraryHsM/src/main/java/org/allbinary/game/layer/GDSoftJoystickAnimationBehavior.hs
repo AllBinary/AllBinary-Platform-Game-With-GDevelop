@@ -157,11 +157,11 @@ set_impl this gameLayer gdObject = do
             hoisted_N66777 <- (GPoint.getX point)
             hoisted_N66793 <- (GDGameLayer.getXP gameLayer)
             hoisted_N66817 <- (GDGameLayer.getWidth gameLayer)
-            Control.Monad.void (Animation.setDx animation ((hoisted_N66777 - hoisted_N66793) - ((hoisted_N66817 `Data.Bits.shiftR` 2))))
+            Control.Monad.void (Animation.setDx animation (jint ((jint (hoisted_N66777 - hoisted_N66793)) - ((jishr hoisted_N66817 2)))))
             hoisted_N66871 <- (GPoint.getY point)
             hoisted_N66887 <- (GDGameLayer.getYP gameLayer)
             hoisted_N66911 <- (GDGameLayer.getHeight gameLayer)
-            Control.Monad.void (Animation.setDy animation ((hoisted_N66871 - hoisted_N66887) - ((hoisted_N66911 `Data.Bits.shiftR` 2))))
+            Control.Monad.void (Animation.setDy animation (jint ((jint (hoisted_N66871 - hoisted_N66887)) - ((jishr hoisted_N66911 2)))))
         pure ()
 
 

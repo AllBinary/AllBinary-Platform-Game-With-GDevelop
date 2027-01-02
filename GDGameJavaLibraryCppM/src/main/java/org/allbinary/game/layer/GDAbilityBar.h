@@ -75,7 +75,7 @@ class GDAbilityBar
 private: class Slot;
 
     private: static JavaVar<GDAbilityBar*>& EMPTY_owner();
-    public: static /*final*/JavaFin<GDAbilityBar*> EMPTY;
+    public: static JavaOwned<JavaVar<GDAbilityBar*>, &EMPTY_owner> EMPTY;
 
 //inner= member=true isStatic=static
 private: class Slot

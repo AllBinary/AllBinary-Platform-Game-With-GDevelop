@@ -66,7 +66,7 @@ class GDRenderView
              {
 
     private: static JavaVar<GDRenderView*>& EMPTY_owner();
-    public: static /*final*/JavaFin<GDRenderView*> EMPTY;
+    public: static JavaOwned<JavaVar<GDRenderView*>, &EMPTY_owner> EMPTY;
 
 
             

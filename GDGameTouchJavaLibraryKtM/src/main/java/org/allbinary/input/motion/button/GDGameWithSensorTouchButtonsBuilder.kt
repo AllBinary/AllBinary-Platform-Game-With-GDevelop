@@ -47,9 +47,8 @@ open public class GDGameWithSensorTouchButtonsBuilder : BaseTouchInput {
     override fun getList()
         //nullable = true from not(false or (false and true)) = true
 : BasicArrayList{
-
-        try {
-            this.logUtil!!.putF(this.commonStrings!!.START, this, this.commonStrings!!.CONSTRUCTOR)
+try {
+this.logUtil!!.putF(this.commonStrings!!.START, this, this.commonStrings!!.CONSTRUCTOR)
 
     var list: BasicArrayList = BasicArrayListD()
 
@@ -126,8 +125,7 @@ list.add(SPECIAL4)
 
                         //if statement needs to be on the same line and ternary does not work the same way.
                         return list
-} catch(e: Exception)
-            {
+} catch(e: Exception){
 this.logUtil!!.put(this.commonStrings!!.EXCEPTION, this, this.commonStrings!!.GET_LIST, e)
 
                         //if statement needs to be on the same line and ternary does not work the same way.

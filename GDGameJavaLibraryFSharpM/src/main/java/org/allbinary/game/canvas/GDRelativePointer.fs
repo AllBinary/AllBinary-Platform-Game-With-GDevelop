@@ -14,15 +14,19 @@ type GDRelativePointer =
     [<DefaultValue(false)>] val mutable dx : float
     [<DefaultValue(false)>] val mutable dy : float
     [<DefaultValue(false)>] val mutable touchSpeed : float
-    static member DEFAULT_TOUCH_SPEED : float = 2.0
+    [<DefaultValue(false)>] static val mutable private jcell_DEFAULT_TOUCH_SPEED : float
+    static member DEFAULT_TOUCH_SPEED with get() : float = (GDRelativePointer.jclinit(); GDRelativePointer.jcell_DEFAULT_TOUCH_SPEED) and set (jvalue: float) = (GDRelativePointer.jclinit(); GDRelativePointer.jcell_DEFAULT_TOUCH_SPEED <- jvalue)
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not GDRelativePointer.jclinitDone then
-            GDRelativePointer.jclinitDone <- true
-            GDRelativePointer.jclinitBody()
+        if not GDRelativePointer.jclinitDone then GDRelativePointer.jclinitRun()
+    static member private jclinitRun() : unit =
+        GDRelativePointer.jclinitDone <- true
+        try GDRelativePointer.jclinitBody() with jex -> JR.clinitFailed(jex)
     static member private jclinitBody() : unit =
+        GDRelativePointer.jcell_DEFAULT_TOUCH_SPEED <- 2.0
         ()
     new () as this =
+        GDRelativePointer.jclinit()
         {  }
         then
             this.jfields_GDRelativePointer()
@@ -76,8 +80,8 @@ type GDRelativePointer =
             jflow <- 1
         if jflow = 0 then
             if this.active_jfield then
-                this.dx <- this.dx + (float (float ((point.getX() - this.x))) * this.touchSpeed)
-                this.dy <- this.dy + (float (float ((point.getY() - this.y))) * this.touchSpeed)
+                this.dx <- this.dx + ((float ((point.getX() - this.x))) * this.touchSpeed)
+                this.dy <- this.dy + ((float ((point.getY() - this.y))) * this.touchSpeed)
             this.x <- point.getX()
             this.y <- point.getY()
             this.sampled <- true

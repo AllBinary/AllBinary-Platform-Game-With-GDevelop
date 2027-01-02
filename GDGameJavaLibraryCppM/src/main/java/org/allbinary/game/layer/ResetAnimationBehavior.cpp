@@ -85,7 +85,7 @@ ResetAnimationBehavior::ResetAnimationBehavior(JavaBlank javaBlank) {
         }
 
         auto ResetAnimationBehavior::instance_owner() -> JavaVar<ResetAnimationBehavior*>& { static JavaOnce<JavaVar<ResetAnimationBehavior*>> value; return value.get([](JavaVar<ResetAnimationBehavior*>& made) { made = (JavaTemps(), javaFresh(JavaNew<ResetAnimationBehavior>().get())); }); }
-/*final*/JavaFin<ResetAnimationBehavior*> ResetAnimationBehavior::instance = std::move(ResetAnimationBehavior::instance_owner());
+/*final*/JavaFin<ResetAnimationBehavior*> ResetAnimationBehavior::instance = nullptr;
 
     auto ResetAnimationBehavior::getInstance() -> ResetAnimationBehavior* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 

@@ -79,7 +79,7 @@ class GDCharacterSelector
 private: class Card;
 
     private: static JavaVar<GDCharacterSelector*>& EMPTY_owner();
-    public: static /*final*/JavaFin<GDCharacterSelector*> EMPTY;
+    public: static JavaOwned<JavaVar<GDCharacterSelector*>, &EMPTY_owner> EMPTY;
 
 //inner= member=true isStatic=static
 private: class Card

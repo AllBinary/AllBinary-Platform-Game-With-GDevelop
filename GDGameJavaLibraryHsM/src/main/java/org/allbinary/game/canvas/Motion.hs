@@ -27,6 +27,7 @@ import qualified GDLinkedGrid -- same package or java.lang
 import qualified GDInstruction -- same package or java.lang
 import qualified GDObject -- same package or java.lang
 import qualified GDInstructionVariables -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified GDInstructionOperands -- same package or java.lang
 import qualified ArrayList -- java.util.ArrayList
 import qualified IdentityHashMap -- java.util.IdentityHashMap
@@ -124,9 +125,9 @@ moving_super object_ = (moving_impl (javaCast object_ :: Motion))
 
 moving_impl :: Motion -> IO (Bool)
 moving_impl this = do
-        hoisted_N65876 <- jpure ((jget (this).next))
-        hoisted_N65887 <- (ArrayList.size ((jget (this).path)))
-        jpure ((hoisted_N65876 < hoisted_N65887))
+        hoisted_N65885 <- jpure ((jget (this).next))
+        hoisted_N65899 <- (ArrayList.size ((jget (this).path)))
+        jpure ((hoisted_N65885 < hoisted_N65899))
 
 
 arrived :: (JavaObjectClass this_) => this_ -> IO (Bool)
@@ -137,8 +138,8 @@ arrived_super object_ = (arrived_impl (javaCast object_ :: Motion))
 
 arrived_impl :: Motion -> IO (Bool)
 arrived_impl this = do
-        hoisted_N65934 <- jpure ((jget (this).atNode))
-        jpure ((hoisted_N65934 && (Prelude.not (jio (Motion.moving this)))))
+        hoisted_N65952 <- jpure ((jget (this).atNode))
+        jpure ((hoisted_N65952 && (Prelude.not (jio (Motion.moving this)))))
 
 
 -- throws Exception
@@ -153,11 +154,11 @@ route_impl this data_ actor terrain destinations !costClass = do
         Control.Monad.void (ArrayList.clear ((jget (this).path)))
         jset (this).next (0)
         jset (this).atNode (False)
-        jset (this).speed (0.0)
-        assignedValue <- (fmap Prelude.fromIntegral (GDObject.x ((jget (actor).gdObject))))
-        jset (this).x (assignedValue)
-        assignedValue <- (fmap Prelude.fromIntegral (GDObject.y ((jget (actor).gdObject))))
-        jset (this).y (assignedValue)
+        jset (this).speed ((0 :: Double))
+        hoisted_N66149 <- (GDObject.x ((jget (actor).gdObject)))
+        jset (this).x ((Prelude.fromIntegral hoisted_N66149))
+        hoisted_N66208 <- (GDObject.y ((jget (actor).gdObject)))
+        jset (this).y ((Prelude.fromIntegral hoisted_N66208))
         toward <- (IdentityHashMap.new_)
         available <- (IdentityHashMap.new_)
         jpure (terrain) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: GDGameLayer.GDGameLayer) >>= \cell -> javaIteration (pure ()) $ do
@@ -166,35 +167,37 @@ route_impl this data_ actor terrain destinations !costClass = do
         open <- (ArrayList.new_)
         jpure (destinations) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: GDGameLayer.GDGameLayer) >>= \destination -> javaIteration (pure ()) $ do
             (GDGameLayer.isDestroyed ((jget destination))) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
-                hoisted_N66543 <- (GDLinkedGridNode.new_3 (jget destination) 0 0)
-                Control.Monad.void (ArrayList.add open (hoisted_N66543))
+                hoisted_N66650 <- (GDLinkedGridNode.new_3 (jget destination) (0 :: Double) 0)
+                Control.Monad.void (ArrayList.add open (hoisted_N66650))
                 Control.Monad.void (IdentityHashMap.remove available (jget destination))
         field <- jpure ((jconcatStrings [("linktools_Cost."), (costClass)]))
         fix $ \loop -> pure () >>= \() -> when ((Prelude.not (jio (ArrayList.isEmpty open))) && (Prelude.not (jio (IdentityHashMap.containsKey toward actor)))) $ javaIteration (loop) $ do
-            hoisted_N66750 <- (ArrayList.size open)
-            current <- (fmap (\value_ -> javaCast value_ :: GDLinkedGridNode.GDLinkedGridNode) (ArrayList.remove open (jint (hoisted_N66750 - 1))))
+            hoisted_N66888 <- (ArrayList.size open)
+            hoisted_N66863 <- (ArrayList.remove open (jint (hoisted_N66888 - 1)))
+            current <- jpure ((javaCast hoisted_N66863 :: GDLinkedGridNode.GDLinkedGridNode))
             linked <- jpure ((jget ((jget (current).layer)).linkedGDGameLayerList))
             Control.Exception.handle (\JavaBreak -> pure ()) $ forM_ [0 .. (jio (BasicArrayList.size linked)) - 1] $ \i -> javaIteration (pure ()) $ do
-                hoisted_N66876 <- (BasicArrayList.get linked i)
-                adjacent <- jpure ((javaCast hoisted_N66876 :: GDGameLayer.GDGameLayer))
+                hoisted_N67037 <- (BasicArrayList.get linked i)
+                adjacent <- jpure ((javaCast hoisted_N67037 :: GDGameLayer.GDGameLayer))
                 when (adjacent == actor) $ do
                     Control.Monad.void (IdentityHashMap.put toward actor (jget (current).layer))
                     throwIO JavaBreak
-                (IdentityHashMap.remove available adjacent) >>= \javaGuardValue_ -> when (javaGuardValue_ == javaNull) $ do
+                when (((javaCast (jio (IdentityHashMap.remove available adjacent)) :: Bool)) == javaNull) $ do
                     throwIO JavaContinue
                 when ((Prelude.not (Prelude.null costClass)) && (Prelude.not (jio (GDInstructionVariables.has ((jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).variables)) (jget (adjacent).gdObject) field)))) $ do
                     throwIO JavaContinue
-                weight <- jpure ((if (Prelude.null costClass) then 1 else (jio (GDInstruction.numericVariable data_ (jget (adjacent).gdObject) field))))
+                weight <- jpure ((if (Prelude.null costClass) then (1 :: Double) else (jio (GDInstruction.numericVariable data_ (jget (adjacent).gdObject) field))))
                 Control.Monad.void (IdentityHashMap.put toward adjacent (jget (current).layer))
-                hoisted_N67327 <- (GDLinkedGridNode.new_3 adjacent ((jget (current).cost) + weight) (jint ((jget (current).depth) + 1)))
-                Control.Monad.void (GDLinkedGrid.enqueue open (javaCast hoisted_N67327))
+                hoisted_N67577 <- (GDLinkedGridNode.new_3 adjacent ((jget (current).cost) + weight) (jint ((jget (current).depth) + 1)))
+                Control.Monad.void (GDLinkedGrid.enqueue open (javaCast hoisted_N67577))
         step <- newIORef =<< jpure (actor)
         fix $ \loop -> pure () >>= \() -> (IdentityHashMap.containsKey toward (jget step)) >>= \javaGuardValue_ -> when javaGuardValue_ $ javaIteration (loop) $ do
-            destination <- newIORef =<< (fmap (\value_ -> javaCast value_ :: GDGameLayer.GDGameLayer) (IdentityHashMap.get toward (jget step)))
+            hoisted_N67889 <- (IdentityHashMap.get toward (jget step))
+            destination <- newIORef =<< jpure ((javaCast hoisted_N67889 :: GDGameLayer.GDGameLayer))
             when (((jio (GDObject.x ((jget ((jget destination)).gdObject)))) /= (jio (GDObject.x ((jget ((jget step)).gdObject))))) || ((jio (GDObject.y ((jget ((jget destination)).gdObject)))) /= (jio (GDObject.y ((jget ((jget step)).gdObject)))))) $ do
-                hoisted_N67800 <- (GDObject.x ((jget ((jget destination)).gdObject)))
-                hoisted_N67824 <- (GDObject.y ((jget ((jget destination)).gdObject)))
-                Control.Monad.void (ArrayList.add ((jget (this).path)) (jarrayFromList [hoisted_N67800, hoisted_N67824] :: JavaArray Int))
+                hoisted_N68134 <- (GDObject.x ((jget ((jget destination)).gdObject)))
+                hoisted_N68164 <- (GDObject.y ((jget ((jget destination)).gdObject)))
+                Control.Monad.void (ArrayList.add ((jget (this).path)) (jarrayFromList [hoisted_N68134, hoisted_N68164] :: JavaArray Int))
             jset step ((jget destination))
         (Motion.moving this)
 
@@ -211,12 +214,13 @@ step_impl this actor !millis !acceleration !maximum !rotate !rotationSpeed !offs
     javaCatchReturn $ do
         (Motion.moving this) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
             javaReturn (())
-        dt <- jpure (((Prelude.fromIntegral millis) / 1000.0))
+        dt <- jpure ((((Prelude.fromIntegral millis)) / 1000.0))
         jset (this).speed ((jmin (maximum) ((jget (this).speed) + (acceleration * dt))))
-        target <- (fmap (\value_ -> javaCast value_ :: JavaArray (Int)) (ArrayList.get ((jget (this).path)) (jget (this).next)))
-        dx <- jpure (((Prelude.fromIntegral (jindex target (0))) - (jget (this).x)))
-        dy <- jpure (((Prelude.fromIntegral (jindex target (1))) - (jget (this).y)))
-        remaining <- (Math.hypot dx dy)
+        hoisted_N68674 <- (ArrayList.get ((jget (this).path)) (jget (this).next))
+        target <- jpure ((javaCast hoisted_N68674 :: JavaArray (Int)))
+        dx <- jpure ((((Prelude.fromIntegral (jindex target (0)))) - (jget (this).x)))
+        dy <- jpure ((((Prelude.fromIntegral (jindex target (1)))) - (jget (this).y)))
+        remaining <- jpure ((jhypot dx dy))
         travel <- jpure (((jget (this).speed) * dt))
         jset (this).atNode ((remaining <= travel))
         readIORef (this).atNode >>= \javaGuardValue_ -> if javaGuardValue_ then do
@@ -224,20 +228,21 @@ step_impl this actor !millis !acceleration !maximum !rotate !rotationSpeed !offs
             jset (this).y ((Prelude.fromIntegral (jindex target (1))))
             jset (this).next (jint ((jget (this).next) + 1))
             (Motion.moving this) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
-                jset (this).speed (0.0)
+                jset (this).speed ((0 :: Double))
         else do
             jset (this).x (((jget (this).x) + ((dx * travel) / remaining)))
             jset (this).y (((jget (this).y) + ((dy * travel) / remaining)))
         when rotate $ do
-            heading <- jpure ((((atan2 (dy) (dx)) * 180 / pi) + offset))
-            angle <- (fmap Prelude.fromIntegral (GDObject.angle_j0 ((jget (actor).gdObject))))
-            turn <- (Math.iEEEremainder (heading - angle) 360)
+            heading <- jpure ((((Prelude.atan2 (dy) (dx)) * 180 / pi) + offset))
+            hoisted_N69551 <- (GDObject.angle_j0 ((jget (actor).gdObject)))
+            angle <- jpure ((Prelude.fromIntegral hoisted_N69551))
+            turn <- jpure ((jieeeRemainder (heading - angle) (360 :: Double)))
             maxTurn <- jpure ((rotationSpeed * dt))
-            Control.Monad.void (GDObject.setAngle_j2 ((jget (actor).gdObject)) (Prelude.fromInteger (jnumericInteger (jroundd (angle + (jmax (Prelude.negate maxTurn) (jmin (maxTurn) (turn))))))) actor)
-        hoisted_N69382 <- jpure ((jget (this).x))
-        hoisted_N69420 <- jpure ((jget (this).y))
-        hoisted_N69438 <- (GDGameLayer.getZP actor)
-        Control.Monad.void (GDGameLayer.setPosition actor (Prelude.fromInteger (jnumericInteger (jroundd hoisted_N69382))) (Prelude.fromInteger (jnumericInteger (jroundd hoisted_N69420))) (hoisted_N69438))
+            Control.Monad.void (GDObject.setAngle_j2 ((jget (actor).gdObject)) (Prelude.fromIntegral (Prelude.fromIntegral (jroundd (angle + (jmax (Prelude.negate maxTurn) (jmin (maxTurn) (turn))))) :: Int16)) actor)
+        hoisted_N69944 <- jpure ((jget (this).x))
+        hoisted_N69987 <- jpure ((jget (this).y))
+        hoisted_N70008 <- (GDGameLayer.getZP actor)
+        Control.Monad.void (GDGameLayer.setPosition actor (jint (Prelude.fromIntegral (jroundd hoisted_N69944))) (jint (Prelude.fromIntegral (jroundd hoisted_N69987))) (hoisted_N70008))
         Control.Monad.void (GDGameLayer.updateGDObject actor (0 :: Int64))
     pure ()
 

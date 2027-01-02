@@ -100,8 +100,7 @@ type GDGeographicMap =
                 tile <- (box (tileList.get(index)) :?> Tile)
                 animationTileIndex <- tiledLayer.createAnimatedTile(tile.getId())
                 this.logUtil.putF((JR.nn(CREATING_ANIMATION_TILE) + JR.str(animationTileIndex)), this, this.commonStrings.PROCESS)
-                animation <- tile.getAnimation()
-                this.animationArray.[index] <- animation
+                this.animationArray.[index] <- (animation <- tile.getAnimation(); animation)
                 this.animationTileIndexArray.[index] <- animationTileIndex
                 allBinaryJ2METiledLayer.updateCells(((box (this.map.getLayer(0)) :?> TileLayer)).getMapArray(), ((box (animation.getFrame().get(0)) :?> Frame)).getTileid(), animationTileIndex)
                 index <- index + 1
@@ -123,7 +122,7 @@ type GDGeographicMap =
             while index < size do
                 animation <- (box (this.animationArray.[index]) :?> Animation)
                 frame <- (box (animation.getFrame().get(this.currentFrameArray.[index])) :?> Frame)
-                if (startTime - this.startTimeFrameArray.[index]) > int64 (int64 (frame.getDuration())) then
+                if (startTime - this.startTimeFrameArray.[index]) > (int64 (frame.getDuration())) then
                     this.startTimeFrameArray.[index] <- startTime
                     tiledLayer.setAnimatedTile(this.animationTileIndexArray.[index], frame.getTileid())
                     if (this.currentFrameArray.[index] + 1) < animation.getFrame().size() then

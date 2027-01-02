@@ -71,7 +71,7 @@ GDRecolorizer::GDRecolorizer(JavaBlank javaBlank) {
         }
 
         auto GDRecolorizer::EMPTY_owner() -> JavaVar<GDRecolorizer*>& { static JavaOnce<JavaVar<GDRecolorizer*>> value; return value.get([](JavaVar<GDRecolorizer*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDRecolorizer>().get())); }); }
-/*final*/JavaFin<GDRecolorizer*> GDRecolorizer::EMPTY = std::move(GDRecolorizer::EMPTY_owner());
+decltype(GDRecolorizer::EMPTY) GDRecolorizer::EMPTY = std::move(GDRecolorizer::EMPTY_owner());
 
 GDRecolorizer::GDRecolorizer() : GDRecolorizer(javaBlankValue) {
             (JavaTemps(), this->javaConstruct());

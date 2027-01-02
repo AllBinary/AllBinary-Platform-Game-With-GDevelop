@@ -128,7 +128,7 @@ init_8 this kind id low high step initial choices suffix = do
         jset (this).id (jforceString (id))
         jset (this).low (low)
         jset (this).high ((jmax (low) (high)))
-        jset (this).step ((if (step > 0.0) then step else 1))
+        jset (this).step ((if (step > ((0 :: Double))) then step else (1 :: Double)))
         jset (this).initial (initial)
         jset (this).choices (choices)
         jset (this).suffix (jforceString (suffix))
@@ -144,11 +144,11 @@ assign_super object_ a1 = (assign_impl (javaCast object_ :: GDSettingsDialogItem
 
 assign_impl :: GDSettingsDialogItem -> Double -> IO (())
 assign_impl this !requested = do
-        hoisted_N66535 <- jpure ((jget (this).low))
-        snapped <- jpure ((hoisted_N66535 + ((jroundd (((requested - (jget (this).low))) / (jget (this).step))) * (jget (this).step))))
-        hoisted_N66673 <- jpure ((jget (this).low))
-        hoisted_N66701 <- jpure ((jget (this).high))
-        jset (this).value ((jmax (hoisted_N66673) (jmin (hoisted_N66701) ((jroundd (snapped * 1000000.0)) / 1000000.0))))
+        hoisted_N66615 <- jpure ((jget (this).low))
+        snapped <- jpure ((hoisted_N66615 + (((Prelude.fromIntegral (jroundd (((requested - (jget (this).low))) / (jget (this).step))))) * (jget (this).step))))
+        hoisted_N66783 <- jpure ((jget (this).low))
+        hoisted_N66815 <- jpure ((jget (this).high))
+        jset (this).value ((jmax (hoisted_N66783) (jmin (hoisted_N66815) (((Prelude.fromIntegral (jroundd (snapped * 1000000.0)))) / 1000000.0))))
         pure ()
 
 
@@ -165,8 +165,8 @@ label_impl this = do
             javaReturn ((if ((jget (this).value) >= 0.5) then "On" else "Off"))
         when (((jget (this).kind) == GDSettingsDialog.cHOICE) && ((jlength (jget (this).choices)) > 0)) $ do
             javaReturn ((jstringTrim (jindex ((jget (this).choices)) ((jd2i (jget (this).value))))))
-        hoisted_N67022 <- jpure ((jget (this).value))
-        hoisted_N67036 <- jpure ((jget (this).value))
-        jpure ((jconcatStrings [(((if (hoisted_N67022 == (Prelude.fromIntegral (jd2l hoisted_N67036))) then (javaToString (jd2l (jget (this).value))) else (javaToString (jget (this).value))))), ((jget (this).suffix))]))
+        hoisted_N67200 <- jpure ((jget (this).value))
+        hoisted_N67222 <- jpure ((jget (this).value))
+        jpure ((jconcatStrings [(((if (hoisted_N67200 == ((Prelude.fromIntegral (jd2l hoisted_N67222)))) then (javaToString (jd2l (jget (this).value))) else (javaToString (jget (this).value))))), ((jget (this).suffix))]))
 
 

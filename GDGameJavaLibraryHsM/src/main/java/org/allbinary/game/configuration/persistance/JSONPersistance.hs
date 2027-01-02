@@ -36,6 +36,10 @@ import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
 import qualified NullRecordFilter -- same package or java.lang
 import qualified NullRecordComparator -- same package or java.lang
+import qualified LogUtil -- same package or java.lang
+import qualified CommonStrings -- same package or java.lang
+import qualified PersistanceStrings -- same package or java.lang
+import qualified BasicArrayList -- same package or java.lang
 import qualified ByteArrayInputStream -- java.io.ByteArrayInputStream
 import qualified ByteArrayOutputStream -- java.io.ByteArrayOutputStream
 import qualified DataInputStream -- java.io.DataInputStream
@@ -121,8 +125,8 @@ getRecordId_super object_ a1 = (getRecordId_impl (javaCast object_ :: JSONPersis
 
 getRecordId_impl :: JSONPersistance -> AbeClientInformationInterface.AbeClientInformationInterface -> IO (String)
 getRecordId_impl this client = do
-        hoisted_N66064 <- (BasicPersitance.getRecordId_super this.base client)
-        (JSONPersistance.recordName (hoisted_N66064))
+        hoisted_N66074 <- (BasicPersitance.getRecordId_super this.base client)
+        (JSONPersistance.recordName (hoisted_N66074))
 
 
 recordName :: String -> IO (String)
@@ -156,14 +160,14 @@ loadAll_j2_super object_ a1 a2 = (loadAll_j2_impl (javaCast object_ :: JSONPersi
 
 loadAll_j2_impl :: JSONPersistance -> AbeClientInformationInterface.AbeClientInformationInterface -> Int -> IO (())
 loadAll_j2_impl this abeClientInformation !size = do
-        hoisted_N66537 <- (JSONPersistance.getRecordId this abeClientInformation)
-        recordStore <- (RecordStore.openRecordStore (hoisted_N66537) True)
-        recordEnum <- (RecordStore.enumerateRecords recordStore (NullRecordFilter.nULL_RECORD_FILTER) (NullRecordComparator.nULL_RECORD_COMPARATOR) True)
-        hoisted_N66735 <- jpure ((jget (this).base.persistanceStrings))
-        hoisted_N66707 <- (StringMaker.append ((jio (StringMaker.new_))) (jget (hoisted_N66735).nUMBER_OF_RECORDS))
-        hoisted_N66751 <- (RecordEnumeration.numRecords recordEnum)
-        hoisted_N66693 <- (StringMaker.toString ((jio (StringMaker.appendint hoisted_N66707 (Prelude.fromInteger (jnumericInteger hoisted_N66751))))))
-        Control.Monad.void (putF ((jget (this).base.logUtil)) (hoisted_N66693) this (jget ((jget (this).base.persistanceStrings)).lOAD_ALL))
+        hoisted_N66590 <- (JSONPersistance.getRecordId this abeClientInformation)
+        recordStore <- (RecordStore.openRecordStore_j2 (hoisted_N66590) True)
+        recordEnum <- (RecordStore.enumerateRecords recordStore (javaCast (jget NullRecordFilter.nULL_RECORD_FILTER)) (javaCast NullRecordComparator.nULL_RECORD_COMPARATOR) True)
+        hoisted_N66820 <- jpure ((jget (JavaFieldOf.jfieldOf @"persistanceStrings" (this))))
+        hoisted_N66785 <- (StringMaker.append ((jio (StringMaker.new_))) (jget (hoisted_N66820).nUMBER_OF_RECORDS))
+        hoisted_N66841 <- (RecordEnumeration.numRecords recordEnum)
+        hoisted_N66767 <- (StringMaker.toString ((jio (StringMaker.appendint hoisted_N66785 (hoisted_N66841)))))
+        Control.Monad.void (LogUtil.putF ((jget (JavaFieldOf.jfieldOf @"logUtil" (this)))) (hoisted_N66767) this (jget ((jget (JavaFieldOf.jfieldOf @"persistanceStrings" (this)))).lOAD_ALL))
         smallIntegerSingletonFactory <- (SmallIntegerSingletonFactory.getInstance)
         stringBuffer <- (StringMaker.new_)
         byteArrayInputStream <- newIORef =<< jpure (javaNull)
@@ -173,22 +177,22 @@ loadAll_j2_impl this abeClientInformation !size = do
         fix $ \loop -> pure () >>= \() -> (RecordEnumeration.hasNextElement recordEnum) >>= \javaGuardValue_ -> when javaGuardValue_ $ javaIteration (loop) $ do
             assignedValue <- (RecordEnumeration.nextRecordId recordEnum)
             jset id (assignedValue)
-            hoisted_N67060 <- (StringMaker.length stringBuffer)
-            Control.Monad.void (StringMaker.delete stringBuffer 0 (hoisted_N67060))
-            hoisted_N67102 <- (StringMaker.toString ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append stringBuffer (JSONPersistance.jSON_)))) (jget ((jget (this).base.persistanceStrings)).lOADING_ID)))) (jget id)))))
-            Control.Monad.void (putF ((jget (this).base.logUtil)) (hoisted_N67102) this (jget ((jget (this).base.persistanceStrings)).lOAD_ALL))
-            hoisted_N67247 <- (TsUtil.getRecord ((jget (this).tsUtil)) recordStore (jget id))
-            assignedValue <- (ByteArrayInputStream.new_1 (hoisted_N67247))
+            hoisted_N67178 <- (StringMaker.length stringBuffer)
+            Control.Monad.void (StringMaker.delete stringBuffer 0 (hoisted_N67178))
+            hoisted_N67228 <- (StringMaker.toString ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append stringBuffer (JSONPersistance.jSON_)))) (jget ((jget (JavaFieldOf.jfieldOf @"persistanceStrings" (this)))).lOADING_ID)))) (jget id)))))
+            Control.Monad.void (LogUtil.putF ((jget (JavaFieldOf.jfieldOf @"logUtil" (this)))) (hoisted_N67228) this (jget ((jget (JavaFieldOf.jfieldOf @"persistanceStrings" (this)))).lOAD_ALL))
+            hoisted_N67410 <- (TsUtil.getRecord ((jget (this).tsUtil)) recordStore (jget id))
+            assignedValue <- (ByteArrayInputStream.new_1 (hoisted_N67410))
             jset byteArrayInputStream (assignedValue)
             assignedValue <- (DataInputStream.new_1 (jget byteArrayInputStream))
             jset inputStream (assignedValue)
             forM_ [0 .. size - 1] $ \index -> javaIteration (pure ()) $ do
                 assignedValue <- (DataInputStream.readUTF ((jget inputStream)))
                 jset value (assignedValue)
-                Control.Monad.void (putF ((jget (this).base.logUtil)) (jget value) this (jget ((jget (this).base.persistanceStrings)).lOAD_ALL))
-                Control.Monad.void (add ((jget (this).base.valueList)) (jget value))
-            hoisted_N67549 <- (SmallIntegerSingletonFactory.getAt smallIntegerSingletonFactory (jget id))
-            Control.Monad.void (add ((jget (this).base.idList)) (hoisted_N67549))
+                Control.Monad.void (LogUtil.putF ((jget (JavaFieldOf.jfieldOf @"logUtil" (this)))) (jget value) this (jget ((jget (JavaFieldOf.jfieldOf @"persistanceStrings" (this)))).lOAD_ALL))
+                Control.Monad.void (BasicArrayList.add ((jget (JavaFieldOf.jfieldOf @"valueList" (this)))) (jget value))
+            hoisted_N67777 <- (SmallIntegerSingletonFactory.getAt smallIntegerSingletonFactory (jget id))
+            Control.Monad.void (BasicArrayList.add ((jget (JavaFieldOf.jfieldOf @"idList" (this)))) (hoisted_N67777))
         Control.Monad.void (RecordStore.closeRecordStore recordStore)
         pure ()
 
@@ -210,24 +214,24 @@ save_super object_ a1 a2 = (save_impl (javaCast object_ :: JSONPersistance)) a1 
 
 save_impl :: JSONPersistance -> AbeClientInformationInterface.AbeClientInformationInterface -> String -> IO (())
 save_impl this abeClientInformation !stringAsJSON = do
-        hoisted_N67717 <- (StringMaker.toString ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.new_))) (JSONPersistance.jSON_)))) (jget ((jget (this).base.persistanceStrings)).sAVING)))) stringAsJSON))))
-        Control.Monad.void (putF ((jget (this).base.logUtil)) (hoisted_N67717) this (jget ((jget (this).base.commonStrings)).sAVE))
-        hoisted_N67873 <- (JSONPersistance.getRecordId this abeClientInformation)
-        recordStore <- (RecordStore.openRecordStore (hoisted_N67873) True)
+        hoisted_N67960 <- (StringMaker.toString ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.new_))) (JSONPersistance.jSON_)))) (jget ((jget (JavaFieldOf.jfieldOf @"persistanceStrings" (this)))).sAVING)))) stringAsJSON))))
+        Control.Monad.void (LogUtil.putF ((jget (JavaFieldOf.jfieldOf @"logUtil" (this)))) (hoisted_N67960) this (jget ((jget (JavaFieldOf.jfieldOf @"commonStrings" (this)))).sAVE))
+        hoisted_N68150 <- (JSONPersistance.getRecordId this abeClientInformation)
+        recordStore <- (RecordStore.openRecordStore_j2 (hoisted_N68150) True)
         byteArrayOutputStream <- (ByteArrayOutputStream.new_)
         outputStream <- (DataOutputStream.new_1 byteArrayOutputStream)
         Control.Monad.void (DataOutputStream.writeUTF outputStream (javaCast stringAsJSON :: String))
         savedGameBytes <- (ByteArrayOutputStream.toByteArray byteArrayOutputStream)
-        flip Control.Exception.finally (do
+        (\cleanup_ action_ -> Control.Exception.finally action_ cleanup_) (do
             Control.Monad.void (RecordStore.closeRecordStore recordStore)
             ) $ do
-            records <- (RecordStore.enumerateRecords recordStore (NullRecordFilter.nULL_RECORD_FILTER) (NullRecordComparator.nULL_RECORD_COMPARATOR) False)
-            flip Control.Exception.finally (do
+            records <- (RecordStore.enumerateRecords recordStore (javaCast (jget NullRecordFilter.nULL_RECORD_FILTER)) (javaCast NullRecordComparator.nULL_RECORD_COMPARATOR) False)
+            (\cleanup_ action_ -> Control.Exception.finally action_ cleanup_) (do
                 Control.Monad.void (RecordEnumeration.destroy records)
                 ) $ do
                 (RecordEnumeration.hasNextElement records) >>= \javaGuardValue_ -> if javaGuardValue_ then do
-                    hoisted_N68379 <- (RecordEnumeration.nextRecordId records)
-                    Control.Monad.void (RecordStore.setRecord recordStore (hoisted_N68379) savedGameBytes 0 (jlength savedGameBytes))
+                    hoisted_N68712 <- (RecordEnumeration.nextRecordId records)
+                    Control.Monad.void (RecordStore.setRecord recordStore (hoisted_N68712) savedGameBytes 0 (jlength savedGameBytes))
                 else do
                     Control.Monad.void (RecordStore.addRecord recordStore savedGameBytes 0 (jlength savedGameBytes))
         pure ()
@@ -242,10 +246,10 @@ getJSONAsString_super object_ = (getJSONAsString_impl (javaCast object_ :: JSONP
 getJSONAsString_impl :: JSONPersistance -> IO (String)
 getJSONAsString_impl this = do
     javaCatchReturn $ do
-        (size ((jget (this).base.valueList))) >>= \javaGuardValue_ -> when (javaGuardValue_ > 0) $ do
-            hoisted_N68568 <- (get ((jget (this).base.valueList)) 0)
-            javaReturn ((javaCast hoisted_N68568 :: String))
-        hoisted_N68617 <- (StringUtil.getInstance)
-        jpure ((jget (hoisted_N68617).eMPTY_STRING))
+        (BasicArrayList.size ((jget (JavaFieldOf.jfieldOf @"valueList" (this))))) >>= \javaGuardValue_ -> when (javaGuardValue_ > 0) $ do
+            hoisted_N68925 <- (BasicArrayList.get ((jget (JavaFieldOf.jfieldOf @"valueList" (this)))) 0)
+            javaReturn ((javaCast hoisted_N68925 :: String))
+        hoisted_N68985 <- (StringUtil.getInstance)
+        jpure ((jget (hoisted_N68985).eMPTY_STRING))
 
 

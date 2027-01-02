@@ -118,8 +118,8 @@ init_ this = do
 
 hasCurrent :: IO (Bool)
 hasCurrent = do
-        hoisted_N65929 <- (ThreadLocal.get GDSceneGlobals.aCTIVE)
-        jpure ((hoisted_N65929 /= javaNull))
+        hoisted_N65949 <- (ThreadLocal.get GDSceneGlobals.aCTIVE)
+        jpure ((((javaCast hoisted_N65949 :: GDSceneGlobals)) /= javaNull))
 
 
 deactivate :: (JavaObjectClass this_) => this_ -> IO (())
@@ -130,14 +130,15 @@ deactivate_super object_ = (deactivate_impl (javaCast object_ :: GDSceneGlobals)
 
 deactivate_impl :: GDSceneGlobals -> IO (())
 deactivate_impl this = do
-        (ThreadLocal.get GDSceneGlobals.aCTIVE) >>= \javaGuardValue_ -> when (javaGuardValue_ == this) $ do
+        when (((javaCast (jio (ThreadLocal.get GDSceneGlobals.aCTIVE)) :: GDSceneGlobals)) == this) $ do
             Control.Monad.void (ThreadLocal.remove GDSceneGlobals.aCTIVE)
         pure ()
 
 
 current :: IO (GDSceneGlobals)
 current = do
-        globals <- (fmap (\value_ -> javaCast value_ :: GDSceneGlobals) (ThreadLocal.get GDSceneGlobals.aCTIVE))
+        hoisted_N66151 <- (ThreadLocal.get GDSceneGlobals.aCTIVE)
+        globals <- jpure ((javaCast hoisted_N66151 :: GDSceneGlobals))
         when (globals == javaNull) $ do
             javaThrow ((JavaException "IllegalStateException" "No active GDevelop scene"))
         jpure (globals)

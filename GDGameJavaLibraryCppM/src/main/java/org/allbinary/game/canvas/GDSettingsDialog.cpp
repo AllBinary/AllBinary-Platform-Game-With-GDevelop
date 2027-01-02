@@ -89,7 +89,7 @@ GDSettingsDialog::GDSettingsDialog(JavaBlank javaBlank) {
         }
 
         auto GDSettingsDialog::EMPTY_owner() -> JavaVar<GDSettingsDialog*>& { static JavaOnce<JavaVar<GDSettingsDialog*>> value; return value.get([](JavaVar<GDSettingsDialog*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDSettingsDialog>(javaOrdered(false),javaOrdered( false),javaOrdered( false),javaOrdered( false),javaOrdered( ""),javaOrdered( ""),javaOrdered( ""), JavaTemps().keep((JavaArray<int32_t>(0))), JavaTemps().keep((JavaArray<std::string>(0)))).get())); }); }
-/*final*/JavaFin<GDSettingsDialog*> GDSettingsDialog::EMPTY = std::move(GDSettingsDialog::EMPTY_owner());
+decltype(GDSettingsDialog::EMPTY) GDSettingsDialog::EMPTY = std::move(GDSettingsDialog::EMPTY_owner());
 
 GDSettingsDialog::Values::Values() : Values(javaBlankValue) {
             (JavaTemps(), this->javaConstruct());

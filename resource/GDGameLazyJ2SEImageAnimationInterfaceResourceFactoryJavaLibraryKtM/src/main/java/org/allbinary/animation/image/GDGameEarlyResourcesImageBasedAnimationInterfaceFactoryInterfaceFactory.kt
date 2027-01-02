@@ -1,146 +1,76 @@
+/*
+* AllBinary Open License Version 1
+* Copyright (c) 2011 AllBinary
+* 
+* By agreeing to this license you and any business entity you represent are
+* legally bound to the AllBinary Open License Version 1 legal agreement.
+* 
+* You may obtain the AllBinary Open License Version 1 legal agreement from
+* AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+* 
+* Created By: Travis Berthelot
+* 
+*/
 
-        /*
-                * 
-                *  AllBinary Open License Version 1
-                *  Copyright (c) 2011 AllBinary
-                *  
-                *  By agreeing to this license you and any business entity you represent are
-                *  legally bound to the AllBinary Open License Version 1 legal agreement.
-                *  
-                *  You may obtain the AllBinary Open License Version 1 legal agreement from
-                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-                *  
-                *  Created By: Travis Berthelot  
-        */
-        
-        /* Generated Code Do Not Modify */
-        package org.allbinary.animation.image
+/* Generated Code Do Not Modify */
+package org.allbinary.animation.image
 
-
-
-
-        import java.lang.Object        
-        
-        
-        import kotlin.Array
-        import kotlin.reflect.KClass
-                    
-        
-import org.allbinary.game.resource.ResourceLoadingLevelFactory
-import org.allbinary.graphics.opengles.OpenGLFeatureFactory
+import org.allbinary.util.ABHashtable
 import org.allbinary.animation.resource.BaseResourceAnimationInterfaceFactoryInterfaceFactory
+import org.allbinary.game.configuration.feature.Feature
 import org.allbinary.game.configuration.feature.Features
+import org.allbinary.game.configuration.feature.GraphicsFeature
 import org.allbinary.game.configuration.feature.GraphicsFeatureFactory
 import org.allbinary.image.ImageCache
 import org.allbinary.image.ImageCacheFactory
+import org.allbinary.graphics.opengles.OpenGLFeature
+import org.allbinary.graphics.opengles.OpenGLFeatureFactory
+import org.allbinary.game.resource.ResourceLoadingLevel
+import org.allbinary.game.resource.ResourceLoadingLevelFactory
 import org.allbinary.logic.StdUtil
 
-open public class GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory : BaseResourceAnimationInterfaceFactoryInterfaceFactory {
-        
-public constructor (name: String)                        
+open class GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory : BaseResourceAnimationInterfaceFactoryInterfaceFactory {
+    companion object {
+        @JvmField val DEFAULT_EARLY_IMAGE_ANIMATIONS: String = "Early Image Animations"
 
-                            : super(name, StdUtil.getInstance()!!.createHashtable(), StdUtil.getInstance()!!.createHashtable(), StdUtil.getInstance()!!.createHashtable()){
-var name = name
+    }
 
+    constructor(name: String) : super(name, StdUtil.getInstance().createHashtable() as ABHashtable<Any?, Any?> as ABHashtable<Any, Any>, StdUtil.getInstance().createHashtable() as ABHashtable<Any?, Any?> as ABHashtable<Any, Any>, StdUtil.getInstance().createHashtable() as ABHashtable<Any?, Any?> as ABHashtable<Any, Any>) {
+    }
 
-                            //For kotlin this is before the body of the constructor.
-                    
-}
+    public override fun init(level: Int) {
+        this.initImageCache(ImageCacheFactory.getInstance(), level)
+    }
 
+    public override fun initImageCache(imageCache: ImageCache, level: Int) {
+        if (this.isInitialized()) {
+            return
+        }
+        super.init(level)
+    }
 
-                @Throws(Exception::class)
-            
-    override fun init(level: Int)
-        //nullable = true from not(false or (false and false)) = true
-{
-var level = level
-this.initImageCache(ImageCacheFactory.getInstance(), level)
-}
+    public override fun isFeature(): Boolean {
+        val features: Features = Features.getInstance()
+        if (features.isFeature(GraphicsFeatureFactory.getInstance().IMAGE_GRAPHICS) && features.isFeature(GraphicsFeatureFactory.getInstance().IMAGE_TO_ARRAY_GRAPHICS) && !features.isDefault(OpenGLFeatureFactory.getInstance().OPENGL)) {
+            return true
+        } else {
+            return false
+        }
+        throw IllegalStateException()
+    }
 
+    public override fun isLoadingLevel(level: Int): Boolean {
+        if (level == ResourceLoadingLevelFactory.getInstance().LOAD_EARLY.getLevel()) {
+            return true
+        } else {
+            return super.isLoadingLevel(level)
+        }
+        throw IllegalStateException()
+    }
 
-                @Throws(Exception::class)
-            
-    override fun initImageCache(imageCache: ImageCache, level: Int)
-        //nullable = true from not(false or (false and false)) = true
-{
-var imageCache = imageCache
-var level = level
-
-    
-                        if(this.isInitialized())
-                        
-                                    {
-                                    
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return 
-
-                                    }
-                                
-super.init(level)
-}
-
-
-    override fun isFeature()
-        //nullable = true from not(false or (false and true)) = true
-: Boolean{
-
-    var features: Features = Features.getInstance()!!
-
-
-    
-                        if(features.isFeature(GraphicsFeatureFactory.getInstance()!!.IMAGE_GRAPHICS) && features.isFeature(GraphicsFeatureFactory.getInstance()!!.IMAGE_TO_ARRAY_GRAPHICS) && !features.isDefault(OpenGLFeatureFactory.getInstance()!!.OPENGL))
-                        
-                                    {
-                                    
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return true
-
-                                    }
-                                
-                        else {
-                            
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return false
-
-                        }
-                            
-}
-
-
-    override fun isLoadingLevel(level: Int)
-        //nullable = true from not(false or (false and false)) = true
-: Boolean{
-var level = level
-
-    
-                        if(level == ResourceLoadingLevelFactory.getInstance()!!.LOAD_EARLY.getLevel())
-                        
-                                    {
-                                    
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return true
-
-                                    }
-                                
-                        else {
-                            
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return super.isLoadingLevel(level)
-
-                        }
-                            
-}
-
-
-                @Throws(Exception::class)
-            
-    open fun addRectangles()
-        //nullable = true from not(false or (false and true)) = true
-{
-}
-
+    private fun addRectangles() {
+    }
 
 }
-                
-            
+
 

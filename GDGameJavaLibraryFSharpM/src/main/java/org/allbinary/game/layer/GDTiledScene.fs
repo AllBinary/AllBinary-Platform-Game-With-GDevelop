@@ -75,16 +75,16 @@ type GDTiledScene =
             this.frame <- (Array.zeroCreate<int> (w * h))
         if (this.width <> w) || (this.height <> h) then
             raise ((new JIllegalArgumentException((JR.nn("Inconsistent map size ") + JR.nn(file)))))
-        ignore (this.maps.put(file, (new MapData(tileSize, animated, layers))))
+        ignore (this.maps.put(file, (new GDTiledScene_MapData(tileSize, animated, layers))))
         ()
     
     member this.update(image: GDWorldImage, milliseconds: int64) : unit =
         let mutable jflow = 0
-        let mutable map : MapData = (box (this.maps.get(this.file)) :?> MapData)
+        let mutable map : GDTiledScene_MapData = (box (this.maps.get(this.file)) :?> GDTiledScene_MapData)
         if (JR.same(map, null)) then
             raise ((new JIllegalArgumentException((JR.nn("Unknown Tiled map ") + JR.nn(this.file)))))
-        if (map.animated && (this.speed > float (0.0))) && (this.fps > float (0.0)) then
-            this.elapsed <- this.elapsed + (((float (float (milliseconds)) * 0.001) * this.fps) * this.speed)
+        if (map.animated && (this.speed > (0.0))) && (this.fps > (0.0)) then
+            this.elapsed <- this.elapsed + ((((float (milliseconds)) * 0.001) * this.fps) * this.speed)
             let mutable frames : int = JR.d2i(float (this.elapsed))
             this.tick <- this.tick + frames
             this.elapsed <- this.elapsed - float (frames)
@@ -145,15 +145,15 @@ type GDTiledScene =
 
 
 [<AllowNullLiteral>]
-type MapData =
+type GDTiledScene_MapData =
     [<DefaultValue(false)>] val mutable layers : int[][]
     [<DefaultValue(false)>] val mutable animated : bool
     [<DefaultValue(false)>] val mutable tileSize : int
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not MapData.jclinitDone then
-            MapData.jclinitDone <- true
-            MapData.jclinitBody()
+        if not GDTiledScene_MapData.jclinitDone then
+            GDTiledScene_MapData.jclinitDone <- true
+            GDTiledScene_MapData.jclinitBody()
     static member private jclinitBody() : unit =
         ()
     

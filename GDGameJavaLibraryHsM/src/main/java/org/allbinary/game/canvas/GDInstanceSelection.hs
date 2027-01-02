@@ -22,6 +22,7 @@ import System.IO
 import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
 import qualified JavaForEach
+import qualified Layer -- same package or java.lang
 import qualified ArrayList -- java.util.ArrayList
 import qualified IdentityHashMap -- java.util.IdentityHashMap
 import qualified Random -- java.util.Random
@@ -121,8 +122,8 @@ includes_super object_ a1 = (includes_impl (javaCast object_ :: GDInstanceSelect
 
 includes_impl :: GDInstanceSelection -> GDGameLayer.GDGameLayer -> IO (Bool)
 includes_impl this layer = do
-        hoisted_N65942 <- (IdentityHashMap.get ((jget (this).members)) layer)
-        (equals True (hoisted_N65942))
+        hoisted_N65967 <- (IdentityHashMap.get ((jget (this).members)) layer)
+        jpure ((True == (javaCast hoisted_N65967 :: Bool)))
 
 
 consider :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> IO (())
@@ -147,8 +148,9 @@ restrict_super object_ a1 = (restrict_impl (javaCast object_ :: GDInstanceSelect
 restrict_impl :: GDInstanceSelection -> ArrayList.ArrayList -> IO (())
 restrict_impl this layers = do
         forM_ [(jint ((jio (ArrayList.size layers)) - 1)), (jint ((jio (ArrayList.size layers)) - 1)) + (-1) .. 0] $ \i -> javaIteration (pure ()) $ do
-            layer <- (fmap (\value_ -> javaCast value_ :: GDGameLayer.GDGameLayer) (ArrayList.get layers i))
-            (equals False (jio (IdentityHashMap.get ((jget (this).members)) layer))) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
+            hoisted_N66250 <- (ArrayList.get layers i)
+            layer <- jpure ((javaCast hoisted_N66250 :: GDGameLayer.GDGameLayer))
+            when (False == (javaCast (jio (IdentityHashMap.get ((jget (this).members)) layer)) :: Bool)) $ do
                 Control.Monad.void (ArrayList.remove layers i)
         pure ()
 
@@ -196,22 +198,22 @@ facing_impl this subjects targets !tolerance !inverted = do
             (GDGameLayer.isDestroyed ((jget first))) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
                 throwIO JavaContinue
             subject <- jpure ((jget ((jget first)).gdObject))
-            hoisted_N67210 <- (GDObject.x subject)
-            x <- jpure (((Prelude.fromIntegral hoisted_N67210) + ((Prelude.fromIntegral (jget (subject).width)) * 0.5)))
-            hoisted_N67286 <- (GDObject.y subject)
-            y <- jpure (((Prelude.fromIntegral hoisted_N67286) + ((Prelude.fromIntegral (jget (subject).height)) * 0.5)))
+            hoisted_N67381 <- (GDObject.x subject)
+            x <- jpure ((((Prelude.fromIntegral hoisted_N67381)) + (((Prelude.fromIntegral (jget (subject).width))) * 0.5)))
+            hoisted_N67481 <- (GDObject.y subject)
+            y <- jpure ((((Prelude.fromIntegral hoisted_N67481)) + (((Prelude.fromIntegral (jget (subject).height))) * 0.5)))
             any <- newIORef =<< jpure (False :: Bool)
             jpure (targets) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: GDGameLayer.GDGameLayer) >>= \second -> javaIteration (pure ()) $ do
                 when (((jget first) == (jget second)) || (jio (GDGameLayer.isDestroyed ((jget second))))) $ do
                     throwIO JavaContinue
                 target <- jpure ((jget ((jget second)).gdObject))
-                hoisted_N67507 <- (GDObject.x target)
-                dx <- jpure ((((Prelude.fromIntegral hoisted_N67507) + ((Prelude.fromIntegral (jget (target).width)) * 0.5)) - x))
-                hoisted_N67596 <- (GDObject.y target)
-                dy <- jpure ((((Prelude.fromIntegral hoisted_N67596) + ((Prelude.fromIntegral (jget (target).height)) * 0.5)) - y))
-                angle <- jpure (((atan2 (dy) (dx)) * 180 / pi))
-                hoisted_N67782 <- (GDObject.angle_j0 subject)
-                delta <- (Math.iEEEremainder ((Prelude.fromIntegral hoisted_N67782) - angle) (360.0))
+                hoisted_N67742 <- (GDObject.x target)
+                dx <- jpure (((((Prelude.fromIntegral hoisted_N67742)) + (((Prelude.fromIntegral (jget (target).width))) * 0.5)) - x))
+                hoisted_N67857 <- (GDObject.y target)
+                dy <- jpure (((((Prelude.fromIntegral hoisted_N67857)) + (((Prelude.fromIntegral (jget (target).height))) * 0.5)) - y))
+                angle <- jpure (((Prelude.atan2 (dy) (dx)) * 180 / pi))
+                hoisted_N68073 <- (GDObject.angle_j0 subject)
+                delta <- jpure ((jieeeRemainder (((Prelude.fromIntegral hoisted_N68073)) - angle) (360.0)))
                 when ((Prelude.abs delta) <= (tolerance * 0.5)) $ do
                     jset any (True)
                     when (Prelude.not inverted) $ do

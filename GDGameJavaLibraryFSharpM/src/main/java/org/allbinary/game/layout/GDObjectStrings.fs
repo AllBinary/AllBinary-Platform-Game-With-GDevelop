@@ -26,13 +26,15 @@ type GDObjectStrings =
     static member instance with get() : GDObjectStrings = (GDObjectStrings.jclinit(); GDObjectStrings.jcell_instance) and set (jvalue: GDObjectStrings) = (GDObjectStrings.jclinit(); GDObjectStrings.jcell_instance <- jvalue)
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not GDObjectStrings.jclinitDone then
-            GDObjectStrings.jclinitDone <- true
-            GDObjectStrings.jclinitBody()
+        if not GDObjectStrings.jclinitDone then GDObjectStrings.jclinitRun()
+    static member private jclinitRun() : unit =
+        GDObjectStrings.jclinitDone <- true
+        try GDObjectStrings.jclinitBody() with jex -> JR.clinitFailed(jex)
     static member private jclinitBody() : unit =
         GDObjectStrings.jcell_instance <- (new GDObjectStrings())
         ()
     new () as this =
+        GDObjectStrings.jclinit()
         {  }
         then
             this.jfields_GDObjectStrings()
@@ -44,6 +46,7 @@ type GDObjectStrings =
         ()
     
     static member getInstance() : GDObjectStrings =
+        GDObjectStrings.jclinit()
         GDObjectStrings.instance
 
 

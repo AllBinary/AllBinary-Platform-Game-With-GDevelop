@@ -69,7 +69,19 @@ import qualified MoveAndUpdateProcessor -- same package or java.lang
 import qualified GDIndividualAnimationBehavior -- same package or java.lang
 import qualified ScalableProcessor -- same package or java.lang
 import qualified LogUtil -- same package or java.lang
+import qualified CommonStrings -- same package or java.lang
+import qualified DestroyableBaseBehavior -- same package or java.lang
+import qualified BasicDecimal -- same package or java.lang
 import qualified Image -- same package or java.lang
+import qualified CollidableBaseBehavior -- same package or java.lang
+import qualified CollidableDestroyableDamageableLayer -- same package or java.lang
+import qualified CollidableCompositeLayer -- same package or java.lang
+import qualified AllBinaryGameLayer -- same package or java.lang
+import qualified AllBinaryLayer -- same package or java.lang
+import qualified Layer -- same package or java.lang
+import qualified BasicVelocityProperties -- same package or java.lang
+import qualified LayerManager -- same package or java.lang
+import qualified GameInput -- same package or java.lang
 import qualified GL -- javax.microedition.khronos.opengles.GL
 import qualified Graphics -- javax.microedition.lcdui.Graphics
 import qualified AndroidUtil -- org.allbinary.AndroidUtil
@@ -574,7 +586,7 @@ nO_WORLD_IMAGE :: JavaArray (GDWorldImage.GDWorldImage)
 nO_WORLD_IMAGE = (jnewArray (0) javaNull)
 
 sHARED_FRAME_FACTORY :: JavaArray (AnimationInterfaceFactoryInterface.AnimationInterfaceFactoryInterface)
-sHARED_FRAME_FACTORY = (jarrayFromList [(jio (NullRotationAnimationFactory.getFactoryInstance))])
+sHARED_FRAME_FACTORY = (jarrayFromList [(javaCast (jio (NullRotationAnimationFactory.getFactoryInstance)) :: AnimationInterfaceFactoryInterface.AnimationInterfaceFactoryInterface)])
 
 nO_EMITTERS :: JavaArray (GDParticleEmitter.GDParticleEmitter)
 nO_EMITTERS = (jnewArray (0) javaNull)
@@ -804,8 +816,8 @@ initFields_ this = do
     jset this.scaleFactorFactory =<< (ScaleFactorFactory.getInstance)
     jset this.sCALE_FACTOR ((jget ((jget (this).scaleFactorFactory)).dEFAULT_SCALE_FACTOR))
     jset this.sCALE_FACTOR2 ((jint ((jget (this).sCALE_FACTOR) * 2)))
-    jset this.quarterWidth (((((jio (MultiPlayerGameLayer.getHalfWidth this)) `Data.Bits.shiftR` 1)) - 1))
-    jset this.quarterHeight (((((jio (MultiPlayerGameLayer.getHalfHeight this)) `Data.Bits.shiftR` 1)) - 1))
+    jset this.quarterWidth ((jint (((jishr (jio (MultiPlayerGameLayer.getHalfWidth this)) 1)) - 1)))
+    jset this.quarterHeight ((jint (((jishr (jio (MultiPlayerGameLayer.getHalfHeight this)) 1)) - 1)))
     jset this.indexedAnimationInterfaceArrayP (NullIndexedAnimationFactory.nULL_INDEXED_ANIMATION_ARRAY)
     jset this.linkedGDGameLayerList =<< (fmap (\value_ -> javaCast value_ :: BasicArrayList.BasicArrayList) (BasicArrayListD.new_))
     jset this.tileSurfaces (GDGameLayer.nO_TILE_SURFACES)
@@ -839,7 +851,7 @@ initFields_ this = do
     jset this.gamepadTester (GDGamepadTester.nONE)
     jset this.weaponHud (GDWeaponHud.eMPTY)
     jset this.characterSelector (GDCharacterSelector.eMPTY)
-    jset this.questPanel ((jget (GDQuestUI.panel).eMPTY))
+    jset this.questPanel (Panel.eMPTY)
     jset this.gameOverDialog (GDGameOverDialog.eMPTY)
     jset this.dialogueBox (GDDialogueBox.eMPTY)
     jset this.transition (GDFlashTransition.nONE)
@@ -850,7 +862,7 @@ initFields_ this = do
     jset this.scalableProcessor =<< (ScalableBaseProcessor.getInstance)
     jset this.moveProcessor =<< (fmap (\value_ -> javaCast value_ :: Processor.Processor) (MoveProcessor.new_2 this this))
     jset this.processor ((jget (this).moveProcessor))
-    jset this.velocityBehavior (DragVelocityBehavior.instance_)
+    jset this.velocityBehavior ((javaCast DragVelocityBehavior.instance_ :: VelocityBehaviorBase.VelocityBehaviorBase))
     jset this.textChangeListener =<< (fmap (\value_ -> javaCast value_ :: TextChangeListener.TextChangeListener) (GDTextChangeListener.new_2 this this))
     jset this.timedAnimation ((Prelude.negate 1))
     jset this.textEntryValue ("")
@@ -933,10 +945,10 @@ rectangleCoordinate owners !property = do
     javaCatchReturn $ do
         (BasicArrayList.size owners) >>= \javaGuardValue_ -> when (javaGuardValue_ == 0) $ do
             javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral (0) :: Int32) :: Int) :: Int)
-        hoisted_N69581 <- (BasicArrayList.get owners 0)
-        owner <- jpure ((javaCast hoisted_N69581 :: GDGameLayer))
-        hoisted_N69652 <- (GDRectanglePath.value ((jget (owner).rectanglePath)) property)
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((Prelude.fromInteger (jnumericInteger (jroundd (hoisted_N69652))))) :: Int32) :: Int))
+        hoisted_N69784 <- (BasicArrayList.get owners 0)
+        owner <- jpure ((javaCast hoisted_N69784 :: GDGameLayer))
+        hoisted_N69862 <- (GDRectanglePath.value ((jget (owner).rectanglePath)) property)
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (Prelude.fromIntegral (jroundd (hoisted_N69862))))) :: Int32) :: Int))
 
 
 -- throws Exception
@@ -1017,8 +1029,8 @@ setBarValue_super object_ a1 = (setBarValue_impl (javaCast object_ :: GDGameLaye
 
 setBarValue_impl :: GDGameLayer -> Double -> IO (())
 setBarValue_impl this !value = do
-        jset (this).barValueField ((jmax (0) (jmin (value) (Prelude.fromIntegral (jget (this).barMaximum)))))
-        frame <- jpure ((Prelude.fromInteger (jnumericInteger (jroundd (jget (this).barValueField)))))
+        jset (this).barValueField ((jmax (0 :: Double) (jmin (value) (Prelude.fromIntegral (jget (this).barMaximum)))))
+        frame <- jpure ((jint (Prelude.fromIntegral (jroundd (jget (this).barValueField)))))
         (GDObject.setAnimationByIndex ((jget (this).gdObject)) frame) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
             Control.Monad.void (GDGameLayer.resetAnimation this)
         pure ()
@@ -1044,7 +1056,7 @@ setScore_super object_ a1 = (setScore_impl (javaCast object_ :: GDGameLayer)) a1
 setScore_impl :: GDGameLayer -> Double -> IO (())
 setScore_impl this !value = do
         jset (this).scoreField (value)
-        Control.Monad.void (GDBitmapText.setText ((jget (this).bitmapText)) (jconcatStrings [("@"), (((if (value == (Prelude.fromIntegral (jd2l value))) then (javaToString (jd2l value)) else (javaToString value))))]))
+        Control.Monad.void (GDBitmapText.setText ((jget (this).bitmapText)) (jconcatStrings [("@"), (((if (value == ((Prelude.fromIntegral (jd2l value)))) then (javaToString (jd2l value)) else (javaToString value))))]))
         pure ()
 
 
@@ -1139,17 +1151,17 @@ reflect_impl this source !x !y !opacity = do
         original <- jpure ((jget (source).gdObject))
         jset ((jget (this).gdObject)).zOrder ((jint ((jget (original).zOrder) - 1)))
         Control.Monad.void (GDGameLayer.setPosition this x y (jget ((jget (this).gdObject)).zOrder))
-        hoisted_N73454 <- jpure ((jget (this).gdObject))
-        jset (hoisted_N73454).opacity ((Prelude.fromIntegral (jmax (0) (jmin (255) (opacity)))))
+        hoisted_N74041 <- jpure ((jget (this).gdObject))
+        jset (hoisted_N74041).opacity ((Prelude.fromIntegral (jmax (0) (jmin (255) (opacity)))))
         jset ((jget (this).gdObject)).scaleX ((jget (original).scaleX))
         readIORef (original).animation >>= \javaGuardValue_ -> when (javaGuardValue_ < (jlength (jget (this).initIndexedAnimationInterfaceArrayP))) $ do
             jset ((jget (this).gdObject)).animation ((jget (original).animation))
-            hoisted_N73687 <- jpure ((jget (this).initIndexedAnimationInterfaceArrayP))
-            hoisted_N73671 <- jpure ((jget (original).animation))
-            hoisted_N73701 <- (getFrame ((jindex ((jget (source).initIndexedAnimationInterfaceArrayP)) ((jget (original).animation)))))
-            Control.Monad.void (IndexedAnimation.setFrame ((jindex hoisted_N73687 (hoisted_N73671))) (hoisted_N73701))
-        hoisted_N73781 <- (GDObject.angle_j0 original)
-        Control.Monad.void (GDObject.setAngle_j2 ((jget (this).gdObject)) (Prelude.fromIntegral (Prelude.fromIntegral (Prelude.negate (Prelude.fromIntegral hoisted_N73781 :: Int)) :: Int16)) this)
+            hoisted_N74330 <- jpure ((jget (this).initIndexedAnimationInterfaceArrayP))
+            hoisted_N74310 <- jpure ((jget (original).animation))
+            hoisted_N74349 <- (IndexedAnimation.getFrame ((jindex ((jget (source).initIndexedAnimationInterfaceArrayP)) ((jget (original).animation)))))
+            Control.Monad.void (IndexedAnimation.setFrame ((jindex hoisted_N74330 (hoisted_N74310))) (hoisted_N74349))
+        hoisted_N74448 <- (GDObject.angle_j0 original)
+        Control.Monad.void (GDObject.setAngle_j2 ((jget (this).gdObject)) (Prelude.fromIntegral (Prelude.fromIntegral (Prelude.negate (Prelude.fromIntegral hoisted_N74448 :: Int)) :: Int16)) this)
         Control.Monad.void (GDGameLayer.updateGDObject this (0 :: Int64))
         pure ()
 
@@ -1178,7 +1190,7 @@ setUnits_super object_ a1 = (setUnits_impl (javaCast object_ :: GDGameLayer)) a1
 setUnits_impl :: GDGameLayer -> Double -> IO (())
 setUnits_impl this !value = do
         readIORef (this).unitWidth >>= \javaGuardValue_ -> when (javaGuardValue_ > 0) $ do
-            Control.Monad.void (GDObject.updateSize ((jget (this).gdObject)) (jmax (0) (jmin (Prelude.fromIntegral (jget (this).fullWidth)) (value * (Prelude.fromIntegral (jget (this).unitWidth))))) (jget ((jget (this).gdObject)).height))
+            Control.Monad.void (GDObject.updateSize ((jget (this).gdObject)) (jd2i (jmax (0 :: Double) (jmin (Prelude.fromIntegral (jget (this).fullWidth)) (value * ((Prelude.fromIntegral (jget (this).unitWidth))))))) (jget ((jget (this).gdObject)).height))
         pure ()
 
 
@@ -1205,8 +1217,8 @@ initGrid_super object_ a1 a2 a3 a4 a5 a6 a7 = (initGrid_impl (javaCast object_ :
 
 initGrid_impl :: GDGameLayer -> String -> String -> Int -> Int -> Int -> String -> String -> IO (())
 initGrid_impl this !image !atlas !columns !rows !size !cells !solid = do
-        hoisted_N75106 <- (GDWorldImage.new_1 image)
-        jset (this).worldImage ((jarrayFromList [hoisted_N75106]))
+        hoisted_N75919 <- (GDWorldImage.new_1 image)
+        jset (this).worldImage ((jarrayFromList [hoisted_N75919]))
         assignedValue <- (GDMutableGrid.new_7 this atlas columns rows size cells solid)
         jset (this).grid (assignedValue)
         pure ()
@@ -1221,8 +1233,8 @@ initTiledScene_super object_ a1 a2 a3 a4 a5 a6 = (initTiledScene_impl (javaCast 
 
 initTiledScene_impl :: GDGameLayer -> String -> String -> String -> Int -> Double -> Double -> IO (())
 initTiledScene_impl this !image !map !mode !index !fps !speed = do
-        hoisted_N75455 <- (GDWorldImage.new_1 image)
-        jset (this).worldImage ((jarrayFromList [hoisted_N75455]))
+        hoisted_N76303 <- (GDWorldImage.new_1 image)
+        jset (this).worldImage ((jarrayFromList [hoisted_N76303]))
         assignedValue <- (GDTiledScene.new_5 map mode index (fps) (speed))
         jset (this).tiledScene (assignedValue)
         pure ()
@@ -1238,10 +1250,10 @@ pathBox_impl :: GDGameLayer -> Int -> Int -> Int -> Int -> IO (())
 pathBox_impl this !x1 !y1 !x2 !y2 = do
         sx <- jpure ((jf2d (Prelude.abs (jget ((jget (this).gdObject)).scaleX))))
         sy <- jpure ((jf2d (Prelude.abs (jget ((jget (this).gdObject)).scaleY))))
-        jset (this).pathLeft (((((Prelude.fromIntegral (jmin (x1) (x2))) - (jget (this).pathOriginX))) * sx))
-        jset (this).pathTop (((((Prelude.fromIntegral (jmin (y1) (y2))) - (jget (this).pathOriginY))) * sy))
-        jset (this).pathRight (((((Prelude.fromIntegral (jmax (x1) (x2))) - (jget (this).pathOriginX))) * sx))
-        jset (this).pathBottom (((((Prelude.fromIntegral (jmax (y1) (y2))) - (jget (this).pathOriginY))) * sy))
+        jset (this).pathLeft ((((((Prelude.fromIntegral (jmin (x1) (x2)))) - (jget (this).pathOriginX))) * sx))
+        jset (this).pathTop ((((((Prelude.fromIntegral (jmin (y1) (y2)))) - (jget (this).pathOriginY))) * sy))
+        jset (this).pathRight ((((((Prelude.fromIntegral (jmax (x1) (x2)))) - (jget (this).pathOriginX))) * sx))
+        jset (this).pathBottom ((((((Prelude.fromIntegral (jmax (y1) (y2)))) - (jget (this).pathOriginY))) * sy))
         jset (this).hasPathBoxField (True)
         pure ()
 
@@ -1254,8 +1266,8 @@ hasPathBox_super object_ = (hasPathBox_impl (javaCast object_ :: GDGameLayer))
 
 hasPathBox_impl :: GDGameLayer -> IO (Bool)
 hasPathBox_impl this = do
-        hoisted_N76580 <- jpure ((jget (this).hasPathBoxField))
-        jpure ((hoisted_N76580 && ((Prelude.fromIntegral (jio (GDObject.angle_j0 ((jget (this).gdObject)))) :: Int) == 0)))
+        hoisted_N77581 <- jpure ((jget (this).hasPathBoxField))
+        jpure ((hoisted_N77581 && (((Prelude.fromIntegral (Prelude.fromIntegral (jio (GDObject.angle_j0 ((jget (this).gdObject)))) :: Int))) == 0)))
 
 
 pathContact :: (JavaObjectClass this_) => this_ -> GDGameLayer -> IO (Bool)
@@ -1266,11 +1278,11 @@ pathContact_super object_ a1 = (pathContact_impl (javaCast object_ :: GDGameLaye
 
 pathContact_impl :: GDGameLayer -> GDGameLayer -> IO (Bool)
 pathContact_impl this other = do
-        hoisted_N76670 <- (MultiPlayerGameLayer.getXP this)
-        hoisted_N76681 <- jpure ((jget (this).pathRight))
-        hoisted_N76697 <- (MultiPlayerGameLayer.getXP other)
-        hoisted_N76713 <- jpure ((jget (other).pathLeft))
-        jpure ((((((hoisted_N76670 + hoisted_N76681) >= (hoisted_N76697 + hoisted_N76713)) && (((jio (MultiPlayerGameLayer.getXP other)) + (jget (other).pathRight)) >= ((jio (MultiPlayerGameLayer.getXP this)) + (jget (this).pathLeft)))) && (((jio (MultiPlayerGameLayer.getYP this)) + (jget (this).pathBottom)) >= ((jio (MultiPlayerGameLayer.getYP other)) + (jget (other).pathTop)))) && (((jio (MultiPlayerGameLayer.getYP other)) + (jget (other).pathBottom)) >= ((jio (MultiPlayerGameLayer.getYP this)) + (jget (this).pathTop)))))
+        hoisted_N77699 <- (MultiPlayerGameLayer.getXP this)
+        hoisted_N77716 <- jpure ((jget (this).pathRight))
+        hoisted_N77741 <- (MultiPlayerGameLayer.getXP other)
+        hoisted_N77763 <- jpure ((jget (other).pathLeft))
+        jpure ((((((((Prelude.fromIntegral hoisted_N77699)) + hoisted_N77716) >= (((Prelude.fromIntegral hoisted_N77741)) + hoisted_N77763)) && ((((Prelude.fromIntegral (jio (MultiPlayerGameLayer.getXP other)))) + (jget (other).pathRight)) >= (((Prelude.fromIntegral (jio (MultiPlayerGameLayer.getXP this)))) + (jget (this).pathLeft)))) && ((((Prelude.fromIntegral (jio (MultiPlayerGameLayer.getYP this)))) + (jget (this).pathBottom)) >= (((Prelude.fromIntegral (jio (MultiPlayerGameLayer.getYP other)))) + (jget (other).pathTop)))) && ((((Prelude.fromIntegral (jio (MultiPlayerGameLayer.getYP other)))) + (jget (other).pathBottom)) >= (((Prelude.fromIntegral (jio (MultiPlayerGameLayer.getYP this)))) + (jget (this).pathTop)))))
 
 
 hasPathOrigin :: (JavaObjectClass this_) => this_ -> IO (Bool)
@@ -1281,7 +1293,7 @@ hasPathOrigin_super object_ = (hasPathOrigin_impl (javaCast object_ :: GDGameLay
 
 hasPathOrigin_impl :: GDGameLayer -> IO (Bool)
 hasPathOrigin_impl this = do
-        jpure (((jget (this).pathFrameField) && ((((jget (this).pathOriginX) /= 0.0) || ((jget (this).pathOriginY) /= 0.0)))))
+        jpure (((jget (this).pathFrameField) && ((((jget (this).pathOriginX) /= ((0 :: Double))) || ((jget (this).pathOriginY) /= ((0 :: Double)))))))
 
 
 spriteOriginX :: (JavaObjectClass this_) => this_ -> IO (Int)
@@ -1292,8 +1304,8 @@ spriteOriginX_super object_ = (spriteOriginX_impl (javaCast object_ :: GDGameLay
 
 spriteOriginX_impl :: GDGameLayer -> IO (Int)
 spriteOriginX_impl this = do
-        hoisted_N77117 <- jpure ((jget (this).pathOriginX))
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((Prelude.fromInteger (jnumericInteger (jroundd (hoisted_N77117 * (jf2d (Prelude.abs (jget ((jget (this).gdObject)).scaleX)))))))) :: Int32) :: Int))
+        hoisted_N78300 <- jpure ((jget (this).pathOriginX))
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (Prelude.fromIntegral (jroundd (hoisted_N78300 * ((jf2d (Prelude.abs (jget ((jget (this).gdObject)).scaleX))))))))) :: Int32) :: Int))
 
 
 spriteOriginY :: (JavaObjectClass this_) => this_ -> IO (Int)
@@ -1304,8 +1316,8 @@ spriteOriginY_super object_ = (spriteOriginY_impl (javaCast object_ :: GDGameLay
 
 spriteOriginY_impl :: GDGameLayer -> IO (Int)
 spriteOriginY_impl this = do
-        hoisted_N77228 <- jpure ((jget (this).pathOriginY))
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((Prelude.fromInteger (jnumericInteger (jroundd (hoisted_N77228 * (jf2d (Prelude.abs (jget ((jget (this).gdObject)).scaleY)))))))) :: Int32) :: Int))
+        hoisted_N78433 <- jpure ((jget (this).pathOriginY))
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (Prelude.fromIntegral (jroundd (hoisted_N78433 * ((jf2d (Prelude.abs (jget ((jget (this).gdObject)).scaleY))))))))) :: Int32) :: Int))
 
 
 pathContains :: (JavaObjectClass this_) => this_ -> Int -> Int -> IO (Bool)
@@ -1318,11 +1330,11 @@ pathContains_impl :: GDGameLayer -> Int -> Int -> IO (Bool)
 pathContains_impl this !x !y = do
         sx <- jpure ((jf2d (Prelude.abs (jget ((jget (this).gdObject)).scaleX))))
         sy <- jpure ((jf2d (Prelude.abs (jget ((jget (this).gdObject)).scaleY))))
-        hoisted_N77482 <- (MultiPlayerGameLayer.getXP this)
-        dx <- jpure (((Prelude.fromIntegral (x - hoisted_N77482)) + ((jget (this).pathOriginX) * sx)))
-        hoisted_N77565 <- (MultiPlayerGameLayer.getYP this)
-        dy <- jpure (((Prelude.fromIntegral (y - hoisted_N77565)) + ((jget (this).pathOriginY) * sy)))
-        jpure (((((dx >= 0.0) && (dx < ((Prelude.fromIntegral (jget ((jget (this).gdObject)).width)) * sx))) && (dy >= 0.0)) && (dy < ((Prelude.fromIntegral (jget ((jget (this).gdObject)).height)) * sy))))
+        hoisted_N78739 <- (MultiPlayerGameLayer.getXP this)
+        dx <- jpure ((((Prelude.fromIntegral (jint (x - hoisted_N78739)))) + ((jget (this).pathOriginX) * sx)))
+        hoisted_N78841 <- (MultiPlayerGameLayer.getYP this)
+        dy <- jpure ((((Prelude.fromIntegral (jint (y - hoisted_N78841)))) + ((jget (this).pathOriginY) * sy)))
+        jpure (((((dx >= ((0 :: Double))) && (dx < (((Prelude.fromIntegral (jget ((jget (this).gdObject)).width))) * sx))) && (dy >= ((0 :: Double)))) && (dy < (((Prelude.fromIntegral (jget ((jget (this).gdObject)).height))) * sy))))
 
 
 pathFrame :: (JavaObjectClass this_) => this_ -> JavaArray (GDWorldImage.GDWorldImage) -> Double -> Double -> IO (())
@@ -1349,8 +1361,8 @@ setSliderAngle_super object_ a1 = (setSliderAngle_impl (javaCast object_ :: GDGa
 
 setSliderAngle_impl :: GDGameLayer -> Int -> IO (())
 setSliderAngle_impl this !angle = do
-        hoisted_N78102 <- (GDCameraProjection.supportsSliderRotation ((jio (GDCameraProjection.getInstance))))
-        jset (this).sliderAngle ((if hoisted_N78102 then angle else 0))
+        hoisted_N79489 <- (GDCameraProjection.supportsSliderRotation ((jio (GDCameraProjection.getInstance))))
+        jset (this).sliderAngle ((if hoisted_N79489 then angle else 0))
         pure ()
 
 
@@ -1365,16 +1377,16 @@ sliderCoordinate_impl this !x !y !horizontal = do
     javaCatchReturn $ do
         readIORef (this).sliderAngle >>= \javaGuardValue_ -> when (javaGuardValue_ == 0) $ do
             javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral ((if horizontal then x else y)) :: Int32) :: Int) :: Int)
-        hoisted_N78281 <- (MultiPlayerGameLayer.getXP this)
-        hoisted_N78292 <- (MultiPlayerGameLayer.getX2 this)
-        centerX <- jpure ((((hoisted_N78281 + hoisted_N78292)) * 0.5))
-        hoisted_N78351 <- (MultiPlayerGameLayer.getYP this)
-        hoisted_N78362 <- (MultiPlayerGameLayer.getY2 this)
-        centerY <- jpure ((((hoisted_N78351 + hoisted_N78362)) * 0.5))
-        angle <- jpure (((jget (this).sliderAngle) * pi / 180))
-        dx <- jpure (((Prelude.fromIntegral x) - centerX))
-        dy <- jpure (((Prelude.fromIntegral y) - centerY))
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((Prelude.fromInteger (jnumericInteger (jroundd (if horizontal then ((centerX + (dx * (Prelude.cos angle))) + (dy * (Prelude.sin angle))) else ((centerY - (dx * (Prelude.sin angle))) + (dy * (Prelude.cos angle)))))))) :: Int32) :: Int))
+        hoisted_N79690 <- (MultiPlayerGameLayer.getXP this)
+        hoisted_N79704 <- (MultiPlayerGameLayer.getX2 this)
+        centerX <- jpure ((((Prelude.fromIntegral ((jint (hoisted_N79690 + hoisted_N79704))))) * 0.5))
+        hoisted_N79777 <- (MultiPlayerGameLayer.getYP this)
+        hoisted_N79791 <- (MultiPlayerGameLayer.getY2 this)
+        centerY <- jpure ((((Prelude.fromIntegral ((jint (hoisted_N79777 + hoisted_N79791))))) * 0.5))
+        angle <- jpure (((Prelude.fromIntegral (jget (this).sliderAngle)) * pi / 180))
+        dx <- jpure ((((Prelude.fromIntegral x)) - centerX))
+        dy <- jpure ((((Prelude.fromIntegral y)) - centerY))
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (Prelude.fromIntegral (jroundd (if horizontal then ((centerX + (dx * (Prelude.cos angle))) + (dy * (Prelude.sin angle))) else ((centerY - (dx * (Prelude.sin angle))) + (dy * (Prelude.cos angle)))))))) :: Int32) :: Int))
 
 
 -- throws Exception
@@ -1473,8 +1485,8 @@ hitTop_super object_ = (hitTop_impl (javaCast object_ :: GDGameLayer))
 
 hitTop_impl :: GDGameLayer -> IO (Int)
 hitTop_impl this = do
-        hoisted_N82514 <- (MultiPlayerGameLayer.getYP this)
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((hoisted_N82514 - ((if (jget (this).centeredTextBox) then (jidiv (jget ((jget (this).gdObject)).height) 2) else 0)))) :: Int32) :: Int))
+        hoisted_N84277 <- (MultiPlayerGameLayer.getYP this)
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N84277 - ((if (jget (this).centeredTextBox) then (jidiv (jget ((jget (this).gdObject)).height) 2) else 0))))) :: Int32) :: Int))
 
 
 hitBottom :: (JavaObjectClass this_) => this_ -> IO (Int)
@@ -1485,8 +1497,8 @@ hitBottom_super object_ = (hitBottom_impl (javaCast object_ :: GDGameLayer))
 
 hitBottom_impl :: GDGameLayer -> IO (Int)
 hitBottom_impl this = do
-        hoisted_N82611 <- (MultiPlayerGameLayer.getY2 this)
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((hoisted_N82611 - ((if (jget (this).centeredTextBox) then (jidiv (jget ((jget (this).gdObject)).height) 2) else 0)))) :: Int32) :: Int))
+        hoisted_N84394 <- (MultiPlayerGameLayer.getY2 this)
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N84394 - ((if (jget (this).centeredTextBox) then (jidiv (jget ((jget (this).gdObject)).height) 2) else 0))))) :: Int32) :: Int))
 
 
 -- throws Exception
@@ -1509,7 +1521,7 @@ new_16 primitiveDrawing gameLayerList gameLayerDestroyedList behaviorList veloci
 
 init_16 :: GDGameLayer -> Animation.Animation -> BasicArrayList.BasicArrayList -> BasicArrayList.BasicArrayList -> BasicArrayList.BasicArrayList -> VelocityProperties.VelocityProperties -> RemoteInfo.RemoteInfo -> JavaArray (Group.Group) -> String -> JavaArray (AnimationInterfaceFactoryInterface.AnimationInterfaceFactoryInterface) -> JavaArray (BasicAnimationInterfaceFactoryInterface.BasicAnimationInterfaceFactoryInterface) -> Rectangle.Rectangle -> JavaArray (JavaArray (Rectangle.Rectangle)) -> ViewPosition.ViewPosition -> GDObject.GDObject -> GDAnimationBehaviorBase.GDAnimationBehaviorBase -> Bool -> IO ()
 init_16 this primitiveDrawing gameLayerList gameLayerDestroyedList behaviorList velocityInterface remoteInfo groupInterface gdName animationInterfaceFactoryInterfaceArray proceduralAnimationInterfaceFactoryInterfaceArray layerInfo rectangleArrayOfArrays viewPosition gdObject animationBehavior rotationAdjustment = do
-        MultiPlayerGameLayer.init_5 this.base (remoteInfo) (groupInterface) (gdName) (layerInfo) (viewPosition)
+        MultiPlayerGameLayer.init_5 this.base (remoteInfo) (groupInterface) (gdName) (layerInfo) (javaCast viewPosition)
         initFields_ this
         pure () -- super(...) is in the record above
         jset (this).primitiveDrawing (primitiveDrawing)
@@ -1526,14 +1538,14 @@ init_16 this primitiveDrawing gameLayerList gameLayerDestroyedList behaviorList 
         factories <- jpure ((if ((jlength (jget (this).worldImage)) == 0) then animationInterfaceFactoryInterfaceArray else GDGameLayer.sHARED_FRAME_FACTORY))
         size <- jpure ((jlength factories))
         spriteProjection <- (GDCameraProjection.getInstance)
-        hoisted_N83736 <- (AndroidUtil.isAndroid)
-        rasterLimit <- jpure ((if hoisted_N83736 then GDGameLayer.mAX_ANDROID_SPRITE_EDGE else (2147483647 :: Int)))
+        hoisted_N85701 <- (AndroidUtil.isAndroid)
+        rasterLimit <- jpure ((if hoisted_N85701 then GDGameLayer.mAX_ANDROID_SPRITE_EDGE else (2147483647 :: Int)))
         targetWidth <- (GDObject.width_Method ((jget (this).gdObject)) (NullGraphics.nULL_GRAPHICS))
         targetHeight <- (GDObject.height_Method ((jget (this).gdObject)) (NullGraphics.nULL_GRAPHICS))
         longestSide <- jpure ((jmax (targetWidth) (targetHeight)))
         if (((longestSide > rasterLimit) && (targetWidth > 0)) && (targetHeight > 0)) then do
-            jset (this).spriteRasterWidth ((jmax (1) (jint (Prelude.fromIntegral ((jldiv ((Prelude.fromIntegral targetWidth) * (Prelude.fromIntegral rasterLimit)) (Prelude.fromIntegral longestSide)))))))
-            jset (this).spriteRasterHeight ((jmax (1) (jint (Prelude.fromIntegral ((jldiv ((Prelude.fromIntegral targetHeight) * (Prelude.fromIntegral rasterLimit)) (Prelude.fromIntegral longestSide)))))))
+            jset (this).spriteRasterWidth ((jmax (1) (jint (Prelude.fromIntegral ((jldiv ((Prelude.fromIntegral targetWidth) * ((Prelude.fromIntegral rasterLimit))) ((Prelude.fromIntegral longestSide))))))))
+            jset (this).spriteRasterHeight ((jmax (1) (jint (Prelude.fromIntegral ((jldiv ((Prelude.fromIntegral targetHeight) * ((Prelude.fromIntegral rasterLimit))) ((Prelude.fromIntegral longestSide))))))))
         else do
             jset (this).spriteRasterWidth (0)
             jset (this).spriteRasterHeight (0)
@@ -1568,9 +1580,9 @@ init_16 this primitiveDrawing gameLayerList gameLayerDestroyedList behaviorList 
             assignedValue <- (GDTwodBehavior.new_1 animationBehavior)
             jset dimensionalBehavior (assignedValue)
         jset (this).dimensionalBehavior ((jget dimensionalBehavior))
-        hoisted_N85648 <- (DamageableBaseBehavior.getInstance)
-        hoisted_N85664 <- (GDDestroyableSimpleBehavior.new_1 (javaCast this))
-        assignedValue <- (CombatBaseBehavior.new_2 (hoisted_N85648) (hoisted_N85664))
+        hoisted_N87978 <- (DamageableBaseBehavior.getInstance)
+        hoisted_N87996 <- (GDDestroyableSimpleBehavior.new_1 (javaCast this))
+        assignedValue <- (CombatBaseBehavior.new_2 (hoisted_N87978) (javaCast hoisted_N87996))
         jset (this).combatBaseBehaviorP (assignedValue)
         Control.Monad.void (GDTwodBehavior.reset ((jget (this).dimensionalBehavior)) this gdObject)
         jset (this).rectangleArrayOfArrays (rectangleArrayOfArrays)
@@ -1612,9 +1624,9 @@ setGDObject_impl this gdObject = do
         size <- jpure ((jlength (jget (this).initIndexedAnimationInterfaceArrayP)))
         forM_ [0 .. size - 1] $ \index -> javaIteration (pure ()) $ do
             Control.Monad.void (GDGameLayer.resetFrameTime this (jindex ((jget (this).initIndexedAnimationInterfaceArrayP)) (index)))
-            hoisted_N86722 <- jpure ((jget (this).initIndexedAnimationInterfaceArrayP))
-            hoisted_N86736 <- (FrameUtil.getFrameForAngle ((jget (this).frameUtil)) (Prelude.fromIntegral (Prelude.fromIntegral (0 :: Int) :: Int16)) 1)
-            Control.Monad.void (IndexedAnimation.setFrame ((jindex hoisted_N86722 (index))) (hoisted_N86736))
+            hoisted_N89188 <- jpure ((jget (this).initIndexedAnimationInterfaceArrayP))
+            hoisted_N89207 <- (FrameUtil.getFrameForAngle ((jget (this).frameUtil)) (Prelude.fromIntegral (Prelude.fromIntegral (0 :: Int) :: Int16)) 1)
+            Control.Monad.void (IndexedAnimation.setFrame ((jindex hoisted_N89188 (index))) (hoisted_N89207))
         jset (gdObject).angleP ((jget ((jget (this).gdObject)).angleP))
         Control.Monad.void (GDAnimationBehaviorBase.setAnimationArray ((jio (GDTwodBehavior.getAnimationBehavior ((jget (this).dimensionalBehavior))))) (jget (this).initIndexedAnimationInterfaceArrayP))
         Control.Monad.void (GDGameLayer.setIndexedAnimationInterfaceArray this (jget (this).initIndexedAnimationInterfaceArrayP))
@@ -1736,7 +1748,7 @@ damage_super object_ a1 a2 = (damage_impl (javaCast object_ :: GDGameLayer)) a1 
 
 damage_impl :: GDGameLayer -> Int -> Int -> IO (())
 damage_impl this !damage !damageType = do
-        Control.Monad.void (CombatBaseBehavior.damage ((jio (CombatBaseBehavior.getDamageableBaseBehavior ((jget (this).combatBaseBehaviorP))))) damage damageType)
+        Control.Monad.void (DamageableBaseBehavior.damage ((jio (CombatBaseBehavior.getDamageableBaseBehavior ((jget (this).combatBaseBehaviorP))))) damage damageType)
         pure ()
 
 
@@ -1749,7 +1761,7 @@ getDamage_super object_ a1 = (getDamage_impl (javaCast object_ :: GDGameLayer)) 
 
 getDamage_impl :: GDGameLayer -> Int -> IO (Int)
 getDamage_impl this !damageType = do
-        (CombatBaseBehavior.getDamage ((jio (CombatBaseBehavior.getDamageableBaseBehavior ((jget (this).combatBaseBehaviorP))))) damageType)
+        (DamageableBaseBehavior.getDamage ((jio (CombatBaseBehavior.getDamageableBaseBehavior ((jget (this).combatBaseBehaviorP))))) damageType)
 
 
 -- throws Exception
@@ -1761,7 +1773,7 @@ isDestroyed_super object_ = (isDestroyed_impl (javaCast object_ :: GDGameLayer))
 
 isDestroyed_impl :: GDGameLayer -> IO (Bool)
 isDestroyed_impl this = do
-        (CombatBaseBehavior.isDestroyed ((jio (CombatBaseBehavior.getDestroyableBaseBehavior ((jget (this).combatBaseBehaviorP))))))
+        (DestroyableBaseBehavior.isDestroyed ((jio (CombatBaseBehavior.getDestroyableBaseBehavior ((jget (this).combatBaseBehaviorP))))))
 
 
 -- throws Exception
@@ -1775,7 +1787,7 @@ setDestroyed_impl :: GDGameLayer -> Bool -> IO (())
 setDestroyed_impl this !destroyed = do
         Control.Monad.void (BasicArrayList.remove ((jget (this).gameLayerList)) this)
         Control.Monad.void (BasicArrayList.add ((jget (this).gameLayerDestroyedList)) this)
-        Control.Monad.void (CombatBaseBehavior.setDestroyed ((jio (CombatBaseBehavior.getDestroyableBaseBehavior ((jget (this).combatBaseBehaviorP))))) destroyed)
+        Control.Monad.void (DestroyableBaseBehavior.setDestroyed ((jio (CombatBaseBehavior.getDestroyableBaseBehavior ((jget (this).combatBaseBehaviorP))))) destroyed)
         pure ()
 
 
@@ -1787,14 +1799,14 @@ move_super object_ = (move_impl (javaCast object_ :: GDGameLayer))
 
 move_impl :: GDGameLayer -> IO (())
 move_impl this = do
-        velocityX <- (VelocityProperties.getUnscaled ((jio (VelocityProperties.getVelocityXBasicDecimalP ((jget (this).velocityInterface))))))
-        velocityY <- (VelocityProperties.getUnscaled ((jio (VelocityProperties.getVelocityYBasicDecimalP ((jget (this).velocityInterface))))))
+        velocityX <- (BasicDecimal.getUnscaled ((jio (VelocityProperties.getVelocityXBasicDecimalP ((jget (this).velocityInterface))))))
+        velocityY <- (BasicDecimal.getUnscaled ((jio (VelocityProperties.getVelocityYBasicDecimalP ((jget (this).velocityInterface))))))
         jset (this).realX (((jget (this).realX) + velocityX))
         jset (this).realY (((jget (this).realY) + velocityY))
         scaleFactorValue <- jpure ((jget ((jget (this).scaleFactorFactory)).dEFAULT_SCALE_VALUE))
-        x <- jpure ((jint (Prelude.fromIntegral ((jldiv (jget (this).realX) (Prelude.fromIntegral scaleFactorValue))))))
-        y <- jpure ((jint (Prelude.fromIntegral ((jldiv (jget (this).realY) (Prelude.fromIntegral scaleFactorValue))))))
-        Control.Monad.void (MultiPlayerGameLayer.setPosition_super this.base x y (jget (this).base.z))
+        x <- jpure ((jint (Prelude.fromIntegral ((jldiv (jget (this).realX) ((Prelude.fromIntegral scaleFactorValue)))))))
+        y <- jpure ((jint (Prelude.fromIntegral ((jldiv (jget (this).realY) ((Prelude.fromIntegral scaleFactorValue)))))))
+        Control.Monad.void (MultiPlayerGameLayer.setPosition_super this.base x y (jget (JavaFieldOf.jfieldOf @"z" (this))))
         pure ()
 
 
@@ -1806,8 +1818,8 @@ isMovingX_super object_ = (isMovingX_impl (javaCast object_ :: GDGameLayer))
 
 isMovingX_impl :: GDGameLayer -> IO (Int)
 isMovingX_impl this = do
-        hoisted_N89092 <- (VelocityProperties.getScaled ((jio (VelocityProperties.getVelocityXBasicDecimalP ((jget (this).velocityInterface))))))
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((Prelude.fromInteger (jnumericInteger ((jquot hoisted_N89092 (jget (this).sCALE_FACTOR)))))) :: Int32) :: Int))
+        hoisted_N91912 <- (BasicDecimal.getScaled ((jio (VelocityProperties.getVelocityXBasicDecimalP ((jget (this).velocityInterface))))))
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral (((jidiv hoisted_N91912 (jget (this).sCALE_FACTOR)))) :: Int32) :: Int))
 
 
 isMovingY :: (JavaObjectClass this_) => this_ -> IO (Int)
@@ -1818,8 +1830,8 @@ isMovingY_super object_ = (isMovingY_impl (javaCast object_ :: GDGameLayer))
 
 isMovingY_impl :: GDGameLayer -> IO (Int)
 isMovingY_impl this = do
-        hoisted_N89177 <- (VelocityProperties.getScaled ((jio (VelocityProperties.getVelocityYBasicDecimalP ((jget (this).velocityInterface))))))
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((Prelude.fromInteger (jnumericInteger ((jquot hoisted_N89177 (jget (this).sCALE_FACTOR)))))) :: Int32) :: Int))
+        hoisted_N92012 <- (BasicDecimal.getScaled ((jio (VelocityProperties.getVelocityYBasicDecimalP ((jget (this).velocityInterface))))))
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral (((jidiv hoisted_N92012 (jget (this).sCALE_FACTOR)))) :: Int32) :: Int))
 
 
 setPosition :: (JavaObjectClass this_) => this_ -> Int -> Int -> Int -> IO (())
@@ -1831,8 +1843,8 @@ setPosition_super object_ a1 a2 a3 = (setPosition_impl (javaCast object_ :: GDGa
 setPosition_impl :: GDGameLayer -> Int -> Int -> Int -> IO (())
 setPosition_impl this !x !y !z = do
         Control.Monad.void (MultiPlayerGameLayer.setPosition_super this.base x y z)
-        hoisted_N89316 <- (ScaleFactorFactory.getInstance)
-        scaleFactorValue <- jpure ((jget (hoisted_N89316).dEFAULT_SCALE_VALUE))
+        hoisted_N92170 <- (ScaleFactorFactory.getInstance)
+        scaleFactorValue <- jpure ((jget (hoisted_N92170).dEFAULT_SCALE_VALUE))
         jset (this).realX ((Prelude.fromIntegral (jint (x * scaleFactorValue))))
         jset (this).realY ((Prelude.fromIntegral (jint (y * scaleFactorValue))))
         pure ()
@@ -1855,7 +1867,7 @@ addForceUsingPolarCoordinates_overload1_super object_ a1 a2 a3 = (addForceUsingP
 
 addForceUsingPolarCoordinates_overload1_impl :: GDGameLayer -> Double -> Double -> Double -> IO (())
 addForceUsingPolarCoordinates_overload1_impl this !angle !length !clearing = do
-        Control.Monad.void (GDGameLayer.addForceUsingPolarCoordinates this (jd2f angle) (jd2f length) (jd2f clearing))
+        Control.Monad.void (GDGameLayer.addForceUsingPolarCoordinates_overload2 this (jd2f angle) (jd2f length) (jd2f clearing))
         pure ()
 
 
@@ -1868,13 +1880,13 @@ addForceUsingPolarCoordinates_overload2_super object_ a1 a2 a3 = (addForceUsingP
 addForceUsingPolarCoordinates_overload2_impl :: GDGameLayer -> Float -> Float -> Float -> IO (())
 addForceUsingPolarCoordinates_overload2_impl this !angle !length !clearing = do
         adjustedAngle <- newIORef =<< jpure ((Prelude.fromIntegral (jd2i angle) :: Int16) :: Int16)
-        fix $ \loop -> pure () >>= \() -> readIORef adjustedAngle >>= \javaGuardValue_ -> when ((Prelude.fromIntegral javaGuardValue_ :: Int) > 359) $ javaIteration (loop) $ do
+        fix $ \loop -> pure () >>= \() -> when (((Prelude.fromIntegral (Prelude.fromIntegral (jget adjustedAngle) :: Int))) > 359) $ javaIteration (loop) $ do
             jset adjustedAngle ((Prelude.fromIntegral (jint ((Prelude.fromIntegral (jget adjustedAngle) :: Int) - 360))))
-        fix $ \loop -> pure () >>= \() -> readIORef adjustedAngle >>= \javaGuardValue_ -> when ((Prelude.fromIntegral javaGuardValue_ :: Int) < 0) $ javaIteration (loop) $ do
+        fix $ \loop -> pure () >>= \() -> when (((Prelude.fromIntegral (Prelude.fromIntegral (jget adjustedAngle) :: Int))) < 0) $ javaIteration (loop) $ do
             jset adjustedAngle ((Prelude.fromIntegral (jint ((Prelude.fromIntegral (jget adjustedAngle) :: Int) + 360))))
         jset ((jget (this).gdObject)).forceAngle ((Prelude.fromIntegral (Prelude.fromIntegral (jget adjustedAngle) :: Int)))
-        Control.Monad.void (VelocityProperties.setVelocityi ((jget (this).velocityInterface)) ((jd2l length) * (Prelude.fromIntegral (jget (this).sCALE_FACTOR2))) (Prelude.fromIntegral (Prelude.fromIntegral (jget adjustedAngle) :: Int)) 0)
-        when (clearing == 1.0) $ do
+        Control.Monad.void (VelocityProperties.setVelocityi ((jget (this).velocityInterface)) ((jd2l length) * ((Prelude.fromIntegral (jget (this).sCALE_FACTOR2)))) (Prelude.fromIntegral (Prelude.fromIntegral (jget adjustedAngle) :: Int)) 0)
+        when (clearing == ((1 :: Float))) $ do
             readIORef (this).processor >>= \javaGuardValue_ -> when (javaGuardValue_ == (jget (this).moveProcessor)) $ do
                 assignedValue <- (fmap (\value_ -> javaCast value_ :: Processor.Processor) (MoveAndUpdateProcessor.new_2 this this))
                 jset (this).processor (assignedValue)
@@ -1889,9 +1901,9 @@ linearVelocityAngle_super object_ = (linearVelocityAngle_impl (javaCast object_ 
 
 linearVelocityAngle_impl :: GDGameLayer -> IO (Int)
 linearVelocityAngle_impl this = do
-        vx <- (VelocityProperties.getUnscaled ((jio (VelocityProperties.getVelocityXBasicDecimalP ((jio (GDGameLayer.getVelocityProperties this)))))))
-        vy <- (VelocityProperties.getUnscaled ((jio (VelocityProperties.getVelocityYBasicDecimalP ((jio (GDGameLayer.getVelocityProperties this)))))))
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((Prelude.fromInteger (jnumericInteger (jroundd ((atan2 (vy) (vx)) * 180 / pi))))) :: Int32) :: Int))
+        vx <- (BasicDecimal.getUnscaled ((jio (VelocityProperties.getVelocityXBasicDecimalP ((jio (GDGameLayer.getVelocityProperties this)))))))
+        vy <- (BasicDecimal.getUnscaled ((jio (VelocityProperties.getVelocityYBasicDecimalP ((jio (GDGameLayer.getVelocityProperties this)))))))
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (Prelude.fromIntegral (jroundd ((Prelude.atan2 ((Prelude.fromIntegral vy)) ((Prelude.fromIntegral vx))) * 180 / pi))))) :: Int32) :: Int))
 
 
 stopForce :: (JavaObjectClass this_) => this_ -> IO (())
@@ -1902,7 +1914,7 @@ stopForce_super object_ = (stopForce_impl (javaCast object_ :: GDGameLayer))
 
 stopForce_impl :: GDGameLayer -> IO (())
 stopForce_impl this = do
-        Control.Monad.void (VelocityProperties.setVelocityi ((jget (this).velocityInterface)) 0 0 0)
+        Control.Monad.void (VelocityProperties.setVelocityi ((jget (this).velocityInterface)) (0 :: Int64) 0 0)
         pure ()
 
 
@@ -1922,7 +1934,7 @@ addForce_overload1_super object_ a1 a2 = (addForce_overload1_impl (javaCast obje
 
 addForce_overload1_impl :: GDGameLayer -> Double -> Double -> IO (())
 addForce_overload1_impl this !x !y = do
-        Control.Monad.void (GDGameLayer.addForce this (Prelude.fromInteger (jnumericInteger (jroundd x))) (Prelude.fromInteger (jnumericInteger (jroundd y))))
+        Control.Monad.void (GDGameLayer.addForce_overload2 this (jint (Prelude.fromIntegral (jroundd x))) (jint (Prelude.fromIntegral (jroundd y))))
         pure ()
 
 
@@ -1934,8 +1946,8 @@ addForce_overload2_super object_ a1 a2 = (addForce_overload2_impl (javaCast obje
 
 addForce_overload2_impl :: GDGameLayer -> Int -> Int -> IO (())
 addForce_overload2_impl this !x !y = do
-        Control.Monad.void (VelocityProperties.setint ((jio (VelocityProperties.getVelocityXBasicDecimalP ((jget (this).velocityInterface))))) (jint (x * (jget (this).sCALE_FACTOR2))))
-        Control.Monad.void (VelocityProperties.setint ((jio (VelocityProperties.getVelocityYBasicDecimalP ((jget (this).velocityInterface))))) (jint (y * (jget (this).sCALE_FACTOR2))))
+        Control.Monad.void (BasicDecimal.setint ((jio (VelocityProperties.getVelocityXBasicDecimalP ((jget (this).velocityInterface))))) (jint (x * (jget (this).sCALE_FACTOR2))))
+        Control.Monad.void (BasicDecimal.setint ((jio (VelocityProperties.getVelocityYBasicDecimalP ((jget (this).velocityInterface))))) (jint (y * (jget (this).sCALE_FACTOR2))))
         pure ()
 
 
@@ -2020,7 +2032,7 @@ process_super object_ a1 = (process_impl (javaCast object_ :: GDGameLayer)) a1
 
 process_impl :: GDGameLayer -> Int64 -> IO (())
 process_impl this !timeDelta = do
-        Control.Monad.void (Processor.processt ((jget (this).processor)) timeDelta)
+        Control.Monad.void (Processor.processt ((jget (this).processor)) (timeDelta))
         pure ()
 
 
@@ -2032,8 +2044,8 @@ updateGDObject_super object_ a1 = (updateGDObject_impl (javaCast object_ :: GDGa
 
 updateGDObject_impl :: GDGameLayer -> Int64 -> IO (())
 updateGDObject_impl this !timeDelta = do
-        Control.Monad.void (GDObject.setX ((jget (this).gdObject)) (jget (this).base.x))
-        Control.Monad.void (GDObject.setY ((jget (this).gdObject)) (jget (this).base.y))
+        Control.Monad.void (GDObject.setX ((jget (this).gdObject)) (jget (JavaFieldOf.jfieldOf @"x" (this))))
+        Control.Monad.void (GDObject.setY ((jget (this).gdObject)) (jget (JavaFieldOf.jfieldOf @"y" (this))))
         Control.Monad.void (GDGameLayer.updateRotation this (timeDelta))
         opacity <- newIORef =<< jpure ((jd2i (jget ((jget (this).gdObject)).opacity)) :: Int)
         readIORef opacity >>= \javaGuardValue_ -> when (javaGuardValue_ < 0) $ do
@@ -2069,9 +2081,9 @@ resetFrameTime_super object_ a1 = (resetFrameTime_impl (javaCast object_ :: GDGa
 resetFrameTime_impl :: GDGameLayer -> IndexedAnimation.IndexedAnimation -> IO (())
 resetFrameTime_impl this animation = do
         when (javaInstanceOf (jio (IndexedAnimation.getAnimationBehavior animation)) "IndexedAnimationBehavior") $ do
-            hoisted_N92796 <- (IndexedAnimation.getAnimationBehavior animation)
-            behavior <- jpure ((javaCast hoisted_N92796 :: IndexedAnimationBehavior.IndexedAnimationBehavior))
-            jset (behavior).elapsedTime (0)
+            hoisted_N96223 <- (IndexedAnimation.getAnimationBehavior animation)
+            behavior <- jpure ((javaCast hoisted_N96223 :: IndexedAnimationBehavior.IndexedAnimationBehavior))
+            jset (behavior).elapsedTime ((0 :: Int64))
         pure ()
 
 
@@ -2112,10 +2124,10 @@ advanceSingleFrame_impl :: GDGameLayer -> Int64 -> Int -> IO (())
 advanceSingleFrame_impl this !delta !duration = do
         readIORef (this).timedAnimation >>= \javaGuardValue_ -> when (javaGuardValue_ /= (jget ((jget (this).gdObject)).animation)) $ do
             jset (this).timedAnimation ((jget ((jget (this).gdObject)).animation))
-            jset (this).singleFrameElapsed (0)
+            jset (this).singleFrameElapsed ((0 :: Int64))
         jset (this).singleFrameDuration (duration)
-        when (((Prelude.not (jget (this).animationPaused)) && (duration >= 0)) && ((jget (this).singleFrameElapsed) < (Prelude.fromIntegral duration))) $ do
-            jset (this).singleFrameElapsed (((jget (this).singleFrameElapsed) + (jroundd ((Prelude.fromIntegral delta) * (Prelude.abs (jf2d (jget ((jget (this).gdObject)).timeScale)))))))
+        when (((Prelude.not (jget (this).animationPaused)) && (duration >= 0)) && ((jget (this).singleFrameElapsed) < ((Prelude.fromIntegral duration)))) $ do
+            jset (this).singleFrameElapsed (((jget (this).singleFrameElapsed) + (jroundd (((Prelude.fromIntegral delta)) * (Prelude.abs (jf2d (jget ((jget (this).gdObject)).timeScale)))))))
         pure ()
 
 
@@ -2131,7 +2143,7 @@ singleFrameEnded_impl this = do
     javaCatchReturn $ do
         readIORef (this).timedAnimation >>= \javaGuardValue_ -> when (javaGuardValue_ /= (jget ((jget (this).gdObject)).animation)) $ do
             javaReturn (False :: Bool)
-        jpure ((((jget (this).singleFrameDuration) >= 0) && ((jget (this).singleFrameElapsed) >= (Prelude.fromIntegral (jget (this).singleFrameDuration)))))
+        jpure ((((jget (this).singleFrameDuration) >= 0) && ((jget (this).singleFrameElapsed) >= ((Prelude.fromIntegral (jget (this).singleFrameDuration))))))
 
 
 resetAnimation :: (JavaObjectClass this_) => this_ -> IO (())
@@ -2158,15 +2170,15 @@ animate_super object_ a1 = (animate_impl (javaCast object_ :: GDGameLayer)) a1
 
 animate_impl :: GDGameLayer -> Int64 -> IO (())
 animate_impl this !timeDelta = do
-        Control.Monad.void (VelocityBehaviorBase.reduce ((jget (this).velocityBehavior)) (jget (this).velocityInterface) 30 100)
+        Control.Monad.void (VelocityBehaviorBase.reduce ((jget (this).velocityBehavior)) (javaCast (jget (this).velocityInterface)) 30 100)
         readIORef ((jget (this).gdObject)).video >>= \javaGuardValue_ -> if (javaGuardValue_ /= GDVideoTimeline.eMPTY) then do
             clip <- jpure ((jget ((jget (this).gdObject)).video))
             Control.Monad.void (GDVideoTimeline.advance clip (timeDelta))
-            hoisted_N94449 <- jpure ((jget (this).gdObject))
+            hoisted_N98188 <- jpure ((jget (this).gdObject))
             assignedValue <- (GDVideoTimeline.strip clip)
-            jset (hoisted_N94449).animation (assignedValue)
-            hoisted_N94494 <- (GDVideoTimeline.offset clip)
-            Control.Monad.void (GDGameLayer.changeFrame this (hoisted_N94494))
+            jset (hoisted_N98188).animation (assignedValue)
+            hoisted_N98243 <- (GDVideoTimeline.offset clip)
+            Control.Monad.void (GDGameLayer.changeFrame this (hoisted_N98243))
         else readIORef (this).animationPaused >>= \javaGuardValue_ -> if javaGuardValue_ then do
             current <- (GDGameLayer.getIndexedAnimationInterface this)
             when ((((jio (IndexedAnimation.getFrame current)) /= (jget (this).pausedFrame)) && ((jget (this).pausedFrame) >= 0)) && ((jget (this).pausedFrame) < (jio (IndexedAnimation.getSize current)))) $ do
@@ -2198,8 +2210,8 @@ setScaleWidth_super object_ a1 = (setScaleWidth_impl (javaCast object_ :: GDGame
 setScaleWidth_impl :: GDGameLayer -> Float -> IO (())
 setScaleWidth_impl this !value = do
         jset ((jget (this).gdObject)).scaleX (value)
-        hoisted_N94746 <- (GDCameraProjection.supportsWidthScale ((jio (GDCameraProjection.getInstance))))
-        jset (this).projectWidth ((hoisted_N94746 && ((jget (this).scalableProcessor) == (jio (ScalableBaseProcessor.getInstance)))))
+        hoisted_N98526 <- (GDCameraProjection.supportsWidthScale ((jio (GDCameraProjection.getInstance))))
+        jset (this).projectWidth ((hoisted_N98526 && ((jget (this).scalableProcessor) == (jio (ScalableBaseProcessor.getInstance)))))
         readIORef (this).projectWidth >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
             Control.Monad.void (GDGameLayer.setScalable this)
             Control.Monad.void (GDGameLayer.updateGDObject this (0 :: Int64))
@@ -2277,23 +2289,23 @@ paintView_impl this graphics !originX !originY !captured = do
             Control.Monad.void (GDGameLayer.paintContents this graphics originX originY captured)
             javaReturn (())
         mask <- jpure ((jget (source).gdObject))
-        hoisted_N95807 <- jpure ((jget (mask).width))
-        width <- jpure ((jroundf ((Prelude.fromIntegral hoisted_N95807) * (Prelude.abs (jget (mask).scaleX)))))
-        hoisted_N95912 <- jpure ((jget (mask).height))
-        height <- jpure ((jroundf ((Prelude.fromIntegral hoisted_N95912) * (Prelude.abs (jget (mask).scaleY)))))
+        hoisted_N99723 <- jpure ((jget (mask).width))
+        width <- jpure ((jroundf (((Prelude.fromIntegral hoisted_N99723)) * (Prelude.abs (jget (mask).scaleX)))))
+        hoisted_N99846 <- jpure ((jget (mask).height))
+        height <- jpure ((jroundf (((Prelude.fromIntegral hoisted_N99846)) * (Prelude.abs (jget (mask).scaleY)))))
         when ((width <= 0) || (height <= 0)) $ do
             javaReturn (())
-        hoisted_N96057 <- (MultiPlayerGameLayer.getXP source)
-        x <- jpure ((jint ((hoisted_N96057 - ((if captured then originX else (jget (source).viewOriginX)))) - (Prelude.fromInteger (jnumericInteger (jroundd ((Prelude.fromIntegral width) * (jget (mask).maskAnchorX))))))))
-        hoisted_N96209 <- (MultiPlayerGameLayer.getYP source)
-        y <- jpure ((jint ((hoisted_N96209 - ((if captured then originY else (jget (source).viewOriginY)))) - (Prelude.fromInteger (jnumericInteger (jroundd ((Prelude.fromIntegral height) * (jget (mask).maskAnchorY))))))))
+        hoisted_N100012 <- (MultiPlayerGameLayer.getXP source)
+        x <- jpure ((jint ((jint (hoisted_N100012 - ((if captured then originX else (jget (source).viewOriginX))))) - (jint (Prelude.fromIntegral (jroundd (((Prelude.fromIntegral width)) * (jget (mask).maskAnchorX))))))))
+        hoisted_N100192 <- (MultiPlayerGameLayer.getYP source)
+        y <- jpure ((jint ((jint (hoisted_N100192 - ((if captured then originY else (jget (source).viewOriginY))))) - (jint (Prelude.fromIntegral (jroundd (((Prelude.fromIntegral height)) * (jget (mask).maskAnchorY))))))))
         clipX <- (Graphics.getClipX graphics)
         clipY <- (Graphics.getClipY graphics)
         clipWidth <- (Graphics.getClipWidth graphics)
         clipHeight <- (Graphics.getClipHeight graphics)
         projection <- (GDCameraProjection.getInstance)
         saved <- (GDCameraProjection.clipViewport projection graphics x y width height)
-        flip Control.Exception.finally (do
+        (\cleanup_ action_ -> Control.Exception.finally action_ cleanup_) (do
             Control.Monad.void (GDCameraProjection.restoreViewport projection graphics saved clipX clipY clipWidth clipHeight)
             ) $ do
             Control.Monad.void (GDGameLayer.paintContents this graphics originX originY captured)
@@ -2321,14 +2333,14 @@ paintContents_impl this graphics !originX !originY !captured = do
             Control.Monad.void (GDChatBubble.paint ((jget (this).chatBubble)) graphics this)
             javaReturn (())
         Control.Exception.handle (\(e :: JavaException) -> do
-            Control.Monad.void (put ((jget (this).base.logUtil)) (jget ((jget (this).base.commonStrings)).eXCEPTION) this "paint" e)
+            Control.Monad.void (LogUtil.put ((jget (JavaFieldOf.jfieldOf @"logUtil" (this)))) (jget ((jget (JavaFieldOf.jfieldOf @"commonStrings" (this)))).eXCEPTION) this "paint" e)
             ) $ do
             Control.Monad.void (MultiPlayerGameLayer.paintFirst_super this.base graphics)
             viewPosition <- (MultiPlayerGameLayer.getViewPosition this)
-            hoisted_N97284 <- (ViewPositionBase.getX viewPosition)
-            x <- jpure ((hoisted_N97284 - originX))
-            hoisted_N97343 <- (ViewPositionBase.getY viewPosition)
-            y <- jpure ((hoisted_N97343 - originY))
+            hoisted_N101396 <- (ViewPositionBase.getX viewPosition)
+            x <- jpure ((jint (hoisted_N101396 - originX)))
+            hoisted_N101460 <- (ViewPositionBase.getY viewPosition)
+            y <- jpure ((jint (hoisted_N101460 - originY)))
             readIORef (this).strokeSurface >>= \javaGuardValue_ -> when (javaGuardValue_ /= GDStrokeSurface.eMPTY) $ do
                 Control.Monad.void (GDStrokeSurface.paint ((jget (this).strokeSurface)) graphics x y)
                 javaReturn (())
@@ -2336,9 +2348,9 @@ paintContents_impl this graphics !originX !originY !captured = do
                 javaReturn (())
             zoom <- jpure ((if captured then 1.0 else (jget (this).viewZoom)))
             projection <- (GDCameraProjection.getInstance)
-            hoisted_N97761 <- jpure ((jget (this).projectWidth))
-            widthScale <- jpure ((if hoisted_N97761 then (Prelude.abs (jget ((jget (this).gdObject)).scaleX)) else 1.0))
-            when (widthScale == 0.0) $ do
+            hoisted_N101945 <- jpure ((jget (this).projectWidth))
+            widthScale <- jpure ((if hoisted_N101945 then (Prelude.abs (jget ((jget (this).gdObject)).scaleX)) else 1.0))
+            when (widthScale == ((0 :: Float))) $ do
                 javaReturn (())
             spriteGraphics <- jpure ((if (widthScale == 1.0) then graphics else (jio (GDCameraProjection.scaleWidth projection graphics (widthScale) x))))
             readIORef (this).mirrored >>= \javaGuardValue_ -> if javaGuardValue_ then do
@@ -2346,16 +2358,16 @@ paintContents_impl this graphics !originX !originY !captured = do
             else when (zoom /= 1.0) $ do
                 Control.Monad.void (GDCameraProjection.transform projection graphics (zoom))
             readIORef (this).sliderAngle >>= \javaGuardValue_ -> when (javaGuardValue_ /= 0) $ do
-                hoisted_N98203 <- jpure ((jget (this).sliderAngle))
-                hoisted_N98237 <- (MultiPlayerGameLayer.getX2 this)
-                hoisted_N98248 <- (MultiPlayerGameLayer.getXP this)
-                hoisted_N98290 <- (MultiPlayerGameLayer.getY2 this)
-                hoisted_N98301 <- (MultiPlayerGameLayer.getYP this)
-                Control.Monad.void (GDCameraProjection.rotateSlider projection graphics (zoom) hoisted_N98203 (x + (((hoisted_N98237 - hoisted_N98248)) / 2)) (y + (((hoisted_N98290 - hoisted_N98301)) / 2)))
+                hoisted_N102461 <- jpure ((jget (this).sliderAngle))
+                hoisted_N102504 <- (MultiPlayerGameLayer.getX2 this)
+                hoisted_N102518 <- (MultiPlayerGameLayer.getXP this)
+                hoisted_N102569 <- (MultiPlayerGameLayer.getY2 this)
+                hoisted_N102583 <- (MultiPlayerGameLayer.getYP this)
+                Control.Monad.void (GDCameraProjection.rotateSlider projection graphics (zoom) hoisted_N102461 (jint (x + (jidiv ((jint (hoisted_N102504 - hoisted_N102518))) 2))) (jint (y + (jidiv ((jint (hoisted_N102569 - hoisted_N102583))) 2))))
             palette <- jpure ((jget (this).recolorizer))
-            fade <- jpure ((((jget ((jget (this).gdObject)).opacity) < 255.0) && ((if (palette == GDRecolorizer.eMPTY) then ((jlength (jget (this).worldImage)) == 0) else ((jget (this).tiledImage) || ((jlength (jget (this).panelMargins)) > 0))))))
+            fade <- jpure ((((jget ((jget (this).gdObject)).opacity) < ((255 :: Float))) && ((if (palette == GDRecolorizer.eMPTY) then ((jlength (jget (this).worldImage)) == 0) else ((jget (this).tiledImage) || ((jlength (jget (this).panelMargins)) > 0))))))
             previousAlpha <- jpure ((if fade then (jio (GDCameraProjection.beginOpacity projection graphics (jmax (0.0) ((jget ((jget (this).gdObject)).opacity) / 255.0)))) else 1.0))
-            flip Control.Exception.finally (do
+            (\cleanup_ action_ -> Control.Exception.finally action_ cleanup_) (do
                 when fade $ do
                     Control.Monad.void (GDCameraProjection.endOpacity projection graphics (previousAlpha))
                 when ((((jget (this).sliderAngle) /= 0) || (jget (this).mirrored)) || (zoom /= 1.0)) $ do
@@ -2380,15 +2392,15 @@ paintContents_impl this graphics !originX !originY !captured = do
                 readIORef (this).gameOverDialog >>= \javaGuardValue_ -> when (javaGuardValue_ /= GDGameOverDialog.eMPTY) $ do
                     Control.Monad.void (GDGameOverDialog.paint ((jget (this).gameOverDialog)) graphics x y (jget ((jget (this).gdObject)).width) (jget ((jget (this).gdObject)).height))
                     javaReturn (())
-                readIORef (this).questPanel >>= \javaGuardValue_ -> when (javaGuardValue_ /= (jget (GDQuestUI.panel).eMPTY)) $ do
+                readIORef (this).questPanel >>= \javaGuardValue_ -> when (javaGuardValue_ /= Panel.eMPTY) $ do
                     Control.Monad.void (Panel.paint ((jget (this).questPanel)) graphics x y)
                     javaReturn (())
                 readIORef (this).characterSelector >>= \javaGuardValue_ -> when (javaGuardValue_ /= GDCharacterSelector.eMPTY) $ do
                     Control.Monad.void (GDCharacterSelector.paint ((jget (this).characterSelector)) graphics x y)
                     javaReturn (())
                 readIORef (this).weaponHud >>= \javaGuardValue_ -> when (javaGuardValue_ /= GDWeaponHud.eMPTY) $ do
-                    hoisted_N99937 <- jcurrentTimeMillis
-                    Control.Monad.void (GDWeaponHud.paint ((jget (this).weaponHud)) graphics x y (hoisted_N99937))
+                    hoisted_N104525 <- jcurrentTimeMillis
+                    Control.Monad.void (GDWeaponHud.paint ((jget (this).weaponHud)) graphics x y (hoisted_N104525))
                     javaReturn (())
                 when ((jlength (jget (this).gamepadTester)) > 0) $ do
                     Control.Monad.void (GDGamepadTester.paint ((jindex ((jget (this).gamepadTester)) (0))) graphics this x y)
@@ -2411,41 +2423,41 @@ paintContents_impl this graphics !originX !originY !captured = do
                     readIORef (this).pathFrameField >>= \javaGuardValue_ -> if javaGuardValue_ then do
                         sx <- jpure ((Prelude.abs (jget ((jget (this).gdObject)).scaleX)))
                         sy <- jpure ((Prelude.abs (jget ((jget (this).gdObject)).scaleY)))
-                        hoisted_N103554 <- jpure ((jget (this).pathOriginX))
-                        hoisted_N103618 <- jpure ((jget (this).pathOriginY))
-                        hoisted_N103646 <- (GDObject.angle_j0 ((jget (this).gdObject)))
-                        hoisted_N103686 <- jpure ((jget ((jget (this).gdObject)).width))
-                        Control.Monad.void (GDWorldImage.draw_j6 image graphics (jint (x - (Prelude.fromInteger (jnumericInteger (jroundd (hoisted_N103554 * (jf2d sx))))))) (jint (y - (Prelude.fromInteger (jnumericInteger (jroundd (hoisted_N103618 * (jf2d sy))))))) (hoisted_N103646) (jroundf ((Prelude.fromIntegral hoisted_N103686) * sx)) (jroundf ((Prelude.fromIntegral (jget ((jget (this).gdObject)).height)) * sy)))
+                        hoisted_N108844 <- jpure ((jget (this).pathOriginX))
+                        hoisted_N108925 <- jpure ((jget (this).pathOriginY))
+                        hoisted_N108967 <- (GDObject.angle_j0 ((jget (this).gdObject)))
+                        hoisted_N109022 <- jpure ((jget ((jget (this).gdObject)).width))
+                        Control.Monad.void (GDWorldImage.draw_j6 image graphics (jint (x - (jint (Prelude.fromIntegral (jroundd (hoisted_N108844 * ((jf2d sx)))))))) (jint (y - (jint (Prelude.fromIntegral (jroundd (hoisted_N108925 * ((jf2d sy)))))))) (Prelude.fromIntegral (Prelude.fromIntegral hoisted_N108967 :: Int)) (jroundf (((Prelude.fromIntegral hoisted_N109022)) * sx)) (jroundf (((Prelude.fromIntegral (jget ((jget (this).gdObject)).height))) * sy)))
                     else if ((jlength (jget (this).panelMargins)) > 0) then do
                         Control.Monad.void (GDWorldImage.panel image graphics x y (jget ((jget (this).gdObject)).width) (jget ((jget (this).gdObject)).height) (jget (this).panelMargins) (jget (this).panelTiled))
                     else readIORef (this).tiledImage >>= \javaGuardValue_ -> if javaGuardValue_ then do
-                        hoisted_N103087 <- jpure ((jget ((jget (this).gdObject)).width))
-                        hoisted_N103106 <- jpure ((jget ((jget (this).gdObject)).height))
-                        hoisted_N103145 <- jpure ((jget (this).textureOffsetX))
-                        Control.Monad.void (GDWorldImage.tile image graphics x y (hoisted_N103087) (hoisted_N103106) (Prelude.fromInteger (jnumericInteger (Prelude.fromIntegral (Prelude.floor hoisted_N103145 :: Integer) :: Double))) (Prelude.fromInteger (jnumericInteger (Prelude.fromIntegral (Prelude.floor (jget (this).textureOffsetY) :: Integer) :: Double))) (jd2i (jget ((jget (this).gdObject)).opacity)))
+                        hoisted_N108289 <- jpure ((jget ((jget (this).gdObject)).width))
+                        hoisted_N108315 <- jpure ((jget ((jget (this).gdObject)).height))
+                        hoisted_N108363 <- jpure ((jget (this).textureOffsetX))
+                        Control.Monad.void (GDWorldImage.tile image graphics x y (hoisted_N108289) (hoisted_N108315) (jd2i (Prelude.fromIntegral (Prelude.floor hoisted_N108363 :: Integer) :: Double)) (jd2i (Prelude.fromIntegral (Prelude.floor (jget (this).textureOffsetY) :: Integer) :: Double)) (jd2i (jget ((jget (this).gdObject)).opacity)))
                     else do
-                        hoisted_N102211 <- jpure ((jget ((jget (this).gdObject)).basicColor))
-                        hoisted_N102237 <- (BasicColorFactory.getInstance)
-                        rgb <- jpure ((if (hoisted_N102211 == (jget (hoisted_N102237).nULL_COLOR)) then 0xffffff else ((jio (BasicColor.intValue ((jget ((jget (this).gdObject)).basicColor)))) Data.Bits..&. 0xffffff)))
+                        hoisted_N107214 <- jpure ((jget ((jget (this).gdObject)).basicColor))
+                        hoisted_N107251 <- (BasicColorFactory.getInstance)
+                        rgb <- jpure ((if (hoisted_N107214 == (jget (hoisted_N107251).nULL_COLOR)) then 0xffffff else ((jio (BasicColor.intValue ((jget ((jget (this).gdObject)).basicColor)))) Data.Bits..&. 0xffffff)))
                         opacity <- jpure ((jmax (0) (jmin (255) (jd2i (jget ((jget (this).gdObject)).opacity)))))
-                        if (((((((((jget (this).worldImage) == (jget ((jget (this).gdObject)).sharedFrame)) && ((jlength (jget (this).worldImage)) > 0)) && (palette == GDRecolorizer.eMPTY)) && (rgb == 0xffffff)) && (opacity == 255)) && ((Prelude.fromIntegral (jio (GDObject.angle_j0 ((jget (this).gdObject)))) :: Int) == 0)) && ((jget ((jget (this).gdObject)).width) == (jio (Image.getWidth ((jio (GDWorldImage.getSource image))))))) && ((jget ((jget (this).gdObject)).height) == (jio (Image.getHeight ((jio (GDWorldImage.getSource image))))))) then do
-                            hoisted_N102957 <- (GDWorldImage.getSource image)
-                            Control.Monad.void (Graphics.drawImage graphics (hoisted_N102957) x y (Graphics.lEFT Data.Bits..|. Graphics.tOP))
+                        if (((((((((jget (this).worldImage) == (jget ((jget (this).gdObject)).sharedFrame)) && ((jlength (jget (this).worldImage)) > 0)) && (palette == GDRecolorizer.eMPTY)) && (rgb == 0xffffff)) && (opacity == 255)) && (((Prelude.fromIntegral (Prelude.fromIntegral (jio (GDObject.angle_j0 ((jget (this).gdObject)))) :: Int))) == 0)) && ((jget ((jget (this).gdObject)).width) == (jio (Image.getWidth ((jio (GDWorldImage.getSource image))))))) && ((jget ((jget (this).gdObject)).height) == (jio (Image.getHeight ((jio (GDWorldImage.getSource image))))))) then do
+                            hoisted_N108144 <- (GDWorldImage.getSource image)
+                            Control.Monad.void (Graphics.drawImage graphics (hoisted_N108144) x y (Graphics.lEFT Data.Bits..|. Graphics.tOP))
                         else do
-                            hoisted_N102764 <- jpure ((jget ((jget (this).gdObject)).width))
-                            hoisted_N102744 <- (GDSkeletalSprite.offsetX ((jget (this).skeleton)) (hoisted_N102764))
-                            hoisted_N102818 <- jpure ((jget ((jget (this).gdObject)).height))
-                            hoisted_N102798 <- (GDSkeletalSprite.offsetY ((jget (this).skeleton)) (hoisted_N102818))
-                            hoisted_N102840 <- (GDObject.angle_j0 ((jget (this).gdObject)))
-                            Control.Monad.void (GDWorldImage.draw_j7 image graphics (jint (x - hoisted_N102744)) (jint (y - hoisted_N102798)) (hoisted_N102840) (jget ((jget (this).gdObject)).width) (jget ((jget (this).gdObject)).height) ((jishl opacity 24) Data.Bits..|. rgb))
+                            hoisted_N107897 <- jpure ((jget ((jget (this).gdObject)).width))
+                            hoisted_N107871 <- (GDSkeletalSprite.offsetX ((jget (this).skeleton)) (hoisted_N107897))
+                            hoisted_N107966 <- jpure ((jget ((jget (this).gdObject)).height))
+                            hoisted_N107940 <- (GDSkeletalSprite.offsetY ((jget (this).skeleton)) (hoisted_N107966))
+                            hoisted_N107997 <- (GDObject.angle_j0 ((jget (this).gdObject)))
+                            Control.Monad.void (GDWorldImage.draw_j7 image graphics (jint (x - hoisted_N107871)) (jint (y - hoisted_N107940)) (Prelude.fromIntegral (Prelude.fromIntegral hoisted_N107997 :: Int)) (jget ((jget (this).gdObject)).width) (jget ((jget (this).gdObject)).height) ((jishl opacity 24) Data.Bits..|. rgb))
                 else readIORef (this).bitmapText >>= \javaGuardValue_ -> if (javaGuardValue_ == GDBitmapText.eMPTY) then do
                     readIORef (this).centeredTextBox >>= \javaGuardValue_ -> if javaGuardValue_ then do
                         text <- jpure ((javaCast (jindex ((jget (this).initIndexedAnimationInterfaceArrayP)) (0)) :: TextInterface.TextInterface))
-                        hoisted_N101722 <- jpure ((jget ((jget (this).gdObject)).width))
-                        hoisted_N101741 <- (TextInterface.getWidth text)
-                        textX <- jpure ((jint (x + (jidiv ((hoisted_N101722 - hoisted_N101741)) 2))))
-                        hoisted_N101811 <- (TextInterface.getFontHeight text)
-                        textY <- jpure ((y - (hoisted_N101811 / 2)))
+                        hoisted_N106631 <- jpure ((jget ((jget (this).gdObject)).width))
+                        hoisted_N106657 <- (TextInterface.getWidth text)
+                        textX <- jpure ((jint (x + (jidiv ((jint (hoisted_N106631 - hoisted_N106657))) 2))))
+                        hoisted_N106734 <- (TextInterface.getFontHeight text)
+                        textY <- jpure ((jint (y - (jidiv hoisted_N106734 2))))
                         Control.Monad.void (IndexedAnimation.paintXY ((jindex ((jget (this).indexedAnimationInterfaceArrayP)) ((jget ((jget (this).gdObject)).animation)))) spriteGraphics textX textY)
                     else readIORef (this).spriteRasterWidth >>= \javaGuardValue_ -> if (javaGuardValue_ > 0) then do
                         width <- jpure ((jget ((jget (this).gdObject)).width))
@@ -2455,15 +2467,15 @@ paintContents_impl this graphics !originX !originY !captured = do
                         clipWidth <- (Graphics.getClipWidth spriteGraphics)
                         clipHeight <- (Graphics.getClipHeight spriteGraphics)
                         saved <- (GDCameraProjection.clipViewport projection spriteGraphics x y width height)
-                        flip Control.Exception.finally (do
+                        (\cleanup_ action_ -> Control.Exception.finally action_ cleanup_) (do
                             Control.Monad.void (GDCameraProjection.restoreViewport projection spriteGraphics saved left top clipWidth clipHeight)
                             ) $ do
-                            transformed <- (GDCameraProjection.viewport projection spriteGraphics x y ((Prelude.fromIntegral width) / (Prelude.fromIntegral (jget (this).spriteRasterWidth))) ((Prelude.fromIntegral height) / (Prelude.fromIntegral (jget (this).spriteRasterHeight))))
+                            transformed <- (GDCameraProjection.viewport projection spriteGraphics x y ((Prelude.fromIntegral width) / ((Prelude.fromIntegral (jget (this).spriteRasterWidth)))) ((Prelude.fromIntegral height) / ((Prelude.fromIntegral (jget (this).spriteRasterHeight)))))
                             Control.Monad.void (IndexedAnimation.paintXY ((jindex ((jget (this).indexedAnimationInterfaceArrayP)) ((jget ((jget (this).gdObject)).animation)))) spriteGraphics (if transformed then 0 else x) (if transformed then 0 else y))
                     else do
                         Control.Monad.void (IndexedAnimation.paintXY ((jindex ((jget (this).indexedAnimationInterfaceArrayP)) ((jget ((jget (this).gdObject)).animation)))) spriteGraphics x y)
                     Control.Monad.void (Animation.paintXY ((jget (this).primitiveDrawing)) graphics x y)
-                else readIORef ((jget (this).gdObject)).opacity >>= \javaGuardValue_ -> when (javaGuardValue_ > 0.0) $ do
+                else readIORef ((jget (this).gdObject)).opacity >>= \javaGuardValue_ -> when (javaGuardValue_ > ((0 :: Float))) $ do
                     Control.Monad.void (GDBitmapText.paint ((jget (this).bitmapText)) graphics x y)
             readIORef (this).titleMenu >>= \javaGuardValue_ -> when (javaGuardValue_ /= GDTitleMenu.eMPTY) $ do
                 Control.Monad.void (GDTitleMenu.paint ((jget (this).titleMenu)) graphics x y)
@@ -2494,13 +2506,13 @@ paintThreed_impl this graphics = do
         readIORef (this).sceneLayerVisible >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
             javaReturn (())
         Control.Exception.handle (\(e :: JavaException) -> do
-            Control.Monad.void (put ((jget (this).base.logUtil)) (jget ((jget (this).base.commonStrings)).eXCEPTION) this "paintThreed" e)
+            Control.Monad.void (LogUtil.put ((jget (JavaFieldOf.jfieldOf @"logUtil" (this)))) (jget ((jget (JavaFieldOf.jfieldOf @"commonStrings" (this)))).eXCEPTION) this "paintThreed" e)
             ) $ do
             viewPosition <- (MultiPlayerGameLayer.getViewPosition this)
-            hoisted_N104860 <- (ViewPositionBase.getX viewPosition)
-            x <- jpure ((hoisted_N104860 - (jget (this).viewOriginX)))
-            hoisted_N104922 <- (ViewPositionBase.getY viewPosition)
-            y <- jpure ((hoisted_N104922 - (jget (this).viewOriginY)))
+            hoisted_N110390 <- (ViewPositionBase.getX viewPosition)
+            x <- jpure ((jint (hoisted_N110390 - (jget (this).viewOriginX))))
+            hoisted_N110460 <- (ViewPositionBase.getY viewPosition)
+            y <- jpure ((jint (hoisted_N110460 - (jget (this).viewOriginY))))
             z <- (ViewPositionBase.getZ viewPosition)
             Control.Monad.void (IndexedAnimation.paintThreedXYZ ((jindex ((jget (this).indexedAnimationInterfaceArrayP)) ((jget ((jget (this).gdObject)).animation)))) graphics x y z)
             Control.Monad.void (Animation.paintThreedXYZ ((jget (this).primitiveDrawing)) graphics x y z)
@@ -2526,7 +2538,7 @@ paintAngle_super object_ a1 a2 = (paintAngle_impl (javaCast object_ :: GDGameLay
 
 paintAngle_impl :: GDGameLayer -> Int16 -> Graphics.Graphics -> IO (())
 paintAngle_impl this !angle graphics = do
-        adjustedAngle <- jpure ((Prelude.fromIntegral angle :: Int))
+        adjustedAngle <- jpure ((Prelude.fromIntegral (Prelude.fromIntegral angle :: Int)))
         pure ()
         pure ()
 
@@ -2543,7 +2555,7 @@ paintDebug_impl this graphics = do
         readIORef (this).sceneLayerVisible >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
             javaReturn (())
         Control.Monad.void (MultiPlayerGameLayer.paintDebug_super this.base graphics)
-        Control.Monad.void (MultiPlayerGameLayer.paint ((jio (MultiPlayerGameLayer.getCollidableInferface this))) this graphics)
+        Control.Monad.void (CollidableBaseBehavior.paint ((jio (MultiPlayerGameLayer.getCollidableInferface this))) (javaCast this) graphics)
     pure ()
 
 
@@ -2679,8 +2691,8 @@ toStringAppend_impl this stringBuffer = do
         Control.Monad.void (MultiPlayerGameLayer.toStringAppend_super this.base stringBuffer)
         readIORef (this).dimensionalBehavior >>= \javaGuardValue_ -> when (javaGuardValue_ /= javaNull) $ do
             Control.Monad.void (GDAnimationBehaviorBase.toString ((jio (GDTwodBehavior.getAnimationBehavior ((jget (this).dimensionalBehavior))))) (jget (this).gdObject) stringBuffer)
-        hoisted_N106699 <- (GDObject.toString ((jget (this).gdObject)))
-        Control.Monad.void (StringMaker.append stringBuffer (hoisted_N106699))
+        hoisted_N112451 <- (GDObject.toString ((jget (this).gdObject)))
+        Control.Monad.void (StringMaker.append stringBuffer (hoisted_N112451))
         pure ()
 
 

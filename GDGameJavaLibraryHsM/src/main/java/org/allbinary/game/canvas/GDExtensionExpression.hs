@@ -25,7 +25,7 @@ import qualified GHC.Float
 import qualified JavaForEach
 import qualified GDGlobals -- same package or java.lang
 import qualified Any -- same package or java.lang
-import qualified Frame -- same package or java.lang
+import qualified GDExtensionExpressionFrame -- same package or java.lang
 import qualified GDSceneGlobals -- same package or java.lang
 import qualified Entry -- same package or java.lang
 import qualified GDInstruction -- same package or java.lang
@@ -43,6 +43,7 @@ import qualified GDEventForces -- same package or java.lang
 import qualified GDPositionTweens -- same package or java.lang
 import qualified GDTopDownMotion -- same package or java.lang
 import qualified GDPlatformMotion -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified Array -- java.lang.reflect.Array
 import qualified ArrayList -- java.util.ArrayList
 import qualified Arrays -- java.util.Arrays
@@ -118,7 +119,7 @@ newRecord_ = do
 
 initFields_ :: GDExtensionExpression -> IO ()
 initFields_ this = do
-    jset this.result (0)
+    jset this.result ((jtoObject ((0) :: Int)))
     pure ()
 
 new_4 :: (JavaObjectClass o3) => Int -> GDGlobals.GDGlobals -> o3 -> JavaArray (String) -> IO GDExtensionExpression
@@ -135,7 +136,7 @@ init_4 this id game registryObject_ names = do
         pure () -- super(...) is in the record above
         jset (this).game (game)
         jset (this).names (names)
-        jset (this).registry (registry)
+        jset (this).registry (jtoObject (registry))
         pure ()
 
 
@@ -148,28 +149,29 @@ processExtensionParams_super object_ a1 a2 a3 a4 = (processExtensionParams_impl 
 processExtensionParams_impl :: GDExtensionExpression -> JavaArray (Any.Any) -> JavaArray (Int) -> JavaArray (Int64) -> JavaArray (Float) -> IO (Bool)
 processExtensionParams_impl this objects ints longs floats = do
     javaCatchReturn $ do
-        hoisted_N66276 <- (GDSceneGlobals.current)
-        frame <- (Frame.new_3 (hoisted_N66276) (jget (this).game) (jget (this).registry))
+        hoisted_N66321 <- (GDSceneGlobals.current)
+        frame <- (GDExtensionExpressionFrame.new_3 (hoisted_N66321) (jget (this).game) (jget (this).registry))
         when (((objects /= javaNull) && ((jlength objects) > 0)) && (javaInstanceOf (jindex objects (0)) "HashMap")) $ do
             (HashMap.entrySet (((javaCast (jindex objects (0)) :: HashMap.HashMap)))) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: Entry.Entry) >>= \entry -> javaIteration (pure ()) $ do
-                when (javaInstanceOf (jio (getValue ((jget entry)))) "GDGameLayer") $ do
-                    hoisted_N66500 <- (getKey ((jget entry)))
-                    hoisted_N66518 <- (getValue ((jget entry)))
-                    Control.Monad.void (Frame.bind frame (javaToString (hoisted_N66500)) (hoisted_N66518))
+                when (javaInstanceOf (jio (Entry.getValue ((jget entry)))) "GDGameLayer") $ do
+                    hoisted_N66578 <- (Entry.getKey ((jget entry)))
+                    hoisted_N66597 <- (Entry.getValue ((jget entry)))
+                    Control.Monad.void (GDExtensionExpressionFrame.bind frame (javaToString (hoisted_N66578)) (hoisted_N66597))
         forM_ [1 .. (jlength (jget (this).names)) - 1] $ \i -> javaIteration (pure ()) $ do
             if (((objects /= javaNull) && (i < (jlength objects))) && ((jindex objects (i)) /= javaNull)) then do
-                Control.Monad.void (Frame.bind frame (jindex ((jget (this).names)) (i)) (jindex objects (i)))
+                Control.Monad.void (GDExtensionExpressionFrame.bind frame (jindex ((jget (this).names)) (i)) (jindex objects (i)))
             else when ((ints /= javaNull) && (i < (jlength ints))) $ do
-                Control.Monad.void (Frame.bind frame (jindex ((jget (this).names)) (i)) (jindex ints (i)))
+                hoisted_N66931 <- jpure ((jindex ((jget (this).names)) (i)))
+                Control.Monad.void (GDExtensionExpressionFrame.bind frame (hoisted_N66931) ((jindex ints (i))))
         Control.Exception.handle (\(problem :: JavaException) -> do
             javaThrow ((JavaException "IllegalStateException" (Control.Exception.displayException problem)))
             ) $ do
             when (((objects /= javaNull) && ((jlength objects) > 0)) && (javaInstanceOf (jindex objects (0)) "")) $ do
                 jpure ((javaCast (jindex objects (0)) :: JavaArray (JavaArray (String)))) >>= \iterable_ -> jarrayToList iterable_ >>= \elements_ -> forM_ elements_ $ \element_ -> newIORef element_ >>= \entry -> javaIteration (pure ()) $ do
-                    Control.Monad.void (Frame.defaultValue frame (jindex ((jget entry)) (0)) (jindex ((jget entry)) (1)) (jindex ((jget entry)) (2)))
+                    Control.Monad.void (GDExtensionExpressionFrame.defaultValue frame (jindex ((jget entry)) (0)) (jindex ((jget entry)) (1)) (jindex ((jget entry)) (2)))
             Control.Monad.void (GDExtensionExpression.evaluate this frame)
-            hoisted_N67324 <- jpure ((jget (frame).hasReturn))
-            jset (this).result ((if hoisted_N67324 then (jget (frame).returned) else (Prelude.realToFrac (jget (frame).result) :: Double)))
+            hoisted_N67540 <- jpure ((jget (frame).hasReturn))
+            jset (this).result (jtoObject ((if hoisted_N67540 then (javaCast (jget (frame).returned) :: JavaObject) else (javaCast (Prelude.realToFrac (jget (frame).result) :: Double) :: JavaObject))))
             javaReturn (True :: Bool)
 
 
@@ -190,8 +192,8 @@ applyTo_impl this caller layer defaults = do
         forM_ [3 .. (jlength args) - 1] $ \i -> javaIteration (pure ()) $ do
             argument <- (GDInstruction.p caller (jint (i - 1)))
             (GDExtensionExpression.numericParameter this i) >>= \javaGuardValue_ -> if javaGuardValue_ then do
-                hoisted_N68005 <- (GDInstruction.n caller (jint (i - 1)))
-                jsetIndex args (i) ((jtoObject (Prelude.realToFrac (hoisted_N68005) :: Double)))
+                hoisted_N68319 <- (GDInstruction.n caller (jint (i - 1)))
+                jsetIndex args (i) ((jtoObject (Prelude.realToFrac (hoisted_N68319) :: Double)))
             else do
                 jsetIndex args (i) ((jtoObject argument))
         Control.Monad.void (GDExtensionExpression.processExtensionParams this args (jnewArray ((jlength args)) 0 :: JavaArray (Int)) (jnewArray ((jlength args)) 0 :: JavaArray (Int64)) (jnewArray ((jlength args)) 0.0 :: JavaArray (Float)))
@@ -207,12 +209,13 @@ processBehavior_super object_ a1 a2 a3 a4 a5 a6 = (processBehavior_impl (javaCas
 
 processBehavior_impl :: GDExtensionExpression -> GDSceneGlobals.GDSceneGlobals -> JavaArray (String) -> JavaArray (String) -> Int -> JavaArray (GDGameLayer.GDGameLayer) -> JavaArray (GDExtensionObjectList.GDExtensionObjectList) -> IO (Bool)
 processBehavior_impl this scene params types !index picks factories = do
-        frame <- (Frame.new_3 scene (jget (this).game) (jget (this).registry))
+        frame <- (GDExtensionExpressionFrame.new_3 scene (jget (this).game) (jget (this).registry))
         layers <- (ArrayList.new_)
-        jset (frame).context (picks)
-        Control.Monad.void (Frame.collect frame (jindex params (0)) layers)
+        jset (javaCast (frame) :: GDInstructionOperands.GDInstructionOperands).context (picks)
+        Control.Monad.void (GDExtensionExpressionFrame.collect frame (jindex params (0)) layers)
         forM_ [0 .. (jio (ArrayList.size layers)) - 1] $ \i -> javaIteration (pure ()) $ do
-            layer <- (fmap (\value_ -> javaCast value_ :: GDGameLayer.GDGameLayer) (ArrayList.get layers i))
+            hoisted_N68986 <- (ArrayList.get layers i)
+            layer <- jpure ((javaCast hoisted_N68986 :: GDGameLayer.GDGameLayer))
             when ((index >= 0) && (i /= index)) $ do
                 throwIO JavaContinue
             when ((((jlength picks) > 0) && (Prelude.not (jio (GDExtensionExpression.contains picks layer)))) && (jio (GDExtensionExpression.hasSelection picks layers))) $ do
@@ -224,17 +227,17 @@ processBehavior_impl this scene params types !index picks factories = do
                 if ((((jtoObject ("objectListOrEmptyIfJustDeclared") == jtoObject ((jindex types ((jget p))))) || (jtoObject ("objectList") == jtoObject ((jindex types ((jget p))))))) && ((jlength factories) > 0)) then do
                     jsetIndex args ((jint ((jget p) + 1))) ((jtoObject (jindex factories (0))))
                 else if (jtoObject ("expression") == jtoObject ((jindex types ((jget p))))) then do
-                    hoisted_N69237 <- (Frame.number frame (jindex params ((jget p))))
-                    jsetIndex args ((jint ((jget p) + 1))) ((jtoObject (Prelude.realToFrac (hoisted_N69237) :: Double)))
+                    hoisted_N69732 <- (GDExtensionExpressionFrame.number frame (jindex params ((jget p))))
+                    jsetIndex args ((jint ((jget p) + 1))) ((jtoObject (Prelude.realToFrac (hoisted_N69732) :: Double)))
                 else do
-                    assignedValue <- (fmap jtoObject (Frame.text frame (jindex params ((jget p)))))
+                    assignedValue <- (fmap jtoObject (GDExtensionExpressionFrame.text frame (jindex params ((jget p)))))
                     jsetIndex args ((jint ((jget p) + 1))) (assignedValue)
             when ((((jlength args) == (jint ((jlength types) + 2))) && (jtoObject ("Value") == jtoObject ((jindex ((jget (this).names)) ((jint ((jlength (jget (this).names)) - 1))))))) && ((jlength params) > (jlength types))) $ do
                 valueIndex <- jpure ((if (jtoObject ("=") == jtoObject ((jindex params ((jint ((jlength types) - 1)))))) then (jlength types) else (jint ((jlength types) + 1))))
                 when (valueIndex < (jlength params)) $ do
-                    hoisted_N69794 <- jpure ((jlength args))
-                    assignedValue <- (fmap jtoObject (Frame.number frame (jindex params (valueIndex))))
-                    jsetIndex args ((jint (hoisted_N69794 - 1))) (assignedValue)
+                    hoisted_N70391 <- jpure ((jlength args))
+                    hoisted_N70438 <- (GDExtensionExpressionFrame.number frame (jindex params (valueIndex)))
+                    jsetIndex args ((jint (hoisted_N70391 - 1))) ((jtoObject (Prelude.realToFrac (hoisted_N70438) :: Double)))
             Control.Monad.void (GDExtensionExpression.processExtensionParams this args (jnewArray ((jlength args)) 0 :: JavaArray (Int)) (jnewArray ((jlength args)) 0 :: JavaArray (Int64)) (jnewArray ((jlength args)) 0.0 :: JavaArray (Float)))
         jpure (True)
 
@@ -266,17 +269,18 @@ initializeBehavior_super object_ a1 a2 a3 = (initializeBehavior_impl (javaCast o
 
 initializeBehavior_impl :: GDExtensionExpression -> BasicArrayList.BasicArrayList -> String -> JavaArray (JavaArray (String)) -> IO (())
 initializeBehavior_impl this layers !behavior defaults = do
-        hoisted_N70686 <- (GDSceneGlobals.current)
-        variables <- jpure ((jget ((jget (hoisted_N70686).instructions)).variables))
+        hoisted_N71361 <- (GDSceneGlobals.current)
+        variables <- jpure ((jget ((jget (hoisted_N71361).instructions)).variables))
         initialized <- jpure ((jconcatStrings [("__behavior."), (behavior), (".__initialized")]))
         forM_ [0 .. (jio (BasicArrayList.size layers)) - 1] $ \i -> javaIteration (pure ()) $ do
-            hoisted_N70809 <- (BasicArrayList.get layers i)
-            layer <- jpure ((javaCast hoisted_N70809 :: GDGameLayer.GDGameLayer))
+            hoisted_N71498 <- (BasicArrayList.get layers i)
+            layer <- jpure ((javaCast hoisted_N71498 :: GDGameLayer.GDGameLayer))
             (GDInstructionVariables.has variables (jget (layer).gdObject) initialized) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
                 throwIO JavaContinue
             parameters <- jpure ((jarrayFromList [(jtoObject defaults), (jtoObject layer), (jtoObject behavior)]))
             Control.Monad.void (GDExtensionExpression.processExtensionParams this parameters (jnewArray (3) 0 :: JavaArray (Int)) (jnewArray (3) 0 :: JavaArray (Int64)) (jnewArray (3) 0.0 :: JavaArray (Float)))
-            Control.Monad.void (GDInstructionVariables.set variables (jget (layer).gdObject) initialized True)
+            hoisted_N71820 <- jpure ((jget (layer).gdObject))
+            Control.Monad.void (GDInstructionVariables.set variables (hoisted_N71820) initialized (True))
         pure ()
 
 
@@ -289,8 +293,8 @@ stepBehavior_super object_ a1 a2 a3 = (stepBehavior_impl (javaCast object_ :: GD
 stepBehavior_impl :: GDExtensionExpression -> BasicArrayList.BasicArrayList -> String -> JavaArray (JavaArray (String)) -> IO (())
 stepBehavior_impl this layers !behavior defaults = do
         forM_ [0 .. (jio (BasicArrayList.size layers)) - 1] $ \i -> javaIteration (pure ()) $ do
-            hoisted_N71346 <- (BasicArrayList.get layers i)
-            layer <- jpure ((javaCast hoisted_N71346 :: GDGameLayer.GDGameLayer))
+            hoisted_N72104 <- (BasicArrayList.get layers i)
+            layer <- jpure ((javaCast hoisted_N72104 :: GDGameLayer.GDGameLayer))
             (GDInstructionState.enabled ((jget ((jio (GDSceneGlobals.current))).instructions)) layer behavior) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
                 throwIO JavaContinue
             parameters <- jpure ((jarrayFromList [(jtoObject defaults), (jtoObject layer), (jtoObject behavior)]))
@@ -321,13 +325,13 @@ numericParameter_impl this !position = do
 
 
 -- throws Exception
-evaluate :: (JavaObjectClass this_) => this_ -> Frame.Frame -> IO (())
+evaluate :: (JavaObjectClass this_) => this_ -> GDExtensionExpressionFrame.GDExtensionExpressionFrame -> IO (())
 evaluate object_ a1 = jmethod object_ "evaluate" (\() -> (evaluate_impl (javaCast object_ :: GDExtensionExpression))) () a1
 
-evaluate_super :: (JavaObjectClass this_) => this_ -> Frame.Frame -> IO (())
+evaluate_super :: (JavaObjectClass this_) => this_ -> GDExtensionExpressionFrame.GDExtensionExpressionFrame -> IO (())
 evaluate_super object_ a1 = (evaluate_impl (javaCast object_ :: GDExtensionExpression)) a1
 
-evaluate_impl :: GDExtensionExpression -> Frame.Frame -> IO (())
+evaluate_impl :: GDExtensionExpression -> GDExtensionExpressionFrame.GDExtensionExpressionFrame -> IO (())
 evaluate_impl this frame = do
         javaThrow ((JavaException "UnsupportedOperationException" "Missing expression body"))
         pure ()
@@ -343,5 +347,5 @@ getReturnValue_impl :: GDExtensionExpression -> IO (Any.Any)
 getReturnValue_impl this = do
         jpure ((jtoObject (jget (this).result)))
 
--- Java nested class Frame: move it to its own module Frame
+-- Java nested class GDExtensionExpressionFrame: move it to its own module GDExtensionExpressionFrame
 

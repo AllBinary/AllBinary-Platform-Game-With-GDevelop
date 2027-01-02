@@ -53,8 +53,8 @@ type GDObject =
     [<DefaultValue(false)>] val mutable basicColor : BasicColor
     [<DefaultValue(false)>] val mutable widthAtInitialScale : int
     [<DefaultValue(false)>] val mutable heightAtInitialScale : int
-    [<DefaultValue(false)>] val mutable width_jfield : int
-    [<DefaultValue(false)>] val mutable height_jfield : int
+    [<DefaultValue(false)>] val mutable width : int
+    [<DefaultValue(false)>] val mutable height : int
     [<DefaultValue(false)>] val mutable halfWidth : int
     [<DefaultValue(false)>] val mutable halfHeight : int
     [<DefaultValue(false)>] val mutable updateSinceSetAngle : bool
@@ -180,13 +180,13 @@ type GDObject =
     default this.updateScale(scaleX: float32, scaleY: float32) : unit =
         this.initScaleX <- scaleX
         this.initScaleY <- scaleY
-        this.updateSize(JR.d2i(float ((float32 (float32 (this.width_jfield)) * scaleX))), JR.d2i(float ((float32 (float32 (this.height_jfield)) * scaleY))))
+        this.updateSize(JR.d2i(float (((float32 (this.width)) * scaleX))), JR.d2i(float (((float32 (this.height)) * scaleY))))
         ()
     
     abstract updateSize : width: int * height: int -> unit
     default this.updateSize(width: int, height: int) : unit =
-        this.width_jfield <- width
-        this.height_jfield <- height
+        this.width <- width
+        this.height <- height
         this.halfWidth <- width / 2
         this.halfHeight <- height / 2
     
@@ -246,11 +246,11 @@ type GDObject =
     
     abstract Width : graphicsCanBeNull: Graphics -> int
     default this.Width(graphicsCanBeNull: Graphics) : int =
-        this.width_jfield
+        this.width
     
     abstract Height : graphicsCanBeNull: Graphics -> int
     default this.Height(graphicsCanBeNull: Graphics) : int =
-        this.height_jfield
+        this.height
     
     abstract addX : change: float -> unit
     default this.addX(change: float) : unit =
@@ -314,11 +314,11 @@ type GDObject =
     
     abstract XFromAngleAndDistance : degrees: float * distance: float -> float
     default this.XFromAngleAndDistance(degrees: float, distance: float) : float =
-        float (float (this.CenterX())) + (distance * JMath.cos(JMath.toRadians(degrees)))
+        (float (this.CenterX())) + (distance * JMath.cos(JMath.toRadians(degrees)))
     
     abstract YFromAngleAndDistance : degrees: float * distance: float -> float
     default this.YFromAngleAndDistance(degrees: float, distance: float) : float =
-        float (float (this.CenterY())) + (distance * JMath.sin(JMath.toRadians(degrees)))
+        (float (this.CenterY())) + (distance * JMath.sin(JMath.toRadians(degrees)))
     
     abstract BoundingBoxCenterX : unit -> int
     default this.BoundingBoxCenterX() : int =
@@ -348,14 +348,14 @@ type GDObject =
     default this.intersectsCenteredParts(box_: GDObject) : bool =
         let mutable jflow = 0
         let mutable jret : bool = Unchecked.defaultof<bool>
-        if (this.scaleX = float32 (0.0f)) || (this.scaleY = float32 (0.0f)) then
+        if (this.scaleX = (0.0f)) || (this.scaleY = (0.0f)) then
             jret <- false
             jflow <- 1
         if jflow = 0 then
-            let mutable cx : float = (((float (float (box_.X())) + (float (float (box_.width_jfield)) * 0.5)) - (box_.boxOriginX * float (float (JMath.abs(box_.scaleX))))) - float (float (this.X()))) / float (float (this.scaleX))
-            let mutable cy : float = (((float (float (box_.Y())) + (float (float (box_.height_jfield)) * 0.5)) - (box_.boxOriginY * float (float (JMath.abs(box_.scaleY))))) - float (float (this.Y()))) / float (float (this.scaleY))
-            let mutable halfWidth : float = JMath.abs(((float (float (box_.width_jfield)) * 0.5) / float (float (this.scaleX))))
-            let mutable halfHeight : float = JMath.abs(((float (float (box_.height_jfield)) * 0.5) / float (float (this.scaleY))))
+            let mutable cx : float = ((((float (box_.X())) + ((float (box_.width)) * 0.5)) - (box_.boxOriginX * (float (JMath.abs(box_.scaleX))))) - (float (this.X()))) / (float (this.scaleX))
+            let mutable cy : float = ((((float (box_.Y())) + ((float (box_.height)) * 0.5)) - (box_.boxOriginY * (float (JMath.abs(box_.scaleY))))) - (float (this.Y()))) / (float (this.scaleY))
+            let mutable halfWidth : float = JMath.abs((((float (box_.width)) * 0.5) / (float (this.scaleX))))
+            let mutable halfHeight : float = JMath.abs((((float (box_.height)) * 0.5) / (float (this.scaleY))))
             let jarr2 = this.collisionParts()
             let mutable ji2 = 0
             while jflow = 0 && (ji2 < jarr2.Length) do
@@ -365,9 +365,9 @@ type GDObject =
                 let mutable edge : int = -4
                 while jflow = 0 && (edge < vertices.Length) do
                     let mutable next : int = (if (edge + 2) = vertices.Length then 0 else edge + 2)
-                    let mutable nx : float = (if edge < 0 then ((if edge = (-4) then 1 else 0)) else vertices.[next + 1] - vertices.[edge + 1])
-                    let mutable ny : float = (if edge < 0 then ((if edge = (-2) then 1 else 0)) else vertices.[edge] - vertices.[next])
-                    if (nx = float (0.0)) && (ny = float (0.0)) then
+                    let mutable nx : float = (if edge < 0 then float (((if edge = (-4) then 1 else 0))) else vertices.[next + 1] - vertices.[edge + 1])
+                    let mutable ny : float = (if edge < 0 then float (((if edge = (-2) then 1 else 0))) else vertices.[edge] - vertices.[next])
+                    if (nx = (0.0)) && (ny = (0.0)) then
                         jflow <- 200003
                     if jflow = 0 then
                         let mutable radius : float = (halfWidth * JMath.abs(nx)) + (halfHeight * JMath.abs(ny))
@@ -402,26 +402,26 @@ type GDObject =
         let mutable radians : float = JMath.toRadians(float (this.Angle()))
         let mutable cosine : float = JMath.cos(radians)
         let mutable sine : float = JMath.sin(radians)
-        let mutable x : float = (float (float (this.width_jfield)) * 0.5) - originX
-        let mutable y : float = (float (float (this.height_jfield)) * 0.5) - originY
-        this.boxOriginX <- (float (float (this.width_jfield)) * 0.5) - ((x * cosine) - (y * sine))
-        this.boxOriginY <- (float (float (this.height_jfield)) * 0.5) - ((x * sine) + (y * cosine))
+        let mutable x : float = ((float (this.width)) * 0.5) - originX
+        let mutable y : float = ((float (this.height)) * 0.5) - originY
+        this.boxOriginX <- ((float (this.width)) * 0.5) - ((x * cosine) - (y * sine))
+        this.boxOriginY <- ((float (this.height)) * 0.5) - ((x * sine) + (y * cosine))
     
     abstract CenterX : unit -> int
     default this.CenterX() : int =
-        (if this.centerAtOrigin then this.X() else (this.X() + (this.width_jfield / 2)) - JR.d2i(float ((float (float (this.width_jfield)) * this.maskAnchorX))))
+        (if this.centerAtOrigin then this.X() else (this.X() + (this.width / 2)) - JR.d2i(float (((float (this.width)) * this.maskAnchorX))))
     
     abstract CenterY : unit -> int
     default this.CenterY() : int =
-        (if this.centerAtOrigin then this.Y() else (this.Y() + (this.height_jfield / 2)) - JR.d2i(float ((float (float (this.height_jfield)) * this.maskAnchorY))))
+        (if this.centerAtOrigin then this.Y() else (this.Y() + (this.height / 2)) - JR.d2i(float (((float (this.height)) * this.maskAnchorY))))
     
     abstract X2 : unit -> int
     default this.X2() : int =
-        this.xP + this.width_jfield
+        this.xP + this.width
     
     abstract Y2 : unit -> int
     default this.Y2() : int =
-        this.yP + this.height_jfield
+        this.yP + this.height
     
     abstract PointX : point: GPoint -> int
     default this.PointX(point: GPoint) : int =
@@ -430,8 +430,8 @@ type GDObject =
             adjustedAngle <- adjustedAngle - 360
         while adjustedAngle < 0 do
             adjustedAngle <- adjustedAngle + 360
-        let mutable x : int = JR.idiv(int ((this.noDecimalTrigTable.cos(adjustedAngle) * int64 (int64 (((point.getX() - this.halfWidth) - (this.halfWidth / 2)))))), this.noDecimalTrigTable.SCALE)
-        int (((float32 (float32 (this.xP)) + (float32 (float32 (x)) * this.offsetX)) + float32 (this.offsetBehavior.PointX(this.halfWidth))))
+        let mutable x : int = JR.idiv(int ((this.noDecimalTrigTable.cos(adjustedAngle) * (int64 (((point.getX() - this.halfWidth) - (this.halfWidth / 2)))))), this.noDecimalTrigTable.SCALE)
+        JR.d2i(float ((((float32 (this.xP)) + ((float32 (x)) * this.offsetX)) + (float32 (this.offsetBehavior.PointX(this.halfWidth))))))
     
     abstract PointY : point: GPoint -> int
     default this.PointY(point: GPoint) : int =
@@ -443,12 +443,12 @@ type GDObject =
         while adjustedAngle < 0 do
             adjustedAngle <- adjustedAngle + 360
         if point.getX() > this.halfWidth then
-            let mutable y : int = JR.idiv(int ((this.noDecimalTrigTable.sin(adjustedAngle) * int64 (int64 ((point.getY() - (this.halfHeight / 2)))))), this.noDecimalTrigTable.SCALE)
-            jret <- int (((float32 (float32 (this.yP)) + (float32 (float32 (y)) * this.offsetY)) + float32 (this.offsetBehavior.PointY(this.halfHeight))))
+            let mutable y : int = JR.idiv(int ((this.noDecimalTrigTable.sin(adjustedAngle) * (int64 ((point.getY() - (this.halfHeight / 2)))))), this.noDecimalTrigTable.SCALE)
+            jret <- JR.d2i(float ((((float32 (this.yP)) + ((float32 (y)) * this.offsetY)) + (float32 (this.offsetBehavior.PointY(this.halfHeight))))))
             jflow <- 1
         else
-            let mutable y : int = JR.idiv(int ((this.noDecimalTrigTable.sin(adjustedAngle) * int64 (int64 (-((point.getY() - (this.halfHeight / 2))))))), this.noDecimalTrigTable.SCALE)
-            jret <- int (((float32 (float32 (this.yP)) + (float32 (float32 (y)) * this.offsetY)) + float32 (this.offsetBehavior.PointY(this.halfHeight))))
+            let mutable y : int = JR.idiv(int ((this.noDecimalTrigTable.sin(adjustedAngle) * (int64 (-((point.getY() - (this.halfHeight / 2))))))), this.noDecimalTrigTable.SCALE)
+            jret <- JR.d2i(float ((((float32 (this.yP)) + ((float32 (y)) * this.offsetY)) + (float32 (this.offsetBehavior.PointY(this.halfHeight))))))
             jflow <- 1
         jret
     
@@ -460,11 +460,11 @@ type GDObject =
     default this.setAngle(angle: int16, gameLayer: GDGameLayer) : unit =
         this.updateSinceSetAngle <- false
         let mutable adjustedAngle : int16 = angle
-        while int (int (adjustedAngle)) > 359 do
+        while (int (adjustedAngle)) > 359 do
             adjustedAngle <- int16 (int (adjustedAngle) - 360)
-        while int (int (adjustedAngle)) < 0 do
+        while (int (adjustedAngle)) < 0 do
             adjustedAngle <- int16 (int (adjustedAngle) + 360)
-        let mutable change : int16 = int16 ((int (adjustedAngle) - int (this.angleP)))
+        let mutable change : int16 = int16 (((int (adjustedAngle)) - (int (this.angleP))))
         this.angleP <- adjustedAngle
         gameLayer.setRotation(change)
         ()
@@ -512,7 +512,7 @@ type GDObject =
         let mutable positionStrings : PositionStrings = PositionStrings.getInstance()
         let mutable commonLabels : CommonLabels = CommonLabels.getInstance()
         let mutable stringBuilder : StringMaker = (new StringMaker())
-        stringBuilder.append(gdObjectStrings.GDOBJECT).append(CommonSeps.getInstance().COLON).append(this.name).append(commonSeps.SPACE).append(positionStrings.X_LABEL).appendint(this.xP).append(positionStrings.Y_LABEL).appendint(this.yP).append(commonLabels.WIDTH_LABEL).appendint(this.width_jfield).append(commonLabels.HEIGHT_LABEL).appendint(this.height_jfield).ToString()
+        stringBuilder.append(gdObjectStrings.GDOBJECT).append(CommonSeps.getInstance().COLON).append(this.name).append(commonSeps.SPACE).append(positionStrings.X_LABEL).appendint(this.xP).append(positionStrings.Y_LABEL).appendint(this.yP).append(commonLabels.WIDTH_LABEL).appendint(this.width).append(commonLabels.HEIGHT_LABEL).appendint(this.height).ToString()
     
     override this.ToString() : string =
         let mutable commonSeps : CommonSeps = CommonSeps.getInstance()
@@ -521,6 +521,6 @@ type GDObject =
         let mutable commonLabels : CommonLabels = CommonLabels.getInstance()
         let mutable gdObjectStrings : GDObjectStrings = GDObjectStrings.getInstance()
         let mutable stringBuilder : StringMaker = (new StringMaker())
-        stringBuilder.append(gdObjectStrings.GDOBJECT).append(CommonSeps.getInstance().COLON).append(this.name).appendint(JR.hashCode(this)).append(commonSeps.SPACE).append(positionStrings.X_LABEL).appendint(this.xP).append(positionStrings.Y_LABEL).appendint(this.yP).append(commonSeps.SPACE).append(positionStrings.Z_LABEL).appendint(this.zOrder).append(commonSeps.SPACE).append(commonLabels.WIDTH_LABEL).appendint(this.width_jfield).append(commonSeps.SPACE).append(commonLabels.HEIGHT_LABEL).appendint(this.height_jfield).append(commonSeps.SPACE).append(commonLabels.WIDTH_LABEL).appendint(this.halfWidth).append(commonSeps.SPACE).append(commonLabels.HEIGHT_LABEL).appendint(this.halfHeight).append(commonSeps.SPACE).append(graphicsStrings.ANIMATION).appendint(this.animation).append(commonSeps.SPACE).append(graphicsStrings.ANGLE).append(commonSeps.COLON).appendint(int (int (this.angleP))).append(commonSeps.SPACE).append(graphicsStrings.MOVEMENT_ANGLE).append(commonSeps.COLON).appendint(this.movement_angle).append(commonSeps.SPACE).append(graphicsStrings.ROTATION).append(commonSeps.COLON).appendfloat(this.rotationP).append(commonSeps.SPACE).append(graphicsStrings.OPACITY).append(commonSeps.COLON).appendfloat(this.opacity).ToString()
+        stringBuilder.append(gdObjectStrings.GDOBJECT).append(CommonSeps.getInstance().COLON).append(this.name).appendint(JR.hashCode(this)).append(commonSeps.SPACE).append(positionStrings.X_LABEL).appendint(this.xP).append(positionStrings.Y_LABEL).appendint(this.yP).append(commonSeps.SPACE).append(positionStrings.Z_LABEL).appendint(this.zOrder).append(commonSeps.SPACE).append(commonLabels.WIDTH_LABEL).appendint(this.width).append(commonSeps.SPACE).append(commonLabels.HEIGHT_LABEL).appendint(this.height).append(commonSeps.SPACE).append(commonLabels.WIDTH_LABEL).appendint(this.halfWidth).append(commonSeps.SPACE).append(commonLabels.HEIGHT_LABEL).appendint(this.halfHeight).append(commonSeps.SPACE).append(graphicsStrings.ANIMATION).appendint(this.animation).append(commonSeps.SPACE).append(graphicsStrings.ANGLE).append(commonSeps.COLON).appendint(int (this.angleP)).append(commonSeps.SPACE).append(graphicsStrings.MOVEMENT_ANGLE).append(commonSeps.COLON).appendint(this.movement_angle).append(commonSeps.SPACE).append(graphicsStrings.ROTATION).append(commonSeps.COLON).appendfloat(this.rotationP).append(commonSeps.SPACE).append(graphicsStrings.OPACITY).append(commonSeps.COLON).appendfloat(this.opacity).ToString()
 
 

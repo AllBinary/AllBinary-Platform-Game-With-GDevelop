@@ -25,13 +25,15 @@ type GDNodeStatsFactory =
     static member instance with get() : BaseGDNodeStats = (GDNodeStatsFactory.jclinit(); GDNodeStatsFactory.jcell_instance) and set (jvalue: BaseGDNodeStats) = (GDNodeStatsFactory.jclinit(); GDNodeStatsFactory.jcell_instance <- jvalue)
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not GDNodeStatsFactory.jclinitDone then
-            GDNodeStatsFactory.jclinitDone <- true
-            GDNodeStatsFactory.jclinitBody()
+        if not GDNodeStatsFactory.jclinitDone then GDNodeStatsFactory.jclinitRun()
+    static member private jclinitRun() : unit =
+        GDNodeStatsFactory.jclinitDone <- true
+        try GDNodeStatsFactory.jclinitBody() with jex -> JR.clinitFailed(jex)
     static member private jclinitBody() : unit =
         GDNodeStatsFactory.jcell_instance <- (new BaseGDNodeStats())
         ()
     new () as this =
+        GDNodeStatsFactory.jclinit()
         { inherit BaseGDNodeStats() }
         then
             this.jfields_GDNodeStatsFactory()
@@ -41,6 +43,7 @@ type GDNodeStatsFactory =
         ()
     
     static member getInstance() : BaseGDNodeStats =
+        GDNodeStatsFactory.jclinit()
         GDNodeStatsFactory.instance
     
     override this.reset() : unit =

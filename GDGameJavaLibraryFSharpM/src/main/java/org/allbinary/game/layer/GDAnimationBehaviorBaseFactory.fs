@@ -22,16 +22,19 @@ type GDAnimationBehaviorBaseFactory =
     static member instance with get() : GDAnimationBehaviorBaseFactory = (GDAnimationBehaviorBaseFactory.jclinit(); GDAnimationBehaviorBaseFactory.jcell_instance) and set (jvalue: GDAnimationBehaviorBaseFactory) = (GDAnimationBehaviorBaseFactory.jclinit(); GDAnimationBehaviorBaseFactory.jcell_instance <- jvalue)
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not GDAnimationBehaviorBaseFactory.jclinitDone then
-            GDAnimationBehaviorBaseFactory.jclinitDone <- true
-            GDAnimationBehaviorBaseFactory.jclinitBody()
+        if not GDAnimationBehaviorBaseFactory.jclinitDone then GDAnimationBehaviorBaseFactory.jclinitRun()
+    static member private jclinitRun() : unit =
+        GDAnimationBehaviorBaseFactory.jclinitDone <- true
+        try GDAnimationBehaviorBaseFactory.jclinitBody() with jex -> JR.clinitFailed(jex)
     static member private jclinitBody() : unit =
         GDAnimationBehaviorBaseFactory.jcell_instance <- (new GDAnimationBehaviorBaseFactory())
         ()
     new () =
+        GDAnimationBehaviorBaseFactory.jclinit()
         {  }
     
     static member getInstance() : GDAnimationBehaviorBaseFactory =
+        GDAnimationBehaviorBaseFactory.jclinit()
         GDAnimationBehaviorBaseFactory.instance
     
     abstract create : unit -> GDAnimationBehaviorBase

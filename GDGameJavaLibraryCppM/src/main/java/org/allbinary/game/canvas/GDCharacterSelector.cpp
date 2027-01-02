@@ -86,7 +86,7 @@ GDCharacterSelector::GDCharacterSelector(JavaBlank javaBlank) {
         }
 
         auto GDCharacterSelector::EMPTY_owner() -> JavaVar<GDCharacterSelector*>& { static JavaOnce<JavaVar<GDCharacterSelector*>> value; return value.get([](JavaVar<GDCharacterSelector*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDCharacterSelector>(JavaTemps().keep((JavaArray<std::string>(0))), JavaTemps().keep((JavaArray<int32_t>(0))), JavaTemps().keep((JavaArray<JavaArray<std::string>>(0)))).get())); }); }
-/*final*/JavaFin<GDCharacterSelector*> GDCharacterSelector::EMPTY = std::move(GDCharacterSelector::EMPTY_owner());
+decltype(GDCharacterSelector::EMPTY) GDCharacterSelector::EMPTY = std::move(GDCharacterSelector::EMPTY_owner());
 
 GDCharacterSelector::Card::Card(JavaBlank javaBlank) {
             (void) javaBlank;

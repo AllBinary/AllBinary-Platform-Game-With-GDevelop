@@ -25,6 +25,7 @@ import qualified GHC.Float
 import qualified GDGameLayer -- same package or java.lang
 import qualified GDRichText -- same package or java.lang
 import qualified GDObject -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified ArrayList -- java.util.ArrayList
 import qualified Arrays -- java.util.Arrays
 import qualified Graphics -- javax.microedition.lcdui.Graphics
@@ -207,16 +208,16 @@ begin_impl this map !follow !round !rotate !padding !range !speed !left !top !ar
         jset (this).round (round)
         jset (this).rotate (rotate)
         jset (this).speed (speed)
-        jset (this).sweep (((let { remainderLeft_ = (((jget (this).sweep) + (((Prelude.fromIntegral elapsed) * speed) * 0.001))); remainderRight_ = 360.0 } in remainderLeft_ - Prelude.fromIntegral (Prelude.truncate (remainderLeft_ / remainderRight_) :: Integer) * remainderRight_)))
-        jset (this).focusX ((left + (areaWidth / 2.0)))
-        jset (this).focusY ((top + (areaHeight / 2.0)))
-        jset (this).angle (0.0)
-        jset (this).radiusX ((jmax (1) (((Prelude.fromIntegral (jget (this).width)) / 2.0) - padding)))
-        jset (this).radiusY ((jmax (1) (((Prelude.fromIntegral (jget (this).height)) / 2.0) - padding)))
-        hoisted_N66966 <- jpure ((jget (this).radiusX))
-        jset (this).scaleX ((hoisted_N66966 / (jmax (1) (if follow then range else (areaWidth / 2.0)))))
-        hoisted_N67062 <- jpure ((jget (this).radiusY))
-        jset (this).scaleY ((hoisted_N67062 / (jmax (1) (if follow then range else (areaHeight / 2.0)))))
+        jset (this).sweep (((let { remainderLeft_ = (((jget (this).sweep) + ((((Prelude.fromIntegral elapsed)) * speed) * 0.001))); remainderRight_ = ((360 :: Double)) } in remainderLeft_ - Prelude.fromIntegral (Prelude.truncate (remainderLeft_ / remainderRight_) :: Integer) * remainderRight_)))
+        jset (this).focusX ((left + (areaWidth / ((2 :: Double)))))
+        jset (this).focusY ((top + (areaHeight / ((2 :: Double)))))
+        jset (this).angle ((0 :: Double))
+        jset (this).radiusX ((jmax (1 :: Double) ((((Prelude.fromIntegral (jget (this).width))) / 2.0) - padding)))
+        jset (this).radiusY ((jmax (1 :: Double) ((((Prelude.fromIntegral (jget (this).height))) / 2.0) - padding)))
+        hoisted_N67197 <- jpure ((jget (this).radiusX))
+        jset (this).scaleX ((hoisted_N67197 / (jmax (1 :: Double) (if follow then range else (areaWidth / ((2 :: Double)))))))
+        hoisted_N67323 <- jpure ((jget (this).radiusY))
+        jset (this).scaleY ((hoisted_N67323 / (jmax (1 :: Double) (if follow then range else (areaHeight / ((2 :: Double)))))))
         pure ()
 
 
@@ -231,15 +232,15 @@ focus_impl this candidates = do
     javaCatchReturn $ do
         when ((Prelude.not (jget (this).follow)) || ((jio (BasicArrayList.size candidates)) == 0)) $ do
             javaReturn (())
-        hoisted_N67522 <- (BasicArrayList.get candidates 0)
-        target <- jpure ((javaCast hoisted_N67522 :: GDGameLayer.GDGameLayer))
-        hoisted_N67596 <- (GDObject.centerX ((jget (target).gdObject)))
-        jset (this).focusX ((Prelude.fromIntegral (jint ((jint (hoisted_N67596 + (jget (this).shiftX))) - (jget (target).viewOriginX)))))
-        hoisted_N67677 <- (GDObject.centerY ((jget (target).gdObject)))
-        jset (this).focusY ((Prelude.fromIntegral (jint ((jint (hoisted_N67677 + (jget (this).shiftY))) - (jget (target).viewOriginY)))))
+        hoisted_N67820 <- (BasicArrayList.get candidates 0)
+        target <- jpure ((javaCast hoisted_N67820 :: GDGameLayer.GDGameLayer))
+        hoisted_N67908 <- (GDObject.centerX ((jget (target).gdObject)))
+        jset (this).focusX ((Prelude.fromIntegral (jint ((jint (hoisted_N67908 + (jget (this).shiftX))) - (jget (target).viewOriginX)))))
+        hoisted_N68015 <- (GDObject.centerY ((jget (target).gdObject)))
+        jset (this).focusY ((Prelude.fromIntegral (jint ((jint (hoisted_N68015 + (jget (this).shiftY))) - (jget (target).viewOriginY)))))
         readIORef (this).rotate >>= \javaGuardValue_ -> when javaGuardValue_ $ do
-            hoisted_N67773 <- (GDObject.angle_j0 ((jget (target).gdObject)))
-            jset (this).angle ((Prelude.fromIntegral (Prelude.negate (Prelude.fromIntegral hoisted_N67773 :: Int))))
+            hoisted_N68140 <- (GDObject.angle_j0 ((jget (target).gdObject)))
+            jset (this).angle ((Prelude.fromIntegral (Prelude.negate (Prelude.fromIntegral hoisted_N68140 :: Int))))
     pure ()
 
 
@@ -256,34 +257,35 @@ mark_impl this layers !color !shape !size !edge !rotateMarker = do
         cos <- jpure ((Prelude.cos ((jget (this).angle) * pi / 180)))
         sin <- jpure ((Prelude.sin ((jget (this).angle) * pi / 180)))
         forM_ [0 .. (jio (BasicArrayList.size layers)) - 1] $ \i -> javaIteration (pure ()) $ do
-            hoisted_N68099 <- (BasicArrayList.get layers i)
-            layer <- jpure ((javaCast hoisted_N68099 :: GDGameLayer.GDGameLayer))
+            hoisted_N68492 <- (BasicArrayList.get layers i)
+            layer <- jpure ((javaCast hoisted_N68492 :: GDGameLayer.GDGameLayer))
             (GDGameLayer.isDestroyed layer) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
                 throwIO JavaContinue
-            hoisted_N68211 <- (GDObject.centerX ((jget (layer).gdObject)))
-            dx <- jpure (((Prelude.fromIntegral (jint ((jint (hoisted_N68211 + (jget (this).shiftX))) - (jget (layer).viewOriginX)))) - (jget (this).focusX)))
-            hoisted_N68318 <- (GDObject.centerY ((jget (layer).gdObject)))
-            dy <- jpure (((Prelude.fromIntegral (jint ((jint (hoisted_N68318 + (jget (this).shiftY))) - (jget (layer).viewOriginY)))) - (jget (this).focusY)))
+            hoisted_N68619 <- (GDObject.centerX ((jget (layer).gdObject)))
+            dx <- jpure ((((Prelude.fromIntegral (jint ((jint (hoisted_N68619 + (jget (this).shiftX))) - (jget (layer).viewOriginX))))) - (jget (this).focusX)))
+            hoisted_N68754 <- (GDObject.centerY ((jget (layer).gdObject)))
+            dy <- jpure ((((Prelude.fromIntegral (jint ((jint (hoisted_N68754 + (jget (this).shiftY))) - (jget (layer).viewOriginY))))) - (jget (this).focusY)))
             x <- newIORef =<< jpure (((((dx * cos) - (dy * sin))) * (jget (this).scaleX)) :: Double)
             y <- newIORef =<< jpure (((((dy * cos) + (dx * sin))) * (jget (this).scaleY)) :: Double)
-            hoisted_N68596 <- jpure ((jget (this).round))
-            distance <- jpure ((if hoisted_N68596 then (jio (Math.hypot ((jget x) / (jget (this).radiusX)) ((jget y) / (jget (this).radiusY)))) else (jmax (Prelude.abs ((jget x) / (jget (this).radiusX))) (Prelude.abs ((jget y) / (jget (this).radiusY))))))
-            when (distance > 1.0) $ do
+            hoisted_N69080 <- jpure ((jget (this).round))
+            distance <- jpure ((if hoisted_N69080 then (jhypot ((jget x) / (jget (this).radiusX)) ((jget y) / (jget (this).radiusY))) else (jmax (Prelude.abs ((jget x) / (jget (this).radiusX))) (Prelude.abs ((jget y) / (jget (this).radiusY))))))
+            when (distance > ((1 :: Double))) $ do
                 when (Prelude.not edge) $ do
                     throwIO JavaContinue
                 jset x (((jget x) / distance))
                 jset y (((jget y) / distance))
             readIORef (this).used >>= \javaGuardValue_ -> when (javaGuardValue_ == (jio (ArrayList.size ((jget (this).dots))))) $ do
                 Control.Monad.void (ArrayList.add ((jget (this).dots)) (jnewArray (6) 0 :: JavaArray (Int)))
-            hoisted_N69026 <- jpure ((jpostIncrement (this).used (jint . (+ 1))))
-            dot <- (fmap (\value_ -> javaCast value_ :: JavaArray (Int)) (ArrayList.get ((jget (this).dots)) (hoisted_N69026)))
-            jsetIndex dot (0) ((Prelude.fromInteger (jnumericInteger (jroundd (jget x)))))
-            jsetIndex dot (1) ((Prelude.fromInteger (jnumericInteger (jroundd (jget y)))))
+            hoisted_N69590 <- jpure ((jpostIncrement (this).used (jint . (+ 1))))
+            hoisted_N69563 <- (ArrayList.get ((jget (this).dots)) (hoisted_N69590))
+            dot <- jpure ((javaCast hoisted_N69563 :: JavaArray (Int)))
+            jsetIndex dot (0) ((jint (Prelude.fromIntegral (jroundd (jget x)))))
+            jsetIndex dot (1) ((jint (Prelude.fromIntegral (jroundd (jget y)))))
             jsetIndex dot (2) (rgb)
-            jsetIndex dot (3) ((jmax (1) (Prelude.fromInteger (jnumericInteger (jroundd (size / 2.0))))))
+            jsetIndex dot (3) ((jmax (1) (jint (Prelude.fromIntegral (jroundd (size / ((2 :: Double))))))))
             jsetIndex dot (4) ((if ("Square" == shape) then 4 else (if ("Triangle" == shape) then 3 else (if ("Star" == shape) then 10 else (if ("Diamond" == shape) then 8 else 0)))))
-            hoisted_N69489 <- jpure ((jget (this).angle))
-            jsetIndex dot (5) (((jd2i hoisted_N69489) + ((if rotateMarker then (jio (GDObject.angle_j0 ((jget (layer).gdObject)))) else 0))))
+            hoisted_N70145 <- jpure ((jget (this).angle))
+            jsetIndex dot (5) ((jint ((jd2i hoisted_N70145) + ((Prelude.fromIntegral (Prelude.fromIntegral ((if rotateMarker then (jio (GDObject.angle_j0 ((jget (layer).gdObject)))) else 0)) :: Int))))))
         pure ()
 
 
@@ -309,8 +311,8 @@ line_impl :: GDMinimap -> Int -> Int -> Int -> Int -> Int -> IO (())
 line_impl this !x1 !y1 !x2 !y2 !rgb = do
         length <- jpure ((jmax (1) (jmax (Prelude.abs (jint (x2 - x1))) (Prelude.abs (jint (y2 - y1))))))
         forM_ [0 .. length] $ \i -> javaIteration (pure ()) $ do
-            x <- jpure ((x1 + (jroundf (((Prelude.fromIntegral ((jint (x2 - x1)))) * (Prelude.fromIntegral i)) / (Prelude.fromIntegral length)))))
-            y <- jpure ((y1 + (jroundf (((Prelude.fromIntegral ((jint (y2 - y1)))) * (Prelude.fromIntegral i)) / (Prelude.fromIntegral length)))))
+            x <- jpure ((jint (x1 + (jroundf ((((Prelude.fromIntegral ((jint (x2 - x1))))) * (Prelude.fromIntegral i)) / ((Prelude.fromIntegral length)))))))
+            y <- jpure ((jint (y1 + (jroundf ((((Prelude.fromIntegral ((jint (y2 - y1))))) * (Prelude.fromIntegral i)) / ((Prelude.fromIntegral length)))))))
             when ((((x >= 0) && (x < (jget (this).width))) && (y >= 0)) && (y < (jget (this).height))) $ do
                 jsetIndex ((jget (this).pixels)) ((jint ((jint (y * (jget (this).width))) + x))) (((0xff000000 - 0x100000000) Data.Bits..|. rgb))
         pure ()
@@ -333,30 +335,31 @@ paint_impl this graphics !left !top = do
             Control.Monad.void (Arrays.fill (jget (this).pixels) 0)
         cx <- jpure ((jidiv (jget (this).width) 2))
         cy <- jpure ((jidiv (jget (this).height) 2))
-        readIORef (this).speed >>= \javaGuardValue_ -> when (javaGuardValue_ /= 0.0) $ do
-            hoisted_N71044 <- jpure ((jget (this).radiusX))
-            hoisted_N71089 <- jpure ((jget (this).sweep))
-            hoisted_N71134 <- jpure ((jget (this).radiusY))
-            Control.Monad.void (GDMinimap.line this cx cy (jint (cx + (jd2i ((hoisted_N71044 * (Prelude.cos (hoisted_N71089 * pi / 180))))))) (jint (cy + (jd2i ((hoisted_N71134 * (Prelude.sin ((jget (this).sweep) * pi / 180))))))) 0x55bb99)
+        readIORef (this).speed >>= \javaGuardValue_ -> when (javaGuardValue_ /= ((0 :: Double))) $ do
+            hoisted_N71933 <- jpure ((jget (this).radiusX))
+            hoisted_N71984 <- jpure ((jget (this).sweep))
+            hoisted_N72038 <- jpure ((jget (this).radiusY))
+            Control.Monad.void (GDMinimap.line this cx cy (jint (cx + (jd2i ((hoisted_N71933 * (Prelude.cos (hoisted_N71984 * pi / 180))))))) (jint (cy + (jd2i ((hoisted_N72038 * (Prelude.sin ((jget (this).sweep) * pi / 180))))))) 0x55bb99)
         forM_ [0 .. (jget (this).count) - 1] $ \i -> javaIteration (pure ()) $ do
-            dot <- (fmap (\value_ -> javaCast value_ :: JavaArray (Int)) (ArrayList.get ((jget (this).dots)) i))
+            hoisted_N72155 <- (ArrayList.get ((jget (this).dots)) i)
+            dot <- jpure ((javaCast hoisted_N72155 :: JavaArray (Int)))
             x <- jpure ((jint (cx + (jindex dot (0)))))
             y <- jpure ((jint (cy + (jindex dot (1)))))
             r <- jpure ((jindex dot (3)))
             if (((jindex dot (4)) == 0) || ((jindex dot (4)) == 4)) then do
                 forM_ [(jint (Prelude.negate r)) .. r] $ \row -> javaIteration (pure ()) $ do
-                    hoisted_N72338 <- jpure ((jindex dot (4)))
-                    extent <- jpure ((if (hoisted_N72338 == 4) then r else (jd2i (Prelude.sqrt (jint ((jint (r * r)) - (jint (row * row))))))))
+                    hoisted_N73414 <- jpure ((jindex dot (4)))
+                    extent <- jpure ((if (hoisted_N73414 == 4) then r else (jd2i (Prelude.sqrt (Prelude.fromIntegral (jint ((jint (r * r)) - (jint (row * row)))))))))
                     Control.Monad.void (GDMinimap.line this (jint (x - extent)) (jint (y + row)) (jint (x + extent)) (jint (y + row)) (jindex dot (2)))
             else do
                 sides <- jpure ((if ((jindex dot (4)) == 8) then 4 else (jindex dot (4))))
                 previousX <- newIORef =<< jpure (x :: Int)
                 previousY <- newIORef =<< jpure (y :: Int)
                 forM_ [0 .. sides] $ \point -> javaIteration (pure ()) $ do
-                    angle <- jpure ((((Prelude.fromIntegral (jindex dot (5))) + (((Prelude.fromIntegral point) * 360.0) / (Prelude.fromIntegral sides))) * pi / 180))
+                    angle <- jpure (((((Prelude.fromIntegral (jindex dot (5)))) + ((((Prelude.fromIntegral point)) * 360.0) / ((Prelude.fromIntegral sides)))) * pi / 180))
                     radius <- jpure ((if ((sides == 10) && ((jirem point 2) == 1)) then (jidiv r 2) else r))
-                    nextX <- jpure ((jint (x + (Prelude.fromInteger (jnumericInteger (jroundd ((Prelude.fromIntegral radius) * (Prelude.cos angle))))))))
-                    nextY <- jpure ((jint (y + (Prelude.fromInteger (jnumericInteger (jroundd ((Prelude.fromIntegral radius) * (Prelude.sin angle))))))))
+                    nextX <- jpure ((jint (x + (jint (Prelude.fromIntegral (jroundd (((Prelude.fromIntegral radius)) * (Prelude.cos angle))))))))
+                    nextY <- jpure ((jint (y + (jint (Prelude.fromIntegral (jroundd (((Prelude.fromIntegral radius)) * (Prelude.sin angle))))))))
                     when (point > 0) $ do
                         Control.Monad.void (GDMinimap.line this (jget previousX) (jget previousY) nextX nextY (jindex dot (2)))
                     jset previousX (nextX)

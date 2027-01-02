@@ -238,15 +238,15 @@ register !name chunks = do
         index <- newIORef =<< jpure (0 :: Int)
         jpure (chunks) >>= \iterable_ -> jarrayToList iterable_ >>= \elements_ -> forM_ elements_ $ \element_ -> newIORef element_ >>= \chunk -> javaIteration (pure ()) $ do
             forM_ [0, 0 + (2) .. (Prelude.length (jget chunk)) - 1] $ \i -> javaIteration (pure ()) $ do
-                high <- jpure ((jstringIndexOf GDDialogueTree.hEX ((jget chunk) Prelude.!! i) 0))
-                low <- jpure ((jstringIndexOf GDDialogueTree.hEX ((jget chunk) Prelude.!! (jint (i + 1))) 0))
+                high <- jpure ((jstringIndexOf GDDialogueTree.hEX (Data.Char.chr ((Prelude.fromIntegral (Prelude.fromEnum ((jget chunk) Prelude.!! i))))) 0))
+                low <- jpure ((jstringIndexOf GDDialogueTree.hEX (Data.Char.chr ((Prelude.fromIntegral (Prelude.fromEnum ((jget chunk) Prelude.!! (jint (i + 1))))))) 0))
                 when ((high < 0) || (low < 0)) $ do
                     javaThrow ((JavaException "IOException" "Invalid dialogue data"))
-                hoisted_N66415 <- jpure (bytes)
-                hoisted_N66402 <- jpure ((jpostIncrement index (jint . (+ 1))))
-                jsetIndex hoisted_N66415 (hoisted_N66402) ((Prelude.fromIntegral (Prelude.fromIntegral ((((jishl high 4)) Data.Bits..|. low)) :: Int8)))
-        hoisted_N66627 <- (jnewString bytes "UTF-8")
-        Control.Monad.void (HashMap.put GDDialogueTree.rESOURCES name (hoisted_N66627))
+                hoisted_N66488 <- jpure (bytes)
+                hoisted_N66473 <- jpure ((jpostIncrement index (jint . (+ 1))))
+                jsetIndex hoisted_N66488 (hoisted_N66473) ((Prelude.fromIntegral (Prelude.fromIntegral ((((jishl high 4)) Data.Bits..|. low)) :: Int8)))
+        hoisted_N66728 <- (jnewString (bytes))
+        Control.Monad.void (HashMap.put GDDialogueTree.rESOURCES name (hoisted_N66728))
         pure ()
 
 
@@ -263,8 +263,8 @@ load_impl this !file = do
             javaThrow ((JavaException "IOException" "Expected a local dialogue resource"))
         (HashMap.containsKey GDDialogueTree.rESOURCES file) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
             javaThrow ((JavaException "IOException" (jconcatStrings [("Missing dialogue file "), (file)])))
-        hoisted_N68081 <- (HashMap.get GDDialogueTree.rESOURCES file)
-        Control.Monad.void (GDDialogueTree.read this (hoisted_N68081))
+        hoisted_N68300 <- (HashMap.get GDDialogueTree.rESOURCES file)
+        Control.Monad.void (GDDialogueTree.read this (javaCast hoisted_N68300 :: String))
         pure ()
 
 
@@ -282,9 +282,8 @@ read_impl this !data_ = do
         jset (this).kind (jforceString (""))
         forM_ [0 .. (jio (JSONArray.length tree)) - 1] $ \i -> javaIteration (pure ()) $ do
             node <- (JSONArray.getJSONObject tree i)
-            hoisted_N68371 <- (JSONObject.trim ((jio (JSONObject.getString node "title"))))
-            hoisted_N68402 <- (JSONObject.getString node "body")
-            Control.Monad.void (HashMap.put ((jget (this).branches)) (hoisted_N68371) (hoisted_N68402))
+            hoisted_N68671 <- (JSONObject.getString node "body")
+            Control.Monad.void (HashMap.put ((jget (this).branches)) (jstringTrim (jio (JSONObject.getString node "title"))) (hoisted_N68671))
         pure ()
 
 
@@ -299,13 +298,13 @@ condition_impl this !text = do
     javaCatchReturn $ do
         and <- jpure ((jstringIndexOf text " and " 0))
         when (and >= 0) $ do
-            hoisted_N68643 <- (GDDialogueTree.condition this (Prelude.take ((and) - (0)) (Prelude.drop (0) text)))
-            javaReturn ((hoisted_N68643 && (jio (GDDialogueTree.condition this (Prelude.drop (jint (and + 5)) text)))) :: Bool)
+            hoisted_N68935 <- (GDDialogueTree.condition this (Prelude.take ((and) - (0)) (Prelude.drop (0) text)))
+            javaReturn ((hoisted_N68935 && (jio (GDDialogueTree.condition this (Prelude.drop (jint (and + 5)) text)))) :: Bool)
         eq <- jpure ((jstringIndexOf text "==" 0))
-        key <- (trim ((jio (replace (((if (eq < 0) then text else (Prelude.take ((eq) - (0)) (Prelude.drop (0) text))))) "$" ""))))
+        key <- jpure ((jstringTrim (jstringReplace ((if (eq < 0) then text else (Prelude.take ((eq) - (0)) (Prelude.drop (0) text)))) "$" "")))
         expected <- jpure (((eq < 0) || (Prelude.map Data.Char.toLower "true" == Prelude.map Data.Char.toLower (jstringTrim (Prelude.drop (jint (eq + 2)) text)))))
-        hoisted_N69039 <- (HashMap.getOrDefault ((jget (this).flags)) key False)
-        jpure ((hoisted_N69039 == expected))
+        hoisted_N69405 <- (HashMap.getOrDefault ((jget (this).flags)) key (False))
+        jpure ((((javaCast hoisted_N69405 :: Bool)) == expected))
 
 
 active :: (JavaObjectClass this_) => this_ -> IO (Bool)
@@ -316,8 +315,8 @@ active_super object_ = (active_impl (javaCast object_ :: GDDialogueTree))
 
 active_impl :: GDDialogueTree -> IO (Bool)
 active_impl this = do
-        hoisted_N69143 <- (ArrayList.isEmpty ((jget (this).enabled)))
-        jpure ((hoisted_N69143 || (jio (ArrayList.get ((jget (this).enabled)) (jint ((jio (ArrayList.size ((jget (this).enabled)))) - 1))))))
+        hoisted_N69537 <- (ArrayList.isEmpty ((jget (this).enabled)))
+        jpure ((hoisted_N69537 || ((javaCast (jio (ArrayList.get ((jget (this).enabled)) (jint ((jio (ArrayList.size ((jget (this).enabled)))) - 1)))) :: Bool))))
 
 
 start :: (JavaObjectClass this_) => this_ -> String -> Int64 -> IO (())
@@ -338,10 +337,11 @@ start_impl this !title !frame = do
         Control.Monad.void (ArrayList.clear ((jget (this).choices)))
         Control.Monad.void (ArrayList.clear ((jget (this).destinations)))
         jset (this).cursor (0)
-        jset (this).waitUntil (0)
+        jset (this).waitUntil ((0 :: Int64))
         jset (this).line (jforceString (""))
         jset (this).visible (0)
-        body <- (HashMap.get ((jget (this).branches)) title)
+        hoisted_N70064 <- (HashMap.get ((jget (this).branches)) title)
+        body <- jpure ((javaCast hoisted_N70064 :: String))
         at <- newIORef =<< jpure (0 :: Int)
         fix $ \loop -> pure () >>= \() -> when ((jget at) < (Prelude.length body)) $ javaIteration (do { loop }) $ do
             end <- jpure ((jstringIndexOf body '\n' (jget at)))
@@ -365,24 +365,25 @@ command_impl this !token !frame = do
         name <- jpure ((if (space < 0) then token else (Prelude.take ((space) - (0)) (Prelude.drop (0) token))))
         arguments <- jpure ((if (space < 0) then "" else (jstringTrim (Prelude.drop (jint (space + 1)) token))))
         if ("if" == name) then do
-            hoisted_N71267 <- (GDDialogueTree.active this)
-            Control.Monad.void (ArrayList.add ((jget (this).enabled)) (hoisted_N71267 && (jio (GDDialogueTree.condition this arguments))))
+            hoisted_N72118 <- (GDDialogueTree.active this)
+            Control.Monad.void (ArrayList.add ((jget (this).enabled)) ((hoisted_N72118 && (jio (GDDialogueTree.condition this arguments)))))
         else if (("else" == name) && (Prelude.not (jio (ArrayList.isEmpty ((jget (this).enabled)))))) then do
-            hoisted_N71139 <- (ArrayList.size ((jget (this).enabled)))
-            prior <- (ArrayList.remove ((jget (this).enabled)) (jint (hoisted_N71139 - 1)))
-            hoisted_N71204 <- (GDDialogueTree.active this)
-            Control.Monad.void (ArrayList.add ((jget (this).enabled)) (hoisted_N71204 && (Prelude.not prior)))
+            hoisted_N71935 <- (ArrayList.size ((jget (this).enabled)))
+            hoisted_N71903 <- (ArrayList.remove ((jget (this).enabled)) (jint (hoisted_N71935 - 1)))
+            prior <- jpure (((javaCast hoisted_N71903 :: Bool)))
+            hoisted_N72031 <- (GDDialogueTree.active this)
+            Control.Monad.void (ArrayList.add ((jget (this).enabled)) ((hoisted_N72031 && (Prelude.not prior))))
         else if (("endif" == name) && (Prelude.not (jio (ArrayList.isEmpty ((jget (this).enabled)))))) then do
-            hoisted_N71062 <- (ArrayList.size ((jget (this).enabled)))
-            Control.Monad.void (ArrayList.remove ((jget (this).enabled)) (jint (hoisted_N71062 - 1)))
+            hoisted_N71833 <- (ArrayList.size ((jget (this).enabled)))
+            Control.Monad.void (ArrayList.remove ((jget (this).enabled)) (jint (hoisted_N71833 - 1)))
         else (GDDialogueTree.active this) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
             separator <- jpure ((jstringIndexOf arguments " to " 0))
             if (("set" == name) && (separator > 0)) then do
                 Control.Monad.void (HashMap.put ((jget (this).flags)) (jstringTrim (jstringReplace (Prelude.take ((separator) - (0)) (Prelude.drop (0) arguments)) "$" "")) (Prelude.map Data.Char.toLower (jstringTrim (Prelude.drop (jint (separator + 4)) arguments)) == "true"))
             else if ("wait" == name) then do
-                hoisted_N70823 <- jcurrentTimeMillis
-                hoisted_N70839 <- (jparseInt arguments)
-                jset (this).waitUntil ((hoisted_N70823 + hoisted_N70839))
+                hoisted_N71541 <- jcurrentTimeMillis
+                hoisted_N71562 <- (jparseInt arguments)
+                jset (this).waitUntil ((hoisted_N71541 + ((Prelude.fromIntegral hoisted_N71562))))
             else do
                 readIORef (this).called >>= \javaGuardValue_ -> when (javaGuardValue_ /= frame) $ do
                     Control.Monad.void (HashMap.clear ((jget (this).commands)))
@@ -406,8 +407,9 @@ next_impl this !frame = do
         Control.Monad.void (ArrayList.clear ((jget (this).choices)))
         Control.Monad.void (ArrayList.clear ((jget (this).destinations)))
         fix $ \loop -> pure () >>= \() -> readIORef (this).cursor >>= \javaGuardValue_ -> when (javaGuardValue_ < (jio (ArrayList.size ((jget (this).lines))))) $ javaIteration (loop) $ do
-            hoisted_N71488 <- jpure ((jpostIncrement (this).cursor (jint . (+ 1))))
-            value <- newIORef =<< (ArrayList.get ((jget (this).lines)) (hoisted_N71488))
+            hoisted_N72375 <- jpure ((jpostIncrement (this).cursor (jint . (+ 1))))
+            hoisted_N72348 <- (ArrayList.get ((jget (this).lines)) (hoisted_N72375))
+            value <- newIORef =<< jpure ((javaCast hoisted_N72348 :: String))
             fix $ \loop -> pure () >>= \() -> when ((Data.List.isPrefixOf "<<" (jget value)) && (Data.List.isInfixOf ">>" (jget value))) $ javaIteration (loop) $ do
                 end <- jpure ((jstringIndexOf (jget value) ">>" 0))
                 Control.Monad.void (GDDialogueTree.command this (jstringTrim (Prelude.take ((end) - (2)) (Prelude.drop (2) (jget value)))) (frame))
@@ -416,8 +418,8 @@ next_impl this !frame = do
                 throwIO JavaContinue
             option <- jpure ((jstringIndexOf (jget value) "[[" 0))
             when (option > 0) $ do
-                hoisted_N71920 <- jpure ((jget (this).cursor))
-                Control.Monad.void (ArrayList.add ((jget (this).lines)) hoisted_N71920 (Prelude.drop option (jget value)))
+                hoisted_N72878 <- jpure ((jget (this).cursor))
+                Control.Monad.void (ArrayList.add_2 ((jget (this).lines)) hoisted_N72878 (Prelude.drop option (jget value)))
                 jset value (jforceString ((jstringTrim (Prelude.take ((option) - (0)) (Prelude.drop (0) (jget value))))))
             when ((Data.List.isPrefixOf "[[" (jget value)) && (Data.List.isInfixOf "]]" (jget value))) $ do
                 fix $ \loop -> pure () >>= \() -> when ((Data.List.isPrefixOf "[[" (jget value)) && (Data.List.isInfixOf "]]" (jget value))) $ javaIteration (loop) $ do
@@ -427,7 +429,7 @@ next_impl this !frame = do
                     Control.Monad.void (ArrayList.add ((jget (this).choices)) (if (bar < 0) then item else (jstringTrim (Prelude.take ((bar) - (0)) (Prelude.drop (0) item)))))
                     Control.Monad.void (ArrayList.add ((jget (this).destinations)) (jstringTrim (Prelude.drop (jint (bar + 1)) item)))
                     jset value (jforceString ((jstringTrim (Prelude.drop (jint (close + 2)) (jget value)))))
-                when (((jget (this).cursor) < (jio (ArrayList.size ((jget (this).lines))))) && (Data.List.isPrefixOf "[[" (jio (ArrayList.get ((jget (this).lines)) (jget (this).cursor))))) $ do
+                when (((jget (this).cursor) < (jio (ArrayList.size ((jget (this).lines))))) && (Data.List.isPrefixOf "[[" ((javaCast (jio (ArrayList.get ((jget (this).lines)) (jget (this).cursor))) :: String)))) $ do
                     throwIO JavaContinue
                 jset (this).kind (jforceString ("options"))
                 jset (this).selected (0)
@@ -446,8 +448,8 @@ next_impl this !frame = do
                     Control.Monad.void (StringBuilder.append content (Prelude.drop (jget start) (jget value)))
                     throwIO JavaBreak
                 Control.Monad.void (StringBuilder.append content (Prelude.take ((open) - ((jget start))) (Prelude.drop ((jget start)) (jget value))))
-                hoisted_N73231 <- (StringBuilder.length content)
-                Control.Monad.void (ArrayList.add ((jget (this).offsets)) (hoisted_N73231))
+                hoisted_N74446 <- (StringBuilder.length content)
+                Control.Monad.void (ArrayList.add ((jget (this).offsets)) ((hoisted_N74446)))
                 Control.Monad.void (ArrayList.add ((jget (this).directives)) (jstringTrim (Prelude.take ((close) - ((jint (open + 2)))) (Prelude.drop ((jint (open + 2))) (jget value)))))
                 jset start ((jint (close + 2)))
             assignedValue <- (StringBuilder.toString content)
@@ -476,7 +478,7 @@ option_super object_ a1 = (option_impl (javaCast object_ :: GDDialogueTree)) a1
 
 option_impl :: GDDialogueTree -> Int -> IO (String)
 option_impl this !index = do
-        jpure ((if ((index >= 0) && (index < (jio (ArrayList.size ((jget (this).choices)))))) then (jio (ArrayList.get ((jget (this).choices)) index)) else ""))
+        jpure ((if ((index >= 0) && (index < (jio (ArrayList.size ((jget (this).choices)))))) then ((javaCast (jio (ArrayList.get ((jget (this).choices)) index)) :: String)) else ""))
 
 
 expression :: (JavaObjectClass this_) => this_ -> String -> String -> IO (String)
@@ -510,10 +512,10 @@ expression_impl this !function !argument = do
                 forM_ [0 .. (jio (ArrayList.size ((jget (this).choices)))) - 1] $ \i -> javaIteration (pure ()) $ do
                     when (i > 0) $ do
                         Control.Monad.void (StringBuilder.append ((jget text)) '\n')
-                    hoisted_N74283 <- jpure ((jget (this).selected))
-                    hoisted_N74251 <- (StringBuilder.append ((jget text)) (if (i == hoisted_N74283) then argument else " "))
-                    hoisted_N74312 <- (ArrayList.get ((jget (this).choices)) i)
-                    Control.Monad.void (StringBuilder.append hoisted_N74251 (hoisted_N74312))
+                    hoisted_N75684 <- jpure ((jget (this).selected))
+                    hoisted_N75644 <- (StringBuilder.append ((jget text)) (if (i == hoisted_N75684) then argument else " "))
+                    hoisted_N75723 <- (ArrayList.get ((jget (this).choices)) i)
+                    Control.Monad.void (StringBuilder.append hoisted_N75644 (javaCast hoisted_N75723 :: String))
                 javaReturn =<< (StringBuilder.toString ((jget text)))
             _ -> do
                 javaReturn ("")
@@ -546,10 +548,10 @@ runDirectives_super object_ a1 = (runDirectives_impl (javaCast object_ :: GDDial
 
 runDirectives_impl :: GDDialogueTree -> Int64 -> IO (())
 runDirectives_impl this !frame = do
-        fix $ \loop -> pure () >>= \() -> when (((jget (this).nextDirective) < (jio (ArrayList.size ((jget (this).offsets))))) && ((jio (ArrayList.get ((jget (this).offsets)) (jget (this).nextDirective))) <= (jget (this).visible))) $ javaIteration (loop) $ do
-            hoisted_N74904 <- jpure ((jpostIncrement (this).nextDirective (jint . (+ 1))))
-            hoisted_N74884 <- (ArrayList.get ((jget (this).directives)) (hoisted_N74904))
-            Control.Monad.void (GDDialogueTree.command this (hoisted_N74884) (frame))
+        fix $ \loop -> pure () >>= \() -> when (((jget (this).nextDirective) < (jio (ArrayList.size ((jget (this).offsets))))) && (((javaCast (jio (ArrayList.get ((jget (this).offsets)) (jget (this).nextDirective))) :: Int)) <= (jget (this).visible))) $ javaIteration (loop) $ do
+            hoisted_N76392 <- jpure ((jpostIncrement (this).nextDirective (jint . (+ 1))))
+            hoisted_N76365 <- (ArrayList.get ((jget (this).directives)) (hoisted_N76392))
+            Control.Monad.void (GDDialogueTree.command this (javaCast hoisted_N76365 :: String) (frame))
         pure ()
 
 
@@ -566,13 +568,13 @@ saveState_impl this = do
         variables <- (JSONObject.new_)
         seen <- (JSONObject.new_)
         (HashMap.keySet ((jget (this).flags))) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: String) >>= \name -> javaIteration (pure ()) $ do
-            hoisted_N75252 <- (HashMap.get ((jget (this).flags)) (jget name))
-            Control.Monad.void (JSONObject.put variables (jget name) (hoisted_N75252))
+            hoisted_N76809 <- (HashMap.get ((jget (this).flags)) (jget name))
+            Control.Monad.void (JSONObject.put variables (jget name) (javaCast hoisted_N76809 :: Bool))
         jpure ((jget (this).visited)) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: String) >>= \name -> javaIteration (pure ()) $ do
             Control.Monad.void (JSONObject.put seen (jget name) True)
         Control.Monad.void (JSONObject.put data_ "variables" variables)
         Control.Monad.void (JSONObject.put data_ "visited" seen)
-        (JSONObject.toString data_)
+        (JSONObject.toString_j0 data_)
 
 
 -- throws Exception
@@ -592,15 +594,15 @@ loadState_impl this !value = do
         seen <- (JSONObject.getJSONObject data_ "visited")
         Control.Monad.void (HashMap.clear ((jget (this).flags)))
         Control.Monad.void (HashSet.clear ((jget (this).visited)))
-        (JSONObject.keysAsArray variables) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef element_ >>= \key -> javaIteration (pure ()) $ do
-            hoisted_N75833 <- (Any.toString ((jget key)))
-            hoisted_N75890 <- (Any.toString ((jget key)))
-            hoisted_N75866 <- (JSONObject.toString ((jio (JSONObject.get variables (hoisted_N75890)))))
-            Control.Monad.void (HashMap.put ((jget (this).flags)) (hoisted_N75833) (Prelude.map Data.Char.toLower (hoisted_N75866) == "true"))
-        (JSONObject.keysAsArray seen) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef element_ >>= \key -> javaIteration (pure ()) $ do
-            when (Prelude.map Data.Char.toLower (jio (JSONObject.toString ((jio (JSONObject.get seen (jio (Any.toString ((jget key))))))))) == "true") $ do
-                hoisted_N76064 <- (Any.toString ((jget key)))
-                Control.Monad.void (HashSet.add ((jget (this).visited)) (hoisted_N76064))
+        (JSONObject.keysAsArray variables) >>= \iterable_ -> jarrayToList iterable_ >>= \elements_ -> forM_ elements_ $ \element_ -> newIORef element_ >>= \key -> javaIteration (pure ()) $ do
+            hoisted_N77483 <- (Any.toString ((jget key)))
+            hoisted_N77552 <- (Any.toString ((jget key)))
+            hoisted_N77522 <- (Any.toString ((jio (JSONObject.get variables (hoisted_N77552)))))
+            Control.Monad.void (HashMap.put ((jget (this).flags)) (hoisted_N77483) (Prelude.map Data.Char.toLower (hoisted_N77522) == "true"))
+        (JSONObject.keysAsArray seen) >>= \iterable_ -> jarrayToList iterable_ >>= \elements_ -> forM_ elements_ $ \element_ -> newIORef element_ >>= \key -> javaIteration (pure ()) $ do
+            when (Prelude.map Data.Char.toLower (jio (Any.toString ((jio (JSONObject.get seen (jio (Any.toString ((jget key))))))))) == "true") $ do
+                hoisted_N77752 <- (Any.toString ((jget key)))
+                Control.Monad.void (HashSet.add ((jget (this).visited)) (hoisted_N77752))
     pure ()
 
 
@@ -619,51 +621,51 @@ execute_impl this instruction !type_ !frame = do
         owner <- newIORef =<< jpure (javaNull)
         case type_ of
             switchValue | switchValue == "KeyPressed" -> do
-                hoisted_N76352 <- (GDInstruction.p instruction 1)
-                javaReturn =<< (GDInstructionState.held ((jget (javaCast (instruction) :: GDInstructionOperands.GDInstructionOperands).state)) (hoisted_N76352))
+                hoisted_N78058 <- (GDInstruction.p instruction 1)
+                javaReturn =<< (GDInstructionState.held ((jget (javaCast (instruction) :: GDInstructionOperands.GDInstructionOperands).state)) (hoisted_N78058))
             switchValue | switchValue == "KeyReleased" -> do
-                hoisted_N76422 <- (GDInstruction.p instruction 1)
-                javaReturn =<< (GDInstructionState.justReleased ((jget (javaCast (instruction) :: GDInstructionOperands.GDInstructionOperands).state)) (hoisted_N76422))
+                hoisted_N78141 <- (GDInstruction.p instruction 1)
+                javaReturn =<< (GDInstructionState.justReleased ((jget (javaCast (instruction) :: GDInstructionOperands.GDInstructionOperands).state)) (hoisted_N78141))
             switchValue | switchValue == "LoadDialogueFromJsonFile" -> do
-                hoisted_N76479 <- (GDInstruction.p instruction 1)
-                Control.Monad.void (GDDialogueTree.load this (hoisted_N76479))
+                hoisted_N78207 <- (GDInstruction.p instruction 1)
+                Control.Monad.void (GDDialogueTree.load this (hoisted_N78207))
                 pure ()
             switchValue | switchValue == "StartDialogueFromBranch" -> do
-                hoisted_N76556 <- (GDInstruction.p instruction 0)
-                hoisted_N76539 <- (GDInstruction.text instruction (hoisted_N76556))
-                Control.Monad.void (GDDialogueTree.start this (hoisted_N76539) (frame))
+                hoisted_N78297 <- (GDInstruction.p instruction 0)
+                hoisted_N78276 <- (GDInstruction.text instruction (hoisted_N78297))
+                Control.Monad.void (GDDialogueTree.start this (hoisted_N78276) (frame))
                 pure ()
             switchValue | switchValue == "IsDialogueRunning" -> do
                 javaReturn ((Prelude.not (Prelude.null (jget (this).kind))) :: Bool)
             switchValue | switchValue == "IsDialogueLineType" -> do
-                hoisted_N76700 <- (GDInstruction.p instruction 0)
-                hoisted_N76683 <- (GDInstruction.text instruction (hoisted_N76700))
-                javaReturn (((jget (this).kind) == (hoisted_N76683)) :: Bool)
+                hoisted_N78468 <- (GDInstruction.p instruction 0)
+                hoisted_N78447 <- (GDInstruction.text instruction (hoisted_N78468))
+                javaReturn (((jget (this).kind) == (hoisted_N78447)) :: Bool)
             switchValue | switchValue == "IsCommandCalled" -> do
-                hoisted_N76771 <- (GDInstruction.p instruction 0)
-                assignedValue <- (GDInstruction.text instruction (hoisted_N76771))
+                hoisted_N78550 <- (GDInstruction.p instruction 0)
+                assignedValue <- (GDInstruction.text instruction (hoisted_N78550))
                 jset requested (assignedValue)
                 when (((jget (this).called) /= frame) || (Prelude.not (jio (HashMap.containsKey ((jget (this).commands)) (jget requested))))) $ do
                     javaReturn (False :: Bool)
                 jset (this).commandField (jforceString ((jget requested)))
-                assignedValue <- (HashMap.get ((jget (this).commands)) (jget requested))
-                jset (this).parameters (assignedValue)
+                hoisted_N78744 <- (HashMap.get ((jget (this).commands)) (jget requested))
+                jset (this).parameters ((javaCast hoisted_N78744 :: String))
                 javaReturn (True :: Bool)
             switchValue | switchValue == "GoToNextLine" -> do
                 Control.Monad.void (GDDialogueTree.next this (frame))
                 pure ()
             switchValue | switchValue == "HasClippedTextScrollingCompleted" -> do
-                hoisted_N77038 <- jpure ((jget (this).visible))
-                javaReturn ((hoisted_N77038 >= (Prelude.length (jget (this).line))) :: Bool)
+                hoisted_N78880 <- jpure ((jget (this).visible))
+                javaReturn ((hoisted_N78880 >= (Prelude.length (jget (this).line))) :: Bool)
             switchValue | switchValue == "CompleteClippedTextScrolling" -> do
                 jset (this).visible ((Prelude.length (jget (this).line)))
                 Control.Monad.void (GDDialogueTree.runDirectives this (frame))
                 pure ()
             switchValue | switchValue == "ScrollClippedText" -> do
                 when (((jget (this).visible) < (Prelude.length (jget (this).line))) && ((jio jcurrentTimeMillis) >= (jget (this).waitUntil))) $ do
-                    hoisted_N77293 <- jpure ((jpostIncrement (this).visible (jint . (+ 1))))
-                    first <- jpure (((jget (this).line) Prelude.!! (hoisted_N77293)))
-                    when ((((Prelude.fromIntegral (Prelude.fromEnum first)) >= 0xd800) && ((Prelude.fromIntegral (Prelude.fromEnum first)) <= 0xdbff)) && ((jget (this).visible) < (Prelude.length (jget (this).line)))) $ do
+                    hoisted_N79187 <- jpure ((jpostIncrement (this).visible (jint . (+ 1))))
+                    first <- jpure (((jget (this).line) Prelude.!! (hoisted_N79187)))
+                    when (((((Prelude.fromIntegral (Prelude.fromEnum first))) >= 0xd800) && (((Prelude.fromIntegral (Prelude.fromEnum first))) <= 0xdbff)) && ((jget (this).visible) < (Prelude.length (jget (this).line)))) $ do
                         jset (this).visible (jint ((jget (this).visible) + 1))
                     Control.Monad.void (GDDialogueTree.runDirectives this (frame))
                 pure ()
@@ -674,38 +676,38 @@ execute_impl this instruction !type_ !frame = do
                 Control.Monad.void (GDDialogueTree.select this (jint ((jget (this).selected) + 1)) (frame))
                 pure ()
             switchValue | switchValue == "SelectOption" -> do
-                hoisted_N77644 <- (GDInstruction.n instruction 0)
-                Control.Monad.void (GDDialogueTree.select this (jd2i hoisted_N77644) (frame))
+                hoisted_N79611 <- (GDInstruction.n instruction 0)
+                Control.Monad.void (GDDialogueTree.select this (jd2i hoisted_N79611) (frame))
                 pure ()
             switchValue | switchValue == "ConfirmSelectOption" -> do
                 (ArrayList.isEmpty ((jget (this).destinations))) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
-                    hoisted_N77754 <- (ArrayList.get ((jget (this).destinations)) (jget (this).selected))
-                    Control.Monad.void (GDDialogueTree.start this (hoisted_N77754) (frame))
+                    hoisted_N79739 <- (ArrayList.get ((jget (this).destinations)) (jget (this).selected))
+                    Control.Monad.void (GDDialogueTree.start this (javaCast hoisted_N79739 :: String) (frame))
                 pure ()
             switchValue | switchValue == "HasSelectedOptionChanged" -> do
                 javaReturn ((frame == (jget (this).changed)) :: Bool)
             switchValue | switchValue == "WasBranchVisited" -> do
-                hoisted_N77909 <- (GDInstruction.p instruction 0)
-                hoisted_N77892 <- (GDInstruction.text instruction (hoisted_N77909))
-                javaReturn =<< (HashSet.contains ((jget (this).visited)) (hoisted_N77892))
+                hoisted_N79931 <- (GDInstruction.p instruction 0)
+                hoisted_N79910 <- (GDInstruction.text instruction (hoisted_N79931))
+                javaReturn =<< (HashSet.contains ((jget (this).visited)) (hoisted_N79910))
             switchValue | switchValue == "SetBooleanVariable" -> do
-                hoisted_N77993 <- (GDInstruction.p instruction 0)
-                hoisted_N77976 <- (GDInstruction.text instruction (hoisted_N77993))
-                hoisted_N78035 <- (GDInstruction.p instruction 1)
-                Control.Monad.void (HashMap.put ((jget (this).flags)) (hoisted_N77976) (Prelude.map Data.Char.toLower (hoisted_N78035) == "true"))
+                hoisted_N80034 <- (GDInstruction.p instruction 0)
+                hoisted_N80013 <- (GDInstruction.text instruction (hoisted_N80034))
+                hoisted_N80083 <- (GDInstruction.p instruction 1)
+                Control.Monad.void (HashMap.put ((jget (this).flags)) (hoisted_N80013) (Prelude.map Data.Char.toLower (hoisted_N80083) == "true"))
                 pure ()
             switchValue | switchValue == "CompareDialogueStateBooleanVariable" -> do
-                hoisted_N78126 <- (GDInstruction.p instruction 0)
-                hoisted_N78109 <- (GDInstruction.text instruction (hoisted_N78126))
-                hoisted_N78089 <- (HashMap.getOrDefault ((jget (this).flags)) (hoisted_N78109) False)
-                hoisted_N78174 <- (GDInstruction.p instruction 1)
-                javaReturn ((hoisted_N78089 == (Prelude.map Data.Char.toLower (hoisted_N78174) == "true")) :: Bool)
+                hoisted_N80203 <- (GDInstruction.p instruction 0)
+                hoisted_N80182 <- (GDInstruction.text instruction (hoisted_N80203))
+                hoisted_N80155 <- (HashMap.getOrDefault ((jget (this).flags)) (hoisted_N80182) (False))
+                hoisted_N80274 <- (GDInstruction.p instruction 1)
+                javaReturn ((((javaCast hoisted_N80155 :: Bool)) == (Prelude.map Data.Char.toLower (hoisted_N80274) == "true")) :: Bool)
             switchValue | switchValue == "SaveState" -> do
-                hoisted_N78262 <- (GDInstruction.p instruction 0)
-                hoisted_N78245 <- (GDInstruction.owner instruction (hoisted_N78262))
-                hoisted_N78287 <- (GDInstruction.p instruction 0)
-                hoisted_N78310 <- (GDDialogueTree.saveState this)
-                Control.Monad.void (GDInstructionVariables.set ((jget (javaCast (instruction) :: GDInstructionOperands.GDInstructionOperands).variables)) (hoisted_N78245) (hoisted_N78287) (hoisted_N78310))
+                hoisted_N80378 <- (GDInstruction.p instruction 0)
+                hoisted_N80357 <- (GDInstruction.owner instruction (hoisted_N80378))
+                hoisted_N80408 <- (GDInstruction.p instruction 0)
+                hoisted_N80436 <- (GDDialogueTree.saveState this)
+                Control.Monad.void (GDInstructionVariables.set ((jget (javaCast (instruction) :: GDInstructionOperands.GDInstructionOperands).variables)) (hoisted_N80357) (hoisted_N80408) (hoisted_N80436))
                 pure ()
             switchValue | switchValue == "LoadState" -> do
                 assignedValue <- (GDInstruction.p instruction 0)
@@ -713,8 +715,8 @@ execute_impl this instruction !type_ !frame = do
                 assignedValue <- (GDInstruction.owner instruction (jget path))
                 jset owner (assignedValue)
                 (GDInstructionVariables.has ((jget (javaCast (instruction) :: GDInstructionOperands.GDInstructionOperands).variables)) (jget owner) (jget path)) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
-                    hoisted_N78479 <- (Any.toString ((jio (GDInstructionVariables.get ((jget (javaCast (instruction) :: GDInstructionOperands.GDInstructionOperands).variables)) (jget owner) (jget path)))))
-                    Control.Monad.void (GDDialogueTree.loadState this (hoisted_N78479))
+                    hoisted_N80634 <- (Any.toString ((jio (GDInstructionVariables.get ((jget (javaCast (instruction) :: GDInstructionOperands.GDInstructionOperands).variables)) (jget owner) (jget path)))))
+                    Control.Monad.void (GDDialogueTree.loadState this (hoisted_N80634))
                 pure ()
             switchValue | switchValue == "ClearState" -> do
                 Control.Monad.void (HashMap.clear ((jget (this).flags)))

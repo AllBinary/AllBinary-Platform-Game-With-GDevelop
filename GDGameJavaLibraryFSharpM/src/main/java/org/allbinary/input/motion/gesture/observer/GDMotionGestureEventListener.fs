@@ -23,13 +23,15 @@ type GDMotionGestureEventListener =
     static member NULL_GD_MOTION_GESTURE_EVENT_LISTENER with get() : GDMotionGestureEventListener = (GDMotionGestureEventListener.jclinit(); GDMotionGestureEventListener.jcell_NULL_GD_MOTION_GESTURE_EVENT_LISTENER) and set (jvalue: GDMotionGestureEventListener) = (GDMotionGestureEventListener.jclinit(); GDMotionGestureEventListener.jcell_NULL_GD_MOTION_GESTURE_EVENT_LISTENER <- jvalue)
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not GDMotionGestureEventListener.jclinitDone then
-            GDMotionGestureEventListener.jclinitDone <- true
-            GDMotionGestureEventListener.jclinitBody()
+        if not GDMotionGestureEventListener.jclinitDone then GDMotionGestureEventListener.jclinitRun()
+    static member private jclinitRun() : unit =
+        GDMotionGestureEventListener.jclinitDone <- true
+        try GDMotionGestureEventListener.jclinitBody() with jex -> JR.clinitFailed(jex)
     static member private jclinitBody() : unit =
         GDMotionGestureEventListener.jcell_NULL_GD_MOTION_GESTURE_EVENT_LISTENER <- (new GDMotionGestureEventListener())
         ()
     new () as this =
+        GDMotionGestureEventListener.jclinit()
         {  }
         then
             this.jfields_GDMotionGestureEventListener()

@@ -63,9 +63,8 @@ this.startDemoGameMidletEvent= DemoGameMidletEvent(this.demoGameMidlet, DemoGame
     override fun run()
         //nullable = true from not(false or (false and true)) = true
 {
-
-        try {
-            this.logUtil!!.putF(CommonLabels.getInstance()!!.START_LABEL +"GameCanvasRunnableInterface", this, this.commonStrings!!.RUN)
+try {
+this.logUtil!!.putF(CommonLabels.getInstance()!!.START_LABEL +"GameCanvasRunnableInterface", this, this.commonStrings!!.RUN)
 this.demoGameMidlet!!.commandAction(MyCommandsFactory.getInstance()!!.SET_DISPLAYABLE, ProgressCanvasFactory.getInstance())
 this.demoGameMidlet!!.setGameCanvasRunnableInterface(this.demoGameMidlet!!.createDemoGameCanvasRunnableInterface())
 this.demoGameMidlet!!.demoSetup()
@@ -73,8 +72,7 @@ DemoGameMidletEventHandler.getInstance()!!.fireEvent(this.startDemoGameMidletEve
 this.demoGameMidlet!!.startGameCanvasRunnableInterface()
 this.demoGameMidlet!!.postDemoSetup()
 this.logUtil!!.putF(this.commonStrings!!.END_RUNNABLE, this, this.commonStrings!!.RUN)
-} catch(e: Exception)
-            {
+} catch(e: Exception){
 this.logUtil!!.put(this.commonStrings!!.EXCEPTION, this, this.commonStrings!!.RUN, e)
 }
 

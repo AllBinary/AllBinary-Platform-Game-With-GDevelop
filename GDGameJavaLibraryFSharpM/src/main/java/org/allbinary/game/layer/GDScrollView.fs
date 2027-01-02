@@ -69,7 +69,7 @@ type GDScrollView =
         this.limit
     
     member this.thumbY(position: int) : int =
-        (if this.limit = 0 then 0 else JMath.round(((float32 (position) * float32 (float32 ((this.height - this.thumb)))) / float32 (float32 (this.limit)))))
+        (if this.limit = 0 then 0 else JMath.round(((float32 (position) * (float32 ((this.height - this.thumb)))) / (float32 (this.limit)))))
     
     member this.drag(id_: int, x: int, y: int, currentY: int, released: bool) : unit =
         let mutable jflow = 0
@@ -91,7 +91,7 @@ type GDScrollView =
                         this.offset <- (if currentY < this.thumbY(this.initial) then 0 else this.limit)
                 else
                     let mutable delta : int = currentY - this.start
-                    let mutable change : int = (if this.thumbDrag then JMath.round(((float32 (delta) * float32 (float32 (this.limit))) / float32 (float32 (JMath.max(1, (this.height - this.thumb)))))) else -(delta))
+                    let mutable change : int = (if this.thumbDrag then JMath.round(((float32 (delta) * (float32 (this.limit))) / (float32 (JMath.max(1, (this.height - this.thumb)))))) else -(delta))
                     this.offset <- JMath.max(0, JMath.min(this.limit, (this.initial + change)))
                 if released then
                     this.pointer <- -1

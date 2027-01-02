@@ -108,7 +108,7 @@ emit(This) ->
         Direction = (((erlang:get({This, 'angle_pGDParticleEmitter'}) + (erlang:get({This, 'arc_pGDParticleEmitter'}) * (fun(Target_N68720) -> (erlang:get({Target_N68720, '$class'})):nextDouble(Target_N68720) end)(erlang:get({This, 'random_pGDParticleEmitter'}))))) * math:pi() / 180),
         Speed = (erlang:get({This, 'force_pGDParticleEmitter'}) + (erlang:get({This, 'forceRange_pGDParticleEmitter'}) * (fun(Target_N68803) -> (erlang:get({Target_N68803, '$class'})):nextDouble(Target_N68803) end)(erlang:get({This, 'random_pGDParticleEmitter'})))),
         Distance = (erlang:get({This, 'radius_pGDParticleEmitter'}) * math:sqrt((fun(Target_N68886) -> (erlang:get({Target_N68886, '$class'})):nextDouble(Target_N68886) end)(erlang:get({This, 'random_pGDParticleEmitter'})))),
-        Bearing = (((fun(Target_N68946) -> (erlang:get({Target_N68946, '$class'})):nextDouble(Target_N68946) end)(erlang:get({This, 'random_pGDParticleEmitter'})) * 2) * erlang:get(allbinary_java:static_key('Math', 'PI'))),
+        Bearing = (((fun(Target_N68946) -> (erlang:get({Target_N68946, '$class'})):nextDouble(Target_N68946) end)(erlang:get({This, 'random_pGDParticleEmitter'})) * 2) * math:pi()),
         allbinary_java:rput({Particle, x}, (Distance * math:cos(Bearing))),
         allbinary_java:rput({Particle, y}, (Distance * math:sin(Bearing))),
         allbinary_java:rput({Particle, vx}, (Speed * math:cos(Direction))),

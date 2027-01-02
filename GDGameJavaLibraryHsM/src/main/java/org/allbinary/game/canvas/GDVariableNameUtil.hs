@@ -185,19 +185,20 @@ convert_overload5_impl this !old valueObject_ = do
         jpure ((if (javaInstanceOf value "Boolean") then ((javaCast value :: Bool)) else old))
 
 
-arrayValue :: (JavaObjectClass this_, JavaObjectClass o2) => this_ -> t -> o2 -> IO (t)
-arrayValue object_ a1 a2 = jmethod object_ "arrayValue" (\() -> (arrayValue_impl (javaCast object_ :: GDVariableNameUtil))) () a1 (jtoObject a2)
+arrayValue :: (JavaObjectClass this_, JavaObjectClass o1, JavaObjectClass o2) => this_ -> o1 -> o2 -> IO (JavaObject)
+arrayValue object_ a1 a2 = jmethod object_ "arrayValue" (\() -> (arrayValue_impl (javaCast object_ :: GDVariableNameUtil))) () (jtoObject a1) (jtoObject a2)
 
-arrayValue_super :: (JavaObjectClass this_, JavaObjectClass o2) => this_ -> t -> o2 -> IO (t)
-arrayValue_super object_ a1 a2 = (arrayValue_impl (javaCast object_ :: GDVariableNameUtil)) a1 (jtoObject a2)
+arrayValue_super :: (JavaObjectClass this_, JavaObjectClass o1, JavaObjectClass o2) => this_ -> o1 -> o2 -> IO (JavaObject)
+arrayValue_super object_ a1 a2 = (arrayValue_impl (javaCast object_ :: GDVariableNameUtil)) (jtoObject a1) (jtoObject a2)
 
-arrayValue_impl :: GDVariableNameUtil -> t -> JavaObject -> IO (t)
-arrayValue_impl this current valueObject_ = do
+arrayValue_impl :: GDVariableNameUtil -> JavaObject -> JavaObject -> IO (JavaObject)
+arrayValue_impl this currentObject_ valueObject_ = do
+    let current = jtoObject currentObject_
     let value = jtoObject valueObject_
     javaCatchReturn $ do
         when ((value /= javaNull) && ((jio (jobjectGetClass current)) == (jio (jobjectGetClass value)))) $ do
-            javaReturn ((javaCast value))
-        jpure (current)
+            javaReturn ((jtoObject (javaCast value :: JavaObject)))
+        jpure ((jtoObject current))
 
 
 convert_overload6 :: (JavaObjectClass this_, JavaObjectClass o2) => this_ -> String -> o2 -> IO (String)

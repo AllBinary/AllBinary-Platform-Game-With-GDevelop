@@ -23,14 +23,16 @@ type NullGDGameLayerFactory =
     static member NULL_GD_GAME_LAYER_FACTORY with get() : NullGDGameLayerFactory = (NullGDGameLayerFactory.jclinit(); NullGDGameLayerFactory.jcell_NULL_GD_GAME_LAYER_FACTORY) and set (jvalue: NullGDGameLayerFactory) = (NullGDGameLayerFactory.jclinit(); NullGDGameLayerFactory.jcell_NULL_GD_GAME_LAYER_FACTORY <- jvalue)
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not NullGDGameLayerFactory.jclinitDone then
-            NullGDGameLayerFactory.jclinitDone <- true
-            NullGDGameLayerFactory.jclinitBody()
+        if not NullGDGameLayerFactory.jclinitDone then NullGDGameLayerFactory.jclinitRun()
+    static member private jclinitRun() : unit =
+        NullGDGameLayerFactory.jclinitDone <- true
+        try NullGDGameLayerFactory.jclinitBody() with jex -> JR.clinitFailed(jex)
     static member private jclinitBody() : unit =
         NullGDGameLayerFactory.jcell_NULL_GD_GAME_LAYER_FACTORY <- (new NullGDGameLayerFactory())
         ()
     
     new () =
+        NullGDGameLayerFactory.jclinit()
         { inherit GDGameLayerFactory(BasicArrayListUtil.getInstance().getImmutableInstance(), BasicArrayListUtil.getInstance().getImmutableInstance(), GroupFactory.getInstance().NULL_GROUP_ARRAY, BasicArrayListUtil.getInstance().getImmutableInstance(), ([| NullRotationAnimationFactory.getFactoryInstance() |] : AnimationInterfaceFactoryInterface[]), ([| NullRotationAnimationFactory.getFactoryInstance() |] : BasicAnimationInterfaceFactoryInterface[]), RectangleFactory.SINGLETON, RectangleFactory.ARRAY_OF_ARRAYS, GDRotationBehaviorFactory.getInstance(), false) }
     
     abstract create : gdObject: GDObject -> GDGameLayer

@@ -60,7 +60,7 @@ class GDMarchingField
              {
 
     private: static JavaVar<GDMarchingField*>& EMPTY_owner();
-    public: static /*final*/JavaFin<GDMarchingField*> EMPTY;
+    public: static JavaOwned<JavaVar<GDMarchingField*>, &EMPTY_owner> EMPTY;
 
     private: static double combine(double old, double value, std::string operation);
 

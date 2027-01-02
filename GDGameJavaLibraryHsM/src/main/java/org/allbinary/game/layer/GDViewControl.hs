@@ -340,8 +340,8 @@ setValue_super object_ a1 = (setValue_impl (javaCast object_ :: GDViewControl)) 
 
 setValue_impl :: GDViewControl -> Double -> IO (())
 setValue_impl this !next = do
-        hoisted_N67697 <- jpure ((jget (this).high))
-        jset (this).valueField ((jmin (hoisted_N67697) (jmax (jget (this).low) (next))))
+        hoisted_N67882 <- jpure ((jget (this).high))
+        jset (this).valueField ((jmin (hoisted_N67882) (jmax (jget (this).low) (next))))
         pure ()
 
 
@@ -400,13 +400,12 @@ input_impl this !x !press = do
             when press $ do
                 jset (this).checkedField ((Prelude.not (jget (this).checkedField)))
             javaReturn (())
-        offset <- jpure ((((Prelude.fromIntegral x) * (((jget (this).high) - (jget (this).low)))) / (Prelude.fromIntegral (jget (this).width))))
-        readIORef (this).spacing >>= \javaGuardValue_ -> if (javaGuardValue_ > 0.0) then do
+        offset <- jpure (((((Prelude.fromIntegral x)) * (((jget (this).high) - (jget (this).low)))) / ((Prelude.fromIntegral (jget (this).width)))))
+        readIORef (this).spacing >>= \javaGuardValue_ -> if (javaGuardValue_ > ((0 :: Double))) then do
             ticks <- jpure ((jroundd (offset / (jget (this).spacing))))
             inverse <- jpure ((1.0 / (jget (this).spacing)))
-            hoisted_N68787 <- jpure ((jget (this).low))
-            hoisted_N68816 <- (Math.rint inverse)
-            Control.Monad.void (GDViewControl.setValue this (hoisted_N68787 + ((if (inverse == hoisted_N68816) then ((Prelude.fromIntegral ticks) / inverse) else ((Prelude.fromIntegral ticks) * (jget (this).spacing))))))
+            hoisted_N69157 <- jpure ((jget (this).low))
+            Control.Monad.void (GDViewControl.setValue this (hoisted_N69157 + ((if (inverse == (jrint inverse)) then (((Prelude.fromIntegral ticks)) / inverse) else (((Prelude.fromIntegral ticks)) * (jget (this).spacing))))))
         else do
             Control.Monad.void (GDViewControl.setValue this ((jget (this).low) + offset))
     pure ()
@@ -450,9 +449,9 @@ paintMeter_super object_ a1 a2 a3 = (paintMeter_impl (javaCast object_ :: GDView
 
 paintMeter_impl :: GDViewControl -> Graphics.Graphics -> Int -> Int -> IO (())
 paintMeter_impl this graphics !x !y = do
-        hoisted_N69474 <- jpure ((jget (this).high))
-        hoisted_N69485 <- jpure ((jget (this).low))
-        filled <- jpure ((if (hoisted_N69474 > hoisted_N69485) then (Prelude.fromInteger (jnumericInteger (jroundd (((Prelude.fromIntegral (jget (this).width)) * (((jget (this).valueField) - (jget (this).low)))) / (((jget (this).high) - (jget (this).low))))))) else 0))
+        hoisted_N69935 <- jpure ((jget (this).high))
+        hoisted_N69950 <- jpure ((jget (this).low))
+        filled <- jpure ((if (hoisted_N69935 > hoisted_N69950) then (jint (Prelude.fromIntegral (jroundd ((((Prelude.fromIntegral (jget (this).width))) * (((jget (this).valueField) - (jget (this).low)))) / (((jget (this).high) - (jget (this).low))))))) else 0))
         length <- jpure ((jint ((jget (this).width) * (jget (this).trackHeight))))
         when (((length /= (jlength (jget (this).pixels))) || (filled /= (jget (this).filledWidth))) || ((jget (this).lineColor) /= (jget (this).color))) $ do
             when ((jlength (jget (this).pixels)) /= length) $ do
@@ -477,16 +476,16 @@ edge_super object_ a1 a2 a3 a4 a5 = (edge_impl (javaCast object_ :: GDViewContro
 edge_impl :: GDViewControl -> Graphics.Graphics -> Int -> Int -> Int -> Int -> IO (())
 edge_impl this graphics !x !y !width !height = do
     javaCatchReturn $ do
-        hoisted_N70560 <- (Graphics.getClipX graphics)
-        left <- jpure ((jmax (x) (hoisted_N70560)))
-        hoisted_N70633 <- (Graphics.getClipY graphics)
-        top <- jpure ((jmax (y) (hoisted_N70633)))
-        hoisted_N70723 <- (Graphics.getClipX graphics)
-        hoisted_N70739 <- (Graphics.getClipWidth graphics)
-        right <- jpure ((jmin (jint (x + width)) (hoisted_N70723 + hoisted_N70739)))
-        hoisted_N70830 <- (Graphics.getClipY graphics)
-        hoisted_N70846 <- (Graphics.getClipHeight graphics)
-        bottom <- jpure ((jmin (jint (y + height)) (hoisted_N70830 + hoisted_N70846)))
+        hoisted_N71228 <- (Graphics.getClipX graphics)
+        left <- jpure ((jmax (x) (hoisted_N71228)))
+        hoisted_N71306 <- (Graphics.getClipY graphics)
+        top <- jpure ((jmax (y) (hoisted_N71306)))
+        hoisted_N71404 <- (Graphics.getClipX graphics)
+        hoisted_N71423 <- (Graphics.getClipWidth graphics)
+        right <- jpure ((jmin (jint (x + width)) (jint (hoisted_N71404 + hoisted_N71423))))
+        hoisted_N71522 <- (Graphics.getClipY graphics)
+        hoisted_N71541 <- (Graphics.getClipHeight graphics)
+        bottom <- jpure ((jmin (jint (y + height)) (jint (hoisted_N71522 + hoisted_N71541))))
         when ((left >= right) || (top >= bottom)) $ do
             javaReturn (())
         length <- jpure ((jint (((jint (right - left))) * ((jint (bottom - top))))))
@@ -525,9 +524,9 @@ paint_impl this graphics !x !y = do
             javaReturn (())
         when ((jlength (jget (this).pixels)) /= (jint (width * (jget (this).size)))) $ do
             jset (this).pixels ((jnewArray ((jint (width * (jget (this).size)))) 0 :: JavaArray (Int)))
-        hoisted_N72531 <- jpure ((jget (this).high))
-        hoisted_N72542 <- jpure ((jget (this).low))
-        thumb <- jpure ((jint (radius + ((if (hoisted_N72531 > hoisted_N72542) then (Prelude.fromInteger (jnumericInteger (jroundd (((Prelude.fromIntegral (jget (this).width)) * (((jget (this).valueField) - (jget (this).low)))) / (((jget (this).high) - (jget (this).low))))))) else 0)))))
+        hoisted_N73532 <- jpure ((jget (this).high))
+        hoisted_N73547 <- jpure ((jget (this).low))
+        thumb <- jpure ((jint (radius + ((if (hoisted_N73532 > hoisted_N73547) then (jint (Prelude.fromIntegral (jroundd ((((Prelude.fromIntegral (jget (this).width))) * (((jget (this).valueField) - (jget (this).low)))) / (((jget (this).high) - (jget (this).low))))))) else 0)))))
         ink <- jpure (((0xff000000 - 0x100000000) Data.Bits..|. (jget (this).color)))
         forM_ [0 .. (jget (this).size) - 1] $ \row -> javaIteration (pure ()) $ do
             forM_ [0 .. width - 1] $ \column -> javaIteration (pure ()) $ do

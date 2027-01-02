@@ -3,9 +3,9 @@
 {-# OPTIONS_GHC -fno-cse -fno-full-laziness #-}
 -- Generated Code Do Not Modify
 -- package org.allbinary.game.init
-module GDSwtRichText (module GDSwtRichText, module Renderer) where
+module GDSwtRichText (module GDSwtRichText, module GDRichTextRenderer) where
 
-import Renderer hiding (new_, init_, newRecord_, initFields_, header_, base, staticInit_, staticInitBody_, staticInitDone_, instanceInit_, registerInterface_, fromHeader_, instance_, new_1, new_2, new_3, new_4, new_5, new_6, new_7, new_8, new_9, init_1, init_2, init_3, init_4, init_5, init_6, init_7, init_8, init_9, new_10, new_11, new_12, new_13, new_14, new_15, init_10, init_11, init_12, init_13, init_14, init_15, new_16, new_17, new_18, new_19, new_20, init_16, init_17, init_18, init_19, init_20, parse, parse_super, parse_impl, paint, paint_super, paint_impl, cONTEXT, cache)
+import GDRichTextRenderer hiding (new_, init_, newRecord_, initFields_, header_, base, staticInit_, staticInitBody_, staticInitDone_, instanceInit_, registerInterface_, fromHeader_, instance_, new_1, new_2, new_3, new_4, new_5, new_6, new_7, new_8, new_9, init_1, init_2, init_3, init_4, init_5, init_6, init_7, init_8, init_9, new_10, new_11, new_12, new_13, new_14, new_15, init_10, init_11, init_12, init_13, init_14, init_15, new_16, new_17, new_18, new_19, new_20, init_16, init_17, init_18, init_19, init_20, parse, parse_super, parse_impl, paint, paint_super, paint_impl, cONTEXT, cache)
 import AllBinaryJava
 import qualified JavaFieldOf
 import Data.IORef
@@ -23,20 +23,23 @@ import System.IO
 import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
 import qualified JavaForEach
-import qualified Frame -- same package or java.lang
+import qualified GDSwtRichTextFrame -- same package or java.lang
 import qualified Span -- same package or java.lang
 import qualified StringBuilder -- same package or java.lang
-import qualified Line -- same package or java.lang
+import qualified GDSwtRichTextLine -- same package or java.lang
+import qualified GDObject -- same package or java.lang
+import qualified WritableRaster -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified BasicStroke -- java.awt.BasicStroke
 import qualified Color -- java.awt.Color
-import qualified Font -- java.awt.Font
+import qualified AwtFont -- java.awt.AwtFont
 import qualified Graphics2D -- java.awt.Graphics2D
 import qualified RenderingHints -- java.awt.RenderingHints
-import qualified Shape -- java.awt.Shape
+import qualified AwtShape -- java.awt.AwtShape
 import qualified FontRenderContext -- java.awt.font.FontRenderContext
 import qualified LineBreakMeasurer -- java.awt.font.LineBreakMeasurer
 import qualified TextAttribute -- java.awt.font.TextAttribute
-import qualified TextLayout -- java.awt.font.TextLayout
+import qualified AwtTextLayout -- java.awt.font.AwtTextLayout
 import qualified AffineTransform -- java.awt.geom.AffineTransform
 import qualified BufferedImage -- java.awt.image.BufferedImage
 import qualified DataBufferInt -- java.awt.image.DataBufferInt
@@ -48,13 +51,13 @@ import qualified WeakHashMap -- java.util.WeakHashMap
 import qualified Graphics -- javax.microedition.lcdui.Graphics
 import qualified GDGameLayer -- org.allbinary.game.layer.GDGameLayer
 import qualified GDRichText -- org.allbinary.game.layer.GDRichText
-import qualified Renderer
+import qualified GDRichTextRenderer
 
 default (Int, Int64, Double)
 
 data GDSwtRichText = GDSwtRichText
     { header_ :: JavaHeader
-    , base :: Renderer.Renderer
+    , base :: GDRichTextRenderer.GDRichTextRenderer
     , cache :: IORef (WeakHashMap.WeakHashMap)
     }
 
@@ -72,7 +75,7 @@ instance JavaObjectClass GDSwtRichText where
     jheaderMaybe object = if jrecordIsNull object then Nothing else Just object.header_
     javaClassName _ = "org.allbinary.game.init.GDSwtRichText"
 
-instance {-# OVERLAPPABLE #-} JavaFieldOf.JFieldOf n (Renderer.Renderer) a => JavaFieldOf.JFieldOf n GDSwtRichText a where
+instance {-# OVERLAPPABLE #-} JavaFieldOf.JFieldOf n (GDRichTextRenderer.GDRichTextRenderer) a => JavaFieldOf.JFieldOf n GDSwtRichText a where
     jfieldOf object = JavaFieldOf.jfieldOf @n object.base
 
 instance (a ~ (WeakHashMap.WeakHashMap)) => JavaFieldOf.JFieldOf "cache" GDSwtRichText a where
@@ -84,7 +87,7 @@ cONTEXT = unsafePerformIO ((FontRenderContext.new_3 (jio (AffineTransform.new_))
 
 newRecord_ :: IO GDSwtRichText
 newRecord_ = do
-    base <- Renderer.newRecord_
+    base <- GDRichTextRenderer.newRecord_
     let header_ = base.header_
     cache <- newIORef javaNull
     let this = GDSwtRichText header_ base cache
@@ -105,7 +108,7 @@ new_ = do
 
 init_ :: GDSwtRichText -> IO ()
 init_ this = do
-    Renderer.init_ this.base
+    GDRichTextRenderer.init_ this.base
     initFields_ this
 
 
@@ -117,20 +120,20 @@ parse !source base_ spans = do
         i <- newIORef =<< jpure (0 :: Int)
         fix $ \loop -> pure () >>= \() -> when ((jget i) < (Prelude.length source)) $ javaIteration (do { jset i (jint ((jget i) + 1)); loop }) $ do
             ch <- jpure ((source Prelude.!! (jget i)))
-            readIORef (base_).markup >>= \javaGuardValue_ -> when (javaGuardValue_ && (ch == '[')) $ do
+            readIORef (base_).markup >>= \javaGuardValue_ -> when (javaGuardValue_ && (((Prelude.fromIntegral (Prelude.fromEnum ch))) == (Prelude.fromIntegral (Prelude.fromEnum ('[' :: Char))))) $ do
                 end <- jpure ((jstringIndexOf source ']' (jint ((jget i) + 1))))
                 when (end > (jget i)) $ do
                     tag <- jpure ((Prelude.take ((end) - ((jint ((jget i) + 1)))) (Prelude.drop ((jint ((jget i) + 1))) source)))
                     close <- jpure (((Data.List.isPrefixOf "/" tag) && (Prelude.not (jio (ArrayList.isEmpty stack)))))
-                    next <- jpure ((if close then (jio (Span.new_1 (jio (ArrayList.get stack (jint ((jio (ArrayList.size stack)) - 1)))))) else (jio (Span.new_1 (jget current)))))
+                    next <- jpure ((if close then (jio (Span.new_1 (javaCast (jio (ArrayList.get stack (jint ((jio (ArrayList.size stack)) - 1)))) :: Span.Span))) else (jio (Span.new_1 (jget current)))))
                     when (close || (jio (Span.apply next tag))) $ do
                         assignedValue <- (StringBuilder.length plain)
                         jset ((jget current)).end (assignedValue)
                         readIORef ((jget current)).end >>= \javaGuardValue_ -> when (javaGuardValue_ > (jget ((jget current)).begin)) $ do
                             Control.Monad.void (ArrayList.add spans (jget current))
                         if close then do
-                            hoisted_N70114 <- (ArrayList.size stack)
-                            Control.Monad.void (ArrayList.remove stack (jint (hoisted_N70114 - 1)))
+                            hoisted_N70663 <- (ArrayList.size stack)
+                            Control.Monad.void (ArrayList.remove stack (jint (hoisted_N70663 - 1)))
                         else do
                             Control.Monad.void (ArrayList.add stack (jget current))
                         jset current (next)
@@ -138,7 +141,7 @@ parse !source base_ spans = do
                         jset ((jget current)).begin (assignedValue)
                         jset i (end)
                         throwIO JavaContinue
-            when (ch /= '\r') $ do
+            when (((Prelude.fromIntegral (Prelude.fromEnum ch))) /= (Prelude.fromIntegral (Prelude.fromEnum ('\r' :: Char)))) $ do
                 Control.Monad.void (StringBuilder.append plain ch)
         assignedValue <- (StringBuilder.length plain)
         jset ((jget current)).end (assignedValue)
@@ -156,14 +159,25 @@ paint_super object_ a1 a2 a3 a4 a5 = (paint_impl (javaCast object_ :: GDSwtRichT
 paint_impl :: GDSwtRichText -> GDRichText.GDRichText -> Graphics.Graphics -> GDGameLayer.GDGameLayer -> Int -> Int -> IO (Bool)
 paint_impl this style graphics layer !x !y = do
         content <- (GDGameLayer.text layer)
-        signature <- (Objects.hash (jget (style).family) (jget (style).align) (jget (style).size) (jget (style).color) (jget (style).wrap) (jget (style).shadow) (jget (style).shadowColor) (jget (style).outline) (jget (style).outlineWidth) (jget (style).distance) (jget (style).direction))
-        frame <- newIORef =<< (fmap (\value_ -> javaCast value_ :: Frame.Frame) (WeakHashMap.get ((jget (this).cache)) style))
+        hoisted_N75982 <- jpure ((jget (style).family))
+        hoisted_N76003 <- jpure ((jget (style).align))
+        hoisted_N76035 <- jpure ((jget (style).size))
+        hoisted_N76066 <- jpure ((jget (style).color))
+        hoisted_N76097 <- jpure ((jget (style).wrap))
+        hoisted_N76128 <- jpure ((jget (style).shadow))
+        hoisted_N76159 <- jpure ((jget (style).shadowColor))
+        hoisted_N76190 <- jpure ((jget (style).outline))
+        hoisted_N76221 <- jpure ((jget (style).outlineWidth))
+        hoisted_N76252 <- jpure ((jget (style).distance))
+        signature <- (Objects.hash (hoisted_N75982) (hoisted_N76003) ((hoisted_N76035)) ((hoisted_N76066)) ((hoisted_N76097)) ((hoisted_N76128)) ((hoisted_N76159)) ((hoisted_N76190)) ((hoisted_N76221)) ((hoisted_N76252)) (Prelude.realToFrac (jget (style).direction) :: Double))
+        hoisted_N76330 <- (WeakHashMap.get ((jget (this).cache)) style)
+        frame <- newIORef =<< jpure ((javaCast hoisted_N76330 :: GDSwtRichTextFrame.GDSwtRichTextFrame))
         when ((((jget frame) == javaNull) || ((jget ((jget frame)).signature) /= signature)) || (Prelude.not ((jget ((jget frame)).source) == content))) $ do
-            assignedValue <- (Frame.new_3 style content signature)
+            assignedValue <- (GDSwtRichTextFrame.new_3 style content signature)
             jset frame (assignedValue)
             Control.Monad.void (WeakHashMap.put ((jget (this).cache)) style (jget frame))
             Control.Monad.void (GDGameLayer.setTextGeometry layer (jget ((jget frame)).width) (jget ((jget frame)).height))
-        alpha <- jpure ((jmin (255) (jmax (0) (Prelude.fromInteger (jnumericInteger (jget ((jget (layer).gdObject)).opacity))))))
+        alpha <- jpure ((jmin (255) (jmax (0) (jd2i (jget ((jget (layer).gdObject)).opacity)))))
         when (alpha > 0) $ do
             pixels <- newIORef =<< jpure (javaNull)
             if (alpha == 255) then do
@@ -177,6 +191,6 @@ paint_impl this style graphics layer !x !y = do
         jpure (True)
 
 -- Java nested class Span: move it to its own module Span
--- Java nested class Line: move it to its own module Line
--- Java nested class Frame: move it to its own module Frame
+-- Java nested class GDSwtRichTextLine: move it to its own module GDSwtRichTextLine
+-- Java nested class GDSwtRichTextFrame: move it to its own module GDSwtRichTextFrame
 

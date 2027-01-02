@@ -1,350 +1,157 @@
+/*
+* AllBinary Open License Version 1
+* Copyright (c) 2011 AllBinary
+* 
+* By agreeing to this license you and any business entity you represent are
+* legally bound to the AllBinary Open License Version 1 legal agreement.
+* 
+* You may obtain the AllBinary Open License Version 1 legal agreement from
+* AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+* 
+* Created By: Travis Berthelot
+* 
+*/
 
-        /*
-                * 
-                *  AllBinary Open License Version 1
-                *  Copyright (c) 2011 AllBinary
-                *  
-                *  By agreeing to this license you and any business entity you represent are
-                *  legally bound to the AllBinary Open License Version 1 legal agreement.
-                *  
-                *  You may obtain the AllBinary Open License Version 1 legal agreement from
-                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-                *  
-                *  Created By: Travis Berthelot  
-        */
-        
-        /* Generated Code Do Not Modify */
-        package org.allbinary.animation.compound
+/* Generated Code Do Not Modify */
+package org.allbinary.animation.compound
 
-
-
-
-        import java.lang.Object        
-        
-        
-        import kotlin.Array
-        import kotlin.reflect.KClass
-                    
-        
-import javax.microedition.lcdui.Graphics
-import org.allbinary.J2MEUtil
 import org.allbinary.animation.AnimationBehavior
+import javax.microedition.lcdui.Graphics
 import org.allbinary.animation.IndexedAnimation
+import org.allbinary.J2MEUtil
 import org.allbinary.logic.math.PrimitiveIntUtil
-//Similar to Slider
-open public class ScrollBarAnimation : IndexedAnimation {
-        
 
-    private var animationInterfaceArray: Array<IndexedAnimation?>
+open class ScrollBarAnimation : IndexedAnimation {
+    private var animationInterfaceArray: Array<IndexedAnimation?>? = null
 
-    private val width: Int
+    private var width: Int = 0
 
-    private val height: Int
+    private var height: Int = 0
 
-    private var dy: Int
+    private var dy: Int = 0
 
-    private var value: Int= 0
+    private var value: Int = 0
 
-    var hasFocus: Boolean= false
-public constructor (animationInterfaceArray: Array<IndexedAnimation?>, width: Int, height: Int, animationBehavior: AnimationBehavior)                        
+    @JvmField var hasFocus: Boolean = false
 
-                            : super(animationBehavior){
-    //var animationInterfaceArray = animationInterfaceArray
-    //var width = width
-    //var height = height
-    //var animationBehavior = animationBehavior
+    constructor(animationInterfaceArray: Array<IndexedAnimation?>, width: Int, height: Int, animationBehavior: AnimationBehavior) : super(animationBehavior) {
+        this.animationInterfaceArray = animationInterfaceArray
+        this.dy = this.animationInterfaceArray!![3]!!.getDy()
+        this.width = width
+        this.height = height
+    }
 
+    private fun dxhack(): Int {
+        if (J2MEUtil.isHTML()) {
+            return this.height * 2 / 3
+        } else {
+            return this.height
+        }
+        throw IllegalStateException()
+    }
 
-                            //For kotlin this is before the body of the constructor.
-                    
-this.animationInterfaceArray= animationInterfaceArray
-this.dy= this.animationInterfaceArray[3]!!.getDy()
-this.width= width
-this.height= height
-}
+    public override fun setFrame(frameIndex: Int) {
+        var index: Int = this.animationInterfaceArray!!.size
+        while (--index >= 0) {
+            this.animationInterfaceArray!![index]!!.setFrame(frameIndex)
+        }
+    }
 
+    public override fun getFrame(): Int {
+        return this.animationInterfaceArray!![0]!!.getFrame()
+    }
 
-    open fun dxhack()
-        //nullable = true from not(false or (false and true)) = true
-: Int{
+    public override fun getSize(): Int {
+        return this.animationInterfaceArray!![0]!!.getSize()
+    }
 
-    
-                        if(J2MEUtil.isHTML())
-                        
-                                    {
-                                    
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.height *2 /3
+    public override fun previousFrame() {
+        var index: Int = this.animationInterfaceArray!!.size
+        while (--index >= 0) {
+            this.animationInterfaceArray!![index]!!.previousFrame()
+        }
+    }
 
-                                    }
-                                
-                        else {
-                            
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.height
+    public override fun setSequence(sequence: IntArray) {
+    }
 
-                        }
-                            
-}
+    public override fun getSequence(): IntArray {
+        return PrimitiveIntUtil.getArrayInstance()
+    }
 
+    public override fun nextFrame() {
+        var index: Int = this.animationInterfaceArray!!.size
+        while (--index >= 0) {
+            this.animationInterfaceArray!![index]!!.nextFrame()
+        }
+    }
 
-    override fun setFrame(frameIndex: Int)
-        //nullable = true from not(false or (false and false)) = true
-{
-    //var frameIndex = frameIndex
+    public override fun paintXY(graphics: Graphics, x: Int, y: Int) {
+        val size: Int = this.animationInterfaceArray!!.size
+        var index: Int = 0
+        while (index < size) {
+            this.animationInterfaceArray!![index]!!.paintXY(graphics, x, y)
+            index++
+        }
+    }
 
+    public override fun paintThreedXYZ(graphics: Graphics, x: Int, y: Int, z: Int) {
+        val size: Int = this.animationInterfaceArray!!.size
+        var index: Int = 0
+        while (index < size) {
+            this.animationInterfaceArray!![index]!!.paintThreedXYZ(graphics, x, y, z)
+            index++
+        }
+    }
 
+    open fun getAnimationInterfaceArray(): Array<IndexedAnimation?> {
+        return this.animationInterfaceArray!!
+    }
 
+    open fun setAnimationInterfaceArray(animationInterfaceArray: Array<IndexedAnimation?>) {
+        this.animationInterfaceArray = animationInterfaceArray
+    }
 
-                        for (index in this.animationInterfaceArray!!.size  - 1  downTo 0)
+    open fun setValue(value: Int) {
+        if (value >= 0 && value < 101) {
+            this.value = value
+            val newDy: Int = this.dy + value * this.height / 100
+            this.animationInterfaceArray!![3]!!.setDy(newDy)
+        }
+    }
 
-        {
-this.animationInterfaceArray[index]!!.setFrame(frameIndex)
-}
+    open fun setValue2(thumbY: Int) {
+        var usedThumbX: Int = thumbY
+        val maxY: Int = this.height
+        if (thumbY >= this.dy && thumbY < this.dy + this.height) {
+        } else if (thumbY < 0) {
+            usedThumbX = 0
+        } else if (thumbY > maxY) {
+            usedThumbX = maxY
+        }
+        var value: Int = 100 * usedThumbX / this.height
+        if (value > 100) {
+            value = 100
+        }
+        this.setValue(value)
+    }
 
-}
+    open fun getThumbDy(): Int {
+        return this.animationInterfaceArray!![3]!!.getDy()
+    }
 
+    open fun getThumbHeight(): Int {
+        return this.animationInterfaceArray!![3]!!.getHeight()
+    }
 
-    override fun getFrame()
-        //nullable = true from not(false or (false and true)) = true
-: Int{
+    open fun getValue(): Int {
+        return this.value
+    }
 
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.animationInterfaceArray[0]!!.getFrame()
-}
-
-
-    override fun getSize()
-        //nullable = true from not(false or (false and true)) = true
-: Int{
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.animationInterfaceArray[0]!!.getSize()
-}
-
-
-    override fun previousFrame()
-        //nullable = true from not(false or (false and true)) = true
-{
-
-
-
-
-                        for (index in this.animationInterfaceArray!!.size  - 1  downTo 0)
-
-        {
-this.animationInterfaceArray[index]!!.previousFrame()
-}
-
-}
-
-
-    override fun setSequence(sequence: IntArray)
-        //nullable = true from not(false or (false and false)) = true
-{
-    //var sequence = sequence
-}
-
-
-    override fun getSequence()
-        //nullable = true from not(false or (false and true)) = true
-: IntArray{
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return PrimitiveIntUtil.getArrayInstance()
-}
-
-
-                @Throws(Exception::class)
-            
-    override fun nextFrame()
-        //nullable = true from not(false or (false and true)) = true
-{
-
-
-
-
-                        for (index in this.animationInterfaceArray!!.size  - 1  downTo 0)
-
-        {
-this.animationInterfaceArray[index]!!.nextFrame()
-}
+    open fun setFocus(hasFocus: Boolean) {
+        this.hasFocus = hasFocus
+    }
 
 }
 
-
-    override fun paintXY(graphics: Graphics, x: Int, y: Int)
-        //nullable = true from not(false or (false and false)) = true
-{
-    //var graphics = graphics
-    //var x = x
-    //var y = y
-
-    var size: Int = this.animationInterfaceArray!!.size
-                
-
-
-
-
-
-                        for (index in 0 until size)
-
-        {
-this.animationInterfaceArray[index]!!.paintXY(graphics, x, y)
-}
-
-}
-
-
-    override fun paintThreedXYZ(graphics: Graphics, x: Int, y: Int, z: Int)
-        //nullable = true from not(false or (false and false)) = true
-{
-    //var graphics = graphics
-    //var x = x
-    //var y = y
-    //var z = z
-
-    var size: Int = this.animationInterfaceArray!!.size
-                
-
-
-
-
-
-                        for (index in 0 until size)
-
-        {
-this.animationInterfaceArray[index]!!.paintThreedXYZ(graphics, x, y, z)
-}
-
-}
-
-
-    open fun getAnimationInterfaceArray()
-        //nullable = true from not(false or (false and true)) = true
-: Array<IndexedAnimation?>{
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.animationInterfaceArray
-}
-
-
-    open fun setAnimationInterfaceArray(animationInterfaceArray: Array<IndexedAnimation?>)
-        //nullable = true from not(false or (false and false)) = true
-{
-    //var animationInterfaceArray = animationInterfaceArray
-this.animationInterfaceArray= animationInterfaceArray
-}
-
-
-    open fun setValue(value: Int)
-        //nullable = true from not(false or (false and false)) = true
-{
-    //var value = value
-
-    
-                        if(value >= 0 && value < 101)
-                        
-                                    {
-                                    this.value= value
-
-    var newDy: Int = this.dy +(value *this.height /100)
-
-this.animationInterfaceArray[3]!!.setDy(newDy)
-
-                                    }
-                                
-}
-
-
-    open fun setValue2(thumbY: Int)
-        //nullable = true from not(false or (false and false)) = true
-{
-    //var thumbY = thumbY
-
-    var usedThumbX: Int = thumbY
-
-
-    var maxY: Int = this.height
-
-
-    
-                        if(thumbY >= this.dy && thumbY < this.dy +this.height)
-                        
-                                    {
-                                    
-                                    }
-                                
-                             else 
-    
-                        if(thumbY < 0)
-                        
-                                    {
-                                    usedThumbX= 0
-
-                                    }
-                                
-                             else 
-    
-                        if(thumbY > maxY)
-                        
-                                    {
-                                    usedThumbX= maxY
-
-                                    }
-                                
-
-    var value: Int = (100 *usedThumbX /this.height)
-
-
-    
-                        if(value > 100)
-                        
-                                    {
-                                    value= 100
-
-                                    }
-                                
-this.setValue(value)
-}
-
-
-    open fun getThumbDy()
-        //nullable = true from not(false or (false and true)) = true
-: Int{
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.animationInterfaceArray[3]!!.getDy()
-}
-
-
-    open fun getThumbHeight()
-        //nullable = true from not(false or (false and true)) = true
-: Int{
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.animationInterfaceArray[3]!!.getHeight()
-}
-
-
-    open fun getValue()
-        //nullable = true from not(false or (false and true)) = true
-: Int{
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.value
-}
-
-
-    open fun setFocus(hasFocus: Boolean)
-        //nullable = true from not(false or (false and false)) = true
-{
-    //var hasFocus = hasFocus
-this.hasFocus= hasFocus
-}
-
-
-}
-                
-            
 

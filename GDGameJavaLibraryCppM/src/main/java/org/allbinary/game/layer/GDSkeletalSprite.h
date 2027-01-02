@@ -72,7 +72,7 @@ public: class Factory;
 /*protected*/ public: class Texture;
 
     private: static JavaVar<GDSkeletalSprite*>& EMPTY_owner();
-    public: static /*final*/JavaFin<GDSkeletalSprite*> EMPTY;
+    public: static JavaOwned<JavaVar<GDSkeletalSprite*>, &EMPTY_owner> EMPTY;
 
     private: static JavaVar<HashMap<std::string, Factory*>*>& FACTORIES_owner();
     private: static /*final*/JavaFin<HashMap<std::string, Factory*>*> FACTORIES;
@@ -151,7 +151,7 @@ public: void javaConstruct(std::string asset);
 
                 //@Throws(Exception.constructor)
             
-    /*protected*/ public: JavaArray<int32_t> advance(std::string clip, int64_t millis);
+    /*protected*/ public: virtual JavaArray<int32_t> advance(std::string clip, int64_t millis);
 
 };
 

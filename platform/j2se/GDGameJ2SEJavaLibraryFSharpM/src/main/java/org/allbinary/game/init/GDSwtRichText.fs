@@ -35,12 +35,12 @@ type GDSwtRichText =
         let mutable i : int = 0
         while jflow = 0 && (i < JString.length(source)) do
             let mutable ch : char = JString.charAt(source, i)
-            if base_.markup && (ch = '[') then
+            if base_.markup && ((int (ch)) = int ('[')) then
                 let mutable end_ : int = JString.indexOf(source, int (']'), (i + 1))
                 if end_ > i then
                     let mutable tag : string = JString.substring(source, (i + 1), end_)
                     let mutable close : bool = JString.startsWith(tag, "/") && (not (stack.isEmpty()))
-                    let mutable next : Span = (if close then (new Span(stack.get((stack.size() - 1)))) else (new Span(current)))
+                    let mutable next : Span = (if close then (new Span((box (stack.get((stack.size() - 1))) :?> Span))) else (new Span(current)))
                     if close || next.apply(tag) then
                         current.end_ <- plain.length()
                         if current.end_ > current.begin_ then
@@ -54,7 +54,7 @@ type GDSwtRichText =
                         i <- end_
                         jflow <- 200003
             if jflow = 0 then
-                if ch <> '\r' then
+                if (int (ch)) <> int ('\r') then
                     ignore (plain.append(ch))
             if jflow = 200003 then jflow <- 0
             if jflow = 0 then i <- i + 1
@@ -69,13 +69,13 @@ type GDSwtRichText =
     
     override this.paint(style: GDRichText, graphics: Graphics, layer: GDGameLayer, x: int, y: int) : bool =
         let mutable content : string = layer.Text()
-        let mutable signature : int = Objects.hash(style.family, style.align, style.size, style.color_jfield, style.wrap, style.shadow, style.shadowColor, style.outline, style.outlineWidth, style.distance, style.direction)
-        let mutable frame : Frame = (box (this.cache.get(style)) :?> Frame)
+        let mutable signature : int = Objects.hash(style.family, style.align, Integer.valueOf(style.size), Integer.valueOf(style.color), Integer.valueOf(style.wrap), Boolean.valueOf(style.shadow), Integer.valueOf(style.shadowColor), Integer.valueOf(style.outline), Integer.valueOf(style.outlineWidth), Integer.valueOf(style.distance), Double.valueOf(style.direction))
+        let mutable frame : GDSwtRichText_Frame = (box (this.cache.get(style)) :?> GDSwtRichText_Frame)
         if (((JR.same(frame, null))) || (frame.signature <> signature)) || (not (JString.equals(frame.source, content))) then
-            frame <- (new Frame(style, content, signature))
+            frame <- (new GDSwtRichText_Frame(style, content, signature))
             ignore (this.cache.put(style, frame))
-            layer.setTextGeometry(frame.width_jfield, frame.height_jfield)
-        let mutable alpha : int = JMath.min(255, JMath.max(0, int (layer.gdObject.opacity)))
+            layer.setTextGeometry(frame.width, frame.height)
+        let mutable alpha : int = JMath.min(255, JMath.max(0, JR.d2i(float (layer.gdObject.opacity))))
         if alpha > 0 then
             let mutable pixels : int[] = null
             if alpha = 255 then
@@ -87,7 +87,7 @@ type GDSwtRichText =
                     let mutable rgba : int = frame.pixels.[i]
                     pixels.[i] <- ((((int (uint32 (rgba) >>> 24)) * alpha) / 255) <<< 24) ||| (rgba &&& 0xffffff)
                     i <- i + 1
-            graphics.drawRGB(pixels, 0, frame.width_jfield, x, y, frame.width_jfield, frame.height_jfield, true)
+            graphics.drawRGB(pixels, 0, frame.width, x, y, frame.width, frame.height, true)
         true
 
 
@@ -116,7 +116,7 @@ type Span =
             this.jctor1(base_)
     member this.jctor1(base_: GDRichText) : unit =
         this.size <- base_.size
-        this.color_jfield <- base_.color_jfield
+        this.color_jfield <- base_.color
         this.outline <- (if base_.outlineWidth > 0 then base_.outline else -1)
         this.shadow <- (if base_.shadow then base_.shadowColor else -1)
         this.family <- base_.family
@@ -182,11 +182,11 @@ type Span =
             let jsw2 = token
             let mutable jfall2 = false
             if jflow = 0 && (jfall2 || jsw2 = "b") then
-                this.style <- this.style ||| Font.BOLD
+                this.style <- this.style ||| AwtFont.BOLD
                 jflow <- 100002
                 jfall2 <- true
             if jflow = 0 && (jfall2 || jsw2 = "i") then
-                this.style <- this.style ||| Font.ITALIC
+                this.style <- this.style ||| AwtFont.ITALIC
                 jflow <- 100002
                 jfall2 <- true
             if jflow = 0 && (jfall2 || jsw2 = "color") then
@@ -210,7 +210,7 @@ type Span =
                 jflow <- 100002
                 jfall2 <- true
             if jflow = 0 && (jfall2 || jsw2 = "spacing") then
-                this.spacing <- Float.parseFloat(value) / float32 (float32 (JMath.max(1, this.size)))
+                this.spacing <- Float.parseFloat(value) / (float32 (JMath.max(1, this.size)))
                 jflow <- 100002
                 jfall2 <- true
             if jflow = 0 && (jfall2 || not (false || jsw2 = "b" || jsw2 = "i" || jsw2 = "color" || jsw2 = "outline" || jsw2 = "shadow" || jsw2 = "font" || jsw2 = "size" || jsw2 = "spacing")) then
@@ -230,36 +230,36 @@ type Span =
         jret
     
     member this.attribute(text: AttributedString) : unit =
-        let mutable font : Font = (new Font(this.family, this.style, this.size))
+        let mutable font : AwtFont = (new AwtFont(this.family, this.style, this.size))
         ignore (text.addAttribute(TextAttribute.FAMILY, font.getFamily(), this.begin_, this.end_))
-        ignore (text.addAttribute(TextAttribute.SIZE, float32 (this.size), this.begin_, this.end_))
-        ignore (text.addAttribute(TextAttribute.FOREGROUND, (new Color(this.color_jfield)), this.begin_, this.end_))
+        ignore (text.addAttribute(TextAttribute.SIZE, Float.valueOf(float32 (this.size)), this.begin_, this.end_))
+        ignore (text.addAttribute(TextAttribute.FOREGROUND, (new AwtColor(this.color_jfield)), this.begin_, this.end_))
         if font.isBold() then
             ignore (text.addAttribute(TextAttribute.WEIGHT, TextAttribute.WEIGHT_BOLD, this.begin_, this.end_))
         if font.isItalic() then
             ignore (text.addAttribute(TextAttribute.POSTURE, TextAttribute.POSTURE_OBLIQUE, this.begin_, this.end_))
-        if this.spacing <> float32 (0.0f) then
-            ignore (text.addAttribute(TextAttribute.TRACKING, this.spacing, this.begin_, this.end_))
+        if this.spacing <> (0.0f) then
+            ignore (text.addAttribute(TextAttribute.TRACKING, Float.valueOf(this.spacing), this.begin_, this.end_))
 
 
 [<AllowNullLiteral>]
-type Line =
-    [<DefaultValue(false)>] val mutable layout_jfield : TextLayout
+type GDSwtRichText_Line =
+    [<DefaultValue(false)>] val mutable layout_jfield : AwtTextLayout
     [<DefaultValue(false)>] val mutable start : int
     [<DefaultValue(false)>] val mutable baseline : int
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not Line.jclinitDone then
-            Line.jclinitDone <- true
-            Line.jclinitBody()
+        if not GDSwtRichText_Line.jclinitDone then
+            GDSwtRichText_Line.jclinitDone <- true
+            GDSwtRichText_Line.jclinitBody()
     static member private jclinitBody() : unit =
         ()
     
-    new (layout: TextLayout, start: int, baseline: int) as this =
+    new (layout: AwtTextLayout, start: int, baseline: int) as this =
         {  }
         then
             this.jctor1(layout, start, baseline)
-    member this.jctor1(layout: TextLayout, start: int, baseline: int) : unit =
+    member this.jctor1(layout: AwtTextLayout, start: int, baseline: int) : unit =
         this.layout_jfield <- layout
         this.start <- start
         this.baseline <- baseline
@@ -267,17 +267,17 @@ type Line =
 
 
 [<AllowNullLiteral>]
-type Frame =
+type GDSwtRichText_Frame =
     [<DefaultValue(false)>] val mutable source : string
     [<DefaultValue(false)>] val mutable signature : int
-    [<DefaultValue(false)>] val mutable width_jfield : int
-    [<DefaultValue(false)>] val mutable height_jfield : int
+    [<DefaultValue(false)>] val mutable width : int
+    [<DefaultValue(false)>] val mutable height : int
     [<DefaultValue(false)>] val mutable pixels : int[]
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not Frame.jclinitDone then
-            Frame.jclinitDone <- true
-            Frame.jclinitBody()
+        if not GDSwtRichText_Frame.jclinitDone then
+            GDSwtRichText_Frame.jclinitDone <- true
+            GDSwtRichText_Frame.jclinitBody()
     static member private jclinitBody() : unit =
         ()
     
@@ -300,7 +300,7 @@ type Frame =
             ji4 <- ji4 + 1
             span.attribute(text)
         if JString.isEmpty(plain) then
-            ignore (text.addAttribute(TextAttribute.FONT, (new Font(style.family, Font.PLAIN, style.size))))
+            ignore (text.addAttribute(TextAttribute.FONT, (new AwtFont(style.family, AwtFont.PLAIN, style.size))))
         let mutable lines : ArrayList = (new ArrayList())
         let mutable measure : LineBreakMeasurer = (new LineBreakMeasurer(text.getIterator(), GDSwtRichText.CONTEXT))
         let mutable top : int = 2
@@ -308,15 +308,15 @@ type Frame =
         let mutable widthLimit : int = (if style.wrap > 0 then JMath.min(style.wrap, 4096) else 4096)
         while jflow = 0 && ((measure.getPosition() < JString.length(plain)) && (top < 4096)) do
             let mutable first : int = measure.getPosition()
-            if JString.charAt(plain, first) = '\n' then
+            if (int (JString.charAt(plain, first))) = int ('\n') then
                 ignore (measure.setPosition((first + 1)))
                 top <- top + style.size
                 jflow <- 200005
             if jflow = 0 then
                 let mutable next : int = JString.indexOf(plain, int ('\n'), first)
-                let mutable layout : TextLayout = measure.nextLayout(widthLimit, (if next < 0 then JString.length(plain) else next), false)
+                let mutable layout : AwtTextLayout = measure.nextLayout(float32 (widthLimit), (if next < 0 then JString.length(plain) else next), false)
                 top <- top + JR.d2i(float (JMath.ceil(float (layout.getAscent()))))
-                ignore (lines.add((new Line(layout, first, top))))
+                ignore (lines.add((new GDSwtRichText_Line(layout, first, top))))
                 widest <- JMath.max(widest, JR.d2i(float (JMath.ceil(float (layout.getAdvance())))))
                 top <- top + JR.d2i(float (JMath.ceil(float (layout.getDescent() + layout.getLeading()))))
                 if next = measure.getPosition() then
@@ -325,9 +325,9 @@ type Frame =
         if jflow = 100005 then jflow <- 0
         if jflow = 0 then
             style.drawnLines <- lines.size()
-            this.width_jfield <- JMath.min(4104, (((if style.wrap > 0 then widthLimit else widest)) + 8))
-            this.height_jfield <- JMath.min(4104, (top + 6))
-            let mutable image : BufferedImage = (new BufferedImage(this.width_jfield, this.height_jfield, BufferedImage.TYPE_INT_ARGB))
+            this.width <- JMath.min(4104, (((if style.wrap > 0 then widthLimit else widest)) + 8))
+            this.height <- JMath.min(4104, (top + 6))
+            let mutable image : BufferedImage = (new BufferedImage(this.width, this.height, BufferedImage.TYPE_INT_ARGB))
             let mutable g : Graphics2D = image.createGraphics()
             try
                 ignore (g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON))
@@ -335,12 +335,12 @@ type Frame =
                 let jarr6 = JR.toArray(lines)
                 let mutable ji6 = 0
                 while jflow = 0 && (ji6 < jarr6.Length) do
-                    let mutable line : Line = (box (jarr6.[ji6]) :?> Line)
+                    let mutable line : GDSwtRichText_Line = (box (jarr6.[ji6]) :?> GDSwtRichText_Line)
                     ji6 <- ji6 + 1
-                    let mutable layout : TextLayout = line.layout_jfield
-                    let mutable spare : float32 = (this.width_jfield - 8) - layout.getAdvance()
-                    let mutable x : float32 = 2 + ((if JString.equals("center", style.align) then spare / float32 (2.0f) else (if JString.equals("right", style.align) then spare else float32 (0))))
-                    let mutable position : AffineTransform = AffineTransform.getTranslateInstance(x, line.baseline)
+                    let mutable layout : AwtTextLayout = line.layout_jfield
+                    let mutable spare : float32 = (float32 (this.width - 8)) - layout.getAdvance()
+                    let mutable x : float32 = (2.0f) + ((if JString.equals("center", style.align) then spare / (2.0f) else (if JString.equals("right", style.align) then spare else 0.0f)))
+                    let mutable position : AffineTransform = AffineTransform.getTranslateInstance(float (x), float (line.baseline))
                     let jarr7 = JR.toArray(spans)
                     let mutable ji7 = 0
                     while jflow = 0 && (ji7 < jarr7.Length) do
@@ -354,24 +354,24 @@ type Frame =
                             if start >= end_ then
                                 jflow <- 200007
                             if jflow = 0 then
-                                let mutable glyphs : Shape = layout.getOutline(position)
-                                let mutable selection : Shape = position.createTransformedShape(layout.getLogicalHighlightShape(start, end_))
+                                let mutable glyphs : AwtShape = layout.getOutline(position)
+                                let mutable selection : AwtShape = position.createTransformedShape(layout.getLogicalHighlightShape(start, end_))
                                 ignore (g.setClip(selection))
                                 if span.shadow >= 0 then
                                     let mutable distance : int = (if style.markup then 2 else style.distance)
-                                    let mutable angle : float = (if style.markup then JMath.PI / float (4.0) else JMath.toRadians(style.direction))
-                                    let mutable shadow : AffineTransform = AffineTransform.getTranslateInstance((float (float (distance)) * JMath.cos(angle)), (float (float (distance)) * JMath.sin(angle)))
-                                    g.setColor((new Color(span.shadow)))
+                                    let mutable angle : float = (if style.markup then JMath.PI / (4.0) else JMath.toRadians(style.direction))
+                                    let mutable shadow : AffineTransform = AffineTransform.getTranslateInstance(((float (distance)) * JMath.cos(angle)), ((float (distance)) * JMath.sin(angle)))
+                                    g.setColor((new AwtColor(span.shadow)))
                                     ignore (g.fill(shadow.createTransformedShape(glyphs)))
                                 if span.outline >= 0 then
-                                    g.setColor((new Color(span.outline)))
-                                    ignore (g.setStroke((new BasicStroke((float32 (float32 (JMath.max(1, style.outlineWidth))) * 2.0f)))))
+                                    g.setColor((new AwtColor(span.outline)))
+                                    ignore (g.setStroke((new BasicStroke(((float32 (JMath.max(1, style.outlineWidth))) * 2.0f)))))
                                     g.draw(glyphs)
                                 ignore (g.setClip(null))
                         if jflow = 200007 then jflow <- 0
                     if jflow = 100007 then jflow <- 0
                     if jflow = 0 then
-                        layout.draw(g, x, line.baseline)
+                        layout.draw(g, x, float32 (line.baseline))
                     if jflow = 200006 then jflow <- 0
                 if jflow = 100006 then jflow <- 0
             finally

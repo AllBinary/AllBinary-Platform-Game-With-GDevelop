@@ -1,144 +1,68 @@
+/*
+ * AllBinary Open License Version 1
+ * Copyright (c) 2022 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ * 
+ */
 
-        /*
-                *  
-                *  AllBinary Open License Version 1 
-                *  Copyright (c) 2022 AllBinary 
-                *   
-                *  By agreeing to this license you and any business entity you represent are 
-                *  legally bound to the AllBinary Open License Version 1 legal agreement. 
-                *   
-                *  You may obtain the AllBinary Open License Version 1 legal agreement from 
-                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-                *   
-                *  Created By: Travis Berthelot    
-        */
-        
-        /* Generated Code Do Not Modify */
-        package org.allbinary.game.layer
+/* Generated Code Do Not Modify */
+package org.allbinary.game.layer
 
-
-
-
-        import java.lang.Object        
-        
-        
-        import kotlin.Array
-        import kotlin.reflect.KClass
-                    
-        
-import org.allbinary.animation.RotationAnimation
 import org.allbinary.game.layout.GDObject
-import org.allbinary.logic.string.StringMaker
+import org.allbinary.animation.RotationAnimation
 
-open public class GDThreedBehavior : GDTwodBehavior {
-        
+open class GDThreedBehavior : GDTwodBehavior {
+    private var rotationAnimationInterfaceArray: Array<RotationAnimation?>? = null
 
-    private val rotationAnimationInterfaceArray: Array<RotationAnimation?>
+    private var rotationRemainderZ: Float = 0.0f
 
-    private var rotationRemainderZ: Float= 0.0f
-public constructor (animationBehavior: GDAnimationBehaviorBase, rotationAnimationInterfaceArray: Array<RotationAnimation?>)                        
+    constructor(animationBehavior: GDAnimationBehaviorBase, rotationAnimationInterfaceArray: Array<RotationAnimation?>) : super(animationBehavior) {
+        this.rotationAnimationInterfaceArray = rotationAnimationInterfaceArray
+    }
 
-                            : super(animationBehavior){
-    //var animationBehavior = animationBehavior
-var rotationAnimationInterfaceArray = rotationAnimationInterfaceArray
+    public override fun reset(gameLayer: GDGameLayer, gdObject: GDObject) {
+        super.reset(gameLayer, gdObject)
+        this.rotationRemainderZ = 0.0f
+    }
 
+    public override fun updateRotation(gameLayer: GDGameLayer, timeDelta: Long) {
+        super.updateRotation(gameLayer, timeDelta)
+        val gdObject: GDObject = gameLayer.gdObject
+        val newPortion: Float = gdObject.rotationZP * timeDelta.toFloat() / 1000.0f
+        this.rotationRemainderZ = this.rotationRemainderZ + newPortion
+        val angleAdjustment: Short = this.rotationRemainderZ.toInt().toShort()
+        if (angleAdjustment.toInt() != 0) {
+            gdObject.angleP = (gdObject.angleP.toInt() + angleAdjustment.toInt()).toShort()
+            this.setRotationZ(gdObject, angleAdjustment)
+            this.rotationRemainderZ -= angleAdjustment.toFloat()
+        } else {
+        }
+    }
 
-                            //For kotlin this is before the body of the constructor.
-                    
-this.rotationAnimationInterfaceArray= rotationAnimationInterfaceArray
-}
-
-
-                @Throws(Exception::class)
-            
-    override fun reset(gameLayer: GDGameLayer, gdObject: GDObject)
-        //nullable = true from not(false or (false and false)) = true
-{
-    //var gameLayer = gameLayer
-    //var gdObject = gdObject
-super.reset(gameLayer, gdObject)
-this.rotationRemainderZ= 0f
-}
-
-
-    override fun updateRotation(gameLayer: GDGameLayer, timeDelta: Long)
-        //nullable = true from not(false or (false and false)) = true
-{
-    //var gameLayer = gameLayer
-    //var timeDelta = timeDelta
-super.updateRotation(gameLayer, timeDelta)
-
-    var gdObject: GDObject = gameLayer!!.gdObject
-
-
-    var newPortion: Float = (gdObject!!.rotationZP *timeDelta /1000f)
-
-this.rotationRemainderZ= this.rotationRemainderZ +newPortion
-
-    var angleAdjustment: Short = this.rotationRemainderZ.toInt().toShort()
-
-
-    
-                        if(angleAdjustment.toInt() != 0)
-                        
-                                    {
-                                    gdObject!!.angleP= (gdObject!!.angleP +angleAdjustment).toShort()
-this.setRotationZ(gdObject, angleAdjustment)
-this.rotationRemainderZ -= angleAdjustment
-
-                                    }
-                                
-                        else {
-                            
-                        }
-                            
-}
-
-
-    open fun setRotationZ(gdObject: GDObject, angleAdjustment: Short)
-        //nullable = true from not(false or (false and false)) = true
-{
-    //var gdObject = gdObject
-    //var angleAdjustment = angleAdjustment
-
-    var rotationAnimation: RotationAnimation = this.rotationAnimationInterfaceArray[gdObject!!.animation]!!
-
-
-    
-                        if(angleAdjustment > 0)
-                        
-                                    {
-                                    
-    var value: Short = angleAdjustment
-
-
-        while(value > 0)
-        {
-rotationAnimation!!.nextRotationZ()
-value--
-}
-
-
-                                    }
-                                
-                        else {
-                            
-    var value: Short = angleAdjustment
-
-
-        while(value < 0)
-        {
-rotationAnimation!!.previousRotationZ()
-value++
-}
-
-
-                        }
-                            
-}
-
+    open fun setRotationZ(gdObject: GDObject, angleAdjustment: Short) {
+        val rotationAnimation: RotationAnimation? = this.rotationAnimationInterfaceArray!![gdObject.animation]
+        if (angleAdjustment.toInt() > 0) {
+            var value: Short = angleAdjustment
+            while (value.toInt() > 0) {
+                rotationAnimation!!.nextRotationZ()
+                value--
+            }
+        } else {
+            var value_1: Short = angleAdjustment
+            while (value_1.toInt() < 0) {
+                rotationAnimation!!.previousRotationZ()
+                value_1++
+            }
+        }
+    }
 
 }
-                
-            
+
 

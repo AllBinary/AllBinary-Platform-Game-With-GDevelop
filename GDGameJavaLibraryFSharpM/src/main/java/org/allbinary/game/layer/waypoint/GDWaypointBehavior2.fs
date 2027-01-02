@@ -26,9 +26,10 @@ type GDWaypointBehavior2 =
     static member runningWaypointPathList with get() : BasicArrayList = (GDWaypointBehavior2.jclinit(); GDWaypointBehavior2.jcell_runningWaypointPathList) and set (jvalue: BasicArrayList) = (GDWaypointBehavior2.jclinit(); GDWaypointBehavior2.jcell_runningWaypointPathList <- jvalue)
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not GDWaypointBehavior2.jclinitDone then
-            GDWaypointBehavior2.jclinitDone <- true
-            GDWaypointBehavior2.jclinitBody()
+        if not GDWaypointBehavior2.jclinitDone then GDWaypointBehavior2.jclinitRun()
+    static member private jclinitRun() : unit =
+        GDWaypointBehavior2.jclinitDone <- true
+        try GDWaypointBehavior2.jclinitBody() with jex -> JR.clinitFailed(jex)
     static member private jclinitBody() : unit =
         GDWaypointBehavior2.jcell_runningWaypointPathList <- (new BasicArrayListD())
         ()
@@ -46,6 +47,7 @@ type GDWaypointBehavior2 =
         ()
     
     new (ownerAdvancedRTSGameLayer: PathFindingLayerInterface, fakeWaypoint: CollidableDestroyableDamageableLayer) as this =
+        GDWaypointBehavior2.jclinit()
         { inherit GDWaypointBehavior(ownerAdvancedRTSGameLayer, fakeWaypoint) }
         then
             this.jfields_GDWaypointBehavior2()

@@ -74,7 +74,7 @@ TempMovementBehaviorFactory::TempMovementBehaviorFactory(JavaBlank javaBlank) {
         }
 
         auto TempMovementBehaviorFactory::instance_owner() -> JavaVar<TempMovementBehaviorFactory*>& { static JavaOnce<JavaVar<TempMovementBehaviorFactory*>> value; return value.get([](JavaVar<TempMovementBehaviorFactory*>& made) { made = (JavaTemps(), javaFresh(JavaNew<TempMovementBehaviorFactory>().get())); }); }
-/*final*/JavaFin<TempMovementBehaviorFactory*> TempMovementBehaviorFactory::instance = std::move(TempMovementBehaviorFactory::instance_owner());
+/*final*/JavaFin<TempMovementBehaviorFactory*> TempMovementBehaviorFactory::instance = nullptr;
 
     auto TempMovementBehaviorFactory::getInstance() -> TempMovementBehaviorFactory* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 

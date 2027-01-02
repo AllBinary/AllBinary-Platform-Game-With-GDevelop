@@ -120,33 +120,33 @@ public: void javaConstruct(AbeClientInformationInterface* abeClientInformation, 
 
                 //@Throws(Exception.constructor)
             
-    public: void initPostPaint();
+    public: virtual void initPostPaint();
 
-    /*protected*/ public: int32_t getNextRandom();
-
-                //@Throws(Exception.constructor)
-            
-    /*protected*/ public: AllBinaryGameLayerManager* createGameLayerManager(int32_t randomValue);
+    /*protected*/ public: virtual int32_t getNextRandom();
 
                 //@Throws(Exception.constructor)
             
-    public: GameCanvasRunnableInterface* createRunnable(int32_t randomValue);
+    /*protected*/ public: virtual AllBinaryGameLayerManager* createGameLayerManager(int32_t randomValue);
+
+                //@Throws(Exception.constructor)
+            
+    public: virtual GameCanvasRunnableInterface* createRunnable(int32_t randomValue);
 
     private: void javaFields();
 
-    /*protected*/ public: void setWait_construct(int32_t wait);
+    /*protected*/ public: virtual void setWait_construct(int32_t wait);
 
-    /*protected*/ public: void setBasicGameDemoPaintable_construct(StatePaintable* basicGameDemoPaintable);
+    /*protected*/ public: virtual void setBasicGameDemoPaintable_construct(StatePaintable* basicGameDemoPaintable);
 
-    /*protected*/ public: ScrollSelectionForm* getMenuForm_construct();
+    /*protected*/ public: virtual ScrollSelectionForm* getMenuForm_construct();
 
-    /*protected*/ public: void setSpecialAnimationInterface_construct(SpecialAnimation* specialAnimationInterface);
+    /*protected*/ public: virtual void setSpecialAnimationInterface_construct(SpecialAnimation* specialAnimationInterface);
 
-    /*protected*/ public: void setDefaultPaintableInterface_construct(Paintable* defaultPaintableInterface);
+    /*protected*/ public: virtual void setDefaultPaintableInterface_construct(Paintable* defaultPaintableInterface);
 
-    /*protected*/ public: AllBinaryGameLayerManager* createGameLayerManager_construct(int32_t randomValue);
+    /*protected*/ public: virtual AllBinaryGameLayerManager* createGameLayerManager_construct(int32_t randomValue);
 
-    /*protected*/ public: int32_t getNextRandom_construct();
+    /*protected*/ public: virtual int32_t getNextRandom_construct();
 
 
 };

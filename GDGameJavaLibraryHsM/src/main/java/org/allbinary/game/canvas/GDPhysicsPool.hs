@@ -155,7 +155,7 @@ step_impl :: GDPhysicsPool -> World.World -> Float -> Int -> Int -> IO (())
 step_impl this world !seconds !velocityIterations !positionIterations = do
         startRotations <- jpure ((jget (this).rotations))
         startVectors <- jpure ((jget (this).vectors))
-        Control.Monad.void (World.step world seconds velocityIterations positionIterations)
+        Control.Monad.void (World.step world (seconds) velocityIterations positionIterations)
         readIORef (this).rotations >>= \javaGuardValue_ -> when (javaGuardValue_ > startRotations) $ do
             Control.Monad.void (GDPhysicsPool.pushRot this (jint ((jget (this).rotations) - startRotations)))
         readIORef (this).vectors >>= \javaGuardValue_ -> when (javaGuardValue_ > startVectors) $ do
@@ -172,10 +172,11 @@ popRot_super object_ = (popRot_impl (javaCast object_ :: GDPhysicsPool))
 popRot_impl :: GDPhysicsPool -> IO (Rot.Rot)
 popRot_impl this = do
         readIORef (this).rotations >>= \javaGuardValue_ -> when (javaGuardValue_ == (jio (ArrayList.size ((jget (this).rotationStack))))) $ do
-            hoisted_N66713 <- (Rot.new_)
-            Control.Monad.void (ArrayList.add ((jget (this).rotationStack)) (hoisted_N66713))
-        hoisted_N66754 <- jpure ((jpostIncrement (this).rotations (jint . (+ 1))))
-        (ArrayList.get ((jget (this).rotationStack)) (hoisted_N66754))
+            hoisted_N66790 <- (Rot.new_)
+            Control.Monad.void (ArrayList.add ((jget (this).rotationStack)) (hoisted_N66790))
+        hoisted_N66842 <- jpure ((jpostIncrement (this).rotations (jint . (+ 1))))
+        hoisted_N66815 <- (ArrayList.get ((jget (this).rotationStack)) (hoisted_N66842))
+        jpure ((javaCast hoisted_N66815 :: Rot.Rot))
 
 
 pushRot :: (JavaObjectClass this_) => this_ -> Int -> IO (())
@@ -201,10 +202,11 @@ popVec2_super object_ = (popVec2_impl (javaCast object_ :: GDPhysicsPool))
 popVec2_impl :: GDPhysicsPool -> IO (Vec2.Vec2)
 popVec2_impl this = do
         readIORef (this).vectors >>= \javaGuardValue_ -> when (javaGuardValue_ == (jio (ArrayList.size ((jget (this).vectorStack))))) $ do
-            hoisted_N67025 <- (Vec2.new_)
-            Control.Monad.void (ArrayList.add ((jget (this).vectorStack)) (hoisted_N67025))
-        hoisted_N67066 <- jpure ((jpostIncrement (this).vectors (jint . (+ 1))))
-        (ArrayList.get ((jget (this).vectorStack)) (hoisted_N67066))
+            hoisted_N67161 <- (Vec2.new_)
+            Control.Monad.void (ArrayList.add ((jget (this).vectorStack)) (hoisted_N67161))
+        hoisted_N67213 <- jpure ((jpostIncrement (this).vectors (jint . (+ 1))))
+        hoisted_N67186 <- (ArrayList.get ((jget (this).vectorStack)) (hoisted_N67213))
+        jpure ((javaCast hoisted_N67186 :: Vec2.Vec2))
 
 
 popVec2Array :: (JavaObjectClass this_) => this_ -> Int -> IO (JavaArray (Vec2.Vec2))

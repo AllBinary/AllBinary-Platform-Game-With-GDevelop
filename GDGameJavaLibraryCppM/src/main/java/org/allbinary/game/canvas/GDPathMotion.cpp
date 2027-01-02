@@ -352,7 +352,7 @@ startY= nextY;
 }
 
 auto GDPathMotion::EMPTY_owner() -> JavaVar<GDPathMotion*>& { static JavaOnce<JavaVar<GDPathMotion*>> value; return value.get([](JavaVar<GDPathMotion*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDPathMotion>().get())); }); }
-/*final*/JavaFin<GDPathMotion*> GDPathMotion::EMPTY = std::move(GDPathMotion::EMPTY_owner());
+decltype(GDPathMotion::EMPTY) GDPathMotion::EMPTY = std::move(GDPathMotion::EMPTY_owner());
 
     auto GDPathMotion::limit(GDGameLayer* layer) -> double{
 

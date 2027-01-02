@@ -35,8 +35,9 @@ typedef struct org org;
 #pragma push_macro("C23_STRUCT_ONLY")
 #undef C23_STRUCT_ONLY
 #define C23_STRUCT_ONLY 1
-#include <org/microemu/app/MidletJOGLInterface.h>
-#include <org/allbinary/game/GDGameMIDlet.h>
+#include "org/microemu/app/MidletJOGLInterface.h"
+#include "java/lang/ClassLoader.h"
+#include "org/allbinary/game/GDGameMIDlet.h"
 #pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GDGameDesktopMIDlet GDGameDesktopMIDlet;
@@ -47,6 +48,7 @@ struct GDGameDesktopMIDlet {
     AllMotionRecognizer* motionRecognizer;
     bool dragged;
 };
+extern const JavaRefs GDGameDesktopMIDlet_refs;
 
 
 GDGameDesktopMIDlet* GDGameDesktopMIDlet_new(void);
@@ -70,6 +72,348 @@ void GDGameDesktopMIDlet_mouseDragged(GDGameDesktopMIDlet* this, int32_t x, int3
 void GDGameDesktopMIDlet_mouseWheelMoved(GDGameDesktopMIDlet* this, int32_t x, int32_t y, int32_t button);
 #define GDGameDesktopMIDlet_new0 GDGameDesktopMIDlet_new
 #define GDGameDesktopMIDlet_init0 GDGameDesktopMIDlet_init
+#ifndef GDGameDesktopMIDlet_getHelpPaintable
+#define GDGameDesktopMIDlet_getHelpPaintable GDGameMIDlet_getHelpPaintable
+#endif
+#ifndef GDGameDesktopMIDlet_createDemoGameCanvasRunnableInterface
+#define GDGameDesktopMIDlet_createDemoGameCanvasRunnableInterface GDGameMIDlet_createDemoGameCanvasRunnableInterface
+#endif
+#ifndef GDGameDesktopMIDlet_createGDGamePhase1CanvasRunnableInterface
+#define GDGameDesktopMIDlet_createGDGamePhase1CanvasRunnableInterface GDGameMIDlet_createGDGamePhase1CanvasRunnableInterface
+#endif
+#ifndef GDGameDesktopMIDlet_createGDGamePhase1CanvasRunnableInterface
+#define GDGameDesktopMIDlet_createGDGamePhase1CanvasRunnableInterface GDGameMIDlet_createGDGamePhase1CanvasRunnableInterface
+#endif
+#ifndef GDGameDesktopMIDlet_setGDGamePhase1CanvasRunnableInterface
+#define GDGameDesktopMIDlet_setGDGamePhase1CanvasRunnableInterface GDGameMIDlet_setGDGamePhase1CanvasRunnableInterface
+#endif
+#ifndef GDGameDesktopMIDlet_createGameCanvasRunnable
+#define GDGameDesktopMIDlet_createGameCanvasRunnable GDGameMIDlet_createGameCanvasRunnable
+#endif
+#ifndef GDGameDesktopMIDlet_createGDGameTitleCanvasRunnableInterface
+#define GDGameDesktopMIDlet_createGDGameTitleCanvasRunnableInterface GDGameMIDlet_createGDGameTitleCanvasRunnableInterface
+#endif
+#ifndef GDGameDesktopMIDlet_createGDGameTitleCanvasRunnableInterface
+#define GDGameDesktopMIDlet_createGDGameTitleCanvasRunnableInterface GDGameMIDlet_createGDGameTitleCanvasRunnableInterface
+#endif
+#ifndef GDGameDesktopMIDlet_setGDGameTitleCanvasRunnableInterface
+#define GDGameDesktopMIDlet_setGDGameTitleCanvasRunnableInterface GDGameMIDlet_setGDGameTitleCanvasRunnableInterface
+#endif
+#ifndef GDGameDesktopMIDlet_createHighScoresCanvas
+#define GDGameDesktopMIDlet_createHighScoresCanvas GDGameMIDlet_createHighScoresCanvas
+#endif
+#ifndef GDGameDesktopMIDlet_getHighestLevel
+#define GDGameDesktopMIDlet_getHighestLevel GDGameMIDlet_getHighestLevel
+#endif
+#ifndef GDGameDesktopMIDlet_createGameLayerManager
+#define GDGameDesktopMIDlet_createGameLayerManager GDGameMIDlet_createGameLayerManager
+#endif
+#ifndef GDGameDesktopMIDlet_mediaShutdown
+#define GDGameDesktopMIDlet_mediaShutdown GDGameMIDlet_mediaShutdown
+#endif
+#ifndef GDGameDesktopMIDlet_setDisplay
+#define GDGameDesktopMIDlet_setDisplay GDGameMIDlet_setDisplay
+#endif
+#ifndef GDGameDesktopMIDlet_startGameCanvasRunnableInterface
+#define GDGameDesktopMIDlet_startGameCanvasRunnableInterface GDGameMIDlet_startGameCanvasRunnableInterface
+#endif
+#ifndef GDGameDesktopMIDlet_commandAction
+#define GDGameDesktopMIDlet_commandAction GDGameMIDlet_commandAction
+#endif
+#ifndef GDGameDesktopMIDlet_initView
+#define GDGameDesktopMIDlet_initView SpecialDemoGameMidlet_initView
+#endif
+#ifndef GDGameDesktopMIDlet_preInit
+#define GDGameDesktopMIDlet_preInit SpecialDemoGameMidlet_preInit
+#endif
+#ifndef GDGameDesktopMIDlet_demoSetup
+#define GDGameDesktopMIDlet_demoSetup SpecialDemoGameMidlet_demoSetup
+#endif
+#ifndef GDGameDesktopMIDlet_postDemoSetup
+#define GDGameDesktopMIDlet_postDemoSetup SpecialDemoGameMidlet_postDemoSetup
+#endif
+#ifndef GDGameDesktopMIDlet_createGameCanvasRunnable
+#define GDGameDesktopMIDlet_createGameCanvasRunnable SpecialDemoGameMidlet_createGameCanvasRunnable
+#endif
+#ifndef GDGameDesktopMIDlet_getInfoCanvas
+#define GDGameDesktopMIDlet_getInfoCanvas SpecialDemoGameMidlet_getInfoCanvas
+#endif
+#ifndef GDGameDesktopMIDlet_createGameCanvasRunnableInterface
+#define GDGameDesktopMIDlet_createGameCanvasRunnableInterface SpecialDemoGameMidlet_createGameCanvasRunnableInterface
+#endif
+#ifndef GDGameDesktopMIDlet_commandAction
+#define GDGameDesktopMIDlet_commandAction SpecialDemoGameMidlet_commandAction
+#endif
+#ifndef GDGameDesktopMIDlet_destroyApp
+#define GDGameDesktopMIDlet_destroyApp SpecialDemoGameMidlet_destroyApp
+#endif
+#ifndef GDGameDesktopMIDlet_waitOnLicenseCheckOrRun
+#define GDGameDesktopMIDlet_waitOnLicenseCheckOrRun SpecialDemoGameMidlet_waitOnLicenseCheckOrRun
+#endif
+#ifndef GDGameDesktopMIDlet_waitOnLicenseCheck
+#define GDGameDesktopMIDlet_waitOnLicenseCheck SpecialDemoGameMidlet_waitOnLicenseCheck
+#endif
+#ifndef GDGameDesktopMIDlet_checkLicense
+#define GDGameDesktopMIDlet_checkLicense SpecialDemoGameMidlet_checkLicense
+#endif
+#ifndef GDGameDesktopMIDlet_visit
+#define GDGameDesktopMIDlet_visit SpecialDemoGameMidlet_visit
+#endif
+#ifndef GDGameDesktopMIDlet_processNotifications
+#define GDGameDesktopMIDlet_processNotifications SpecialDemoGameMidlet_processNotifications
+#endif
+#ifndef GDGameDesktopMIDlet_createSalesGameCanvasRunnableInterface
+#define GDGameDesktopMIDlet_createSalesGameCanvasRunnableInterface SpecialDemoGameMidlet_createSalesGameCanvasRunnableInterface
+#endif
+#ifndef GDGameDesktopMIDlet_getLicenseLoadingType
+#define GDGameDesktopMIDlet_getLicenseLoadingType SpecialDemoGameMidlet_getLicenseLoadingType
+#endif
+#ifndef GDGameDesktopMIDlet_isReady
+#define GDGameDesktopMIDlet_isReady SpecialDemoGameMidlet_isReady
+#endif
+#ifndef GDGameDesktopMIDlet_isContinue
+#define GDGameDesktopMIDlet_isContinue DemoGameMidlet_isContinue
+#endif
+#ifndef GDGameDesktopMIDlet_getHighestLevel
+#define GDGameDesktopMIDlet_getHighestLevel DemoGameMidlet_getHighestLevel
+#endif
+#ifndef GDGameDesktopMIDlet_createDemoGameCanvasRunnableInterface
+#define GDGameDesktopMIDlet_createDemoGameCanvasRunnableInterface DemoGameMidlet_createDemoGameCanvasRunnableInterface
+#endif
+#ifndef GDGameDesktopMIDlet_createGameCanvasRunnable
+#define GDGameDesktopMIDlet_createGameCanvasRunnable DemoGameMidlet_createGameCanvasRunnable
+#endif
+#ifndef GDGameDesktopMIDlet_createGameCanvasRunnableInterface
+#define GDGameDesktopMIDlet_createGameCanvasRunnableInterface DemoGameMidlet_createGameCanvasRunnableInterface
+#endif
+#ifndef GDGameDesktopMIDlet_demoSetup
+#define GDGameDesktopMIDlet_demoSetup DemoGameMidlet_demoSetup
+#endif
+#ifndef GDGameDesktopMIDlet_postDemoSetup
+#define GDGameDesktopMIDlet_postDemoSetup DemoGameMidlet_postDemoSetup
+#endif
+#ifndef GDGameDesktopMIDlet_setDemo
+#define GDGameDesktopMIDlet_setDemo DemoGameMidlet_setDemo
+#endif
+#ifndef GDGameDesktopMIDlet_createGame
+#define GDGameDesktopMIDlet_createGame DemoGameMidlet_createGame
+#endif
+#ifndef GDGameDesktopMIDlet_isReady
+#define GDGameDesktopMIDlet_isReady DemoGameMidlet_isReady
+#endif
+#ifndef GDGameDesktopMIDlet_setDemo
+#define GDGameDesktopMIDlet_setDemo GameMidlet_setDemo
+#endif
+#ifndef GDGameDesktopMIDlet_createGame
+#define GDGameDesktopMIDlet_createGame GameMidlet_createGame
+#endif
+#ifndef GDGameDesktopMIDlet_mediaShutdown
+#define GDGameDesktopMIDlet_mediaShutdown GameMidlet_mediaShutdown
+#endif
+#ifndef GDGameDesktopMIDlet_pauseApp
+#define GDGameDesktopMIDlet_pauseApp GameMidlet_pauseApp
+#endif
+#ifndef GDGameDesktopMIDlet_pauseAppBackground
+#define GDGameDesktopMIDlet_pauseAppBackground GameMidlet_pauseAppBackground
+#endif
+#ifndef GDGameDesktopMIDlet_unPauseApp
+#define GDGameDesktopMIDlet_unPauseApp GameMidlet_unPauseApp
+#endif
+#ifndef GDGameDesktopMIDlet_unPauseAppBackground
+#define GDGameDesktopMIDlet_unPauseAppBackground GameMidlet_unPauseAppBackground
+#endif
+#ifndef GDGameDesktopMIDlet_destroyAppInRunnable
+#define GDGameDesktopMIDlet_destroyAppInRunnable GameMidlet_destroyAppInRunnable
+#endif
+#ifndef GDGameDesktopMIDlet_destroyApp
+#define GDGameDesktopMIDlet_destroyApp GameMidlet_destroyApp
+#endif
+#ifndef GDGameDesktopMIDlet_startApp
+#define GDGameDesktopMIDlet_startApp GameMidlet_startApp
+#endif
+#ifndef GDGameDesktopMIDlet_commandAction
+#define GDGameDesktopMIDlet_commandAction GameMidlet_commandAction
+#endif
+#ifndef GDGameDesktopMIDlet_updateFullScreen
+#define GDGameDesktopMIDlet_updateFullScreen GameMidlet_updateFullScreen
+#endif
+#ifndef GDGameDesktopMIDlet_onEvent
+#define GDGameDesktopMIDlet_onEvent GameMidlet_onEvent
+#endif
+#ifndef GDGameDesktopMIDlet_getInputMappingInstructionsCanvas
+#define GDGameDesktopMIDlet_getInputMappingInstructionsCanvas GameMidlet_getInputMappingInstructionsCanvas
+#endif
+#ifndef GDGameDesktopMIDlet_getInputMappingCanvas
+#define GDGameDesktopMIDlet_getInputMappingCanvas GameMidlet_getInputMappingCanvas
+#endif
+#ifndef GDGameDesktopMIDlet_getAboutCanvas
+#define GDGameDesktopMIDlet_getAboutCanvas GameMidlet_getAboutCanvas
+#endif
+#ifndef GDGameDesktopMIDlet_getHelpPaintable
+#define GDGameDesktopMIDlet_getHelpPaintable GameMidlet_getHelpPaintable
+#endif
+#ifndef GDGameDesktopMIDlet_createHighScoresCanvas
+#define GDGameDesktopMIDlet_createHighScoresCanvas GameMidlet_createHighScoresCanvas
+#endif
+#ifndef GDGameDesktopMIDlet_startGameCanvasRunnableInterface
+#define GDGameDesktopMIDlet_startGameCanvasRunnableInterface GameMidlet_startGameCanvasRunnableInterface
+#endif
+#ifndef GDGameDesktopMIDlet_stopGameCanvasRunnableInterface
+#define GDGameDesktopMIDlet_stopGameCanvasRunnableInterface GameMidlet_stopGameCanvasRunnableInterface
+#endif
+#ifndef GDGameDesktopMIDlet_getGameCanvasRunnableInterface
+#define GDGameDesktopMIDlet_getGameCanvasRunnableInterface GameMidlet_getGameCanvasRunnableInterface
+#endif
+#ifndef GDGameDesktopMIDlet_setGameCanvasRunnableInterface
+#define GDGameDesktopMIDlet_setGameCanvasRunnableInterface GameMidlet_setGameCanvasRunnableInterface
+#endif
+#ifndef GDGameDesktopMIDlet_createGameLayerManager
+#define GDGameDesktopMIDlet_createGameLayerManager GameMidlet_createGameLayerManager
+#endif
+#ifndef GDGameDesktopMIDlet_getGameOptionsForm
+#define GDGameDesktopMIDlet_getGameOptionsForm GameMidlet_getGameOptionsForm
+#endif
+#ifndef GDGameDesktopMIDlet_save
+#define GDGameDesktopMIDlet_save GameMidlet_save
+#endif
+#ifndef GDGameDesktopMIDlet_getCurrentStateHashtable
+#define GDGameDesktopMIDlet_getCurrentStateHashtable GameMidlet_getCurrentStateHashtable
+#endif
+#ifndef GDGameDesktopMIDlet_setLoadGameForm
+#define GDGameDesktopMIDlet_setLoadGameForm GameMidlet_setLoadGameForm
+#endif
+#ifndef GDGameDesktopMIDlet_getLoadGameForm
+#define GDGameDesktopMIDlet_getLoadGameForm GameMidlet_getLoadGameForm
+#endif
+#ifndef GDGameDesktopMIDlet_setResized
+#define GDGameDesktopMIDlet_setResized GameMidlet_setResized
+#endif
+#ifndef GDGameDesktopMIDlet_isResized
+#define GDGameDesktopMIDlet_isResized GameMidlet_isResized
+#endif
+#ifndef GDGameDesktopMIDlet_isDemoLoading
+#define GDGameDesktopMIDlet_isDemoLoading GameMidlet_isDemoLoading
+#endif
+#ifndef GDGameDesktopMIDlet_preInit
+#define GDGameDesktopMIDlet_preInit ProgressMidlet_preInit
+#endif
+#ifndef GDGameDesktopMIDlet_exitProgress
+#define GDGameDesktopMIDlet_exitProgress ProgressMidlet_exitProgress
+#endif
+#ifndef GDGameDesktopMIDlet_getNullInstance
+#define GDGameDesktopMIDlet_getNullInstance AllBinaryMidlet_getNullInstance
+#endif
+#ifndef GDGameDesktopMIDlet_setDisplay
+#define GDGameDesktopMIDlet_setDisplay AllBinaryMidlet_setDisplay
+#endif
+#ifndef GDGameDesktopMIDlet_getDisplay
+#define GDGameDesktopMIDlet_getDisplay AllBinaryMidlet_getDisplay
+#endif
+#ifndef GDGameDesktopMIDlet_getCurrentDisplayable
+#define GDGameDesktopMIDlet_getCurrentDisplayable AllBinaryMidlet_getCurrentDisplayable
+#endif
+#ifndef GDGameDesktopMIDlet_setDestroyed
+#define GDGameDesktopMIDlet_setDestroyed AllBinaryMidlet_setDestroyed
+#endif
+#ifndef GDGameDesktopMIDlet_isDestroyed
+#define GDGameDesktopMIDlet_isDestroyed AllBinaryMidlet_isDestroyed
+#endif
+#ifndef GDGameDesktopMIDlet_startApp
+#define GDGameDesktopMIDlet_startApp AllBinaryMidlet_startApp
+#endif
+#ifndef GDGameDesktopMIDlet_pauseApp
+#define GDGameDesktopMIDlet_pauseApp AllBinaryMidlet_pauseApp
+#endif
+#ifndef GDGameDesktopMIDlet_destroyAppInRunnable
+#define GDGameDesktopMIDlet_destroyAppInRunnable AllBinaryMidlet_destroyAppInRunnable
+#endif
+#ifndef GDGameDesktopMIDlet_destroyApp
+#define GDGameDesktopMIDlet_destroyApp AllBinaryMidlet_destroyApp
+#endif
+#ifndef GDGameDesktopMIDlet_setStartStateHashtable
+#define GDGameDesktopMIDlet_setStartStateHashtable AllBinaryMidlet_setStartStateHashtable
+#endif
+#ifndef GDGameDesktopMIDlet_getStartStateHashtable
+#define GDGameDesktopMIDlet_getStartStateHashtable AllBinaryMidlet_getStartStateHashtable
+#endif
+#ifndef GDGameDesktopMIDlet_getCurrentStateHashtable
+#define GDGameDesktopMIDlet_getCurrentStateHashtable AllBinaryMidlet_getCurrentStateHashtable
+#endif
+#ifndef GDGameDesktopMIDlet_commandAction
+#define GDGameDesktopMIDlet_commandAction AllBinaryMidlet_commandAction
+#endif
+#ifndef GDGameDesktopMIDlet_setName
+#define GDGameDesktopMIDlet_setName MIDlet_setName
+#endif
+#ifndef GDGameDesktopMIDlet_setClass
+#define GDGameDesktopMIDlet_setClass MIDlet_setClass
+#endif
+#ifndef GDGameDesktopMIDlet_setIcon
+#define GDGameDesktopMIDlet_setIcon MIDlet_setIcon
+#endif
+#ifndef GDGameDesktopMIDlet_startApp
+#define GDGameDesktopMIDlet_startApp MIDlet_startApp
+#endif
+#ifndef GDGameDesktopMIDlet_pauseApp
+#define GDGameDesktopMIDlet_pauseApp MIDlet_pauseApp
+#endif
+#ifndef GDGameDesktopMIDlet_destroyApp
+#define GDGameDesktopMIDlet_destroyApp MIDlet_destroyApp
+#endif
+#ifndef GDGameDesktopMIDlet_checkPermission
+#define GDGameDesktopMIDlet_checkPermission MIDlet_checkPermission
+#endif
+#ifndef GDGameDesktopMIDlet_getAppProperty
+#define GDGameDesktopMIDlet_getAppProperty MIDlet_getAppProperty
+#endif
+#ifndef GDGameDesktopMIDlet_notifyDestroyed
+#define GDGameDesktopMIDlet_notifyDestroyed MIDlet_notifyDestroyed
+#endif
+#ifndef GDGameDesktopMIDlet_notifyPaused
+#define GDGameDesktopMIDlet_notifyPaused MIDlet_notifyPaused
+#endif
+#ifndef GDGameDesktopMIDlet_platformRequest
+#define GDGameDesktopMIDlet_platformRequest MIDlet_platformRequest
+#endif
+#ifndef GDGameDesktopMIDlet_resumeRequest
+#define GDGameDesktopMIDlet_resumeRequest MIDlet_resumeRequest
+#endif
+#ifndef GDGameDesktopMIDlet_mouseEntered
+#define GDGameDesktopMIDlet_mouseEntered MIDlet_mouseEntered
+#endif
+#ifndef GDGameDesktopMIDlet_mouseExited
+#define GDGameDesktopMIDlet_mouseExited MIDlet_mouseExited
+#endif
+#ifndef GDGameDesktopMIDlet_componentResized
+#define GDGameDesktopMIDlet_componentResized MIDlet_componentResized
+#endif
+#ifndef GDGameDesktopMIDlet_componentMoved
+#define GDGameDesktopMIDlet_componentMoved MIDlet_componentMoved
+#endif
+#ifndef GDGameDesktopMIDlet_componentShown
+#define GDGameDesktopMIDlet_componentShown MIDlet_componentShown
+#endif
+#ifndef GDGameDesktopMIDlet_componentHidden
+#define GDGameDesktopMIDlet_componentHidden MIDlet_componentHidden
+#endif
+#ifndef GDGameDesktopMIDlet_isResized
+#define GDGameDesktopMIDlet_isResized MIDlet_isResized
+#endif
+#ifndef GDGameDesktopMIDlet_setResized
+#define GDGameDesktopMIDlet_setResized MIDlet_setResized
+#endif
+#ifndef GDGameDesktopMIDlet_exit
+#define GDGameDesktopMIDlet_exit MIDlet_exit
+#endif
+#ifndef GDGameDesktopMIDlet_setIf
+#define GDGameDesktopMIDlet_setIf Conditional_setIf
+#endif
+#ifndef GDGameDesktopMIDlet_setUnless
+#define GDGameDesktopMIDlet_setUnless Conditional_setUnless
+#endif
+#ifndef GDGameDesktopMIDlet_isActive
+#define GDGameDesktopMIDlet_isActive Conditional_isActive
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void GDGameDesktopMIDlet_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
@@ -81,11 +425,12 @@ void GDGameDesktopMIDlet_register(void);
 #ifndef GDGAMEDESKTOPMIDLET_H_AFTER_STRUCT
 #define GDGAMEDESKTOPMIDLET_H_AFTER_STRUCT
 
-#include <org/microemu/app/MidletJOGLInterface.h>
-#include <org/allbinary/game/GDGameMIDlet.h>
+#include "org/microemu/app/MidletJOGLInterface.h"
+#include "java/lang/ClassLoader.h"
+#include "org/allbinary/game/GDGameMIDlet.h"
 
 #if __has_include("org/allbinary/input/motion/AllMotionRecognizer.h")
-#include <org/allbinary/input/motion/AllMotionRecognizer.h>
+#include "org/allbinary/input/motion/AllMotionRecognizer.h"
 #endif
 
 

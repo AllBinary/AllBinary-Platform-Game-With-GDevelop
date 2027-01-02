@@ -73,10 +73,10 @@ type GDStrokeSurface =
     
     member this.stroke(x1: float, y1: float, x2: float, y2: float, diameter: float) : unit =
         let mutable jflow = 0
-        if (diameter <= float (0.0)) || ((JR.same(this, GDStrokeSurface.EMPTY))) then
+        if (diameter <= (0.0)) || ((JR.same(this, GDStrokeSurface.EMPTY))) then
             jflow <- 1
         if jflow = 0 then
-            let mutable radius : float = JMath.max(0.5, (diameter / float (2.0)))
+            let mutable radius : float = JMath.max(0.5, (diameter / (2.0)))
             let mutable minX : int = JMath.max(0, JR.d2i(float (JMath.floor((JMath.min(x1, x2) - radius)))))
             let mutable minY : int = JMath.max(0, JR.d2i(float (JMath.floor((JMath.min(y1, y2) - radius)))))
             let mutable maxX : int = JMath.min((this.stride - 1), JR.d2i(float (JMath.ceil((JMath.max(x1, x2) + radius)))))
@@ -88,9 +88,9 @@ type GDStrokeSurface =
             while y <= maxY do
                 let mutable x : int = minX
                 while x <= maxX do
-                    let mutable t : float = (if squared = float (0.0) then float (0) else JMath.max(0.0, JMath.min(1.0, ((((float (float (x)) - x1) * dx) + ((float (float (y)) - y1) * dy)) / squared))))
-                    let mutable rx : float = (float (float (x)) - x1) - (t * dx)
-                    let mutable ry : float = (float (float (y)) - y1) - (t * dy)
+                    let mutable t : float = (if squared = (0.0) then 0.0 else JMath.max(0.0, JMath.min(1.0, (((((float (x)) - x1) * dx) + (((float (y)) - y1) * dy)) / squared))))
+                    let mutable rx : float = ((float (x)) - x1) - (t * dx)
+                    let mutable ry : float = ((float (y)) - y1) - (t * dy)
                     if ((rx * rx) + (ry * ry)) <= (radius * radius) then
                         this.pixels.[(y * this.stride) + x] <- this.color
                         this.left_jfield <- JMath.min(this.left_jfield, x)

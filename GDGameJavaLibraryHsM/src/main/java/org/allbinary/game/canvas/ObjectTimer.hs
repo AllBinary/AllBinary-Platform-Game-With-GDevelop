@@ -128,6 +128,6 @@ elapsed_super object_ a1 = (elapsed_impl (javaCast object_ :: ObjectTimer)) a1
 
 elapsed_impl :: ObjectTimer -> Int64 -> IO (Int64)
 elapsed_impl this !now = do
-        jpure ((((if ((jget (this).pausedAt) < 0) then now else (jget (this).pausedAt))) - (jget (this).start)))
+        jpure ((((if ((jget (this).pausedAt) < ((0 :: Int64))) then now else (jget (this).pausedAt))) - (jget (this).start)))
 
 

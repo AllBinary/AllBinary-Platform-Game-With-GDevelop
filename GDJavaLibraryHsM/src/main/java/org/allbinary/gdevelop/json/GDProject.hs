@@ -262,7 +262,7 @@ load_impl this gameAsConfiguration = do
         assignedValue <- (JSONObject.getString properties (jget (gdProjectStrings).sIZE_ON_STARTUP_MODE))
         jset (this).sizeOnStartupMode (assignedValue)
         hoisted_N67749 <- (JSONObject.has properties (jget (gdProjectStrings).pROJECT_UUID))
-        jset (this).projectUuid ((if hoisted_N67749 then (jio (JSONObject.getString properties (jget (gdProjectStrings).pROJECT_UUID))) else (jget ((jio (StringUtil.getInstance))).eMPTY_STRING)))
+        jset (this).projectUuid (jforceString ((if hoisted_N67749 then (jio (JSONObject.getString properties (jget (gdProjectStrings).pROJECT_UUID))) else (jget ((jio (StringUtil.getInstance))).eMPTY_STRING))))
         resourceJSONObject <- (JSONObject.getJSONObject gameAsConfiguration (jget (gdProjectStrings).rESOURCES))
         assignedValue <- (GDResourcesManager.new_1 resourceJSONObject)
         jset (this).resourcesManager (assignedValue)

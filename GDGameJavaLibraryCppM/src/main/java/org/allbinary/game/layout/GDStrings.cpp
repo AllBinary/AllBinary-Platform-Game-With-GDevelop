@@ -68,7 +68,7 @@ GDStrings::GDStrings(JavaBlank javaBlank) {
         }
 
         auto GDStrings::instance_owner() -> JavaVar<GDStrings*>& { static JavaOnce<JavaVar<GDStrings*>> value; return value.get([](JavaVar<GDStrings*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDStrings>().get())); }); }
-/*final*/JavaFin<GDStrings*> GDStrings::instance = std::move(GDStrings::instance_owner());
+/*final*/JavaFin<GDStrings*> GDStrings::instance = nullptr;
 
     auto GDStrings::getInstance() -> GDStrings* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 

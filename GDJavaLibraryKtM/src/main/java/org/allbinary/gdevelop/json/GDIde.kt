@@ -93,7 +93,14 @@ this.folderProject= propertiesJSONObject!!.getBoolean(gdProjectStrings!!.FOLDER_
 this.latestCompilationDirectory= propertiesJSONObject!!.getString(gdProjectStrings!!.LATEST_COMPILATION_DIRECTORY)!!
 this.platformSpecificAssets= propertiesJSONObject!!.getJSONObject(gdProjectStrings!!.PLATFORM_SPECIFIC_ASSETS)!!
 this.loadingScreen= propertiesJSONObject!!.getJSONObject(gdProjectStrings!!.LOADING_SCREEN)!!
-this.extensionProperties= propertiesJSONObject!!.getJSONArray(gdProjectStrings!!.EXTENSION_PROPERTIES)!!
+this.extensionProperties= if(propertiesJSONObject!!.has(gdProjectStrings!!.EXTENSION_PROPERTIES)) {
+                            
+                            propertiesJSONObject!!.getJSONArray(gdProjectStrings!!.EXTENSION_PROPERTIES)
+                        
+                            } else {
+                            JSONArray.NULL_JSONARRAY
+                            }
+    
 this.currentPlatformName= propertiesJSONObject!!.getString(gdProjectStrings!!.CURRENT_PLATFORM)!!
 this.platforms= propertiesJSONObject!!.getJSONArray(gdProjectStrings!!.PLATFORMS)!!
 this.objectsGroups= gameAsConfiguration!!.getJSONArray(gdProjectStrings!!.OBJECT_GROUPS)!!

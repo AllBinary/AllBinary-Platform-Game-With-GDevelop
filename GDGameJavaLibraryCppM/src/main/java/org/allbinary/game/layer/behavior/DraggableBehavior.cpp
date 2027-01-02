@@ -70,7 +70,7 @@ DraggableBehavior::DraggableBehavior(JavaBlank javaBlank) : GDBehavior(javaBlank
         }
 
         auto DraggableBehavior::instance_owner() -> JavaVar<DraggableBehavior*>& { static JavaOnce<JavaVar<DraggableBehavior*>> value; return value.get([](JavaVar<DraggableBehavior*>& made) { made = (JavaTemps(), javaFresh(JavaNew<DraggableBehavior>().get())); }); }
-/*final*/JavaFin<DraggableBehavior*> DraggableBehavior::instance = std::move(DraggableBehavior::instance_owner());
+/*final*/JavaFin<DraggableBehavior*> DraggableBehavior::instance = nullptr;
 
     auto DraggableBehavior::getInstance() -> DraggableBehavior* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 

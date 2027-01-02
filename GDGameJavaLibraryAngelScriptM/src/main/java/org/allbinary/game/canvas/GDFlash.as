@@ -67,7 +67,7 @@ class GDFlash : JObjectBase
         }
         if (!this.running_GDFlash) {
             @this.color_GDFlash = layer.gdObject.basicColor;
-            this.opacity_GDFlash = layer.gdObject.opacity_GDFlash;
+            this.opacity_GDFlash = layer.gdObject.opacity;
             this.original_GDFlash = ((this.kind_GDFlash == "FlashEffect") ? Boolean::parseBoolean(jstringOf(state.effects(layer).getOrDefault(effect, "false"))) : layer.isVisible());
             this.running_GDFlash = true;
             this.elapsed_GDFlash = 0;
@@ -108,23 +108,25 @@ class GDFlash : JObjectBase
 
     void apply(GDGameLayer@ layer, GDInstructionState@ state, bool on, double ease)
     {
-        switch (this.kind_GDFlash) {
-        case "Flash":
+        { string jswitch0 = this.kind_GDFlash; int jcase0 = -1;
+        if (jswitch0 == "Flash") { jcase0 = 0; } else if (jswitch0 == "FlashColor") { jcase0 = 1; } else if (jswitch0 == "FlashOpacity") { jcase0 = 2; } else if (jswitch0 == "FlashEffect") { jcase0 = 3; }
+        switch (jcase0) {
+        case 0:
                 layer.setVisible(on != this.original_GDFlash);
                 break;
-        case "FlashColor":
+        case 1:
                 @layer.gdObject.basicColor = (on ? this.tint_GDFlash : this.color_GDFlash);
                 layer.setBasicColor(layer.gdObject.basicColor);
                 break;
-        case "FlashOpacity":
-                layer.gdObject.opacity_GDFlash = float((double(this.opacity_GDFlash) + (this.target_GDFlash - double(this.opacity_GDFlash)) * ease));
+        case 2:
+                layer.gdObject.opacity = float((double(this.opacity_GDFlash) + (this.target_GDFlash - double(this.opacity_GDFlash)) * ease));
                 layer.updateGDObject(0);
                 break;
-        case "FlashEffect": {
+        case 3: {
                 auto jo1 = state.effects(layer); auto jo2 = this.effect_GDFlash; jo1.put(jo2, jbox(Boolean::toString(on != this.original_GDFlash)));
                 break;
             }
-        }
+        } }
     }
 }
 

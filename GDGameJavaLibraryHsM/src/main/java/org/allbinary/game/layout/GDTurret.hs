@@ -22,6 +22,7 @@ import System.IO
 import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
 import qualified GDObject -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified GDGameLayer -- org.allbinary.game.layer.GDGameLayer
 
 default (Int, Int64, Double)
@@ -152,15 +153,15 @@ init_7 this name minimum maximum speedMax acceleration deceleration rotate = do
         jset (this).acceleration (acceleration)
         jset (this).deceleration (deceleration)
         jset (this).rotate (rotate)
-        assignedValue <- (GDTurret.limit this (((minimum + maximum)) / 2.0))
+        assignedValue <- (GDTurret.limit this (((minimum + maximum)) / ((2 :: Double))))
         jset (this).angleField (assignedValue)
-        jset (this).origin (((((minimum + maximum)) / 2.0) - 180.0))
+        jset (this).origin (((((minimum + maximum)) / ((2 :: Double))) - ((180 :: Double))))
         pure ()
 
 
 degrees :: Double -> IO (Double)
 degrees !value = do
-        jpure ((value - (360 * (Prelude.fromIntegral (Prelude.floor (value / 360.0) :: Integer) :: Double))))
+        jpure ((value - (((360 :: Double)) * (Prelude.fromIntegral (Prelude.floor (value / ((360 :: Double))) :: Integer) :: Double))))
 
 
 limit :: (JavaObjectClass this_) => this_ -> Double -> IO (Double)
@@ -175,8 +176,8 @@ limit_impl this !value = do
         readIORef (this).minimum >>= \javaGuardValue_ -> when (javaGuardValue_ == (jget (this).maximum)) $ do
             javaReturn =<< (GDTurret.degrees (value))
         readIORef (this).minimum >>= \javaGuardValue_ -> when (javaGuardValue_ < (jget (this).maximum)) $ do
-            hoisted_N66729 <- jpure ((jget (this).minimum))
-            javaReturn ((jmax (hoisted_N66729) (jmin (jget (this).maximum) (value))) :: Double)
+            hoisted_N66878 <- jpure ((jget (this).minimum))
+            javaReturn ((jmax (hoisted_N66878) (jmin (jget (this).maximum) (value))) :: Double)
         jpure (value)
 
 
@@ -188,12 +189,12 @@ target_super object_ a1 a2 a3 = (target_impl (javaCast object_ :: GDTurret)) a1 
 
 target_impl :: GDTurret -> GDObject.GDObject -> Double -> Double -> IO (Double)
 target_impl this anyType !x !y = do
-        hoisted_N66909 <- (GDObject.y anyType)
-        hoisted_N66938 <- (GDObject.x anyType)
-        direction <- jpure (((atan2 ((y - (Prelude.fromIntegral hoisted_N66909))) ((x - (Prelude.fromIntegral hoisted_N66938)))) * 180 / pi))
-        hoisted_N66978 <- jpure ((jget (this).origin))
-        hoisted_N66989 <- (GDTurret.degrees (direction - (jget (this).origin)))
-        jpure ((hoisted_N66978 + hoisted_N66989))
+        hoisted_N67077 <- (GDObject.y anyType)
+        hoisted_N67118 <- (GDObject.x anyType)
+        direction <- jpure (((Prelude.atan2 ((y - ((Prelude.fromIntegral hoisted_N67077)))) ((x - ((Prelude.fromIntegral hoisted_N67118))))) * 180 / pi))
+        hoisted_N67165 <- jpure ((jget (this).origin))
+        hoisted_N67180 <- (GDTurret.degrees (direction - (jget (this).origin)))
+        jpure ((hoisted_N67165 + hoisted_N67180))
 
 
 angle :: (JavaObjectClass this_) => this_ -> IO (Double)
@@ -257,9 +258,9 @@ moveToward_impl this anyType !x !y !margin = do
             readIORef (this).angleField >>= \javaGuardValue_ -> when (javaGuardValue_ < (target - margin)) $ do
                 Control.Monad.void (GDTurret.moveClockwise this)
         else readIORef (this).minimum >>= \javaGuardValue_ -> when (javaGuardValue_ == (jget (this).maximum)) $ do
-            (GDTurret.degrees ((180.0 + target) - (jget (this).angleField))) >>= \javaGuardValue_ -> when (javaGuardValue_ < (180.0 - margin)) $ do
+            (GDTurret.degrees ((((180 :: Double)) + target) - (jget (this).angleField))) >>= \javaGuardValue_ -> when (javaGuardValue_ < (((180 :: Double)) - margin)) $ do
                 Control.Monad.void (GDTurret.moveCounterClockwise this)
-            (GDTurret.degrees ((180.0 + (jget (this).angleField)) - target)) >>= \javaGuardValue_ -> when (javaGuardValue_ < (180.0 - margin)) $ do
+            (GDTurret.degrees ((((180 :: Double)) + (jget (this).angleField)) - target)) >>= \javaGuardValue_ -> when (javaGuardValue_ < (((180 :: Double)) - margin)) $ do
                 Control.Monad.void (GDTurret.moveClockwise this)
         pure ()
 
@@ -272,8 +273,8 @@ aimToward_super object_ a1 a2 a3 = (aimToward_impl (javaCast object_ :: GDTurret
 
 aimToward_impl :: GDTurret -> GDGameLayer.GDGameLayer -> Double -> Double -> IO (())
 aimToward_impl this layer !x !y = do
-        hoisted_N67939 <- (GDTurret.target this (jget (layer).gdObject) (x) (y))
-        Control.Monad.void (GDTurret.aim this layer (hoisted_N67939))
+        hoisted_N68264 <- (GDTurret.target this (jget (layer).gdObject) (x) (y))
+        Control.Monad.void (GDTurret.aim this layer (hoisted_N68264))
         pure ()
 
 
@@ -300,17 +301,17 @@ step_super object_ a1 a2 = (step_impl (javaCast object_ :: GDTurret)) a1 a2
 
 step_impl :: GDTurret -> GDGameLayer.GDGameLayer -> Int64 -> IO (())
 step_impl this layer !elapsedMillis = do
-        seconds <- jpure (((Prelude.fromIntegral elapsedMillis) / 1000.0))
+        seconds <- jpure ((((Prelude.fromIntegral elapsedMillis)) / 1000.0))
         readIORef (this).clockwise >>= \javaGuardValue_ -> if (javaGuardValue_ == (jget (this).counterClockwise)) then do
-            readIORef (this).speed >>= \javaGuardValue_ -> if (javaGuardValue_ > 0.0) then do
-                jset (this).speed ((jmax (0) ((jget (this).speed) - ((jget (this).deceleration) * seconds))))
-            else readIORef (this).speed >>= \javaGuardValue_ -> when (javaGuardValue_ < 0.0) $ do
-                jset (this).speed ((jmin (0) ((jget (this).speed) + ((jget (this).deceleration) * seconds))))
+            readIORef (this).speed >>= \javaGuardValue_ -> if (javaGuardValue_ > ((0 :: Double))) then do
+                jset (this).speed ((jmax (0 :: Double) ((jget (this).speed) - ((jget (this).deceleration) * seconds))))
+            else readIORef (this).speed >>= \javaGuardValue_ -> when (javaGuardValue_ < ((0 :: Double))) $ do
+                jset (this).speed ((jmin (0 :: Double) ((jget (this).speed) + ((jget (this).deceleration) * seconds))))
         else do
             jset (this).speed (((jget (this).speed) + (((if (jget (this).clockwise) then (jget (this).acceleration) else (Prelude.negate (jget (this).acceleration)))) * seconds)))
             jset (this).speed ((jmax (Prelude.negate (jget (this).speedMax)) (jmin (jget (this).speedMax) (jget (this).speed))))
         Control.Monad.void (GDTurret.aim this layer ((jget (this).angleField) + ((jget (this).speed) * seconds)))
-        jset (this).moved (((jget (this).speed) /= 0.0))
+        jset (this).moved (((jget (this).speed) /= ((0 :: Double))))
         jset (this).clockwise (False)
         jset (this).counterClockwise (False)
         pure ()

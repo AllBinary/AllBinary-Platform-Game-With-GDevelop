@@ -81,7 +81,7 @@ ResetRotationAnimationBehavior::ResetRotationAnimationBehavior(JavaBlank javaBla
         }
 
         auto ResetRotationAnimationBehavior::instance_owner() -> JavaVar<ResetRotationAnimationBehavior*>& { static JavaOnce<JavaVar<ResetRotationAnimationBehavior*>> value; return value.get([](JavaVar<ResetRotationAnimationBehavior*>& made) { made = (JavaTemps(), javaFresh(JavaNew<ResetRotationAnimationBehavior>().get())); }); }
-/*final*/JavaFin<ResetRotationAnimationBehavior*> ResetRotationAnimationBehavior::instance = std::move(ResetRotationAnimationBehavior::instance_owner());
+/*final*/JavaFin<ResetRotationAnimationBehavior*> ResetRotationAnimationBehavior::instance = nullptr;
 
     auto ResetRotationAnimationBehavior::getInstance() -> ResetRotationAnimationBehavior* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 

@@ -25,13 +25,15 @@ type GDGameLayerStrings =
     static member instance with get() : GDGameLayerStrings = (GDGameLayerStrings.jclinit(); GDGameLayerStrings.jcell_instance) and set (jvalue: GDGameLayerStrings) = (GDGameLayerStrings.jclinit(); GDGameLayerStrings.jcell_instance <- jvalue)
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not GDGameLayerStrings.jclinitDone then
-            GDGameLayerStrings.jclinitDone <- true
-            GDGameLayerStrings.jclinitBody()
+        if not GDGameLayerStrings.jclinitDone then GDGameLayerStrings.jclinitRun()
+    static member private jclinitRun() : unit =
+        GDGameLayerStrings.jclinitDone <- true
+        try GDGameLayerStrings.jclinitBody() with jex -> JR.clinitFailed(jex)
     static member private jclinitBody() : unit =
         GDGameLayerStrings.jcell_instance <- (new GDGameLayerStrings())
         ()
     new () as this =
+        GDGameLayerStrings.jclinit()
         {  }
         then
             this.jfields_GDGameLayerStrings()
@@ -42,6 +44,7 @@ type GDGameLayerStrings =
         ()
     
     static member getInstance() : GDGameLayerStrings =
+        GDGameLayerStrings.jclinit()
         GDGameLayerStrings.instance
 
 

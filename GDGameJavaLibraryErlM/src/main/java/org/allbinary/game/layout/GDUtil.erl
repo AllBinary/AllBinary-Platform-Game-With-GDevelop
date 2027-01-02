@@ -207,17 +207,6 @@ createTint(This, Argb) when is_integer(Argb) ->
 lerp(This, Start, End, Fraction) when is_integer(Start), is_integer(End), is_number(Fraction) ->
         trunc(erlang:round((float(Start) + (((float(End) - float(Start))) * Fraction)))).
 
-'RandomWithStep'(This, Min, Max, Step) when is_number(Min), is_number(Max), is_number(Step) ->
-        try
-        case ((Max =< Min) orelse (Step =< 0.0)) of
-            true ->
-            throw({'$return', Min});
-            false -> ok
-        end,
-        Intervals = (((Max - Min)) / Step),
-        Choices = (erlang:floor((Intervals + allbinary_java:math_ulp(Intervals))) + 1),
-        erlang:min(Max, (Min + (erlang:floor((rand:uniform() * Choices)) * Step)))
-        catch throw:{'$return', ReturnValue} -> ReturnValue end;
 'RandomWithStep'(This, Min, Max, Step) when is_integer(Min), is_integer(Max), is_integer(Step) ->
         try
         case (Max =< Min) of
@@ -233,6 +222,17 @@ lerp(This, Start, End, Fraction) when is_integer(Start), is_integer(End), is_num
             false -> ok
         end,
         ((((((Min + (trunc(((rand:uniform() * Choices))) * Stride)) + 16#8000000000000000) band 16#FFFFFFFFFFFFFFFF - 16#8000000000000000)) + 16#80000000) band 16#FFFFFFFF - 16#80000000)
+        catch throw:{'$return', ReturnValue} -> ReturnValue end;
+'RandomWithStep'(This, Min, Max, Step) when is_number(Min), is_number(Max), is_number(Step) ->
+        try
+        case ((Max =< Min) orelse (Step =< 0.0)) of
+            true ->
+            throw({'$return', Min});
+            false -> ok
+        end,
+        Intervals = (((Max - Min)) / Step),
+        Choices = (erlang:floor((Intervals + allbinary_java:math_ulp(Intervals))) + 1),
+        erlang:min(Max, (Min + (erlang:floor((rand:uniform() * Choices)) * Step)))
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
 
@@ -278,12 +278,12 @@ lerp(This, Start, End, Fraction) when is_integer(Start), is_integer(End), is_num
 
 'Variable'(This, Value) when is_integer(Value) ->
         Value;
+'Variable'(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
+        Value;
 'Variable'(This, Value) when is_number(Value) ->
         Value
 % unreachable Java overload Variable(DOUBLE value) has the same guards as an earlier clause
-;
-'Variable'(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        Value.
+.
 
 'Variable__I'(This, Value) when is_integer(Value) ->
         Value.
@@ -323,12 +323,12 @@ lerp(This, Start, End, Fraction) when is_integer(Start), is_integer(End), is_num
 
 'GlobalVariable'(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
         Value;
-'GlobalVariable'(This, Value) when is_number(Value) ->
-        Value;
 'GlobalVariable'(This, Value) when is_integer(Value) ->
         Value
 % unreachable Java overload GlobalVariable(INT value) has the same guards as an earlier clause
-.
+;
+'GlobalVariable'(This, Value) when is_number(Value) ->
+        Value.
 
 'GlobalVariable__LString_2'(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
         Value.
@@ -517,10 +517,10 @@ floor__D(This, Value) when is_number(Value) ->
 
 
 
-mod(This, Value, Mod) when is_number(Value), is_number(Mod) ->
-        ((Value rem Mod));
 mod(This, Value, Mod) when is_integer(Value), is_integer(Mod) ->
-        (Value rem Mod).
+        (Value rem Mod);
+mod(This, Value, Mod) when is_number(Value), is_number(Mod) ->
+        ((Value rem Mod)).
 
 
 'XFromAngleAndDistance'(This, Degrees, Distance) when is_number(Degrees), is_number(Distance) ->
@@ -592,15 +592,15 @@ sin(This, Angle) when is_number(Angle) ->
 cos(This, Angle) when is_number(Angle) ->
         math:cos(Angle).
 
-min(This, First, Second) when is_number(First), is_number(Second) ->
-        erlang:min(First, Second);
 min(This, Min, Max) when is_integer(Min), is_integer(Max) ->
-        erlang:min(Min, Max).
+        erlang:min(Min, Max);
+min(This, First, Second) when is_number(First), is_number(Second) ->
+        erlang:min(First, Second).
 
-max(This, First, Second) when is_number(First), is_number(Second) ->
-        erlang:max(First, Second);
 max(This, Min, Max) when is_integer(Min), is_integer(Max) ->
-        erlang:max(Min, Max).
+        erlang:max(Min, Max);
+max(This, First, Second) when is_number(First), is_number(Second) ->
+        erlang:max(First, Second).
 
 
 

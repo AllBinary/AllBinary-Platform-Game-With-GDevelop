@@ -30,6 +30,7 @@ import qualified GDInstruction -- same package or java.lang
 import qualified GDSettingsDialog -- same package or java.lang
 import qualified GDObject -- same package or java.lang
 import qualified GDInstructionVariables -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified GDInstructionOperands -- same package or java.lang
 import qualified ArrayList -- java.util.ArrayList
 import qualified LinkedHashMap -- java.util.LinkedHashMap
@@ -135,12 +136,13 @@ quantity_super object_ a1 a2 a3 a4 = (quantity_impl (javaCast object_ :: GDQuest
 quantity_impl :: GDQuestUI -> GDInstruction.GDInstruction -> String -> String -> Int -> IO (())
 quantity_impl this data_ !inventory !id !count = do
         (LinkedHashMap.containsKey ((jget (this).items)) id) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
-            hoisted_N74650 <- (GDQuestUIItem.new_2 id False)
-            Control.Monad.void (LinkedHashMap.put ((jget (this).items)) id (hoisted_N74650))
+            hoisted_N75924 <- (GDQuestUIItem.new_2 id False)
+            Control.Monad.void (LinkedHashMap.put ((jget (this).items)) id (hoisted_N75924))
         total <- jpure ((jmax (0) (count)))
-        hoisted_N74758 <- (LinkedHashMap.get ((jget (this).items)) id)
-        jset (hoisted_N74758).count (total)
-        Control.Monad.void (GDInstructionVariables.set ((jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).variables)) (jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).scene) (jconcatStrings [("Inventories."), (inventory), ("."), (id), (".Count")]) total)
+        hoisted_N76046 <- (LinkedHashMap.get ((jget (this).items)) id)
+        jset (((javaCast hoisted_N76046 :: GDQuestUIItem.GDQuestUIItem))).count (total)
+        hoisted_N76139 <- jpure ((jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).scene))
+        Control.Monad.void (GDInstructionVariables.set ((jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).variables)) (hoisted_N76139) (jconcatStrings [("Inventories."), (inventory), ("."), (id), (".Count")]) (total))
         pure ()
 
 
@@ -155,43 +157,44 @@ process_impl :: GDQuestUI -> GDInstruction.GDInstruction -> String -> IO (Bool)
 process_impl this data_ !instruction = do
     javaCatchReturn $ do
         when ("InventoryUI::DefineItem" == instruction) $ do
-            hoisted_N75104 <- (GDInstruction.p data_ 1)
-            hoisted_N75087 <- (GDInstruction.text data_ (hoisted_N75104))
-            hoisted_N75159 <- (GDInstruction.p data_ 2)
-            hoisted_N75142 <- (GDInstruction.text data_ (hoisted_N75159))
-            hoisted_N75214 <- (GDInstruction.p data_ 5)
-            hoisted_N75197 <- (GDInstruction.text data_ (hoisted_N75214))
-            hoisted_N75129 <- (GDQuestUIItem.new_2 (hoisted_N75142) ("Consumable" == (hoisted_N75197)))
-            Control.Monad.void (LinkedHashMap.put ((jget (this).items)) (hoisted_N75087) (hoisted_N75129))
+            hoisted_N76467 <- (GDInstruction.p data_ 1)
+            hoisted_N76446 <- (GDInstruction.text data_ (hoisted_N76467))
+            hoisted_N76532 <- (GDInstruction.p data_ 2)
+            hoisted_N76511 <- (GDInstruction.text data_ (hoisted_N76532))
+            hoisted_N76599 <- (GDInstruction.p data_ 5)
+            hoisted_N76578 <- (GDInstruction.text data_ (hoisted_N76599))
+            hoisted_N76497 <- (GDQuestUIItem.new_2 (hoisted_N76511) ("Consumable" == (hoisted_N76578)))
+            Control.Monad.void (LinkedHashMap.put ((jget (this).items)) (hoisted_N76446) (hoisted_N76497))
             javaReturn (True :: Bool)
         when ("Inventories::SetItemCount" == instruction) $ do
-            hoisted_N75328 <- (GDInstruction.p data_ 3)
-            hoisted_N75311 <- (GDInstruction.text data_ (hoisted_N75328))
-            hoisted_N75370 <- (GDInstruction.p data_ 4)
-            hoisted_N75353 <- (GDInstruction.text data_ (hoisted_N75370))
-            hoisted_N75398 <- (GDInstruction.n data_ 2)
-            Control.Monad.void (GDQuestUI.quantity this data_ (hoisted_N75311) (hoisted_N75353) (jd2i hoisted_N75398))
+            hoisted_N76732 <- (GDInstruction.p data_ 3)
+            hoisted_N76711 <- (GDInstruction.text data_ (hoisted_N76732))
+            hoisted_N76783 <- (GDInstruction.p data_ 4)
+            hoisted_N76762 <- (GDInstruction.text data_ (hoisted_N76783))
+            hoisted_N76817 <- (GDInstruction.n data_ 2)
+            Control.Monad.void (GDQuestUI.quantity this data_ (hoisted_N76711) (hoisted_N76762) (jd2i hoisted_N76817))
             javaReturn (True :: Bool)
         when (("InventoryUI::AddItems" == instruction) || ("Inventories::RemoveItem" == instruction)) $ do
-            hoisted_N75534 <- (GDInstruction.p data_ 2)
-            id <- (GDInstruction.text data_ (hoisted_N75534))
-            hoisted_N75596 <- (LinkedHashMap.containsKey ((jget (this).items)) id)
-            current <- jpure ((if hoisted_N75596 then (jget ((jio (LinkedHashMap.get ((jget (this).items)) id))).count) else 0))
-            hoisted_N75721 <- (GDInstruction.p data_ 1)
-            hoisted_N75704 <- (GDInstruction.text data_ (hoisted_N75721))
-            Control.Monad.void (GDQuestUI.quantity this data_ (hoisted_N75704) id (jint (current + ((if (Data.List.isSuffixOf "RemoveItem" instruction) then (Prelude.negate 1) else (jd2i (jio (GDInstruction.n data_ 3))))))))
+            hoisted_N76973 <- (GDInstruction.p data_ 2)
+            id <- (GDInstruction.text data_ (hoisted_N76973))
+            hoisted_N77041 <- (LinkedHashMap.containsKey ((jget (this).items)) id)
+            current <- jpure ((if hoisted_N77041 then (jget (((javaCast (jio (LinkedHashMap.get ((jget (this).items)) id)) :: GDQuestUIItem.GDQuestUIItem))).count) else 0))
+            hoisted_N77207 <- (GDInstruction.p data_ 1)
+            hoisted_N77186 <- (GDInstruction.text data_ (hoisted_N77207))
+            Control.Monad.void (GDQuestUI.quantity this data_ (hoisted_N77186) id (jint (current + ((if (Data.List.isSuffixOf "RemoveItem" instruction) then (Prelude.negate 1) else (jd2i (jio (GDInstruction.n data_ 3))))))))
             javaReturn (True :: Bool)
         when ("Inventories::SetIsItemEquipped" == instruction) $ do
-            hoisted_N75938 <- (GDInstruction.p data_ 2)
-            hoisted_N75921 <- (GDInstruction.text data_ (hoisted_N75938))
-            item <- (fmap (\value_ -> javaCast value_ :: GDQuestUIItem.GDQuestUIItem) (LinkedHashMap.get ((jget (this).items)) (hoisted_N75921)))
+            hoisted_N77465 <- (GDInstruction.p data_ 2)
+            hoisted_N77444 <- (GDInstruction.text data_ (hoisted_N77465))
+            hoisted_N77418 <- (LinkedHashMap.get ((jget (this).items)) (hoisted_N77444))
+            item <- jpure ((javaCast hoisted_N77418 :: GDQuestUIItem.GDQuestUIItem))
             when (item == javaNull) $ do
                 javaReturn (False :: Bool)
-            hoisted_N76052 <- (GDInstruction.p data_ 3)
-            jset (item).equipped ((Prelude.map Data.Char.toLower "yes" == Prelude.map Data.Char.toLower (hoisted_N76052)))
+            hoisted_N77604 <- (GDInstruction.p data_ 3)
+            jset (item).equipped ((Prelude.map Data.Char.toLower "yes" == Prelude.map Data.Char.toLower (hoisted_N77604)))
             javaReturn (True :: Bool)
-        hoisted_N76110 <- (GDInstruction.p data_ 0)
-        Control.Monad.void (GDInstruction.collect data_ (hoisted_N76110) (jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).selection))
+        hoisted_N77670 <- (GDInstruction.p data_ 0)
+        Control.Monad.void (GDInstruction.collect data_ (hoisted_N77670) (jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).selection))
         accepted <- newIORef =<< jpure (False :: Bool)
         operation <- jpure ((Prelude.drop (jint ((jstringLastIndexOf instruction "::") + 2)) instruction))
         jpure ((jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).selection)) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: GDGameLayer.GDGameLayer) >>= \layer -> javaIteration (pure ()) $ do

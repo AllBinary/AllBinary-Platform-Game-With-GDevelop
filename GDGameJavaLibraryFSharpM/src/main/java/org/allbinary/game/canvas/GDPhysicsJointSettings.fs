@@ -25,8 +25,8 @@ type GDPhysicsJointSettings =
         while jflow = 0 && (ji1 < jarr1.Length) do
             let mutable key : Integer = (box (jarr1.[ji1]) :?> Integer)
             ji1 <- ji1 + 1
-            if (JR.same(joint, joints.get(key))) then
-                jret <- key
+            if (JR.same(joint, ((box (joints.get(key)) :?> Joint)))) then
+                jret <- (key).intValue()
                 jflow <- 1
             if jflow = 200001 then jflow <- 0
         if jflow = 100001 then jflow <- 0
@@ -160,19 +160,19 @@ type GDPhysicsJointSettings =
                                 jflow <- 1
                             if jflow = 0 then
                                 if JString.equals("PulleyJointFirstGroundAnchorX", property) then
-                                    jret <- float32 (current.getGroundAnchorA().x) * scale
+                                    jret <- float (current.getGroundAnchorA().x * scale)
                                     jflow <- 1
                                 if jflow = 0 then
                                     if JString.equals("PulleyJointFirstGroundAnchorY", property) then
-                                        jret <- float32 (current.getGroundAnchorA().y) * scale
+                                        jret <- float (current.getGroundAnchorA().y * scale)
                                         jflow <- 1
                                     if jflow = 0 then
                                         if JString.equals("PulleyJointSecondGroundAnchorX", property) then
-                                            jret <- float32 (current.getGroundAnchorB().x) * scale
+                                            jret <- float (current.getGroundAnchorB().x * scale)
                                             jflow <- 1
                                         if jflow = 0 then
                                             if JString.equals("PulleyJointSecondGroundAnchorY", property) then
-                                                jret <- float32 (current.getGroundAnchorB().y) * scale
+                                                jret <- float (current.getGroundAnchorB().y * scale)
                                                 jflow <- 1
                                             if jflow = 0 then
                                                 if JString.equals("PulleyJointRatio", property) then
@@ -189,11 +189,11 @@ type GDPhysicsJointSettings =
                                 jflow <- 1
                             if jflow = 0 then
                                 if JString.equals("GearJointFirstJoint", property) then
-                                    jret <- GDPhysicsJointSettings.id(joints, current.getJoint1())
+                                    jret <- float (GDPhysicsJointSettings.id(joints, current.getJoint1()))
                                     jflow <- 1
                                 if jflow = 0 then
                                     if JString.equals("GearJointSecondJoint", property) then
-                                        jret <- GDPhysicsJointSettings.id(joints, current.getJoint2())
+                                        jret <- float (GDPhysicsJointSettings.id(joints, current.getJoint2()))
                                         jflow <- 1
                                     if jflow = 0 then
                                         jret <- 0.0
@@ -202,11 +202,11 @@ type GDPhysicsJointSettings =
                             if (box (joint) :? MouseJoint) then
                                 let mutable current : MouseJoint = (box (joint) :?> MouseJoint)
                                 if JString.equals("MouseJointTargetX", property) then
-                                    jret <- float32 (current.getTarget().x) * scale
+                                    jret <- float (current.getTarget().x * scale)
                                     jflow <- 1
                                 if jflow = 0 then
                                     if JString.equals("MouseJointTargetY", property) then
-                                        jret <- float32 (current.getTarget().y) * scale
+                                        jret <- float (current.getTarget().y * scale)
                                         jflow <- 1
                                     if jflow = 0 then
                                         if JString.equals("MouseJointMaxForce", property) then
@@ -316,57 +316,57 @@ type GDPhysicsJointSettings =
             let mutable v : float32 = float32 (value)
             if (box (joint) :? DistanceJoint) then
                 let mutable target : DistanceJoint = (box (joint) :?> DistanceJoint)
-                if JString.equals(property, "DistanceJointLength") && (v > float32 (0.0f)) then
+                if JString.equals(property, "DistanceJointLength") && (v > (0.0f)) then
                     target.setLength((v / scale))
-                elif JString.equals(property, "DistanceJointFrequency") && (v >= float32 (0.0f)) then
+                elif JString.equals(property, "DistanceJointFrequency") && (v >= (0.0f)) then
                     target.setFrequency(v)
-                elif JString.equals(property, "DistanceJointDampingRatio") && (v >= float32 (0.0f)) then
+                elif JString.equals(property, "DistanceJointDampingRatio") && (v >= (0.0f)) then
                     target.setDampingRatio(v)
             elif (box (joint) :? RevoluteJoint) then
                 let mutable target : RevoluteJoint = (box (joint) :?> RevoluteJoint)
-                if JString.equals(property, "RevoluteJointMaxMotorTorque") && (v >= float32 (0.0f)) then
+                if JString.equals(property, "RevoluteJointMaxMotorTorque") && (v >= (0.0f)) then
                     target.setMaxMotorTorque(v)
                 elif JString.equals(property, "RevoluteJointMotorSpeed") then
                     target.setMotorSpeed(float32 (JMath.toRadians(value)))
             elif (box (joint) :? PrismaticJoint) then
                 let mutable target : PrismaticJoint = (box (joint) :?> PrismaticJoint)
-                if JString.equals(property, "PrismaticJointMaxMotorForce") && (v >= float32 (0.0f)) then
+                if JString.equals(property, "PrismaticJointMaxMotorForce") && (v >= (0.0f)) then
                     target.setMaxMotorForce(v)
                 elif JString.equals(property, "PrismaticJointMotorSpeed") then
                     target.setMotorSpeed((v / scale))
             elif (box (joint) :? MouseJoint) then
                 let mutable target : MouseJoint = (box (joint) :?> MouseJoint)
-                if JString.equals(property, "MouseJointFrequency") && (v >= float32 (0.0f)) then
+                if JString.equals(property, "MouseJointFrequency") && (v >= (0.0f)) then
                     target.setFrequency(v)
-                elif JString.equals(property, "MouseJointDampingRatio") && (v >= float32 (0.0f)) then
+                elif JString.equals(property, "MouseJointDampingRatio") && (v >= (0.0f)) then
                     target.setDampingRatio(v)
-                elif JString.equals(property, "MouseJointMaxForce") && (v >= float32 (0.0f)) then
+                elif JString.equals(property, "MouseJointMaxForce") && (v >= (0.0f)) then
                     target.setMaxForce(v)
             elif (box (joint) :? WheelJoint) then
                 let mutable target : WheelJoint = (box (joint) :?> WheelJoint)
-                if JString.equals(property, "WheelJointFrequency") && (v >= float32 (0.0f)) then
+                if JString.equals(property, "WheelJointFrequency") && (v >= (0.0f)) then
                     target.setSpringFrequencyHz(v)
-                elif JString.equals(property, "WheelJointDampingRatio") && (v >= float32 (0.0f)) then
+                elif JString.equals(property, "WheelJointDampingRatio") && (v >= (0.0f)) then
                     target.setSpringDampingRatio(v)
-                elif JString.equals(property, "WheelJointMaxMotorTorque") && (v >= float32 (0.0f)) then
+                elif JString.equals(property, "WheelJointMaxMotorTorque") && (v >= (0.0f)) then
                     target.setMaxMotorTorque(v)
                 elif JString.equals(property, "WheelJointMotorSpeed") then
                     target.setMotorSpeed(float32 (JMath.toRadians(value)))
             elif (box (joint) :? WeldJoint) then
                 let mutable target : WeldJoint = (box (joint) :?> WeldJoint)
-                if JString.equals(property, "WeldJointFrequency") && (v >= float32 (0.0f)) then
+                if JString.equals(property, "WeldJointFrequency") && (v >= (0.0f)) then
                     target.setFrequency(v)
-                elif JString.equals(property, "WeldJointDampingRatio") && (v >= float32 (0.0f)) then
+                elif JString.equals(property, "WeldJointDampingRatio") && (v >= (0.0f)) then
                     target.setDampingRatio(v)
             elif (box (joint) :? FrictionJoint) then
                 let mutable target : FrictionJoint = (box (joint) :?> FrictionJoint)
-                if JString.equals(property, "FrictionJointMaxTorque") && (v >= float32 (0.0f)) then
+                if JString.equals(property, "FrictionJointMaxTorque") && (v >= (0.0f)) then
                     target.setMaxTorque(v)
-                elif JString.equals(property, "FrictionJointMaxForce") && (v >= float32 (0.0f)) then
+                elif JString.equals(property, "FrictionJointMaxForce") && (v >= (0.0f)) then
                     target.setMaxForce(v)
             elif ((box (joint) :? GearJoint)) && JString.equals(property, "GearJointRatio") then
                 ((box (joint) :?> GearJoint)).setRatio(v)
-            elif (((box (joint) :? RopeJoint)) && JString.equals(property, "RopeJointMaxLength")) && (v > float32 (0.0f)) then
+            elif (((box (joint) :? RopeJoint)) && JString.equals(property, "RopeJointMaxLength")) && (v > (0.0f)) then
                 ((box (joint) :?> RopeJoint)).setMaxLength((v / scale))
 
 

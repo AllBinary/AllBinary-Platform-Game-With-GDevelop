@@ -198,9 +198,9 @@ installConfigured = do
         home <- (System.getProperty "allbinary.gd.preview" "")
         when (((Prelude.length home) == 0) || (Prelude.not (jio (File.isFile ((jio (GDNativePreview.library (jio (File.new_1 home))))))))) $ do
             javaReturn (())
-        hoisted_N66923 <- (File.new_1 home)
-        hoisted_N66910 <- (new_2 (hoisted_N66923) (jio (jgetProperty ("allbinary.gd.preview.port") >>= \propertyValue_ -> pure (if Prelude.null propertyValue_ then (8097) else (Prelude.read propertyValue_ :: Int)))))
-        Control.Monad.void (GDPreview.install (javaCast hoisted_N66910))
+        hoisted_N66997 <- (File.new_1 home)
+        hoisted_N66982 <- (new_2 (hoisted_N66997) (jio (jgetProperty ("allbinary.gd.preview.port") >>= \propertyValue_ -> pure (if Prelude.null propertyValue_ then (8097) else (Prelude.read propertyValue_ :: Int)))))
+        Control.Monad.void (GDPreview.install (javaCast hoisted_N66982))
         Control.Monad.void (GDPreview.load ((jio (GDPreview.getInstance))) "")
     pure ()
 
@@ -222,8 +222,8 @@ init_2 this home port = do
 
 library :: File.File -> IO (File.File)
 library home = do
-        hoisted_N67217 <- (File.new_2 home "lib")
-        (File.new_2 (hoisted_N67217) "preview.jar")
+        hoisted_N67334 <- (File.new_2 home "lib")
+        (File.new_2 (hoisted_N67334) "preview.jar")
 
 
 load :: (JavaObjectClass this_) => this_ -> String -> IO (())
@@ -298,7 +298,7 @@ isHeld_super object_ = (isHeld_impl (javaCast object_ :: GDNativePreview))
 isHeld_impl :: GDNativePreview -> IO (Bool)
 isHeld_impl this = do
         time <- jcurrentTimeMillis
-        isHeld <- jpure (((time - (jget (this).lastShow)) < (Prelude.fromIntegral GDNativePreview.hELD_MILLIS)))
+        isHeld <- jpure (((time - (jget (this).lastShow)) < ((Prelude.fromIntegral GDNativePreview.hELD_MILLIS))))
         jset (this).lastShow (time)
         jpure (isHeld)
 
@@ -350,13 +350,13 @@ run_impl this = do
                 when ((path /= javaNull) && ((Prelude.length path) > 0)) $ do
                     jset (this).lastProject (jforceString (path))
                     file <- (File.new_1 path)
-                    hoisted_N69034 <- (File.getParent ((jio (File.getAbsoluteFile file))))
-                    hoisted_N69017 <- (URLEncoder.encode (hoisted_N69034) (GDNativePreview.eNCODING))
-                    command <- newIORef =<< jpure ((jconcatStrings [(GDNativePreview.lOAD), (javaToString hoisted_N69017)]))
+                    hoisted_N69399 <- (File.getParent ((jio (File.getAbsoluteFile file))))
+                    hoisted_N69380 <- (URLEncoder.encode (hoisted_N69399) (GDNativePreview.eNCODING))
+                    command <- newIORef =<< jpure ((jconcatStrings [(GDNativePreview.lOAD), (javaToString hoisted_N69380)]))
                     readIORef nextEdited >>= \javaGuardValue_ -> when (javaGuardValue_ /= javaNull) $ do
-                        hoisted_N69182 <- (File.getPath ((jio (GDNativePreview.write this (jget nextEdited)))))
-                        hoisted_N69165 <- (URLEncoder.encode (hoisted_N69182) (GDNativePreview.eNCODING))
-                        jset command ((jconcatStrings [((jget command)), (GDNativePreview.eDITED), (javaToString hoisted_N69165)]))
+                        hoisted_N69572 <- (File.getPath ((jio (GDNativePreview.write this (jget nextEdited)))))
+                        hoisted_N69553 <- (URLEncoder.encode (hoisted_N69572) (GDNativePreview.eNCODING))
+                        jset command ((jconcatStrings [((jget command)), (GDNativePreview.eDITED), (javaToString hoisted_N69553)]))
                     Control.Monad.void (GDNativePreview.request this (jget command))
                 readIORef isNextShown >>= \javaGuardValue_ -> when (javaGuardValue_ && (Prelude.not ((jio (GDNativePreview.request this (GDNativePreview.sHOW))) == (GDNativePreview.oPEN)))) $ do
                     Control.Monad.void (GDNativePreview.open this)
@@ -373,12 +373,12 @@ write_super object_ a1 = (write_impl (javaCast object_ :: GDNativePreview)) a1
 
 write_impl :: GDNativePreview -> String -> IO (File.File)
 write_impl this !text = do
-        hoisted_N69515 <- (File.new_2 (jget (this).home) "work")
-        folder <- (File.new_2 (hoisted_N69515) "edited")
+        hoisted_N69952 <- (File.new_2 (jget (this).home) "work")
+        folder <- (File.new_2 (hoisted_N69952) "edited")
         Control.Monad.void (File.mkdirs folder)
         file <- (File.new_2 folder "game.json")
         output <- (FileOutputStream.new_1 file)
-        flip Control.Exception.finally (do
+        (\cleanup_ action_ -> Control.Exception.finally action_ cleanup_) (do
             Control.Monad.void (FileOutputStream.close output)
             ) $ do
             Control.Monad.void (FileOutputStream.write output (jgetBytes text))
@@ -401,32 +401,32 @@ connect_impl this = do
             Control.Monad.void (GDNativePreview.request this (GDNativePreview.sTOP))
             index <- newIORef =<< jpure (0 :: Int)
             fix $ \loop -> pure () >>= \() -> when (((jget index) < GDNativePreview.tRIES) && (jio (GDNativePreview.isAnswering this))) $ javaIteration (do { jset index (jint ((jget index) + 1)); loop }) $ do
-                Control.Monad.void (threadDelay (Prelude.fromIntegral (GDNativePreview.tRY_MILLIS) * 1000))
-        hoisted_N70235 <- (jgetProperty "java.home")
-        hoisted_N70222 <- (File.new_2 (hoisted_N70235) "bin")
-        hoisted_N70202 <- (File.getPath ((jio (File.new_2 (hoisted_N70222) "java"))))
-        java <- (System.getProperty "allbinary.gd.preview.java" (hoisted_N70202))
-        hoisted_N70380 <- jpure ((jget (this).home))
-        hoisted_N70360 <- (File.getPath ((jio (File.new_2 hoisted_N70380 "work"))))
-        hoisted_N70427 <- jpure ((jget (this).home))
-        hoisted_N70403 <- (File.getPath ((jio (GDNativePreview.library hoisted_N70427))))
-        hoisted_N70465 <- jpure ((jget (this).address))
-        hoisted_N70445 <- (URL.getPort ((jio (URL.new_1 hoisted_N70465))))
-        hoisted_N70484 <- (File.getPath ((jget (this).home)))
-        builder <- (ProcessBuilder.new_1 (jarrayFromList [java, "-Xmx2500m", "-Dallbinary.preview.parent=true", (jconcatStrings [("-Djava.io.tmpdir="), (javaToString hoisted_N70360)]), "-jar", hoisted_N70403, (jconcatStrings [(javaToString hoisted_N70445), ("")]), hoisted_N70484]))
-        hoisted_N70563 <- (File.new_2 (jget (this).home) "templates")
-        hoisted_N70550 <- (File.new_2 (hoisted_N70563) "GDToolJavaLibraryM")
-        Control.Monad.void (ProcessBuilder.directory builder (hoisted_N70550))
+                Control.Monad.void (threadDelay (Prelude.fromIntegral (Prelude.fromIntegral GDNativePreview.tRY_MILLIS) * 1000))
+        hoisted_N70757 <- (jgetProperty "java.home")
+        hoisted_N70742 <- (File.new_2 (hoisted_N70757) "bin")
+        hoisted_N70718 <- (File.getPath ((jio (File.new_2 (hoisted_N70742) "java"))))
+        java <- (System.getProperty "allbinary.gd.preview.java" (hoisted_N70718))
+        hoisted_N70930 <- jpure ((jget (this).home))
+        hoisted_N70906 <- (File.getPath ((jio (File.new_2 hoisted_N70930 "work"))))
+        hoisted_N70990 <- jpure ((jget (this).home))
+        hoisted_N70962 <- (File.getPath ((jio (GDNativePreview.library hoisted_N70990))))
+        hoisted_N71038 <- jpure ((jget (this).address))
+        hoisted_N71015 <- (URL.getPort ((jio (URL.new_1 hoisted_N71038))))
+        hoisted_N71064 <- (File.getPath ((jget (this).home)))
+        builder <- (ProcessBuilder.new_1 (jarrayFromList [java, "-Xmx2500m", "-Dallbinary.preview.parent=true", (jconcatStrings [("-Djava.io.tmpdir="), (javaToString hoisted_N70906)]), "-jar", hoisted_N70962, (jconcatStrings [(javaToString hoisted_N71015), ("")]), hoisted_N71064]))
+        hoisted_N71157 <- (File.new_2 (jget (this).home) "templates")
+        hoisted_N71142 <- (File.new_2 (hoisted_N71157) "GDToolJavaLibraryM")
+        Control.Monad.void (ProcessBuilder.directory builder (hoisted_N71142))
         Control.Monad.void (ProcessBuilder.redirectErrorStream builder True)
         assignedValue <- (ProcessBuilder.start builder)
         jset (this).process (assignedValue)
-        hoisted_N70713 <- (Process.getInputStream ((jget (this).process)))
-        hoisted_N70700 <- (GDNativePreviewOutput.new_1 (hoisted_N70713))
-        output <- (Thread.new_2 (hoisted_N70700) "GDPreviewOutput")
+        hoisted_N71338 <- (Process.getInputStream ((jget (this).process)))
+        hoisted_N71324 <- (GDNativePreviewOutput.new_1 (hoisted_N71338))
+        output <- (Thread.new_2 (hoisted_N71324) "GDPreviewOutput")
         Control.Monad.void (Thread.setDaemon output True)
         Control.Monad.void (Thread.start output)
         forM_ [0 .. GDNativePreview.tRIES - 1] $ \index -> javaIteration (pure ()) $ do
-            Control.Monad.void (threadDelay (Prelude.fromIntegral (GDNativePreview.tRY_MILLIS) * 1000))
+            Control.Monad.void (threadDelay (Prelude.fromIntegral (Prelude.fromIntegral GDNativePreview.tRY_MILLIS) * 1000))
             (GDNativePreview.isAnswering this) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
                 javaReturn (True :: Bool)
         Control.Monad.void (Process.destroy ((jget (this).process)))
@@ -459,19 +459,19 @@ request_super object_ a1 = (request_impl (javaCast object_ :: GDNativePreview)) 
 request_impl :: GDNativePreview -> String -> IO (String)
 request_impl this !command = do
     javaCatchReturn $ do
-        hoisted_N71194 <- (URL.openConnection ((jio (URL.new_1 (jconcatStrings [((jget (this).address)), ("preview/"), (command)])))))
-        connection <- jpure ((javaCast hoisted_N71194 :: HttpURLConnection.HttpURLConnection))
+        hoisted_N71872 <- (URL.openConnection ((jio (URL.new_1 (jconcatStrings [((jget (this).address)), ("preview/"), (command)])))))
+        connection <- jpure ((javaCast hoisted_N71872 :: HttpURLConnection.HttpURLConnection))
         Control.Monad.void (HttpURLConnection.setConnectTimeout connection (GDNativePreview.cONNECT_MILLIS))
         Control.Monad.void (HttpURLConnection.setReadTimeout connection (GDNativePreview.rEAD_MILLIS))
-        flip Control.Exception.finally (do
+        (\cleanup_ action_ -> Control.Exception.finally action_ cleanup_) (do
             Control.Monad.void (HttpURLConnection.disconnect connection)
             ) $ do
             (HttpURLConnection.getResponseCode connection) >>= \javaGuardValue_ -> when (javaGuardValue_ /= HttpURLConnection.hTTP_OK) $ do
-                hoisted_N71470 <- (HttpURLConnection.getResponseCode connection)
-                javaThrow ((JavaException "IOException" (jconcatStrings [(command), (" "), (javaToString hoisted_N71470)])))
+                hoisted_N72188 <- (HttpURLConnection.getResponseCode connection)
+                javaThrow ((JavaException "IOException" (jconcatStrings [(command), (" "), (javaToString hoisted_N72188)])))
             answer <- (StringBuilder.new_)
             input <- (fmap (\value_ -> javaCast value_ :: InputStream.InputStream) (HttpURLConnection.getInputStream connection))
-            flip Control.Exception.finally (do
+            (\cleanup_ action_ -> Control.Exception.finally action_ cleanup_) (do
                 Control.Monad.void (InputStream.close input)
                 ) $ do
                 next <- newIORef =<< (InputStream.read input)

@@ -23,13 +23,15 @@ type GDGameStaticInitializerFactory =
     static member STATIC with get() : GameInitializationInterface = (GDGameStaticInitializerFactory.jclinit(); GDGameStaticInitializerFactory.jcell_STATIC) and set (jvalue: GameInitializationInterface) = (GDGameStaticInitializerFactory.jclinit(); GDGameStaticInitializerFactory.jcell_STATIC <- jvalue)
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not GDGameStaticInitializerFactory.jclinitDone then
-            GDGameStaticInitializerFactory.jclinitDone <- true
-            GDGameStaticInitializerFactory.jclinitBody()
+        if not GDGameStaticInitializerFactory.jclinitDone then GDGameStaticInitializerFactory.jclinitRun()
+    static member private jclinitRun() : unit =
+        GDGameStaticInitializerFactory.jclinitDone <- true
+        try GDGameStaticInitializerFactory.jclinitBody() with jex -> JR.clinitFailed(jex)
     static member private jclinitBody() : unit =
         GDGameStaticInitializerFactory.jcell_STATIC <- (new J2MEGDGameStaticInitializer(([| (new GDGameJ2MEEarlyResourceInitialization()); (new GDGameResourceInitialization()); (new GDGameJ2MEAnimationInterfaceFactoryEarlyResourceInitialization()); (new GDGameJ2MEAnimationInterfaceFactoryResourceInitialization()) |] : ResourceInitialization[]), 15))
         ()
     new () =
+        GDGameStaticInitializerFactory.jclinit()
         { inherit BasicBuildGameInitializerFactory() }
     
     override this.getInstance() : GameInitializationInterface =

@@ -217,8 +217,8 @@ class GDSceneSave_Profiles : JObjectBase
 
         bool allows(string profile)
         {
-            { Iterator@ jeach0 = String::split(profile, ",").iterator(); while (jeach0.hasNext()) {
-                string candidate = jstringOf(jeach0.next());
+            { auto@ jeach0 = String::split(profile, ","); for (uint jindex0 = 0; jindex0 < jeach0.length(); jindex0++) {
+                string candidate = jeach0[jindex0];
                 string value = String::trim(candidate);
                 if ((value.isEmpty() || (GDSceneSave::DEFAULT == value)) && this.standard_Profiles) {
                     return true;

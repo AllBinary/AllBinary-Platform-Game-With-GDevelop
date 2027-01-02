@@ -63,7 +63,7 @@ type GDGameLayerFactory =
         if not (JString.startsWith(name, gdObject.name)) then
             let mutable animationName : string = (if this.animationInterfaceFactoryInterfaceArray.Length > 0 then this.animationInterfaceFactoryInterfaceArray.[0].ToString() else "empty")
             this.logUtil.put((new StringMaker()).append(name).append(" GDObject name: ").append(gdObject.name).append(" animationInterfaceFactoryInterfaceArray size: ").appendint(this.animationInterfaceFactoryInterfaceArray.Length).append(" animationInterfaceFactoryInterfaceArray[0]: ").append(animationName).ToString(), this, "create", (new JException()))
-        let mutable rectangle : Rectangle = (new Rectangle(PointFactory.getInstance().ZERO_ZERO, JR.d2i(float ((float32 (float32 (this.layerInfo.getWidth())) * scaleX))), JR.d2i(float ((float32 (float32 (this.layerInfo.getHeight())) * scaleY)))))
+        let mutable rectangle : Rectangle = (new Rectangle(PointFactory.getInstance().ZERO_ZERO, JR.d2i(float (((float32 (this.layerInfo.getWidth())) * scaleX))), JR.d2i(float (((float32 (this.layerInfo.getHeight())) * scaleY)))))
         gdObject.updateScale(scaleX, scaleY)
         let mutable gameLayer : GDGameLayer = (new GDGameLayer(NullAnimationFactory.getFactoryInstance().getInstance(0), this.gameLayerList, this.gameLayerDestroyedList, this.behaviorList, (new VelocityProperties(9600, 9600)), RemoteInfo.REMOTE_INFO, this.groupInterface, name, this.animationInterfaceFactoryInterfaceArray, this.proceduralAnimationInterfaceFactoryInterfaceArray, rectangle, this.rectangleArrayOfArrays, ViewPosition.getInstanceD(), gdObject, this.animationBehaviorFactory.create(), this.resetAnimationBehavior))
         gameLayer

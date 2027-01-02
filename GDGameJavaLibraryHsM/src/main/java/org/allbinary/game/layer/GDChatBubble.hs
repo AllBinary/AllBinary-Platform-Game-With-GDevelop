@@ -25,6 +25,7 @@ import qualified JavaForEach
 import qualified GDRichText -- same package or java.lang
 import qualified GDGameLayer -- same package or java.lang
 import qualified GDObject -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified Font -- javax.microedition.lcdui.Font
 import qualified Graphics -- javax.microedition.lcdui.Graphics
 
@@ -162,7 +163,7 @@ init_2 this background tag = do
         initFields_ this
         assignedValue <- (GDRichText.rgb background)
         jset (this).background (assignedValue)
-        jset (this).tag (jforceString ((if (Prelude.null tag) then (jget (this).background) else (jio (GDRichText.rgb tag)))))
+        jset (this).tag ((if (Prelude.null tag) then (jget (this).background) else (jio (GDRichText.rgb tag))))
         pure ()
 
 
@@ -179,7 +180,7 @@ update_impl this !x !y !message !title = do
         jset (this).title (jforceString (title))
         when (Prelude.not ((jget (this).message) == message)) $ do
             jset (this).message (jforceString (message))
-            assignedValue <- (String.split message "\n" (Prelude.negate 1))
+            assignedValue <- (pure (jstringSplitLimit message ("\n") ((Prelude.negate 1))))
             jset (this).lines (assignedValue)
         pure ()
 
@@ -217,7 +218,7 @@ paint_impl this graphics layer = do
             jset (this).pixels ((jnewArray ((jint (w * ((jint (h + 24)))))) 0 :: JavaArray (Int)))
             forM_ [0 .. (jint (h + 24)) - 1] $ \row -> javaIteration (pure ()) $ do
                 radius <- jpure ((jmax (0) (jint (10 - (jmin (row) (jint ((jint (h - 1)) - row)))))))
-                inset <- jpure ((if (row < h) then (jint (10 - (jd2i (Prelude.sqrt (jint (100 - (jint (radius * radius)))))))) else 0))
+                inset <- jpure ((if (row < h) then (jint (10 - (jd2i (Prelude.sqrt (Prelude.fromIntegral (jint (100 - (jint (radius * radius))))))))) else 0))
                 start <- jpure ((if (row < h) then inset else 32))
                 end <- jpure ((if (row < h) then (jint (w - inset)) else (jint ((jint ((jint (32 + h)) + 24)) - row))))
                 forM_ [start .. end - 1] $ \col -> javaIteration (pure ()) $ do
@@ -251,25 +252,25 @@ fallback_impl this graphics = do
         row <- (Font.getHeight font)
         longest <- newIORef =<< (Font.stringWidth font (jget (this).title))
         jpure ((jget (this).lines)) >>= \iterable_ -> jarrayToList iterable_ >>= \elements_ -> forM_ elements_ $ \element_ -> newIORef element_ >>= \line -> javaIteration (pure ()) $ do
-            hoisted_N69286 <- (Font.stringWidth font (jget line))
-            jset longest ((jmax (jget longest) (hoisted_N69286)))
+            hoisted_N69811 <- (Font.stringWidth font (jget line))
+            jset longest ((jmax (jget longest) (hoisted_N69811)))
         left <- jpure ((jint ((jget (this).x) - 32)))
         top <- jpure ((jint ((jint ((jget (this).y) - 24)) - (jget (this).height))))
         previous <- (Graphics.getColor graphics)
-        Control.Monad.void (Graphics.setColor graphics (jget (this).background))
+        Control.Monad.void (Graphics.setColor_j1 graphics (jget (this).background))
         Control.Monad.void (Graphics.fillRoundRect graphics left top (jint ((jget longest) + 48)) (jint ((jint (row * (jlength (jget (this).lines)))) + 36)) 20 20)
         forM_ [0 .. 25 - 1] $ \index -> javaIteration (pure ()) $ do
             Control.Monad.void (Graphics.drawLine graphics (jget (this).x) (jint ((jget (this).y) - index)) (jint ((jget (this).x) + index)) (jint ((jget (this).y) - index)))
-        Control.Monad.void (Graphics.setColor graphics 0)
+        Control.Monad.void (Graphics.setColor_j1 graphics 0)
         forM_ [0 .. (jlength (jget (this).lines)) - 1] $ \index -> javaIteration (pure ()) $ do
             Control.Monad.void (Graphics.drawString graphics (jindex ((jget (this).lines)) (index)) (jint (left + 24)) (jint ((jint (top + 18)) + (jint (index * row)))) (Graphics.lEFT Data.Bits..|. Graphics.tOP))
         when (Prelude.not (Prelude.null (jget (this).title))) $ do
-            Control.Monad.void (Graphics.setColor graphics (jget (this).tag))
-            hoisted_N70230 <- (Font.stringWidth font (jget (this).title))
-            Control.Monad.void (Graphics.fillRoundRect graphics (jint (left - 3)) (jint (top - (jidiv row 2))) (hoisted_N70230 + 16) (jint (row + 6)) 10 10)
-            Control.Monad.void (Graphics.setColor graphics 0xffffff)
+            Control.Monad.void (Graphics.setColor_j1 graphics (jget (this).tag))
+            hoisted_N70901 <- (Font.stringWidth font (jget (this).title))
+            Control.Monad.void (Graphics.fillRoundRect graphics (jint (left - 3)) (jint (top - (jidiv row 2))) (jint (hoisted_N70901 + 16)) (jint (row + 6)) 10 10)
+            Control.Monad.void (Graphics.setColor_j1 graphics 0xffffff)
             Control.Monad.void (Graphics.drawString graphics (jget (this).title) (jint (left + 4)) (jint ((jint (top - (jidiv row 2))) + 3)) (Graphics.lEFT Data.Bits..|. Graphics.tOP))
-        Control.Monad.void (Graphics.setColor graphics previous)
+        Control.Monad.void (Graphics.setColor_j1 graphics previous)
         pure ()
 
 

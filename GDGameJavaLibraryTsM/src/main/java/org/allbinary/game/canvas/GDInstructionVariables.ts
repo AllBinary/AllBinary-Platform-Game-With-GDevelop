@@ -78,7 +78,7 @@ import { GDSceneGlobals } from './GDSceneGlobals.js';
 import { GDInstructionState } from './GDInstructionState.js';
 //sameFolderImports - not GWT import - same folder const GDInstructionState
 
-function jr$class(a: any): any { if (a === null || a === undefined) jr$null(); const kind = (b: any): any => { if (!Array.isArray(b)) return typeof b === 'bigint' ? 'number' : typeof b; const first = b.find((c: any) => c !== null && c !== undefined); return (first === undefined ? 'object' : kind(first)) + '[]'; }; const b = kind(a); return jr$type(b === 'object' || b === 'function' ? a.constructor : b); }
+function jr$class(a: any): any { if (a === null || a === undefined) jr$null(); const kind = (b: any): any => { if (!globalThis.Array.isArray(b)) return typeof b === 'bigint' ? 'number' : typeof b; const first = b.find((c: any) => c !== null && c !== undefined); return (first === undefined ? 'object' : kind(first)) + '[]'; }; const b = kind(a); return jr$type(b === 'object' || b === 'function' ? a.constructor : b); }
 function jr$d2i(a: number): number { return a > -2147483649 && a < 2147483648 ? a | 0 : a !== a ? 0 : a > 0 ? 2147483647 : -2147483648; }
 const jr$fround = globalThis.Math.fround;
 function jr$has(a: any, ...names: string[]): boolean { return a !== null && typeof a === 'object' && names.every((name) => typeof a[name] === 'function'); }
@@ -302,7 +302,7 @@ this.fields.put(type, names);
                                     }
                                 
 
-                        if(Array.isArray(owner) &&  !(path.length === 0) && /\p{Nd}/u.test(path[0]))
+                        if(globalThis.Array.isArray(owner) &&  !(path.length === 0) && /\p{Nd}/u.test(path[0]))
                         
                                     {
                                     
@@ -515,7 +515,7 @@ this.set(this.get(owner, name), path.substring((dot +1 | 0)), value);
                                     }
                                 
 
-                        if(Array.isArray(owner) && /\p{Nd}/u.test(path[0]) && value != this.removed)
+                        if(globalThis.Array.isArray(owner) && /\p{Nd}/u.test(path[0]) && value != this.removed)
                         
                                     {
                                     
@@ -591,7 +591,7 @@ this.set(this.get(owner, name), path.substring((dot +1 | 0)), value);
 
                         if(field != 
                                     null
-                                 && value != this.removed &&  !Modifier.isFinal(field.getModifiers()) && (!field.getType()!.isPrimitive() ||  !(((value: any) => typeof value === 'string' || value instanceof String)(value))) && (!Array.isArray(value) || field.getType()!.isAssignableFrom(jr$class(value))))
+                                 && value != this.removed &&  !Modifier.isFinal(field.getModifiers()) && (!field.getType()!.isPrimitive() ||  !(((value: any) => typeof value === 'string' || value instanceof String)(value))) && (!globalThis.Array.isArray(value) || field.getType()!.isAssignableFrom(jr$class(value))))
                         
                                     {
                                     field.set(owner, GDInstructionVariables.convert(field.getType(), value));
@@ -642,7 +642,7 @@ this.dynamic.get(owner)!.put(path, value);
     let target: any = this.get(owner, name)!;;
     
 
-                        if(((value: any) => Array.isArray(value))(array) && ((value: any) => Array.isArray(value))(target))
+                        if(((value: any) => globalThis.Array.isArray(value))(array) && ((value: any) => globalThis.Array.isArray(value))(target))
                         
                                     {
                                     
@@ -652,7 +652,7 @@ this.dynamic.get(owner)!.put(path, value);
     let previous: string[][] = target as string[][];;
     
 
-    let joined: string[][] = new Array((previous.length +rows.length | 0)).fill(null)
+    let joined: string[][] = new globalThis.Array((previous.length +rows.length | 0)).fill(null)
                                                             ;;
     
 System.arraycopy(previous, 0, joined, 0, previous.length);
@@ -701,7 +701,7 @@ System.arraycopy(target, 0, result, 0, start);
     let value: any = Array.get(array, i)!;;
     
 
-                        if(((value: any) => Array.isArray(value))(value))
+                        if(((value: any) => globalThis.Array.isArray(value))(value))
                         
                                     {
                                     Array.set(result, (start +i | 0), Arrays.copyOf(value as string[], (value as string[]).length));
@@ -798,10 +798,10 @@ Array.set(array, minimum, value);
 
     let size: number = (current != 
                                     null
-                                 && Array.isArray(current) ? Array.getLength(current) : 0);;
+                                 && globalThis.Array.isArray(current) ? Array.getLength(current) : 0);;
     
 
-    let result: string[] = new Array((size +1 | 0)).fill(null);;
+    let result: string[] = new globalThis.Array((size +1 | 0)).fill(null);;
     
 
 
@@ -879,11 +879,11 @@ names.add(String(key));
                                     }
                                 
 
-                        if(Array.isArray(value) || value instanceof ArrayList || value instanceof BasicArrayList)
+                        if(globalThis.Array.isArray(value) || value instanceof ArrayList || value instanceof BasicArrayList)
                         
                                     {
                                     
-    let indices: string[] = new Array(this.count(owner, path)).fill(null);;
+    let indices: string[] = new globalThis.Array(this.count(owner, path)).fill(null);;
     
 
 
@@ -1014,7 +1014,7 @@ indices[index]= index.toString();
     let value: any = this.get(owner, name)!;;
     
 
-                        if(Array.isArray(value))
+                        if(globalThis.Array.isArray(value))
                         
                                     {
                                     
@@ -1124,7 +1124,7 @@ indices[index]= index.toString();
     let current: any = this.get(owner, path)!;;
     
 
-                        if(!Array.isArray(current) &&  !(current instanceof BasicArrayList) &&  !(current instanceof ArrayList))
+                        if(!globalThis.Array.isArray(current) &&  !(current instanceof BasicArrayList) &&  !(current instanceof ArrayList))
                         
                                     {
                                     

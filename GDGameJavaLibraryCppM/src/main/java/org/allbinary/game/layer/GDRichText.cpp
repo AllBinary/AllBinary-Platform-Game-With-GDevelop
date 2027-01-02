@@ -93,7 +93,7 @@ GDRichText::Renderer::Renderer(JavaBlank javaBlank) {
 }
 
 auto GDRichText::NONE_owner() -> JavaVar<GDRichText*>& { static JavaOnce<JavaVar<GDRichText*>> value; return value.get([](JavaVar<GDRichText*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDRichText>().get())); }); }
-/*final*/JavaFin<GDRichText*> GDRichText::NONE = std::move(GDRichText::NONE_owner());
+decltype(GDRichText::NONE) GDRichText::NONE = std::move(GDRichText::NONE_owner());
 auto GDRichText::renderer_owner() -> JavaVar<Renderer*>& { static JavaOnce<JavaVar<Renderer*>> value; return value.get([](JavaVar<Renderer*>& made) { made = (JavaTemps(), javaFresh(JavaNew<Renderer>().get())); }); }
 decltype(GDRichText::renderer) GDRichText::renderer = std::move(GDRichText::renderer_owner());
 

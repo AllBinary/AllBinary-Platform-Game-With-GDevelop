@@ -12,11 +12,6 @@
         
         #include "GDGameDesktopMIDlet.h"
         
-#include <org/allbinary/game/init/GDGameStaticInitializerFactory.h>
-#include <org/allbinary/input/motion/AllMotionRecognizer.h>
-#include <org/allbinary/input/motion/GestureOnlyMotionRecognizer.h>
-#include <org/allbinary/input/motion/OnlyTouchButtonRecognizer.h>
-#include <org/allbinary/logic/system/security/licensing/GDGameClientInformationInterfaceFactory.h>
 
             #include <cstdint>
             #include <memory>
@@ -116,23 +111,41 @@
 #endif
 
 
-GDGameDesktopMIDlet::GDGameDesktopMIDlet() : GDGameMIDlet(GDGameClientInformationInterfaceFactory::getFactoryInstance()), motionRecognizer(new AllMotionRecognizer()){
+GDGameDesktopMIDlet::GDGameDesktopMIDlet(JavaBlank javaBlank) : GDGameMIDlet(javaBlank) {
+            (void) javaBlank;
+        }
 
-                        //super/this constructor call is in the constructor initializer list.
-                        
+        
+GDGameDesktopMIDlet::GDGameDesktopMIDlet() : GDGameDesktopMIDlet(javaBlankValue) {
+            (JavaTemps(), this->javaConstruct());
+        }
+        
+auto GDGameDesktopMIDlet::javaConstruct() -> void
+            {
+
+        static JavaOverrideCache javaCache1;
+        using JavaOverride1 = JavaConstructionOverride<GDGameDesktopMIDlet, void ()>;
+        JavaOverride1 javaOverride1{this, "init", &GDGameDesktopMIDlet::init, javaCache1};
+
+        static JavaOverrideCache javaCache2;
+        using JavaOverride2 = JavaConstructionOverride<GDGameDesktopMIDlet, void ()>;
+        JavaOverride2 javaOverride2{this, "stopAll", &GDGameDesktopMIDlet::stopAll, javaCache2};
+        (JavaTemps(), JavaSuper<GDGameMIDlet>{this, JavaTemps().keep(GDGameClientInformationInterfaceFactory::getFactoryInstance())});
+        (JavaTemps(), this->javaFields());
+
 
                             //For kotlin this is before the body of the constructor.
                     
-GDGameSoftwareInfo::setTempClientInformation(([](auto* receiver, auto&&... values) -> decltype(receiver->getInstance(values...)) { if (auto* widget = dynamic_cast<GDGameClientInformationInterfaceFactory*>(receiver)) return widget->GDGameClientInformationInterfaceFactory::getInstance(values...); return receiver->getInstance(values...); }(GDGameClientInformationInterfaceFactory::getFactoryInstance())));
+(JavaTemps(), GDGameSoftwareInfo::setTempClientInformation(JavaTemps().keep(javaHere(JavaTemps().keep(GDGameClientInformationInterfaceFactory::getFactoryInstance()))->getInstance())));
     
 
-    BasicMotionGesturesHandler* motionGesturesHandler = this->motionRecognizer->getMotionGestureRecognizer()->getMotionGesturesHandler();;
+    JavaFin<BasicMotionGesturesHandler*> motionGesturesHandler = (JavaTemps(), javaFresh(javaHere(JavaTemps().keep(javaHere(this->motionRecognizer)->getMotionGestureRecognizer()))->getMotionGesturesHandler()));;
     
-motionGesturesHandler->addListenerInterface(new GameMotionGestureListener(MotionGestureReceiveInterfaceFactory::getInstance()));
+(JavaTemps(), motionGesturesHandler->addListenerInterface(JavaTemps().keep(JavaNew<GameMotionGestureListener>(JavaTemps().keep(MotionGestureReceiveInterfaceFactory::getInstance())).get())));
     
-motionGesturesHandler->addListenerInterface(new GDGameMotionGestureListener());
+(JavaTemps(), motionGesturesHandler->addListenerInterface(JavaTemps().keep(JavaNew<GDGameMotionGestureListener>().get())));
     
-new DefaultGameInitializationListener();
+(JavaTemps(), JavaNew<DefaultGameInitializationListener>().get());
     
 }
 
@@ -141,78 +154,78 @@ new DefaultGameInitializationListener();
 
         try {
             
-    LogUtil* logUtil = LogUtil::getInstance();;
+    JavaFin<LogUtil*> logUtil = (JavaTemps(), javaFresh(LogUtil::getInstance()));;
     
-logUtil->putF(this->commonStrings->START, this, this->commonStrings->INIT);
+(JavaTemps(), logUtil->putF(JavaTemps().keep(javaHere(this->commonStrings)->START), this, JavaTemps().keep(javaHere(this->commonStrings)->INIT)));
     
-ResourceUtil::getInstance()->setClassLoader(this->getClass()->getClassLoader());
-    
-
-    Features* features = Features::getInstance();;
+(JavaTemps(), javaHere(JavaTemps().keep(ResourceUtil::getInstance()))->setClassLoader(JavaTemps().keep(javaHere(JavaTemps().keep(this->getClass()))->getClassLoader())));
     
 
-    GameFeatureFactory* gameFeatureFactory = GameFeatureFactory::getInstance();;
+    JavaFin<Features*> features = (JavaTemps(), javaFresh(Features::getInstance()));;
     
 
-    InputFeatureFactory* inputFeatureFactory = InputFeatureFactory::getInstance();;
+    JavaFin<GameFeatureFactory*> gameFeatureFactory = (JavaTemps(), javaFresh(GameFeatureFactory::getInstance()));;
     
 
-    GraphicsFeatureFactory* graphicsFeatureFactory = GraphicsFeatureFactory::getInstance();;
+    JavaFin<InputFeatureFactory*> inputFeatureFactory = (JavaTemps(), javaFresh(InputFeatureFactory::getInstance()));;
     
 
-    SensorFeatureFactory* sensorFeatureFactory = SensorFeatureFactory::getInstance();;
-    
-features->removeDefault(sensorFeatureFactory->ORIENTATION_SENSORS);
-    
-features->addDefault(sensorFeatureFactory->NO_ORIENTATION);
-    
-features->addDefault(graphicsFeatureFactory->IMAGE_GRAPHICS);
-    
-features->addDefault(graphicsFeatureFactory->SPRITE_FULL_GRAPHICS);
-    
-features->addDefault(gameFeatureFactory->HEALTH_BARS);
-    
-features->addDefault(gameFeatureFactory->DAMAGE_FLOATERS);
-    
-features->addDefault(gameFeatureFactory->DROPPED_ITEMS);
-    
-features->addDefault(gameFeatureFactory->SOUND);
-    
-features->addDefault(inputFeatureFactory->MULTI_KEY_PRESS);
-    
-features->addDefault(inputFeatureFactory->REMOVE_DUPLICATE_KEY_PRESSES);
+    JavaFin<GraphicsFeatureFactory*> graphicsFeatureFactory = (JavaTemps(), javaFresh(GraphicsFeatureFactory::getInstance()));;
     
 
-    GameConfigurationCentral* gameConfigurationCentral = GameConfigurationCentral::getInstance();;
+    JavaFin<SensorFeatureFactory*> sensorFeatureFactory = (JavaTemps(), javaFresh(SensorFeatureFactory::getInstance()));;
+    
+(JavaTemps(), features->removeDefault(JavaTemps().keep(sensorFeatureFactory->ORIENTATION_SENSORS)));
+    
+(JavaTemps(), features->addDefault(JavaTemps().keep(sensorFeatureFactory->NO_ORIENTATION)));
+    
+(JavaTemps(), features->addDefault(JavaTemps().keep(graphicsFeatureFactory->IMAGE_GRAPHICS)));
+    
+(JavaTemps(), features->addDefault(JavaTemps().keep(graphicsFeatureFactory->SPRITE_FULL_GRAPHICS)));
+    
+(JavaTemps(), features->addDefault(JavaTemps().keep(gameFeatureFactory->HEALTH_BARS)));
+    
+(JavaTemps(), features->addDefault(JavaTemps().keep(gameFeatureFactory->DAMAGE_FLOATERS)));
+    
+(JavaTemps(), features->addDefault(JavaTemps().keep(gameFeatureFactory->DROPPED_ITEMS)));
+    
+(JavaTemps(), features->addDefault(JavaTemps().keep(gameFeatureFactory->SOUND)));
+    
+(JavaTemps(), features->addDefault(JavaTemps().keep(inputFeatureFactory->MULTI_KEY_PRESS)));
+    
+(JavaTemps(), features->addDefault(JavaTemps().keep(inputFeatureFactory->REMOVE_DUPLICATE_KEY_PRESSES)));
     
 
-    SmallIntegerSingletonFactory* smallIntegerSingletonFactory = SmallIntegerSingletonFactory::getInstance();;
+    JavaFin<GameConfigurationCentral*> gameConfigurationCentral = (JavaTemps(), javaFresh(GameConfigurationCentral::getInstance()));;
     
-gameConfigurationCentral->VIBRATION->setDefaultValue(smallIntegerSingletonFactory->getAt(int32_t(0)));
+
+    JavaFin<SmallIntegerSingletonFactory*> smallIntegerSingletonFactory = (JavaTemps(), javaFresh(SmallIntegerSingletonFactory::getInstance()));;
     
-gameConfigurationCentral->VIBRATION->setDefault();
+(JavaTemps(), javaHere(JavaTemps().keep(gameConfigurationCentral->VIBRATION))->setDefaultValue(JavaTemps().keep(smallIntegerSingletonFactory->getAt(int32_t(0)))));
     
-gameConfigurationCentral->SPEED_CHALLENGE_LEVEL->setDefaultValue(smallIntegerSingletonFactory->getAt(4));
+(JavaTemps(), javaHere(JavaTemps().keep(gameConfigurationCentral->VIBRATION))->setDefault());
     
-gameConfigurationCentral->SPEED_CHALLENGE_LEVEL->setDefault();
+(JavaTemps(), javaHere(JavaTemps().keep(gameConfigurationCentral->SPEED_CHALLENGE_LEVEL))->setDefaultValue(JavaTemps().keep(smallIntegerSingletonFactory->getAt(4))));
     
-gameConfigurationCentral->SPEED->setDefaultValue(smallIntegerSingletonFactory->getAt(9));
+(JavaTemps(), javaHere(JavaTemps().keep(gameConfigurationCentral->SPEED_CHALLENGE_LEVEL))->setDefault());
     
-gameConfigurationCentral->SPEED->setDefault();
+(JavaTemps(), javaHere(JavaTemps().keep(gameConfigurationCentral->SPEED))->setDefaultValue(JavaTemps().keep(smallIntegerSingletonFactory->getAt(9))));
     
-gameConfigurationCentral->PLAYER_INPUT_WAIT->setDefaultValue(smallIntegerSingletonFactory->getAt(int32_t(0)));
+(JavaTemps(), javaHere(JavaTemps().keep(gameConfigurationCentral->SPEED))->setDefault());
     
-gameConfigurationCentral->PLAYER_INPUT_WAIT->setDefault();
+(JavaTemps(), javaHere(JavaTemps().keep(gameConfigurationCentral->PLAYER_INPUT_WAIT))->setDefaultValue(JavaTemps().keep(smallIntegerSingletonFactory->getAt(int32_t(0)))));
     
-gameConfigurationCentral->SCALE->setDefaultValue(smallIntegerSingletonFactory->getAt(3));
+(JavaTemps(), javaHere(JavaTemps().keep(gameConfigurationCentral->PLAYER_INPUT_WAIT))->setDefault());
     
-gameConfigurationCentral->SCALE->setDefault();
+(JavaTemps(), javaHere(JavaTemps().keep(gameConfigurationCentral->SCALE))->setDefaultValue(JavaTemps().keep(smallIntegerSingletonFactory->getAt(3))));
+    
+(JavaTemps(), javaHere(JavaTemps().keep(gameConfigurationCentral->SCALE))->setDefault());
     
 
                 //: 
-} catch(Exception& e) 
-            {
-this->logUtil->put(this->commonStrings->EXCEPTION, this, this->commonStrings->CONSTRUCTOR, &e);
+} catch(Exception& e_javaThrown)
+            { const auto e_javaHeld = javaCaught(e_javaThrown); Exception& e = *e_javaHeld.get(); (void) e;
+(JavaTemps(), javaHere(this->logUtil)->put(JavaTemps().keep(javaHere(this->commonStrings)->EXCEPTION), this, JavaTemps().keep(javaHere(this->commonStrings)->CONSTRUCTOR), &e));
     
 }
 
@@ -222,15 +235,15 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->commonStrings->CO
     auto GDGameDesktopMIDlet::stopAll() -> void{
 
         try {
-            (new Sounds(EarlySoundsFactory::getInstance()))->stopAll();
+            (JavaTemps(), javaHere(JavaTemps().keep((JavaNew<Sounds>(JavaTemps().keep(EarlySoundsFactory::getInstance())).get())))->stopAll());
     
-(new Sounds(GDGameSoundsFactory::getInstance()))->stopAll();
+(JavaTemps(), javaHere(JavaTemps().keep((JavaNew<Sounds>(JavaTemps().keep(GDGameSoundsFactory::getInstance())).get())))->stopAll());
     
 
                 //: 
-} catch(Exception& e) 
-            {
-this->logUtil->put(this->commonStrings->EXCEPTION, this, "stopAll", &e);
+} catch(Exception& e_javaThrown)
+            { const auto e_javaHeld = javaCaught(e_javaThrown); Exception& e = *e_javaHeld.get(); (void) e;
+(JavaTemps(), javaHere(this->logUtil)->put(JavaTemps().keep(javaHere(this->commonStrings)->EXCEPTION), this, "stopAll", &e));
     
 }
 
@@ -244,13 +257,13 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, "stopAll", &e);
     auto GDGameDesktopMIDlet::mousePressed(int32_t x, int32_t y, int32_t button) -> void{
 
         try {
-            this->motionRecognizer->processStartMotionEvent(x, y, this->DEVICE_ID, button);
+            (JavaTemps(), javaHere(this->motionRecognizer)->processStartMotionEvent(x, y, javaRaw(this->DEVICE_ID), button));
     
 
                 //: 
-} catch(Exception& e) 
-            {
-this->logUtil->put(this->commonStrings->EXCEPTION, this, "mousePressed", &e);
+} catch(Exception& e_javaThrown)
+            { const auto e_javaHeld = javaCaught(e_javaThrown); Exception& e = *e_javaHeld.get(); (void) e;
+(JavaTemps(), javaHere(this->logUtil)->put(JavaTemps().keep(javaHere(this->commonStrings)->EXCEPTION), this, "mousePressed", &e));
     
 }
 
@@ -262,31 +275,19 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, "mousePressed", &e);
         try {
             this->dragged= false;
     
-this->motionRecognizer->processEndMotionEvent(x, y, this->DEVICE_ID, button);
+(JavaTemps(), javaHere(this->motionRecognizer)->processEndMotionEvent(x, y, javaRaw(this->DEVICE_ID), button));
     
 
                 //: 
-} catch(Exception& e) 
-            {
-this->logUtil->put(this->commonStrings->EXCEPTION, this, "mouseReleased", &e);
+} catch(Exception& e_javaThrown)
+            { const auto e_javaHeld = javaCaught(e_javaThrown); Exception& e = *e_javaHeld.get(); (void) e;
+(JavaTemps(), javaHere(this->logUtil)->put(JavaTemps().keep(javaHere(this->commonStrings)->EXCEPTION), this, "mouseReleased", &e));
     
 }
 
 }
 
-int32_t GDGameDesktopMIDlet::javaStaticInitResult = GDGameDesktopMIDlet::javaStaticInit();auto GDGameDesktopMIDlet::javaStaticInit() -> int32_t {
-                    
 
-
-                    return 0;
-        }
-                int32_t GDGameDesktopMIDlet::javaStaticInitResult1 = GDGameDesktopMIDlet::javaStaticInit1();auto GDGameDesktopMIDlet::javaStaticInit1() -> int32_t {
-                    
-
-
-                    return 0;
-        }
-                
     auto GDGameDesktopMIDlet::mouseMoved(int32_t x, int32_t y, int32_t button) -> void{
 
         try {
@@ -294,22 +295,22 @@ int32_t GDGameDesktopMIDlet::javaStaticInitResult = GDGameDesktopMIDlet::javaSta
                         if(this->dragged)
                         
                                     {
-                                    this->motionRecognizer->processDraggedMotionEvent(x, y, this->DEVICE_ID, button);
+                                    (JavaTemps(), javaHere(this->motionRecognizer)->processDraggedMotionEvent(x, y, javaRaw(this->DEVICE_ID), button));
     
 
                                     }
                                 
                         else {
-                            this->motionRecognizer->processMovedMotionEvent(x, y, this->DEVICE_ID, button);
+                            (JavaTemps(), javaHere(this->motionRecognizer)->processMovedMotionEvent(x, y, javaRaw(this->DEVICE_ID), button));
     
 
                         }
                             
 
                 //: 
-} catch(Exception& e) 
-            {
-this->logUtil->put(this->commonStrings->EXCEPTION, this, "mouseMoved", &e);
+} catch(Exception& e_javaThrown)
+            { const auto e_javaHeld = javaCaught(e_javaThrown); Exception& e = *e_javaHeld.get(); (void) e;
+(JavaTemps(), javaHere(this->logUtil)->put(JavaTemps().keep(javaHere(this->commonStrings)->EXCEPTION), this, "mouseMoved", &e));
     
 }
 
@@ -321,13 +322,13 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, "mouseMoved", &e);
         try {
             this->dragged= true;
     
-this->motionRecognizer->processDraggedMotionEvent(x, y, this->DEVICE_ID, button);
+(JavaTemps(), javaHere(this->motionRecognizer)->processDraggedMotionEvent(x, y, javaRaw(this->DEVICE_ID), button));
     
 
                 //: 
-} catch(Exception& e) 
-            {
-this->logUtil->put(this->commonStrings->EXCEPTION, this, "mouseDragged", &e);
+} catch(Exception& e_javaThrown)
+            { const auto e_javaHeld = javaCaught(e_javaThrown); Exception& e = *e_javaHeld.get(); (void) e;
+(JavaTemps(), javaHere(this->logUtil)->put(JavaTemps().keep(javaHere(this->commonStrings)->EXCEPTION), this, "mouseDragged", &e));
     
 }
 
@@ -337,16 +338,36 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, "mouseDragged", &e);
     auto GDGameDesktopMIDlet::mouseWheelMoved(int32_t x, int32_t y, int32_t button) -> void{
 
         try {
-            this->motionRecognizer->processScrolledMotionEvent(x, y, this->DEVICE_ID, button);
+            (JavaTemps(), javaHere(this->motionRecognizer)->processScrolledMotionEvent(x, y, javaRaw(this->DEVICE_ID), button));
     
 
                 //: 
-} catch(Exception& e) 
-            {
-this->logUtil->put(this->commonStrings->EXCEPTION, this, "mouseWheelMoved", &e);
+} catch(Exception& e_javaThrown)
+            { const auto e_javaHeld = javaCaught(e_javaThrown); Exception& e = *e_javaHeld.get(); (void) e;
+(JavaTemps(), javaHere(this->logUtil)->put(JavaTemps().keep(javaHere(this->commonStrings)->EXCEPTION), this, "mouseWheelMoved", &e));
     
 }
 
+}
+
+
+    auto GDGameDesktopMIDlet::javaFields() -> void{
+(JavaTemps(), this->motionRecognizer= javaFresh(JavaNew<AllMotionRecognizer>().get()));
+    
+
+
+                            {
+                            
+                            }
+                    
+
+
+                            {
+                            
+                            }
+                    
+this->dragged= false;
+    
 }
 
 

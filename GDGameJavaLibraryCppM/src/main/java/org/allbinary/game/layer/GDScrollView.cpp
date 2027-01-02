@@ -68,7 +68,7 @@ GDScrollView::GDScrollView(JavaBlank javaBlank) {
         }
 
         auto GDScrollView::EMPTY_owner() -> JavaVar<GDScrollView*>& { static JavaOnce<JavaVar<GDScrollView*>> value; return value.get([](JavaVar<GDScrollView*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDScrollView>().get())); }); }
-/*final*/JavaFin<GDScrollView*> GDScrollView::EMPTY = std::move(GDScrollView::EMPTY_owner());
+decltype(GDScrollView::EMPTY) GDScrollView::EMPTY = std::move(GDScrollView::EMPTY_owner());
 
 GDScrollView::GDScrollView() : GDScrollView(javaBlankValue) {
             (JavaTemps(), this->javaConstruct());

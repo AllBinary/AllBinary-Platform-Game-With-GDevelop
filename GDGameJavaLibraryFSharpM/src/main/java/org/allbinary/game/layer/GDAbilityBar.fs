@@ -55,10 +55,10 @@ type GDAbilityBar =
         this.stepX <- (if vertical then 0 else size + spacing)
         this.stepY <- (if vertical then size + spacing else 0)
         this.useKeys <- keys
-        let jarr1 = JR.toArray(JString.split(names, ","))
+        let jarr1 = JString.split(names, ",")
         let mutable ji1 = 0
         while ji1 < jarr1.Length do
-            let mutable icon : string = (box (jarr1.[ji1]) :?> string)
+            let mutable icon : string = jarr1.[ji1]
             ji1 <- ji1 + 1
             ignore (this.icons.add(icon))
         let mutable image : Image = GDWorldImage.load(atlas)
@@ -67,13 +67,13 @@ type GDAbilityBar =
         image.getRGB(this.pixels, 0, this.stride, 0, 0, this.stride, image.getHeight())
         ()
     
-    member this.slot(id_: string) : Slot =
+    member this.slot(id_: string) : GDAbilityBar_Slot =
         let mutable jflow = 0
-        let mutable jret : Slot = Unchecked.defaultof<Slot>
+        let mutable jret : GDAbilityBar_Slot = Unchecked.defaultof<GDAbilityBar_Slot>
         let jarr2 = JR.toArray(this.slots)
         let mutable ji2 = 0
         while jflow = 0 && (ji2 < jarr2.Length) do
-            let mutable slot : Slot = (box (jarr2.[ji2]) :?> Slot)
+            let mutable slot : GDAbilityBar_Slot = (box (jarr2.[ji2]) :?> GDAbilityBar_Slot)
             ji2 <- ji2 + 1
             if JString.equals(slot.id, id_) then
                 jret <- slot
@@ -92,7 +92,7 @@ type GDAbilityBar =
         let jarr3 = JR.toArray(this.slots)
         let mutable ji3 = 0
         while jflow = 0 && (ji3 < jarr3.Length) do
-            let mutable existing : Slot = (box (jarr3.[ji3]) :?> Slot)
+            let mutable existing : GDAbilityBar_Slot = (box (jarr3.[ji3]) :?> GDAbilityBar_Slot)
             ji3 <- ji3 + 1
             if JString.equals(existing.id, id_) then
                 found <- true
@@ -100,14 +100,14 @@ type GDAbilityBar =
             if jflow = 200003 then jflow <- 0
         if jflow = 100003 then jflow <- 0
         if jflow = 0 then
-            let mutable slot : Slot = (if found then this.slot(id_) else (new Slot()))
+            let mutable slot : GDAbilityBar_Slot = (if found then this.slot(id_) else (new GDAbilityBar_Slot()))
             slot.id <- id_
             slot.name <- name
             slot.key <- key
             slot.icon <- this.icons.indexOf(icon)
             if slot.icon < 0 then
                 raise ((new JIllegalArgumentException((JR.nn("Missing ability icon ") + JR.nn(icon)))))
-            slot.interval <- JMath.max(0L, JMath.round((seconds * float (1000.0))))
+            slot.interval <- JMath.max(0L, JMath.round((seconds * (1000.0))))
             slot.maximum <- JMath.max(0, maximum)
             slot.reset()
             if not (found) then
@@ -117,7 +117,7 @@ type GDAbilityBar =
         let jarr4 = JR.toArray(this.slots)
         let mutable ji4 = 0
         while ji4 < jarr4.Length do
-            let mutable item : Slot = (box (jarr4.[ji4]) :?> Slot)
+            let mutable item : GDAbilityBar_Slot = (box (jarr4.[ji4]) :?> GDAbilityBar_Slot)
             ji4 <- ji4 + 1
             item.reset()
     
@@ -140,25 +140,25 @@ type GDAbilityBar =
         this.slots.size()
     
     member this.key(index: int) : string =
-        this.slots.get(index).key
+        ((box (this.slots.get(index)) :?> GDAbilityBar_Slot)).key
     
     member this.keys() : bool =
         this.useKeys
     
     member this.remaining(id_: string) : int64 =
-        JMath.max(0, (int64 (this.slot(id_).deadline) - this.time))
+        JMath.max(0L, (this.slot(id_).deadline - this.time))
     
     member this.begin_(now: int64) : unit =
         this.time <- now
         let jarr5 = JR.toArray(this.slots)
         let mutable ji5 = 0
         while ji5 < jarr5.Length do
-            let mutable item : Slot = (box (jarr5.[ji5]) :?> Slot)
+            let mutable item : GDAbilityBar_Slot = (box (jarr5.[ji5]) :?> GDAbilityBar_Slot)
             ji5 <- ji5 + 1
             item.advance(now)
     
     member this.input(index: int, held: bool, pressed: bool) : unit =
-        let mutable slot : Slot = (box (this.slots.get(index)) :?> Slot)
+        let mutable slot : GDAbilityBar_Slot = (box (this.slots.get(index)) :?> GDAbilityBar_Slot)
         if pressed || (held && (not (slot.held))) then
             slot.trigger(this.time)
         slot.held <- held
@@ -184,7 +184,7 @@ type GDAbilityBar =
     member this.click(x1: int, y1: int, x2: int, y2: int) : unit =
         let mutable index : int = this.at(x1, y1)
         if (index >= 0) && (index = this.at(x2, y2)) then
-            this.slots.get(index).trigger(this.time)
+            ((box (this.slots.get(index)) :?> GDAbilityBar_Slot)).trigger(this.time)
     
     member this.draw(graphics: Graphics, index: int, x: int, y: int, rows: int) : unit =
         let mutable start : int = this.size - rows
@@ -211,7 +211,7 @@ type GDAbilityBar =
         graphics.drawRGB(this.pixels, 0, this.stride, x, y, this.width, this.height, true)
         let mutable index : int = 0
         while index < this.slots.size() do
-            let mutable slot : Slot = (box (this.slots.get(index)) :?> Slot)
+            let mutable slot : GDAbilityBar_Slot = (box (this.slots.get(index)) :?> GDAbilityBar_Slot)
             let mutable left : int = (x + this.startX) + (index * this.stepX)
             let mutable top : int = (y + this.startY) + (index * this.stepY)
             this.draw(graphics, slot.icon, left, top, this.size)
@@ -220,9 +220,9 @@ type GDAbilityBar =
             if slot.locked then
                 this.draw(graphics, this.icons.size(), left, top, this.size)
             let mutable remaining : int64 = JMath.max(0L, (slot.deadline - this.time))
-            if (remaining > int64 (0L)) && (slot.interval > int64 (0L)) then
-                this.draw(graphics, (this.icons.size() + 2), left, top, int (JMath.min(int64 (this.size), (JR.idiv((remaining * int64 (int64 (this.size))), slot.interval)))))
-                this.label(graphics, Long.toString_jstatic(((remaining + int64 (999L)) / int64 (1000L))), 5, ((left + (this.size / 2)) - 14), ((top + (this.size / 2)) - 12))
+            if (remaining > (0L)) && (slot.interval > (0L)) then
+                this.draw(graphics, (this.icons.size() + 2), left, top, int (JMath.min(int64 (this.size), (JR.idiv((remaining * (int64 (this.size))), slot.interval)))))
+                this.label(graphics, Long.toString_jstatic((JR.idiv((remaining + (999L)), (1000L)))), 5, ((left + (this.size / 2)) - 14), ((top + (this.size / 2)) - 12))
             if this.useKeys then
                 this.label(graphics, slot.key, 0, left, (top - 3))
             if slot.maximum > 0 then
@@ -231,7 +231,7 @@ type GDAbilityBar =
 
 
 [<AllowNullLiteral>]
-type Slot =
+type GDAbilityBar_Slot =
     [<DefaultValue(false)>] val mutable id : string
     [<DefaultValue(false)>] val mutable name : string
     [<DefaultValue(false)>] val mutable key : string
@@ -246,16 +246,16 @@ type Slot =
     [<DefaultValue(false)>] val mutable held : bool
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not Slot.jclinitDone then
-            Slot.jclinitDone <- true
-            Slot.jclinitBody()
+        if not GDAbilityBar_Slot.jclinitDone then
+            GDAbilityBar_Slot.jclinitDone <- true
+            GDAbilityBar_Slot.jclinitBody()
     static member private jclinitBody() : unit =
         ()
     new () as this =
         {  }
         then
-            this.jfields_Slot()
-    member this.jfields_Slot() : unit =
+            this.jfields_GDAbilityBar_Slot()
+    member this.jfields_GDAbilityBar_Slot() : unit =
         this.id <- ""
         this.name <- ""
         this.key <- ""
@@ -268,12 +268,12 @@ type Slot =
     member this.advance(now: int64) : unit =
         let mutable jflow = 0
         this.triggered <- false
-        if (this.deadline = int64 (0L)) || (this.deadline > now) then
+        if (this.deadline = (0L)) || (this.deadline > now) then
             jflow <- 1
         if jflow = 0 then
             if (this.maximum > 0) && (this.charges < this.maximum) then
                 this.charges <- this.charges + 1
-            this.deadline <- (if this.charges < this.maximum then now + this.interval else int64 (0))
+            this.deadline <- (if this.charges < this.maximum then now + this.interval else 0L)
     
     member this.trigger(now: int64) : unit =
         let mutable jflow = 0
@@ -282,7 +282,7 @@ type Slot =
         if jflow = 0 then
             if this.maximum > 0 then
                 this.charges <- this.charges - 1
-            if (this.interval > int64 (0L)) && (this.deadline = int64 (0L)) then
+            if (this.interval > (0L)) && (this.deadline = (0L)) then
                 this.deadline <- now + this.interval
             this.triggered <- true
 

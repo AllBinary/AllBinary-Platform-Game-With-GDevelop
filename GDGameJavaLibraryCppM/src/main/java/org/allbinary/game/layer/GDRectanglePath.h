@@ -60,7 +60,7 @@ class GDRectanglePath
              {
 
     private: static JavaVar<GDRectanglePath*>& EMPTY_owner();
-    public: static /*final*/JavaFin<GDRectanglePath*> EMPTY;
+    public: static JavaOwned<JavaVar<GDRectanglePath*>, &EMPTY_owner> EMPTY;
 
     public: using JavaTwoStep = void;
     public: explicit GDRectanglePath(JavaBlank javaBlank);

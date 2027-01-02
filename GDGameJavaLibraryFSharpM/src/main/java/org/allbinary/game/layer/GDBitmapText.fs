@@ -85,14 +85,14 @@ type GDBitmapText =
             while k < 7 do
                 glyph.[k] <- Integer.parseInt(fields.[(i + k) + 1])
                 k <- k + 1
-            ignore (this.glyphs.put(Integer.parseInt(fields.[i]), glyph))
+            ignore (this.glyphs.put(Integer.valueOf(Integer.parseInt(fields.[i])), glyph))
             i <- i + 8
         let mutable value : StringBuilder = (new StringBuilder())
         if not (JString.isEmpty(initial)) then
-            let jarr3 = JR.toArray(JString.split(initial, ","))
+            let jarr3 = JString.split(initial, ",")
             let mutable ji3 = 0
             while ji3 < jarr3.Length do
-                let mutable code : string = (box (jarr3.[ji3]) :?> string)
+                let mutable code : string = jarr3.[ji3]
                 ji3 <- ji3 + 1
                 ignore (value.append(char (Integer.parseInt(code))))
         this.setText(value.ToString())
@@ -119,7 +119,7 @@ type GDBitmapText =
         let mutable length : int = 0
         let mutable i : int = start
         while (i < JString.length(this.text_jfield)) && (not (Character.isWhitespace(JString.charAt(this.text_jfield, i)))) do
-            let mutable glyph : int[] = this.glyphs.get(int (JString.charAt(this.text_jfield, i)))
+            let mutable glyph : int[] = (box (this.glyphs.get(Integer.valueOf(int (JString.charAt(this.text_jfield, i))))) :?> int[])
             if not (JR.same(glyph, null)) then
                 length <- length + glyph.[6]
             i <- i + 1
@@ -130,7 +130,7 @@ type GDBitmapText =
         this.outlined <- (if (rgb &&& 0xffffff) = 0xffffff then symbols else "")
         let mutable i : int = 0
         while jflow = 0 && (i < JString.length(symbols)) do
-            let mutable glyph : int[] = this.glyphs.get(int (JString.charAt(symbols, i)))
+            let mutable glyph : int[] = (box (this.glyphs.get(Integer.valueOf(int (JString.charAt(symbols, i))))) :?> int[])
             if (JR.same(glyph, null)) then
                 jflow <- 200005
             if jflow = 0 then
@@ -160,16 +160,16 @@ type GDBitmapText =
                 let mutable i : int = 0
                 while jflow = 0 && (i < JString.length(value)) do
                     let mutable letter : char = JString.charAt(value, i)
-                    if letter = '\n' then
+                    if (int (letter)) = int ('\n') then
                         x <- 0
                         y <- y + this.lineHeight
                         jflow <- 200009
                     if jflow = 0 then
-                        let mutable glyph : int[] = this.glyphs.get(int (letter))
+                        let mutable glyph : int[] = (box (this.glyphs.get(Integer.valueOf(int (letter)))) :?> int[])
                         if (JR.same(glyph, null)) then
                             jflow <- 200009
                         if jflow = 0 then
-                            if ((((this.wrap > 0) && (x > 0)) && (i > 0)) && Character.isWhitespace(JString.charAt(value, (i - 1)))) && ((float (float ((x + this.wordWidth(i)))) * this.scale) > float (float (this.wrap))) then
+                            if ((((this.wrap > 0) && (x > 0)) && (i > 0)) && Character.isWhitespace(JString.charAt(value, (i - 1)))) && (((float ((x + this.wordWidth(i)))) * this.scale) > (float (this.wrap))) then
                                 x <- 0
                                 y <- y + this.lineHeight
                             if pass = 1 then
@@ -183,8 +183,8 @@ type GDBitmapText =
                 if jflow = 100009 then jflow <- 0
                 if jflow = 0 then
                     if pass = 0 then
-                        this.width_jfield <- JMath.max(1, JR.d2i(float (JMath.ceil((float (float (maxWidth)) * this.scale)))))
-                        this.height_jfield <- JMath.max(1, JR.d2i(float (JMath.ceil((float (float ((y + this.lineHeight))) * this.scale)))))
+                        this.width_jfield <- JMath.max(1, JR.d2i(float (JMath.ceil(((float (maxWidth)) * this.scale)))))
+                        this.height_jfield <- JMath.max(1, JR.d2i(float (JMath.ceil(((float ((y + this.lineHeight))) * this.scale)))))
                         this.mask <- (Array.zeroCreate<int> (this.width_jfield * this.height_jfield))
                         this.pixels <- (Array.zeroCreate<int> (this.mask.Length))
                 if jflow = 200008 then jflow <- 0
@@ -195,19 +195,19 @@ type GDBitmapText =
     
     member this.drawGlyph(glyph: int[], dx: int, dy: int) : unit =
         let mutable jflow = 0
-        let mutable left : int = int (JMath.round((float (float (dx)) * this.scale)))
-        let mutable top : int = int (JMath.round((float (float (dy)) * this.scale)))
+        let mutable left : int = int (JMath.round(((float (dx)) * this.scale)))
+        let mutable top : int = int (JMath.round(((float (dy)) * this.scale)))
         let mutable y : int = 0
-        while jflow = 0 && ((float (float (y)) < (float (float (glyph.[3])) * this.scale)) && ((top + y) < this.height_jfield)) do
+        while jflow = 0 && (((float (y)) < ((float (glyph.[3])) * this.scale)) && ((top + y) < this.height_jfield)) do
             if (top + y) < 0 then
                 jflow <- 200010
             if jflow = 0 then
                 let mutable x : int = 0
-                while jflow = 0 && ((float (float (x)) < (float (float (glyph.[2])) * this.scale)) && ((left + x) < this.width_jfield)) do
+                while jflow = 0 && (((float (x)) < ((float (glyph.[2])) * this.scale)) && ((left + x) < this.width_jfield)) do
                     if (left + x) < 0 then
                         jflow <- 200011
                     if jflow = 0 then
-                        let mutable pixel : int = this.atlas.[(((glyph.[1] + JR.d2i(float ((float (float (y)) / this.scale)))) * this.atlasWidth) + glyph.[0]) + JR.d2i(float ((float (float (x)) / this.scale)))]
+                        let mutable pixel : int = this.atlas.[(((glyph.[1] + JR.d2i(float (((float (y)) / this.scale)))) * this.atlasWidth) + glyph.[0]) + JR.d2i(float (((float (x)) / this.scale)))]
                         if (int (uint32 (pixel) >>> 24)) <> 0 then
                             this.mask.[(((top + y) * this.width_jfield) + left) + x] <- pixel
                     if jflow = 200011 then jflow <- 0
@@ -219,13 +219,13 @@ type GDBitmapText =
     
     member this.outline(glyph: int[], dx: int, dy: int) : unit =
         let mutable jflow = 0
-        let mutable left : int = JR.d2i(float ((float (float (dx)) * this.scale)))
-        let mutable top : int = JR.d2i(float ((float (float (dy)) * this.scale)))
+        let mutable left : int = JR.d2i(float (((float (dx)) * this.scale)))
+        let mutable top : int = JR.d2i(float (((float (dy)) * this.scale)))
         let mutable y : int = 0
-        while jflow = 0 && (float (float (y)) < (float (float (glyph.[3])) * this.scale)) do
+        while jflow = 0 && ((float (y)) < ((float (glyph.[3])) * this.scale)) do
             let mutable x : int = 0
-            while jflow = 0 && (float (float (x)) < (float (float (glyph.[2])) * this.scale)) do
-                let mutable pixel : int = this.atlas.[(((glyph.[1] + JR.d2i(float ((float (float (y)) / this.scale)))) * this.atlasWidth) + glyph.[0]) + JR.d2i(float ((float (float (x)) / this.scale)))]
+            while jflow = 0 && ((float (x)) < ((float (glyph.[2])) * this.scale)) do
+                let mutable pixel : int = this.atlas.[(((glyph.[1] + JR.d2i(float (((float (y)) / this.scale)))) * this.atlasWidth) + glyph.[0]) + JR.d2i(float (((float (x)) / this.scale)))]
                 if (int (uint32 (pixel) >>> 24)) < 128 then
                     jflow <- 200013
                 if jflow = 0 then
@@ -267,8 +267,8 @@ type GDBitmapText =
             if this.buttonThickness > 0 then
                 let mutable step : int = 0
                 while step < 16 do
-                    let mutable dx : int = int (JMath.round((float (float (this.buttonThickness)) * JMath.cos(((float (float (step)) * JMath.PI) / float (8.0))))))
-                    let mutable dy : int = int (JMath.round((float (float (this.buttonThickness)) * JMath.sin(((float (float (step)) * JMath.PI) / float (8.0))))))
+                    let mutable dx : int = int (JMath.round(((float (this.buttonThickness)) * JMath.cos((((float (step)) * JMath.PI) / (8.0))))))
+                    let mutable dy : int = int (JMath.round(((float (this.buttonThickness)) * JMath.sin((((float (step)) * JMath.PI) / (8.0))))))
                     graphics.drawRGB(this.buttonPixels, 0, this.width_jfield, (x + dx), (y + dy), this.width_jfield, this.height_jfield, true)
                     step <- step + 1
             graphics.drawRGB(this.pixels, 0, this.width_jfield, x, y, this.width_jfield, this.height_jfield, true)

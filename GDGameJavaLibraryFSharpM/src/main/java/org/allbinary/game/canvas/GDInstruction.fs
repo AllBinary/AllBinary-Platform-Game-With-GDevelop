@@ -197,7 +197,7 @@ type GDInstruction =
     member this.recolor(layer: GDGameLayer) : unit =
         if this.recolorImages.Length = 0 then
             if this.recolorNames.Length = 0 then
-                raise ((new JIllegalStateException((JR.nn("Missing Recolorizer frames ") + JR.str(layer.gdObject.name)))))
+                raise ((new JIllegalStateException((JR.nn("Missing Recolorizer frames ") + JR.nn(layer.gdObject.name)))))
             let mutable images : GDWorldImage[][] = (Array.zeroCreate<GDWorldImage[]> (this.recolorNames.Length))
             let mutable i : int = 0
             while i < this.recolorNames.Length do
@@ -237,18 +237,18 @@ type GDInstruction =
                     jret <- false
                     jflow <- 1
                 if jflow = 0 then
-                    let mutable path : string = this.sliceImages.get(source.gdObject.name)
+                    let mutable path : string = (box (this.sliceImages.get(source.gdObject.name)) :?> string)
                     if ((JR.same(path, null))) || JString.isEmpty(path) then
                         jret <- false
                         jflow <- 1
                     if jflow = 0 then
                         let mutable image : Image = GDWorldImage.load(path)
-                        let mutable width : int = source.gdObject.width_jfield
-                        let mutable height : int = source.gdObject.height_jfield
+                        let mutable width : int = source.gdObject.width
+                        let mutable height : int = source.gdObject.height
                         let mutable columns : int = JMath.max(1, JR.d2i(float (this.n(3))))
                         let mutable rows : int = JMath.max(1, JR.d2i(float (this.n((if JString.isEmpty(this.p(6)) then 4 else 6)))))
-                        let mutable dx : int = JMath.max(1, JMath.round((float32 (width) / float32 (float32 (columns)))))
-                        let mutable dy : int = JMath.max(1, JMath.round((float32 (height) / float32 (float32 (rows)))))
+                        let mutable dx : int = JMath.max(1, JMath.round((float32 (width) / (float32 (columns)))))
+                        let mutable dy : int = JMath.max(1, JMath.round((float32 (height) / (float32 (rows)))))
                         let mutable pixels : int[] = (Array.zeroCreate<int> (image.getWidth() * image.getHeight()))
                         image.getRGB(pixels, 0, image.getWidth(), 0, 0, image.getWidth(), image.getHeight())
                         let mutable surface : GDWorldImage[] = ([| (new GDWorldImage(Image.createRGBImage(([| 0xffffffff |] : int[]), 1, 1, true))) |] : GDWorldImage[])
@@ -396,7 +396,7 @@ type GDInstruction =
                 layer.chatBubble <- this.bubble
             else
                 this.bubble.nameLayer(layer)
-                layer.gdObject.setX(((-(layer.gdObject.width_jfield)) - 32))
+                layer.gdObject.setX(((-(layer.gdObject.width)) - 32))
                 layer.updatePosition()
             jret <- layer.Text()
             jflow <- 1
@@ -413,7 +413,7 @@ type GDInstruction =
         defaults.radiusX <- radiusX
         defaults.radiusY <- radiusY
         defaults.spin <- spin
-        defaults.angle_jfield <- offset
+        defaults.angle <- offset
         defaults.depth <- JR.d2i(float (depth))
         defaults.fillGap <- fillGap
         this.orbitDefaults <- defaults
@@ -423,7 +423,7 @@ type GDInstruction =
         let mutable jflow = 0
         if not (this.state.orbits.containsKey(layer)) then
             ignore (this.state.orbits.put(layer, (new HashMap())))
-        let mutable behaviors : HashMap = this.state.orbits.get(layer)
+        let mutable behaviors : HashMap = (box (this.state.orbits.get(layer)) :?> HashMap)
         let mutable name : string = this.p(1)
         if not (behaviors.containsKey(name)) then
             let mutable defaults : Orbit = this.orbitDefaults
@@ -433,7 +433,7 @@ type GDInstruction =
             initial.radiusX <- defaults.radiusX
             initial.radiusY <- defaults.radiusY
             initial.spin <- defaults.spin
-            initial.angle_jfield <- defaults.angle_jfield
+            initial.angle <- defaults.angle
             initial.depth <- defaults.depth
             initial.fillGap <- defaults.fillGap
             ignore (behaviors.put(name, initial))
@@ -462,7 +462,7 @@ type GDInstruction =
             jfall5 <- true
         if jflow = 0 && (jfall5 || jsw5 = "AnimateOrbitingObjects") then
             if not (this.creationBindings.isEmpty()) then
-                orbit.animate(this.state, layer, this.creationBindings.get(0), this.util.TimeDelta())
+                orbit.animate(this.state, layer, (box (this.creationBindings.get(0)) :?> GDExtensionObjectList), this.util.TimeDelta())
             jflow <- 100005
             jfall5 <- true
         if jflow = 0 && (jfall5 || not (false || jsw5 = "SetRadiusX" || jsw5 = "SetRadiusY" || jsw5 = "SetQuantity" || jsw5 = "SetOrbitAngularSpeed" || jsw5 = "SetSpiningSpeed" || jsw5 = "AnimateOrbitingObjects")) then
@@ -594,10 +594,10 @@ type GDInstruction =
             ji6 <- ji6 + 1
             if (not (JR.same(layer, null))) && (not (layer.isDestroyed())) then
                 ignore (this.selection.add(layer))
-        this.selected_jfield <- 0
-        while this.selected_jfield < this.selection.size() do
-            this.change(this.selection.get(this.selected_jfield))
-            this.selected_jfield <- this.selected_jfield + 1
+        this.selected <- 0
+        while this.selected < this.selection.size() do
+            this.change((box (this.selection.get(this.selected)) :?> GDGameLayer))
+            this.selected <- this.selected + 1
         not (this.selection.isEmpty())
     
     member this.executeExtension(names: string[], objects: obj[], ints: int[], longs: int64[], floats: float32[]) : bool =
@@ -616,18 +616,18 @@ type GDInstruction =
                 if ((not (JR.same(objects, null))) && (i < objects.Length)) && (not (JR.same(objects.[i], null))) then
                     let mutable argument : obj = objects.[i]
                     if JString.equals(this.type_, "CopyArgumentToVariable2") && JClass.isArray(JR.getClass(argument)) then
-                        let mutable length : int = Array.getLength(argument)
-                        let mutable copy : obj = Array.newInstance(JClass.getComponentType(JR.getClass(argument)), length)
+                        let mutable length : int = JArray.getLength(argument)
+                        let mutable copy : obj = JArray.newInstance(JClass.getComponentType(JR.getClass(argument)), length)
                         JSystem.arraycopy(argument, 0, copy, 0, length)
                         ignore (this.arguments.put(names.[i], copy))
                     else
                         ignore (this.arguments.put(names.[i], argument))
                 elif (not (JR.same(ints, null))) && (i < ints.Length) then
-                    ignore (this.arguments.put(names.[i], ints.[i]))
+                    ignore (this.arguments.put(names.[i], Integer.valueOf(ints.[i])))
                 elif (not (JR.same(floats, null))) && (i < floats.Length) then
-                    ignore (this.arguments.put(names.[i], floats.[i]))
+                    ignore (this.arguments.put(names.[i], Float.valueOf(floats.[i])))
                 elif (not (JR.same(longs, null))) && (i < longs.Length) then
-                    ignore (this.arguments.put(names.[i], longs.[i]))
+                    ignore (this.arguments.put(names.[i], Long.valueOf(longs.[i])))
                 i <- i + 1
             jret <- this.execute()
             jflow <- 1
@@ -697,7 +697,7 @@ type GDInstruction =
                         jflow <- 1
                 if jflow = 0 then
                     if JString.equals("EcrireFichierExp", this.type_) then
-                        this.state.storeValue(this.s(0), record, this.s(1), this.n(2), client)
+                        this.state.storeValue(this.s(0), record, this.s(1), Double.valueOf(this.n(2)), client)
                         jret <- true
                         jflow <- 1
                     if jflow = 0 then
@@ -721,7 +721,7 @@ type GDInstruction =
         let mutable jflow = 0
         let mutable jret : obj = Unchecked.defaultof<obj>
         if (JR.same(value, null)) then
-            jret <- box (0)
+            jret <- box (Integer.valueOf(0))
             jflow <- 1
         if jflow = 0 then
             if (box (value) :? Map) then
@@ -738,18 +738,18 @@ type GDInstruction =
                 if JClass.isArray(JR.getClass(value)) then
                     let mutable items : JSONArray = (new JSONArray())
                     let mutable index : int = 0
-                    while index < Array.getLength(value) do
-                        ignore (items.put(this.storageJson(Array.get(value, index))))
+                    while index < JArray.getLength(value) do
+                        ignore (items.put(this.storageJson(JArray.get(value, index))))
                         index <- index + 1
                     jret <- box (items)
                     jflow <- 1
                 if jflow = 0 then
                     if (box (value) :? GDStructure) then
                         let mutable fields : JSONObject = (new JSONObject())
-                        let jarr12 = JR.toArray(JClass.getDeclaredFields(JR.getClass(value)))
+                        let jarr12 = JClass.getDeclaredFields(JR.getClass(value))
                         let mutable ji12 = 0
                         while jflow = 0 && (ji12 < jarr12.Length) do
-                            let mutable field : JField = (box (jarr12.[ji12]) :?> JField)
+                            let mutable field : JField = jarr12.[ji12]
                             ji12 <- ji12 + 1
                             let mutable key : string = field.getName()
                             if (((not (Modifier.isPublic(field.getModifiers()))) || Modifier.isStatic(field.getModifiers())) || field.isSynthetic()) || (JString.endsWith(key, "Index") && this.variables.has(value, JString.substring(key, 0, (JString.length(key) - 5)))) then
@@ -760,10 +760,10 @@ type GDInstruction =
                             if jflow = 200012 then jflow <- 0
                         if jflow = 100012 then jflow <- 0
                         if jflow = 0 then
-                            let jarr13 = JR.toArray(this.variables.structureKeys(value, (Array.zeroCreate<string> (0))))
+                            let jarr13 = this.variables.structureKeys(value, (Array.zeroCreate<string> (0)))
                             let mutable ji13 = 0
                             while ji13 < jarr13.Length do
-                                let mutable member_ : string = (box (jarr13.[ji13]) :?> string)
+                                let mutable member_ : string = jarr13.[ji13]
                                 ji13 <- ji13 + 1
                                 if not (fields.has(member_)) then
                                     ignore (fields.put(member_, this.storageJson(this.variables.get(value, member_))))
@@ -826,7 +826,7 @@ type GDInstruction =
                                 jret <- false
                                 jflow <- 1
                             if jflow = 0 then
-                                this.variables.set(this.scene, this.p(3), number)
+                                this.variables.set(this.scene, this.p(3), Double.valueOf(number))
                                 jret <- true
                                 jflow <- 1
         jret
@@ -858,17 +858,17 @@ type GDInstruction =
                 jflow <- 1
             if jflow = 0 then
                 if JClass.isArray(JR.getClass(source)) then
-                    let mutable length : int = Array.getLength(source)
+                    let mutable length : int = JArray.getLength(source)
                     let mutable component_ : string = JClass.getComponentType(JR.getClass(source))
-                    let mutable copy : obj = Array.newInstance(component_, length)
-                    if component_.isPrimitive() then
+                    let mutable copy : obj = JArray.newInstance(component_, length)
+                    if JClass.isPrimitive(component_) then
                         JSystem.arraycopy(source, 0, copy, 0, length)
                     else
                         let mutable i : int = 0
                         while i < length do
-                            let mutable child : obj = Array.get(source, i)
+                            let mutable child : obj = JArray.get(source, i)
                             if not (JR.same(child, null)) then
-                                Array.set(copy, i, GDInstruction.copyValue(child))
+                                JArray.set(copy, i, GDInstruction.copyValue(child))
                             i <- i + 1
                     jret <- box (copy)
                     jflow <- 1
@@ -885,7 +885,7 @@ type GDInstruction =
             jret <- false
             jflow <- 1
         if jflow = 0 then
-            let mutable owner : obj = (if JString.equals(this.type_, "CopyVariableToArgument") then box (this.scene) else box (this.owner(source)))
+            let mutable owner : obj = (if JString.equals(this.type_, "CopyVariableToArgument") then (box (this.scene)) else (box (this.owner(source))))
             if not (this.variables.has(owner, source)) then
                 jret <- false
                 jflow <- 1
@@ -911,8 +911,8 @@ type GDInstruction =
                             jret <- true
                             jflow <- 1
                         if jflow = 0 then
-                            if (((JR.same(JR.getClass(target), JR.getClass(copy)))) && JClass.isArray(JR.getClass(target))) && (Array.getLength(target) = Array.getLength(copy)) then
-                                JSystem.arraycopy(copy, 0, target, 0, Array.getLength(copy))
+                            if (((JR.same(JR.getClass(target), JR.getClass(copy)))) && JClass.isArray(JR.getClass(target))) && (JArray.getLength(target) = JArray.getLength(copy)) then
+                                JSystem.arraycopy(copy, 0, target, 0, JArray.getLength(copy))
                                 jret <- true
                                 jflow <- 1
                             if jflow = 0 then
@@ -942,7 +942,7 @@ type GDInstruction =
             jflow <- 1
             jfall18 <- true
         if jflow = 0 && (jfall18 || jsw18 = "/") then
-            jret <- (if delta = float (0.0) then original else original / delta)
+            jret <- (if delta = (0.0) then original else original / delta)
             jflow <- 1
             jfall18 <- true
         if jflow = 0 && (jfall18 || jsw18 = "=") then
@@ -959,7 +959,7 @@ type GDInstruction =
         let mutable jflow = 0
         let mutable jret : bool = Unchecked.defaultof<bool>
         let mutable index : int = JR.d2i(float (this.n(1)))
-        let mutable channel : Channel = (box (((if (JString.equals("ModPlayingOffsetSoundChannel", this.type_) || JString.equals("SetSoundChannelPitch", this.type_)) || JString.equals("SetSoundChannelVolume", this.type_) then this.game.soundChannels else this.game.musicChannels)).get(index)) :?> Channel)
+        let mutable channel : GDGlobals_Channel = (box (((if (JString.equals("ModPlayingOffsetSoundChannel", this.type_) || JString.equals("SetSoundChannelPitch", this.type_)) || JString.equals("SetSoundChannelVolume", this.type_) then this.game.soundChannels else this.game.musicChannels)).get(Integer.valueOf(index))) :?> GDGlobals_Channel)
         if (JR.same(channel, null)) then
             jret <- false
             jflow <- 1
@@ -967,16 +967,16 @@ type GDInstruction =
             if JString.equals("ModPitchMusicChannel", this.type_) || JString.equals("SetSoundChannelPitch", this.type_) then
                 GDGlobals.applyPitch(channel.player, this.adjusted(GDGlobals.pitch(channel)))
             elif JString.startsWith(this.type_, "ModPlayingOffset") then
-                let mutable position : float = this.adjusted((float (float (channel.player.getMediaTime())) / 1000000.0))
-                ignore (channel.player.setMediaTime(JR.d2l(float ((JMath.max(0.0, position) * float (1000000.0))))))
+                let mutable position : float = this.adjusted(((float (channel.player.getMediaTime())) / 1000000.0))
+                ignore (channel.player.setMediaTime(JR.d2l(float ((JMath.max(0.0, position) * (1000000.0))))))
             else
-                let mutable music : Channel = channel
-                let mutable volume : float = JMath.max(0.0, JMath.min(100.0, this.adjusted((float (float (music.volume_jfield)) + music.volumeFraction))))
+                let mutable music : GDGlobals_Channel = channel
+                let mutable volume : float = JMath.max(0.0, JMath.min(100.0, this.adjusted(((float (music.volume)) + music.volumeFraction))))
                 let mutable rounded : int = int (JMath.round(volume))
-                if rounded <> music.volume_jfield then
-                    music.setVolume(rounded)
-                music.volume_jfield <- rounded
-                music.volumeFraction <- volume - float (float (rounded))
+                if rounded <> music.volume then
+                    ignore (music.setVolume(rounded))
+                music.volume <- rounded
+                music.volumeFraction <- volume - (float (rounded))
             jret <- true
             jflow <- 1
         jret
@@ -985,7 +985,7 @@ type GDInstruction =
         (if JString.equals("Toggle", this.p(1)) then not (current) else Boolean.parseBoolean(this.p(1)))
     
     member this.toggle(owner: obj, path: string) : unit =
-        this.variables.set(owner, path, not (JR.equals(true, this.variables.get(owner, path))))
+        this.variables.set(owner, path, Boolean.valueOf(not (JR.equals(true, this.variables.get(owner, path)))))
         ()
     
     member this.matches(left: float, op: int) : bool =
@@ -993,10 +993,10 @@ type GDInstruction =
     
     member this.readStructure(destination: obj, source: JSONObject) : unit =
         let mutable jflow = 0
-        let jarr19 = JR.toArray(source.keysAsArray())
+        let jarr19 = source.keysAsArray()
         let mutable ji19 = 0
         while jflow = 0 && (ji19 < jarr19.Length) do
-            let mutable key : obj = (box (jarr19.[ji19]) :?> obj)
+            let mutable key : obj = jarr19.[ji19]
             ji19 <- ji19 + 1
             let mutable child : string = key.ToString()
             let mutable value : obj = source.get(child)
@@ -1045,7 +1045,7 @@ type GDInstruction =
             jret <- false
             jflow <- 1
         if jflow = 0 then
-            let mutable layerName : string = this.selection.get(0).gdObject.gdLayerName
+            let mutable layerName : string = ((box (this.selection.get(0)) :?> GDGameLayer)).gdObject.gdLayerName
             let mutable left : float = Double.POSITIVE_INFINITY
             let mutable top : float = Double.POSITIVE_INFINITY
             let mutable right : float = Double.NEGATIVE_INFINITY
@@ -1070,19 +1070,19 @@ type GDInstruction =
                     jret <- false
                     jflow <- 1
                 if jflow = 0 then
-                    let mutable width : float = (right - left) + (float (2.0) * this.n(2))
-                    let mutable height : float = (bottom - top) + (float (2.0) * this.n(3))
+                    let mutable width : float = (right - left) + ((2.0) * this.n(2))
+                    let mutable height : float = (bottom - top) + ((2.0) * this.n(3))
                     let mutable wrapper : bool = JString.equals(this.type_, "FollowObjectsWithCamera::FollowObjectsWithCamera")
                     let mutable maximum : float = this.n((if wrapper then 5 else 4))
                     let mutable speed : float = this.n((if wrapper then 8 else 5))
-                    let mutable ratio : float = (if speed > float (0.0) then speed else 0.05)
+                    let mutable ratio : float = (if speed > (0.0) then speed else 0.05)
                     let mutable screenWidth : int = this.util.SceneWindowWidth()
                     let mutable screenHeight : int = this.util.SceneWindowHeight()
-                    let mutable targetZoom : float = JMath.min((if maximum = float (0.0) then float (1) else maximum), JMath.min((float (float (screenWidth)) / JMath.max(1.0, width)), (float (float (screenHeight)) / JMath.max(1.0, height))))
-                    this.variables.set(this.scene, "__FollowObjects.CameraWidth", width)
-                    this.variables.set(this.scene, "__FollowObjects.CameraHeight", height)
-                    this.variables.set(this.scene, "__FollowObjects.CameraZoom", targetZoom)
-                    this.state.easeView(layerName, (((left + right) - float (float (screenWidth))) / float (2.0)), (((top + bottom) - float (float (screenHeight))) / float (2.0)), targetZoom, ratio)
+                    let mutable targetZoom : float = JMath.min((if maximum = (0.0) then 1.0 else maximum), JMath.min(((float (screenWidth)) / JMath.max(1.0, width)), ((float (screenHeight)) / JMath.max(1.0, height))))
+                    this.variables.set(this.scene, "__FollowObjects.CameraWidth", Double.valueOf(width))
+                    this.variables.set(this.scene, "__FollowObjects.CameraHeight", Double.valueOf(height))
+                    this.variables.set(this.scene, "__FollowObjects.CameraZoom", Double.valueOf(targetZoom))
+                    this.state.easeView(layerName, (((left + right) - (float (screenWidth))) / (2.0)), (((top + bottom) - (float (screenHeight))) / (2.0)), targetZoom, ratio)
                     jret <- true
                     jflow <- 1
         jret
@@ -1096,7 +1096,7 @@ type GDInstruction =
         if this.copySetting(7) then
             this.state.setCameraZoom(destination, this.state.cameraZoom(source))
         if this.copySetting(8) then
-            ignore (this.state.cameraAngles.put(destination, this.state.cameraAngles.getOrDefault(source, 0.0)))
+            ignore (this.state.cameraAngles.put(destination, (box (this.state.cameraAngles.getOrDefault(source, Double.valueOf(0.0))) :?> Double)))
         true
     
     member this.copySetting(index: int) : bool =
@@ -1111,26 +1111,26 @@ type GDInstruction =
             jret <- false
             jflow <- 1
         if jflow = 0 then
-            this.selected_jfield <- 0
-            while jflow = 0 && (this.selected_jfield < this.selection.size()) do
-                let mutable actor : GDGameLayer = (box (this.selection.get(this.selected_jfield)) :?> GDGameLayer)
-                if (index >= 0) && (index <> this.selected_jfield) then
+            this.selected <- 0
+            while jflow = 0 && (this.selected < this.selection.size()) do
+                let mutable actor : GDGameLayer = (box (this.selection.get(this.selected)) :?> GDGameLayer)
+                if (index >= 0) && (index <> this.selected) then
                     jflow <- 200022
                 if jflow = 0 then
                     if (picked.Length > 0) && (not (JR.same(actor, this.sourceLayerForTravel(picked)))) then
                         jflow <- 200022
                     if jflow = 0 then
-                        if (this.state.paths.speed(actor) > float (0.0)) || this.state.paths.found(actor) then
+                        if (this.state.paths.speed(actor) > (0.0)) || this.state.paths.found(actor) then
                             jflow <- 200022
                         if jflow = 0 then
                             let mutable minimum : int = JR.d2i(float (JMath.abs(this.n(3))))
                             let mutable maximum : int = JR.d2i(float (JMath.abs(this.n(4))))
                             let mutable distance : int = this.util.RandomInRange((if minimum = 0 then 100 else minimum), (if maximum = 0 then 200 else maximum))
-                            let mutable spread : int = JR.d2i(float ((float (180.0) * (float (1.0) - this.n(6)))))
-                            let mutable direction : float = JMath.toRadians((this.n(5) + float (float (this.util.RandomInRange(-(spread), spread)))))
-                            this.state.paths.destination(actor, (actor.getXP() + int (JMath.round((float (float (distance)) * JMath.cos(direction))))), (actor.getYP() + int (JMath.round((float (float (distance)) * JMath.sin(direction))))))
+                            let mutable spread : int = JR.d2i(float (((180.0) * ((1.0) - this.n(6)))))
+                            let mutable direction : float = JMath.toRadians((this.n(5) + (float (this.util.RandomInRange(-(spread), spread)))))
+                            this.state.paths.destination(actor, (actor.getXP() + int (JMath.round(((float (distance)) * JMath.cos(direction))))), (actor.getYP() + int (JMath.round(((float (distance)) * JMath.sin(direction))))))
                 if jflow = 200022 then jflow <- 0
-                if jflow = 0 then this.selected_jfield <- this.selected_jfield + 1
+                if jflow = 0 then this.selected <- this.selected + 1
             if jflow = 100022 then jflow <- 0
             if jflow = 0 then
                 jret <- true
@@ -1151,7 +1151,7 @@ type GDInstruction =
             if jflow = 200023 then jflow <- 0
         if jflow = 100023 then jflow <- 0
         if jflow = 0 then
-            jret <- this.selection.get(this.selected_jfield)
+            jret <- (box (this.selection.get(this.selected)) :?> GDGameLayer)
             jflow <- 1
         jret
     
@@ -1568,7 +1568,7 @@ type GDInstruction =
                     if not (shop.known(id_)) then
                         jflow <- 200032
                     if jflow = 0 then
-                        let mutable item : Item = shop.item(id_)
+                        let mutable item : GDShopDialog_Item = shop.item(id_)
                         let jsw35 = op
                         let mutable jfall35 = false
                         if jflow = 0 && (jfall35 || jsw35 = "SetItemMaxLevel") then
@@ -1622,7 +1622,7 @@ type GDInstruction =
         let mutable jflow = 0
         let mutable jret : bool = Unchecked.defaultof<bool>
         if JString.equals(this.type_, "SettingsDialog::IsToggleOn") then
-            jret <- this.inverted <> (float (this.state.dialogs.number(this.s(1))) >= 0.5)
+            jret <- this.inverted <> (this.state.dialogs.number(this.s(1)) >= 0.5)
             jflow <- 1
         if jflow = 0 then
             if JString.equals(this.type_, "SettingsDialog::ChoiceValue") then
@@ -1708,8 +1708,8 @@ type GDInstruction =
         let mutable jret : bool = Unchecked.defaultof<bool>
         this.context <- picked
         this.selection.clear()
-        this.selected_jfield <- 0
-        if (not (JString.isEmpty(this.directoryResult))) && (not (JR.equals(GDDirectories.OK, this.variables.get(this.scene, this.directoryResult)))) then
+        this.selected <- 0
+        if (not (JString.isEmpty(this.directoryResult))) && (not (JString.equals(GDDirectories.OK, this.variables.get(this.scene, this.directoryResult)))) then
             jret <- false
             jflow <- 1
         if jflow = 0 then
@@ -1727,7 +1727,7 @@ type GDInstruction =
                     if jflow = 0 then
                         if JString.equals(this.type_, "DungeonGenerator::IsRoomEntrance") then
                             this.collect(this.p(1), this.selection)
-                            jret <- this.inverted <> ((not (this.selection.isEmpty())) && (this.numericVariable(this.sourceLayer(this.selection).gdObject, "__DungeonGenerator.IsRoomEntrance") <> float (0.0)))
+                            jret <- this.inverted <> ((not (this.selection.isEmpty())) && (this.numericVariable(this.sourceLayer(this.selection).gdObject, "__DungeonGenerator.IsRoomEntrance") <> (0.0)))
                             jflow <- 1
                         if jflow = 0 then
                             if JString.startsWith(this.type_, "DialogueTree::") then
@@ -1867,7 +1867,7 @@ type GDInstruction =
                                                                             if jflow = 0 then
                                                                                 let mutable label : GDGameLayer = (box (this.selection.get((this.selection.size() - 1))) :?> GDGameLayer)
                                                                                 label.floatingLabel <- this.s(2)
-                                                                                this.state.tweens.start(label, "Notice", false, (float (float (label.getYP())) - this.noticeDistance), "easeOutQuad", this.state.sceneTime(), JR.d2l(float ((float (1000.0) * this.noticeSeconds))), true)
+                                                                                this.state.tweens.start(label, "Notice", false, ((float (label.getYP())) - this.noticeDistance), "easeOutQuad", this.state.sceneTime(), JR.d2l(float (((1000.0) * this.noticeSeconds))), true)
                                                                                 jret <- true
                                                                                 jflow <- 1
                                                                         if jflow = 0 then
@@ -1972,7 +1972,7 @@ type GDInstruction =
                                                                                                                 jret <- false
                                                                                                                 jflow <- 1
                                                                                                             if jflow = 0 then
-                                                                                                                let mutable created : GDGameLayer = this.namedObjects.get(requested).create(this.state, JR.d2i(float (this.n(3))), JR.d2i(float (this.n(4))), this.s(5))
+                                                                                                                let mutable created : GDGameLayer = ((box (this.namedObjects.get(requested)) :?> GDExtensionObjectList)).create(this.state, JR.d2i(float (this.n(3))), JR.d2i(float (this.n(4))), this.s(5))
                                                                                                                 this.pick(picked, created)
                                                                                                                 jret <- true
                                                                                                                 jflow <- 1
@@ -2000,7 +2000,7 @@ type GDInstruction =
                                                                                                                 jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "RoomBasedCameraMovement::ActiveRoomChanged") then
-                                                                                                        jret <- this.inverted <> this.state.roomCamera.changed_jfield
+                                                                                                        jret <- this.inverted <> this.state.roomCamera.changed
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "RoomBasedCameraMovement::IsCameraMoving") then
@@ -2020,12 +2020,12 @@ type GDInstruction =
                                                                                                                 jret <- false
                                                                                                                 jflow <- 1
                                                                                                             if jflow = 0 then
-                                                                                                                this.state.roomCamera.follow(this.state, this.selection, triggers.get(0).gdObject, this.s(3), this.n(4), this.n(5), this.n(6), this.n(7), this.util.SceneWindowWidth(), this.util.SceneWindowHeight())
+                                                                                                                this.state.roomCamera.follow(this.state, this.selection, ((box (triggers.get(0)) :?> GDGameLayer)).gdObject, this.s(3), this.n(4), this.n(5), this.n(6), this.n(7), this.util.SceneWindowWidth(), this.util.SceneWindowHeight())
                                                                                                                 jret <- true
                                                                                                                 jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "Noise::Create") then
-                                                                                                        ignore (this.state.noiseFrequencies.putIfAbsent(this.s(1), 1.0))
+                                                                                                        ignore (this.state.noiseFrequencies.putIfAbsent(this.s(1), Double.valueOf(1.0)))
                                                                                                         jret <- true
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
@@ -2035,22 +2035,22 @@ type GDInstruction =
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "Noise::SetFrequency") then
-                                                                                                        ignore (this.state.noiseFrequencies.put(this.s(2), this.n(1)))
+                                                                                                        ignore (this.state.noiseFrequencies.put(this.s(2), Double.valueOf(this.n(1))))
                                                                                                         jret <- true
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "Noise::SetOctaves") then
-                                                                                                        ignore (this.state.noiseOctaves.put(this.s(2), JMath.max(1, JR.d2i(float (this.n(1))))))
+                                                                                                        ignore (this.state.noiseOctaves.put(this.s(2), Integer.valueOf(JMath.max(1, JR.d2i(float (this.n(1)))))))
                                                                                                         jret <- true
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "Noise::SetPersistence") then
-                                                                                                        ignore (this.state.noisePersistence.put(this.s(2), this.n(1)))
+                                                                                                        ignore (this.state.noisePersistence.put(this.s(2), Double.valueOf(this.n(1))))
                                                                                                         jret <- true
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "Noise::SetLacunarity") then
-                                                                                                        ignore (this.state.noiseLacunarity.put(this.s(2), this.n(1)))
+                                                                                                        ignore (this.state.noiseLacunarity.put(this.s(2), Double.valueOf(this.n(1))))
                                                                                                         jret <- true
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
@@ -2070,10 +2070,10 @@ type GDInstruction =
                                                                                                                     let mutable x : float = this.n(2)
                                                                                                                     let mutable y : float = this.n(3)
                                                                                                                     let mutable selectedOwner : bool = false
-                                                                                                                    let jarr50 = JR.toArray(this.context)
+                                                                                                                    let jarr50 = this.context
                                                                                                                     let mutable ji50 = 0
                                                                                                                     while jflow = 0 && (ji50 < jarr50.Length) do
-                                                                                                                        let mutable candidate : GDGameLayer = (box (jarr50.[ji50]) :?> GDGameLayer)
+                                                                                                                        let mutable candidate : GDGameLayer = jarr50.[ji50]
                                                                                                                         ji50 <- ji50 + 1
                                                                                                                         if this.selection.contains(candidate) then
                                                                                                                             selectedOwner <- true
@@ -2089,8 +2089,8 @@ type GDInstruction =
                                                                                                                             if selectedOwner && (not (JR.same(owner, this.sourceLayer(this.selection)))) then
                                                                                                                                 jflow <- 200051
                                                                                                                             if jflow = 0 then
-                                                                                                                                this.variables.set(owner.gdObject, horizontal, x)
-                                                                                                                                this.variables.set(owner.gdObject, vertical, y)
+                                                                                                                                this.variables.set(owner.gdObject, horizontal, Double.valueOf(x))
+                                                                                                                                this.variables.set(owner.gdObject, vertical, Double.valueOf(y))
                                                                                                                             if jflow = 200051 then jflow <- 0
                                                                                                                         if jflow = 100051 then jflow <- 0
                                                                                                                         if jflow = 0 then
@@ -2171,7 +2171,7 @@ type GDInstruction =
                                                                                                             while ji54 < jarr54.Length do
                                                                                                                 let mutable masked : GDGameLayer = (box (jarr54.[ji54]) :?> GDGameLayer)
                                                                                                                 ji54 <- ji54 + 1
-                                                                                                                masked.clipToSprite(masks.get(0), this.maskAnchorX, this.maskAnchorY)
+                                                                                                                masked.clipToSprite((box (masks.get(0)) :?> GDGameLayer), this.maskAnchorX, this.maskAnchorY)
                                                                                                             jret <- not (this.selection.isEmpty())
                                                                                                             jflow <- 1
                                                                                                         jfall49 <- true
@@ -2188,7 +2188,7 @@ type GDInstruction =
                                                                                                             while ji55 < jarr55.Length do
                                                                                                                 let mutable masked : GDGameLayer = (box (jarr55.[ji55]) :?> GDGameLayer)
                                                                                                                 ji55 <- ji55 + 1
-                                                                                                                masked.fieldMask <- painters.get(0).field
+                                                                                                                masked.fieldMask <- ((box (painters.get(0)) :?> GDGameLayer)).field
                                                                                                             jret <- not (this.selection.isEmpty())
                                                                                                             jflow <- 1
                                                                                                         jfall49 <- true
@@ -2204,17 +2204,17 @@ type GDInstruction =
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "SetSceneVariableAsBoolean") then
                                                                                                         let mutable beforeFlag : obj = (if this.variables.has(this.scene, name) then this.variables.get(this.scene, name) else null)
-                                                                                                        let mutable sceneFlag : bool = this.flag((if (box (beforeFlag) :? Number) then ((box (beforeFlag) :?> Number)).doubleValue() <> float (0.0) else JR.equals(true, beforeFlag)))
+                                                                                                        let mutable sceneFlag : bool = this.flag((if (box (beforeFlag) :? Number) then ((box (beforeFlag) :?> Number)).doubleValue() <> (0.0) else JR.equals(true, beforeFlag)))
                                                                                                         if (box (beforeFlag) :? Number) then
-                                                                                                            this.variables.set(this.scene, name, (if sceneFlag then 1 else 0))
+                                                                                                            this.variables.set(this.scene, name, Integer.valueOf((if sceneFlag then 1 else 0)))
                                                                                                         else
-                                                                                                            this.variables.set(this.scene, name, sceneFlag)
+                                                                                                            this.variables.set(this.scene, name, Boolean.valueOf(sceneFlag))
                                                                                                         jret <- true
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "SceneVariableAsBoolean") then
                                                                                                         let mutable flagValue : obj = this.variables.get(this.scene, name)
-                                                                                                        let mutable actualFlag : bool = (if (box (flagValue) :? Number) then ((box (flagValue) :?> Number)).doubleValue() <> float (0.0) else JR.equals(true, flagValue))
+                                                                                                        let mutable actualFlag : bool = (if (box (flagValue) :? Number) then ((box (flagValue) :?> Number)).doubleValue() <> (0.0) else JR.equals(true, flagValue))
                                                                                                         jret <- this.inverted <> (actualFlag = Boolean.parseBoolean(this.p(1)))
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
@@ -2229,12 +2229,12 @@ type GDInstruction =
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "PushNumber" || jsw49 = "SceneVariablePushNumber") then
-                                                                                                        this.variables.resize((if JString.equals(this.type_, "PushNumber") then box (this.owner(name)) else box (this.scene)), name, 0, this.n(1), true)
+                                                                                                        this.variables.resize((if JString.equals(this.type_, "PushNumber") then (box (this.owner(name))) else (box (this.scene))), name, 0, this.n(1), true)
                                                                                                         jret <- true
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "GlobalVariablePushString" || jsw49 = "PushString") then
-                                                                                                        this.variables.pushString((if JString.equals(this.type_, "GlobalVariablePushString") then box (this.game) else box (this.owner(name))), name, this.s(1))
+                                                                                                        this.variables.pushString((if JString.equals(this.type_, "GlobalVariablePushString") then (box (this.game)) else (box (this.owner(name)))), name, this.s(1))
                                                                                                         jret <- true
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
@@ -2265,14 +2265,14 @@ type GDInstruction =
                                                                                                         if (box (children) :? string[][]) then
                                                                                                             this.variables.set(owner, name, (JR.newArray2<string>(0, 0)))
                                                                                                         elif (not (JR.same(children, null))) && JClass.isArray(JR.getClass(children)) then
-                                                                                                            this.variables.set(owner, name, Array.newInstance(JClass.getComponentType(JR.getClass(children)), 0))
+                                                                                                            this.variables.set(owner, name, JArray.newInstance(JClass.getComponentType(JR.getClass(children)), 0))
                                                                                                         elif (box (children) :? HashMap) then
                                                                                                             ((box (children) :?> HashMap)).clear()
                                                                                                         jret <- true
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "SceneVariableRemoveAt" || jsw49 = "GlobalVariableRemoveAt") then
-                                                                                                        this.variables.removeAt((if JString.equals(this.type_, "GlobalVariableRemoveAt") then this.game else this.scene), name, JR.d2i(float (this.n(1))))
+                                                                                                        this.variables.removeAt((if JString.equals(this.type_, "GlobalVariableRemoveAt") then (box (this.game)) else (box (this.scene))), name, JR.d2i(float (this.n(1))))
                                                                                                         jret <- true
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
@@ -2339,12 +2339,12 @@ type GDInstruction =
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "GlobalVariableAsBoolean") then
                                                                                                         let mutable globalFlag : obj = this.variables.get(this.game, name)
-                                                                                                        let mutable activeFlag : bool = (if (box (globalFlag) :? Number) then ((box (globalFlag) :?> Number)).doubleValue() <> float (0.0) else JR.equals(true, globalFlag))
+                                                                                                        let mutable activeFlag : bool = (if (box (globalFlag) :? Number) then ((box (globalFlag) :?> Number)).doubleValue() <> (0.0) else JR.equals(true, globalFlag))
                                                                                                         jret <- this.inverted <> (activeFlag = Boolean.parseBoolean(this.p(1)))
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "SetGlobalVariableAsBoolean") then
-                                                                                                        this.variables.set(this.game, name, Boolean.parseBoolean(this.p(1)))
+                                                                                                        this.variables.set(this.game, name, Boolean.valueOf(Boolean.parseBoolean(this.p(1))))
                                                                                                         jret <- true
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
@@ -2412,12 +2412,12 @@ type GDInstruction =
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "SoundChannelPlayingOffset" || jsw49 = "MusicChannelPlayingOffset") then
-                                                                                                        let mutable playback : Channel = (box (((if JString.equals("SoundChannelPlayingOffset", this.type_) then this.game.soundChannels else this.game.musicChannels)).get(JR.d2i(float (this.n(1))))) :?> Channel)
-                                                                                                        jret <- this.inverted <> this.matches((if (JR.same(playback, null)) then float (0) else float (float (playback.player.getMediaTime())) / 1000000.0), 2)
+                                                                                                        let mutable playback : GDGlobals_Channel = (box (((if JString.equals("SoundChannelPlayingOffset", this.type_) then this.game.soundChannels else this.game.musicChannels)).get(Integer.valueOf(JR.d2i(float (this.n(1)))))) :?> GDGlobals_Channel)
+                                                                                                        jret <- this.inverted <> this.matches((if (JR.same(playback, null)) then 0.0 else (float (playback.player.getMediaTime())) / 1000000.0), 2)
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "SoundChannelPitch") then
-                                                                                                        jret <- this.inverted <> this.matches(GDGlobals.pitch(this.game.soundChannels.get(JR.d2i(float (this.n(1))))), 2)
+                                                                                                        jret <- this.inverted <> this.matches(GDGlobals.pitch((box (this.game.soundChannels.get(Integer.valueOf(JR.d2i(float (this.n(1)))))) :?> GDGlobals_Channel)), 2)
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "StopSoundChannel") then
@@ -2445,13 +2445,13 @@ type GDInstruction =
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "SoundChannelVolume") then
                                                                                                         if true then
-                                                                                                            let mutable channel : Channel = (box (this.game.soundChannels.get(JR.d2i(float (this.n(1))))) :?> Channel)
-                                                                                                            jret <- this.inverted <> this.matches((if (JR.same(channel, null)) then float (0) else float (float (channel.volume_jfield)) + channel.volumeFraction), 2)
+                                                                                                            let mutable channel : GDGlobals_Channel = (box (this.game.soundChannels.get(Integer.valueOf(JR.d2i(float (this.n(1)))))) :?> GDGlobals_Channel)
+                                                                                                            jret <- this.inverted <> this.matches((if (JR.same(channel, null)) then 0.0 else (float (channel.volume)) + channel.volumeFraction), 2)
                                                                                                             jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "MusicChannelVolume" || jsw49 = "MusicCanalVolume") then
-                                                                                                        let mutable music : Channel = (box (this.game.musicChannels.get(JR.d2i(float (this.n(1))))) :?> Channel)
-                                                                                                        jret <- this.inverted <> this.matches((if (JR.same(music, null)) then float (0) else float (float (music.volume_jfield)) + music.volumeFraction), 2)
+                                                                                                        let mutable music : GDGlobals_Channel = (box (this.game.musicChannels.get(Integer.valueOf(JR.d2i(float (this.n(1)))))) :?> GDGlobals_Channel)
+                                                                                                        jret <- this.inverted <> this.matches((if (JR.same(music, null)) then 0.0 else (float (music.volume)) + music.volumeFraction), 2)
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "FileSystem::MakeDirectory" || jsw49 = "FileSystem.MakeDirectory") then
@@ -2522,12 +2522,12 @@ type GDInstruction =
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "CameraAngle") then
-                                                                                                        jret <- this.inverted <> this.matches(this.state.cameraAngles.getOrDefault(this.s(3), 0.0), 1)
+                                                                                                        jret <- this.inverted <> this.matches(((box (this.state.cameraAngles.getOrDefault(this.s(3), Double.valueOf(0.0))) :?> Double)).doubleValue(), 1)
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "SetCameraAngle" || jsw49 = "RotateCamera") then
                                                                                                         let mutable angleLayer : string = this.s(3)
-                                                                                                        let mutable previousAngle : float = this.state.cameraAngles.getOrDefault(angleLayer, 0.0)
+                                                                                                        let mutable previousAngle : float = ((box (this.state.cameraAngles.getOrDefault(angleLayer, Double.valueOf(0.0))) :?> Double)).doubleValue()
                                                                                                         let mutable angleValue : float = this.n(2)
                                                                                                         let jsw61 = this.p(1)
                                                                                                         let mutable jfall61 = false
@@ -2544,7 +2544,7 @@ type GDInstruction =
                                                                                                             jflow <- 100061
                                                                                                             jfall61 <- true
                                                                                                         if jflow = 0 && (jfall61 || jsw61 = "/") then
-                                                                                                            if angleValue = float (0.0) then
+                                                                                                            if angleValue = (0.0) then
                                                                                                                 jret <- false
                                                                                                                 jflow <- 1
                                                                                                             if jflow = 0 then
@@ -2559,7 +2559,7 @@ type GDInstruction =
                                                                                                             jfall61 <- true
                                                                                                         if jflow = 100061 then jflow <- 0
                                                                                                         if jflow = 0 then
-                                                                                                            ignore (this.state.cameraAngles.put(angleLayer, angleValue))
+                                                                                                            ignore (this.state.cameraAngles.put(angleLayer, Double.valueOf(angleValue)))
                                                                                                             jret <- true
                                                                                                             jflow <- 1
                                                                                                         jfall49 <- true
@@ -2581,12 +2581,12 @@ type GDInstruction =
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "Tween::TweenSceneVariableNumber3") then
-                                                                                                        this.state.tweens.startSceneVariable(this.scene, this.variables, this.s(1), this.structurePath(this.p(2)), this.n(3), this.s(4), this.state.sceneTime(), JMath.round((float (1000.0) * this.n(5))))
+                                                                                                        this.state.tweens.startSceneVariable(this.scene, this.variables, this.s(1), this.structurePath(this.p(2)), this.n(3), this.s(4), this.state.sceneTime(), JMath.round(((1000.0) * this.n(5))))
                                                                                                         jret <- true
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "Tween::TweenCameraPosition") then
-                                                                                                        this.state.tweens.startCamera(this.state, this.s(1), this.s(4), (this.n(2) - (float (float (this.util.SceneWindowWidth())) / 2.0)), (this.n(3) - (float (float (this.util.SceneWindowHeight())) / 2.0)), this.s(6), JMath.round(this.n(5)))
+                                                                                                        this.state.tweens.startCamera(this.state, this.s(1), this.s(4), (this.n(2) - ((float (this.util.SceneWindowWidth())) / 2.0)), (this.n(3) - ((float (this.util.SceneWindowHeight())) / 2.0)), this.s(6), JMath.round(this.n(5)))
                                                                                                         jret <- true
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
@@ -2621,11 +2621,11 @@ type GDInstruction =
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "MouseX" || jsw49 = "CursorX") then
-                                                                                                        jret <- this.inverted <> this.matches((this.util.MouseX() + this.state.cameraX.getOrDefault(this.s(3), 0)), 1)
+                                                                                                        jret <- this.inverted <> this.matches(float (this.util.MouseX() + ((box (this.state.cameraX.getOrDefault(this.s(3), Integer.valueOf(0))) :?> Integer)).intValue()), 1)
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "MouseY" || jsw49 = "SourisY") then
-                                                                                                        jret <- this.inverted <> this.matches((this.util.MouseY() + this.state.cameraY.getOrDefault(this.s(3), 0)), 1)
+                                                                                                        jret <- this.inverted <> this.matches(float (this.util.MouseY() + ((box (this.state.cameraY.getOrDefault(this.s(3), Integer.valueOf(0))) :?> Integer)).intValue()), 1)
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "SoundPaused") then
@@ -2644,7 +2644,7 @@ type GDInstruction =
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "VarScene") then
                                                                                                         if JString.contains(name, "[") then
                                                                                                             let mutable reference : string = this.structurePath(name)
-                                                                                                            let mutable left : float = (if this.variables.has(this.scene, reference) then ((box (this.variables.get(this.scene, reference)) :?> Number)).doubleValue() else float (0))
+                                                                                                            let mutable left : float = (if this.variables.has(this.scene, reference) then ((box (this.variables.get(this.scene, reference)) :?> Number)).doubleValue() else 0.0)
                                                                                                             jret <- this.inverted <> this.matches(left, 1)
                                                                                                             jflow <- 1
                                                                                                         jfall49 <- true
@@ -2672,7 +2672,7 @@ type GDInstruction =
                                                                                                         if jflow = 0 then
                                                                                                             let mutable parsed : JSONObject = (new JSONObject(serialized))
                                                                                                             let mutable destinationPath : string = this.p(1)
-                                                                                                            let mutable destinationOwner : obj = (if JString.equals(this.type_, "JSONToVariableStructure2") then this.scene else this.game)
+                                                                                                            let mutable destinationOwner : obj = (if JString.equals(this.type_, "JSONToVariableStructure2") then (box (this.scene)) else (box (this.game)))
                                                                                                             if this.variables.has(destinationOwner, destinationPath) then
                                                                                                                 this.readStructure(this.variables.get(destinationOwner, destinationPath), parsed)
                                                                                                             else
@@ -2694,7 +2694,7 @@ type GDInstruction =
                                                                                                             jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "ModVarGlobal") then
-                                                                                                        this.variables.set(this.game, name, this.adjusted(this.numericVariable(this.game, name), 1))
+                                                                                                        this.variables.set(this.game, name, Double.valueOf(this.adjusted(this.numericVariable(this.game, name), 1)))
                                                                                                         jret <- true
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
@@ -2709,8 +2709,8 @@ type GDInstruction =
                                                                                                         let mutable numericPath : string = this.structurePath(name)
                                                                                                         let mutable next : float = this.n(2)
                                                                                                         let mutable accumulate : bool = JString.contains(this.p(2), "TimeDelta(") && (JString.equals("+", this.p(1)) || JString.equals("-", this.p(1)))
-                                                                                                        let mutable stored : float = (if JString.equals("=", this.p(1)) || (not (this.variables.has(this.scene, numericPath))) then float (0) else ((box (this.variables.get(this.scene, numericPath)) :?> Number)).doubleValue())
-                                                                                                        let mutable prior : float = (if accumulate then stored + float (this.state.sceneFractions.getOrDefault(numericPath, 0.0)) else stored)
+                                                                                                        let mutable stored : float = (if JString.equals("=", this.p(1)) || (not (this.variables.has(this.scene, numericPath))) then 0.0 else ((box (this.variables.get(this.scene, numericPath)) :?> Number)).doubleValue())
+                                                                                                        let mutable prior : float = (if accumulate then stored + ((box (this.state.sceneFractions.getOrDefault(numericPath, Double.valueOf(0.0))) :?> Double)).doubleValue() else stored)
                                                                                                         let mutable result : float = 0.0
                                                                                                         let jsw62 = this.p(1)
                                                                                                         let mutable jfall62 = false
@@ -2735,14 +2735,14 @@ type GDInstruction =
                                                                                                             jfall62 <- true
                                                                                                         if jflow = 100062 then jflow <- 0
                                                                                                         if jflow = 0 then
-                                                                                                            this.variables.set(this.scene, numericPath, result)
-                                                                                                            if JString.contains(this.p(2), ".DraggableSliderControl::") || ((JString.equals("=", this.p(1)) && (JString.contains(this.p(2), "/") || JString.contains(this.p(2), "ExtendedMath::"))) && (result <> float (JMath.rint(result)))) then
-                                                                                                                ignore (this.state.sliderNumbers.put(numericPath, result))
+                                                                                                            this.variables.set(this.scene, numericPath, Double.valueOf(result))
+                                                                                                            if JString.contains(this.p(2), ".DraggableSliderControl::") || ((JString.equals("=", this.p(1)) && (JString.contains(this.p(2), "/") || JString.contains(this.p(2), "ExtendedMath::"))) && (result <> JMath.rint(result))) then
+                                                                                                                ignore (this.state.sliderNumbers.put(numericPath, Double.valueOf(result)))
                                                                                                             else
                                                                                                                 ignore (this.state.sliderNumbers.remove(numericPath))
                                                                                                             if accumulate then
                                                                                                                 let mutable written : float = ((box (this.variables.get(this.scene, numericPath)) :?> Number)).doubleValue()
-                                                                                                                ignore (this.state.sceneFractions.put(numericPath, (result - written)))
+                                                                                                                ignore (this.state.sceneFractions.put(numericPath, Double.valueOf((result - written))))
                                                                                                             else
                                                                                                                 ignore (this.state.sceneFractions.remove(numericPath))
                                                                                                             jret <- true
@@ -2752,46 +2752,46 @@ type GDInstruction =
                                                                                                         if JString.contains(name, "].") && (JString.indexOf(name, int ('[')) > 0) then
                                                                                                             let mutable field : string = this.structurePath(name)
                                                                                                             let mutable root : obj = this.owner(field)
-                                                                                                            let mutable priorChildValue : float = (if JString.equals("=", this.p(1)) then float (0) else this.numericVariable(root, field))
-                                                                                                            this.variables.set(root, field, this.adjusted(priorChildValue, 1))
+                                                                                                            let mutable priorChildValue : float = (if JString.equals("=", this.p(1)) then 0.0 else this.numericVariable(root, field))
+                                                                                                            this.variables.set(root, field, Double.valueOf(this.adjusted(priorChildValue, 1)))
                                                                                                             jret <- true
                                                                                                             jflow <- 1
                                                                                                         if jflow = 0 then
                                                                                                             if ((JString.contains(name, ".") && (not (JString.startsWith(name, "this.")))) && this.variables.has(this.owner(name), JString.substring(name, 0, JString.indexOf(name, int ('.'))))) || (((JString.indexOf(name, int ('[')) > 0) && JString.endsWith(name, "]")) && this.variables.has(this.owner(name), JString.substring(name, 0, JString.indexOf(name, int ('['))))) then
                                                                                                                 let mutable path : string = this.structurePath(name)
                                                                                                                 let mutable variableOwner : obj = this.owner(path)
-                                                                                                                let mutable oldValue : float = (if JString.equals("=", this.p(1)) then float (0) else this.numericVariable(variableOwner, path))
-                                                                                                                this.variables.set(variableOwner, path, this.adjusted(oldValue, 1))
+                                                                                                                let mutable oldValue : float = (if JString.equals("=", this.p(1)) then 0.0 else this.numericVariable(variableOwner, path))
+                                                                                                                this.variables.set(variableOwner, path, Double.valueOf(this.adjusted(oldValue, 1)))
                                                                                                                 jret <- true
                                                                                                                 jflow <- 1
                                                                                                             if jflow = 0 then
                                                                                                                 if JString.equals("=", this.p(1)) && this.variables.has(this.owner(name), name) then
-                                                                                                                    this.variables.set(this.owner(name), name, this.n(2))
+                                                                                                                    this.variables.set(this.owner(name), name, Double.valueOf(this.n(2)))
                                                                                                                     jret <- true
                                                                                                                     jflow <- 1
                                                                                                                 if jflow = 0 then
-                                                                                                                    let mutable previous : float = this.state.eventNumbers.getOrDefault(name, 0.0)
+                                                                                                                    let mutable previous : float = ((box (this.state.eventNumbers.getOrDefault(name, Double.valueOf(0.0))) :?> Double)).doubleValue()
                                                                                                                     let mutable operand : float = this.n(2)
                                                                                                                     let jsw63 = this.p(1)
                                                                                                                     let mutable jfall63 = false
                                                                                                                     if jflow = 0 && (jfall63 || jsw63 = "+") then
-                                                                                                                        ignore (this.state.eventNumbers.put(name, (previous + operand)))
+                                                                                                                        ignore (this.state.eventNumbers.put(name, Double.valueOf((previous + operand))))
                                                                                                                         jflow <- 100063
                                                                                                                         jfall63 <- true
                                                                                                                     if jflow = 0 && (jfall63 || jsw63 = "-") then
-                                                                                                                        ignore (this.state.eventNumbers.put(name, (previous - operand)))
+                                                                                                                        ignore (this.state.eventNumbers.put(name, Double.valueOf((previous - operand))))
                                                                                                                         jflow <- 100063
                                                                                                                         jfall63 <- true
                                                                                                                     if jflow = 0 && (jfall63 || jsw63 = "*") then
-                                                                                                                        ignore (this.state.eventNumbers.put(name, (previous * operand)))
+                                                                                                                        ignore (this.state.eventNumbers.put(name, Double.valueOf((previous * operand))))
                                                                                                                         jflow <- 100063
                                                                                                                         jfall63 <- true
                                                                                                                     if jflow = 0 && (jfall63 || jsw63 = "/") then
-                                                                                                                        ignore (this.state.eventNumbers.put(name, (previous / operand)))
+                                                                                                                        ignore (this.state.eventNumbers.put(name, Double.valueOf((previous / operand))))
                                                                                                                         jflow <- 100063
                                                                                                                         jfall63 <- true
                                                                                                                     if jflow = 0 && (jfall63 || not (false || jsw63 = "+" || jsw63 = "-" || jsw63 = "*" || jsw63 = "/")) then
-                                                                                                                        ignore (this.state.eventNumbers.put(name, operand))
+                                                                                                                        ignore (this.state.eventNumbers.put(name, Double.valueOf(operand)))
                                                                                                                         jfall63 <- true
                                                                                                                     if jflow = 100063 then jflow <- 0
                                                                                                                     if jflow = 0 then
@@ -2917,7 +2917,7 @@ type GDInstruction =
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "MousePointerLock::IsMoving") then
                                                                                                         this.state.relativePointer.hover(this.util.MouseX(), this.util.MouseY())
-                                                                                                        jret <- this.inverted <> ((this.state.relativePointer.dx <> float (0.0)) || (this.state.relativePointer.dy <> float (0.0)))
+                                                                                                        jret <- this.inverted <> ((this.state.relativePointer.dx <> (0.0)) || (this.state.relativePointer.dy <> (0.0)))
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "MousePointerLock::MovementX" || jsw49 = "MousePointerLock::MovementY") then
@@ -2960,7 +2960,7 @@ type GDInstruction =
                                                                                                         if true then
                                                                                                             let mutable controllerPlayer : float = this.n(1)
                                                                                                             let mutable controllerType : string = this.s(2)
-                                                                                                            if (((controllerPlayer < float (1.0)) || (controllerPlayer > float (5.0))) || (controllerPlayer <> float (float (JR.d2i(float (controllerPlayer)))))) || JString.isEmpty(controllerType) then
+                                                                                                            if (((controllerPlayer < (1.0)) || (controllerPlayer > (5.0))) || (controllerPlayer <> (float (JR.d2i(float (controllerPlayer)))))) || JString.isEmpty(controllerType) then
                                                                                                                 jret <- this.inverted
                                                                                                                 jflow <- 1
                                                                                                             if jflow = 0 then
@@ -3060,7 +3060,7 @@ type GDInstruction =
                                                                                                             while jflow = 0 && (ji67 < jarr67.Length) do
                                                                                                                 let mutable candidate : GDGameLayer = (box (jarr67.[ji67]) :?> GDGameLayer)
                                                                                                                 ji67 <- ji67 + 1
-                                                                                                                if (not (candidate.isDestroyed())) && this.state.platforms.contains(candidate, int (JMath.round((pointX + float (this.originX * float (JMath.abs(candidate.gdObject.scaleX)))))), int (JMath.round((pointY + float (this.originY * float (JMath.abs(candidate.gdObject.scaleY))))))) then
+                                                                                                                if (not (candidate.isDestroyed())) && this.state.platforms.contains(candidate, int (JMath.round((pointX + (this.originX * (float (JMath.abs(candidate.gdObject.scaleX))))))), int (JMath.round((pointY + (this.originY * (float (JMath.abs(candidate.gdObject.scaleY)))))))) then
                                                                                                                     jret <- this.inverted <> requireHit
                                                                                                                     jflow <- 1
                                                                                                                 if jflow = 200067 then jflow <- 0
@@ -3114,7 +3114,7 @@ type GDInstruction =
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "SwipeGesture::EnableSwipeDetection") then
                                                                                                         this.state.swipe.enabled <- Boolean.parseBoolean(this.p(1))
                                                                                                         if not (this.state.swipe.enabled) then
-                                                                                                            this.state.swipe.active_jfield <- false
+                                                                                                            this.state.swipe.active <- false
                                                                                                         jret <- true
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
@@ -3125,7 +3125,7 @@ type GDInstruction =
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "SwipeGesture::DrawSwipe") then
                                                                                                         this.collect(this.p(1), this.selection)
-                                                                                                        if this.state.swipe.active_jfield then
+                                                                                                        if this.state.swipe.active then
                                                                                                             let jarr70 = JR.toArray(this.selection)
                                                                                                             let mutable ji70 = 0
                                                                                                             while ji70 < jarr70.Length do
@@ -3138,7 +3138,7 @@ type GDInstruction =
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "SwipeGesture::IsSwipeInProgress") then
-                                                                                                        jret <- this.inverted <> this.state.swipe.active_jfield
+                                                                                                        jret <- this.inverted <> this.state.swipe.active
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "SwipeGesture::HasSwipeJustEnded") then
@@ -3175,7 +3175,7 @@ type GDInstruction =
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "Physics2::PrismaticJointLimitsEnabled" || jsw49 = "Physics2::PrismaticJointMotorEnabled" || jsw49 = "Physics2::RevoluteJointLimitsEnabled" || jsw49 = "Physics2::RevoluteJointMotorEnabled" || jsw49 = "Physics2::WheelJointMotorEnabled") then
-                                                                                                        jret <- this.inverted <> (this.state.physics().jointValue(JString.substring(this.type_, JString.length("Physics2::")), JR.d2i(float (this.n(2)))) <> float (0.0))
+                                                                                                        jret <- this.inverted <> (this.state.physics().jointValue(JString.substring(this.type_, JString.length("Physics2::")), JR.d2i(float (this.n(2)))) <> (0.0))
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "Physics2::DistanceJointDampingRatio" || jsw49 = "Physics2::DistanceJointFrequency" || jsw49 = "Physics2::DistanceJointLength" || jsw49 = "Physics2::EnablePrismaticJointLimits" || jsw49 = "Physics2::EnablePrismaticJointMotor" || jsw49 = "Physics2::EnableRevoluteJointMotor" || jsw49 = "Physics2::EnableWheelJointMotor" || jsw49 = "Physics2::FrictionJointMaxForce" || jsw49 = "Physics2::FrictionJointMaxTorque" || jsw49 = "Physics2::GearJointRatio" || jsw49 = "Physics2::MotorJointAngularOffset" || jsw49 = "Physics2::MotorJointCorrectionFactor" || jsw49 = "Physics2::MotorJointMaxForce" || jsw49 = "Physics2::MotorJointMaxTorque" || jsw49 = "Physics2::MotorJointOffset" || jsw49 = "Physics2::MouseJointDampingRatio" || jsw49 = "Physics2::MouseJointFrequency" || jsw49 = "Physics2::MouseJointMaxForce" || jsw49 = "Physics2::PrismaticJointLimits" || jsw49 = "Physics2::PrismaticJointMaxMotorForce" || jsw49 = "Physics2::PrismaticJointMotorSpeed" || jsw49 = "Physics2::RevoluteJointLimits" || jsw49 = "Physics2::RevoluteJointMaxMotorTorque" || jsw49 = "Physics2::RopeJointMaxLength" || jsw49 = "Physics2::WeldJointDampingRatio" || jsw49 = "Physics2::WeldJointFrequency" || jsw49 = "Physics2::WheelJointDampingRatio" || jsw49 = "Physics2::WheelJointFrequency" || jsw49 = "Physics2::RevoluteJointMotorSpeed" || jsw49 = "Physics2::EnableRevoluteJointLimits" || jsw49 = "Physics2::WheelJointMaxMotorTorque" || jsw49 = "Physics2::WheelJointMotorSpeed") then
@@ -3219,11 +3219,11 @@ type GDInstruction =
                                                                                                         if JString.contains(name, ".") then
                                                                                                             let mutable booleanOwner : obj = this.owner(name)
                                                                                                             let mutable current : bool = this.variables.has(booleanOwner, name) && JR.equals(true, this.variables.get(booleanOwner, name))
-                                                                                                            this.variables.set(booleanOwner, name, this.flag(current))
+                                                                                                            this.variables.set(booleanOwner, name, Boolean.valueOf(this.flag(current)))
                                                                                                             jret <- true
                                                                                                             jflow <- 1
                                                                                                         if jflow = 0 then
-                                                                                                            ignore (this.state.eventNumbers.put(name, (if this.flag((this.state.eventNumbers.getOrDefault(name, 0.0) <> 0)) then 1.0 else 0.0)))
+                                                                                                            ignore (this.state.eventNumbers.put(name, Double.valueOf((if this.flag((((box (this.state.eventNumbers.getOrDefault(name, Double.valueOf(0.0))) :?> Double)).doubleValue() <> (0.0))) then 1.0 else 0.0))))
                                                                                                             jret <- true
                                                                                                             jflow <- 1
                                                                                                         jfall49 <- true
@@ -3234,13 +3234,13 @@ type GDInstruction =
                                                                                                             jret <- this.inverted <> (current = Boolean.parseBoolean(this.p(1)))
                                                                                                             jflow <- 1
                                                                                                         if jflow = 0 then
-                                                                                                            jret <- this.inverted <> ((this.state.eventNumbers.getOrDefault(name, 0.0) <> 0) = Boolean.parseBoolean(this.p(1)))
+                                                                                                            jret <- this.inverted <> ((((box (this.state.eventNumbers.getOrDefault(name, Double.valueOf(0.0))) :?> Double)).doubleValue() <> (0.0)) = Boolean.parseBoolean(this.p(1)))
                                                                                                             jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "VarGlobalTxt") then
                                                                                                         if true then
                                                                                                             let mutable variable : string = this.structurePath(name)
-                                                                                                            let mutable value : string = (if this.variables.has(this.game, variable) then JString.valueOf(this.variables.get(this.game, variable)) else this.game.implicitStructureStrings.getOrDefault(variable, ""))
+                                                                                                            let mutable value : string = (if this.variables.has(this.game, variable) then JString.valueOf(this.variables.get(this.game, variable)) else ((box (this.game.implicitStructureStrings.getOrDefault(variable, "")) :?> string)))
                                                                                                             jret <- this.inverted <> GDInstructionOperands.compare(float (JString.compareTo(value, this.s(2))), this.p(1), 0.0)
                                                                                                             jflow <- 1
                                                                                                         jfall49 <- true
@@ -3252,7 +3252,7 @@ type GDInstruction =
                                                                                                             while jflow = 0 && (ji71 < jarr71.Length) do
                                                                                                                 let mutable candidate : GDGameLayer = (box (jarr71.[ji71]) :?> GDGameLayer)
                                                                                                                 ji71 <- ji71 + 1
-                                                                                                                if (this.state.pressing(candidate) || this.state.clicked(candidate)) && GDInstructionOperands.compare(candidate.gdObject.name.compareTo(this.s(2)), this.p(1), 0.0) then
+                                                                                                                if (this.state.pressing(candidate) || this.state.clicked(candidate)) && GDInstructionOperands.compare(float (JString.compareTo(candidate.gdObject.name, this.s(2))), this.p(1), 0.0) then
                                                                                                                     jret <- not (this.inverted)
                                                                                                                     jflow <- 1
                                                                                                                 if jflow = 200071 then jflow <- 0
@@ -3297,11 +3297,11 @@ type GDInstruction =
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "Inventories::HasItem") then
                                                                                                         let mutable item : string = this.s(2)
                                                                                                         let mutable itemCount : string = JR.nn(JR.nn(JR.nn(JR.nn("Inventories.") + JR.nn(this.s(1))) + JR.nn(".")) + JR.nn(item)) + JR.nn(".Count")
-                                                                                                        jret <- this.inverted <> (((not (JString.isEmpty(item))) && this.variables.has(this.scene, itemCount)) && (((box (this.variables.get(this.scene, itemCount)) :?> Number)).doubleValue() > float (0.0)))
+                                                                                                        jret <- this.inverted <> (((not (JString.isEmpty(item))) && this.variables.has(this.scene, itemCount)) && (((box (this.variables.get(this.scene, itemCount)) :?> Number)).doubleValue() > (0.0)))
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "Inventories::AddItem" || jsw49 = "Inventories::RemoveItem") then
-                                                                                                        jret <- this.behaviorExpressions.get(this.type_).processExtensionParams(([| ""; this.s(1); this.s(2) |] : obj[]), (Array.zeroCreate<int> (3)), (Array.zeroCreate<int64> (3)), (Array.zeroCreate<float32> (3)))
+                                                                                                        jret <- ((box (this.behaviorExpressions.get(this.type_)) :?> GDNode)).processExtensionParams(([| ""; this.s(1); this.s(2) |] : obj[]), (Array.zeroCreate<int> (3)), (Array.zeroCreate<int64> (3)), (Array.zeroCreate<float32> (3)))
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "Sticker::IsStuck" || jsw49 = "Sticker::Sticker::IsStuck") then
@@ -3524,8 +3524,8 @@ type GDInstruction =
                                                                                                         if (this.instanceFilters.Length > 0) && (picked.Length = 1) then
                                                                                                             GDInstruction.restrictLinkSource(this.selection, picked.[0])
                                                                                                             GDInstruction.restrictLinkSource(partners, picked.[0])
-                                                                                                        if (this.nearestNode >= 0) && this.state.nearestByNode.containsKey(this.nearestNode) then
-                                                                                                            let mutable nearest : GDGameLayer = (box (this.state.nearestByNode.get(this.nearestNode)) :?> GDGameLayer)
+                                                                                                        if (this.nearestNode >= 0) && this.state.nearestByNode.containsKey(Integer.valueOf(this.nearestNode)) then
+                                                                                                            let mutable nearest : GDGameLayer = (box (this.state.nearestByNode.get(Integer.valueOf(this.nearestNode))) :?> GDGameLayer)
                                                                                                             if this.selection.contains(nearest) then
                                                                                                                 this.selection.clear()
                                                                                                                 ignore (this.selection.add(nearest))
@@ -3592,7 +3592,7 @@ type GDInstruction =
                                                                                                                     jret <- false
                                                                                                                     jflow <- 1
                                                                                                                 if jflow = 0 then
-                                                                                                                    let mutable target : GDGameLayer = (if this.createdOrbitTarget then sprites.get((sprites.size() - 1)) else this.sourceLayer(sprites))
+                                                                                                                    let mutable target : GDGameLayer = (if this.createdOrbitTarget then ((box (sprites.get((sprites.size() - 1))) :?> GDGameLayer)) else this.sourceLayer(sprites))
                                                                                                                     jret <- this.state.renderStroke(this.sourceLayer(this.selection), target)
                                                                                                                     jflow <- 1
                                                                                                         jfall49 <- true
@@ -3635,8 +3635,8 @@ type GDInstruction =
                                                                                                                 let mutable camera : string = this.s(6)
                                                                                                                 let mutable width : int = this.util.SceneWindowWidth()
                                                                                                                 let mutable height : int = this.util.SceneWindowHeight()
-                                                                                                                let mutable left : int = JMath.max(JR.d2i(float (this.n(2))), JMath.min((JR.d2i(float (this.n(4))) - width), (focus.X() + ((focus.width_jfield - width) / 2))))
-                                                                                                                let mutable top : int = JMath.max(JR.d2i(float (this.n(3))), JMath.min((JR.d2i(float (this.n(5))) - height), (focus.Y() + ((focus.height_jfield - height) / 2))))
+                                                                                                                let mutable left : int = JMath.max(JR.d2i(float (this.n(2))), JMath.min((JR.d2i(float (this.n(4))) - width), (focus.X() + ((focus.width - width) / 2))))
+                                                                                                                let mutable top : int = JMath.max(JR.d2i(float (this.n(3))), JMath.min((JR.d2i(float (this.n(5))) - height), (focus.Y() + ((focus.height - height) / 2))))
                                                                                                                 this.state.centerWorldView(camera, left, top)
                                                                                                                 jret <- true
                                                                                                                 jflow <- 1
@@ -3644,19 +3644,19 @@ type GDInstruction =
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "CentreCamera" || jsw49 = "CenterCameraOnObject") then
                                                                                                         this.collect(this.p(1), this.selection)
                                                                                                         if not (this.selection.isEmpty()) then
-                                                                                                            let mutable focus : GDObject = this.selection.get(0).gdObject
+                                                                                                            let mutable focus : GDObject = ((box (this.selection.get(0)) :?> GDGameLayer)).gdObject
                                                                                                             let mutable camera : string = this.s(3)
-                                                                                                            let mutable left : int = (focus.X() + (focus.width_jfield / 2)) - (this.util.SceneWindowWidth() / 2)
-                                                                                                            let mutable top : int = (focus.Y() + (focus.height_jfield / 2)) - (this.util.SceneWindowHeight() / 2)
+                                                                                                            let mutable left : int = (focus.X() + (focus.width / 2)) - (this.util.SceneWindowWidth() / 2)
+                                                                                                            let mutable top : int = (focus.Y() + (focus.height / 2)) - (this.util.SceneWindowHeight() / 2)
                                                                                                             if this.roomView then
                                                                                                                 this.state.centerWorldView(camera, left, top)
                                                                                                                 jret <- true
                                                                                                                 jflow <- 1
                                                                                                             if jflow = 0 then
-                                                                                                                let mutable physicsTarget : bool = this.state.hasPhysics() && this.state.physics().hasAnchor(this.selection.get(0), "Center")
+                                                                                                                let mutable physicsTarget : bool = this.state.hasPhysics() && this.state.physics().hasAnchor((box (this.selection.get(0)) :?> GDGameLayer), "Center")
                                                                                                                 if physicsTarget && (JString.equalsIgnoreCase("yes", this.p(2)) || JString.equalsIgnoreCase("true", this.p(2))) then
-                                                                                                                    this.state.physics().followCamera(camera, this.selection.get(0))
-                                                                                                                if ((this.state.usesGroupCamera(camera) || this.state.platforms.hasBodies()) || this.state.topDown.usesGrid(this.selection.get(0))) || this.state.hasPhysics() then
+                                                                                                                    this.state.physics().followCamera(camera, (box (this.selection.get(0)) :?> GDGameLayer))
+                                                                                                                if ((this.state.usesGroupCamera(camera) || this.state.platforms.hasBodies()) || this.state.topDown.usesGrid((box (this.selection.get(0)) :?> GDGameLayer))) || this.state.hasPhysics() then
                                                                                                                     this.state.centerWorldView(camera, left, top)
                                                                                                                 else
                                                                                                                     this.setCameraOrigin(camera, (this.state.cameraLeft(camera) + left), (this.state.cameraTop(camera) + top))
@@ -3674,23 +3674,23 @@ type GDInstruction =
                                                                                                             this.state.cameraPitch <- 0.0
                                                                                                             this.state.cameraYaw <- 0.0
                                                                                                         if not (JString.isEmpty(this.p(2))) then
-                                                                                                            this.state.cameraPitch <- this.state.cameraPitch + (float (float (sign)) * this.n(2))
+                                                                                                            this.state.cameraPitch <- this.state.cameraPitch + ((float (sign)) * this.n(2))
                                                                                                         if not (JString.isEmpty(this.p(3))) then
-                                                                                                            this.state.cameraYaw <- this.state.cameraYaw + (float (float (sign)) * this.n(3))
+                                                                                                            this.state.cameraYaw <- this.state.cameraYaw + ((float (sign)) * this.n(3))
                                                                                                         jret <- true
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "ChangeTimeScale") then
                                                                                                         let mutable scale : float = this.n(1)
-                                                                                                        if (scale >= float (0.0)) && Double.isFinite(scale) then
+                                                                                                        if (scale >= (0.0)) && Double.isFinite(scale) then
                                                                                                             this.state.timeScale <- scale
                                                                                                         jret <- true
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "ChangeLayerTimeScale") then
                                                                                                         let mutable layerScale : float = this.n(2)
-                                                                                                        if (layerScale >= float (0.0)) && Double.isFinite(layerScale) then
-                                                                                                            ignore (this.state.layerTimeScale.put(this.s(1), layerScale))
+                                                                                                        if (layerScale >= (0.0)) && Double.isFinite(layerScale) then
+                                                                                                            ignore (this.state.layerTimeScale.put(this.s(1), Double.valueOf(layerScale)))
                                                                                                         jret <- true
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
@@ -3699,15 +3699,15 @@ type GDInstruction =
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "CameraCenterX") then
-                                                                                                        jret <- this.inverted <> this.matches((float (float (this.state.cameraLeft(this.s(3)))) + (float (float (this.util.SceneWindowWidth())) / 2.0)), 1)
+                                                                                                        jret <- this.inverted <> this.matches(((float (this.state.cameraLeft(this.s(3)))) + ((float (this.util.SceneWindowWidth())) / 2.0)), 1)
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "CameraCenterY") then
-                                                                                                        jret <- this.inverted <> this.matches((float (float (this.state.cameraTop(this.s(3)))) + (float (float (this.util.SceneWindowHeight())) / 2.0)), 1)
+                                                                                                        jret <- this.inverted <> this.matches(((float (this.state.cameraTop(this.s(3)))) + ((float (this.util.SceneWindowHeight())) / 2.0)), 1)
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || jsw49 = "LayerTimeScale") then
-                                                                                                        jret <- this.inverted <> this.matches(this.state.layerTimeScale.getOrDefault(this.s(1), 1.0), 2)
+                                                                                                        jret <- this.inverted <> this.matches(((box (this.state.layerTimeScale.getOrDefault(this.s(1), Double.valueOf(1.0))) :?> Double)).doubleValue(), 2)
                                                                                                         jflow <- 1
                                                                                                         jfall49 <- true
                                                                                                     if jflow = 0 && (jfall49 || not (false || jsw49 = "ObjectSlicer::SliceObjectIntoPieces" || jsw49 = "CreateByName" || jsw49 = "TileMapTools::SnapOnTile" || jsw49 = "TileMapTools::SetTileIdAtObject" || jsw49 = "TileMapTools::RemoveTileAtObject" || jsw49 = "RTSUnitSelection::RTSUnitSelection" || jsw49 = "RoomBasedCameraMovement::ActiveRoomChanged" || jsw49 = "RoomBasedCameraMovement::IsCameraMoving" || jsw49 = "RoomBasedCameraMovement::IsCameraZooming" || jsw49 = "RoomBasedCameraMovement::MoveCameraToActiveRoom" || jsw49 = "Noise::Create" || jsw49 = "Noise::SetSeed" || jsw49 = "Noise::SetFrequency" || jsw49 = "Noise::SetOctaves" || jsw49 = "Noise::SetPersistence" || jsw49 = "Noise::SetLacunarity" || jsw49 = "Checkpoints::SaveCheckpoint" || jsw49 = "Checkpoints::CheckpointExist" || jsw49 = "Checkpoints::LoadCheckpoint" || jsw49 = "CreateMultipleCopiesOfObject::CreateMultipleCopiesOfObject" || jsw49 = "RectangularFloodFill::RectangularFloodFill" || jsw49 = "ChatBubble::ChatBubble::DrawChatBubble" || jsw49 = "ChatBubble::ChatBubble::DrawChatBubbleWithNameTag" || jsw49 = "SpriteMasking::Mask" || jsw49 = "SpriteMasking::MaskWithShapePainter" || jsw49 = "CurvedMovement::CreatePathFromSvg" || jsw49 = "CurvedMovement::ScalePath" || jsw49 = "SetSceneVariableAsBoolean" || jsw49 = "SceneVariableAsBoolean" || jsw49 = "ToggleSceneVariableAsBoolean" || jsw49 = "ToggleGlobalVariableAsBoolean" || jsw49 = "PushNumber" || jsw49 = "SceneVariablePushNumber" || jsw49 = "GlobalVariablePushString" || jsw49 = "PushString" || jsw49 = "ArrayTools::AppendAll" || jsw49 = "ArrayTools::ObjectShuffle" || jsw49 = "ArrayTools::Shuffle" || jsw49 = "ArrayTools::Sort" || jsw49 = "VariableClearChildren" || jsw49 = "ClearVariableChildren" || jsw49 = "SceneVariableRemoveAt" || jsw49 = "GlobalVariableRemoveAt" || jsw49 = "SceneVariableChildCount" || jsw49 = "RemoveVariableAt" || jsw49 = "VariableRemoveChild" || jsw49 = "VariableChildExists2" || jsw49 = "VariableChildCount" || jsw49 = "CompareArgumentAsNumber" || jsw49 = "CopyVariableToArgument" || jsw49 = "CopyVariableToArgument2" || jsw49 = "CopyArgumentToVariable2" || jsw49 = "SendAsyncRequest" || jsw49 = "UnloadFile" || jsw49 = "SpatialSound::SetSoundPosition" || jsw49 = "SpatialSound::SetListenerPosition" || jsw49 = "GlobalVariableAsBoolean" || jsw49 = "SetGlobalVariableAsBoolean" || jsw49 = "GlobalVolume" || jsw49 = "Toolbar::SelectedTool" || jsw49 = "Toolbar::SetTool" || jsw49 = "Toolbar::UpdateToolSelection" || jsw49 = "SetGlobalVolume" || jsw49 = "ModGlobalVolume" || jsw49 = "SetSoundChannelPitch" || jsw49 = "SetSoundChannelVolume" || jsw49 = "SetMusicChannelVolume" || jsw49 = "ModVolumeMusicCanal" || jsw49 = "ModPitchMusicChannel" || jsw49 = "ModPlayingOffsetMusicChannel" || jsw49 = "ModPlayingOffsetSoundChannel" || jsw49 = "SoundChannelPlayingOffset" || jsw49 = "MusicChannelPlayingOffset" || jsw49 = "SoundChannelPitch" || jsw49 = "StopSoundChannel" || jsw49 = "StopMusicChannel" || jsw49 = "UnloadAllAudio" || jsw49 = "MusicPlaying" || jsw49 = "MusicPaused" || jsw49 = "SoundChannelVolume" || jsw49 = "MusicChannelVolume" || jsw49 = "MusicCanalVolume" || jsw49 = "FileSystem::MakeDirectory" || jsw49 = "FileSystem.MakeDirectory" || jsw49 = "Screenshot::TakeScreenshot" || jsw49 = "ShowLayer" || jsw49 = "HideLayer" || jsw49 = "LayerVisible" || jsw49 = "SetWindowTitle" || jsw49 = "SetAdaptGameResolutionAtRuntime" || jsw49 = "SetGameResolutionResizeMode" || jsw49 = "HideCursor" || jsw49 = "CacheSouris" || jsw49 = "ShowCursor" || jsw49 = "MontreSouris" || jsw49 = "IsMouseInsideCanvas" || jsw49 = "CameraBorderLeft" || jsw49 = "CameraBorderTop" || jsw49 = "CameraBorderRight" || jsw49 = "CameraBorderBottom" || jsw49 = "CameraAngle" || jsw49 = "SetCameraAngle" || jsw49 = "RotateCamera" || jsw49 = "SetGameResolutionSize" || jsw49 = "FollowObjectsWithCamera::FollowObjectsWithCamera" || jsw49 = "FollowObjectsWithCamera::FollowMultipleObjectsWithCamera" || jsw49 = "CopyCameraSettings::CopyCameraSettings" || jsw49 = "TravelToRandomPositions::TravelToRandomPositions" || jsw49 = "Tween::TweenSceneVariableNumber3" || jsw49 = "Tween::TweenCameraPosition" || jsw49 = "ZoomCamera" || jsw49 = "SetCameraCenterX" || jsw49 = "SetCameraCenterY" || jsw49 = "ClampCamera" || jsw49 = "DragCameraWithPointer::DragCameraWithPointer" || jsw49 = "PauseMusicChannel" || jsw49 = "ResumeMusicChannel" || jsw49 = "RePlaySoundCanal" || jsw49 = "PauseSoundCanal" || jsw49 = "FadeMusicVolume" || jsw49 = "FadeSoundVolume" || jsw49 = "MouseX" || jsw49 = "CursorX" || jsw49 = "MouseY" || jsw49 = "SourisY" || jsw49 = "SoundPaused" || jsw49 = "SoundStopped" || jsw49 = "SoundPlaying" || jsw49 = "VarScene" || jsw49 = "NumberVariable" || jsw49 = "StringVariable" || jsw49 = "SetStringVariable" || jsw49 = "JSONToVariableStructure2" || jsw49 = "JSONToGlobalVariableStructure" || jsw49 = "ModVarGlobalTxt" || jsw49 = "ModVarGlobal" || jsw49 = "ModVarSceneTxt" || jsw49 = "ModVarScene" || jsw49 = "SetNumberVariable" || jsw49 = "PinchGesture::IsPinching" || jsw49 = "TouchX" || jsw49 = "TouchY" || jsw49 = "HasTouchEnded" || jsw49 = "SystemInfo::HasTouchScreen" || jsw49 = "SystemInfo::IsPreview" || jsw49 = "AnyKeyReleased" || jsw49 = "VoiceRecognition::StartListening" || jsw49 = "VoiceRecognition::OnSuccess" || jsw49 = "VoiceRecognition::OnError" || jsw49 = "Gamepads::C_Any_Button_pressed" || jsw49 = "Gamepads::C_Button_released" || jsw49 = "SpriteMultitouchJoystick::StickForce" || jsw49 = "SpriteMultitouchJoystick::StickAngle" || jsw49 = "Gamepads::StickForce" || jsw49 = "Gamepads::IsButtonJustPressed" || jsw49 = "Gamepads::C_any_button_released" || jsw49 = "SpriteMultitouchJoystick::HasTouchStartedOnScreenSide" || jsw49 = "Player::IsSteppingOnFloor" || jsw49 = "MousePointerLock::RequestPointerLock" || jsw49 = "MousePointerLock::ExitPointerLock" || jsw49 = "MousePointerLock::isPointerActuallyLocked" || jsw49 = "MousePointerLock::isPointerLockUnavailable" || jsw49 = "MousePointerLock::isPointerLocked" || jsw49 = "MousePointerLock::isEmulatingPointerLock" || jsw49 = "MousePointerLock::IsMoving" || jsw49 = "MousePointerLock::MovementX" || jsw49 = "MousePointerLock::MovementY" || jsw49 = "MousePointerLock::TouchSpeedFactor" || jsw49 = "MousePointerLock::SetMovementX" || jsw49 = "MousePointerLock::SetMovementY" || jsw49 = "MousePointerLock::SetTouchSpeedFactor" || jsw49 = "CursorMovement::CursorIsMoving" || jsw49 = "CursorMovement::CursorStayStill" || jsw49 = "Gamepads::C_Controller_X_is_connected" || jsw49 = "Gamepads::C_Controller_type" || jsw49 = "Gamepads::C_Axis_pushed" || jsw49 = "SpriteMultitouchJoystick::IsDirectionPushed4Way" || jsw49 = "Gamepads::C_Button_pressed" || jsw49 = "SpriteMultitouchJoystick::IsButtonPressed" || jsw49 = "BackButton::onBackButtonPressed" || jsw49 = "KeyFromTextPressed" || jsw49 = "KeyPressed" || jsw49 = "DeviceVibration::StartVibration" || jsw49 = "DeviceVibration::StartVibrationPattern" || jsw49 = "SaveState::SetVariableSaveConfiguration" || jsw49 = "SaveState::SaveJustSucceeded" || jsw49 = "SaveState::SaveJustFailed" || jsw49 = "SaveState::LoadJustSucceeded" || jsw49 = "SaveState::LoadJustFailed" || jsw49 = "SaveState::TimeSinceLastSave" || jsw49 = "SaveState::TimeSinceLastLoad" || jsw49 = "DeviceSensors::ActivateOrientationListener" || jsw49 = "DeviceSensors::DeactivateOrientationListener" || jsw49 = "DeviceSensors::OrientationSensorActive" || jsw49 = "DeviceVibration::StopVibration" || jsw49 = "ResetTimer" || jsw49 = "NoCollisionPoint" || jsw49 = "AnyCollisionPoint" || jsw49 = "NoCursorOnVisibleObject" || jsw49 = "NoCursorOnObject" || jsw49 = "CursorOnAny" || jsw49 = "NoJoystickPressed" || jsw49 = "SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsPressed" || jsw49 = "MouseButtonFromTextPressed" || jsw49 = "SourisBouton" || jsw49 = "MouseButtonPressed" || jsw49 = "SwipeGesture::EnableSwipeDetection" || jsw49 = "SwipeGesture::SetLayer" || jsw49 = "SwipeGesture::DrawSwipe" || jsw49 = "SwipeGesture::IsSwipeInProgress" || jsw49 = "SwipeGesture::HasSwipeJustEnded" || jsw49 = "SwipeGesture::SwipeDirection_4way" || jsw49 = "SwipeGesture::Distance" || jsw49 = "SwipeGesture::Duration" || jsw49 = "AnyKeyPressed" || jsw49 = "NbObjet" || jsw49 = "KeyReleased" || jsw49 = "MouseButtonReleased" || jsw49 = "Physics2::GravityY" || jsw49 = "Physics2::PrismaticJointLimitsEnabled" || jsw49 = "Physics2::PrismaticJointMotorEnabled" || jsw49 = "Physics2::RevoluteJointLimitsEnabled" || jsw49 = "Physics2::RevoluteJointMotorEnabled" || jsw49 = "Physics2::WheelJointMotorEnabled" || jsw49 = "Physics2::DistanceJointDampingRatio" || jsw49 = "Physics2::DistanceJointFrequency" || jsw49 = "Physics2::DistanceJointLength" || jsw49 = "Physics2::EnablePrismaticJointLimits" || jsw49 = "Physics2::EnablePrismaticJointMotor" || jsw49 = "Physics2::EnableRevoluteJointMotor" || jsw49 = "Physics2::EnableWheelJointMotor" || jsw49 = "Physics2::FrictionJointMaxForce" || jsw49 = "Physics2::FrictionJointMaxTorque" || jsw49 = "Physics2::GearJointRatio" || jsw49 = "Physics2::MotorJointAngularOffset" || jsw49 = "Physics2::MotorJointCorrectionFactor" || jsw49 = "Physics2::MotorJointMaxForce" || jsw49 = "Physics2::MotorJointMaxTorque" || jsw49 = "Physics2::MotorJointOffset" || jsw49 = "Physics2::MouseJointDampingRatio" || jsw49 = "Physics2::MouseJointFrequency" || jsw49 = "Physics2::MouseJointMaxForce" || jsw49 = "Physics2::PrismaticJointLimits" || jsw49 = "Physics2::PrismaticJointMaxMotorForce" || jsw49 = "Physics2::PrismaticJointMotorSpeed" || jsw49 = "Physics2::RevoluteJointLimits" || jsw49 = "Physics2::RevoluteJointMaxMotorTorque" || jsw49 = "Physics2::RopeJointMaxLength" || jsw49 = "Physics2::WeldJointDampingRatio" || jsw49 = "Physics2::WeldJointFrequency" || jsw49 = "Physics2::WheelJointDampingRatio" || jsw49 = "Physics2::WheelJointFrequency" || jsw49 = "Physics2::RevoluteJointMotorSpeed" || jsw49 = "Physics2::EnableRevoluteJointLimits" || jsw49 = "Physics2::WheelJointMaxMotorTorque" || jsw49 = "Physics2::WheelJointMotorSpeed" || jsw49 = "Physics2::Gravity" || jsw49 = "Physics2::TimeScale" || jsw49 = "Physics2::JointReactionForce" || jsw49 = "Physics2::MouseJointTarget" || jsw49 = "Physics2::Remove joint" || jsw49 = "HasAnyTouchOrMouseStarted" || jsw49 = "HasAnyTouchStarted" || jsw49 = "KeyFromTextJustPressed" || jsw49 = "SetBooleanVariable" || jsw49 = "BooleanVariable" || jsw49 = "VarGlobalTxt" || jsw49 = "BuiltinCommonInstructions::CompareStrings" || jsw49 = "TimerPaused" || jsw49 = "PauseTimer" || jsw49 = "UnPauseTimer" || jsw49 = "RepeatEveryXSeconds::Repeat" || jsw49 = "Timer" || jsw49 = "KeyFromTextReleased" || jsw49 = "CompareTimer" || jsw49 = "Inventories::HasItem" || jsw49 = "Inventories::AddItem" || jsw49 = "Inventories::RemoveItem" || jsw49 = "Sticker::IsStuck" || jsw49 = "Sticker::Sticker::IsStuck" || jsw49 = "Distance" || jsw49 = "LinkTools::LinkPathFinding::MoveTo" || jsw49 = "LinkTools::LinkPathFinding::ForgetPath" || jsw49 = "LinkTools::LinkPathFinding::HasReachedNode" || jsw49 = "LinkTools::LinkPathFinding::HasReachedDestination" || jsw49 = "LinkTools::LinkPathFinding::IsMoving" || jsw49 = "LinkTools::CanReach" || jsw49 = "LinkTools::CanReachWithMaxWeight" || jsw49 = "LinkTools::CanReachWithMaxLength" || jsw49 = "Isometry::SnapObjectToIsometricVirtualGrid" || jsw49 = "LinkTools::LinkIsometricRectangularNeighbors" || jsw49 = "MinesweeperFunctions::CalculateGridNeighbors" || jsw49 = "LinkTools::LinkHexagonalNeighbors" || jsw49 = "LinkedObjects::PickObjectsLinkedTo" || jsw49 = "LinkedObjects::RemoveLinkBetween" || jsw49 = "LinkedObjects::RemoveAllLinksOf" || jsw49 = "RectangleMovement::MoveToNearestCorner" || jsw49 = "RectangleMovement::MoveAlongBorderOfObject" || jsw49 = "LinkedObjects::LinkObjects" || jsw49 = "CharacterMovement::ChooseAnimationDirection" || jsw49 = "PickRandomInstance" || jsw49 = "AjoutHasard" || jsw49 = "ObjectStack::Contains" || jsw49 = "ObjectStack::ContainsAt" || jsw49 = "ObjectStack::HasOnTop" || jsw49 = "ObjectStack::ContainsBetween" || jsw49 = "SnapToGrid::SnapObjectToVirtualGrid" || jsw49 = "AjoutObjConcern" || jsw49 = "PickAllInstances" || jsw49 = "Raycaster3D::RaycastFromCameraCenter" || jsw49 = "SceneInstancesCount" || jsw49 = "BuiltinCommonInstructions::CompareNumbers" || jsw49 = "Egal" || jsw49 = "RenderToSprite::RenderObject" || jsw49 = "AllBinaryProject::Show" || jsw49 = "RenderToSprite::RenderScene" || jsw49 = "FixCamera" || jsw49 = "CentreCamera" || jsw49 = "CenterCameraOnObject" || jsw49 = "SceneJustResumed" || jsw49 = "WithThreeJS::Rotate3DCameraLikeHead" || jsw49 = "ChangeTimeScale" || jsw49 = "ChangeLayerTimeScale" || jsw49 = "TimeScale" || jsw49 = "CameraCenterX" || jsw49 = "CameraCenterY" || jsw49 = "LayerTimeScale")) then
@@ -3833,8 +3833,8 @@ type GDInstruction =
                             jflow <- 1
                         if jflow = 0 then
                             let mutable stack : ArrayList = this.state.stack(layer)
-                            if (this.selected_jfield < this.selection.size()) && elements.contains(this.selection.get(this.selected_jfield)) then
-                                jret <- float (stack.indexOf(this.selection.get(this.selected_jfield)))
+                            if (this.selected < this.selection.size()) && elements.contains((box (this.selection.get(this.selected)) :?> GDGameLayer)) then
+                                jret <- float (stack.indexOf((box (this.selection.get(this.selected)) :?> GDGameLayer)))
                                 jflow <- 1
                             if jflow = 0 then
                                 jret <- float (stack.indexOf(this.sourceLayer(elements)))
@@ -3858,7 +3858,7 @@ type GDInstruction =
                                         jflow <- 1
                                     if jflow = 0 then
                                         let mutable behavior : string = JString.substring(name, (JString.indexOf(name, int ('.')) + 1), JString.indexOf(name, "::"))
-                                        let mutable arguments : obj[] = (if JString.isEmpty(argument) then ([| ""; layer; behavior |] : obj[]) else ([| ""; layer; behavior; this.number(argument) |] : obj[]))
+                                        let mutable arguments : obj[] = (if JString.isEmpty(argument) then ([| ""; layer; behavior |] : obj[]) else ([| ""; layer; behavior; Double.valueOf(this.number(argument)) |] : obj[]))
                                         ignore (expression.processExtensionParams(arguments, (Array.zeroCreate<int> (arguments.Length)), (Array.zeroCreate<int64> (arguments.Length)), (Array.zeroCreate<float32> (arguments.Length))))
                                         jret <- ((box (expression.getReturnValue()) :?> Number)).doubleValue()
                                         jflow <- 1
@@ -3948,7 +3948,7 @@ type GDInstruction =
         let mutable surfaces : int[] = map.tileSurfaces
         let mutable i : int = 0
         while jflow = 0 && (i < surfaces.Length) do
-            if (((right > float (float (map.getXP() + surfaces.[i]))) && (bottom > float (float (map.getYP() + surfaces.[i + 1])))) && (left < float (float (map.getXP() + surfaces.[i + 2])))) && (top < float (float (map.getYP() + surfaces.[i + 3]))) then
+            if (((right > (float (map.getXP() + surfaces.[i]))) && (bottom > (float (map.getYP() + surfaces.[i + 1])))) && (left < (float (map.getXP() + surfaces.[i + 2])))) && (top < (float (map.getYP() + surfaces.[i + 3]))) then
                 jret <- true
                 jflow <- 1
             if jflow = 200089 then jflow <- 0
@@ -3990,15 +3990,15 @@ type GDInstruction =
         let mutable dy : float = float (moving.CenterY() - surface.CenterY())
         let mutable c : float = JMath.abs(cos)
         let mutable s : float = JMath.abs(sin)
-        if ((float (2.0) * JMath.abs(dx)) > ((float (float (moving.width_jfield)) + (c * float (float (surface.width_jfield)))) + (s * float (float (surface.height_jfield))))) || ((float (2.0) * JMath.abs(dy)) > ((float (float (moving.height_jfield)) + (s * float (float (surface.width_jfield)))) + (c * float (float (surface.height_jfield))))) then
+        if (((2.0) * JMath.abs(dx)) > (((float (moving.width)) + (c * (float (surface.width)))) + (s * (float (surface.height))))) || (((2.0) * JMath.abs(dy)) > (((float (moving.height)) + (s * (float (surface.width)))) + (c * (float (surface.height))))) then
             jret <- false
             jflow <- 1
         if jflow = 0 then
             let mutable u : float = (dx * cos) + (dy * sin)
             let mutable v : float = (dy * cos) - (dx * sin)
-            let mutable along : float = (((float (float (surface.width_jfield)) + (c * float (float (moving.width_jfield)))) + (s * float (float (moving.height_jfield)))) * 0.5) - JMath.abs(u)
-            let mutable across : float = (((float (float (surface.height_jfield)) + (s * float (float (moving.width_jfield)))) + (c * float (float (moving.height_jfield)))) * 0.5) - JMath.abs(v)
-            if (along < float (0.0)) || (across < float (0.0)) then
+            let mutable along : float = ((((float (surface.width)) + (c * (float (moving.width)))) + (s * (float (moving.height)))) * 0.5) - JMath.abs(u)
+            let mutable across : float = ((((float (surface.height)) + (s * (float (moving.width)))) + (c * (float (moving.height)))) * 0.5) - JMath.abs(v)
+            if (along < (0.0)) || (across < (0.0)) then
                 jret <- false
                 jflow <- 1
             if jflow = 0 then
@@ -4006,7 +4006,7 @@ type GDInstruction =
                     let mutable sign : float = JMath.copySign(1.0, (if along < across then u else v))
                     contact.[0] <- sign * ((if along < across then cos else -(sin)))
                     contact.[1] <- sign * ((if along < across then sin else cos))
-                    contact.[2] <- JMath.min(along, across) + float (1.0)
+                    contact.[2] <- JMath.min(along, across) + (1.0)
                 jret <- true
                 jflow <- 1
         jret
@@ -4029,29 +4029,29 @@ type GDInstruction =
             let mutable y : int = bounds.[i + 1]
             let mutable endX : int = x + bounds.[i + 2]
             let mutable endY : int = y + bounds.[i + 3]
-            if (((right <= float (float (x))) || (left >= float (float (endX)))) || (top >= float (float (endY)))) || (bottom <= float (float (y))) then
+            if (((right <= (float (x))) || (left >= (float (endX)))) || (top >= (float (endY)))) || (bottom <= (float (y))) then
                 jflow <- 200091
             if jflow = 0 then
                 if displacement.Length = 0 then
                     jret <- true
                     jflow <- 1
                 if jflow = 0 then
-                    west <- JMath.max(west, (right - float (float (x))))
-                    east <- JMath.max(east, (float (float (endX)) - left))
-                    north <- JMath.max(north, (bottom - float (float (y))))
-                    south <- JMath.max(south, (float (float (endY)) - top))
+                    west <- JMath.max(west, (right - (float (x))))
+                    east <- JMath.max(east, ((float (endX)) - left))
+                    north <- JMath.max(north, (bottom - (float (y))))
+                    south <- JMath.max(south, ((float (endY)) - top))
             if jflow = 200091 then jflow <- 0
             if jflow = 0 then i <- i + 4
         if jflow = 100091 then jflow <- 0
         if jflow = 0 then
-            if west = float (0.0) then
+            if west = (0.0) then
                 jret <- false
                 jflow <- 1
             if jflow = 0 then
                 let mutable dx : float = (if west < east then -(JMath.ceil(west)) else JMath.ceil(east))
                 let mutable dy : float = (if north < south then -(JMath.ceil(north)) else JMath.ceil(south))
-                displacement.[0] <- (if JMath.abs(dx) < JMath.abs(dy) then dx else float (0))
-                displacement.[1] <- (if JMath.abs(dx) < JMath.abs(dy) then float (0) else dy)
+                displacement.[0] <- (if JMath.abs(dx) < JMath.abs(dy) then dx else 0.0)
+                displacement.[1] <- (if JMath.abs(dx) < JMath.abs(dy) then 0.0 else dy)
                 jret <- true
                 jflow <- 1
         jret
@@ -4078,15 +4078,15 @@ type GDInstruction =
                     if jflow = 0 then
                         let mutable a : GDObject = first.gdObject
                         let mutable b : GDObject = second.gdObject
-                        if b.orbitSurface && (int (int (a.Angle())) = 0) then
+                        if b.orbitSurface && ((int (a.Angle())) = 0) then
                             jret <- GDInstruction.orbitContact(b, a, GDInstruction.NO_CONTACT)
                             jflow <- 1
                         if jflow = 0 then
-                            if a.orbitSurface && (int (int (b.Angle())) = 0) then
+                            if a.orbitSurface && ((int (b.Angle())) = 0) then
                                 jret <- GDInstruction.orbitContact(a, b, GDInstruction.NO_CONTACT)
                                 jflow <- 1
                             if jflow = 0 then
-                                if (((((int (int (a.Angle())) = 0) && (int (int (b.Angle())) = 0)) && (a.width_jfield > 0)) && (a.height_jfield > 0)) && (b.width_jfield > 0)) && (b.height_jfield > 0) then
+                                if ((((((int (a.Angle())) = 0) && ((int (b.Angle())) = 0)) && (a.width > 0)) && (a.height > 0)) && (b.width > 0)) && (b.height > 0) then
                                     if (a.collisionParts().Length > 0) && (b.collisionParts().Length = 0) then
                                         jret <- a.intersectsCenteredParts(b)
                                         jflow <- 1
@@ -4095,7 +4095,7 @@ type GDInstruction =
                                             jret <- b.intersectsCenteredParts(a)
                                             jflow <- 1
                                 if jflow = 0 then
-                                    if ((((a.width_jfield > 0) && (b.width_jfield > 0)) && (a.height_jfield > 0)) && (b.height_jfield > 0)) && ((((GDInstructionOperands.property(a, "BoundingBoxRight") < GDInstructionOperands.property(b, "BoundingBoxLeft")) || (GDInstructionOperands.property(b, "BoundingBoxRight") < GDInstructionOperands.property(a, "BoundingBoxLeft"))) || (GDInstructionOperands.property(a, "BoundingBoxBottom") < GDInstructionOperands.property(b, "BoundingBoxTop"))) || (GDInstructionOperands.property(b, "BoundingBoxBottom") < GDInstructionOperands.property(a, "BoundingBoxTop"))) then
+                                    if ((((a.width > 0) && (b.width > 0)) && (a.height > 0)) && (b.height > 0)) && ((((GDInstructionOperands.property(a, "BoundingBoxRight") < GDInstructionOperands.property(b, "BoundingBoxLeft")) || (GDInstructionOperands.property(b, "BoundingBoxRight") < GDInstructionOperands.property(a, "BoundingBoxLeft"))) || (GDInstructionOperands.property(a, "BoundingBoxBottom") < GDInstructionOperands.property(b, "BoundingBoxTop"))) || (GDInstructionOperands.property(b, "BoundingBoxBottom") < GDInstructionOperands.property(a, "BoundingBoxTop"))) then
                                         jret <- false
                                         jflow <- 1
                                     if jflow = 0 then
@@ -4107,7 +4107,7 @@ type GDInstruction =
                                                 jret <- GDInstruction.intersectsTiles(second, first)
                                                 jflow <- 1
                                             if jflow = 0 then
-                                                if (((b.width_jfield = 0) && (b.height_jfield = 0)) && (a.width_jfield > 0)) && (a.height_jfield > 0) then
+                                                if (((b.width = 0) && (b.height = 0)) && (a.width > 0)) && (a.height > 0) then
                                                     jret <- second.getCollidableInferface().isCollision(second, first)
                                                     jflow <- 1
                                                 if jflow = 0 then
@@ -4163,8 +4163,8 @@ type GDInstruction =
                         let mutable center : GDGameLayer = (box (centers.get(selectedCenter)) :?> GDGameLayer)
                         if not (moving.linkedGDGameLayerList.contains(center)) then
                             GDInstruction.link(moving, center)
-                            this.variables.set(moving.gdObject, "__RectangleMovement.Linked", true)
-                            this.variables.set(moving.gdObject, "__RectangleMovement.DistanceToClosestEdge", distance)
+                            this.variables.set(moving.gdObject, "__RectangleMovement.Linked", Boolean.valueOf(true))
+                            this.variables.set(moving.gdObject, "__RectangleMovement.DistanceToClosestEdge", Double.valueOf(distance))
                         let mutable path : GDRectanglePath = moving.rectanglePath
                         ignore (path.set("SetLeft", GDInstructionOperands.edgeCoordinate(center, "BoundingBoxLeft")))
                         ignore (path.set("SetRight", GDInstructionOperands.edgeCoordinate(center, "BoundingBoxRight")))
@@ -4205,7 +4205,7 @@ type GDInstruction =
                 ignore (second.linkedGDGameLayerList.add(first))
     
     static member bombCoordinate(position: int) : int =
-        int (JMath.round((float (float (position)) / float (GDInstruction.BOMB_CELL)))) * GDInstruction.BOMB_CELL
+        int (JMath.round(((float (position)) / float (GDInstruction.BOMB_CELL)))) * GDInstruction.BOMB_CELL
     
     member this.canPutBomb(player: GDGameLayer) : bool =
         let mutable jflow = 0
@@ -4229,7 +4229,7 @@ type GDInstruction =
                     jret <- false
                     jflow <- 1
                 if jflow = 0 then
-                    if this.numericVariable(bomb.gdObject, (JR.nn(JR.nn("__behavior.") + JR.nn(this.p(3))) + JR.nn(".PlayerId"))) = float (float (id_)) then
+                    if this.numericVariable(bomb.gdObject, (JR.nn(JR.nn("__behavior.") + JR.nn(this.p(3))) + JR.nn(".PlayerId"))) = (float (id_)) then
                         owned <- owned + 1
             if jflow = 200095 then jflow <- 0
         if jflow = 100095 then jflow <- 0
@@ -4251,10 +4251,10 @@ type GDInstruction =
             let mutable y : int = GDInstruction.bombCoordinate(player.gdObject.Y())
             let mutable bomb : GDGameLayer = factory.create(this.state, x, y, "")
             let mutable behavior : string = JR.nn(JR.nn("__behavior.") + JR.nn(this.p(3))) + JR.nn(".")
-            this.variables.set(bomb.gdObject, (JR.nn(behavior) + JR.nn("PlayerId")), id_)
-            this.variables.set(bomb.gdObject, (JR.nn(this.p(3)) + JR.nn("::PlayerId")), id_)
-            this.variables.set(bomb.gdObject, (JR.nn(behavior) + JR.nn("ExplosionRange")), range)
-            this.variables.set(bomb.gdObject, (JR.nn("IsOverlaping.") + JR.str(id_)), true)
+            this.variables.set(bomb.gdObject, (JR.nn(behavior) + JR.nn("PlayerId")), Integer.valueOf(id_))
+            this.variables.set(bomb.gdObject, (JR.nn(this.p(3)) + JR.nn("::PlayerId")), Integer.valueOf(id_))
+            this.variables.set(bomb.gdObject, (JR.nn(behavior) + JR.nn("ExplosionRange")), Integer.valueOf(range))
+            this.variables.set(bomb.gdObject, (JR.nn("IsOverlaping.") + JR.str(id_)), Boolean.valueOf(true))
             this.state.resetObjectTimer(bomb, "Detonator")
             bomb.gdObject.zOrder <- (bomb.gdObject.placementDepthBase + y) + GDInstruction.BOMB_DEPTH
             bomb.moveDXYZ(0, 0, (bomb.gdObject.zOrder - bomb.getZP()))
@@ -4276,15 +4276,15 @@ type GDInstruction =
                 let mutable touching : bool = GDInstruction.intersects(player, bomb)
                 if allow then
                     if touching then
-                        this.variables.set(bomb.gdObject, key, true)
+                        this.variables.set(bomb.gdObject, key, Boolean.valueOf(true))
                     jflow <- 200096
                 if jflow = 0 then
                     if JR.equals(true, this.variables.get(bomb.gdObject, key)) then
                         let mutable distance : float = JMath.hypot(float (player.gdObject.CenterX() - bomb.gdObject.CenterX()), float (player.gdObject.CenterY() - bomb.gdObject.CenterY()))
-                        if distance <= float (float (GDInstruction.BOMB_CLEARANCE)) then
+                        if distance <= (float (GDInstruction.BOMB_CLEARANCE)) then
                             jflow <- 200096
                         if jflow = 0 then
-                            this.variables.set(bomb.gdObject, key, false)
+                            this.variables.set(bomb.gdObject, key, Boolean.valueOf(false))
                     if jflow = 0 then
                         if touching then
                             this.state.topDown.separate(player, bomb)
@@ -4313,8 +4313,8 @@ type GDInstruction =
                 while jflow = 0 && (row <= 1) do
                     let mutable column : int = -1
                     while jflow = 0 && (column <= 1) do
-                        let mutable x : int = centerX + (column * tile.width_jfield)
-                        let mutable y : int = centerY + (row * tile.width_jfield)
+                        let mutable x : int = centerX + (column * tile.width)
+                        let mutable y : int = centerY + (row * tile.width)
                         let jarr100 = JR.toArray(neighbors)
                         let mutable ji100 = 0
                         while jflow = 0 && (ji100 < jarr100.Length) do
@@ -4323,7 +4323,7 @@ type GDInstruction =
                             if ((JR.same(neighbor, cell))) || neighbor.isDestroyed() then
                                 jflow <- 200100
                             if jflow = 0 then
-                                if this.linkPoint(neighbor, (x + (this.originX * float (JMath.abs(neighbor.gdObject.scaleX)))), (y + (this.originY * float (JMath.abs(neighbor.gdObject.scaleY))))) then
+                                if this.linkPoint(neighbor, ((float (x)) + (this.originX * (float (JMath.abs(neighbor.gdObject.scaleX))))), ((float (y)) + (this.originY * (float (JMath.abs(neighbor.gdObject.scaleY)))))) then
                                     count <- count + 1
                                     jflow <- 100100
                             if jflow = 200100 then jflow <- 0
@@ -4335,7 +4335,7 @@ type GDInstruction =
                     if jflow = 0 then row <- row + 1
                 if jflow = 100098 then jflow <- 0
                 if jflow = 0 then
-                    this.variables.set(tile, GDInstructionOperands.GRID_NEIGHBORS, count)
+                    this.variables.set(tile, GDInstructionOperands.GRID_NEIGHBORS, Integer.valueOf(count))
             if jflow = 200097 then jflow <- 0
         if jflow = 100097 then jflow <- 0
         if jflow = 0 then
@@ -4369,9 +4369,9 @@ type GDInstruction =
                     if ((JR.same(neighbor, source))) || neighbor.isDestroyed() then
                         jflow <- 200102
                     if jflow = 0 then
-                        let mutable x : float = source.gdObject.X() + (this.originX * float (JMath.abs(neighbor.gdObject.scaleX)))
-                        let mutable y : float = source.gdObject.Y() + (this.originY * float (JMath.abs(neighbor.gdObject.scaleY)))
-                        if ((((this.linkPoint(neighbor, (x + width), y) || this.linkPoint(neighbor, (x - width), y)) || this.linkPoint(neighbor, (x + (width / float (2.0))), (y + row))) || this.linkPoint(neighbor, (x - (width / float (2.0))), (y + row))) || this.linkPoint(neighbor, (x + (width / float (2.0))), (y - row))) || this.linkPoint(neighbor, (x - (width / float (2.0))), (y - row)) then
+                        let mutable x : float = (float (source.gdObject.X())) + (this.originX * (float (JMath.abs(neighbor.gdObject.scaleX))))
+                        let mutable y : float = (float (source.gdObject.Y())) + (this.originY * (float (JMath.abs(neighbor.gdObject.scaleY))))
+                        if ((((this.linkPoint(neighbor, (x + width), y) || this.linkPoint(neighbor, (x - width), y)) || this.linkPoint(neighbor, (x + (width / (2.0))), (y + row))) || this.linkPoint(neighbor, (x - (width / (2.0))), (y + row))) || this.linkPoint(neighbor, (x + (width / (2.0))), (y - row))) || this.linkPoint(neighbor, (x - (width / (2.0))), (y - row)) then
                             GDInstruction.link(source, neighbor)
                     if jflow = 200102 then jflow <- 0
                 if jflow = 100102 then jflow <- 0
@@ -4419,16 +4419,16 @@ type GDInstruction =
                     jflow <- 200106
                 if jflow = 0 then
                     if distance = 0 then
-                        this.variables.set(source.gdObject, "__linkTools.weightSum", 0)
+                        this.variables.set(source.gdObject, "__linkTools.weightSum", Integer.valueOf(0))
                     let mutable links : BasicArrayList = source.linkedGDGameLayerList
                     let mutable i : int = 0
                     while jflow = 0 && (i < links.size()) do
                         let mutable adjacent : GDGameLayer = (box (links.get(i)) :?> GDGameLayer)
-                        if (JR.same(remaining.remove(adjacent), null)) then
+                        if (JR.same(((box (remaining.remove(adjacent)) :?> Boolean)), null)) then
                             jflow <- 200107
                         if jflow = 0 then
                             ignore (result.include_(adjacent))
-                            this.variables.set(adjacent.gdObject, "__linkTools.weightSum", (distance + 1))
+                            this.variables.set(adjacent.gdObject, "__linkTools.weightSum", Integer.valueOf((distance + 1)))
                             ignore (queue.add(adjacent))
                             if not (found) then
                                 this.pick(picked, adjacent)
@@ -4542,11 +4542,11 @@ type GDInstruction =
                     if jflow = 0 then
                         let mutable a : GDObject = source.gdObject
                         let mutable b : GDObject = target.gdObject
-                        let mutable x : float = float (float (a.X())) - (a.boxOriginX * float (float (JMath.abs(a.scaleX))))
-                        let mutable y : float = float (float (a.Y())) - (a.boxOriginY * float (float (JMath.abs(a.scaleY))))
-                        let mutable u : float = float (float (b.X())) - (b.boxOriginX * float (float (JMath.abs(b.scaleX))))
-                        let mutable v : float = float (float (b.Y())) - (b.boxOriginY * float (float (JMath.abs(b.scaleY))))
-                        if ((((x + float (float (a.width_jfield))) <= u) || (x >= (u + float (float (b.width_jfield))))) || ((y + float (float (a.height_jfield))) <= v)) || (y >= (v + float (float (b.height_jfield)))) then
+                        let mutable x : float = (float (a.X())) - (a.boxOriginX * (float (JMath.abs(a.scaleX))))
+                        let mutable y : float = (float (a.Y())) - (a.boxOriginY * (float (JMath.abs(a.scaleY))))
+                        let mutable u : float = (float (b.X())) - (b.boxOriginX * (float (JMath.abs(b.scaleX))))
+                        let mutable v : float = (float (b.Y())) - (b.boxOriginY * (float (JMath.abs(b.scaleY))))
+                        if ((((x + (float (a.width))) <= u) || (x >= (u + (float (b.width))))) || ((y + (float (a.height))) <= v)) || (y >= (v + (float (b.height)))) then
                             jflow <- 200115
                         if jflow = 0 then
                             if this.inverted then
@@ -4589,9 +4589,9 @@ type GDInstruction =
         let mutable jret : bool = Unchecked.defaultof<bool>
         let mutable a : GDObject = source.gdObject
         let mutable b : GDObject = target.gdObject
-        if ((this.parameters.Length > 4) && (int (int (a.Angle())) = 0)) && (int (int (b.Angle())) = 0) then
+        if ((this.parameters.Length > 4) && ((int (a.Angle())) = 0)) && ((int (b.Angle())) = 0) then
             let mutable tolerance : int = (if JString.equals("yes", this.p(4)) then 1 else 0)
-            jret <- ((((a.X() + a.width_jfield) >= (b.X() + tolerance)) && ((b.X() + b.width_jfield) >= (a.X() + tolerance))) && ((a.Y() + a.height_jfield) >= (b.Y() + tolerance))) && ((b.Y() + b.height_jfield) >= (a.Y() + tolerance))
+            jret <- ((((a.X() + a.width) >= (b.X() + tolerance)) && ((b.X() + b.width) >= (a.X() + tolerance))) && ((a.Y() + a.height) >= (b.Y() + tolerance))) && ((b.Y() + b.height) >= (a.Y() + tolerance))
             jflow <- 1
         if jflow = 0 then
             jret <- GDInstruction.intersects(source, target)
@@ -4762,7 +4762,7 @@ type GDInstruction =
             this.previousPointerY <- y
             if this.roomView then
                 let mutable zoom : float = this.state.cameraZoom(name)
-                this.state.centerWorldView(name, (this.state.cameraLeft(name) + int (JMath.round((float (float (dx)) / zoom)))), (this.state.cameraTop(name) + int (JMath.round((float (float (dy)) / zoom)))))
+                this.state.centerWorldView(name, (this.state.cameraLeft(name) + int (JMath.round(((float (dx)) / zoom)))), (this.state.cameraTop(name) + int (JMath.round(((float (dy)) / zoom)))))
                 jflow <- 1
             if jflow = 0 then
                 this.setCameraOrigin(name, (this.state.cameraLeft(name) + dx), (this.state.cameraTop(name) + dy))
@@ -4779,22 +4779,22 @@ type GDInstruction =
         let mutable result : GDInstanceSelection = this.state.picks(this.resultNode)
         ignore (result.reset())
         this.collect(this.p(1), this.selection)
-        let mutable nearest : GDGameLayer = (box (this.state.nearestByNode.get(this.nearestNode)) :?> GDGameLayer)
+        let mutable nearest : GDGameLayer = (box (this.state.nearestByNode.get(Integer.valueOf(this.nearestNode))) :?> GDGameLayer)
         let mutable matched : bool = false
-        this.selected_jfield <- 0
-        while jflow = 0 && (this.selected_jfield < this.selection.size()) do
-            let mutable target : GDGameLayer = (box (this.selection.get(this.selected_jfield)) :?> GDGameLayer)
+        this.selected <- 0
+        while jflow = 0 && (this.selected < this.selection.size()) do
+            let mutable target : GDGameLayer = (box (this.selection.get(this.selected)) :?> GDGameLayer)
             ignore (result.consider(target))
             if ((((JR.same(nearest, null))) || ((JR.same(nearest, target)))) || nearest.isDestroyed()) || target.isDestroyed() then
                 jflow <- 200122
             if jflow = 0 then
                 let mutable dx : float = float (target.gdObject.CenterX() - nearest.gdObject.CenterX())
                 let mutable dy : float = float (target.gdObject.CenterY() - nearest.gdObject.CenterY())
-                if this.inverted <> (float (JMath.hypot(dx, dy)) < this.n(2)) then
+                if this.inverted <> (JMath.hypot(dx, dy) < this.n(2)) then
                     ignore (result.include_(target))
                     matched <- true
             if jflow = 200122 then jflow <- 0
-            if jflow = 0 then this.selected_jfield <- this.selected_jfield + 1
+            if jflow = 0 then this.selected <- this.selected + 1
         if jflow = 100122 then jflow <- 0
         if jflow = 0 then
             jret <- matched
@@ -4862,18 +4862,18 @@ type GDInstruction =
                     if (not (sceneIndex)) || this.state.overPointer(layer, this.util.MouseX(), this.util.MouseY()) then
                         ignore (this.selection.add(layer))
                         if sceneIndex then
-                            let jarr124 = JR.toArray(this.instanceFilters)
+                            let jarr124 = this.instanceFilters
                             let mutable ji124 = 0
                             while ji124 < jarr124.Length do
-                                let mutable node : int = (box (jarr124.[ji124]) :?> int)
+                                let mutable node : int = jarr124.[ji124]
                                 ji124 <- ji124 + 1
                                 this.state.picks(node).restrict(this.selection)
             if this.behaviorAction then
                 let mutable action : GDExtensionExpression = (box (this.behaviorExpressions.get(this.type_)) :?> GDExtensionExpression)
                 let mutable i : int = 0
                 while i < this.selection.size() do
-                    this.selected_jfield <- i
-                    action.applyTo(this, this.selection.get(i), this.healthDefaults)
+                    this.selected <- i
+                    action.applyTo(this, (box (this.selection.get(i)) :?> GDGameLayer), this.healthDefaults)
                     i <- i + 1
                 jret <- true
                 jflow <- 1
@@ -4907,7 +4907,7 @@ type GDInstruction =
                                             let mutable chosen : bool = matches.choose(this.selection, this.state.instanceRandom)
                                             if chosen && (not (this.inverted)) then
                                                 matches.restrict(this.selection)
-                                                this.pick(picked, this.selection.get(0))
+                                                this.pick(picked, (box (this.selection.get(0)) :?> GDGameLayer))
                                             jret <- this.inverted <> chosen
                                             jflow <- 1
                                         if jflow = 0 then
@@ -4918,9 +4918,9 @@ type GDInstruction =
                                                 jflow <- 1
                                             if jflow = 0 then
                                                 let mutable found : bool = false
-                                                this.selected_jfield <- 0
-                                                while this.selected_jfield < this.selection.size() do
-                                                    let mutable layer : GDGameLayer = (box (this.selection.get(this.selected_jfield)) :?> GDGameLayer)
+                                                this.selected <- 0
+                                                while this.selected < this.selection.size() do
+                                                    let mutable layer : GDGameLayer = (box (this.selection.get(this.selected)) :?> GDGameLayer)
                                                     matches.consider(layer)
                                                     if (not (layer.isDestroyed())) && (this.inverted <> this.test(layer)) then
                                                         matches.include_(layer)
@@ -4929,12 +4929,12 @@ type GDInstruction =
                                                                 this.pick(picked, layer)
                                                             this.pick(this.createSource, layer)
                                                         found <- true
-                                                    this.selected_jfield <- this.selected_jfield + 1
+                                                    this.selected <- this.selected + 1
                                                 jret <- found
                                                 jflow <- 1
                                     if jflow = 0 then
                                         if JString.equals(this.type_, "PickNearest") then
-                                            ignore (this.state.nearestByNode.remove(this.nearestNode))
+                                            ignore (this.state.nearestByNode.remove(Integer.valueOf(this.nearestNode)))
                                             if this.selection.isEmpty() then
                                                 jret <- false
                                                 jflow <- 1
@@ -4942,34 +4942,34 @@ type GDInstruction =
                                                 let mutable x : float = this.n(1)
                                                 let mutable y : float = this.n(2)
                                                 let mutable nearest : GDGameLayer = (box (this.selection.get(0)) :?> GDGameLayer)
-                                                let mutable best : float = JMath.hypot((float (float (nearest.gdObject.CenterX())) - x), (float (float (nearest.gdObject.CenterY())) - y))
+                                                let mutable best : float = JMath.hypot(((float (nearest.gdObject.CenterX())) - x), ((float (nearest.gdObject.CenterY())) - y))
                                                 let jarr127 = JR.toArray(this.selection)
                                                 let mutable ji127 = 0
                                                 while ji127 < jarr127.Length do
                                                     let mutable candidate : GDGameLayer = (box (jarr127.[ji127]) :?> GDGameLayer)
                                                     ji127 <- ji127 + 1
-                                                    let mutable distance : float = JMath.hypot((float (float (candidate.gdObject.CenterX())) - x), (float (float (candidate.gdObject.CenterY())) - y))
+                                                    let mutable distance : float = JMath.hypot(((float (candidate.gdObject.CenterX())) - x), ((float (candidate.gdObject.CenterY())) - y))
                                                     if (if this.inverted then distance > best else distance < best) then
                                                         nearest <- candidate
                                                         best <- distance
                                                 this.pick(picked, nearest)
                                                 if this.nearestNode >= 0 then
-                                                    ignore (this.state.nearestByNode.put(this.nearestNode, nearest))
+                                                    ignore (this.state.nearestByNode.put(Integer.valueOf(this.nearestNode), nearest))
                                                 jret <- true
                                                 jflow <- 1
                                         if jflow = 0 then
-                                            if (this.nearestNode >= 0) && this.selection.contains(this.state.nearestByNode.get(this.nearestNode)) then
+                                            if (this.nearestNode >= 0) && this.selection.contains((box (this.state.nearestByNode.get(Integer.valueOf(this.nearestNode))) :?> GDGameLayer)) then
                                                 this.selection.clear()
-                                                ignore (this.selection.add(this.state.nearestByNode.get(this.nearestNode)))
+                                                ignore (this.selection.add((box (this.state.nearestByNode.get(Integer.valueOf(this.nearestNode))) :?> GDGameLayer)))
                                             if JString.equals(this.type_, "PickedInstancesCount") then
                                                 jret <- this.inverted <> this.matches(float (this.pickedCount(name, this.selection)), 1)
                                                 jflow <- 1
                                             if jflow = 0 then
                                                 let mutable action : bool = (((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((JString.startsWith(this.type_, "LevelSelector::LevelSelector::") && (not (JString.endsWith(this.type_, "::IsAnyLevelChosen")))) || (not (JR.same(this.orbitDefaults, GDInstruction.NO_ORBIT)))) || JString.equals(this.type_, "ObjectStack::ObjectStack::AddOnTop")) || JString.equals(this.type_, "ObjectStack::ObjectStack::Remove")) || JString.equals(this.type_, "ObjectStack::ObjectStack::Clear")) || JString.startsWith(this.type_, "Recolorizer::")) || JString.equals(this.type_, "PlayingCard::PlayingCard::SetCardId")) || JString.equals(this.type_, "GamepadTester::GamepadTester::SetPlayerId")) || JString.equals(this.type_, "CancellableDraggable::CancellableDraggable::CancelLastDragging")) || JString.equals(this.type_, "CancellableDraggable::CancellableDraggable::CancelLastDraggingS")) || JString.equals(this.type_, "Sticker::Sticker::Unstick")) || JString.equals(this.type_, "ObjectStack::ObjectStack::MoveInto")) || JString.equals(this.type_, "ObjectStack::ObjectStack::Shuffle")) || JString.equals(this.type_, "ThreeDFlip::ThreeDFlip::Flip")) || JString.equals(this.type_, "Territory::Territory::Initialize")) || JString.equals(this.type_, "PathPainter::PathPainter::Abort")) || JString.equals(this.type_, "PathPainter::PathPainter::Reset")) || JString.equals(this.type_, "PathPainter::PathPainter::DrawPathOnField")) || JString.equals(this.type_, "SpriteToggleSwitch::SpriteToggleSwitch::ToggleChecked")) || (JString.startsWith(this.type_, "Turret::Turret::") && (not (JString.equals(this.type_, "Turret::Turret::IsMoving"))))) || JString.equals(this.type_, "ThreeDFlip::ThreeDFlip::FlipToSecond")) || (JString.startsWith(this.type_, "Flash::Flash") && (not (JString.endsWith(this.type_, "::IsFlashing"))))) || JString.equals(this.type_, "ObjectSpawner::ObjectSpawner::SetSpawnerCapacity")) || JString.startsWith(this.type_, "VideoAction::")) || JString.equals(this.type_, "ObjectSpawner::ObjectSpawner::SetSpawnPeriod")) || JString.equals(this.type_, "ObjectSpawner::ObjectSpawner::SpawnObject")) || (((JString.startsWith(this.type_, "MarchingSquares::MarchingSquaresBehavior::") && (not (JString.endsWith(this.type_, "::ContainsPoint")))) && (not (JString.endsWith(this.type_, "::CheckFieldValue")))) && (not (JString.endsWith(this.type_, "::CheckFillOutside"))))) || JString.startsWith(this.type_, "PrimitiveDrawing::")) || (JString.startsWith(this.type_, "Physics2::Add") && JString.contains(this.type_, "Joint"))) || JString.equals(this.type_, "Physics2::SetFixedRotation")) || JString.equals(this.type_, "Physics2::SetDynamic")) || JString.equals(this.type_, "Physics2::ApplyImpulse")) || JString.equals(this.type_, "Physics2::ApplyForceTowardPosition")) || JString.equals(this.type_, "Physics2::SetStatic")) || JString.equals(this.type_, "Physics2::LinearVelocityX")) || JString.equals(this.type_, "Physics2::LinearVelocityY")) || JString.equals(this.type_, "Physics2::LinearVelocityAngle")) || JString.equals(this.type_, "Physics2::LinearDamping")) || JString.equals(this.type_, "Physics2::ApplyForce")) || JString.equals(this.type_, "Physics2::ApplyImpulseTowardPosition")) || JString.equals(this.type_, "Physics2::ApplyPolarImpulse")) || JString.equals(this.type_, "Physics2::ApplyPolarForce")) || JString.equals(this.type_, "Physics2::ApplyTorque")) || JString.equals(this.type_, "ModVarObjet")) || JString.equals(this.type_, "OpacityCapability::OpacityBehavior::SetValue")) || JString.equals(this.type_, "Player::PlayerBehavior::PutBomb")) || JString.equals(this.type_, "Player::PlayerBehavior::AllowToWalkOnBomb")) || JString.equals(this.type_, "Player::PlayerBehavior::SeparateFromBomb")) || JString.equals(this.type_, "PauseObjectTimer")) || JString.equals(this.type_, "UnPauseObjectTimer")) || JString.equals(this.type_, "RemoveObjectTimer")) || JString.equals(this.type_, "Delete")) || JString.equals(this.type_, "ResetObjectTimer")) || JString.equals(this.type_, "SetNumberObjectVariable")) || JString.equals(this.type_, "Tween::TweenBehavior::AddObjectPositionTween2")) || JString.equals(this.type_, "Tween::TweenBehavior::AddObjectOpacityTween2")) || JString.equals(this.type_, "Tween::AddObjectOpacityTween")) || JString.equals(this.type_, "Tween::AddObjectScaleTween")) || JString.equals(this.type_, "Tween::AddObjectAngleTween")) || JString.equals(this.type_, "Tween::AddObjectPositionTween")) || JString.equals(this.type_, "Tween::AddObjectPositionXTween")) || JString.equals(this.type_, "Tween::AddObjectPositionYTween")) || JString.equals(this.type_, "Tween::TweenBehavior::AddObjectPositionXTween2")) || JString.equals(this.type_, "Tween::TweenBehavior::AddObjectPositionYTween2")) || JString.equals(this.type_, "Tween::TweenBehavior::AddObjectScaleTween2")) || JString.equals(this.type_, "SetCenter")) || JString.equals(this.type_, "SetCenterX")) || JString.equals(this.type_, "SetCenterY")) || JString.equals(this.type_, "FlippableCapability::FlippableBehavior::FlipY")) || JString.equals(this.type_, "FlippableCapability::FlippableBehavior::FlipX")) || JString.equals(this.type_, "SpriteMultitouchJoystick::SpriteMultitouchJoystick::TeleportAndPress")) || JString.equals(this.type_, "SpriteMultitouchJoystick::SpriteMultitouchJoystick::ActivateControl")) || JString.equals(this.type_, "ActivateBehavior")) || JString.startsWith(this.type_, "TopDownMovementBehavior::Simulate")) || JString.equals(this.type_, "AdvancedJump::HorizontalDash::SimulateDashKey")) || JString.equals(this.type_, "AdvancedJump::DiveDash::SimulateDiveKey")) || JString.startsWith(this.type_, "HedgehogPlatformer::HedgehogCharacter::Simulate")) || JString.equals(this.type_, "HedgehogPlatformer::HedgehogCharacterRolling::SimulateSpindashOrJumpKey")) || JString.equals(this.type_, "PlatformBehavior::SimulateLeftKey")) || JString.equals(this.type_, "PlatformBehavior::SimulateRightKey")) || JString.equals(this.type_, "PlatformBehavior::SimulateJumpKey")) || JString.equals(this.type_, "PlatformBehavior::SimulateUpKey")) || JString.equals(this.type_, "PlatformBehavior::SimulateDownKey")) || JString.equals(this.type_, "PlatformBehavior::SimulateLadderKey")) || JString.equals(this.type_, "TextContainerCapability::TextContainerBehavior::SetValue")) || JString.equals(this.type_, "TextInput::TextInputObject::SetText")) || JString.equals(this.type_, "TextInput::TextInputObject::Focus")) || JString.equals(this.type_, "TextObject::String")) || JString.equals(this.type_, "EnableEffect")) || JString.equals(this.type_, "SetEffectStringParameter")) || JString.equals(this.type_, "SetEffectDoubleParameter")) || JString.equals(this.type_, "SnapToGrid::SnapObjectToVirtualGrid")) || JString.equals(this.type_, "SetStringObjectVariable")) || JString.equals(this.type_, "SetBooleanObjectVariable")) || JString.equals(this.type_, "SetObjectVariableAsBoolean")) || JString.equals(this.type_, "Sticker::Sticker::Stick")) || JString.equals(this.type_, "ToggleObjectVariableAsBoolean")) || JString.equals(this.type_, "PushStringToObjectVariable")) || JString.equals(this.type_, "PushNumberToObjectVariable")) || JString.equals(this.type_, "ObjectVariableRemoveAt")) || JString.equals(this.type_, "PlatformBehavior::SetCanJump")) || JString.equals(this.type_, "PlatformBehavior::JumpSpeed")) || JString.equals(this.type_, "PlatformBehavior::SimulateControl")) || JString.equals(this.type_, "PlatformBehavior::JumpSustainTime")) || JString.equals(this.type_, "PlatformBehavior::Gravity")) || JString.equals(this.type_, "PlatformBehavior::MaxFallingSpeed")) || JString.equals(this.type_, "PlatformerTrajectory::PlatformerEvaluator::SetJumpHeight")) || JString.equals(this.type_, "PlatformerTrajectory::PlatformerEvaluator::DrawJump")) || JString.equals(this.type_, "SetX")) || JString.equals(this.type_, "SetY")) || JString.equals(this.type_, "Show")) || JString.equals(this.type_, "Hide")) || JString.equals(this.type_, "BehaviorRemapper::RemapForPlatformer::SetCustom")) || JString.equals(this.type_, "PauseAnimation")) || JString.equals(this.type_, "PlayAnimation")) || JString.equals(this.type_, "AnimatableCapability::AnimatableBehavior::PauseAnimation")) || JString.equals(this.type_, "AnimatableCapability::AnimatableBehavior::PlayAnimation")) || JString.equals(this.type_, "BBText::SetWrappingWidth")) || JString.equals(this.type_, "BBText::SetColor")) || JString.equals(this.type_, "TextObject::Text::SetFontSize")) || JString.equals(this.type_, "TextObject::Scale")) || JString.equals(this.type_, "TextObject::WrappingWidth")) || JString.equals(this.type_, "ResourceBar::ResourceBar::SetValue")) || JString.equals(this.type_, "PanelSpriteContinuousBar::PanelSpriteContinuousBar::SetValue")) || JString.equals(this.type_, "PanelSpriteContinuousBar::PanelSpriteContinuousBar::SetMaxValue")) || JString.equals(this.type_, "Tween::StopTween")) || JString.equals(this.type_, "Tween::TweenBehavior::AddObjectVariableTween3")) || JString.equals(this.type_, "Tween::TweenBehavior::AddObjectOpacityTween3")) || (JString.startsWith(this.type_, "AbilityBar::AbilityBar::") && (not (JString.endsWith(this.type_, "::WasTriggered"))))) || JString.equals(this.type_, "ScoreCounter::ScoreCounter::SetScore")) || JString.equals(this.type_, "PanelSpriteButton::PanelSpriteButton::SetLabelText")) || JString.equals(this.type_, "PanelSpriteButton::PanelSpriteButton::SetOpacity")) || JString.equals(this.type_, "PanelSpriteButton::PanelSpriteButton::Activate")) || JString.equals(this.type_, "TopDownMovementBehavior::MaxSpeed")) || JString.equals(this.type_, "TopDownMovementBehavior::Deceleration")) || JString.startsWith(this.type_, "TileMap::Set")) || JString.equals(this.type_, "TopDownMovementBehavior::IgnoreDefaultControls")) || JString.equals(this.type_, "ChangeLayer")) || JString.equals(this.type_, "ChangeScaleWidth")) || JString.equals(this.type_, "ChangeScaleHeight")) || JString.equals(this.type_, "SetXY")) || JString.equals(this.type_, "MettreXY")) || JString.equals(this.type_, "MettreX")) || JString.equals(this.type_, "MettreY")) || JString.equals(this.type_, "Health::Health::Hit")) || JString.equals(this.type_, "Health::Health::SetHealth")) || JString.equals(this.type_, "MagneticEffect::MagneticEffect::Attraction")) || JString.equals(this.type_, "MagneticEffect::MagneticEffect::StopAttraction")) || (JString.startsWith(this.type_, "RectangleMovement::RectangleMovement::") && (not (JString.contains(this.type_, "::Is"))))) || JString.equals(this.type_, "CurvedMovement::SpeedPathMovement::SetPath")) || JString.equals(this.type_, "CurvedMovement::SpeedPathMovement::SetPositionOnPath")) || JString.equals(this.type_, "CurvedMovement::SpeedPathMovement::AccelarateAt")) || JString.equals(this.type_, "AddForceVers")) || JString.equals(this.type_, "AddForceTowardObject")) || JString.equals(this.type_, "PutAroundPosition")) || JString.equals(this.type_, "PutAroundObject")) || JString.equals(this.type_, "AddForceAL")) || JString.equals(this.type_, "AddForceXY")) || JString.equals(this.type_, "ChangeScale")) || JString.equals(this.type_, "ChangePlan")) || JString.equals(this.type_, "SetZOrder")) || JString.equals(this.type_, "AnimatableCapability::AnimatableBehavior::SetSpeedScale")) || JString.equals(this.type_, "SpineObject::SpineObject::SetAnimation")) || JString.equals(this.type_, "ChangeAnimationSpeedScale")) || JString.equals(this.type_, "PlatformBehavior::MaxSpeed")) || JString.equals(this.type_, "FlipX")) || JString.equals(this.type_, "AnimatableCapability::AnimatableBehavior::SetName")) || JString.startsWith(this.type_, "Bounce::Bounce::BounceOff")) || JString.equals(this.type_, "SpriteToggleSwitch::SpriteToggleSwitch::SetChecked")) || JString.equals(this.type_, "DraggablePhysics::DraggablePhysics::SetMaxForce")) || JString.equals(this.type_, "DraggablePhysics::DraggablePhysics::SetMouseButton")) || JString.equals(this.type_, "DraggablePhysics::DraggablePhysics::SetFrequency")) || JString.equals(this.type_, "DraggablePhysics::DraggablePhysics::SetDamping")) || JString.equals(this.type_, "DraggablePhysics::DraggablePhysics::ReleaseDrag")) || JString.equals(this.type_, "PanelSpriteSlider::PanelSpriteSlider::SetValue")) || JString.equals(this.type_, "PanelSpriteSlider::PanelSpriteSlider::Activate")) || JString.equals(this.type_, "ScalableCapability::ScalableBehavior::SetX")) || JString.equals(this.type_, "ScalableCapability::ScalableBehavior::SetY")) || JString.equals(this.type_, "ResizableCapability::ResizableBehavior::SetWidth")) || JString.equals(this.type_, "ResizableCapability::ResizableBehavior::SetHeight")) || JString.equals(this.type_, "FaceForward::FaceForward::SetRotationSpeed")) || JString.equals(this.type_, "Checkbox::Checkbox::SetChecked")) || JString.equals(this.type_, "DraggableSliderControl::DraggableSliderControl::SetValue")) || JString.equals(this.type_, "DraggableSliderControl::DraggableSliderControl::SetValueMax")) || JString.equals(this.type_, "BitmapText::SetTint")) || JString.equals(this.type_, "BitmapText::BitmapTextObject::SetText")) || JString.equals(this.type_, "BitmapText::BitmapTextObject::SetOpacity")) || JString.equals(this.type_, "ScalableCapability::ScalableBehavior::SetValue")) || JString.equals(this.type_, "ChangeColor")) || JString.equals(this.type_, "Opacity")) || JString.equals(this.type_, "Rotate")) || JString.equals(this.type_, "RotateTowardPosition")) || JString.equals(this.type_, "TourneVersPos")) || JString.equals(this.type_, "TourneVers")) || JString.equals(this.type_, "MultitouchJoystick::MultitouchJoystick::ActivateJoystick")) || JString.equals(this.type_, "RotateTowardAngle")) || JString.equals(this.type_, "TiledUnitsBar::TiledUnitsBar::SetValue")) || JString.equals(this.type_, "TiledSpriteObject::Width")) || JString.equals(this.type_, "TiledSpriteObject::SetOpacity")) || JString.equals(this.type_, "TiledSpriteObject::XOffset")) || JString.equals(this.type_, "TiledSpriteObject::YOffset")) || JString.equals(this.type_, "SeparateFromObjects")) || JString.equals(this.type_, "AddForceTowardPosition")) || JString.equals(this.type_, "PathfindingBehavior::MaxSpeed")) || JString.equals(this.type_, "PathfindingBehavior::SetDestination")) || JString.equals(this.type_, "NavMeshPathfinding::MoveTo")) || JString.equals(this.type_, "CharacterMovement::ChooseAnimationDirection")) || JString.equals(this.type_, "DrawPathfinding::DrawPathfinding::DrawPathfinding")) || JString.equals(this.type_, "SetAngle")) || JString.equals(this.type_, "ChangeDirection")) || JString.equals(this.type_, "Arreter")) || JString.equals(this.type_, "ClearForces")) || JString.equals(this.type_, "ChangeSprite")) || JString.equals(this.type_, "ChangeAnimation")) || JString.equals(this.type_, "SetAnimationName")) || JString.equals(this.type_, "AnimatableCapability::AnimatableBehavior::SetIndex")
                                                 let mutable end_ : int = this.selection.size()
-                                                this.selected_jfield <- 0
-                                                while jflow = 0 && (this.selected_jfield < end_) do
-                                                    let mutable layer : GDGameLayer = (box (this.selection.get(this.selected_jfield)) :?> GDGameLayer)
+                                                this.selected <- 0
+                                                while jflow = 0 && (this.selected < end_) do
+                                                    let mutable layer : GDGameLayer = (box (this.selection.get(this.selected)) :?> GDGameLayer)
                                                     if action then
                                                         if (not (JString.isEmpty(this.buttonFilter))) && (this.buttonInverted = this.buttonMatches(layer, this.buttonFilter)) then
                                                             jflow <- 200128
@@ -4983,7 +4983,7 @@ type GDInstruction =
                                                         jret <- true
                                                         jflow <- 1
                                                     if jflow = 200128 then jflow <- 0
-                                                    if jflow = 0 then this.selected_jfield <- this.selected_jfield + 1
+                                                    if jflow = 0 then this.selected <- this.selected + 1
                                                 if jflow = 100128 then jflow <- 0
                                                 if jflow = 0 then
                                                     jret <- action
@@ -4994,15 +4994,15 @@ type GDInstruction =
         let mutable jflow = 0
         let mutable jret : bool = Unchecked.defaultof<bool>
         if JString.equals("GamepadTester::GamepadTester::PlayerId", this.type_) then
-            jret <- (layer.gamepadTester.Length > 0) && this.matches(layer.gamepadTester.[0].player, 1)
+            jret <- (layer.gamepadTester.Length > 0) && this.matches(float (layer.gamepadTester.[0].player), 1)
             jflow <- 1
         if jflow = 0 then
             if JString.equals("ResizableCapability::ResizableBehavior::Width", this.type_) then
-                jret <- this.matches((if (JR.same(layer.strokeSurface, GDStrokeSurface.EMPTY)) then layer.gdObject.width_jfield else layer.strokeSurface.width()), 2)
+                jret <- this.matches(float ((if (JR.same(layer.strokeSurface, GDStrokeSurface.EMPTY)) then layer.gdObject.width else layer.strokeSurface.width())), 2)
                 jflow <- 1
             if jflow = 0 then
                 if JString.equals("ResizableCapability::ResizableBehavior::Height", this.type_) then
-                    jret <- this.matches((if (JR.same(layer.strokeSurface, GDStrokeSurface.EMPTY)) then layer.gdObject.height_jfield else layer.strokeSurface.height()), 2)
+                    jret <- this.matches(float ((if (JR.same(layer.strokeSurface, GDStrokeSurface.EMPTY)) then layer.gdObject.height else layer.strokeSurface.height())), 2)
                     jflow <- 1
                 if jflow = 0 then
                     if JString.startsWith(this.type_, "PathPainter::PathPainter::") then
@@ -5041,7 +5041,7 @@ type GDInstruction =
                             jflow <- 1
                         if jflow = 0 then
                             if JString.equals("ObjectStack::ObjectStack::CheckHeight", this.type_) then
-                                jret <- float (float (this.state.stack(layer).size())) = this.n(2)
+                                jret <- (float (this.state.stack(layer).size())) = this.n(2)
                                 jflow <- 1
                             if jflow = 0 then
                                 if JString.equals("MarchingSquares::MarchingSquaresBehavior::ContainsPoint", this.type_) then
@@ -5116,10 +5116,10 @@ type GDInstruction =
                                                                                                     if ((JString.equals("ObjectStack::Contains", this.type_) || JString.equals("ObjectStack::ContainsAt", this.type_)) || JString.equals("ObjectStack::HasOnTop", this.type_)) || JString.equals("ObjectStack::ContainsBetween", this.type_) then
                                                                                                         let mutable owners : ArrayList = (new ArrayList())
                                                                                                         this.collect(this.p(1), owners)
-                                                                                                        let jarr130 = JR.toArray(this.context)
+                                                                                                        let jarr130 = this.context
                                                                                                         let mutable ji130 = 0
                                                                                                         while jflow = 0 && (ji130 < jarr130.Length) do
-                                                                                                            let mutable candidate : GDGameLayer = (box (jarr130.[ji130]) :?> GDGameLayer)
+                                                                                                            let mutable candidate : GDGameLayer = jarr130.[ji130]
                                                                                                             ji130 <- ji130 + 1
                                                                                                             if (not (JR.same(candidate, null))) && owners.contains(candidate) then
                                                                                                                 ignore (owners.clear())
@@ -5174,7 +5174,7 @@ type GDInstruction =
                                                                                                                         if JString.equals(this.type_, "Swipe::Swipe::IsDone") then
                                                                                                                             let mutable gesture : Swipe = this.state.objectSwipe
                                                                                                                             gesture.enabled <- true
-                                                                                                                            jret <- ((gesture.endFrame = this.state.frameIndex()) && (float (float (gesture.end_ - gesture.start)) <= (this.swipeSeconds * float (1000.0)))) && (gesture.measure("Length") >= this.swipeDistance)
+                                                                                                                            jret <- ((gesture.endFrame = this.state.frameIndex()) && ((float (gesture.end_ - gesture.start)) <= (this.swipeSeconds * (1000.0)))) && (gesture.measure("Length") >= this.swipeDistance)
                                                                                                                             jflow <- 1
                                                                                                                         if jflow = 0 then
                                                                                                                             if JString.equals("DraggableSliderControl::DraggableSliderControl::IsBeingDragged", this.type_) && this.state.hasViewControl(layer) then
@@ -5207,12 +5207,12 @@ type GDInstruction =
                                                                                                                                                     let mutable p : int = 2
                                                                                                                                                     while p < this.parameters.Length do
                                                                                                                                                         this.collect(this.p(p), others)
-                                                                                                                                                        args.[p + 1] <- (if others.isEmpty() then this.s(p) else others.get(0))
+                                                                                                                                                        args.[p + 1] <- (if others.isEmpty() then (box (this.s(p))) else (box (others.get(0))))
                                                                                                                                                         p <- p + 1
                                                                                                                                                     ignore (node.processExtensionParams(args, (Array.zeroCreate<int> (args.Length)), (Array.zeroCreate<int64> (args.Length)), (Array.zeroCreate<float32> (args.Length))))
                                                                                                                                                     let mutable result : obj = node.getReturnValue()
                                                                                                                                                     if ((box (result) :? string)) && (this.parameters.Length >= 4) then
-                                                                                                                                                        jret <- GDInstructionOperands.compare(JString.compareTo(((box (result) :?> string)), this.s(3)), this.p(2), 0.0)
+                                                                                                                                                        jret <- GDInstructionOperands.compare(float (JString.compareTo(((box (result) :?> string)), this.s(3))), this.p(2), 0.0)
                                                                                                                                                         jflow <- 1
                                                                                                                                                     if jflow = 0 then
                                                                                                                                                         if (((box (result) :? Number)) && (this.parameters.Length >= 4)) && (((JString.equals("=", this.p(2)) || JString.equals("!=", this.p(2))) || JString.startsWith(this.p(2), "<")) || JString.startsWith(this.p(2), ">")) then
@@ -5261,12 +5261,12 @@ type GDInstruction =
                                                                                                                                                                     jflow <- 1
                                                                                                                                                                 if jflow = 0 then
                                                                                                                                                                     if JString.endsWith(this.type_, "8Way") then
-                                                                                                                                                                        let mutable vertical : string = (if JMath.abs(stickY) > (0.4142 * JMath.abs(stickX)) then ((if stickY < float (0.0) then "Down" else "Up")) else "")
-                                                                                                                                                                        let mutable horizontal : string = (if JMath.abs(stickX) > (0.4142 * JMath.abs(stickY)) then ((if stickX < float (0.0) then "Left" else "Right")) else "")
+                                                                                                                                                                        let mutable vertical : string = (if JMath.abs(stickY) > (0.4142 * JMath.abs(stickX)) then ((if stickY < (0.0) then "Down" else "Up")) else "")
+                                                                                                                                                                        let mutable horizontal : string = (if JMath.abs(stickX) > (0.4142 * JMath.abs(stickY)) then ((if stickX < (0.0) then "Left" else "Right")) else "")
                                                                                                                                                                         jret <- JString.equalsIgnoreCase((JR.nn(vertical) + JR.nn(horizontal)), this.s(1))
                                                                                                                                                                         jflow <- 1
                                                                                                                                                                     if jflow = 0 then
-                                                                                                                                                                        let mutable pushed : string = (if JMath.abs(stickX) > JMath.abs(stickY) then ((if stickX < float (0.0) then "Left" else "Right")) else ((if stickY < float (0.0) then "Down" else "Up")))
+                                                                                                                                                                        let mutable pushed : string = (if JMath.abs(stickX) > JMath.abs(stickY) then ((if stickX < (0.0) then "Left" else "Right")) else ((if stickY < (0.0) then "Down" else "Up")))
                                                                                                                                                                         jret <- JString.equalsIgnoreCase(pushed, this.s(1))
                                                                                                                                                                         jflow <- 1
                                                                                                                                                         jfall133 <- true
@@ -5275,7 +5275,7 @@ type GDInstruction =
                                                                                                                                                         jflow <- 1
                                                                                                                                                         jfall133 <- true
                                                                                                                                                     if jflow = 0 && (jfall133 || jsw133 = "TopDownMovementBehavior::IsMoving") then
-                                                                                                                                                        jret <- (this.state.topDown.moving(layer) || (layer.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled() <> 0)) || (layer.getVelocityProperties().getVelocityYBasicDecimalP().getUnscaled() <> 0)
+                                                                                                                                                        jret <- (this.state.topDown.moving(layer) || (layer.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled() <> (0L))) || (layer.getVelocityProperties().getVelocityYBasicDecimalP().getUnscaled() <> (0L))
                                                                                                                                                         jflow <- 1
                                                                                                                                                         jfall133 <- true
                                                                                                                                                     if jflow = 0 && (jfall133 || jsw133 = "Distance") then
@@ -5287,7 +5287,7 @@ type GDInstruction =
                                                                                                                                                         while jflow = 0 && (ji134 < jarr134.Length) do
                                                                                                                                                             let mutable otherLayer : GDGameLayer = (box (jarr134.[ji134]) :?> GDGameLayer)
                                                                                                                                                             ji134 <- ji134 + 1
-                                                                                                                                                            if ((not (JR.same(layer, otherLayer))) && (not (otherLayer.isDestroyed()))) && (float (JMath.hypot(float (otherLayer.gdObject.CenterX() - anyType.CenterX()), float (otherLayer.gdObject.CenterY() - anyType.CenterY()))) < limit) then
+                                                                                                                                                            if ((not (JR.same(layer, otherLayer))) && (not (otherLayer.isDestroyed()))) && (JMath.hypot(float (otherLayer.gdObject.CenterX() - anyType.CenterX()), float (otherLayer.gdObject.CenterY() - anyType.CenterY())) < limit) then
                                                                                                                                                                 jret <- true
                                                                                                                                                                 jflow <- 1
                                                                                                                                                             if jflow = 200134 then jflow <- 0
@@ -5313,7 +5313,7 @@ type GDInstruction =
                                                                                                                                                         jflow <- 1
                                                                                                                                                         jfall133 <- true
                                                                                                                                                     if jflow = 0 && (jfall133 || jsw133 = "Sprite") then
-                                                                                                                                                        jret <- this.matches(layer.getIndexedAnimationInterface().getFrame(), 1)
+                                                                                                                                                        jret <- this.matches(float (layer.getIndexedAnimationInterface().getFrame()), 1)
                                                                                                                                                         jflow <- 1
                                                                                                                                                         jfall133 <- true
                                                                                                                                                     if jflow = 0 && (jfall133 || jsw133 = "PathfindingBehavior::PathfindingBehavior::MovementAngleIsAround") then
@@ -5361,11 +5361,11 @@ type GDInstruction =
                                                                                                                                                         jflow <- 1
                                                                                                                                                         jfall133 <- true
                                                                                                                                                     if jflow = 0 && (jfall133 || jsw133 = "ResizableCapability::ResizableBehavior::Width") then
-                                                                                                                                                        jret <- this.matches(float (anyType.width_jfield), 2)
+                                                                                                                                                        jret <- this.matches(float (anyType.width), 2)
                                                                                                                                                         jflow <- 1
                                                                                                                                                         jfall133 <- true
                                                                                                                                                     if jflow = 0 && (jfall133 || jsw133 = "ResizableCapability::ResizableBehavior::Height") then
-                                                                                                                                                        jret <- this.matches(float (anyType.height_jfield), 2)
+                                                                                                                                                        jret <- this.matches(float (anyType.height), 2)
                                                                                                                                                         jflow <- 1
                                                                                                                                                         jfall133 <- true
                                                                                                                                                     if jflow = 0 && (jfall133 || jsw133 = "ScaleWidth") then
@@ -5498,7 +5498,7 @@ type GDInstruction =
                                                                                                                                                         jfall133 <- true
                                                                                                                                                     if jflow = 0 && (jfall133 || jsw133 = "NumberObjectVariable") then
                                                                                                                                                         let mutable objectNumber : obj = this.variables.get(anyType, this.p(1))
-                                                                                                                                                        jret <- this.matches((if (box (objectNumber) :? Number) then ((box (objectNumber) :?> Number)).doubleValue() else float (0)), 2)
+                                                                                                                                                        jret <- this.matches((if (box (objectNumber) :? Number) then ((box (objectNumber) :?> Number)).doubleValue() else 0.0), 2)
                                                                                                                                                         jflow <- 1
                                                                                                                                                         jfall133 <- true
                                                                                                                                                     if jflow = 0 && (jfall133 || jsw133 = "StringObjectVariable") then
@@ -5508,7 +5508,7 @@ type GDInstruction =
                                                                                                                                                         jfall133 <- true
                                                                                                                                                     if jflow = 0 && (jfall133 || jsw133 = "IsEffectEnabled") then
                                                                                                                                                         let mutable effect : string = this.s(1)
-                                                                                                                                                        jret <- anyType.hasEffect(effect) && (not (JString.equals("false", this.state.effects(layer).get(effect))))
+                                                                                                                                                        jret <- anyType.hasEffect(effect) && (not (JString.equals("false", (box (this.state.effects(layer).get(effect)) :?> string))))
                                                                                                                                                         jflow <- 1
                                                                                                                                                         jfall133 <- true
                                                                                                                                                     if jflow = 0 && (jfall133 || jsw133 = "Checkbox::Checkbox::IsChecked") then
@@ -5540,7 +5540,7 @@ type GDInstruction =
                                                                                                                                                         jflow <- 1
                                                                                                                                                         jfall133 <- true
                                                                                                                                                     if jflow = 0 && (jfall133 || jsw133 = "Arret") then
-                                                                                                                                                        jret <- ((layer.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled() = 0) && (layer.getVelocityProperties().getVelocityYBasicDecimalP().getUnscaled() = 0)) && (layer.getVelocityProperties().getVelocityZBasicDecimalP().getUnscaled() = 0)
+                                                                                                                                                        jret <- ((layer.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled() = (0L)) && (layer.getVelocityProperties().getVelocityYBasicDecimalP().getUnscaled() = (0L))) && (layer.getVelocityProperties().getVelocityZBasicDecimalP().getUnscaled() = (0L))
                                                                                                                                                         jflow <- 1
                                                                                                                                                         jfall133 <- true
                                                                                                                                                     if jflow = 0 && (jfall133 || jsw133 = "Animation") then
@@ -5600,15 +5600,15 @@ type GDInstruction =
                                                                                                                                                         jflow <- 1
                                                                                                                                                         jfall133 <- true
                                                                                                                                                     if jflow = 0 && (jfall133 || jsw133 = "FlippableCapability::FlippableBehavior::FlippedX") then
-                                                                                                                                                        jret <- anyType.scaleX < float32 (0.0f)
+                                                                                                                                                        jret <- anyType.scaleX < (0.0f)
                                                                                                                                                         jflow <- 1
                                                                                                                                                         jfall133 <- true
                                                                                                                                                     if jflow = 0 && (jfall133 || jsw133 = "FlippableCapability::FlippableBehavior::FlippedY") then
-                                                                                                                                                        jret <- anyType.scaleY < float32 (0.0f)
+                                                                                                                                                        jret <- anyType.scaleY < (0.0f)
                                                                                                                                                         jflow <- 1
                                                                                                                                                         jfall133 <- true
                                                                                                                                                     if jflow = 0 && (jfall133 || jsw133 = "HasNoForces") then
-                                                                                                                                                        jret <- ((this.state.eventForces.speed(layer) = float (0.0)) && (layer.isMovingX() = 0)) && (layer.isMovingY() = 0)
+                                                                                                                                                        jret <- ((this.state.eventForces.speed(layer) = (0.0)) && (layer.isMovingX() = 0)) && (layer.isMovingY() = 0)
                                                                                                                                                         jflow <- 1
                                                                                                                                                         jfall133 <- true
                                                                                                                                                     if jflow = 0 && (jfall133 || jsw133 = "DraggableBehavior::Dragged") then
@@ -5638,7 +5638,7 @@ type GDInstruction =
                                                                                                                                                         jflow <- 1
                                                                                                                                                         jfall133 <- true
                                                                                                                                                     if jflow = 0 && (jfall133 || jsw133 = "CollisionPoint") then
-                                                                                                                                                        jret <- this.state.platforms.contains(layer, int (JMath.round((this.n(1) + (this.originX * float (float (JMath.abs(anyType.scaleX))))))), int (JMath.round((this.n(2) + (this.originY * float (float (JMath.abs(anyType.scaleY))))))))
+                                                                                                                                                        jret <- this.state.platforms.contains(layer, int (JMath.round((this.n(1) + (this.originX * (float (JMath.abs(anyType.scaleX))))))), int (JMath.round((this.n(2) + (this.originY * (float (JMath.abs(anyType.scaleY))))))))
                                                                                                                                                         jflow <- 1
                                                                                                                                                         jfall133 <- true
                                                                                                                                                     if jflow = 0 && (jfall133 || jsw133 = "SpineObject::SpineObject::Animation") then
@@ -5666,11 +5666,11 @@ type GDInstruction =
                                                                                                                                                         jflow <- 1
                                                                                                                                                         jfall133 <- true
                                                                                                                                                     if jflow = 0 && (jfall133 || jsw133 = "AngleOfDisplacement" || jsw133 = "IsTotalForceAngleAround") then
-                                                                                                                                                        let mutable vx : float = layer.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled()
-                                                                                                                                                        let mutable vy : float = layer.getVelocityProperties().getVelocityYBasicDecimalP().getUnscaled()
-                                                                                                                                                        let mutable angle : float = (if this.state.eventForces.speed(layer) > float (0.0) then this.state.eventForces.angle(layer) else JMath.toDegrees(JMath.atan2(vy, vx)))
+                                                                                                                                                        let mutable vx : float = float (layer.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled())
+                                                                                                                                                        let mutable vy : float = float (layer.getVelocityProperties().getVelocityYBasicDecimalP().getUnscaled())
+                                                                                                                                                        let mutable angle : float = (if this.state.eventForces.speed(layer) > (0.0) then this.state.eventForces.angle(layer) else JMath.toDegrees(JMath.atan2(vy, vx)))
                                                                                                                                                         if JString.equals("AngleOfDisplacement", this.type_) then
-                                                                                                                                                            jret <- JMath.abs((this.n(1) - ((if angle < float (0.0) then angle + float (360.0) else angle)))) < (this.n(2) / float (2.0))
+                                                                                                                                                            jret <- JMath.abs((this.n(1) - ((if angle < (0.0) then angle + (360.0) else angle)))) < (this.n(2) / (2.0))
                                                                                                                                                             jflow <- 1
                                                                                                                                                         if jflow = 0 then
                                                                                                                                                             jret <- GDInstruction.around(angle, this.n(1), this.n(2))
@@ -5685,12 +5685,12 @@ type GDInstruction =
     
     static member around(angle: float, target: float, tolerance: float) : bool =
         GDInstruction.jclinit()
-        float (JMath.abs(JMath.IEEEremainder((angle - target), 360))) <= tolerance
+        JMath.abs(JMath.IEEEremainder((angle - target), 360.0)) <= tolerance
     
     member this.centerPosition(position: int, size: int, op: int) : int =
         let mutable jflow = 0
         let mutable jret : int = Unchecked.defaultof<int>
-        let mutable center : float = float (float (position)) + (float (float (size)) * 0.5)
+        let mutable center : float = (float (position)) + ((float (size)) * 0.5)
         let mutable value : float = this.n((op + 1))
         let jsw137 = this.p(op)
         let mutable jfall137 = false
@@ -5703,15 +5703,15 @@ type GDInstruction =
             jflow <- 1
             jfall137 <- true
         if jflow = 0 && (jfall137 || jsw137 = "*") then
-            jret <- JR.d2i(float (((center * value) - (float (float (size)) * 0.5))))
+            jret <- JR.d2i(float (((center * value) - ((float (size)) * 0.5))))
             jflow <- 1
             jfall137 <- true
         if jflow = 0 && (jfall137 || jsw137 = "/") then
-            jret <- (if value = float (0.0) then position else JR.d2i(float (((center / value) - (float (float (size)) * 0.5)))))
+            jret <- (if value = (0.0) then position else JR.d2i(float (((center / value) - ((float (size)) * 0.5)))))
             jflow <- 1
             jfall137 <- true
         if jflow = 0 && (jfall137 || not (false || jsw137 = "+" || jsw137 = "-" || jsw137 = "*" || jsw137 = "/")) then
-            jret <- JR.d2i(float ((value - (float (float (size)) * 0.5))))
+            jret <- JR.d2i(float ((value - ((float (size)) * 0.5))))
             jflow <- 1
             jfall137 <- true
         if jflow = 100137 then jflow <- 0
@@ -5725,21 +5725,21 @@ type GDInstruction =
             jret <- false
             jflow <- 1
         if jflow = 0 then
-            let mutable surface : int = this.selection.get(0).getYP()
+            let mutable surface : int = ((box (this.selection.get(0)) :?> GDGameLayer)).getYP()
             this.collect(this.p(2), this.selection)
-            this.selected_jfield <- 0
-            while jflow = 0 && (this.selected_jfield < this.selection.size()) do
-                let mutable source : GDGameLayer = (box (this.selection.get(this.selected_jfield)) :?> GDGameLayer)
+            this.selected <- 0
+            while jflow = 0 && (this.selected < this.selection.size()) do
+                let mutable source : GDGameLayer = (box (this.selection.get(this.selected)) :?> GDGameLayer)
                 if source.isDestroyed() then
                     jflow <- 200138
                 if jflow = 0 then
                     if not (this.state.reflections.containsKey(source)) then
                         ignore (this.state.reflections.put(source, (new HashMap())))
-                    let mutable copies : HashMap = this.state.reflections.get(source)
+                    let mutable copies : HashMap = (box (this.state.reflections.get(source)) :?> HashMap)
                     let mutable target : string = this.p(1)
                     let mutable x : int = source.getXP()
-                    let mutable y : int = (((2 * surface) - source.getYP()) - source.gdObject.height_jfield) + JR.d2i(float (this.n(3)))
-                    if (not (copies.containsKey(target))) || copies.get(target).isDestroyed() then
+                    let mutable y : int = (((2 * surface) - source.getYP()) - source.gdObject.height) + JR.d2i(float (this.n(3)))
+                    if (not (copies.containsKey(target))) || ((box (copies.get(target)) :?> GDGameLayer)).isDestroyed() then
                         ignore (copies.put(target, factory.create(this.state, x, y, this.s(7))))
                     let mutable mirror : GDGameLayer = (box (copies.get(target)) :?> GDGameLayer)
                     if JString.equals("yes", this.p(8)) || JString.equals("true", this.p(8)) then
@@ -5747,10 +5747,10 @@ type GDInstruction =
                         ignore (copies.remove(target))
                         jflow <- 200138
                     if jflow = 0 then
-                        mirror.setVisible((source.isVisible() && (float (float (y)) >= (float (float (source.getYP())) + this.n(9)))))
+                        mirror.setVisible((source.isVisible() && ((float (y)) >= ((float (source.getYP())) + this.n(9)))))
                         mirror.reflect(source, x, y, JR.d2i(float (this.n(4))))
                 if jflow = 200138 then jflow <- 0
-                if jflow = 0 then this.selected_jfield <- this.selected_jfield + 1
+                if jflow = 0 then this.selected <- this.selected + 1
             if jflow = 100138 then jflow <- 0
             if jflow = 0 then
                 jret <- true
@@ -5774,8 +5774,8 @@ type GDInstruction =
                     if not (GDInstruction.fieldContact(obstacle.field, layer, shift)) then
                         jflow <- 200139
                     if jflow = 0 then
-                        let mutable horizontal : bool = shift.[0] <> float (0.0)
-                        let mutable sign : int = (if ((if horizontal then shift.[0] else shift.[1])) < float (0.0) then -1 else 1)
+                        let mutable horizontal : bool = shift.[0] <> (0.0)
+                        let mutable sign : int = (if ((if horizontal then shift.[0] else shift.[1])) < (0.0) then -1 else 1)
                         if horizontal then
                             let mutable value : int64 = layer.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled()
                             ignore (layer.getVelocityProperties().getVelocityXBasicDecimalP().setint((sign * int (JMath.abs(value)))))
@@ -5788,7 +5788,7 @@ type GDInstruction =
                         layer.updateGDObject(0L)
                         jflow <- 100139
                 if jflow = 0 then
-                    if ((obstacle.gdObject.orbitSurface && (int (int (layer.gdObject.Angle())) = 0)) && (this.state.eventForces.speed(layer) > float (0.0))) && JString.equals(this.type_, "Bounce::Bounce::BounceOff") then
+                    if ((obstacle.gdObject.orbitSurface && ((int (layer.gdObject.Angle())) = 0)) && (this.state.eventForces.speed(layer) > (0.0))) && JString.equals(this.type_, "Bounce::Bounce::BounceOff") then
                         let mutable contact : float[] = (Array.zeroCreate<float> (3))
                         if not (GDInstruction.orbitContact(obstacle.gdObject, layer.gdObject, contact)) then
                             jflow <- 200139
@@ -5843,7 +5843,7 @@ type GDInstruction =
             jflow <- 1
             jfall140 <- true
         if jflow = 0 && (jfall140 || jsw140 = "/") then
-            jret <- (if operand = float (0.0) then current else current / operand)
+            jret <- (if operand = (0.0) then current else current / operand)
             jflow <- 1
             jfall140 <- true
         if jflow = 0 && (jfall140 || not (false || jsw140 = "+" || jsw140 = "-" || jsw140 = "*" || jsw140 = "/")) then
@@ -5889,16 +5889,16 @@ type GDInstruction =
                 if true then
                     let mutable x : float = this.n(3)
                     let mutable y : float = this.n(4)
-                    let mutable start : bool = (surface.width() = 0) && (this.state.pressNumber() > int64 (0L))
+                    let mutable start : bool = (surface.width() = 0) && (this.state.pressNumber() > (0L))
                     let mutable priorX : float = (if start then x else this.n(1))
                     let mutable priorY : float = (if start then y else this.n(2))
-                    surface.stroke((priorX - float (float (layer.getXP()))), (priorY - float (float (layer.getYP()))), (x - float (float (layer.getXP()))), (y - float (float (layer.getYP()))), this.n(5))
+                    surface.stroke((priorX - (float (layer.getXP()))), (priorY - (float (layer.getYP()))), (x - (float (layer.getXP()))), (y - (float (layer.getYP()))), this.n(5))
                     jflow <- 1
                 jfall141 <- true
             if jflow = 0 && (jfall141 || jsw141 = "PrimitiveDrawing::Circle") then
-                let mutable centerX : float = this.n(1) - float (float (layer.getXP()))
-                let mutable centerY : float = this.n(2) - float (float (layer.getYP()))
-                surface.stroke(centerX, centerY, centerX, centerY, (float (2.0) * this.n(3)))
+                let mutable centerX : float = this.n(1) - (float (layer.getXP()))
+                let mutable centerY : float = this.n(2) - (float (layer.getYP()))
+                surface.stroke(centerX, centerY, centerX, centerY, ((2.0) * this.n(3)))
                 jflow <- 1
                 jfall141 <- true
             if jflow = 0 && (jfall141 || not (false || jsw141 = "PrimitiveDrawing::Drawer::ClearShapes" || jsw141 = "PrimitiveDrawing::OutlineColor" || jsw141 = "PrimitiveDrawing::FillColor" || jsw141 = "PrimitiveDrawing::LineV2" || jsw141 = "PrimitiveDrawing::Circle")) then
@@ -5919,7 +5919,7 @@ type GDInstruction =
                     flash.period(this.adjusted(flash.period(), 2))
                 elif JString.endsWith(this.type_, "::Flash") then
                     let mutable opacity : bool = JString.equals(kind, "FlashOpacity")
-                    flash.start(layer, this.state, this.n((if opacity then 3 else 2)), (if JString.equals(kind, "FlashColor") then this.util.createTint(GDInstruction.tintColor(this.s(3))) else layer.gdObject.basicColor), (if opacity then this.n(4) else float (0)), (if JString.equals(kind, "FlashEffect") then this.s(3) else ""))
+                    flash.start(layer, this.state, this.n((if opacity then 3 else 2)), (if JString.equals(kind, "FlashColor") then this.util.createTint(GDInstruction.tintColor(this.s(3))) else layer.gdObject.basicColor), (if opacity then this.n(4) else 0.0), (if JString.equals(kind, "FlashEffect") then this.s(3) else ""))
                 jflow <- 1
             if jflow = 0 then
                 let jsw142 = this.type_
@@ -5992,9 +5992,9 @@ type GDInstruction =
                         let mutable cards : ArrayList = this.state.stack(layer)
                         let mutable i : int = cards.size() - 1
                         while i > 0 do
-                            let mutable otherIndex : int = JR.d2i(float ((JMath.random() * float (float ((i + 1))))))
+                            let mutable otherIndex : int = JR.d2i(float ((JMath.random() * (float ((i + 1))))))
                             let mutable card : GDGameLayer = (box (cards.get(i)) :?> GDGameLayer)
-                            ignore (cards.set(i, cards.get(otherIndex)))
+                            ignore (cards.set(i, (box (cards.get(otherIndex)) :?> GDGameLayer)))
                             ignore (cards.set(otherIndex, card))
                             i <- i - 1
                         jflow <- 100142
@@ -6022,15 +6022,15 @@ type GDInstruction =
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "FlipX") then
                     let mutable legacyFlip : bool = (JString.equals("yes", this.p(1)) || JString.equals("oui", this.p(1))) || Boolean.parseBoolean(this.p(1))
-                    layer.gdObject.scaleX <- JMath.abs(layer.gdObject.scaleX) * ((if legacyFlip then -1 else 1))
+                    layer.gdObject.scaleX <- JMath.abs(layer.gdObject.scaleX) * (float32 (((if legacyFlip then -1 else 1))))
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "FlippableCapability::FlippableBehavior::FlipX" || jsw142 = "FlippableCapability::FlippableBehavior::FlipY") then
                     let mutable flip : bool = (JString.equals("yes", this.p(2)) || JString.equals("oui", this.p(2))) || Boolean.parseBoolean(this.p(2))
                     if JString.endsWith(this.type_, "FlipY") then
-                        layer.gdObject.scaleY <- JMath.abs(layer.gdObject.scaleY) * ((if flip then -1 else 1))
+                        layer.gdObject.scaleY <- JMath.abs(layer.gdObject.scaleY) * (float32 (((if flip then -1 else 1))))
                     else
-                        layer.gdObject.scaleX <- JMath.abs(layer.gdObject.scaleX) * ((if flip then -1 else 1))
+                        layer.gdObject.scaleX <- JMath.abs(layer.gdObject.scaleX) * (float32 (((if flip then -1 else 1))))
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "MarchingSquares::MarchingSquaresBehavior::ClearField") then
@@ -6072,7 +6072,7 @@ type GDInstruction =
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "MarchingSquares::MarchingSquaresBehavior::FloodFrom" || jsw142 = "MarchingSquares::MarchingSquaresBehavior::UpsidedownFloodFrom") then
-                    layer.field.flood(this.n(2), this.n(3), this.n(4), this.n(5), (if JString.isEmpty(this.p(6)) then float (0) else this.n(6)), JString.endsWith(this.type_, "::UpsidedownFloodFrom"))
+                    layer.field.flood(this.n(2), this.n(3), this.n(4), this.n(5), (if JString.isEmpty(this.p(6)) then 0.0 else this.n(6)), JString.endsWith(this.type_, "::UpsidedownFloodFrom"))
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "Territory::Territory::Initialize") then
@@ -6092,7 +6092,7 @@ type GDInstruction =
                                 let mutable field : GDGameLayer = (box (jarr147.[ji147]) :?> GDGameLayer)
                                 ji147 <- ji147 + 1
                                 if not (field.isDestroyed()) then
-                                    this.state.fieldPaths.get(layer).deposit(field.field)
+                                    ((box (this.state.fieldPaths.get(layer)) :?> GDFieldPath)).deposit(field.field)
                             jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "PathPainter::PathPainter::Abort" || jsw142 = "PathPainter::PathPainter::Reset") then
@@ -6145,13 +6145,13 @@ type GDInstruction =
                     if true then
                         let mutable cellWidth : float = this.n(2)
                         let mutable cellHeight : float = this.n(3)
-                        if (cellWidth <= float (0.0)) || (cellHeight <= float (0.0)) then
+                        if (cellWidth <= (0.0)) || (cellHeight <= (0.0)) then
                             jflow <- 100142
                         if jflow = 0 then
                             let mutable offsetX : float = this.n(4)
                             let mutable offsetY : float = this.n(5)
-                            let mutable x : int = int (JMath.round(((cellWidth * JMath.floor((((float (float (layer.gdObject.X())) - offsetX) / cellWidth) + 0.5))) + offsetX)))
-                            let mutable y : int = int (JMath.round(((cellHeight * JMath.floor((((float (float (layer.gdObject.Y())) - offsetY) / cellHeight) + 0.5))) + offsetY)))
+                            let mutable x : int = int (JMath.round(((cellWidth * JMath.floor(((((float (layer.gdObject.X())) - offsetX) / cellWidth) + 0.5))) + offsetX)))
+                            let mutable y : int = int (JMath.round(((cellHeight * JMath.floor(((((float (layer.gdObject.Y())) - offsetY) / cellHeight) + 0.5))) + offsetY)))
                             layer.setPosition(x, y, layer.getZP())
                             layer.updateGDObject(0L)
                             jflow <- 100142
@@ -6225,13 +6225,13 @@ type GDInstruction =
                     if jflow = 0 then
                         let mutable output : string = this.p((this.parameters.Length - 1))
                         if (jointId > 0) && (not (JString.isEmpty(output))) then
-                            this.variables.set(this.scene, output, jointId)
+                            this.variables.set(this.scene, output, Integer.valueOf(jointId))
                         jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "Physics2::AddMouseJoint") then
-                    let mutable handle : int = this.state.physics().mouse(layer, this.n(2), this.n(3), (if JString.isEmpty(this.p(4)) then float (500) else this.n(4)), (if JString.isEmpty(this.p(5)) then float (10) else this.n(5)), (if JString.isEmpty(this.p(6)) then float (1) else this.n(6)))
+                    let mutable handle : int = this.state.physics().mouse(layer, this.n(2), this.n(3), (if JString.isEmpty(this.p(4)) then 500.0 else this.n(4)), (if JString.isEmpty(this.p(5)) then 10.0 else this.n(5)), (if JString.isEmpty(this.p(6)) then 1.0 else this.n(6)))
                     if not (JString.isEmpty(this.p(7))) then
-                        this.variables.set(this.scene, this.p(7), handle)
+                        this.variables.set(this.scene, this.p(7), Integer.valueOf(handle))
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "Physics2::AddRevoluteJoint") then
@@ -6241,7 +6241,7 @@ type GDInstruction =
                     if jflow = 0 then
                         let mutable joint : int = this.state.physics().pivot(layer, this.n(2), this.n(3), JString.equals("yes", this.p(4)), this.n(5), this.n(6), this.n(7), JString.equals("yes", this.p(8)), this.n(9), this.n(10))
                         if not (JString.isEmpty(this.p(11))) then
-                            this.variables.set(this.scene, this.p(11), joint)
+                            this.variables.set(this.scene, this.p(11), Integer.valueOf(joint))
                         jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "Physics2::SetFixedRotation") then
@@ -6322,7 +6322,7 @@ type GDInstruction =
                     if ((box (layer.gdObject) :? SoftJoystickInterface)) && (this.state.startedTouches() > 0) then
                         let mutable id_ : int = this.state.startedId(0)
                         ((box (layer.gdObject) :?> SoftJoystickInterface)).setId(id_)
-                        layer.setPosition((this.state.touchCoordinate(id_, true) - (layer.gdObject.width_jfield / 2)), (this.state.touchCoordinate(id_, false) - (layer.gdObject.height_jfield / 2)), layer.getZP())
+                        layer.setPosition((this.state.touchCoordinate(id_, true) - (layer.gdObject.width / 2)), (this.state.touchCoordinate(id_, false) - (layer.gdObject.height / 2)), layer.getZP())
                         layer.updateGDObject(0L)
                         this.state.enableBehavior(layer, "Joystick", true)
                     jflow <- 100142
@@ -6424,19 +6424,19 @@ type GDInstruction =
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "Tween::TweenBehavior::AddObjectVariableTween3") then
-                    this.state.tweens.startVariable(layer, this.s(2), this.structurePath(this.p(3)), this.variables, this.n(4), this.s(5), this.state.sceneTime(), JR.d2l(float ((float (1000.0) * this.n(6)))), (JString.equals("yes", this.p(7)) || Boolean.parseBoolean(this.p(7))))
+                    this.state.tweens.startVariable(layer, this.s(2), this.structurePath(this.p(3)), this.variables, this.n(4), this.s(5), this.state.sceneTime(), JR.d2l(float (((1000.0) * this.n(6)))), (JString.equals("yes", this.p(7)) || Boolean.parseBoolean(this.p(7))))
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "Tween::TweenBehavior::AddObjectOpacityTween3") then
-                    this.state.tweens.startOpacity(layer, this.s(3), this.n(4), this.s(5), this.state.sceneTime(), JR.d2l(float ((float (1000.0) * this.n(6)))), (JString.equals("yes", this.p(7)) || Boolean.parseBoolean(this.p(7))))
+                    this.state.tweens.startOpacity(layer, this.s(3), this.n(4), this.s(5), this.state.sceneTime(), JR.d2l(float (((1000.0) * this.n(6)))), (JString.equals("yes", this.p(7)) || Boolean.parseBoolean(this.p(7))))
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "Tween::TweenBehavior::AddObjectOpacityTween2" || jsw142 = "Tween::AddObjectOpacityTween") then
-                    this.state.tweens.startOpacity(layer, this.s(2), this.n(3), this.s(4), this.state.sceneTime(), JR.d2l(float ((this.n(5) * float (float (((if JString.endsWith(this.type_, "Tween2") then 1000 else 1))))))), ((JString.equals("yes", this.p(6)) || JString.equals("oui", this.p(6))) || Boolean.parseBoolean(this.p(6))))
+                    this.state.tweens.startOpacity(layer, this.s(2), this.n(3), this.s(4), this.state.sceneTime(), JR.d2l(float ((this.n(5) * (float (((if JString.endsWith(this.type_, "Tween2") then 1000 else 1))))))), ((JString.equals("yes", this.p(6)) || JString.equals("oui", this.p(6))) || Boolean.parseBoolean(this.p(6))))
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "Tween::TweenBehavior::AddObjectScaleTween2" || jsw142 = "Tween::AddObjectScaleTween") then
-                    this.state.tweens.startScale(layer, this.s(2), this.n(3), this.n(4), this.s(5), this.state.sceneTime(), JMath.round((this.n(6) * float (float (((if JString.endsWith(this.type_, "Tween2") then 1000 else 1)))))), ((JString.equals("yes", this.p(7)) || JString.equals("oui", this.p(7))) || Boolean.parseBoolean(this.p(7))))
+                    this.state.tweens.startScale(layer, this.s(2), this.n(3), this.n(4), this.s(5), this.state.sceneTime(), JMath.round((this.n(6) * (float (((if JString.endsWith(this.type_, "Tween2") then 1000 else 1)))))), ((JString.equals("yes", this.p(7)) || JString.equals("oui", this.p(7))) || Boolean.parseBoolean(this.p(7))))
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "Tween::AddObjectAngleTween") then
@@ -6444,11 +6444,11 @@ type GDInstruction =
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "Tween::TweenBehavior::AddObjectPositionTween2" || jsw142 = "Tween::AddObjectPositionTween") then
-                    this.state.tweens.startPosition(layer, this.s(2), this.n(3), this.n(4), this.s(5), this.state.sceneTime(), JR.d2l(float ((this.n(6) * float (float (((if JString.endsWith(this.type_, "Tween2") then 1000 else 1))))))), (JString.equals("yes", this.p(7)) || JString.equals("oui", this.p(7))))
+                    this.state.tweens.startPosition(layer, this.s(2), this.n(3), this.n(4), this.s(5), this.state.sceneTime(), JR.d2l(float ((this.n(6) * (float (((if JString.endsWith(this.type_, "Tween2") then 1000 else 1))))))), (JString.equals("yes", this.p(7)) || JString.equals("oui", this.p(7))))
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "Tween::TweenBehavior::AddObjectPositionXTween2" || jsw142 = "Tween::TweenBehavior::AddObjectPositionYTween2") then
-                    this.state.tweens.start(layer, this.s(2), JString.endsWith(this.type_, "XTween2"), this.n(3), this.s(4), this.state.sceneTime(), JR.d2l(float ((this.n(5) * float (1000.0)))), ((JString.equals("yes", this.p(6)) || JString.equals("oui", this.p(6))) || Boolean.parseBoolean(this.p(6))))
+                    this.state.tweens.start(layer, this.s(2), JString.endsWith(this.type_, "XTween2"), this.n(3), this.s(4), this.state.sceneTime(), JR.d2l(float ((this.n(5) * (1000.0)))), ((JString.equals("yes", this.p(6)) || JString.equals("oui", this.p(6))) || Boolean.parseBoolean(this.p(6))))
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "Tween::AddObjectPositionXTween" || jsw142 = "Tween::AddObjectPositionYTween") then
@@ -6456,8 +6456,8 @@ type GDInstruction =
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "SetCenter" || jsw142 = "SetCenterX" || jsw142 = "SetCenterY") then
-                    let mutable x : int = (if JString.equals(this.type_, "SetCenterY") then layer.getXP() else this.centerPosition(layer.getXP(), layer.gdObject.width_jfield, 1))
-                    let mutable y : int = (if JString.equals(this.type_, "SetCenterX") then layer.getYP() else this.centerPosition(layer.getYP(), layer.gdObject.height_jfield, (if JString.equals(this.type_, "SetCenter") then 3 else 1)))
+                    let mutable x : int = (if JString.equals(this.type_, "SetCenterY") then layer.getXP() else this.centerPosition(layer.getXP(), layer.gdObject.width, 1))
+                    let mutable y : int = (if JString.equals(this.type_, "SetCenterX") then layer.getYP() else this.centerPosition(layer.getYP(), layer.gdObject.height, (if JString.equals(this.type_, "SetCenter") then 3 else 1)))
                     layer.setPosition(x, y, layer.getZP())
                     layer.updateGDObject(0L)
                     jflow <- 100142
@@ -6473,7 +6473,7 @@ type GDInstruction =
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "ChangeAnimationSpeedScale" || jsw142 = "AnimatableCapability::AnimatableBehavior::SetSpeedScale") then
-                    layer.gdObject.timeScale <- float32 (this.speedValue(layer.gdObject.timeScale, (if JString.equals("ChangeAnimationSpeedScale", this.type_) then 1 else 2)))
+                    layer.gdObject.timeScale <- float32 (this.speedValue(float (layer.gdObject.timeScale), (if JString.equals("ChangeAnimationSpeedScale", this.type_) then 1 else 2)))
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "Show" || jsw142 = "Hide") then
@@ -6619,8 +6619,8 @@ type GDInstruction =
                         this.state.eventForces.moveBy(layer, this.n(2), this.n(4), this.util.globalsGameTickTimeDelayHelper.timeDelta)
                         jflow <- 100142
                     if jflow = 0 then
-                        let mutable nextX : int = JR.d2i(float ((this.n(2) * float (float (((if JString.equals("*", this.p(1)) then layer.gdObject.X() else 1)))))))
-                        let mutable nextY : int = JR.d2i(float ((this.n(4) * float (float (((if JString.equals("*", this.p(3)) then layer.gdObject.Y() else 1)))))))
+                        let mutable nextX : int = JR.d2i(float ((this.n(2) * (float (((if JString.equals("*", this.p(1)) then layer.gdObject.X() else 1)))))))
+                        let mutable nextY : int = JR.d2i(float ((this.n(4) * (float (((if JString.equals("*", this.p(3)) then layer.gdObject.Y() else 1)))))))
                         layer.gdObject.setX(nextX)
                         layer.gdObject.setY(nextY)
                         layer.updatePosition()
@@ -6638,22 +6638,22 @@ type GDInstruction =
                         jflow <- 100150
                         jfall150 <- true
                     if jflow = 0 && (jfall150 || jsw150 = "+") then
-                        result <- JR.d2i(float ((float (float (current)) + operand)))
+                        result <- JR.d2i(float (((float (current)) + operand)))
                         jflow <- 100150
                         jfall150 <- true
                     if jflow = 0 && (jfall150 || jsw150 = "-") then
-                        result <- JR.d2i(float ((float (float (current)) - operand)))
+                        result <- JR.d2i(float (((float (current)) - operand)))
                         jflow <- 100150
                         jfall150 <- true
                     if jflow = 0 && (jfall150 || jsw150 = "*") then
-                        result <- JR.d2i(float ((float (float (current)) * operand)))
+                        result <- JR.d2i(float (((float (current)) * operand)))
                         jflow <- 100150
                         jfall150 <- true
                     if jflow = 0 && (jfall150 || jsw150 = "/") then
-                        if operand = float (0.0) then
+                        if operand = (0.0) then
                             jflow <- 1
                         if jflow = 0 then
-                            result <- JR.d2i(float ((float (float (current)) / operand)))
+                            result <- JR.d2i(float (((float (current)) / operand)))
                             jflow <- 100150
                         jfall150 <- true
                     if jflow = 0 && (jfall150 || not (false || jsw150 = "=" || jsw150 = "" || jsw150 = "+" || jsw150 = "-" || jsw150 = "*" || jsw150 = "/")) then
@@ -6695,7 +6695,7 @@ type GDInstruction =
                 if jflow = 0 && (jfall142 || jsw142 = "ModVarObjet" || jsw142 = "SetNumberObjectVariable") then
                     let mutable field : string = (if JString.contains(this.p(1), "[") then this.structurePath(this.p(1)) else this.p(1))
                     let mutable number : float = this.n(3)
-                    let mutable priorNumber : float = (if JString.equals("=", this.p(2)) || (not (this.variables.has(layer.gdObject, field))) then float (0) else ((box (this.variables.get(layer.gdObject, field)) :?> Number)).doubleValue())
+                    let mutable priorNumber : float = (if JString.equals("=", this.p(2)) || (not (this.variables.has(layer.gdObject, field))) then 0.0 else ((box (this.variables.get(layer.gdObject, field)) :?> Number)).doubleValue())
                     let mutable updated : float = 0.0
                     let jsw151 = this.p(2)
                     let mutable jfall151 = false
@@ -6712,7 +6712,7 @@ type GDInstruction =
                         jflow <- 100151
                         jfall151 <- true
                     if jflow = 0 && (jfall151 || jsw151 = "/") then
-                        if number = float (0.0) then
+                        if number = (0.0) then
                             jflow <- 1
                         if jflow = 0 then
                             updated <- priorNumber / number
@@ -6723,7 +6723,7 @@ type GDInstruction =
                         jfall151 <- true
                     if jflow = 100151 then jflow <- 0
                     if jflow = 0 then
-                        this.variables.set(layer.gdObject, field, updated)
+                        this.variables.set(layer.gdObject, field, Double.valueOf(updated))
                         jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "Bounce::Bounce::BounceOff" || jsw142 = "Bounce::Bounce::BounceOffHorizontally" || jsw142 = "Bounce::Bounce::BounceOffVertically") then
@@ -6791,7 +6791,7 @@ type GDInstruction =
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "BBText::SetColor") then
-                    layer.textStyle().color_jfield <- GDRichText.rgb(this.s(1))
+                    layer.textStyle().color <- GDRichText.rgb(this.s(1))
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "OrbitingObjects::OrbitingObjectEmitter::SetRadiusX" || jsw142 = "OrbitingObjects::OrbitingObjectEmitter::SetRadiusY" || jsw142 = "OrbitingObjects::OrbitingObjectEmitter::SetQuantity" || jsw142 = "OrbitingObjects::OrbitingObjectEmitter::SetOrbitAngularSpeed" || jsw142 = "OrbitingObjects::OrbitingObjectEmitter::SetSpiningSpeed" || jsw142 = "OrbitingObjects::OrbitingObjectEmitter::AnimateOrbitingObjects") then
@@ -6799,14 +6799,14 @@ type GDInstruction =
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "ScalableCapability::ScalableBehavior::SetY" || jsw142 = "ChangeScaleHeight") then
-                    layer.gdObject.scaleY <- float32 (JMath.max(0.0, this.adjusted(layer.gdObject.scaleY, (if JString.equals(this.type_, "ChangeScaleHeight") then 1 else 2))))
+                    layer.gdObject.scaleY <- float32 (JMath.max(0.0, this.adjusted(float (layer.gdObject.scaleY), (if JString.equals(this.type_, "ChangeScaleHeight") then 1 else 2))))
                     layer.setScalable()
                     layer.updateGDObject(0L)
                     layer.updateSize()
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "ScalableCapability::ScalableBehavior::SetX" || jsw142 = "ChangeScaleWidth") then
-                    layer.setScaleWidth(float32 (JMath.max(0.0, this.adjusted(layer.gdObject.scaleX, (if JString.equals(this.type_, "ChangeScaleWidth") then 1 else 2)))))
+                    layer.setScaleWidth(float32 (JMath.max(0.0, this.adjusted(float (layer.gdObject.scaleX), (if JString.equals(this.type_, "ChangeScaleWidth") then 1 else 2)))))
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "ChangeScale") then
@@ -6833,7 +6833,7 @@ type GDInstruction =
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "SetZOrder" || jsw142 = "ChangePlan") then
                     let mutable operandZ : float = this.n(2)
-                    layer.gdObject.zOrder <- JR.d2i(float (((if JString.equals("+", this.p(1)) then float (float (layer.gdObject.zOrder)) + operandZ else (if JString.equals("-", this.p(1)) then float (float (layer.gdObject.zOrder)) - operandZ else operandZ)))))
+                    layer.gdObject.zOrder <- JR.d2i(float (((if JString.equals("+", this.p(1)) then (float (layer.gdObject.zOrder)) + operandZ else (if JString.equals("-", this.p(1)) then (float (layer.gdObject.zOrder)) - operandZ else operandZ)))))
                     if JString.equals("=", this.p(1)) then
                         layer.gdObject.zOrder <- layer.gdObject.zOrder + layer.gdObject.placementDepthBase
                     if layer.getZP() <> layer.gdObject.zOrder then
@@ -6842,13 +6842,13 @@ type GDInstruction =
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "Health::Health::Hit") then
-                    let mutable hitArgs : obj[] = ([| this.healthDefaults; layer; this.p(1); this.n(2); this.p(3); this.p(4) |] : obj[])
-                    ignore (this.behaviorExpressions.get(this.type_).processExtensionParams(hitArgs, (Array.zeroCreate<int> (6)), (Array.zeroCreate<int64> (6)), (Array.zeroCreate<float32> (6))))
+                    let mutable hitArgs : obj[] = ([| this.healthDefaults; layer; this.p(1); Double.valueOf(this.n(2)); this.p(3); this.p(4) |] : obj[])
+                    ignore (((box (this.behaviorExpressions.get(this.type_)) :?> GDNode)).processExtensionParams(hitArgs, (Array.zeroCreate<int> (6)), (Array.zeroCreate<int64> (6)), (Array.zeroCreate<float32> (6))))
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "Health::Health::SetHealth") then
-                    let mutable healthArgs : obj[] = ([| ""; layer; this.p(1); this.n(2) |] : obj[])
-                    ignore (this.behaviorExpressions.get(this.type_).processExtensionParams(healthArgs, (Array.zeroCreate<int> (4)), (Array.zeroCreate<int64> (4)), (Array.zeroCreate<float32> (4))))
+                    let mutable healthArgs : obj[] = ([| ""; layer; this.p(1); Double.valueOf(this.n(2)) |] : obj[])
+                    ignore (((box (this.behaviorExpressions.get(this.type_)) :?> GDNode)).processExtensionParams(healthArgs, (Array.zeroCreate<int> (4)), (Array.zeroCreate<int64> (4)), (Array.zeroCreate<float32> (4))))
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "Turret::Turret::MoveClockwise") then
@@ -6881,7 +6881,7 @@ type GDInstruction =
                             let mutable pivot : GDObject = this.sourceLayer(centers).gdObject
                             let mutable radius : float = this.n(2)
                             let mutable bearing : float = JMath.toRadians(this.n(3))
-                            layer.setPosition((int (JMath.round((float (float (pivot.CenterX())) + (radius * JMath.cos(bearing))))) - (layer.gdObject.width_jfield / 2)), (int (JMath.round((float (float (pivot.CenterY())) + (radius * JMath.sin(bearing))))) - (layer.gdObject.height_jfield / 2)), layer.getZP())
+                            layer.setPosition((int (JMath.round(((float (pivot.CenterX())) + (radius * JMath.cos(bearing))))) - (layer.gdObject.width / 2)), (int (JMath.round(((float (pivot.CenterY())) + (radius * JMath.sin(bearing))))) - (layer.gdObject.height / 2)), layer.getZP())
                             layer.updateGDObject(0L)
                             jflow <- 100142
                     jfall142 <- true
@@ -6889,7 +6889,7 @@ type GDInstruction =
                     if true then
                         let mutable radius : float = this.n(3)
                         let mutable bearing : float = JMath.toRadians(this.n(4))
-                        layer.setPosition((int (JMath.round((this.n(1) + (radius * JMath.cos(bearing))))) - (layer.gdObject.width_jfield / 2)), (int (JMath.round((this.n(2) + (radius * JMath.sin(bearing))))) - (layer.gdObject.height_jfield / 2)), layer.getZP())
+                        layer.setPosition((int (JMath.round((this.n(1) + (radius * JMath.cos(bearing))))) - (layer.gdObject.width / 2)), (int (JMath.round((this.n(2) + (radius * JMath.sin(bearing))))) - (layer.gdObject.height / 2)), layer.getZP())
                         layer.updateGDObject(0L)
                         jflow <- 100142
                     jfall142 <- true
@@ -6910,7 +6910,7 @@ type GDInstruction =
                         if separation < this.n(3) then
                             ignore (this.state.attracted.put(layer, true))
                         if this.state.attracted.containsKey(layer) then
-                            if (separation = float (0.0)) || GDInstruction.intersects(layer, magnet) then
+                            if (separation = (0.0)) || GDInstruction.intersects(layer, magnet) then
                                 this.state.eventForces.stop(layer)
                             else
                                 let mutable speed : float = this.n(4)
@@ -6950,14 +6950,14 @@ type GDInstruction =
                     if destinations.isEmpty() then
                         jflow <- 100142
                     if jflow = 0 then
-                        let mutable target : GDObject = destinations.get(0).gdObject
+                        let mutable target : GDObject = ((box (destinations.get(0)) :?> GDGameLayer)).gdObject
                         let mutable heading : float = JMath.toDegrees(JMath.atan2(float (target.CenterY() - layer.gdObject.CenterY()), float (target.CenterX() - layer.gdObject.CenterX())))
                         if JString.equals("TourneVers", this.type_) then
                             if (target.CenterX() <> layer.gdObject.CenterX()) || (target.CenterY() <> layer.gdObject.CenterY()) then
                                 layer.gdObject.setAngle(int16 (JMath.round(heading)), layer)
                             jflow <- 100142
                         if jflow = 0 then
-                            if this.n(3) = float (0.0) then
+                            if this.n(3) = (0.0) then
                                 this.state.eventForces.impulse(layer, heading, this.n(2), this.util.globalsGameTickTimeDelayHelper.timeDelta)
                             elif JString.equals(this.type_, "AddForceTowardObject") && JString.equals("1", this.p(3)) then
                                 this.state.eventForces.add(layer, heading, this.n(2))
@@ -6966,12 +6966,12 @@ type GDInstruction =
                             jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "AddForceAL") then
-                    if ((this.accumulatedForce || this.createdOrbitTarget) || JString.contains(this.p(2), ".Value(")) && (this.n(3) <> float (0.0)) then
+                    if ((this.accumulatedForce || this.createdOrbitTarget) || JString.contains(this.p(2), ".Value(")) && (this.n(3) <> (0.0)) then
                         this.state.eventForces.add(layer, this.n(1), this.n(2))
-                    elif (this.n(3) = float (0.0)) && (not (JString.contains(this.p(1), "LinearVelocityAngle("))) then
+                    elif (this.n(3) = (0.0)) && (not (JString.contains(this.p(1), "LinearVelocityAngle("))) then
                         this.state.eventForces.impulse(layer, this.n(1), this.n(2), this.util.globalsGameTickTimeDelayHelper.timeDelta)
                     else
-                        layer.AddForceUsingPolarCoordinates((if JString.contains(this.p(1), "LinearVelocityAngle(") then layer.linearVelocityAngle() else this.n(1)), this.n(2), this.n(3))
+                        layer.AddForceUsingPolarCoordinates((if JString.contains(this.p(1), "LinearVelocityAngle(") then float (layer.linearVelocityAngle()) else this.n(1)), this.n(2), this.n(3))
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "AddForceXY") then
@@ -7031,13 +7031,13 @@ type GDInstruction =
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "MultitouchJoystick::MultitouchJoystick::ActivateJoystick") then
                     if not (this.creationBindings.isEmpty()) then
-                        this.state.activateJoystick(layer, this.creationBindings.get(0))
+                        this.state.activateJoystick(layer, (box (this.creationBindings.get(0)) :?> GDExtensionObjectList))
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "RotateTowardAngle") then
                     let mutable fromAngle : float = float (layer.gdObject.Angle())
-                    let mutable angleDistance : float = JMath.IEEEremainder((this.n(1) - fromAngle), 360)
-                    let mutable turnLimit : float = (if this.n(2) = float (0.0) then float (180) else JMath.abs(this.n(2)) * this.util.TimeDelta())
+                    let mutable angleDistance : float = JMath.IEEEremainder((this.n(1) - fromAngle), 360.0)
+                    let mutable turnLimit : float = (if this.n(2) = (0.0) then 180.0 else JMath.abs(this.n(2)) * this.util.TimeDelta())
                     layer.gdObject.setAngle(int16 (JMath.round((fromAngle + JMath.max(-(turnLimit), JMath.min(turnLimit, angleDistance))))), layer)
                     jflow <- 100142
                     jfall142 <- true
@@ -7069,9 +7069,9 @@ type GDInstruction =
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "AddForceTowardPosition") then
-                    let mutable aimX : float = this.n(1) - float (float (layer.gdObject.CenterX()))
-                    let mutable aimY : float = this.n(2) - float (float (layer.gdObject.CenterY()))
-                    if (aimX <> float (0.0)) || (aimY <> float (0.0)) then
+                    let mutable aimX : float = this.n(1) - (float (layer.gdObject.CenterX()))
+                    let mutable aimY : float = this.n(2) - (float (layer.gdObject.CenterY()))
+                    if (aimX <> (0.0)) || (aimY <> (0.0)) then
                         let mutable targetHeading : float = JMath.toDegrees(JMath.atan2(aimY, aimX))
                         if JString.equals("1", this.p(4)) then
                             this.state.eventForces.add(layer, targetHeading, this.n(3))
@@ -7080,14 +7080,14 @@ type GDInstruction =
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "TourneVersPos" || jsw142 = "RotateTowardPosition") then
-                    let mutable dx : float = (this.n(1) - float (float (layer.gdObject.X()))) - float (float (layer.gdObject.width_jfield) * 0.5)
-                    let mutable dy : float = (this.n(2) - float (float (layer.gdObject.Y()))) - float (float (layer.gdObject.height_jfield) * 0.5)
-                    if (dx <> float (0.0)) || (dy <> float (0.0)) then
+                    let mutable dx : float = (this.n(1) - (float (layer.gdObject.X()))) - ((float (layer.gdObject.width)) * 0.5)
+                    let mutable dy : float = (this.n(2) - (float (layer.gdObject.Y()))) - ((float (layer.gdObject.height)) * 0.5)
+                    if (dx <> (0.0)) || (dy <> (0.0)) then
                         let mutable destination : float = JMath.toDegrees(JMath.atan2(dy, dx))
                         let mutable speed : float = JMath.abs(this.n(3))
-                        let mutable limit : float = (if speed = float (0.0) then float (180) else speed * this.util.TimeDelta())
-                        let mutable rotation : float = JMath.IEEEremainder((destination - float (float (layer.gdObject.Angle()))), 360)
-                        let mutable angle : float = float (float (layer.gdObject.Angle())) + JMath.max(-(limit), JMath.min(limit, rotation))
+                        let mutable limit : float = (if speed = (0.0) then 180.0 else speed * this.util.TimeDelta())
+                        let mutable rotation : float = JMath.IEEEremainder((destination - (float (layer.gdObject.Angle()))), 360.0)
+                        let mutable angle : float = (float (layer.gdObject.Angle())) + JMath.max(-(limit), JMath.min(limit, rotation))
                         layer.gdObject.setAngle(int16 (JMath.round(angle)), layer)
                     jflow <- 100142
                     jfall142 <- true
@@ -7109,7 +7109,7 @@ type GDInstruction =
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "FaceForward::FaceForward::SetRotationSpeed") then
-                    this.variables.set(layer.gdObject, (JR.nn(JR.nn("__behavior.") + JR.nn(this.p(1))) + JR.nn(".RotationSpeed")), this.n(2))
+                    this.variables.set(layer.gdObject, (JR.nn(JR.nn("__behavior.") + JR.nn(this.p(1))) + JR.nn(".RotationSpeed")), Double.valueOf(this.n(2)))
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "PanelSpriteSlider::PanelSpriteSlider::SetValue") then
@@ -7125,8 +7125,8 @@ type GDInstruction =
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "DraggableSliderControl::DraggableSliderControl::SetValue") then
-                    let mutable inputValue : float = JMath.min(this.n(2), this.state.sliderMaximum.getOrDefault(layer, Double.MAX_VALUE))
-                    ignore (this.state.sliderValues.put(layer, inputValue))
+                    let mutable inputValue : float = JMath.min(this.n(2), ((box (this.state.sliderMaximum.getOrDefault(layer, Double.valueOf(Double.MAX_VALUE))) :?> Double)).doubleValue())
+                    ignore (this.state.sliderValues.put(layer, Double.valueOf(inputValue)))
                     if this.state.hasViewControl(layer) then
                         layer.control().setValue(inputValue)
                     jflow <- 100142
@@ -7134,8 +7134,8 @@ type GDInstruction =
                 if jflow = 0 && (jfall142 || jsw142 = "DraggableSliderControl::DraggableSliderControl::SetValueMax") then
                     if true then
                         let mutable maximum : float = this.n(2)
-                        ignore (this.state.sliderMaximum.put(layer, maximum))
-                        ignore (this.state.sliderValues.put(layer, JMath.min(maximum, this.state.sliderValues.getOrDefault(layer, 0.0))))
+                        ignore (this.state.sliderMaximum.put(layer, Double.valueOf(maximum)))
+                        ignore (this.state.sliderValues.put(layer, Double.valueOf(JMath.min(maximum, ((box (this.state.sliderValues.getOrDefault(layer, Double.valueOf(0.0))) :?> Double)).doubleValue()))))
                         if this.state.hasViewControl(layer) then
                             layer.control().setMaximum(maximum)
                         jflow <- 100142
@@ -7145,7 +7145,7 @@ type GDInstruction =
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "BitmapText::BitmapTextObject::SetText") then
-                    layer.bitmapText.setText((JR.str(((if JString.equals("+", this.p(1)) then layer.bitmapText.text() else ""))) + JR.nn(this.s(2))))
+                    layer.bitmapText.setText((JR.nn(((if JString.equals("+", this.p(1)) then layer.bitmapText.text() else ""))) + JR.nn(this.s(2))))
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "BehaviorRemapper::RemapForPlatformer::SetCustom") then
@@ -7168,13 +7168,13 @@ type GDInstruction =
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "ResizableCapability::ResizableBehavior::SetWidth" || jsw142 = "ResizableCapability::ResizableBehavior::SetHeight") then
                     let mutable changeWidth : bool = JString.endsWith(this.type_, "::SetWidth")
-                    let mutable dimension : int = JMath.max(0, int (JMath.round(this.adjusted((if changeWidth then layer.gdObject.width_jfield else layer.gdObject.height_jfield), 2))))
-                    layer.gdObject.updateSize((if changeWidth then dimension else layer.gdObject.width_jfield), (if changeWidth then layer.gdObject.height_jfield else dimension))
+                    let mutable dimension : int = JMath.max(0, int (JMath.round(this.adjusted(float ((if changeWidth then layer.gdObject.width else layer.gdObject.height)), 2))))
+                    layer.gdObject.updateSize((if changeWidth then dimension else layer.gdObject.width), (if changeWidth then layer.gdObject.height else dimension))
                     layer.updateSize()
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "TiledSpriteObject::Width") then
-                    layer.gdObject.updateSize(JMath.max(0, int (JMath.round(this.adjusted(layer.gdObject.width_jfield, 1)))), layer.gdObject.height_jfield)
+                    layer.gdObject.updateSize(JMath.max(0, int (JMath.round(this.adjusted(float (layer.gdObject.width), 1)))), layer.gdObject.height)
                     layer.updateSize()
                     jflow <- 100142
                     jfall142 <- true
@@ -7185,19 +7185,19 @@ type GDInstruction =
                     let jsw153 = this.p(operatorIndex)
                     let mutable jfall153 = false
                     if jflow = 0 && (jfall153 || jsw153 = "+") then
-                        opacity <- float (layer.gdObject.opacity) + value
+                        opacity <- (float (layer.gdObject.opacity)) + value
                         jflow <- 100153
                         jfall153 <- true
                     if jflow = 0 && (jfall153 || jsw153 = "-") then
-                        opacity <- float (layer.gdObject.opacity) - value
+                        opacity <- (float (layer.gdObject.opacity)) - value
                         jflow <- 100153
                         jfall153 <- true
                     if jflow = 0 && (jfall153 || jsw153 = "*") then
-                        opacity <- float (layer.gdObject.opacity) * value
+                        opacity <- (float (layer.gdObject.opacity)) * value
                         jflow <- 100153
                         jfall153 <- true
                     if jflow = 0 && (jfall153 || jsw153 = "/") then
-                        opacity <- (if value = float (0.0) then layer.gdObject.opacity else float (layer.gdObject.opacity) / value)
+                        opacity <- (if value = (0.0) then float (layer.gdObject.opacity) else (float (layer.gdObject.opacity)) / value)
                         jflow <- 100153
                         jfall153 <- true
                     if jflow = 0 && (jfall153 || not (false || jsw153 = "+" || jsw153 = "-" || jsw153 = "*" || jsw153 = "/")) then
@@ -7210,7 +7210,7 @@ type GDInstruction =
                         jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "ScalableCapability::ScalableBehavior::SetValue") then
-                    let mutable scale : float32 = float32 (this.adjusted(layer.gdObject.scaleX, 2))
+                    let mutable scale : float32 = float32 (this.adjusted(float (layer.gdObject.scaleX), 2))
                     layer.gdObject.scaleX <- scale
                     layer.gdObject.scaleY <- scale
                     layer.setScalable()
@@ -7224,7 +7224,7 @@ type GDInstruction =
                 if jflow = 0 && (jfall142 || jsw142 = "ChangeDirection" || jsw142 = "SetAngle") then
                     let mutable delta : float = this.n(2)
                     let mutable previous : int16 = layer.gdObject.Angle()
-                    layer.gdObject.setAngle(int16 (JR.d2i(float (((if JString.equals("+", this.p(1)) then float (float (previous)) + delta else (if JString.equals("-", this.p(1)) then float (float (previous)) - delta else delta)))))), layer)
+                    layer.gdObject.setAngle(int16 (JR.d2i(float (((if JString.equals("+", this.p(1)) then (float (previous)) + delta else (if JString.equals("-", this.p(1)) then (float (previous)) - delta else delta)))))), layer)
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "Arreter" || jsw142 = "ClearForces") then
@@ -7238,7 +7238,7 @@ type GDInstruction =
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "CancellableDraggable::CancellableDraggable::CancelLastDragging" || jsw142 = "CancellableDraggable::CancellableDraggable::CancelLastDraggingS") then
                     if (this.selection.size() = 1) || this.state.dropped(layer) then
-                        let mutable milliseconds : float = this.n(2) * float (float (((if JString.endsWith(this.type_, "DraggingS") then 1000 else 1))))
+                        let mutable milliseconds : float = this.n(2) * (float (((if JString.endsWith(this.type_, "DraggingS") then 1000 else 1))))
                         this.state.cancelDrag(layer, JMath.round(milliseconds), this.s(3))
                     jflow <- 100142
                     jfall142 <- true
@@ -7271,7 +7271,7 @@ type GDInstruction =
                     if JString.equalsIgnoreCase("Toggle", this.p(2)) then
                         this.toggle(layer.gdObject, this.p(1))
                     else
-                        this.variables.set(layer.gdObject, this.p(1), (Boolean.parseBoolean(this.p(2)) || JString.equals("yes", this.p(2))))
+                        this.variables.set(layer.gdObject, this.p(1), Boolean.valueOf((Boolean.parseBoolean(this.p(2)) || JString.equals("yes", this.p(2)))))
                     jflow <- 100142
                     jfall142 <- true
                 if jflow = 0 && (jfall142 || jsw142 = "ToggleObjectVariableAsBoolean") then
@@ -7322,10 +7322,10 @@ type GDInstruction =
     
     member this.applyEffectColor(layer: GDGameLayer, effect: string, effects: HashMap) : unit =
         let mutable jflow = 0
-        let mutable color : string = effects.getOrDefault((JR.nn(effect) + JR.nn("/color")), "")
-        if JString.equals("false", effects.get(effect)) then
-            if JString.equals(effect, effects.get("/activeColor")) && this.state.originalColors.containsKey(layer) then
-                layer.gdObject.basicColor <- this.state.originalColors.remove(layer)
+        let mutable color : string = (box (effects.getOrDefault((JR.nn(effect) + JR.nn("/color")), "")) :?> string)
+        if JString.equals("false", (box (effects.get(effect)) :?> string)) then
+            if JString.equals(effect, (box (effects.get("/activeColor")) :?> string)) && this.state.originalColors.containsKey(layer) then
+                layer.gdObject.basicColor <- (box (this.state.originalColors.remove(layer)) :?> BasicColor)
                 layer.setBasicColor(layer.gdObject.basicColor)
                 ignore (effects.remove("/activeColor"))
             jflow <- 1
@@ -7380,10 +7380,10 @@ type GDInstruction =
     member this.pickedViewLayer() : GDGameLayer =
         let mutable jflow = 0
         let mutable jret : GDGameLayer = Unchecked.defaultof<GDGameLayer>
-        let jarr155 = JR.toArray(this.context)
+        let jarr155 = this.context
         let mutable ji155 = 0
         while jflow = 0 && (ji155 < jarr155.Length) do
-            let mutable layer : GDGameLayer = (box (jarr155.[ji155]) :?> GDGameLayer)
+            let mutable layer : GDGameLayer = jarr155.[ji155]
             ji155 <- ji155 + 1
             if (not (JR.same(layer, null))) && this.selection.contains(layer) then
                 jret <- layer
@@ -7391,7 +7391,7 @@ type GDInstruction =
             if jflow = 200155 then jflow <- 0
         if jflow = 100155 then jflow <- 0
         if jflow = 0 then
-            jret <- this.selection.get(0)
+            jret <- (box (this.selection.get(0)) :?> GDGameLayer)
             jflow <- 1
         jret
     
@@ -7400,8 +7400,8 @@ type GDInstruction =
         let mutable width : int = this.util.SceneWindowWidth()
         let mutable height : int = this.util.SceneWindowHeight()
         let mutable zoom : float = this.state.cameraZoom(name)
-        let mutable visibleWidth : int = JMath.max(1, int (JMath.round((float (float (width)) / zoom))))
-        let mutable visibleHeight : int = JMath.max(1, int (JMath.round((float (float (height)) / zoom))))
+        let mutable visibleWidth : int = JMath.max(1, int (JMath.round(((float (width)) / zoom))))
+        let mutable visibleHeight : int = JMath.max(1, int (JMath.round(((float (height)) / zoom))))
         let mutable dx : int = (width - visibleWidth) / 2
         let mutable dy : int = (height - visibleHeight) / 2
         let mutable left : int = JR.d2i(float (this.n(1))) - dx
@@ -7425,23 +7425,23 @@ type GDInstruction =
         let jsw156 = this.p(1)
         let mutable jfall156 = false
         if jflow = 0 && (jfall156 || jsw156 = "+") then
-            next <- JR.d2i(float ((float (float (center)) + operand)))
+            next <- JR.d2i(float (((float (center)) + operand)))
             jflow <- 100156
             jfall156 <- true
         if jflow = 0 && (jfall156 || jsw156 = "-") then
-            next <- JR.d2i(float ((float (float (center)) - operand)))
+            next <- JR.d2i(float (((float (center)) - operand)))
             jflow <- 100156
             jfall156 <- true
         if jflow = 0 && (jfall156 || jsw156 = "*") then
-            next <- JR.d2i(float ((float (float (center)) * operand)))
+            next <- JR.d2i(float (((float (center)) * operand)))
             jflow <- 100156
             jfall156 <- true
         if jflow = 0 && (jfall156 || jsw156 = "/") then
-            if operand = float (0.0) then
+            if operand = (0.0) then
                 jret <- false
                 jflow <- 1
             if jflow = 0 then
-                next <- JR.d2i(float ((float (float (center)) / operand)))
+                next <- JR.d2i(float (((float (center)) / operand)))
                 jflow <- 100156
             jfall156 <- true
         if jflow = 0 && (jfall156 || jsw156 = "=" || jsw156 = "") then
@@ -7482,8 +7482,8 @@ type GDInstruction =
                                 layer.setPosition((layer.getXP() + deltaX), (layer.getYP() + deltaY), layer.getZP())
                                 layer.updateGDObject(this.util.globalsGameTickTimeDelayHelper.timeDelta)
                         i <- i + 1
-                ignore (this.state.cameraX.put(name, nextX))
-                ignore (this.state.cameraY.put(name, nextY))
+                ignore (this.state.cameraX.put(name, Integer.valueOf(nextX)))
+                ignore (this.state.cameraY.put(name, Integer.valueOf(nextY)))
         ()
     
     static member hit(x: float, y: float, dx: float, dy: float, left: float, top: float, right: float, bottom: float, far: bool) : float =
@@ -7492,21 +7492,21 @@ type GDInstruction =
         let mutable jret : float = Unchecked.defaultof<float>
         let mutable enter : float = 0.0
         let mutable exit_ : float = 1.0
-        if dx = float (0.0) then
+        if dx = (0.0) then
             if (x < left) || (x > right) then
                 jret <- Double.NaN
                 jflow <- 1
         else
-            enter <- JMath.max(enter, ((((if dx > float (0.0) then left else right)) - x) / dx))
-            exit_ <- JMath.min(exit_, ((((if dx > float (0.0) then right else left)) - x) / dx))
+            enter <- JMath.max(enter, ((((if dx > (0.0) then left else right)) - x) / dx))
+            exit_ <- JMath.min(exit_, ((((if dx > (0.0) then right else left)) - x) / dx))
         if jflow = 0 then
-            if dy = float (0.0) then
+            if dy = (0.0) then
                 if (y < top) || (y > bottom) then
                     jret <- Double.NaN
                     jflow <- 1
             else
-                enter <- JMath.max(enter, ((((if dy > float (0.0) then top else bottom)) - y) / dy))
-                exit_ <- JMath.min(exit_, ((((if dy > float (0.0) then bottom else top)) - y) / dy))
+                enter <- JMath.max(enter, ((((if dy > (0.0) then top else bottom)) - y) / dy))
+                exit_ <- JMath.min(exit_, ((((if dy > (0.0) then bottom else top)) - y) / dy))
             if jflow = 0 then
                 jret <- (if enter > exit_ then Double.NaN else (if far then exit_ else enter))
                 jflow <- 1
@@ -7521,13 +7521,13 @@ type GDInstruction =
         let mutable entry : float = GDInstruction.hit(state.rayX, state.rayY, dx, dy, left, top, right, bottom, false)
         let mutable exit_ : float = GDInstruction.hit(state.rayX, state.rayY, dx, dy, left, top, right, bottom, true)
         let mutable dz : float = state.rayDZ * distance
-        if dz = float (0.0) then
+        if dz = (0.0) then
             if (state.rayZ < z) || (state.rayZ > (z + depth)) then
                 jret <- Double.NaN
                 jflow <- 1
         else
-            entry <- JMath.max(entry, ((((if dz > float (0.0) then z else z + depth)) - state.rayZ) / dz))
-            exit_ <- JMath.min(exit_, ((((if dz > float (0.0) then z + depth else z)) - state.rayZ) / dz))
+            entry <- JMath.max(entry, ((((if dz > (0.0) then z else z + depth)) - state.rayZ) / dz))
+            exit_ <- JMath.min(exit_, ((((if dz > (0.0) then z + depth else z)) - state.rayZ) / dz))
         if jflow = 0 then
             jret <- (if entry <= exit_ then entry * distance else Double.NaN)
             jflow <- 1
@@ -7539,7 +7539,7 @@ type GDInstruction =
         if not (this.state.hasViewRay) then
             raise ((new JIllegalStateException("Camera view ray unavailable")))
         let mutable range : float = this.n(2)
-        if not ((range > float (0.0))) then
+        if not ((range > (0.0))) then
             jret <- false
             jflow <- 1
         if jflow = 0 then
@@ -7572,7 +7572,7 @@ type GDInstruction =
                 if jflow = 0 then
                     this.state.intersectionX <- this.state.rayX + (nearest * this.state.rayDX)
                     this.state.intersectionY <- this.state.rayY + (nearest * this.state.rayDY)
-                    this.pick(picked, this.selection.get(best))
+                    this.pick(picked, (box (this.selection.get(best)) :?> GDGameLayer))
                     jret <- true
                     jflow <- 1
         jret
@@ -7602,7 +7602,7 @@ type GDInstruction =
                 let mutable py : float = points.[i + 1] - y
                 let mutable t : float = ((px * edgeY) - (py * edgeX)) / cross
                 let mutable u : float = ((px * dy) - (py * dx)) / cross
-                if (((u < float (0.0)) || (u > float (1.0))) || (t < float (0.0))) || (t > float (1.0)) then
+                if (((u < (0.0)) || (u > (1.0))) || (t < (0.0))) || (t > (1.0)) then
                     jflow <- 200159
                 if jflow = 0 then
                     if Double.isNaN_jstatic(best) || ((if far then t > best else t < best)) then
@@ -7626,19 +7626,19 @@ type GDInstruction =
             if (not (JString.equals(mask.name, anyType.name))) || (mask.animation <> anyType.animation) then
                 jflow <- 200160
             if jflow = 0 then
-                if (anyType.scaleX = float32 (0.0f)) || (anyType.scaleY = float32 (0.0f)) then
+                if (anyType.scaleX = (0.0f)) || (anyType.scaleY = (0.0f)) then
                     jret <- Double.NaN
                     jflow <- 1
                 if jflow = 0 then
-                    let mutable originX : float = float ((if anyType.scaleX < float32 (0.0f) then anyType.X2() else anyType.X()))
-                    let mutable originY : float = float ((if anyType.scaleY < float32 (0.0f) then anyType.Y2() else anyType.Y()))
+                    let mutable originX : float = float ((if anyType.scaleX < (0.0f) then anyType.X2() else anyType.X()))
+                    let mutable originY : float = float ((if anyType.scaleY < (0.0f) then anyType.Y2() else anyType.Y()))
                     let mutable best : float = Double.NaN
-                    let jarr161 = JR.toArray(mask.polygons)
+                    let jarr161 = mask.polygons
                     let mutable ji161 = 0
                     while ji161 < jarr161.Length do
-                        let mutable polygon : float[] = (box (jarr161.[ji161]) :?> float[])
+                        let mutable polygon : float[] = jarr161.[ji161]
                         ji161 <- ji161 + 1
-                        let mutable t : float = GDInstruction.hitPolygon(polygon, ((x - originX) / float (float (anyType.scaleX))), ((y - originY) / float (float (anyType.scaleY))), (dx / float (float (anyType.scaleX))), (dy / float (float (anyType.scaleY))), far)
+                        let mutable t : float = GDInstruction.hitPolygon(polygon, ((x - originX) / (float (anyType.scaleX))), ((y - originY) / (float (anyType.scaleY))), (dx / (float (anyType.scaleX))), (dy / (float (anyType.scaleY))), far)
                         if Double.isNaN_jstatic(best) || ((if far then t > best else t < best)) then
                             best <- t
                     jret <- best
@@ -7665,13 +7665,13 @@ type GDInstruction =
         let mutable found : int = -1
         let mutable i : int = 0
         while i < this.selection.size() do
-            let mutable anyType : GDObject = this.selection.get(i).gdObject
+            let mutable anyType : GDObject = ((box (this.selection.get(i)) :?> GDGameLayer)).gdObject
             let mutable radians : float = JMath.toRadians(float ((if polar then anyType.Angle() else int16 (0))))
             let mutable cos : float = JMath.cos(radians)
             let mutable sin : float = JMath.sin(radians)
-            let mutable ox : float = (x + (this.originX * float (float (JMath.abs(anyType.scaleX))))) - float (float (anyType.CenterX()))
-            let mutable oy : float = (y + (this.originY * float (float (JMath.abs(anyType.scaleY))))) - float (float (anyType.CenterY()))
-            let mutable fraction : float = this.spriteHit(anyType, ((float (float (anyType.CenterX())) + (ox * cos)) + (oy * sin)), ((float (float (anyType.CenterY())) + (oy * cos)) - (ox * sin)), ((dx * cos) + (dy * sin)), ((dy * cos) - (dx * sin)), far)
+            let mutable ox : float = (x + (this.originX * (float (JMath.abs(anyType.scaleX))))) - (float (anyType.CenterX()))
+            let mutable oy : float = (y + (this.originY * (float (JMath.abs(anyType.scaleY))))) - (float (anyType.CenterY()))
+            let mutable fraction : float = this.spriteHit(anyType, (((float (anyType.CenterX())) + (ox * cos)) + (oy * sin)), (((float (anyType.CenterY())) + (oy * cos)) - (ox * sin)), ((dx * cos) + (dy * sin)), ((dy * cos) - (dx * sin)), far)
             if (if far then fraction >= best else fraction <= best) then
                 best <- fraction
                 found <- i
@@ -7680,8 +7680,8 @@ type GDInstruction =
             jret <- false
             jflow <- 1
         if jflow = 0 then
-            this.variables.set(this.scene, this.p(5), (x + (best * dx)))
-            this.variables.set(this.scene, this.p(6), (y + (best * dy)))
+            this.variables.set(this.scene, this.p(5), Double.valueOf((x + (best * dx))))
+            this.variables.set(this.scene, this.p(6), Double.valueOf((y + (best * dy))))
             if this.resultNode >= 0 then
                 let mutable hits : GDInstanceSelection = this.state.picks(this.resultNode)
                 let jarr163 = JR.toArray(this.selection)
@@ -7690,8 +7690,8 @@ type GDInstruction =
                     let mutable target : GDGameLayer = (box (jarr163.[ji163]) :?> GDGameLayer)
                     ji163 <- ji163 + 1
                     hits.consider(target)
-                hits.include_(this.selection.get(found))
-            this.pick(picked, this.selection.get(found))
+                hits.include_((box (this.selection.get(found)) :?> GDGameLayer))
+            this.pick(picked, (box (this.selection.get(found)) :?> GDGameLayer))
             jret <- true
             jflow <- 1
         jret

@@ -96,7 +96,10 @@ import { Hsl } from './Hsl.js';
 //sameFolderImports - not GWT import - same folder const Hsl
 import { GDRecolorizer } from './GDRecolorizer.js';
 //sameFolderImports - not GWT import - same folder const GDRecolorizer
-import { GDInstruction } from './GDInstruction.js';
+//A sub class is loaded after this module: a static import evaluates it before its base class is there
+type GDInstruction = import('./GDInstruction.js').GDInstruction;
+let GDInstruction: typeof import('./GDInstruction.js').GDInstruction;
+import('./GDInstruction.js').then(module => { GDInstruction = module.GDInstruction; });
 //sameFolderImports - not GWT import - same folder const GDInstruction
 import { GDLinkedGrid } from './GDLinkedGrid.js';
 //sameFolderImports - not GWT import - same folder const GDLinkedGrid
@@ -1667,7 +1670,7 @@ this.other.add(this.arguments.get(name) as GDGameLayer);
     let array: any = this.variables.get(owner, base)!;;
     
 
-                        if(Array.isArray(array))
+                        if(globalThis.Array.isArray(array))
                         
                                     {
                                     
@@ -1889,7 +1892,7 @@ color.append(Math.max(0, Math.min(255, jr$l2i(jr$d2l(Math.round(a +ratio *(b -a 
     let arrayOwner: any = this.owner(base)!;;
     
 
-                        if(start == 0 && this.variables.has(arrayOwner, base) && Array.isArray(this.variables.get(arrayOwner, base)))
+                        if(start == 0 && this.variables.has(arrayOwner, base) && globalThis.Array.isArray(this.variables.get(arrayOwner, base)))
                         
                                     {
                                     result.append(base)!.append('.')!.append(jr$d2i(this.number(identifier)));
@@ -2474,7 +2477,7 @@ case "ArrayTools::Join":  case "ArrayTools::this.gdUtil.Join": {
     let values: any = this.variables.get(this.scope(source), GDInstructionOperands.path(source))!;;
     
 
-                        if(!(((value: any) => Array.isArray(value))(values)))
+                        if(!(((value: any) => globalThis.Array.isArray(value))(values)))
                         
                                     {
                                     
@@ -4315,7 +4318,7 @@ case "ExtendedMath::Map":  case "ExtendedMath::this.gdUtil.Map":
 
                             {
                             
-    let numbers: number[] = new Array(5).fill(0);;
+    let numbers: number[] = new globalThis.Array(5).fill(0);;
     
 
     let end: number = arg.length!;;
@@ -4697,7 +4700,7 @@ case "ArrayTools::IndexOf":  case "ArrayTools::this.gdUtil.IndexOf": {
     let items: any = this.variables.get(this.scope(sourceName), sourceName)!;;
     
 
-                        if(!Array.isArray(items))
+                        if(!globalThis.Array.isArray(items))
                         
                                     {
                                     
@@ -6090,7 +6093,7 @@ case "JumpSpeed": {
     let index: number = jr$d2i(this.number(path.substring((bracket +1 | 0), (path.length -1 | 0))));;
     
 
-                        if(!Array.isArray(array) || index < 0 || index >= Array.getLength(array))
+                        if(!globalThis.Array.isArray(array) || index < 0 || index >= Array.getLength(array))
                         
                                     {
                                     
@@ -6156,7 +6159,7 @@ case "JumpSpeed": {
     let values: any = this.variables.get(parent, field)!;;
     
 
-                        if(!Array.isArray(values) && expression.substring(bracketStart)!.includes("."))
+                        if(!globalThis.Array.isArray(values) && expression.substring(bracketStart)!.includes("."))
                         
                                     {
                                     
@@ -6172,7 +6175,7 @@ case "JumpSpeed": {
     let nested: number = expression.indexOf("][", (bracketStart +1 | 0))!;;
     
 
-                        if(nested > 0 && ((value: any) => Array.isArray(value))(values))
+                        if(nested > 0 && ((value: any) => globalThis.Array.isArray(value))(values))
                         
                                     {
                                     
@@ -6210,7 +6213,7 @@ case "JumpSpeed": {
     let index: number = jr$d2i(this.number(expression.substring((bracketStart +1 | 0), (expression.length -1 | 0))));;
     
 
-                        if(!Array.isArray(values) || index < 0 || index >= Array.getLength(values))
+                        if(!globalThis.Array.isArray(values) || index < 0 || index >= Array.getLength(values))
                         
                                     {
                                     

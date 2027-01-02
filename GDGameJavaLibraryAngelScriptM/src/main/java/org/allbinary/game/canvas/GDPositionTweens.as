@@ -292,37 +292,37 @@ namespace GDPositionTweens
 class GDPositionTweens_CameraTransition : JObjectBase
 {
     GDInstructionState@ state;
-    string name_SceneTransition;
+    string name;
     string layer;
-    string easing_SceneTransition;
+    string easing;
     int fromX;
     int fromY;
     double toX;
     double toY;
-    int64 start_SceneTransition;
-    int64 duration_SceneTransition;
+    int64 start;
+    int64 duration;
         
 
         GDPositionTweens_CameraTransition@ jinit_GDPositionTweens_CameraTransition(GDInstructionState@ state, string name, string layer, double x, double y, string easing, int64 duration)
         {
             @this.state = state;
-            this.name_SceneTransition = name;
+            this.name = name;
             this.layer = layer;
-            this.easing_SceneTransition = easing;
+            this.easing = easing;
             this.fromX = state.cameraLeft(layer);
             this.fromY = state.cameraTop(layer);
             this.toX = x;
             this.toY = y;
-            this.start_SceneTransition = state.sceneTime();
-            this.duration_SceneTransition = duration;
+            this.start = state.sceneTime();
+            this.duration = duration;
             return this;
         }
         
 
         bool update(int64 now)
         {
-            double t = (this.duration_SceneTransition <= 0 ? 1 : Math::max(0, Math::min(1, jdiv(double(this.duration_SceneTransition), double((now - this.start_SceneTransition))))));
-            double progress = (1.0 <= t ? 1 : GDPositionTweens::eased(t, this.easing_SceneTransition));
+            double t = (this.duration <= 0 ? 1 : Math::max(0, Math::min(1, jdiv(double(this.duration), double((now - this.start))))));
+            double progress = (1.0 <= t ? 1 : GDPositionTweens::eased(t, this.easing));
             auto jo1 = int(Math::round(double(this.fromX) + (this.toX - double(this.fromX)) * progress)); this.state.centerWorldView(this.layer, jo1, int(Math::round(double(this.fromY) + (this.toY - double(this.fromY)) * progress)));
             return 1.0 <= t;
         }
@@ -370,7 +370,7 @@ class GDPositionTweens_Transition : JObjectBase
 {
     GDGameLayer@ layer;
     GDObject@ owner;
-    string name_SceneTransition;
+    string name;
     bool horizontal;
     double distance;
     bool angular;
@@ -382,9 +382,9 @@ class GDPositionTweens_Transition : JObjectBase
     bool alpha;
     float initialOpacity;
     int initialAngle;
-    string easing_SceneTransition;
-    int64 start_SceneTransition;
-    int64 duration_SceneTransition;
+    string easing;
+    int64 start;
+    int64 duration;
     bool destroy;
     int advanced;
     double otherDistance;
@@ -395,12 +395,12 @@ class GDPositionTweens_Transition : JObjectBase
         {
             this.layer = layer;
             @this.owner = layer.gdObject;
-            this.name_SceneTransition = name;
+            this.name = name;
             this.horizontal = horizontal;
             this.distance = target - double(((horizontal ? layer.getXP() : layer.getYP())));
-            this.easing_SceneTransition = easing;
-            this.start_SceneTransition = start;
-            this.duration_SceneTransition = duration;
+            this.easing = easing;
+            this.start = start;
+            this.duration = duration;
             this.destroy = destroy;
             return this;
         }
@@ -408,7 +408,7 @@ class GDPositionTweens_Transition : JObjectBase
 
         double progress(int64 now)
         {
-            return (this.duration_SceneTransition <= 0 ? 1.0 : Math::max(0, Math::min(1, jdiv(double(this.duration_SceneTransition), double((now - this.start_SceneTransition))))));
+            return (this.duration <= 0 ? 1.0 : Math::max(0, Math::min(1, jdiv(double(this.duration), double((now - this.start))))));
         }
         
 
@@ -418,7 +418,7 @@ class GDPositionTweens_Transition : JObjectBase
                 return true;
             }
             double t = this.progress(now);
-            this.apply(GDPositionTweens::eased(t, this.easing_SceneTransition));
+            this.apply(GDPositionTweens::eased(t, this.easing));
             if (1.0 <= t && this.destroy) {
                 this.layer.setDestroyed(true);
             }

@@ -9,10 +9,10 @@ type GDTitleMenu =
     [<DefaultValue(false)>] val mutable names : string[]
     [<DefaultValue(false)>] val mutable disabled : bool[]
     [<DefaultValue(false)>] val mutable bounds : int[]
-    [<DefaultValue(false)>] val mutable selected_jfield : int
+    [<DefaultValue(false)>] val mutable selected : int
     [<DefaultValue(false)>] val mutable clicked_jfield : string
     [<DefaultValue(false)>] val mutable lastFrame : int64
-    [<DefaultValue(false)>] val mutable focused_jfield : bool
+    [<DefaultValue(false)>] val mutable focused : bool
     [<DefaultValue(false)>] val mutable initialized : bool
     [<DefaultValue(false)>] val mutable initialVisibility : bool
     [<DefaultValue(false)>] static val mutable private jcell_EMPTY : GDTitleMenu
@@ -52,8 +52,8 @@ type GDTitleMenu =
         let mutable jflow = 0
         let mutable i : int = 0
         while jflow = 0 && (i < this.names.Length) do
-            this.selected_jfield <- JR.irem(((this.selected_jfield + step) + this.names.Length), this.names.Length)
-            if not (this.disabled.[this.selected_jfield]) then
+            this.selected <- JR.irem(((this.selected + step) + this.names.Length), this.names.Length)
+            if not (this.disabled.[this.selected]) then
                 jflow <- 100001
             if jflow = 200001 then jflow <- 0
             if jflow = 0 then i <- i + 1
@@ -64,7 +64,7 @@ type GDTitleMenu =
         while i < this.names.Length do
             if JString.equals(this.names.[i], name) then
                 this.disabled.[i] <- not (enabled)
-                if (not (enabled)) && (this.selected_jfield = i) then
+                if (not (enabled)) && (this.selected = i) then
                     this.move(1)
             i <- i + 1
     
@@ -74,8 +74,8 @@ type GDTitleMenu =
             this.initialized <- true
         layer.setVisible(visible)
         this.clicked_jfield <- ""
-        this.focused_jfield <- false
-        this.selected_jfield <- 0
+        this.focused <- false
+        this.selected <- 0
         if (this.disabled.Length > 0) && this.disabled.[0] then
             this.move(1)
     
@@ -103,17 +103,17 @@ type GDTitleMenu =
                 this.clicked_jfield <- ""
                 let mutable hit : int = state.titleHit(layer, this.bounds)
                 if (hit >= 0) && (not (this.disabled.[hit])) then
-                    this.selected_jfield <- hit
-                    this.focused_jfield <- true
+                    this.selected <- hit
+                    this.focused <- true
                     this.clicked_jfield <- this.names.[hit]
                 elif this.keyboard then
                     let mutable next : bool = state.justPressed((if this.horizontal then "Right" else "Down")) || state.justPressed((if this.horizontal then "d" else "s"))
                     let mutable previous : bool = state.justPressed((if this.horizontal then "Left" else "Up")) || state.justPressed((if this.horizontal then "a" else "w"))
                     if next || previous then
                         this.move((if next then 1 else -1))
-                        this.focused_jfield <- true
-                    if (not (this.disabled.[this.selected_jfield])) && (state.justPressed("Return") || state.justPressed("Space")) then
-                        this.clicked_jfield <- this.names.[this.selected_jfield]
+                        this.focused <- true
+                    if (not (this.disabled.[this.selected])) && (state.justPressed("Return") || state.justPressed("Space")) then
+                        this.clicked_jfield <- this.names.[this.selected]
                 jret <- not (JString.isEmpty(this.clicked_jfield))
                 jflow <- 1
         jret
@@ -132,7 +132,7 @@ type GDTitleMenu =
                 while row < height do
                     graphics.fillRect(left, (top + row), width, 1)
                     row <- row + 3
-            elif this.focused_jfield && (i = this.selected_jfield) then
+            elif this.focused && (i = this.selected) then
                 graphics.setColor(0xffffff)
                 graphics.drawRect((left - 2), (top - 2), (width + 3), (height + 3))
             i <- i + 1

@@ -237,12 +237,14 @@ class GDDialogueTree : JObjectBase
 
     string expression(string function, string argument)
     {
-        switch (function) {
-        case "LineText":
+        { string jswitch0 = function; int jcase0 = -1;
+        if (jswitch0 == "LineText") { jcase0 = 0; } else if (jswitch0 == "ClippedLineText") { jcase0 = 1; } else if (jswitch0 == "CommandParameter") { jcase0 = 2; } else if (jswitch0 == "VerticalOptionsList") { jcase0 = 3; }
+        switch (jcase0) {
+        case 0:
                 return this.line_GDDialogueTree;
-        case "ClippedLineText":
+        case 1:
                 return String::substring(this.line_GDDialogueTree, 0, this.visible_GDDialogueTree);
-        case "CommandParameter": {
+        case 2: {
                 if (("-1" == argument)) {
                     return this.command_GDDialogueTree;
                 }
@@ -250,7 +252,7 @@ class GDDialogueTree : JObjectBase
                 int index = Integer::parseInt(argument);
                 return (index >= 0 && index < int(parts.length()) ? parts[index] : "");
             }
-        case "VerticalOptionsList": {
+        case 3: {
                 StringBuilder@ text = StringBuilder().jinit_StringBuilder();
                 for (int i = 0; i < this.choices_GDDialogueTree.size(); i++) {
                     if (i > 0) {
@@ -262,7 +264,7 @@ class GDDialogueTree : JObjectBase
             }
         default:
                 return "";
-        }
+        } }
         return "";
     }
     
@@ -333,25 +335,42 @@ class GDDialogueTree : JObjectBase
 
     bool execute(GDInstruction@ instruction, string type, int64 frame)
     {
-        switch (type) {
-        case "KeyPressed": {
+        { string jswitch1 = type; int jcase1 = -1;
+        switch (int(jswitch1.length())) {
+        case 10: if (jswitch1 == "KeyPressed") { jcase1 = 0; } else if (jswitch1 == "ClearState") { jcase1 = 21; } break;
+        case 11: if (jswitch1 == "KeyReleased") { jcase1 = 1; } break;
+        case 24: if (jswitch1 == "LoadDialogueFromJsonFile") { jcase1 = 2; } else if (jswitch1 == "HasSelectedOptionChanged") { jcase1 = 15; } break;
+        case 23: if (jswitch1 == "StartDialogueFromBranch") { jcase1 = 3; } break;
+        case 17: if (jswitch1 == "IsDialogueRunning") { jcase1 = 4; } else if (jswitch1 == "ScrollClippedText") { jcase1 = 10; } break;
+        case 18: if (jswitch1 == "IsDialogueLineType") { jcase1 = 5; } else if (jswitch1 == "SetBooleanVariable") { jcase1 = 17; } break;
+        case 15: if (jswitch1 == "IsCommandCalled") { jcase1 = 6; } break;
+        case 12: if (jswitch1 == "GoToNextLine") { jcase1 = 7; } else if (jswitch1 == "SelectOption") { jcase1 = 13; } break;
+        case 32: if (jswitch1 == "HasClippedTextScrollingCompleted") { jcase1 = 8; } break;
+        case 28: if (jswitch1 == "CompleteClippedTextScrolling") { jcase1 = 9; } break;
+        case 20: if (jswitch1 == "SelectPreviousOption") { jcase1 = 11; } break;
+        case 16: if (jswitch1 == "SelectNextOption") { jcase1 = 12; } else if (jswitch1 == "WasBranchVisited") { jcase1 = 16; } break;
+        case 19: if (jswitch1 == "ConfirmSelectOption") { jcase1 = 14; } break;
+        case 35: if (jswitch1 == "CompareDialogueStateBooleanVariable") { jcase1 = 18; } break;
+        case 9: if (jswitch1 == "SaveState") { jcase1 = 19; } else if (jswitch1 == "LoadState") { jcase1 = 20; } break; }
+        switch (jcase1) {
+        case 0: {
                 auto jo11 = instruction.state; return jo11.held(instruction.p(1));
             }
-        case "KeyReleased": {
+        case 1: {
                 auto jo12 = instruction.state; return jo12.justReleased(instruction.p(1));
             }
-        case "LoadDialogueFromJsonFile":
+        case 2:
                 this.load(instruction.p(1));
                 break;
-        case "StartDialogueFromBranch":
+        case 3:
                 this.start(instruction.text(instruction.p(0)), frame);
                 break;
-        case "IsDialogueRunning":
+        case 4:
                 return !this.kind_GDDialogueTree.isEmpty();
-        case "IsDialogueLineType": {
+        case 5: {
                 auto jo13 = this.kind_GDDialogueTree; return (jo13 == instruction.text(instruction.p(0)));
             }
-        case "IsCommandCalled": {
+        case 6: {
                 string requested = instruction.text(instruction.p(0));
                 if (this.called_GDDialogueTree != frame || !this.commands_GDDialogueTree.containsKey(jbox(requested))) {
                     return false;
@@ -360,16 +379,16 @@ class GDDialogueTree : JObjectBase
                 this.parameters_GDDialogueTree = jstringOf(this.commands_GDDialogueTree.get(jbox(requested)));
                 return true;
             }
-        case "GoToNextLine":
+        case 7:
                 this.next(frame);
                 break;
-        case "HasClippedTextScrollingCompleted":
+        case 8:
                 return this.visible_GDDialogueTree >= int(this.line_GDDialogueTree.length());
-        case "CompleteClippedTextScrolling":
+        case 9:
                 this.visible_GDDialogueTree = int(this.line_GDDialogueTree.length());
                 this.runDirectives(frame);
                 break;
-        case "ScrollClippedText": {
+        case 10: {
                 if (this.visible_GDDialogueTree < int(this.line_GDDialogueTree.length()) && System::currentTimeMillis() >= this.waitUntil_GDDialogueTree) {
                     uint16 first = String::charAt(this.line_GDDialogueTree, this.visible_GDDialogueTree++);
                     if (first >= int(0xd800) && first <= int(0xdbff) && this.visible_GDDialogueTree < int(this.line_GDDialogueTree.length())) {
@@ -379,36 +398,36 @@ class GDDialogueTree : JObjectBase
                 }
                 break;
             }
-        case "SelectPreviousOption":
+        case 11:
                 this.select(this.selected_GDDialogueTree - 1, frame);
                 break;
-        case "SelectNextOption":
+        case 12:
                 this.select(this.selected_GDDialogueTree + 1, frame);
                 break;
-        case "SelectOption":
+        case 13:
                 this.select(int(jdoubleToInt(instruction.n(0))), frame);
                 break;
-        case "ConfirmSelectOption":
+        case 14:
                 if (!this.destinations_GDDialogueTree.isEmpty()) {
                     this.start(jstringOf(this.destinations_GDDialogueTree.get(this.selected_GDDialogueTree)), frame);
                 }
                 break;
-        case "HasSelectedOptionChanged":
+        case 15:
                 return frame == this.changed_GDDialogueTree;
-        case "WasBranchVisited":
+        case 16:
                 return this.visited_GDDialogueTree.contains(jbox(instruction.text(instruction.p(0))));
-        case "SetBooleanVariable": {
+        case 17: {
                 auto jo14 = this.flags_GDDialogueTree; auto jo15 = jbox(instruction.text(instruction.p(0))); jo14.put(jo15, Boolean::valueOf(instruction.p(1)));
                 break;
             }
-        case "CompareDialogueStateBooleanVariable": {
+        case 18: {
                 auto jo16 = this.flags_GDDialogueTree; auto jo17 = jbox(instruction.text(instruction.p(0))); return (cast<JBoolean>(jo16.getOrDefault(jo17, Boolean::valueOf(false)))).booleanValue() == Boolean::parseBoolean(instruction.p(1));
             }
-        case "SaveState": {
+        case 19: {
                 auto jo18 = instruction.owner(instruction.p(0)); auto jo19 = instruction.p(0); instruction.variables.set(jo18, jo19, jbox(this.saveState()));
                 break;
             }
-        case "LoadState": {
+        case 20: {
                 string path = instruction.p(0);
                 JObject@ owner = instruction.owner(path);
                 if (instruction.variables.has(owner, path)) {
@@ -416,13 +435,13 @@ class GDDialogueTree : JObjectBase
                 }
                 break;
             }
-        case "ClearState":
+        case 21:
                 this.flags_GDDialogueTree.clear();
                 this.visited_GDDialogueTree.clear();
                 break;
         default:
                 return false;
-        }
+        } }
         return true;
     }
 }

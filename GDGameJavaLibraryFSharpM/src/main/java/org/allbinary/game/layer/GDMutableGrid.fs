@@ -53,10 +53,10 @@ type GDMutableGrid =
         this.source <- (Array.zeroCreate<int> (this.stride * image.getHeight()))
         image.getRGB(this.source, 0, this.stride, 0, 0, this.stride, image.getHeight())
         this.solid <- (Array.zeroCreate<bool> ((JR.idiv(this.stride, size)) * (JR.idiv(image.getHeight(), size))))
-        let jarr1 = JR.toArray(JString.split(collision, ","))
+        let jarr1 = JString.split(collision, ",")
         let mutable ji1 = 0
         while ji1 < jarr1.Length do
-            let mutable token : string = (box (jarr1.[ji1]) :?> string)
+            let mutable token : string = jarr1.[ji1]
             ji1 <- ji1 + 1
             if not (JString.isEmpty(JString.trim(token))) then
                 this.solid.[Integer.parseInt(JString.trim(token))] <- true
@@ -100,12 +100,12 @@ type GDMutableGrid =
             if jflow = 0 then
                 let mutable x : int = JR.irem(i, this.columns)
                 let mutable y : int = JR.idiv(i, this.columns)
-                let mutable left : int = JR.idiv((x * map.gdObject.width_jfield), this.columns)
-                let mutable top : int = JR.idiv((y * map.gdObject.height_jfield), this.rows)
+                let mutable left : int = JR.idiv((x * map.gdObject.width), this.columns)
+                let mutable top : int = JR.idiv((y * map.gdObject.height), this.rows)
                 rectangles.[(let jt = used in used <- used + 1; jt)] <- left
                 rectangles.[(let jt = used in used <- used + 1; jt)] <- top
-                rectangles.[(let jt = used in used <- used + 1; jt)] <- (JR.idiv(((x + 1) * map.gdObject.width_jfield), this.columns)) - left
-                rectangles.[(let jt = used in used <- used + 1; jt)] <- (JR.idiv(((y + 1) * map.gdObject.height_jfield), this.rows)) - top
+                rectangles.[(let jt = used in used <- used + 1; jt)] <- (JR.idiv(((x + 1) * map.gdObject.width), this.columns)) - left
+                rectangles.[(let jt = used in used <- used + 1; jt)] <- (JR.idiv(((y + 1) * map.gdObject.height), this.rows)) - top
             if jflow = 200004 then jflow <- 0
             if jflow = 0 then i <- i + 1
         if jflow = 100004 then jflow <- 0
@@ -123,11 +123,11 @@ type GDMutableGrid =
         let mutable jret : int = Unchecked.defaultof<int>
         let mutable x : int = cursor.gdObject.CenterX() - map.gdObject.X()
         let mutable y : int = cursor.gdObject.CenterY() - map.gdObject.Y()
-        if (((x < 0) || (y < 0)) || (x >= map.gdObject.width_jfield)) || (y >= map.gdObject.height_jfield) then
+        if (((x < 0) || (y < 0)) || (x >= map.gdObject.width)) || (y >= map.gdObject.height) then
             jret <- -1
             jflow <- 1
         if jflow = 0 then
-            jret <- ((JR.idiv((y * this.rows), map.gdObject.height_jfield)) * this.columns) + (JR.idiv((x * this.columns), map.gdObject.width_jfield))
+            jret <- ((JR.idiv((y * this.rows), map.gdObject.height)) * this.columns) + (JR.idiv((x * this.columns), map.gdObject.width))
             jflow <- 1
         jret
     
@@ -149,9 +149,9 @@ type GDMutableGrid =
         if cell < 0 then
             jflow <- 1
         if jflow = 0 then
-            let mutable x : int = map.gdObject.X() + (JR.idiv((((2 * (JR.irem(cell, this.columns))) + 1) * map.gdObject.width_jfield), (2 * this.columns)))
-            let mutable y : int = map.gdObject.Y() + (JR.idiv((((2 * (JR.idiv(cell, this.columns))) + 1) * map.gdObject.height_jfield), (2 * this.rows)))
-            cursor.setPosition((x - (cursor.gdObject.width_jfield / 2)), (y - (cursor.gdObject.height_jfield / 2)), cursor.getZP())
+            let mutable x : int = map.gdObject.X() + (JR.idiv((((2 * (JR.irem(cell, this.columns))) + 1) * map.gdObject.width), (2 * this.columns)))
+            let mutable y : int = map.gdObject.Y() + (JR.idiv((((2 * (JR.idiv(cell, this.columns))) + 1) * map.gdObject.height), (2 * this.rows)))
+            cursor.setPosition((x - (cursor.gdObject.width / 2)), (y - (cursor.gdObject.height / 2)), cursor.getZP())
             cursor.updateGDObject(0L)
         ()
 

@@ -74,7 +74,7 @@ TempGameLayerUtil::TempGameLayerUtil(JavaBlank javaBlank) {
         }
 
         auto TempGameLayerUtil::instance_owner() -> JavaVar<TempGameLayerUtil*>& { static JavaOnce<JavaVar<TempGameLayerUtil*>> value; return value.get([](JavaVar<TempGameLayerUtil*>& made) { made = (JavaTemps(), javaFresh(JavaNew<TempGameLayerUtil>().get())); }); }
-/*final*/JavaFin<TempGameLayerUtil*> TempGameLayerUtil::instance = std::move(TempGameLayerUtil::instance_owner());
+/*final*/JavaFin<TempGameLayerUtil*> TempGameLayerUtil::instance = nullptr;
 
     auto TempGameLayerUtil::getInstance() -> TempGameLayerUtil* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 

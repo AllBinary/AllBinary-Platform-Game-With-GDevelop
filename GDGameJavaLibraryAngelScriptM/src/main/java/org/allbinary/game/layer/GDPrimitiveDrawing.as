@@ -286,9 +286,9 @@ class GDPrimitiveDrawing_Stroke : Animation
     int x2;
     int y2;
     int size;
-    int fill_GDPrimitiveDrawing;
-    int outline_GDPrimitiveDrawing;
-    int thickness_Band;
+    int fill;
+    int outline;
+    int thickness;
     int opacity;
     bool circle;
     bool rectangle;
@@ -324,7 +324,7 @@ class GDPrimitiveDrawing_Stroke : Animation
         void paintWithOutline(Graphics@ graphics, int ax, int ay, int bx, int by)
         {
             double sizeRadius = (this.rectangle ? 0 : ((this.circle ? this.size : double(this.size) * 0.5)));
-            int extent = int(jdoubleToInt(Math::ceil(sizeRadius))) + this.thickness_Band;
+            int extent = int(jdoubleToInt(Math::ceil(sizeRadius))) + this.thickness;
             int minX = Math::min(ax, bx);
             int minY = Math::min(ay, by);
             int maxX = Math::max(ax, bx);
@@ -341,18 +341,18 @@ class GDPrimitiveDrawing_Stroke : Animation
             if (int(this.pixels_Stroke.length()) < width * height) {
                 @this.pixels_Stroke = array<int>(width * height);
             }
-            int inside = (this.fill_GDPrimitiveDrawing < 0 ? 0 : (this.opacity << 24) | (this.fill_GDPrimitiveDrawing & int(0xffffff)));
-            int outside = (this.outline_GDPrimitiveDrawing < 0 ? 0 : (this.outlineAlpha << 24) | (this.outline_GDPrimitiveDrawing & int(0xffffff)));
+            int inside = (this.fill < 0 ? 0 : (this.opacity << 24) | (this.fill & int(0xffffff)));
+            int outside = (this.outline < 0 ? 0 : (this.outlineAlpha << 24) | (this.outline & int(0xffffff)));
             double dx = double(bx - ax);
             double dy = double(by - ay);
             double length = dx * dx + dy * dy;
-            double edge = sizeRadius + double(this.thickness_Band);
+            double edge = sizeRadius + double(this.thickness);
             int index = 0;
             for (int row = top; row < bottom; row++) {
                 for (int col = left; col < right; col++) {
                     if (this.rectangle) {
                         auto jo1 = Math::max(minX - col, col - maxX + 1); int distance = Math::max(jo1, Math::max(minY - row, row - maxY + 1));
-                        this.pixels_Stroke[index++] = (distance <= 0 ? inside : (distance <= this.thickness_Band ? outside : 0));
+                        this.pixels_Stroke[index++] = (distance <= 0 ? inside : (distance <= this.thickness ? outside : 0));
                     } else {
                         double s = (length == 0.0 ? 0 : Math::min(1, Math::max(0, (length == 0 ? jdiv(length, (double((col - ax)) * dx + double((row - ay)) * dy)) : (double((col - ax)) * dx + double((row - ay)) * dy) / length))));
                         double x = double(col - ax) - s * dx;
@@ -368,7 +368,7 @@ class GDPrimitiveDrawing_Stroke : Animation
 
         void paintFill(Graphics@ graphics, int ax, int ay, int bx, int by)
         {
-            if (this.opacity == 0 || this.fill_GDPrimitiveDrawing < 0) {
+            if (this.opacity == 0 || this.fill < 0) {
                 return;
             }
             int radius = (this.circle ? this.size : (this.size + 1) / 2);
@@ -392,7 +392,7 @@ class GDPrimitiveDrawing_Stroke : Animation
 
         void raster(int[]@ buffer, int minX, int minY, int width, int height, int originX, int originY)
         {
-            if (this.opacity == 0 || this.fill_GDPrimitiveDrawing < 0) {
+            if (this.opacity == 0 || this.fill < 0) {
                 return;
             }
             int ax = originX + this.x1;
@@ -404,7 +404,7 @@ class GDPrimitiveDrawing_Stroke : Animation
             int top = Math::max(minY, Math::min(ay, by) - radius);
             int right = Math::min(minX + width, Math::max(ax, bx) + radius + 1);
             int bottom = Math::min(minY + height, Math::max(ay, by) + radius + 1);
-            int color = (this.opacity << 24) | (this.fill_GDPrimitiveDrawing & int(0xffffff));
+            int color = (this.opacity << 24) | (this.fill & int(0xffffff));
             double dx = double(bx - ax);
             double dy = double(by - ay);
             double length = dx * dx + dy * dy;
@@ -436,13 +436,13 @@ class GDPrimitiveDrawing_Stroke : Animation
                 this.paintFill(graphics, ax, ay, (this.circle ? ax : x + this.x2), (this.circle ? ay : y + this.y2));
             }
             if (this.circle) {
-                if (this.fill_GDPrimitiveDrawing >= 0 && this.opacity == 255) {
-                    graphics.setColor(int(0xff000000) | this.fill_GDPrimitiveDrawing);
+                if (this.fill >= 0 && this.opacity == 255) {
+                    graphics.setColor(int(0xff000000) | this.fill);
                     graphics.fillArc(ax - this.size, ay - this.size, 2 * this.size, 2 * this.size, 0, 360);
                 }
-                if (this.outline_GDPrimitiveDrawing >= 0) {
-                    graphics.setColor(int(0xff000000) | this.outline_GDPrimitiveDrawing);
-                    for (int i = 0; i < this.thickness_Band; i++) {
+                if (this.outline >= 0) {
+                    graphics.setColor(int(0xff000000) | this.outline);
+                    for (int i = 0; i < this.thickness; i++) {
                         int radius = this.size + i;
                         graphics.drawArc(ax - radius, ay - radius, 2 * radius, 2 * radius, 0, 360);
                     }
@@ -453,11 +453,11 @@ class GDPrimitiveDrawing_Stroke : Animation
             int by = y + this.y2;
             bool horizontal = Math::abs(bx - ax) >= Math::abs(by - ay);
             int first = -(this.size / 2);
-            for (int index = -this.thickness_Band; index < this.size + this.thickness_Band; index++) {
+            for (int index = -this.thickness; index < this.size + this.thickness; index++) {
                 if (index >= 0 && index < this.size && this.opacity < 255) {
                     continue;
                 }
-                int color = (index < 0 || index >= this.size ? this.outline_GDPrimitiveDrawing : this.fill_GDPrimitiveDrawing);
+                int color = (index < 0 || index >= this.size ? this.outline : this.fill);
                 if (color < 0) {
                     continue;
                 }

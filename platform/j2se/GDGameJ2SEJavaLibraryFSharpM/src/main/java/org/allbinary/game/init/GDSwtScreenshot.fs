@@ -16,7 +16,7 @@ type GDSwtScreenshot =
         { inherit GDScreenshot() }
     
     override this.save(filename: string) : unit =
-        let mutable target : Path = Paths.get(filename).toAbsolutePath().normalize()
+        let mutable target : FilePath = Paths.get(filename).toAbsolutePath().normalize()
         let mutable display : EclipseDisplay = EclipseDisplay.getDefault()
         let mutable loader : ImageLoader = (new ImageLoader())
         ignore (display.syncExec((new GDSwtScreenshot_jAnon1(this, loader))))

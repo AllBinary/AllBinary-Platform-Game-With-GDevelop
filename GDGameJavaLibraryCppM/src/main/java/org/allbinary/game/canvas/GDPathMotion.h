@@ -240,7 +240,7 @@ public: void javaConstruct(GDObject* anyType, int32_t x, int32_t y);
 
             
     private: static JavaVar<GDPathMotion*>& EMPTY_owner();
-    public: static /*final*/JavaFin<GDPathMotion*> EMPTY;
+    public: static JavaOwned<JavaVar<GDPathMotion*>, &EMPTY_owner> EMPTY;
 
 
             

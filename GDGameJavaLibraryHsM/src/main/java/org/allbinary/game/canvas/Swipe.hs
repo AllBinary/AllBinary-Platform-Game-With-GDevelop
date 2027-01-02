@@ -21,6 +21,7 @@ import Numeric (showHex)
 import System.IO
 import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
+import qualified Layer -- same package or java.lang
 import qualified ByteArrayOutputStream -- java.io.ByteArrayOutputStream
 import qualified InputStream -- java.io.InputStream
 import qualified OutputStream -- java.io.OutputStream
@@ -225,8 +226,7 @@ measure_impl this !expression = do
     javaCatchReturn $ do
         dx <- jpure ((jint ((jget (this).lastX) - (jget (this).x))))
         dy <- jpure ((jint ((jget (this).lastY) - (jget (this).y))))
-        hoisted_N67601 <- (Math.hypot dx dy)
-        length <- jpure ((Prelude.fromIntegral (Prelude.ceiling (hoisted_N67601) :: Integer) :: Double))
+        length <- jpure ((Prelude.fromIntegral (Prelude.ceiling (jhypot (Prelude.fromIntegral dx) (Prelude.fromIntegral dy)) :: Integer) :: Double))
         case (jstringReplace (jstringReplace (Prelude.drop (jint ((jstringLastIndexOf expression ':') + 1)) expression) "this.gdUtil." "") "()" "") of
             switchValue | switchValue == "StartPointX" -> do
                 javaReturn ((Prelude.fromIntegral (jget (this).x)) :: Double)
@@ -241,13 +241,13 @@ measure_impl this !expression = do
             switchValue | switchValue == "DirectionY" -> do
                 javaReturn ((Prelude.fromIntegral dy) :: Double)
             switchValue | switchValue == "DirectionNormX" -> do
-                javaReturn ((if (length == 0.0) then 0 else ((Prelude.fromIntegral dx) / length)) :: Double)
+                javaReturn ((if (length == ((0 :: Double))) then (0 :: Double) else (((Prelude.fromIntegral dx)) / length)) :: Double)
             switchValue | switchValue == "DirectionNormY" -> do
-                javaReturn ((if (length == 0.0) then 0 else ((Prelude.fromIntegral dy) / length)) :: Double)
+                javaReturn ((if (length == ((0 :: Double))) then (0 :: Double) else (((Prelude.fromIntegral dy)) / length)) :: Double)
             switchValue | switchValue == "Length" -> do
                 javaReturn (length :: Double)
             switchValue | switchValue == "Angle" -> do
-                javaReturn (((atan2 (dy) (dx)) * 180 / pi) :: Double)
+                javaReturn (((Prelude.atan2 ((Prelude.fromIntegral dy)) ((Prelude.fromIntegral dx))) * 180 / pi) :: Double)
             _ -> do
                 javaThrow ((JavaException "IllegalArgumentException" expression))
 
@@ -260,8 +260,8 @@ average_super object_ a1 = (average_impl (javaCast object_ :: Swipe)) a1
 
 average_impl :: Swipe -> Bool -> IO (String)
 average_impl this !diagonal = do
-        hoisted_N68305 <- (Swipe.measure this "Angle")
-        index <- (Math.floorMod (Prelude.fromInteger (jnumericInteger (Prelude.fromIntegral (Prelude.floor ((hoisted_N68305 / (Prelude.fromIntegral ((if diagonal then 45 else 90)))) + 0.5) :: Integer) :: Double))) (if diagonal then 8 else 4))
+        hoisted_N68608 <- (Swipe.measure this "Angle")
+        index <- jpure ((jfloorMod (jd2i (Prelude.fromIntegral (Prelude.floor ((hoisted_N68608 / ((Prelude.fromIntegral ((if diagonal then 45 else 90))))) + 0.5) :: Integer) :: Double)) (if diagonal then 8 else 4)))
         jpure ((if diagonal then (jindex ((jarrayFromList ["RIGHT", "DOWN-RIGHT", "DOWN", "DOWN-LEFT", "LEFT", "UP-LEFT", "UP", "UP-RIGHT"])) (index)) else (jindex ((jarrayFromList ["RIGHT", "DOWN", "LEFT", "UP"])) (index))))
 
 
@@ -290,11 +290,11 @@ value_impl this !function !now = do
             switchValue | switchValue == "DistanceY" -> do
                 javaReturn ((Prelude.fromIntegral (Prelude.abs dy)) :: Double)
             switchValue | switchValue == "Distance" -> do
-                javaReturn ((Prelude.sqrt (((Prelude.fromIntegral dx) * (Prelude.fromIntegral dx)) + ((Prelude.fromIntegral dy) * (Prelude.fromIntegral dy)))) :: Double)
+                javaReturn ((Prelude.sqrt (((Prelude.fromIntegral dx) * ((Prelude.fromIntegral dx))) + ((Prelude.fromIntegral dy) * ((Prelude.fromIntegral dy))))) :: Double)
             switchValue | switchValue == "Angle" -> do
-                javaReturn (((atan2 (dy) (dx)) * 180 / pi) :: Double)
+                javaReturn (((Prelude.atan2 ((Prelude.fromIntegral dy)) ((Prelude.fromIntegral dx))) * 180 / pi) :: Double)
             switchValue | switchValue == "Duration" -> do
-                javaReturn (((Prelude.fromIntegral ((((if (jget (this).active) then now else (jget (this).end))) - (jget (this).start)))) * 0.001) :: Double)
+                javaReturn ((((Prelude.fromIntegral ((((if (jget (this).active) then now else (jget (this).end))) - (jget (this).start))))) * 0.001) :: Double)
             _ -> do
                 javaThrow ((JavaException "IllegalArgumentException" function))
 

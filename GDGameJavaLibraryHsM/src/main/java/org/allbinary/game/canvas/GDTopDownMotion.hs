@@ -26,6 +26,7 @@ import qualified GDTopDownMotionMotion -- same package or java.lang
 import qualified GDInstructionState -- same package or java.lang
 import qualified GDObject -- same package or java.lang
 import qualified GDPathMotion -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified ArrayList -- java.util.ArrayList
 import qualified HashMap -- java.util.HashMap
 import qualified WeakHashMap -- java.util.WeakHashMap
@@ -151,8 +152,8 @@ usesGrid_super object_ a1 = (usesGrid_impl (javaCast object_ :: GDTopDownMotion)
 
 usesGrid_impl :: GDTopDownMotion -> GDGameLayer.GDGameLayer -> IO (Bool)
 usesGrid_impl this layer = do
-        hoisted_N66636 <- (WeakHashMap.containsKey ((jget (this).motions)) layer)
-        jpure ((hoisted_N66636 && ((jget ((jio (WeakHashMap.get ((jget (this).motions)) layer))).cellSize) > 0)))
+        hoisted_N66711 <- (WeakHashMap.containsKey ((jget (this).motions)) layer)
+        jpure ((hoisted_N66711 && ((jget (((javaCast (jio (WeakHashMap.get ((jget (this).motions)) layer)) :: GDTopDownMotionMotion.GDTopDownMotionMotion))).cellSize) > 0)))
 
 
 velocity :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> Bool -> IO (Double)
@@ -175,24 +176,24 @@ angle_super object_ a1 = (angle_impl (javaCast object_ :: GDTopDownMotion)) a1
 
 angle_impl :: GDTopDownMotion -> GDGameLayer.GDGameLayer -> IO (Double)
 angle_impl this layer = do
-        hoisted_N66941 <- (GDTopDownMotion.motion this layer)
-        jpure ((jget (hoisted_N66941).movementAngle))
+        hoisted_N67065 <- (GDTopDownMotion.motion this layer)
+        jpure ((jget (hoisted_N67065).movementAngle))
 
 
 stoppingCell :: Int -> Double -> Double -> Int -> Int -> IO (Int)
 stoppingCell !position !speed !deceleration !cellSize !offset = do
-        distance <- jpure ((if (deceleration > 0.0) then ((speed * (Prelude.abs speed)) / ((2.0 * deceleration))) else 0))
-        index <- jpure (((((Prelude.fromIntegral (jint (position - offset))) + distance)) / (Prelude.fromIntegral cellSize)))
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (offset + (jint (cellSize * (Prelude.fromInteger (jnumericInteger ((if (speed < 0.0) then (Prelude.fromIntegral (Prelude.floor index :: Integer) :: Double) else (Prelude.fromIntegral (Prelude.ceiling index :: Integer) :: Double)))))))))) :: Int32) :: Int))
+        distance <- jpure ((if (deceleration > ((0 :: Double))) then ((speed * (Prelude.abs speed)) / ((((2 :: Double)) * deceleration))) else (0 :: Double)))
+        index <- jpure ((((((Prelude.fromIntegral (jint (position - offset)))) + distance)) / ((Prelude.fromIntegral cellSize))))
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (offset + (jint (cellSize * (jd2i ((if (speed < ((0 :: Double))) then (Prelude.fromIntegral (Prelude.floor index :: Integer) :: Double) else (Prelude.fromIntegral (Prelude.ceiling index :: Integer) :: Double))))))))) :: Int32) :: Int))
 
 
 arrivalVelocity :: Int -> Double -> Double -> Double -> IO (Double)
 arrivalVelocity !distance !limit !deceleration !dt = do
     javaCatchReturn $ do
-        when (dt <= 0.0) $ do
-            javaReturn (0.0 :: Double)
-        speed <- jpure ((if (deceleration > 0.0) then (jmin (limit) (Prelude.sqrt ((2.0 * deceleration) * (Prelude.fromIntegral (Prelude.abs distance))))) else limit))
-        (Math.copySign (jmin (speed) ((Prelude.fromIntegral (Prelude.abs distance)) / dt)) distance)
+        when (dt <= ((0 :: Double))) $ do
+            javaReturn ((0 :: Double) :: Double)
+        speed <- jpure ((if (deceleration > ((0 :: Double))) then (jmin (limit) (Prelude.sqrt ((((2 :: Double)) * deceleration) * ((Prelude.fromIntegral (Prelude.abs distance)))))) else limit))
+        jpure ((jcopySign (jmin (speed) (((Prelude.fromIntegral (Prelude.abs distance))) / dt)) (Prelude.fromIntegral distance)))
 
 
 -- throws Exception
@@ -208,8 +209,8 @@ animateDirection_impl this layer !prefix !directions !offset = do
         body <- (GDTopDownMotion.motion this layer)
         when ((directions < 1) || (Prelude.not (jio (GDTopDownMotion.moving this layer)))) $ do
             javaReturn (())
-        degrees <- jpure ((((atan2 ((jget (body).vy)) ((jget (body).vx))) * 180 / pi) - offset))
-        heading <- (Math.floorMod (Prelude.fromInteger (jnumericInteger (jroundd ((degrees * (Prelude.fromIntegral directions)) / 360.0)))) directions)
+        degrees <- jpure ((((Prelude.atan2 ((jget (body).vy)) ((jget (body).vx))) * 180 / pi) - offset))
+        heading <- jpure ((jfloorMod (jint (Prelude.fromIntegral (jroundd ((degrees * ((Prelude.fromIntegral directions))) / 360.0)))) directions))
         animation <- (GDObject.getAnimation ((jget (layer).gdObject)) (jconcatStrings [(prefix), (javaToString heading)]))
         (GDObject.setAnimation ((jget (layer).gdObject)) animation) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
             Control.Monad.void (GDGameLayer.resetAnimation layer)
@@ -229,10 +230,10 @@ active_impl this layer state !behavior = do
             javaReturn (True :: Bool)
         body <- (GDTopDownMotion.motion this layer)
         jset (body).controls (0)
-        jset (body).vx (0.0)
-        jset (body).vy (0.0)
-        jset (body).remainderX (0.0)
-        jset (body).remainderY (0.0)
+        jset (body).vx ((0 :: Double))
+        jset (body).vy ((0 :: Double))
+        jset (body).remainderX ((0 :: Double))
+        jset (body).remainderY ((0 :: Double))
         jset (body).brakingX (False)
         jset (body).brakingY (False)
         Control.Monad.void (ArrayList.clear ((jget (body).barriers)))
@@ -247,8 +248,8 @@ usePixelIsometry_super object_ a1 = (usePixelIsometry_impl (javaCast object_ :: 
 
 usePixelIsometry_impl :: GDTopDownMotion -> GDGameLayer.GDGameLayer -> IO (())
 usePixelIsometry_impl this layer = do
-        hoisted_N68949 <- (GDTopDownMotion.motion this layer)
-        jset (hoisted_N68949).pixelIsometric (True)
+        hoisted_N69364 <- (GDTopDownMotion.motion this layer)
+        jset (hoisted_N69364).pixelIsometric (True)
         pure ()
 
 
@@ -285,9 +286,9 @@ registerBounds_impl this !name !animation !originX !originY polygons = do
                 jset top ((jmin (jget top) (jindex ((jget points)) ((jint (i + 1))))))
                 jset bottom ((jmax (jget bottom) (jindex ((jget points)) ((jint (i + 1))))))
             when (((jget right) > (jget left)) && ((jget bottom) > (jget top))) $ do
-                Control.Monad.void (ArrayList.add rectangles (jarrayFromList [(Prelude.fromInteger (jnumericInteger (Prelude.fromIntegral (Prelude.floor ((jget left) - originX) :: Integer) :: Double))), (Prelude.fromInteger (jnumericInteger (Prelude.fromIntegral (Prelude.floor ((jget top) - originY) :: Integer) :: Double))), (jd2i (Prelude.fromIntegral (Prelude.ceiling ((jget right) - originX) :: Integer) :: Double)), (jd2i (Prelude.fromIntegral (Prelude.ceiling ((jget bottom) - originY) :: Integer) :: Double))] :: JavaArray Int))
-        hoisted_N70075 <- (ArrayList.toArray rectangles (jnewArray (0) javaNull))
-        Control.Monad.void (HashMap.put ((jget (this).bounds)) (jconcatStrings [(name), ("/"), (javaToString animation)]) (hoisted_N70075))
+                Control.Monad.void (ArrayList.add rectangles (jarrayFromList [(jd2i (Prelude.fromIntegral (Prelude.floor ((jget left) - originX) :: Integer) :: Double)), (jd2i (Prelude.fromIntegral (Prelude.floor ((jget top) - originY) :: Integer) :: Double)), (jd2i (Prelude.fromIntegral (Prelude.ceiling ((jget right) - originX) :: Integer) :: Double)), (jd2i (Prelude.fromIntegral (Prelude.ceiling ((jget bottom) - originY) :: Integer) :: Double))] :: JavaArray Int))
+        hoisted_N70620 <- (ArrayList.toArray rectangles (javaCast (jnewArray (0) javaNull :: JavaArray (JavaArray (Int))) :: JavaArray (JavaObject)))
+        Control.Monad.void (HashMap.put ((jget (this).bounds)) (jconcatStrings [(name), ("/"), (javaToString animation)]) (javaCast hoisted_N70620 :: JavaArray (JavaArray (Int))))
         pure ()
 
 
@@ -300,9 +301,10 @@ motion_super object_ a1 = (motion_impl (javaCast object_ :: GDTopDownMotion)) a1
 motion_impl :: GDTopDownMotion -> GDGameLayer.GDGameLayer -> IO (GDTopDownMotionMotion.GDTopDownMotionMotion)
 motion_impl this layer = do
         (WeakHashMap.containsKey ((jget (this).motions)) layer) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
-            hoisted_N70335 <- (GDTopDownMotionMotion.new_)
-            Control.Monad.void (WeakHashMap.put ((jget (this).motions)) layer (hoisted_N70335))
-        (WeakHashMap.get ((jget (this).motions)) layer)
+            hoisted_N70921 <- (GDTopDownMotionMotion.new_)
+            Control.Monad.void (WeakHashMap.put ((jget (this).motions)) layer (hoisted_N70921))
+        hoisted_N70945 <- (WeakHashMap.get ((jget (this).motions)) layer)
+        jpure ((javaCast hoisted_N70945 :: GDTopDownMotionMotion.GDTopDownMotionMotion))
 
 
 movingAround :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> Double -> Double -> IO (Bool)
@@ -317,9 +319,8 @@ movingAround_impl this layer !center !tolerance = do
         (GDTopDownMotion.moving this layer) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
             javaReturn (False :: Bool)
         body <- (GDTopDownMotion.motion this layer)
-        delta <- jpure ((((atan2 ((jget (body).vy)) ((jget (body).vx))) * 180 / pi) - center))
-        hoisted_N70683 <- (Math.iEEEremainder delta (360.0))
-        jpure (((Prelude.abs (hoisted_N70683)) <= tolerance))
+        delta <- jpure ((((Prelude.atan2 ((jget (body).vy)) ((jget (body).vx))) * 180 / pi) - center))
+        jpure (((Prelude.abs (jieeeRemainder delta (360.0))) <= tolerance))
 
 
 moving :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> IO (Bool)
@@ -330,8 +331,9 @@ moving_super object_ a1 = (moving_impl (javaCast object_ :: GDTopDownMotion)) a1
 
 moving_impl :: GDTopDownMotion -> GDGameLayer.GDGameLayer -> IO (Bool)
 moving_impl this layer = do
-        body <- (fmap (\value_ -> javaCast value_ :: GDTopDownMotionMotion.GDTopDownMotionMotion) (WeakHashMap.get ((jget (this).motions)) layer))
-        jpure (((body /= javaNull) && ((((jget (body).vx) /= 0.0) || ((jget (body).vy) /= 0.0)))))
+        hoisted_N71467 <- (WeakHashMap.get ((jget (this).motions)) layer)
+        body <- jpure ((javaCast hoisted_N71467 :: GDTopDownMotionMotion.GDTopDownMotionMotion))
+        jpure (((body /= javaNull) && ((((jget (body).vx) /= ((0 :: Double))) || ((jget (body).vy) /= ((0 :: Double)))))))
 
 
 remappedControls :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> GDInstructionState.GDInstructionState -> String -> String -> String -> String -> String -> IO (())
@@ -384,8 +386,8 @@ useNavigationCollision_super object_ a1 = (useNavigationCollision_impl (javaCast
 
 useNavigationCollision_impl :: GDTopDownMotion -> GDGameLayer.GDGameLayer -> IO (())
 useNavigationCollision_impl this layer = do
-        hoisted_N72023 <- (GDTopDownMotion.motion this layer)
-        jset (hoisted_N72023).navigationCollision (True)
+        hoisted_N72827 <- (GDTopDownMotion.motion this layer)
+        jset (hoisted_N72827).navigationCollision (True)
         pure ()
 
 
@@ -416,33 +418,33 @@ pushOut_impl this layer obstacle body = do
         surfaces <- jpure ((jget (obstacle).tileSurfaces))
         when (surfaces /= GDGameLayer.nO_TILE_SURFACES) $ do
             forM_ [0, 0 + (4) .. (jlength surfaces) - 1] $ \i -> javaIteration (pure ()) $ do
-                hoisted_N72485 <- (GDGameLayer.getXP obstacle)
-                hoisted_N72501 <- jpure ((jindex surfaces (i)))
-                hoisted_N72526 <- (GDGameLayer.getYP obstacle)
-                hoisted_N72542 <- jpure ((jindex surfaces ((jint (i + 1)))))
-                hoisted_N72576 <- (GDGameLayer.getXP obstacle)
-                hoisted_N72592 <- jpure ((jindex surfaces ((jint (i + 2)))))
-                hoisted_N72626 <- (GDGameLayer.getYP obstacle)
-                Control.Monad.void (GDTopDownMotion.separateRectangle this layer body (hoisted_N72485 + hoisted_N72501) (hoisted_N72526 + hoisted_N72542) (hoisted_N72576 + hoisted_N72592) (hoisted_N72626 + (jindex surfaces ((jint (i + 3))))))
+                hoisted_N73339 <- (GDGameLayer.getXP obstacle)
+                hoisted_N73358 <- jpure ((jindex surfaces (i)))
+                hoisted_N73388 <- (GDGameLayer.getYP obstacle)
+                hoisted_N73407 <- jpure ((jindex surfaces ((jint (i + 1)))))
+                hoisted_N73448 <- (GDGameLayer.getXP obstacle)
+                hoisted_N73467 <- jpure ((jindex surfaces ((jint (i + 2)))))
+                hoisted_N73508 <- (GDGameLayer.getYP obstacle)
+                Control.Monad.void (GDTopDownMotion.separateRectangle this layer body (jint (hoisted_N73339 + hoisted_N73358)) (jint (hoisted_N73388 + hoisted_N73407)) (jint (hoisted_N73448 + hoisted_N73467)) (jint (hoisted_N73508 + (jindex surfaces ((jint (i + 3)))))))
             javaReturn (())
         key <- jpure ((jconcatStrings [((jget ((jget (obstacle).gdObject)).name)), ("/"), (javaToString (jget ((jget (obstacle).gdObject)).animation))]))
         (HashMap.containsKey ((jget (this).bounds)) key) >>= \javaGuardValue_ -> if javaGuardValue_ then do
-            (HashMap.get ((jget (this).bounds)) key) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: JavaArray (Int)) >>= \rectangle -> javaIteration (pure ()) $ do
-                hoisted_N73099 <- (GDGameLayer.getXP obstacle)
-                hoisted_N73115 <- jpure ((jindex ((jget rectangle)) (0)))
-                hoisted_N73136 <- (GDGameLayer.getYP obstacle)
-                hoisted_N73152 <- jpure ((jindex ((jget rectangle)) (1)))
-                hoisted_N73173 <- (GDGameLayer.getXP obstacle)
-                hoisted_N73189 <- jpure ((jindex ((jget rectangle)) (2)))
-                hoisted_N73210 <- (GDGameLayer.getYP obstacle)
-                Control.Monad.void (GDTopDownMotion.separateRectangle this layer body (hoisted_N73099 + hoisted_N73115) (hoisted_N73136 + hoisted_N73152) (hoisted_N73173 + hoisted_N73189) (hoisted_N73210 + (jindex ((jget rectangle)) (3))))
+            jpure (((javaCast (jio (HashMap.get ((jget (this).bounds)) key)) :: JavaArray (JavaArray (Int))))) >>= \iterable_ -> jarrayToList iterable_ >>= \elements_ -> forM_ elements_ $ \element_ -> newIORef element_ >>= \rectangle -> javaIteration (pure ()) $ do
+                hoisted_N74067 <- (GDGameLayer.getXP obstacle)
+                hoisted_N74086 <- jpure ((jindex ((jget rectangle)) (0)))
+                hoisted_N74112 <- (GDGameLayer.getYP obstacle)
+                hoisted_N74131 <- jpure ((jindex ((jget rectangle)) (1)))
+                hoisted_N74157 <- (GDGameLayer.getXP obstacle)
+                hoisted_N74176 <- jpure ((jindex ((jget rectangle)) (2)))
+                hoisted_N74202 <- (GDGameLayer.getYP obstacle)
+                Control.Monad.void (GDTopDownMotion.separateRectangle this layer body (jint (hoisted_N74067 + hoisted_N74086)) (jint (hoisted_N74112 + hoisted_N74131)) (jint (hoisted_N74157 + hoisted_N74176)) (jint (hoisted_N74202 + (jindex ((jget rectangle)) (3)))))
         else do
-            hoisted_N72924 <- (GDGameLayer.getXP obstacle)
-            hoisted_N72940 <- (GDGameLayer.getYP obstacle)
-            hoisted_N72960 <- (GDGameLayer.getXP obstacle)
-            hoisted_N72976 <- jpure ((jget ((jget (obstacle).gdObject)).width))
-            hoisted_N73005 <- (GDGameLayer.getYP obstacle)
-            Control.Monad.void (GDTopDownMotion.separateRectangle this layer body (hoisted_N72924) (hoisted_N72940) (hoisted_N72960 + hoisted_N72976) (hoisted_N73005 + (jget ((jget (obstacle).gdObject)).height)))
+            hoisted_N73858 <- (GDGameLayer.getXP obstacle)
+            hoisted_N73877 <- (GDGameLayer.getYP obstacle)
+            hoisted_N73901 <- (GDGameLayer.getXP obstacle)
+            hoisted_N73920 <- jpure ((jget ((jget (obstacle).gdObject)).width))
+            hoisted_N73957 <- (GDGameLayer.getYP obstacle)
+            Control.Monad.void (GDTopDownMotion.separateRectangle this layer body (hoisted_N73858) (hoisted_N73877) (jint (hoisted_N73901 + hoisted_N73920)) (jint (hoisted_N73957 + (jget ((jget (obstacle).gdObject)).height))))
     pure ()
 
 
@@ -457,17 +459,18 @@ separateRectangle_impl this layer body !minX !minY !maxX !maxY = do
         x <- (GDGameLayer.getXP layer)
         y <- (GDGameLayer.getYP layer)
         key <- jpure ((jconcatStrings [((jget ((jget (layer).gdObject)).name)), ("/"), (javaToString (jget ((jget (layer).gdObject)).animation))]))
-        shapes <- (fmap (\value_ -> javaCast value_ :: JavaArray (JavaArray (Int))) (HashMap.get ((jget (this).bounds)) key))
+        hoisted_N74667 <- (HashMap.get ((jget (this).bounds)) key)
+        shapes <- jpure ((javaCast hoisted_N74667 :: JavaArray (JavaArray (Int))))
         if (shapes /= javaNull) then do
             jpure (shapes) >>= \iterable_ -> jarrayToList iterable_ >>= \elements_ -> forM_ elements_ $ \element_ -> newIORef element_ >>= \shape -> javaIteration (pure ()) $ do
-                hoisted_N73925 <- (GDGameLayer.getXP layer)
-                hoisted_N73941 <- jpure ((jindex ((jget shape)) (2)))
-                hoisted_N73983 <- (GDGameLayer.getXP layer)
-                hoisted_N74000 <- jpure ((jindex ((jget shape)) (0)))
-                hoisted_N74025 <- (GDGameLayer.getYP layer)
-                hoisted_N74041 <- jpure ((jindex ((jget shape)) (3)))
-                hoisted_N74083 <- (GDGameLayer.getYP layer)
-                Control.Monad.void (GDTopDownMotion.resolveOverlap this layer body ((hoisted_N73925 + hoisted_N73941) - minX) (jint ((maxX - hoisted_N73983) - hoisted_N74000)) ((hoisted_N74025 + hoisted_N74041) - minY) (jint ((maxY - hoisted_N74083) - (jindex ((jget shape)) (1)))))
+                hoisted_N75032 <- (GDGameLayer.getXP layer)
+                hoisted_N75051 <- jpure ((jindex ((jget shape)) (2)))
+                hoisted_N75101 <- (GDGameLayer.getXP layer)
+                hoisted_N75121 <- jpure ((jindex ((jget shape)) (0)))
+                hoisted_N75152 <- (GDGameLayer.getYP layer)
+                hoisted_N75171 <- jpure ((jindex ((jget shape)) (3)))
+                hoisted_N75221 <- (GDGameLayer.getYP layer)
+                Control.Monad.void (GDTopDownMotion.resolveOverlap this layer body (jint ((jint (hoisted_N75032 + hoisted_N75051)) - minX)) (jint ((jint (maxX - hoisted_N75101)) - hoisted_N75121)) (jint ((jint (hoisted_N75152 + hoisted_N75171)) - minY)) (jint ((jint (maxY - hoisted_N75221)) - (jindex ((jget shape)) (1)))))
         else do
             Control.Monad.void (GDTopDownMotion.resolveOverlap this layer body (jint ((jint (x + (jget ((jget (layer).gdObject)).width))) - minX)) (jint (maxX - x)) (jint ((jint (y + (jget ((jget (layer).gdObject)).height))) - minY)) (jint (maxY - y)))
         pure ()
@@ -487,15 +490,15 @@ resolveOverlap_impl this layer body !left !right !top !bottom = do
         when ((((left <= 0) || (right <= 0)) || (top <= 0)) || (bottom <= 0)) $ do
             javaReturn (())
         if ((jmin (left) (right)) < (jmin (top) (bottom))) then do
-            hoisted_N74863 <- (GDGameLayer.getZP layer)
-            Control.Monad.void (GDGameLayer.setPosition layer (jint (x + ((if (left < right) then (jint (Prelude.negate left)) else right)))) y (hoisted_N74863))
-            jset (body).vx (0.0)
-            jset (body).remainderX (0.0)
+            hoisted_N76087 <- (GDGameLayer.getZP layer)
+            Control.Monad.void (GDGameLayer.setPosition layer (jint (x + ((if (left < right) then (jint (Prelude.negate left)) else right)))) y (hoisted_N76087))
+            jset (body).vx ((0 :: Double))
+            jset (body).remainderX ((0 :: Double))
         else do
-            hoisted_N74688 <- (GDGameLayer.getZP layer)
-            Control.Monad.void (GDGameLayer.setPosition layer x (jint (y + ((if (top < bottom) then (jint (Prelude.negate top)) else bottom)))) (hoisted_N74688))
-            jset (body).vy (0.0)
-            jset (body).remainderY (0.0)
+            hoisted_N75876 <- (GDGameLayer.getZP layer)
+            Control.Monad.void (GDGameLayer.setPosition layer x (jint (y + ((if (top < bottom) then (jint (Prelude.negate top)) else bottom)))) (hoisted_N75876))
+            jset (body).vy ((0 :: Double))
+            jset (body).remainderY ((0 :: Double))
         Control.Monad.void (GDGameLayer.updateGDObject layer (0 :: Int64))
     pure ()
 
@@ -508,8 +511,8 @@ ignoreDefaultControls_super object_ a1 a2 = (ignoreDefaultControls_impl (javaCas
 
 ignoreDefaultControls_impl :: GDTopDownMotion -> GDGameLayer.GDGameLayer -> Bool -> IO (())
 ignoreDefaultControls_impl this layer !ignore = do
-        hoisted_N75145 <- (GDTopDownMotion.motion this layer)
-        jset (hoisted_N75145).defaultControls ((if ignore then 0 else 1))
+        hoisted_N76398 <- (GDTopDownMotion.motion this layer)
+        jset (hoisted_N76398).defaultControls ((if ignore then 0 else 1))
         pure ()
 
 
@@ -523,7 +526,7 @@ setting_impl :: GDTopDownMotion -> GDGameLayer.GDGameLayer -> Bool -> Double -> 
 setting_impl this layer !speed !initial = do
         motion <- (GDTopDownMotion.motion this layer)
         setting <- jpure ((if speed then (jget (motion).speedSetting) else (jget (motion).decelerationSetting)))
-        jpure ((if (setting < 0.0) then initial else setting))
+        jpure ((if (setting < ((0 :: Double))) then initial else setting))
 
 
 configure :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> Bool -> Double -> IO (())
@@ -535,11 +538,11 @@ configure_super object_ a1 a2 a3 = (configure_impl (javaCast object_ :: GDTopDow
 configure_impl :: GDTopDownMotion -> GDGameLayer.GDGameLayer -> Bool -> Double -> IO (())
 configure_impl this layer !speed !value = do
         if speed then do
-            hoisted_N75619 <- (GDTopDownMotion.motion this layer)
-            jset (hoisted_N75619).speedSetting ((jmax (0) (value)))
+            hoisted_N76927 <- (GDTopDownMotion.motion this layer)
+            jset (hoisted_N76927).speedSetting ((jmax (0 :: Double) (value)))
         else do
-            hoisted_N75542 <- (GDTopDownMotion.motion this layer)
-            jset (hoisted_N75542).decelerationSetting ((jmax (0) (value)))
+            hoisted_N76834 <- (GDTopDownMotion.motion this layer)
+            jset (hoisted_N76834).decelerationSetting ((jmax (0 :: Double) (value)))
         pure ()
 
 
@@ -554,32 +557,32 @@ step_impl :: GDTopDownMotion -> GDGameLayer.GDGameLayer -> GDInstructionState.GD
 step_impl this layer state !elapsed !initialControls !diagonals !defaultSpeed !acceleration !defaultDeceleration !rotate !turnRate !offset !movementOffset = do
     javaCatchReturn $ do
         body <- (GDTopDownMotion.motion this layer)
-        speed <- jpure ((if ((jget (body).speedSetting) < 0.0) then defaultSpeed else (jget (body).speedSetting)))
+        speed <- jpure ((if ((jget (body).speedSetting) < ((0 :: Double))) then defaultSpeed else (jget (body).speedSetting)))
         defaults <- jpure ((if ((jget (body).defaultControls) < 0) then initialControls else ((jget (body).defaultControls) == 1)))
-        deceleration <- jpure ((if ((jget (body).decelerationSetting) < 0.0) then defaultDeceleration else (jget (body).decelerationSetting)))
-        dt <- jpure (((Prelude.fromIntegral (jmax (0) (elapsed))) * 0.001))
+        deceleration <- jpure ((if ((jget (body).decelerationSetting) < ((0 :: Double))) then defaultDeceleration else (jget (body).decelerationSetting)))
+        dt <- jpure ((((Prelude.fromIntegral (jmax (0 :: Int64) (elapsed)))) * 0.001))
         keys <- jpure ((jget (body).controls))
         jset (body).controls (0)
         x <- jpure ((jint (((if ((((keys Data.Bits..&. 2)) /= 0) || (defaults && (jio (GDInstructionState.held state "Right")))) then 1 else 0)) - ((if ((((keys Data.Bits..&. 1)) /= 0) || (defaults && (jio (GDInstructionState.held state "Left")))) then 1 else 0)))))
         y <- jpure ((if ((Prelude.not diagonals) && (x /= 0)) then 0 else (jint (((if ((((keys Data.Bits..&. 8)) /= 0) || (defaults && (jio (GDInstructionState.held state "Down")))) then 1 else 0)) - ((if ((((keys Data.Bits..&. 4)) /= 0) || (defaults && (jio (GDInstructionState.held state "Up")))) then 1 else 0))))))
-        grid <- jpure ((((jget (body).cellSize) > 0) && (movementOffset == 0.0)))
+        grid <- jpure ((((jget (body).cellSize) > 0) && (movementOffset == ((0 :: Double)))))
         brakeX <- jpure (((grid && (x == 0)) && ((Prelude.abs (jget (body).vx)) > 0.00001)))
         brakeY <- jpure (((grid && (y == 0)) && ((Prelude.abs (jget (body).vy)) > 0.00001)))
         when (brakeX && (Prelude.not (jget (body).brakingX))) $ do
-            hoisted_N77060 <- (GDGameLayer.getXP layer)
-            assignedValue <- (GDTopDownMotion.stoppingCell (hoisted_N77060) (jget (body).vx) (deceleration) (jget (body).cellSize) (jget (body).offsetX))
+            hoisted_N78590 <- (GDGameLayer.getXP layer)
+            assignedValue <- (GDTopDownMotion.stoppingCell (hoisted_N78590) (jget (body).vx) (deceleration) (jget (body).cellSize) (jget (body).offsetX))
             jset (body).targetX (assignedValue)
         when (brakeY && (Prelude.not (jget (body).brakingY))) $ do
-            hoisted_N77241 <- (GDGameLayer.getYP layer)
-            assignedValue <- (GDTopDownMotion.stoppingCell (hoisted_N77241) (jget (body).vy) (deceleration) (jget (body).cellSize) (jget (body).offsetY))
+            hoisted_N78795 <- (GDGameLayer.getYP layer)
+            assignedValue <- (GDTopDownMotion.stoppingCell (hoisted_N78795) (jget (body).vy) (deceleration) (jget (body).cellSize) (jget (body).offsetY))
             jset (body).targetY (assignedValue)
         jset (body).brakingX (brakeX)
         jset (body).brakingY (brakeY)
         active <- jpure (((x /= 0) || (y /= 0)))
-        heading <- jpure (((atan2 (y) (x)) + (movementOffset * pi / 180)))
-        goalX <- jpure ((if active then (speed * (Prelude.cos heading)) else 0))
-        goalY <- jpure ((if active then (speed * (Prelude.sin heading)) else 0))
-        difference <- (Math.hypot (goalX - (jget (body).vx)) (goalY - (jget (body).vy)))
+        heading <- jpure (((Prelude.atan2 ((Prelude.fromIntegral y)) ((Prelude.fromIntegral x))) + (movementOffset * pi / 180)))
+        goalX <- jpure ((if active then (speed * (Prelude.cos heading)) else (0 :: Double)))
+        goalY <- jpure ((if active then (speed * (Prelude.sin heading)) else (0 :: Double)))
+        difference <- jpure ((jhypot (goalX - (jget (body).vx)) (goalY - (jget (body).vy))))
         limit <- jpure ((dt * ((if active then acceleration else deceleration))))
         if (difference <= limit) then do
             jset (body).vx (goalX)
@@ -588,23 +591,23 @@ step_impl this layer state !elapsed !initialControls !diagonals !defaultSpeed !a
             jset (body).vx (((jget (body).vx) + ((((goalX - (jget (body).vx))) * limit) / difference)))
             jset (body).vy (((jget (body).vy) + ((((goalY - (jget (body).vy))) * limit) / difference)))
         when brakeX $ do
-            hoisted_N78259 <- jpure ((jget (body).targetX))
-            hoisted_N78275 <- (GDGameLayer.getXP layer)
-            assignedValue <- (GDTopDownMotion.arrivalVelocity (hoisted_N78259 - hoisted_N78275) (speed) (deceleration) (dt))
+            hoisted_N79949 <- jpure ((jget (body).targetX))
+            hoisted_N79968 <- (GDGameLayer.getXP layer)
+            assignedValue <- (GDTopDownMotion.arrivalVelocity (jint (hoisted_N79949 - hoisted_N79968)) (speed) (deceleration) (dt))
             jset (body).vx (assignedValue)
             when (Prelude.not diagonals) $ do
-                jset (body).vy (0.0)
+                jset (body).vy ((0 :: Double))
         when brakeY $ do
-            hoisted_N78451 <- jpure ((jget (body).targetY))
-            hoisted_N78467 <- (GDGameLayer.getYP layer)
-            assignedValue <- (GDTopDownMotion.arrivalVelocity (hoisted_N78451 - hoisted_N78467) (speed) (deceleration) (dt))
+            hoisted_N80169 <- jpure ((jget (body).targetY))
+            hoisted_N80188 <- (GDGameLayer.getYP layer)
+            assignedValue <- (GDTopDownMotion.arrivalVelocity (jint (hoisted_N80169 - hoisted_N80188)) (speed) (deceleration) (dt))
             jset (body).vy (assignedValue)
             when (Prelude.not diagonals) $ do
-                jset (body).vx (0.0)
+                jset (body).vx ((0 :: Double))
         (GDTopDownMotion.moving this layer) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
             Control.Monad.void (ArrayList.clear ((jget (body).barriers)))
             javaReturn (())
-        jset (body).movementAngle (((atan2 ((jget (body).vy)) ((jget (body).vx))) * 180 / pi))
+        jset (body).movementAngle (((Prelude.atan2 ((jget (body).vy)) ((jget (body).vx))) * 180 / pi))
         readIORef (body).pixelIsometric >>= \javaGuardValue_ -> if javaGuardValue_ then do
             projected <- jpure (((Prelude.sqrt (0.5)) * dt))
             jset (body).remainderX (((jget (body).remainderX) + ((((jget (body).vx) - (jget (body).vy))) * projected)))
@@ -617,26 +620,26 @@ step_impl this layer state !elapsed !initialControls !diagonals !defaultSpeed !a
         jset (body).remainderX (((jget (body).remainderX) - (Prelude.fromIntegral dx)))
         jset (body).remainderY (((jget (body).remainderY) - (Prelude.fromIntegral dy)))
         when rotate $ do
-            hoisted_N79389 <- jpure ((jget (body).vy))
-            hoisted_N79405 <- jpure ((jget (body).vx))
-            hoisted_N79434 <- (GDObject.angle_j0 ((jget (layer).gdObject)))
-            diff <- (Math.iEEEremainder ((((atan2 (hoisted_N79389) (hoisted_N79405)) * 180 / pi) + offset) - (Prelude.fromIntegral hoisted_N79434)) 360)
+            hoisted_N81229 <- jpure ((jget (body).vy))
+            hoisted_N81248 <- jpure ((jget (body).vx))
+            hoisted_N81285 <- (GDObject.angle_j0 ((jget (layer).gdObject)))
+            diff <- jpure ((jieeeRemainder ((((Prelude.atan2 (hoisted_N81229) (hoisted_N81248)) * 180 / pi) + offset) - ((Prelude.fromIntegral hoisted_N81285))) (360 :: Double)))
             jset (body).remainderAngle (((jget (body).remainderAngle) + (jmax ((Prelude.negate turnRate) * dt) (jmin (diff) (turnRate * dt)))))
             change <- jpure ((jd2i (jget (body).remainderAngle)))
             jset (body).remainderAngle (((jget (body).remainderAngle) - (Prelude.fromIntegral change)))
             when (change /= 0) $ do
-                hoisted_N79745 <- (GDObject.angle_j0 ((jget (layer).gdObject)))
-                Control.Monad.void (GDObject.setAngle_j2 ((jget (layer).gdObject)) (Prelude.fromIntegral (Prelude.fromIntegral ((jint ((Prelude.fromIntegral (Prelude.fromIntegral hoisted_N79745 :: Int) :: Int) + change))) :: Int16)) layer)
-        when (brakeX && (((jio (GDGameLayer.getXP layer)) + dx) == (jget (body).targetX))) $ do
-            jset (body).vx (0.0)
-            jset (body).remainderX (0.0)
-        when (brakeY && (((jio (GDGameLayer.getYP layer)) + dy) == (jget (body).targetY))) $ do
-            jset (body).vy (0.0)
-            jset (body).remainderY (0.0)
-        hoisted_N80080 <- (GDGameLayer.getXP layer)
-        nextX <- newIORef =<< jpure ((hoisted_N80080 + dx) :: Int)
-        hoisted_N80132 <- (GDGameLayer.getYP layer)
-        nextY <- newIORef =<< jpure ((hoisted_N80132 + dy) :: Int)
+                hoisted_N81649 <- (GDObject.angle_j0 ((jget (layer).gdObject)))
+                Control.Monad.void (GDObject.setAngle_j2 ((jget (layer).gdObject)) (Prelude.fromIntegral (Prelude.fromIntegral ((jint (((Prelude.fromIntegral (Prelude.fromIntegral hoisted_N81649 :: Int))) + change))) :: Int16)) layer)
+        when (brakeX && ((jint ((jio (GDGameLayer.getXP layer)) + dx)) == (jget (body).targetX))) $ do
+            jset (body).vx ((0 :: Double))
+            jset (body).remainderX ((0 :: Double))
+        when (brakeY && ((jint ((jio (GDGameLayer.getYP layer)) + dy)) == (jget (body).targetY))) $ do
+            jset (body).vy ((0 :: Double))
+            jset (body).remainderY ((0 :: Double))
+        hoisted_N82059 <- (GDGameLayer.getXP layer)
+        nextX <- newIORef =<< jpure ((jint (hoisted_N82059 + dx)) :: Int)
+        hoisted_N82116 <- (GDGameLayer.getYP layer)
+        nextY <- newIORef =<< jpure ((jint (hoisted_N82116 + dy)) :: Int)
         readIORef (body).navigationCollision >>= \javaGuardValue_ -> when (javaGuardValue_ && (Prelude.not (jio (GDPathMotion.traversable ((jget (state).navigation)) (jget nextX) (jget nextY))))) $ do
             (GDPathMotion.traversable ((jget (state).navigation)) (jget nextX) (jio (GDGameLayer.getYP layer))) >>= \javaGuardValue_ -> if javaGuardValue_ then do
                 assignedValue <- (GDGameLayer.getYP layer)
@@ -650,8 +653,8 @@ step_impl this layer state !elapsed !initialControls !diagonals !defaultSpeed !a
                 assignedValue <- (GDGameLayer.getYP layer)
                 jset nextY (assignedValue)
         jset (body).navigationCollision (False)
-        hoisted_N80577 <- (GDGameLayer.getZP layer)
-        Control.Monad.void (GDGameLayer.setPosition layer (jget nextX) (jget nextY) (hoisted_N80577))
+        hoisted_N82627 <- (GDGameLayer.getZP layer)
+        Control.Monad.void (GDGameLayer.setPosition layer (jget nextX) (jget nextY) (hoisted_N82627))
         Control.Monad.void (GDGameLayer.updateGDObject layer (elapsed))
         jpure ((jget (body).barriers)) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: GDGameLayer.GDGameLayer) >>= \barrier -> javaIteration (pure ()) $ do
             (GDGameLayer.isDestroyed ((jget barrier))) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do

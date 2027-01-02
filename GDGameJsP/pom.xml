@@ -53,6 +53,7 @@
         <module>../GDGameGeneratedJavaLibraryJsM</module>
         <module>../GDGameBaseJavaLibraryJsM</module>
         <module>../GDGameAIJavaLibraryJsM</module>
+        <module>../../working_thirdpartyjs/physics/jbox2d/jbox2d-libraryJs</module>
         <module>../GDGameJavaLibraryJsM</module>
         <module>../GDGameNoTouchJavaLibraryJsM</module>
         <!--

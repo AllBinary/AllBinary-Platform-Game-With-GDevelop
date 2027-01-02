@@ -88,8 +88,8 @@ class GDBitmapText : JObjectBase
         }
         StringBuilder@ value = StringBuilder().jinit_StringBuilder();
         if (!initial.isEmpty()) {
-            { Iterator@ jeach0 = String::split(initial, ",").iterator(); while (jeach0.hasNext()) {
-                string code = jstringOf(jeach0.next());
+            { auto@ jeach0 = String::split(initial, ","); for (uint jindex0 = 0; jindex0 < jeach0.length(); jindex0++) {
+                string code = jeach0[jindex0];
                 value.append(uint16(Integer::parseInt(code)));
             } }
         }

@@ -33,11 +33,11 @@ class GDInstructionVariables : JObjectBase
         string type = jClassName(owner);
         if (!this.fields_GDInstructionVariables.containsKey(type)) {
             HashMap@ names = HashMap().jinit_HashMap();
-            { Iterator@ jeach0 = jclass_getFields(type).iterator(); while (jeach0.hasNext()) {
-                Field@ field = cast<Field>(jeach0.next());
+            { auto@ jeach0 = jclass_getFields(type); for (uint jindex0 = 0; jindex0 < jeach0.length(); jindex0++) {
+                Field@ field = jeach0[jindex0];
                 if (!Modifier::isStatic(field.getModifiers())) {
                     Field@ previous = cast<Field>(names.get(jbox(field.getName())));
-                    if (previous is null || previous.getDeclaringClass().isAssignableFrom(field.getDeclaringClass())) {
+                    if (previous is null || jclass_isAssignableFrom(previous.getDeclaringClass(), field.getDeclaringClass())) {
                         names.put(jbox(field.getName()), field);
                     }
                 }
@@ -140,7 +140,7 @@ class GDInstructionVariables : JObjectBase
         if (field is null && value !is this.removed_GDInstructionVariables && (cast<GDVariableNames>(owner) !is null) && (cast<GDVariableNames>(owner)).setVariableByName(path, value)) {
             return;
         }
-        if (field !is null && value !is this.removed_GDInstructionVariables && !Modifier::isFinal(field.getModifiers()) && (!field.getType().isPrimitive() || !((cast<JString>(value) !is null))) && (!jclass_isArray(jClassName(value)) || field.getType().isAssignableFrom(jClassName(value)))) {
+        if (field !is null && value !is this.removed_GDInstructionVariables && !Modifier::isFinal(field.getModifiers()) && (!jclass_isPrimitive(field.getType()) || !((cast<JString>(value) !is null))) && (!jclass_isArray(jClassName(value)) || jclass_isAssignableFrom(field.getType(), jClassName(value)))) {
             field.set(owner, GDInstructionVariables::convert(field.getType(), value));
             if (this.dynamic_GDInstructionVariables.containsKey(owner)) {
                 (cast<HashMap>(this.dynamic_GDInstructionVariables.get(owner))).remove(jbox(path));
@@ -261,8 +261,8 @@ class GDInstructionVariables : JObjectBase
             return array<string>(0);
         }
         ArrayList@ names = ArrayList().jinit_ArrayList();
-        { Iterator@ jeach2 = jclass_getFields(jClassName(value)).iterator(); while (jeach2.hasNext()) {
-            Field@ field = cast<Field>(jeach2.next());
+        { auto@ jeach2 = jclass_getFields(jClassName(value)); for (uint jindex2 = 0; jindex2 < jeach2.length(); jindex2++) {
+            Field@ field = jeach2[jindex2];
             if (!Modifier::isStatic(field.getModifiers())) {
                 names.add(jbox(field.getName()));
             }
@@ -314,8 +314,8 @@ class GDInstructionVariables : JObjectBase
             return 0;
         }
         int count = 0;
-        { Iterator@ jeach5 = jclass_getDeclaredFields(jClassName(value)).iterator(); while (jeach5.hasNext()) {
-            Field@ field = cast<Field>(jeach5.next());
+        { auto@ jeach5 = jclass_getDeclaredFields(jClassName(value)); for (uint jindex5 = 0; jindex5 < jeach5.length(); jindex5++) {
+            Field@ field = jeach5[jindex5];
             if (Modifier::isPublic(field.getModifiers()) && !Modifier::isStatic(field.getModifiers()) && this.has(value, field.getName())) {
                 count++;
             }
@@ -437,7 +437,7 @@ namespace GDInstructionVariables
                 return Double::valueOf(number.doubleValue());
             }
             if (type == Short::TYPE) {
-                return (number.shortValue());
+                return (Short::valueOf(number.shortValue()));
             }
         }
         return value;

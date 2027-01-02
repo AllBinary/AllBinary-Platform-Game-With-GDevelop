@@ -68,7 +68,7 @@ BaseOffsetBehavior::BaseOffsetBehavior(JavaBlank javaBlank) {
         }
 
         auto BaseOffsetBehavior::instance_owner() -> JavaVar<BaseOffsetBehavior*>& { static JavaOnce<JavaVar<BaseOffsetBehavior*>> value; return value.get([](JavaVar<BaseOffsetBehavior*>& made) { made = (JavaTemps(), javaFresh(JavaNew<BaseOffsetBehavior>().get())); }); }
-/*final*/JavaFin<BaseOffsetBehavior*> BaseOffsetBehavior::instance = std::move(BaseOffsetBehavior::instance_owner());
+/*final*/JavaFin<BaseOffsetBehavior*> BaseOffsetBehavior::instance = nullptr;
 
     auto BaseOffsetBehavior::getInstance() -> BaseOffsetBehavior* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 

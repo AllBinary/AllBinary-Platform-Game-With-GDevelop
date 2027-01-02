@@ -76,7 +76,7 @@ GDButtonEffect::GDButtonEffect(JavaBlank javaBlank) {
         }
 
         auto GDButtonEffect::EMPTY_owner() -> JavaVar<GDButtonEffect*>& { static JavaOnce<JavaVar<GDButtonEffect*>> value; return value.get([](JavaVar<GDButtonEffect*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDButtonEffect>().get())); }); }
-/*final*/JavaFin<GDButtonEffect*> GDButtonEffect::EMPTY = std::move(GDButtonEffect::EMPTY_owner());
+decltype(GDButtonEffect::EMPTY) GDButtonEffect::EMPTY = std::move(GDButtonEffect::EMPTY_owner());
 
 GDButtonEffect::GDButtonEffect() : GDButtonEffect(javaBlankValue) {
             (JavaTemps(), this->javaConstruct());

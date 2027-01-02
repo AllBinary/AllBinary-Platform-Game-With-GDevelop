@@ -123,7 +123,7 @@ class GDTopDownMotion : JObjectBase
                 rectangles.add(jbox(array<int> = {int(jdoubleToInt(Math::floor(left - originX))), int(jdoubleToInt(Math::floor(top - originY))), int(jdoubleToInt(Math::ceil(right - originX))), int(jdoubleToInt(Math::ceil(bottom - originY)))}));
             }
         } }
-        this.bounds_GDTopDownMotion.put(jbox(name + "/" + jstr(animation)), jbox(rectangles.toArray(array<int[]@>(0))));
+        this.bounds_GDTopDownMotion.put(jbox(name + "/" + jstr(animation)), jbox(jarraysOf_Int(rectangles.toArray())));
     }
     
 

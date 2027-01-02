@@ -83,7 +83,7 @@ GDBitmapText::GDBitmapText(JavaBlank javaBlank) {
         }
 
         auto GDBitmapText::EMPTY_owner() -> JavaVar<GDBitmapText*>& { static JavaOnce<JavaVar<GDBitmapText*>> value; return value.get([](JavaVar<GDBitmapText*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDBitmapText>().get())); }); }
-/*final*/JavaFin<GDBitmapText*> GDBitmapText::EMPTY = std::move(GDBitmapText::EMPTY_owner());
+decltype(GDBitmapText::EMPTY) GDBitmapText::EMPTY = std::move(GDBitmapText::EMPTY_owner());
 
     auto GDBitmapText::buttonOutline(int32_t thickness, std::string color) -> void{
 

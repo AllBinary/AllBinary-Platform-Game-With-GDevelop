@@ -21,10 +21,11 @@ import Numeric (showHex)
 import System.IO
 import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
-import qualified Slot -- same package or java.lang
+import qualified GDWeaponHudSlot -- same package or java.lang
 import qualified GDInstructionState -- same package or java.lang
 import qualified GDSettingsDialog -- same package or java.lang
 import qualified GDObject -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified ArrayList -- java.util.ArrayList
 import qualified Graphics -- javax.microedition.lcdui.Graphics
 import qualified GDGameLayer -- org.allbinary.game.layer.GDGameLayer
@@ -187,19 +188,20 @@ setSlot_impl this !index !name !magazine !capacity !reserve !locked = do
         when ((index < 1) || (index > 64)) $ do
             javaReturn (())
         fix $ \loop -> pure () >>= \() -> (ArrayList.size ((jget (this).slots))) >>= \javaGuardValue_ -> when (javaGuardValue_ < index) $ javaIteration (loop) $ do
-            hoisted_N66741 <- (Slot.new_)
-            Control.Monad.void (ArrayList.add ((jget (this).slots)) (hoisted_N66741))
-        slot <- (fmap (\value_ -> javaCast value_ :: Slot.Slot) (ArrayList.get ((jget (this).slots)) (jint (index - 1))))
+            hoisted_N66829 <- (GDWeaponHudSlot.new_)
+            Control.Monad.void (ArrayList.add ((jget (this).slots)) (hoisted_N66829))
+        hoisted_N66908 <- (ArrayList.get ((jget (this).slots)) (jint (index - 1)))
+        slot <- jpure ((javaCast hoisted_N66908 :: GDWeaponHudSlot.GDWeaponHudSlot))
         jset (slot).name (jforceString (name))
         jset (slot).locked (locked)
         Control.Monad.void (GDWeaponHud.ammo_j4 slot magazine capacity reserve)
         when (((jget (this).selectedField) == 0) && (Prelude.not locked)) $ do
             jset (this).selectedField (index)
-        hoisted_N67104 <- (ArrayList.size ((jget (this).slots)))
-        jset (this).bounds ((jnewArray ((jint (2 + (jint (hoisted_N67104 * 4))))) 0 :: JavaArray (Int)))
-        hoisted_N67156 <- jpure ((jget (this).width))
-        hoisted_N67167 <- (ArrayList.size ((jget (this).slots)))
-        step <- jpure ((jidiv hoisted_N67156 hoisted_N67167))
+        hoisted_N67266 <- (ArrayList.size ((jget (this).slots)))
+        jset (this).bounds ((jnewArray ((jint (2 + (jint (hoisted_N67266 * 4))))) 0 :: JavaArray (Int)))
+        hoisted_N67326 <- jpure ((jget (this).width))
+        hoisted_N67341 <- (ArrayList.size ((jget (this).slots)))
+        step <- jpure ((jidiv hoisted_N67326 hoisted_N67341))
         forM_ [0 .. (jio (ArrayList.size ((jget (this).slots)))) - 1] $ \i -> javaIteration (pure ()) $ do
             at <- jpure ((jint (2 + (jint (4 * i)))))
             jsetIndex ((jget (this).bounds)) (at) ((jint (step * i)))
@@ -209,7 +211,7 @@ setSlot_impl this !index !name !magazine !capacity !reserve !locked = do
     pure ()
 
 
-ammo_j4 :: Slot.Slot -> Int -> Int -> Int -> IO (())
+ammo_j4 :: GDWeaponHudSlot.GDWeaponHudSlot -> Int -> Int -> Int -> IO (())
 ammo_j4 slot !magazine !capacity !reserve = do
         jset (slot).capacity ((jmax (1) (capacity)))
         jset (slot).magazine ((jmin (jget (slot).capacity) (magazine)))
@@ -226,7 +228,7 @@ select_super object_ a1 a2 = (select_impl (javaCast object_ :: GDWeaponHud)) a1 
 select_impl :: GDWeaponHud -> Int -> Int64 -> IO (())
 select_impl this !index !frame = do
     javaCatchReturn $ do
-        when ((((index < 1) || (index > (jio (ArrayList.size ((jget (this).slots)))))) || ((jget (this).selectedField) == index)) || (jget ((jio (ArrayList.get ((jget (this).slots)) (jint (index - 1))))).locked)) $ do
+        when ((((index < 1) || (index > (jio (ArrayList.size ((jget (this).slots)))))) || ((jget (this).selectedField) == index)) || (jget (((javaCast (jio (ArrayList.get ((jget (this).slots)) (jint (index - 1)))) :: GDWeaponHudSlot.GDWeaponHudSlot))).locked)) $ do
             javaReturn (())
         jset (this).selectedField (index)
         jset (this).changedFrame (frame)
@@ -260,9 +262,9 @@ changed_impl this state layer = do
                 Control.Monad.void (GDWeaponHud.select this (jint (hit + 1)) (frame))
             else readIORef (this).hotkeys >>= \javaGuardValue_ -> when javaGuardValue_ $ do
                 (GDInstructionState.justPressed state "q") >>= \javaGuardValue_ -> when (javaGuardValue_ && (Prelude.not (jio (ArrayList.isEmpty ((jget (this).slots)))))) $ do
-                    hoisted_N68644 <- jpure ((jget (this).selectedField))
-                    hoisted_N68655 <- (ArrayList.size ((jget (this).slots)))
-                    Control.Monad.void (GDWeaponHud.select this (jint ((jirem hoisted_N68644 hoisted_N68655) + 1)) (frame))
+                    hoisted_N69041 <- jpure ((jget (this).selectedField))
+                    hoisted_N69056 <- (ArrayList.size ((jget (this).slots)))
+                    Control.Monad.void (GDWeaponHud.select this (jint ((jirem hoisted_N69041 hoisted_N69056) + 1)) (frame))
                 forM_ [1 .. (jio (ArrayList.size ((jget (this).slots))))] $ \i -> javaIteration (pure ()) $ do
                     (GDInstructionState.justPressed state (jconcatStrings [("Num"), (javaToString i)])) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
                         Control.Monad.void (GDWeaponHud.select this i (frame))
@@ -278,8 +280,8 @@ ammo_j3_super object_ a1 a2 a3 = (ammo_j3_impl (javaCast object_ :: GDWeaponHud)
 ammo_j3_impl :: GDWeaponHud -> Int -> Int -> Int -> IO (())
 ammo_j3_impl this !magazine !capacity !reserve = do
         readIORef (this).selectedField >>= \javaGuardValue_ -> when (javaGuardValue_ > 0) $ do
-            hoisted_N69078 <- (ArrayList.get ((jget (this).slots)) (jint ((jget (this).selectedField) - 1)))
-            Control.Monad.void (GDWeaponHud.ammo_j4 (hoisted_N69078) magazine capacity reserve)
+            hoisted_N69530 <- (ArrayList.get ((jget (this).slots)) (jint ((jget (this).selectedField) - 1)))
+            Control.Monad.void (GDWeaponHud.ammo_j4 (javaCast hoisted_N69530 :: GDWeaponHudSlot.GDWeaponHudSlot) magazine capacity reserve)
         pure ()
 
 -- The Java overloads of ammo by their parameter count
@@ -295,8 +297,8 @@ reload_super object_ a1 a2 = (reload_impl (javaCast object_ :: GDWeaponHud)) a1 
 
 reload_impl :: GDWeaponHud -> Double -> Double -> IO (())
 reload_impl this !remaining !duration = do
-        jset (this).remaining ((jmax (0) (remaining)))
-        jset (this).duration ((jmax (0) (duration)))
+        jset (this).remaining ((jmax (0 :: Double) (remaining)))
+        jset (this).duration ((jmax (0 :: Double) (duration)))
         pure ()
 
 
@@ -308,7 +310,7 @@ flash_super object_ a1 a2 = (flash_impl (javaCast object_ :: GDWeaponHud)) a1 a2
 
 flash_impl :: GDWeaponHud -> Int64 -> Bool -> IO (())
 flash_impl this !now !empty = do
-        jset (this).flashUntil ((now + (Prelude.fromIntegral GDWeaponHud.fLASH_MILLIS)))
+        jset (this).flashUntil ((now + ((Prelude.fromIntegral GDWeaponHud.fLASH_MILLIS))))
         jset (this).flashColor ((if empty then GDWeaponHud.lOW else GDWeaponHud.tEXT))
         pure ()
 
@@ -324,17 +326,19 @@ paint_impl this graphics !x !y !now = do
     javaCatchReturn $ do
         readIORef (this).selectedField >>= \javaGuardValue_ -> when (javaGuardValue_ == 0) $ do
             javaReturn (())
-        slot <- (fmap (\value_ -> javaCast value_ :: Slot.Slot) (ArrayList.get ((jget (this).slots)) (jint ((jget (this).selectedField) - 1))))
+        hoisted_N70155 <- (ArrayList.get ((jget (this).slots)) (jint ((jget (this).selectedField) - 1)))
+        slot <- jpure ((javaCast hoisted_N70155 :: GDWeaponHudSlot.GDWeaponHudSlot))
         color <- (Graphics.getColor graphics)
         accent <- jpure ((if (now < (jget (this).flashUntil)) then (jget (this).flashColor) else (if (((jget (slot).magazine) >= 0) && ((jint ((jget (slot).magazine) * 4)) <= (jget (slot).capacity))) then GDWeaponHud.lOW else GDWeaponHud.aCTIVE)))
         Control.Monad.void (GDSettingsDialog.box graphics x y (jget (this).width) (jget (this).height) (GDWeaponHud.pANEL))
-        label <- jpure ((if ((jget (slot).magazine) < 0) then "Unlimited" else (jconcatStrings [(javaToString (jget (slot).magazine)), (" / "), (((if ((jget (slot).reserve) < 0) then "Unlimited" else (jget (slot).reserve))))])))
+        hoisted_N70620 <- jpure ((jget (slot).magazine))
+        label <- jpure ((if (hoisted_N70620 < 0) then "Unlimited" else (jconcatStrings [(javaToString (jget (slot).magazine)), (" / "), (javaToString ((if ((jget (slot).reserve) < 0) then (javaCast "Unlimited" :: JavaObject) else (javaCast ((jget (slot).reserve)) :: JavaObject))))])))
         Control.Monad.void (GDSettingsDialog.text graphics (jget (slot).name) (jint (x + 8)) (jint (y + (jidiv (jget (this).height) 6))) (GDWeaponHud.tEXT))
         Control.Monad.void (GDSettingsDialog.text graphics label (jint (x + 8)) (jint (y + (jidiv (jint ((jget (this).height) * 2)) 5))) accent)
-        hoisted_N70388 <- jpure ((jget (this).remaining))
-        fill <- jpure ((if ((hoisted_N70388 > 0.0) && ((jget (this).duration) > 0.0)) then (jmax (0) (1.0 - ((jget (this).remaining) / (jget (this).duration)))) else (if ((jget (slot).magazine) < 0) then 1 else ((Prelude.fromIntegral (jget (slot).magazine)) / (Prelude.fromIntegral (jget (slot).capacity))))))
-        Control.Monad.void (Graphics.setColor graphics ((0xff000000 - 0x100000000) Data.Bits..|. accent))
-        Control.Monad.void (Graphics.fillRect graphics (jint (x + 8)) (jint (y + (jidiv (jint ((jget (this).height) * 11)) 20))) (jd2i (((Prelude.fromIntegral ((jint ((jget (this).width) - 16)))) * fill))) 4)
+        hoisted_N71086 <- jpure ((jget (this).remaining))
+        fill <- jpure ((if ((hoisted_N71086 > ((0 :: Double))) && ((jget (this).duration) > ((0 :: Double)))) then (jmax (0 :: Double) (((1 :: Double)) - ((jget (this).remaining) / (jget (this).duration)))) else (if ((jget (slot).magazine) < 0) then (1 :: Double) else ((Prelude.fromIntegral (jget (slot).magazine)) / ((Prelude.fromIntegral (jget (slot).capacity)))))))
+        Control.Monad.void (Graphics.setColor_j1 graphics ((0xff000000 - 0x100000000) Data.Bits..|. accent))
+        Control.Monad.void (Graphics.fillRect graphics (jint (x + 8)) (jint (y + (jidiv (jint ((jget (this).height) * 11)) 20))) (jd2i ((((Prelude.fromIntegral ((jint ((jget (this).width) - 16))))) * fill))) 4)
         forM_ [0 .. (jio (ArrayList.size ((jget (this).slots)))) - 1] $ \i -> javaIteration (pure ()) $ do
             at <- jpure ((jint (2 + (jint (4 * i)))))
             left <- jpure ((jint (x + (jindex ((jget (this).bounds)) (at)))))
@@ -342,11 +346,11 @@ paint_impl this graphics !x !y !now = do
             w <- jpure ((jindex ((jget (this).bounds)) ((jint (at + 2)))))
             h <- jpure ((jindex ((jget (this).bounds)) ((jint (at + 3)))))
             Control.Monad.void (GDSettingsDialog.box graphics left top w h (if ((jget (this).selectedField) == (jint (i + 1))) then accent else GDWeaponHud.dISABLED))
-            hoisted_N71241 <- (ArrayList.get ((jget (this).slots)) i)
-            hoisted_N71234 <- jpure ((jget (hoisted_N71241).locked))
-            Control.Monad.void (GDSettingsDialog.text graphics (if hoisted_N71234 then "-" else (javaToString (jint (i + 1)))) (jint ((jint (left + (jidiv w 2))) - 4)) (jint (top + (jidiv h 2))) (if ((jget (this).selectedField) == (jint (i + 1))) then GDWeaponHud.pANEL else GDWeaponHud.tEXT))
-        Control.Monad.void (Graphics.setColor graphics color)
+            hoisted_N72125 <- (ArrayList.get ((jget (this).slots)) i)
+            hoisted_N72112 <- jpure ((jget (((javaCast hoisted_N72125 :: GDWeaponHudSlot.GDWeaponHudSlot))).locked))
+            Control.Monad.void (GDSettingsDialog.text graphics (if hoisted_N72112 then "-" else (javaToString (jint (i + 1)))) (jint ((jint (left + (jidiv w 2))) - 4)) (jint (top + (jidiv h 2))) (if ((jget (this).selectedField) == (jint (i + 1))) then GDWeaponHud.pANEL else GDWeaponHud.tEXT))
+        Control.Monad.void (Graphics.setColor_j1 graphics color)
     pure ()
 
--- Java nested class Slot: move it to its own module Slot
+-- Java nested class GDWeaponHudSlot: move it to its own module GDWeaponHudSlot
 

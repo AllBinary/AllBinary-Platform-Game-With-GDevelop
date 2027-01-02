@@ -5,10 +5,10 @@ namespace rec AllBinary
 [<AllowNullLiteral>]
 type GDRenderView =
     [<DefaultValue(false)>] val mutable layers : AllBinaryGameLayerManager
-    [<DefaultValue(false)>] val mutable left_jfield : int
-    [<DefaultValue(false)>] val mutable top_jfield : int
-    [<DefaultValue(false)>] val mutable width_jfield : int
-    [<DefaultValue(false)>] val mutable height_jfield : int
+    [<DefaultValue(false)>] val mutable left : int
+    [<DefaultValue(false)>] val mutable top : int
+    [<DefaultValue(false)>] val mutable width : int
+    [<DefaultValue(false)>] val mutable height : int
     [<DefaultValue(false)>] val mutable excluded : string
     [<DefaultValue(false)>] val mutable projectPart : string
     [<DefaultValue(false)>] static val mutable private jcell_EMPTY : GDRenderView
@@ -34,16 +34,16 @@ type GDRenderView =
         ()
     
     member this.showProject(part: string, width: int, height: int) : unit =
-        this.width_jfield <- width
-        this.height_jfield <- height
+        this.width <- width
+        this.height <- height
         this.projectPart <- part
     
     member this.capture(layers: AllBinaryGameLayerManager, left: int, top: int, width: int, height: int, excluded: string) : unit =
         this.layers <- layers
-        this.left_jfield <- left
-        this.top_jfield <- top
-        this.width_jfield <- width
-        this.height_jfield <- height
+        this.left <- left
+        this.top <- top
+        this.width <- width
+        this.height <- height
         this.excluded <- excluded
     
     member this.paint(graphics: Graphics, x: int, y: int, width: int, height: int) : bool =
@@ -51,12 +51,12 @@ type GDRenderView =
         let mutable jret : bool = Unchecked.defaultof<bool>
         if JString.length(this.projectPart) > 0 then
             let mutable color : int = graphics.getColor()
-            GDProjectEditor.getInstance().paintPart(graphics, this.projectPart, x, y, this.width_jfield, this.height_jfield)
+            GDProjectEditor.getInstance().paintPart(graphics, this.projectPart, x, y, this.width, this.height)
             graphics.setColor(color)
             jret <- true
             jflow <- 1
         if jflow = 0 then
-            if (((this.width_jfield <= 0) || (this.height_jfield <= 0)) || (width <= 0)) || (height <= 0) then
+            if (((this.width <= 0) || (this.height <= 0)) || (width <= 0)) || (height <= 0) then
                 jret <- false
                 jflow <- 1
             if jflow = 0 then
@@ -72,7 +72,7 @@ type GDRenderView =
                     let mutable saved : int = projection.clipViewport(graphics, x, y, width, height)
                     let mutable mapped : bool = false
                     try
-                        mapped <- projection.viewport(graphics, x, y, (float32 (width) / float32 (float32 (this.width_jfield))), (float32 (height) / float32 (float32 (this.height_jfield))))
+                        mapped <- projection.viewport(graphics, x, y, (float32 (width) / (float32 (this.width))), (float32 (height) / (float32 (this.height))))
                         if not (mapped) then
                             jret <- false
                             jflow <- 1
@@ -86,7 +86,7 @@ type GDRenderView =
                                     if (((not (item.isVisible())) || item.isDestroyed()) || (not (JR.same(item.renderView, GDRenderView.EMPTY)))) || JString.equals(this.excluded, item.gdObject.name) then
                                         jflow <- 200001
                                     if jflow = 0 then
-                                        item.paintView(graphics, this.left_jfield, this.top_jfield, true)
+                                        item.paintView(graphics, this.left, this.top, true)
                                 if jflow = 200001 then jflow <- 0
                                 if jflow = 0 then i <- i - 1
                             if jflow = 100001 then jflow <- 0

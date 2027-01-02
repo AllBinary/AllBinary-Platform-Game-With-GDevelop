@@ -98,7 +98,7 @@ type GDNativePreview =
     
     member this.isHeld() : bool =
         let mutable time : int64 = JSystem.currentTimeMillis()
-        let mutable isHeld : bool = (time - this.lastShow) < int64 (int64 (GDNativePreview.HELD_MILLIS))
+        let mutable isHeld : bool = (time - this.lastShow) < (int64 (GDNativePreview.HELD_MILLIS))
         this.lastShow <- time
         isHeld
     
@@ -132,9 +132,9 @@ type GDNativePreview =
                     if (not (JR.same(path, null))) && (JString.length(path) > 0) then
                         this.lastProject <- path
                         let mutable file : File = (new File(path))
-                        let mutable command : string = JR.nn(GDNativePreview.LOAD) + JR.str(URLEncoder.encode(file.getAbsoluteFile().getParent(), GDNativePreview.ENCODING))
+                        let mutable command : string = JR.nn(GDNativePreview.LOAD) + JR.nn(URLEncoder.encode(file.getAbsoluteFile().getParent(), GDNativePreview.ENCODING))
                         if not (JR.same(nextEdited, null)) then
-                            command <- JR.nn(JR.nn(command) + JR.nn(GDNativePreview.EDITED)) + JR.str(URLEncoder.encode(this.write(nextEdited).getPath(), GDNativePreview.ENCODING))
+                            command <- JR.nn(JR.nn(command) + JR.nn(GDNativePreview.EDITED)) + JR.nn(URLEncoder.encode(this.write(nextEdited).getPath(), GDNativePreview.ENCODING))
                         ignore (this.request(command))
                     if isNextShown && (not (JString.equals(this.request(GDNativePreview.SHOW), GDNativePreview.OPEN))) then
                         this.open_()
@@ -176,7 +176,7 @@ type GDNativePreview =
             ignore (builder.directory((new File((new File(this.home, "templates")), "GDToolJavaLibraryM"))))
             ignore (builder.redirectErrorStream(true))
             this.process_ <- builder.start()
-            let mutable output : Thread = (new Thread((new Output(this.process_.getInputStream())), "GDPreviewOutput"))
+            let mutable output : Thread = (new Thread((new GDNativePreview_Output(this.process_.getInputStream())), "GDPreviewOutput"))
             ignore (output.setDaemon(true))
             output.start()
             let mutable index : int = 0
@@ -246,20 +246,20 @@ type GDNativePreview =
                 command <- ([| "open"; this.address |] : string[])
             else
                 command <- ([| "xdg-open"; this.address |] : string[])
-            (new ProcessBuilder(command)).start()
+            ignore ((new ProcessBuilder(command)).start())
         ()
     interface Runnable with
         member this.run() : unit = this.run()
 
 
 [<AllowNullLiteral>]
-type Output =
+type GDNativePreview_Output =
     [<DefaultValue(false)>] val mutable input : InputStream
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not Output.jclinitDone then
-            Output.jclinitDone <- true
-            Output.jclinitBody()
+        if not GDNativePreview_Output.jclinitDone then
+            GDNativePreview_Output.jclinitDone <- true
+            GDNativePreview_Output.jclinitBody()
     static member private jclinitBody() : unit =
         ()
     

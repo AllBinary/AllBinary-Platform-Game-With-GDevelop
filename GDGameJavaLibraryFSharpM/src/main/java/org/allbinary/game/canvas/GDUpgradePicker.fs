@@ -17,7 +17,7 @@ type GDUpgradePicker =
     [<DefaultValue(false)>] val mutable pickedFrame : int64
     [<DefaultValue(false)>] val mutable rerollFrame : int64
     [<DefaultValue(false)>] val mutable picked_jfield : string
-    [<DefaultValue(false)>] val mutable focused_jfield : int
+    [<DefaultValue(false)>] val mutable focused : int
     [<DefaultValue(false)>] val mutable bounds : int[]
     [<DefaultValue(false)>] val mutable opened : bool
     [<DefaultValue(false)>] val mutable previousScale : float
@@ -78,11 +78,11 @@ type GDUpgradePicker =
     
     member this.clear() : unit =
         ignore (this.cards.clear())
-        this.focused_jfield <- 0
+        this.focused <- 0
         this.bounds <- (Array.zeroCreate<int> (0))
     
     member this.add(id_: string, title: string, description: string, icon: string, rarity: string, badge: string, stat: string) : unit =
-        ignore (this.cards.add((new Card(id_, title, description, icon, rarity, badge, stat))))
+        ignore (this.cards.add((new GDUpgradePicker_Card(id_, title, description, icon, rarity, badge, stat))))
         ()
     
     member this.count() : int =
@@ -106,7 +106,7 @@ type GDUpgradePicker =
             state.timeScale <- 0.0
         this.opened <- true
         this.lastFrame <- state.frameIndex()
-        this.focused_jfield <- 0
+        this.focused <- 0
     
     member this.close(state: GDInstructionState) : unit =
         if this.opened && this.pause then
@@ -145,7 +145,7 @@ type GDUpgradePicker =
             jflow <- 1
         if jflow = 0 then
             this.lastFrame <- frame
-            this.layout(layer.gdObject.width_jfield, layer.gdObject.height_jfield)
+            this.layout(layer.gdObject.width, layer.gdObject.height)
             let mutable hit : int = state.titleHit(layer, this.bounds)
             let mutable count : int = this.cards.size()
             if this.escape && state.justPressed("Escape") then
@@ -170,13 +170,13 @@ type GDUpgradePicker =
                     if jflow = 0 then
                         if selection < 0 then
                             if state.justPressed("Right") || state.justPressed("d") then
-                                this.focused_jfield <- JR.irem((this.focused_jfield + 1), count)
+                                this.focused <- JR.irem((this.focused + 1), count)
                             elif state.justPressed("Left") || state.justPressed("a") then
-                                this.focused_jfield <- JR.irem(((this.focused_jfield + count) - 1), count)
+                                this.focused <- JR.irem(((this.focused + count) - 1), count)
                             if state.justPressed("Space") || state.justPressed("Return") then
-                                selection <- this.focused_jfield
+                                selection <- this.focused
                         if (selection >= 0) && (selection < count) then
-                            this.picked_jfield <- this.cards.get(selection).id
+                            this.picked_jfield <- ((box (this.cards.get(selection)) :?> GDUpgradePicker_Card)).id
                             this.pickedFrame <- frame
                             this.close(state)
     
@@ -194,7 +194,7 @@ type GDUpgradePicker =
                     end_ <- space
             GDSettingsDialog.center(graphics, JString.substring(text, start, end_), center, (y + (row * font.getHeight())))
             start <- end_
-            while (start < JString.length(text)) && (JString.charAt(text, start) = ' ') do
+            while (start < JString.length(text)) && ((int (JString.charAt(text, start))) = int (' ')) do
                 start <- start + 1
             row <- row + 1
     
@@ -209,25 +209,25 @@ type GDUpgradePicker =
             try
                 if this.darken then
                     GDSettingsDialog.box(graphics, x, y, width, height, 0x141a30)
-                graphics.setFont(Font.getFont_jstatic(Font.FACE_SYSTEM, Font.STYLE_BOLD, JMath.max(12, (height / 16))))
+                graphics.setFont(Font.getFont(Font.FACE_SYSTEM, Font.STYLE_BOLD, JMath.max(12, (height / 16))))
                 GDSettingsDialog.center(graphics, this.title, (x + (width / 2)), (y + (height / 15)))
-                let mutable regular : Font = Font.getFont_jstatic(Font.FACE_SYSTEM, Font.STYLE_PLAIN, JMath.max(10, (height / 30)))
+                let mutable regular : Font = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, JMath.max(10, (height / 30)))
                 graphics.setFont(regular)
                 GDSettingsDialog.center(graphics, this.subtitle, (x + (width / 2)), (y + (height / 7)))
                 let mutable i : int = 0
                 while i < this.cards.size() do
-                    let mutable card : Card = (box (this.cards.get(i)) :?> Card)
+                    let mutable card : GDUpgradePicker_Card = (box (this.cards.get(i)) :?> GDUpgradePicker_Card)
                     let mutable offset : int = 2 + (4 * i)
                     let mutable left : int = x + this.bounds.[offset]
                     let mutable top : int = y + this.bounds.[offset + 1]
                     let mutable w : int = this.bounds.[offset + 2]
                     let mutable h : int = this.bounds.[offset + 3]
                     let mutable center : int = left + (w / 2)
-                    GDSettingsDialog.box(graphics, left, top, w, h, (if i = this.focused_jfield then 0xffffff else card.color()))
-                    GDSettingsDialog.box(graphics, (left + 4), (top + 4), (w - 8), (h - 8), (if i = this.focused_jfield then 0x394575 else 0x283253))
+                    GDSettingsDialog.box(graphics, left, top, w, h, (if i = this.focused then 0xffffff else card.color()))
+                    GDSettingsDialog.box(graphics, (left + 4), (top + 4), (w - 8), (h - 8), (if i = this.focused then 0x394575 else 0x283253))
                     GDSettingsDialog.text(graphics, (JR.nn(JR.str((i + 1)) + JR.nn("  ")) + JR.nn(card.rarity)), (left + 14), (top + (h / 10)), card.color())
                     GDSettingsDialog.center(graphics, card.badge, center, (top + (h / 4)))
-                    graphics.setFont(Font.getFont_jstatic(Font.FACE_SYSTEM, Font.STYLE_BOLD, JMath.max(11, JMath.min((w / 10), (h / 13)))))
+                    graphics.setFont(Font.getFont(Font.FACE_SYSTEM, Font.STYLE_BOLD, JMath.max(11, JMath.min((w / 10), (h / 13)))))
                     GDSettingsDialog.center(graphics, card.title, center, (top + ((h * 2) / 5)))
                     graphics.setFont(regular)
                     GDUpgradePicker.description(graphics, card.description, center, (top + ((h * 11) / 20)), (w - 26))
@@ -242,7 +242,7 @@ type GDUpgradePicker =
 
 
 [<AllowNullLiteral>]
-type Card =
+type GDUpgradePicker_Card =
     [<DefaultValue(false)>] val mutable id : string
     [<DefaultValue(false)>] val mutable title : string
     [<DefaultValue(false)>] val mutable description : string
@@ -252,9 +252,9 @@ type Card =
     [<DefaultValue(false)>] val mutable stat : string
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not Card.jclinitDone then
-            Card.jclinitDone <- true
-            Card.jclinitBody()
+        if not GDUpgradePicker_Card.jclinitDone then
+            GDUpgradePicker_Card.jclinitDone <- true
+            GDUpgradePicker_Card.jclinitBody()
     static member private jclinitBody() : unit =
         ()
     

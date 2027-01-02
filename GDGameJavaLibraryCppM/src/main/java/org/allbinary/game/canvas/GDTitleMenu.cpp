@@ -60,7 +60,7 @@ GDTitleMenu::GDTitleMenu(JavaBlank javaBlank) {
         }
 
         auto GDTitleMenu::EMPTY_owner() -> JavaVar<GDTitleMenu*>& { static JavaOnce<JavaVar<GDTitleMenu*>> value; return value.get([](JavaVar<GDTitleMenu*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDTitleMenu>(javaOrdered(false),javaOrdered( false), JavaTemps().keep((JavaArray<std::string>(0))), JavaTemps().keep((JavaArray<int32_t>(0)))).get())); }); }
-/*final*/JavaFin<GDTitleMenu*> GDTitleMenu::EMPTY = std::move(GDTitleMenu::EMPTY_owner());
+decltype(GDTitleMenu::EMPTY) GDTitleMenu::EMPTY = std::move(GDTitleMenu::EMPTY_owner());
 
 GDTitleMenu::GDTitleMenu(bool horizontal, bool keyboard, JavaArray<std::string> names, JavaArray<int32_t> bounds) : GDTitleMenu(javaBlankValue) {
             (JavaTemps(), this->javaConstruct(horizontal, keyboard, names, bounds));

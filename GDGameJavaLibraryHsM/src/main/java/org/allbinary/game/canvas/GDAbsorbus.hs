@@ -25,6 +25,7 @@ import qualified JavaForEach
 import qualified GDPhysicsWorld -- same package or java.lang
 import qualified GDInstruction -- same package or java.lang
 import qualified GDInstructionState -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified GDInstructionOperands -- same package or java.lang
 import qualified ArrayList -- java.util.ArrayList
 import qualified GDGameLayer -- org.allbinary.game.layer.GDGameLayer
@@ -91,7 +92,8 @@ selected candidates picked !slot !newest = do
         jpure (picked) >>= \iterable_ -> jarrayToList iterable_ >>= \elements_ -> forM_ elements_ $ \element_ -> newIORef element_ >>= \candidate -> javaIteration (pure ()) $ do
             when (((jget candidate) /= javaNull) && (jio (ArrayList.contains candidates (jget candidate)))) $ do
                 javaReturn ((jget candidate))
-        (ArrayList.get candidates (if newest then (jint ((jio (ArrayList.size candidates)) - 1)) else 0))
+        hoisted_N66024 <- (ArrayList.get candidates (if newest then (jint ((jio (ArrayList.size candidates)) - 1)) else 0))
+        jpure ((javaCast hoisted_N66024 :: GDGameLayer.GDGameLayer))
 
 
 -- throws Exception
@@ -102,10 +104,10 @@ execute data_ !action picked !sourceSlot !targetSlot = do
         remove <- jpure ((action == "Absorbus::RemoveWithImage"))
         sources <- (ArrayList.new_)
         targets <- (ArrayList.new_)
-        hoisted_N66430 <- (GDInstruction.p data_ 1)
-        Control.Monad.void (GDInstruction.collect data_ (hoisted_N66430) sources)
-        hoisted_N66484 <- (GDInstruction.p data_ (if (place || remove) then 2 else 3))
-        Control.Monad.void (GDInstruction.collect data_ (hoisted_N66484) targets)
+        hoisted_N66503 <- (GDInstruction.p data_ 1)
+        Control.Monad.void (GDInstruction.collect data_ (hoisted_N66503) sources)
+        hoisted_N66566 <- (GDInstruction.p data_ (if (place || remove) then 2 else 3))
+        Control.Monad.void (GDInstruction.collect data_ (hoisted_N66566) targets)
         (ArrayList.isEmpty sources) >>= \javaGuardValue_ -> when (javaGuardValue_ || (jio (ArrayList.isEmpty targets))) $ do
             javaReturn (False :: Bool)
         first <- (GDAbsorbus.selected sources picked sourceSlot place)
@@ -124,40 +126,39 @@ execute data_ !action picked !sourceSlot !targetSlot = do
         when ((second == first) || (jio (GDGameLayer.isDestroyed second))) $ do
             javaReturn (False :: Bool)
         when place $ do
-            scale <- jpure (((Prelude.fromIntegral (jget ((jget (first).gdObject)).width)) / GDAbsorbus.rEFERENCE_DIAMETER))
+            scale <- jpure ((((Prelude.fromIntegral (jget ((jget (first).gdObject)).width))) / GDAbsorbus.rEFERENCE_DIAMETER))
             jset ((jget (second).gdObject)).scaleX (scale)
             jset ((jget (second).gdObject)).scaleY (scale)
             Control.Monad.void (GDGameLayer.setScalable second)
-            hoisted_N67371 <- (GDObject.centerX ((jget (first).gdObject)))
-            hoisted_N67395 <- (GDObject.centerY ((jget (first).gdObject)))
-            Control.Monad.void (GDAbsorbus.center second (hoisted_N67371) (hoisted_N67395))
+            hoisted_N67572 <- (GDObject.centerX ((jget (first).gdObject)))
+            hoisted_N67602 <- (GDObject.centerY ((jget (first).gdObject)))
+            Control.Monad.void (GDAbsorbus.center second (hoisted_N67572) (hoisted_N67602))
             javaReturn (True :: Bool)
         physics <- (GDInstructionState.physics ((jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).state)))
         (GDPhysicsWorld.ready physics) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
             javaReturn (False :: Bool)
-        hoisted_N67553 <- (GDObject.centerX ((jget (second).gdObject)))
-        hoisted_N67577 <- (GDObject.centerX ((jget (first).gdObject)))
-        dx <- jpure ((Prelude.fromIntegral (jint (hoisted_N67553 - hoisted_N67577))))
-        hoisted_N67636 <- (GDObject.centerY ((jget (second).gdObject)))
-        hoisted_N67660 <- (GDObject.centerY ((jget (first).gdObject)))
-        dy <- jpure ((Prelude.fromIntegral (jint (hoisted_N67636 - hoisted_N67660))))
+        hoisted_N67782 <- (GDObject.centerX ((jget (second).gdObject)))
+        hoisted_N67812 <- (GDObject.centerX ((jget (first).gdObject)))
+        dx <- jpure ((Prelude.fromIntegral (jint (hoisted_N67782 - hoisted_N67812))))
+        hoisted_N67883 <- (GDObject.centerY ((jget (second).gdObject)))
+        hoisted_N67913 <- (GDObject.centerY ((jget (first).gdObject)))
+        dy <- jpure ((Prelude.fromIntegral (jint (hoisted_N67883 - hoisted_N67913))))
         vx <- (GDPhysicsWorld.velocity_j2 physics first True)
         vy <- (GDPhysicsWorld.velocity_j2 physics first False)
         otherX <- (GDPhysicsWorld.velocity_j2 physics second True)
         otherY <- (GDPhysicsWorld.velocity_j2 physics second False)
         when (action == "Absorbus::AreGoingNearer") $ do
-            javaReturn ((((dx * ((vx - otherX))) + (dy * ((vy - otherY)))) > 0.0) :: Bool)
+            javaReturn ((((dx * ((vx - otherX))) + (dy * ((vy - otherY)))) > ((0 :: Double))) :: Bool)
         diameter <- jpure ((Prelude.fromIntegral (jget ((jget (first).gdObject)).width)))
         other <- jpure ((Prelude.fromIntegral (jget ((jget (second).gdObject)).width)))
-        hoisted_N68228 <- (Math.hypot dx dy)
-        reduced <- jpure ((jmax (0) ((2.0 * hoisted_N68228) - diameter)))
-        when ((reduced >= other) || (diameter <= 0.0)) $ do
+        reduced <- jpure ((jmax (0 :: Double) ((((2 :: Double)) * (jhypot dx dy)) - diameter)))
+        when ((reduced >= other) || (diameter <= ((0 :: Double)))) $ do
             javaReturn (False :: Bool)
         original <- jpure ((diameter * diameter))
         transferred <- jpure (((other * other) - (reduced * reduced)))
         total <- jpure ((original + transferred))
-        Control.Monad.void (GDAbsorbus.resize physics first (Prelude.fromInteger (jnumericInteger (jroundd (Prelude.sqrt total)))))
-        Control.Monad.void (GDAbsorbus.resize physics second (Prelude.fromInteger (jnumericInteger (jroundd reduced))))
+        Control.Monad.void (GDAbsorbus.resize physics first (jint (Prelude.fromIntegral (jroundd (Prelude.sqrt total)))))
+        Control.Monad.void (GDAbsorbus.resize physics second (jint (Prelude.fromIntegral (jroundd reduced))))
         Control.Monad.void (GDPhysicsWorld.velocity_j3 physics first ((((vx * original) + (otherX * transferred))) / total) ((((vy * original) + (otherY * transferred))) / total))
         jpure (True)
 
@@ -165,12 +166,12 @@ execute data_ !action picked !sourceSlot !targetSlot = do
 -- throws Exception
 center :: GDGameLayer.GDGameLayer -> Int -> Int -> IO (())
 center layer !x !y = do
-        hoisted_N69057 <- (GDGameLayer.getXP layer)
-        hoisted_N69082 <- (GDObject.centerX ((jget (layer).gdObject)))
-        hoisted_N69115 <- (GDGameLayer.getYP layer)
-        hoisted_N69140 <- (GDObject.centerY ((jget (layer).gdObject)))
-        hoisted_N69165 <- (GDGameLayer.getZP layer)
-        Control.Monad.void (GDGameLayer.setPosition layer ((hoisted_N69057 + x) - hoisted_N69082) ((hoisted_N69115 + y) - hoisted_N69140) (hoisted_N69165))
+        hoisted_N69487 <- (GDGameLayer.getXP layer)
+        hoisted_N69516 <- (GDObject.centerX ((jget (layer).gdObject)))
+        hoisted_N69557 <- (GDGameLayer.getYP layer)
+        hoisted_N69586 <- (GDObject.centerY ((jget (layer).gdObject)))
+        hoisted_N69617 <- (GDGameLayer.getZP layer)
+        Control.Monad.void (GDGameLayer.setPosition layer (jint ((jint (hoisted_N69487 + x)) - hoisted_N69516)) (jint ((jint (hoisted_N69557 + y)) - hoisted_N69586)) (hoisted_N69617))
         Control.Monad.void (GDGameLayer.updateGDObject layer (0 :: Int64))
         pure ()
 
@@ -181,8 +182,8 @@ resize physics layer !size = do
         anyType <- jpure ((jget (layer).gdObject))
         x <- (GDObject.centerX anyType)
         y <- (GDObject.centerY anyType)
-        jset (anyType).scaleX (((jget (anyType).scaleX) * ((Prelude.fromIntegral size) / (Prelude.fromIntegral (jmax (1) (jget (anyType).width))))))
-        jset (anyType).scaleY (((jget (anyType).scaleY) * ((Prelude.fromIntegral size) / (Prelude.fromIntegral (jmax (1) (jget (anyType).height))))))
+        jset (anyType).scaleX (((jget (anyType).scaleX) * ((Prelude.fromIntegral size) / ((Prelude.fromIntegral (jmax (1) (jget (anyType).width)))))))
+        jset (anyType).scaleY (((jget (anyType).scaleY) * ((Prelude.fromIntegral size) / ((Prelude.fromIntegral (jmax (1) (jget (anyType).height)))))))
         Control.Monad.void (GDObject.updateSize anyType size size)
         Control.Monad.void (GDGameLayer.updateSize layer)
         Control.Monad.void (GDGameLayer.setScalable layer)

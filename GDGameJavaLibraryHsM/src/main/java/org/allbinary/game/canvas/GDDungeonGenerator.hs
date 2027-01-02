@@ -24,11 +24,12 @@ import qualified GHC.Float
 import qualified JavaForEach
 import qualified GDInstructionOperands -- same package or java.lang
 import qualified GDInstructionState -- same package or java.lang
-import qualified GDInstruction -- same package or java.lang
 import qualified GDExtensionObjectList -- same package or java.lang
+import qualified GDInstruction -- same package or java.lang
 import qualified GDInstructionVariables -- same package or java.lang
 import qualified GDUtil -- same package or java.lang
 import qualified HashSet -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified ArrayList -- java.util.ArrayList
 import qualified HashMap -- java.util.HashMap
 import qualified Random -- java.util.Random
@@ -150,8 +151,8 @@ range_super object_ a1 a2 = (range_impl (javaCast object_ :: GDDungeonGenerator)
 
 range_impl :: GDDungeonGenerator -> Int -> Int -> IO (Int)
 range_impl this !min !max = do
-        hoisted_N66395 <- (Random.nextInt ((jget (this).random)) (jmax (1) (jint ((jint (max - min)) + 1))))
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (min + hoisted_N66395))) :: Int32) :: Int))
+        hoisted_N66464 <- (Random.nextInt ((jget (this).random)) (jmax (1) (jint ((jint (max - min)) + 1))))
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (min + hoisted_N66464))) :: Int32) :: Int))
 
 
 free :: (JavaObjectClass this_) => this_ -> Int -> Int -> Int -> Int -> IO (Bool)
@@ -192,10 +193,10 @@ rooms_Method_impl this !count !minW !maxW !minH !maxH !attempts !thickness !loop
             Control.Monad.void (ArrayList.add ((jget (this).rooms)) (jarrayFromList [x, y, w, h] :: JavaArray Int))
             forM_ [y .. (jint (y + h)) - 1] $ \row -> javaIteration (pure ()) $ do
                 forM_ [x .. (jint (x + w)) - 1] $ \col -> javaIteration (pure ()) $ do
-                    hoisted_N67644 <- jpure ((jget (this).tiles))
-                    hoisted_N67623 <- jpure ((jget (this).width))
+                    hoisted_N67866 <- jpure ((jget (this).tiles))
+                    hoisted_N67840 <- jpure ((jget (this).width))
                     assignedValue <- (ArrayList.size ((jget (this).rooms)))
-                    jsetIndex hoisted_N67644 ((jint ((jint (row * hoisted_N67623)) + col))) (assignedValue)
+                    jsetIndex hoisted_N67866 ((jint ((jint (row * hoisted_N67840)) + col))) (assignedValue)
         size <- (ArrayList.size ((jget (this).rooms)))
         when (size < 2) $ do
             javaReturn (())
@@ -205,8 +206,8 @@ rooms_Method_impl this !count !minW !maxW !minH !maxH !attempts !thickness !loop
             Control.Monad.void (GDDungeonGenerator.join this (jint (size - 1)) 0 thickness)
         forM_ [0 .. extra - 1] $ \i -> javaIteration (pure ()) $ do
             start <- (Random.nextInt ((jget (this).random)) size)
-            hoisted_N68349 <- (GDDungeonGenerator.range this 1 (jint (size - 1)))
-            Control.Monad.void (GDDungeonGenerator.join this start (jirem ((jint (start + hoisted_N68349))) size) thickness)
+            hoisted_N68661 <- (GDDungeonGenerator.range this 1 (jint (size - 1)))
+            Control.Monad.void (GDDungeonGenerator.join this start (jirem ((jint (start + hoisted_N68661))) size) thickness)
     pure ()
 
 
@@ -218,8 +219,10 @@ join_super object_ a1 a2 a3 = (join_impl (javaCast object_ :: GDDungeonGenerator
 
 join_impl :: GDDungeonGenerator -> Int -> Int -> Int -> IO (())
 join_impl this !from !to !thickness = do
-        a <- (fmap (\value_ -> javaCast value_ :: JavaArray (Int)) (ArrayList.get ((jget (this).rooms)) from))
-        b <- (fmap (\value_ -> javaCast value_ :: JavaArray (Int)) (ArrayList.get ((jget (this).rooms)) to))
+        hoisted_N69020 <- (ArrayList.get ((jget (this).rooms)) from)
+        a <- jpure ((javaCast hoisted_N69020 :: JavaArray (Int)))
+        hoisted_N69100 <- (ArrayList.get ((jget (this).rooms)) to)
+        b <- jpure ((javaCast hoisted_N69100 :: JavaArray (Int)))
         x <- newIORef =<< jpure ((jint ((jindex a (0)) + (jidiv (jindex a (2)) 2))) :: Int)
         y <- newIORef =<< jpure ((jint ((jindex a (1)) + (jidiv (jindex a (3)) 2))) :: Int)
         targetX <- jpure ((jint ((jindex b (0)) + (jidiv (jindex b (2)) 2))))
@@ -252,9 +255,9 @@ cave_impl this !fraction !brush !border = do
         margin <- jpure ((jmax (1) (border)))
         when (margin > (jidiv ((jint ((jmin (jget (this).width) (jget (this).height)) - 1))) 2)) $ do
             javaReturn (())
-        hoisted_N70370 <- jpure ((jget (this).width))
-        hoisted_N70407 <- jpure ((jget (this).height))
-        target <- jpure ((jmin (jint (((jint (hoisted_N70370 - (jint (2 * margin))))) * ((jint (hoisted_N70407 - (jint (2 * margin))))))) (Prelude.fromInteger (jnumericInteger (jroundd ((jmin (1) (fraction)) * (Prelude.fromIntegral (jlength (jget (this).tiles)))))))))
+        hoisted_N70931 <- jpure ((jget (this).width))
+        hoisted_N70977 <- jpure ((jget (this).height))
+        target <- jpure ((jmin (jint (((jint (hoisted_N70931 - (jint (2 * margin))))) * ((jint (hoisted_N70977 - (jint (2 * margin))))))) (jint (Prelude.fromIntegral (jroundd ((jmin (1 :: Double) (fraction)) * ((Prelude.fromIntegral (jlength (jget (this).tiles))))))))))
         frontier <- jpure ((jnewArray ((jlength (jget (this).tiles))) 0 :: JavaArray (Int)))
         queued <- jpure ((jnewArray ((jlength (jget (this).tiles))) False :: JavaArray (Bool)))
         center <- jpure ((jint ((jint ((jidiv (jget (this).height) 2) * (jget (this).width))) + (jidiv (jget (this).width) 2))))
@@ -270,11 +273,11 @@ cave_impl this !fraction !brush !border = do
             readIORef retraced >>= \javaGuardValue_ -> when (javaGuardValue_ >= (jint (size * 4))) $ do
                 index <- (Random.nextInt ((jget (this).random)) (jget active))
                 jset head ((jindex frontier (index)))
-                hoisted_N71305 <- jpure (frontier)
-                hoisted_N71297 <- jpure (index)
-                hoisted_N71330 <- jpure (frontier)
-                hoisted_N71317 <- jpure ((jpreIncrement active (jint . Prelude.subtract 1)))
-                jsetIndex hoisted_N71305 (hoisted_N71297) ((jindex hoisted_N71330 (hoisted_N71317)))
+                hoisted_N72004 <- jpure (frontier)
+                hoisted_N71995 <- jpure (index)
+                hoisted_N72034 <- jpure (frontier)
+                hoisted_N72019 <- jpure ((jpreIncrement active (jint . Prelude.subtract 1)))
+                jsetIndex hoisted_N72004 (hoisted_N71995) ((jindex hoisted_N72034 (hoisted_N72019)))
                 when ((jindex ((jget (this).tiles)) ((jget head))) /= 0) $ do
                     throwIO JavaContinue
                 jset (this).restarts (jint ((jget (this).restarts) + 1))
@@ -293,14 +296,14 @@ cave_impl this !fraction !brush !border = do
                         nx <- jpure ((jirem next (jget (this).width)))
                         ny <- jpure ((jidiv next (jget (this).width)))
                         when ((((((Prelude.not (jindex queued (next))) && ((jindex ((jget (this).tiles)) (next)) == 0)) && (nx >= margin)) && (nx < (jint ((jget (this).width) - margin)))) && (ny >= margin)) && (ny < (jint ((jget (this).height) - margin)))) $ do
-                            hoisted_N72150 <- jpure (frontier)
-                            hoisted_N72137 <- jpure ((jpostIncrement active (jint . (+ 1))))
-                            jsetIndex hoisted_N72150 (hoisted_N72137) (next)
+                            hoisted_N72971 <- jpure (frontier)
+                            hoisted_N72956 <- jpure ((jpostIncrement active (jint . (+ 1))))
+                            jsetIndex hoisted_N72971 (hoisted_N72956) (next)
                             jsetIndex queued (next) (True)
             jset (this).steps (jint ((jget (this).steps) + 1))
             jset retraced ((if (previous == (jget carved)) then (jint ((jget retraced) + 1)) else 0))
-            hoisted_N72752 <- (Random.nextInt ((jget (this).random)) 4)
-            next <- jpure ((jint ((jget head) + (jindex directions (hoisted_N72752)))))
+            hoisted_N73654 <- (Random.nextInt ((jget (this).random)) 4)
+            next <- jpure ((jint ((jget head) + (jindex directions (hoisted_N73654)))))
             if (((((jirem next (jget (this).width)) < margin) || ((jirem next (jget (this).width)) >= (jint ((jget (this).width) - margin)))) || ((jidiv next (jget (this).width)) < margin)) || ((jidiv next (jget (this).width)) >= (jint ((jget (this).height) - margin)))) then do
                 jset head (center)
                 jset (this).restarts (jint ((jget (this).restarts) + 1))
@@ -350,59 +353,66 @@ enabled !value = do
 generate :: GDInstruction.GDInstruction -> Bool -> HashMap.HashMap -> HashMap.HashMap -> IO (Bool)
 generate call !cave objects images = do
     javaCatchReturn $ do
-        hoisted_N74318 <- (GDInstruction.n call 1)
-        tile <- jpure ((jd2i hoisted_N74318))
-        hoisted_N74379 <- (GDInstruction.n call 2)
-        width <- jpure ((jd2i hoisted_N74379))
-        hoisted_N74440 <- (GDInstruction.n call 3)
-        height <- jpure ((jd2i hoisted_N74440))
+        hoisted_N75455 <- (GDInstruction.n call 1)
+        tile <- jpure ((jd2i hoisted_N75455))
+        hoisted_N75521 <- (GDInstruction.n call 2)
+        width <- jpure ((jd2i hoisted_N75521))
+        hoisted_N75587 <- (GDInstruction.n call 3)
+        height <- jpure ((jd2i hoisted_N75587))
         when (((((tile <= 0) || (width < 3)) || (height < 3)) || (width > (jidiv GDDungeonGenerator.mAX_CELLS height))) || (tile > (jidiv (2147483647 :: Int) (jmax (width) (height))))) $ do
             javaReturn (False :: Bool)
         map <- (new_3 width height (jget ((jget (javaCast (call) :: GDInstructionOperands.GDInstructionOperands).state)).instanceRandom))
-        hoisted_N74805 <- (GDInstruction.p call (if cave then 6 else 8))
-        layer <- (GDInstructionOperands.unquote (hoisted_N74805))
-        hoisted_N74897 <- (GDInstruction.p call (if cave then 11 else 19))
-        clear <- (GDDungeonGenerator.enabled (hoisted_N74897))
+        hoisted_N75996 <- (GDInstruction.p call (if cave then 6 else 8))
+        layer <- (GDInstructionOperands.unquote (hoisted_N75996))
+        hoisted_N76097 <- (GDInstruction.p call (if cave then 11 else 19))
+        clear <- (GDDungeonGenerator.enabled (hoisted_N76097))
         floor <- (GDInstruction.p call 5)
         wall <- (GDInstruction.p call (if cave then 12 else 20))
         when ((Prelude.not (jio (HashMap.containsKey objects floor))) || (((Prelude.not cave) && (Prelude.not (jio (HashMap.containsKey objects (jio (GDInstruction.p call 6)))))))) $ do
             javaReturn (False :: Bool)
         if cave then do
-            hoisted_N75563 <- (GDInstruction.n call 8)
-            hoisted_N75592 <- (GDInstruction.n call 9)
-            hoisted_N75623 <- (GDInstruction.n call 10)
-            Control.Monad.void (GDDungeonGenerator.cave map (hoisted_N75563) (jd2i hoisted_N75592) (jd2i hoisted_N75623))
+            hoisted_N76856 <- (GDInstruction.n call 8)
+            hoisted_N76890 <- (GDInstruction.n call 9)
+            hoisted_N76926 <- (GDInstruction.n call 10)
+            Control.Monad.void (GDDungeonGenerator.cave map (hoisted_N76856) (jd2i hoisted_N76890) (jd2i hoisted_N76926))
         else do
-            hoisted_N75244 <- (GDInstruction.n call 7)
-            hoisted_N75275 <- (GDInstruction.n call 9)
-            hoisted_N75306 <- (GDInstruction.n call 10)
-            hoisted_N75337 <- (GDInstruction.n call 11)
-            hoisted_N75368 <- (GDInstruction.n call 12)
-            hoisted_N75399 <- (GDInstruction.n call 15)
-            hoisted_N75430 <- (GDInstruction.n call 17)
-            hoisted_N75475 <- (GDInstruction.p call 16)
-            hoisted_N75458 <- (GDDungeonGenerator.enabled (hoisted_N75475))
-            hoisted_N75503 <- (GDInstruction.n call 18)
-            Control.Monad.void (GDDungeonGenerator.rooms map (jd2i hoisted_N75244) (jd2i hoisted_N75275) (jd2i hoisted_N75306) (jd2i hoisted_N75337) (jd2i hoisted_N75368) (jd2i hoisted_N75399) (jd2i hoisted_N75430) (hoisted_N75458) (jd2i hoisted_N75503))
-        Control.Monad.void (GDInstructionVariables.set ((jget (javaCast (call) :: GDInstructionOperands.GDInstructionOperands).variables)) (jget (javaCast (call) :: GDInstructionOperands.GDInstructionOperands).scene) "__DungeonGenerator.StepsTaken" (jget (map).steps))
-        Control.Monad.void (GDInstructionVariables.set ((jget (javaCast (call) :: GDInstructionOperands.GDInstructionOperands).variables)) (jget (javaCast (call) :: GDInstructionOperands.GDInstructionOperands).scene) "__DungeonGenerator.WalkerRestarts" (jget (map).restarts))
+            hoisted_N76490 <- (GDInstruction.n call 7)
+            hoisted_N76526 <- (GDInstruction.n call 9)
+            hoisted_N76562 <- (GDInstruction.n call 10)
+            hoisted_N76598 <- (GDInstruction.n call 11)
+            hoisted_N76634 <- (GDInstruction.n call 12)
+            hoisted_N76670 <- (GDInstruction.n call 15)
+            hoisted_N76706 <- (GDInstruction.n call 17)
+            hoisted_N76756 <- (GDInstruction.p call 16)
+            hoisted_N76738 <- (GDDungeonGenerator.enabled (hoisted_N76756))
+            hoisted_N76790 <- (GDInstruction.n call 18)
+            Control.Monad.void (GDDungeonGenerator.rooms_Method map (jd2i hoisted_N76490) (jd2i hoisted_N76526) (jd2i hoisted_N76562) (jd2i hoisted_N76598) (jd2i hoisted_N76634) (jd2i hoisted_N76670) (jd2i hoisted_N76706) (hoisted_N76738) (jd2i hoisted_N76790))
+        hoisted_N76997 <- jpure ((jget (javaCast (call) :: GDInstructionOperands.GDInstructionOperands).scene))
+        Control.Monad.void (GDInstructionVariables.set ((jget (javaCast (call) :: GDInstructionOperands.GDInstructionOperands).variables)) (hoisted_N76997) "__DungeonGenerator.StepsTaken" ((jget (map).steps)))
+        hoisted_N77091 <- jpure ((jget (javaCast (call) :: GDInstructionOperands.GDInstructionOperands).scene))
+        Control.Monad.void (GDInstructionVariables.set ((jget (javaCast (call) :: GDInstructionOperands.GDInstructionOperands).variables)) (hoisted_N77091) "__DungeonGenerator.WalkerRestarts" ((jget (map).restarts)))
         state <- jpure ((jget (javaCast (call) :: GDInstructionOperands.GDInstructionOperands).state))
         (HashSet.add ((jget (state).dungeonLayers)) layer) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
-            hoisted_N75944 <- (GDUtil.sceneWindowWidth ((jget (javaCast (call) :: GDInstructionOperands.GDInstructionOperands).util)))
-            hoisted_N76007 <- (GDUtil.sceneWindowHeight ((jget (javaCast (call) :: GDInstructionOperands.GDInstructionOperands).util)))
-            Control.Monad.void (GDInstructionState.centerWorldView state layer (jidiv ((jint ((jint (width * tile)) - hoisted_N75944))) 2) (jidiv ((jint ((jint (height * tile)) - hoisted_N76007))) 2))
+            hoisted_N77328 <- (GDUtil.sceneWindowWidth ((jget (javaCast (call) :: GDInstructionOperands.GDInstructionOperands).util)))
+            hoisted_N77404 <- (GDUtil.sceneWindowHeight ((jget (javaCast (call) :: GDInstructionOperands.GDInstructionOperands).util)))
+            Control.Monad.void (GDInstructionState.centerWorldView state layer (jidiv ((jint ((jint (width * tile)) - hoisted_N77328))) 2) (jidiv ((jint ((jint (height * tile)) - hoisted_N77404))) 2))
             preview <- (GDInstruction.numericVariable call (jget (javaCast (call) :: GDInstructionOperands.GDInstructionOperands).scene) "ZoomTarget")
-            when (preview > 0.0) $ do
+            when (preview > ((0 :: Double))) $ do
                 Control.Monad.void (GDInstructionState.setCameraZoom state layer (preview))
         forM_ [0 .. (jio (ArrayList.size ((jget (map).rooms)))) - 1] $ \i -> javaIteration (pure ()) $ do
-            bounds <- (fmap (\value_ -> javaCast value_ :: JavaArray (Int)) (ArrayList.get ((jget (map).rooms)) i))
-            hoisted_N76306 <- (HashMap.get objects floor)
-            hoisted_N76333 <- (HashMap.get images floor)
-            room <- (GDDungeonGenerator.place state (hoisted_N76306) (hoisted_N76333) layer (jint (tile * (jindex bounds (0)))) (jint (tile * (jindex bounds (1)))) (jint (tile * (jindex bounds (2)))) (jint (tile * (jindex bounds (3)))))
-            Control.Monad.void (GDInstructionVariables.set ((jget (state).variables)) (jget (room).gdObject) "__DungeonGenerator.RoomID" (jint (i + 1)))
-            Control.Monad.void (GDInstructionVariables.set ((jget (state).variables)) (jget (room).gdObject) "__DungeonGenerator.RoomWidth" (jindex bounds (2)))
-            Control.Monad.void (GDInstructionVariables.set ((jget (state).variables)) (jget (room).gdObject) "__DungeonGenerator.RoomHeight" (jindex bounds (3)))
-            Control.Monad.void (GDInstructionVariables.set ((jget (state).variables)) (jget (room).gdObject) "__DungeonGenerator.Visited" True)
+            hoisted_N77642 <- (ArrayList.get ((jget (map).rooms)) i)
+            bounds <- jpure ((javaCast hoisted_N77642 :: JavaArray (Int)))
+            hoisted_N77756 <- (HashMap.get objects floor)
+            hoisted_N77796 <- (HashMap.get images floor)
+            room <- (GDDungeonGenerator.place state (javaCast hoisted_N77756 :: GDExtensionObjectList.GDExtensionObjectList) (javaCast hoisted_N77796 :: String) layer (jint (tile * (jindex bounds (0)))) (jint (tile * (jindex bounds (1)))) (jint (tile * (jindex bounds (2)))) (jint (tile * (jindex bounds (3)))))
+            hoisted_N78035 <- jpure ((jget (room).gdObject))
+            Control.Monad.void (GDInstructionVariables.set ((jget (state).variables)) (hoisted_N78035) "__DungeonGenerator.RoomID" ((jint (i + 1))))
+            hoisted_N78129 <- jpure ((jget (room).gdObject))
+            Control.Monad.void (GDInstructionVariables.set ((jget (state).variables)) (hoisted_N78129) "__DungeonGenerator.RoomWidth" ((jindex bounds (2))))
+            hoisted_N78223 <- jpure ((jget (room).gdObject))
+            Control.Monad.void (GDInstructionVariables.set ((jget (state).variables)) (hoisted_N78223) "__DungeonGenerator.RoomHeight" ((jindex bounds (3))))
+            hoisted_N78317 <- jpure ((jget (room).gdObject))
+            Control.Monad.void (GDInstructionVariables.set ((jget (state).variables)) (hoisted_N78317) "__DungeonGenerator.Visited" (True))
         forM_ [0 .. (jlength (jget (map).tiles)) - 1] $ \cell -> javaIteration (pure ()) $ do
             kind <- jpure ((jindex ((jget (map).tiles)) (cell)))
             when (kind > 0) $ do
@@ -420,17 +430,17 @@ generate call !cave objects images = do
                 jset name (assignedValue)
             else do
                 throwIO JavaContinue
-            hoisted_N77385 <- (HashMap.get objects (jget name))
-            hoisted_N77412 <- (HashMap.get images (jget name))
-            item <- (GDDungeonGenerator.place state (hoisted_N77385) (hoisted_N77412) layer (jint (tile * ((jirem cell width)))) (jint (tile * ((jidiv cell width)))) tile tile)
+            hoisted_N79075 <- (HashMap.get objects (jget name))
+            hoisted_N79115 <- (HashMap.get images (jget name))
+            item <- (GDDungeonGenerator.place state (javaCast hoisted_N79075 :: GDExtensionObjectList.GDExtensionObjectList) (javaCast hoisted_N79115 :: String) layer (jint (tile * ((jirem cell width)))) (jint (tile * ((jidiv cell width)))) tile tile)
             if (kind == GDDungeonGenerator.cORRIDOR) then do
-                hoisted_N77787 <- jpure ((jget (item).gdObject))
-                hoisted_N77810 <- (GDDungeonGenerator.entrance map cell)
-                Control.Monad.void (GDInstructionVariables.set ((jget (state).variables)) (hoisted_N77787) "__DungeonGenerator.IsRoomEntrance" (if hoisted_N77810 then 1 else 0))
+                hoisted_N79562 <- jpure ((jget (item).gdObject))
+                hoisted_N79604 <- (GDDungeonGenerator.entrance map cell)
+                Control.Monad.void (GDInstructionVariables.set ((jget (state).variables)) (hoisted_N79562) "__DungeonGenerator.IsRoomEntrance" ((if hoisted_N79604 then 1 else 0)))
             else when ((kind == GDDungeonGenerator.fLOOR) && (jio (GDDungeonGenerator.enabled (jio (GDInstruction.p call 13))))) $ do
-                hoisted_N77701 <- jpure ((jget (item).gdObject))
-                hoisted_N77721 <- (GDDungeonGenerator.neighbors map cell)
-                Control.Monad.void (GDInstructionVariables.set ((jget (state).variables)) (hoisted_N77701) "__DungeonGenerator.Neighbors" (hoisted_N77721))
+                hoisted_N79449 <- jpure ((jget (item).gdObject))
+                hoisted_N79487 <- (GDDungeonGenerator.neighbors map cell)
+                Control.Monad.void (GDInstructionVariables.set ((jget (state).variables)) (hoisted_N79449) "__DungeonGenerator.Neighbors" ((hoisted_N79487)))
         jpure (True)
 
 

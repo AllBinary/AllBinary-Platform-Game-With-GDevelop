@@ -79,7 +79,7 @@ private: class Light;
 private: class Obstacle;
 
     private: static JavaVar<GDLightMap*>& NONE_owner();
-    public: static /*final*/JavaFin<GDLightMap*> NONE;
+    public: static JavaOwned<JavaVar<GDLightMap*>, &NONE_owner> NONE;
 
     private: static inline const /*final*/int32_t RAYS = 1024;
 

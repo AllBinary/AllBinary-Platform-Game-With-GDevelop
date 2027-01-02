@@ -4,8 +4,8 @@ namespace rec AllBinary
 
 [<AllowNullLiteral>]
 type GDFieldPath =
-    [<DefaultValue(false)>] val mutable width_jfield : float
-    [<DefaultValue(false)>] val mutable height_jfield : float
+    [<DefaultValue(false)>] val mutable width : float
+    [<DefaultValue(false)>] val mutable height : float
     [<DefaultValue(false)>] val mutable minimumLength : float
     [<DefaultValue(false)>] val mutable x : float[]
     [<DefaultValue(false)>] val mutable y : float[]
@@ -37,8 +37,8 @@ type GDFieldPath =
             this.jfields_GDFieldPath()
             this.jctor1(width, height, minimumLength)
     member this.jctor1(width: float, height: float, minimumLength: float) : unit =
-        this.width_jfield <- JMath.max(1.0, width)
-        this.height_jfield <- JMath.max(1.0, height)
+        this.width <- JMath.max(1.0, width)
+        this.height <- JMath.max(1.0, height)
         this.minimumLength <- minimumLength
         ()
     
@@ -58,7 +58,7 @@ type GDFieldPath =
         this.done_ <- false
         this.drawing <- down
         this.count <- 0
-        this.length <- 0
+        this.length <- 0.0
         if down then
             this.append(x, y)
     
@@ -78,12 +78,12 @@ type GDFieldPath =
                 this.start <- true
             elif this.drawing then
                 let mutable last : int = this.count - 1
-                if (JMath.floor((x / this.width_jfield)) <> JMath.floor((this.x.[last] / this.width_jfield))) || (JMath.floor((y / this.height_jfield)) <> JMath.floor((this.y.[last] / this.height_jfield))) then
+                if (JMath.floor((x / this.width)) <> JMath.floor((this.x.[last] / this.width))) || (JMath.floor((y / this.height)) <> JMath.floor((this.y.[last] / this.height))) then
                     this.append(x, y)
                     this.vertex <- true
                 if not (down) then
                     this.drawing <- false
-                    this.done_ <- float (float (this.length)) >= this.minimumLength
+                    this.done_ <- this.length >= this.minimumLength
                     this.vertex <- false
             jret <- true
             jflow <- 1
@@ -109,7 +109,7 @@ type GDFieldPath =
                         jflow <- 1
                     if jflow = 0 then
                         if JString.endsWith(type_, "::PathIsLongEnough") then
-                            jret <- float (float (this.length)) >= this.minimumLength
+                            jret <- this.length >= this.minimumLength
                             jflow <- 1
                         if jflow = 0 then
                             if JString.endsWith(type_, "::HasIntersection") then
@@ -137,14 +137,14 @@ type GDFieldPath =
                 let mutable ex : float = this.x.[i] - this.x.[i - 1]
                 let mutable ey : float = this.y.[i] - this.y.[i - 1]
                 let mutable divisor : float = (dx * ey) - (dy * ex)
-                if divisor = float (0.0) then
+                if divisor = (0.0) then
                     jflow <- 200001
                 if jflow = 0 then
                     let mutable ux : float = this.x.[i - 1] - ax
                     let mutable uy : float = this.y.[i - 1] - ay
                     let mutable t : float = ((ux * ey) - (uy * ex)) / divisor
                     let mutable u : float = ((ux * dy) - (uy * dx)) / divisor
-                    if (((t >= float (0.0)) && (t <= float (1.0))) && (u >= float (0.0))) && (u <= float (1.0)) then
+                    if (((t >= (0.0)) && (t <= (1.0))) && (u >= (0.0))) && (u <= (1.0)) then
                         this.hitX <- ax + (t * dx)
                         this.hitY <- ay + (t * dy)
                         jret <- true

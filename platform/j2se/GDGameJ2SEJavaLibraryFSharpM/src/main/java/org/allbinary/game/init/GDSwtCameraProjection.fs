@@ -32,7 +32,7 @@ type GDSwtCameraProjection =
                     jret <- false
                     jflow <- 1
                 if jflow = 0 then
-                    let mutable data : ImageData = ((box (image.getImage()) :?> Image)).getImageData()
+                    let mutable data : ImageData = ((box (image.getImage()) :?> SwtImage)).getImageData()
                     if not (data.palette.isDirect) then
                         jret <- false
                         jflow <- 1
@@ -87,7 +87,7 @@ type GDSwtCameraProjection =
                 let mutable swt : SwtDisplayGraphics = (box (graphics) :?> SwtDisplayGraphics)
                 let mutable util : GDUtil = GDUtil.getInstance()
                 let mutable scale : float32 = float32 (zoom)
-                matrix.setElements(scale, 0.0f, 0.0f, scale, ((float32 (float32 (util.SceneWindowWidth())) * (float32 (1.0f) - scale)) / float32 (2.0f)), ((float32 (float32 (util.SceneWindowHeight())) * (float32 (1.0f) - scale)) / float32 (2.0f)))
+                matrix.setElements(scale, 0.0f, 0.0f, scale, (((float32 (util.SceneWindowWidth())) * ((1.0f) - scale)) / (2.0f)), (((float32 (util.SceneWindowHeight())) * ((1.0f) - scale)) / (2.0f)))
                 matrix.translate(float32 (centerX), float32 (centerY))
                 matrix.rotate(float32 (angle))
                 matrix.translate(float32 (-(centerX)), float32 (-(centerY)))
@@ -118,7 +118,7 @@ type GDSwtCameraProjection =
             try
                 let mutable util : GDUtil = GDUtil.getInstance()
                 let mutable scale : float32 = float32 (zoom)
-                matrix.setElements(scale, 0.0f, 0.0f, -(scale), ((float32 (float32 (util.SceneWindowWidth())) * (float32 (1.0f) - scale)) / float32 (2.0f)), (((float32 (float32 (util.SceneWindowHeight())) * (float32 (1.0f) - scale)) / float32 (2.0f)) + (float32 (float32 (((2 * y) + height))) * scale)))
+                matrix.setElements(scale, 0.0f, 0.0f, -(scale), (((float32 (util.SceneWindowWidth())) * ((1.0f) - scale)) / (2.0f)), ((((float32 (util.SceneWindowHeight())) * ((1.0f) - scale)) / (2.0f)) + ((float32 (((2 * y) + height))) * scale)))
                 ((box (graphics) :?> SwtDisplayGraphics)).g.setTransform(matrix)
             finally
                 matrix.dispose()
@@ -132,7 +132,7 @@ type GDSwtCameraProjection =
             try
                 let mutable util : GDUtil = GDUtil.getInstance()
                 let mutable scale : float32 = float32 (zoom)
-                matrix.setElements(scale, 0.0f, 0.0f, scale, ((float32 (float32 (util.SceneWindowWidth())) * (float32 (1.0f) - scale)) / float32 (2.0f)), ((float32 (float32 (util.SceneWindowHeight())) * (float32 (1.0f) - scale)) / float32 (2.0f)))
+                matrix.setElements(scale, 0.0f, 0.0f, scale, (((float32 (util.SceneWindowWidth())) * ((1.0f) - scale)) / (2.0f)), (((float32 (util.SceneWindowHeight())) * ((1.0f) - scale)) / (2.0f)))
                 ((box (graphics) :?> SwtDisplayGraphics)).g.setTransform(matrix)
             finally
                 matrix.dispose()
@@ -165,14 +165,14 @@ type WidthGraphics =
         let mutable jflow = 0
         let mutable sourceWidth : int = image.getWidth()
         let mutable height : int = image.getHeight()
-        let mutable width : int = JMath.round((float32 (float32 (sourceWidth)) * this.scale))
+        let mutable width : int = JMath.round(((float32 (sourceWidth)) * this.scale))
         if width <= 0 then
             jflow <- 1
         if jflow = 0 then
-            let mutable left : int = this.origin + JMath.round((float32 (float32 ((x - this.origin))) * this.scale))
+            let mutable left : int = this.origin + JMath.round(((float32 ((x - this.origin))) * this.scale))
             let mutable dx : int = (if (anchor &&& Graphics.RIGHT) <> 0 then width else (if (anchor &&& Graphics.HCENTER) <> 0 then width / 2 else 0))
             let mutable dy : int = (if (anchor &&& Graphics.BOTTOM) <> 0 then height else (if (anchor &&& Graphics.VCENTER) <> 0 then height / 2 else 0))
-            this.g.drawImage((box (image.getImage()) :?> Image), 0, 0, sourceWidth, height, (left - dx), (y - dy), width, height)
+            this.g.drawImage((box (image.getImage()) :?> SwtImage), 0, 0, sourceWidth, height, (left - dx), (y - dy), width, height)
         ()
 
 

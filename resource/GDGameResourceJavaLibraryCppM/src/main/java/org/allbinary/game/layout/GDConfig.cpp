@@ -83,7 +83,7 @@ GDConfig::GDConfig(JavaBlank javaBlank) {
         }
 
         auto GDConfig::instance_owner() -> JavaVar<GDConfig*>& { static JavaOnce<JavaVar<GDConfig*>> value; return value.get([](JavaVar<GDConfig*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDConfig>().get())); }); }
-/*final*/JavaFin<GDConfig*> GDConfig::instance = std::move(GDConfig::instance_owner());
+/*final*/JavaFin<GDConfig*> GDConfig::instance = nullptr;
 
     auto GDConfig::getInstance() -> GDConfig* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 

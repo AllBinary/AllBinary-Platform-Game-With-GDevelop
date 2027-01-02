@@ -26,21 +26,21 @@ type GDSkeletalSprite =
         {  }
     
     member this.offsetX(width: int) : int =
-        JMath.round((float32 (float32 (width)) * this.horizontalAnchor))
+        JMath.round(((float32 (width)) * this.horizontalAnchor))
     
     member this.offsetY(height: int) : int =
-        JMath.round((float32 (float32 (height)) * this.verticalAnchor))
+        JMath.round(((float32 (height)) * this.verticalAnchor))
     
     member this.scaledMillis(elapsed: int64, speed: float32) : int64 =
         let mutable jflow = 0
         let mutable jret : int64 = Unchecked.defaultof<int64>
-        if (elapsed <= int64 (0L)) || (speed = float32 (0.0f)) then
+        if (elapsed <= (0L)) || (speed = (0.0f)) then
             jret <- 0L
             jflow <- 1
         if jflow = 0 then
-            let mutable scaled : float = this.fractionalMillis + (float (float (elapsed)) * JMath.abs(float (speed)))
+            let mutable scaled : float = this.fractionalMillis + ((float (elapsed)) * JMath.abs(float (speed)))
             let mutable whole : int64 = JR.d2l(float (scaled))
-            this.fractionalMillis <- scaled - float (float (whole))
+            this.fractionalMillis <- scaled - (float (whole))
             jret <- whole
             jflow <- 1
         jret
@@ -57,8 +57,8 @@ type GDSkeletalSprite =
             let mutable factory : Factory = (box (GDSkeletalSprite.FACTORIES.get(key)) :?> Factory)
             if (JR.same(factory, null)) then
                 raise ((new JIllegalStateException((JR.nn("Missing skeletal sprite factory ") + JR.nn(key)))))
-            let mutable width : int = layer.gdObject.width_jfield
-            let mutable height : int = layer.gdObject.height_jfield
+            let mutable width : int = layer.gdObject.width
+            let mutable height : int = layer.gdObject.height
             if (width <= 0) || (height <= 0) then
                 jflow <- 1
             if jflow = 0 then
@@ -66,10 +66,10 @@ type GDSkeletalSprite =
         if jflow = 0 then
             let mutable clip : string = layer.gdObject.getAnimationFromIndex(layer.gdObject.animation)
             layer.skeleton.setMixDuration(layer.gdObject.animationMixingDuration)
-            let mutable pixels : int[] = layer.skeleton.advance(clip, (if layer.animationPaused then 0 else layer.skeleton.scaledMillis(millis, layer.gdObject.timeScale)))
+            let mutable pixels : int[] = layer.skeleton.advance(clip, (if layer.animationPaused then 0L else layer.skeleton.scaledMillis(millis, layer.gdObject.timeScale)))
             if pixels.Length <> 0 then
                 if layer.worldImage.Length = 0 then
-                    let mutable first : Image = Image.createRGBImage(pixels, layer.gdObject.width_jfield, layer.gdObject.height_jfield, true)
+                    let mutable first : Image = Image.createRGBImage(pixels, layer.gdObject.width, layer.gdObject.height, true)
                     layer.worldImage <- ([| (new GDWorldImage(first)) |] : GDWorldImage[])
                 layer.worldImage.[0].setFrame(pixels)
     
@@ -101,8 +101,8 @@ type Factory =
 
 [<AllowNullLiteral>]
 type Texture =
-    [<DefaultValue(false)>] val mutable width_jfield : int
-    [<DefaultValue(false)>] val mutable height_jfield : int
+    [<DefaultValue(false)>] val mutable width : int
+    [<DefaultValue(false)>] val mutable height : int
     [<DefaultValue(false)>] val mutable pixels : int[]
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
@@ -118,10 +118,10 @@ type Texture =
             this.jctor1(asset)
     member this.jctor1(asset: string) : unit =
         let mutable source : Image = GDWorldImage.load(asset)
-        this.width_jfield <- source.getWidth()
-        this.height_jfield <- source.getHeight()
-        this.pixels <- (Array.zeroCreate<int> (this.width_jfield * this.height_jfield))
-        source.getRGB(this.pixels, 0, this.width_jfield, 0, 0, this.width_jfield, this.height_jfield)
+        this.width <- source.getWidth()
+        this.height <- source.getHeight()
+        this.pixels <- (Array.zeroCreate<int> (this.width * this.height))
+        source.getRGB(this.pixels, 0, this.width, 0, 0, this.width, this.height)
         ()
 
 

@@ -33,7 +33,7 @@ import { GDVariableNameUtil } from './GDVariableNameUtil.js';
 import { GDSceneGlobals } from './GDSceneGlobals.js';
 //sameFolderImports - not GWT import - same folder const GDInstructionState
 function jr$class(a) { if (a === null || a === undefined)
-    jr$null(); const kind = (b) => { if (!Array.isArray(b))
+    jr$null(); const kind = (b) => { if (!globalThis.Array.isArray(b))
     return typeof b === 'bigint' ? 'number' : typeof b; const first = b.find((c) => c !== null && c !== undefined); return (first === undefined ? 'object' : kind(first)) + '[]'; }; const b = kind(a); return jr$type(b === 'object' || b === 'function' ? a.constructor : b); }
 function jr$d2i(a) { return a > -2147483649 && a < 2147483648 ? a | 0 : a !== a ? 0 : a > 0 ? 2147483647 : -2147483648; }
 const jr$fround = globalThis.Math.fround;
@@ -138,7 +138,7 @@ export class GDInstructionVariables extends Object {
             return this.get(this.get(owner, path.substring(0, dot)), path.substring((dot + 1 | 0)));
             ;
         }
-        if (Array.isArray(owner) && !(path.length === 0) && /\p{Nd}/u.test(path[0])) {
+        if (globalThis.Array.isArray(owner) && !(path.length === 0) && /\p{Nd}/u.test(path[0])) {
             let index = Integer.parseInt(path);
             ;
             if (index >= 0 && index < Array.getLength(owner)) {
@@ -222,7 +222,7 @@ export class GDInstructionVariables extends Object {
             //if statement needs to be on the same line and ternary does not work the same way.
             return;
         }
-        if (Array.isArray(owner) && /\p{Nd}/u.test(path[0]) && value != this.removed) {
+        if (globalThis.Array.isArray(owner) && /\p{Nd}/u.test(path[0]) && value != this.removed) {
             let index = Integer.parseInt(path);
             ;
             if (index >= 0 && index < Array.getLength(owner)) {
@@ -253,7 +253,7 @@ export class GDInstructionVariables extends Object {
         }
         if (field !=
             null
-            && value != this.removed && !Modifier.isFinal(field.getModifiers()) && (!field.getType().isPrimitive() || !(((value) => typeof value === 'string' || value instanceof String)(value))) && (!Array.isArray(value) || field.getType().isAssignableFrom(jr$class(value)))) {
+            && value != this.removed && !Modifier.isFinal(field.getModifiers()) && (!field.getType().isPrimitive() || !(((value) => typeof value === 'string' || value instanceof String)(value))) && (!globalThis.Array.isArray(value) || field.getType().isAssignableFrom(jr$class(value)))) {
             field.set(owner, GDInstructionVariables.convert(field.getType(), value));
             if (this.dynamic.containsKey(owner)) {
                 this.dynamic.get(owner).remove(path);
@@ -275,12 +275,12 @@ export class GDInstructionVariables extends Object {
         ;
         let target = this.get(owner, name);
         ;
-        if (((value) => Array.isArray(value))(array) && ((value) => Array.isArray(value))(target)) {
+        if (((value) => globalThis.Array.isArray(value))(array) && ((value) => globalThis.Array.isArray(value))(target)) {
             let rows = array;
             ;
             let previous = target;
             ;
-            let joined = new Array((previous.length + rows.length | 0)).fill(null);
+            let joined = new globalThis.Array((previous.length + rows.length | 0)).fill(null);
             ;
             System.arraycopy(previous, 0, joined, 0, previous.length);
             for (let index = 0; index < rows.length; index++) {
@@ -300,7 +300,7 @@ export class GDInstructionVariables extends Object {
         for (let i = 0; i < size; i++) {
             let value = Array.get(array, i);
             ;
-            if (((value) => Array.isArray(value))(value)) {
+            if (((value) => globalThis.Array.isArray(value))(value)) {
                 Array.set(result, (start + i | 0), Arrays.copyOf(value, value.length));
             }
             else {
@@ -343,9 +343,9 @@ export class GDInstructionVariables extends Object {
         ;
         let size = (current !=
             null
-            && Array.isArray(current) ? Array.getLength(current) : 0);
+            && globalThis.Array.isArray(current) ? Array.getLength(current) : 0);
         ;
-        let result = new Array((size + 1 | 0)).fill(null);
+        let result = new globalThis.Array((size + 1 | 0)).fill(null);
         ;
         for (let index = 0; index < size; index++) {
             result[index] = String(Array.get(current, index));
@@ -377,8 +377,8 @@ export class GDInstructionVariables extends Object {
             return names.toArray([]);
             ;
         }
-        if (Array.isArray(value) || value instanceof ArrayList || value instanceof BasicArrayList) {
-            let indices = new Array(this.count(owner, path)).fill(null);
+        if (globalThis.Array.isArray(value) || value instanceof ArrayList || value instanceof BasicArrayList) {
+            let indices = new globalThis.Array(this.count(owner, path)).fill(null);
             ;
             for (let index = 0; index < indices.length; index++) {
                 indices[index] = index.toString();
@@ -429,7 +429,7 @@ export class GDInstructionVariables extends Object {
         }
         let value = this.get(owner, name);
         ;
-        if (Array.isArray(value)) {
+        if (globalThis.Array.isArray(value)) {
             //if statement needs to be on the same line and ternary does not work the same way.
             return Array.getLength(value);
             ;
@@ -471,7 +471,7 @@ export class GDInstructionVariables extends Object {
         }
         let current = this.get(owner, path);
         ;
-        if (!Array.isArray(current) && !(current instanceof BasicArrayList) && !(current instanceof ArrayList)) {
+        if (!globalThis.Array.isArray(current) && !(current instanceof BasicArrayList) && !(current instanceof ArrayList)) {
             //if statement needs to be on the same line and ternary does not work the same way.
             return;
         }

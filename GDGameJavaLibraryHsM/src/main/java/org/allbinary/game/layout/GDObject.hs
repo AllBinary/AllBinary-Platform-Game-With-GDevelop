@@ -41,6 +41,7 @@ import qualified GDTurret -- same package or java.lang
 import qualified OffsetBehavior -- same package or java.lang
 import qualified GDConfig -- same package or java.lang
 import qualified GDObjectStrings -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified Graphics -- javax.microedition.lcdui.Graphics
 import qualified AndroidUtil -- org.allbinary.AndroidUtil
 import qualified Features -- org.allbinary.game.configuration.feature.Features
@@ -435,7 +436,7 @@ initFields_ this = do
     jset this.video (GDVideoTimeline.eMPTY)
     jset this.turrets (GDObject.nO_TURRETS)
     jset this.timeScale (1.0)
-    jset this.opacity (255.0)
+    jset this.opacity ((255 :: Float))
     jset this.basicColor ((jget ((jio (BasicColorFactory.getInstance))).nULL_COLOR))
     jset this.forceAngle (0)
     jset this.centeredParts (GDObject.nO_PARTS)
@@ -455,9 +456,9 @@ configureTurret_impl :: GDObject -> String -> Double -> Double -> Double -> Doub
 configureTurret_impl this !name !minimum !maximum !speedMax !acceleration !deceleration !rotate = do
         configured <- jpure ((jnewArray ((jint ((jlength (jget (this).turrets)) + 1))) javaNull))
         Control.Monad.void (jarraycopy (jget (this).turrets) 0 configured 0 (jlength (jget (this).turrets)))
-        hoisted_N67505 <- jpure ((jlength (jget (this).turrets)))
+        hoisted_N67602 <- jpure ((jlength (jget (this).turrets)))
         assignedValue <- (GDTurret.new_7 name (minimum) (maximum) (speedMax) (acceleration) (deceleration) rotate)
-        jsetIndex configured (hoisted_N67505) (assignedValue)
+        jsetIndex configured (hoisted_N67602) (assignedValue)
         jset (this).turrets (configured)
         pure ()
 
@@ -503,7 +504,7 @@ init_4 this width height name type_ = do
         Control.Monad.void (GDObject.updateSize this width height)
         features <- (Features.getInstance)
         openGLFeatureFactory <- (OpenGLFeatureFactory.getInstance)
-        (Features.isFeature features (jget (openGLFeatureFactory).oPENGL_2D_AND_3D)) >>= \javaGuardValue_ -> if (javaGuardValue_ || (jio (Features.isFeature features (jget (openGLFeatureFactory).oPENGL_3D)))) then do
+        (Features.isFeature features (javaCast (jget (openGLFeatureFactory).oPENGL_2D_AND_3D))) >>= \javaGuardValue_ -> if (javaGuardValue_ || (jio (Features.isFeature features (javaCast (jget (openGLFeatureFactory).oPENGL_3D))))) then do
             assignedValue <- (BaseOffsetBehavior.getInstance)
             jset (this).offsetBehavior (assignedValue)
         else do
@@ -542,8 +543,8 @@ set_overload2_impl :: GDObject -> String -> Int -> Int -> Int -> IO (())
 set_overload2_impl this !unknown !x !y !zOrder = do
         jset (this).xP (x)
         jset (this).yP (y)
-        jset (this).remainderX (0.0)
-        jset (this).remainderY (0.0)
+        jset (this).remainderX ((0 :: Double))
+        jset (this).remainderY ((0 :: Double))
         jset (this).zOrder (zOrder)
         jset (this).placementDepthBase (0)
         pure ()
@@ -559,7 +560,7 @@ updateScale_impl :: GDObject -> Float -> Float -> IO (())
 updateScale_impl this !scaleX !scaleY = do
         jset (this).initScaleX (scaleX)
         jset (this).initScaleY (scaleY)
-        Control.Monad.void (GDObject.updateSize this (jd2i (((Prelude.fromIntegral (jget (this).width)) * scaleX))) (jd2i (((Prelude.fromIntegral (jget (this).height)) * scaleY))))
+        Control.Monad.void (GDObject.updateSize this (jd2i ((((Prelude.fromIntegral (jget (this).width))) * scaleX))) (jd2i ((((Prelude.fromIntegral (jget (this).height))) * scaleY))))
         pure ()
 
 
@@ -631,7 +632,8 @@ directionOrAngle_super object_ = (directionOrAngle_impl (javaCast object_ :: GDO
 directionOrAngle_impl :: GDObject -> IO (Int)
 directionOrAngle_impl this = do
     javaCatchReturn $ do
-        angle <- (fmap (Prelude.fromIntegral :: Integral a_ => a_ -> Int) (GDObject.angle_j0 this))
+        hoisted_N70509 <- (GDObject.angle_j0 this)
+        angle <- jpure ((Prelude.fromIntegral (Prelude.fromIntegral hoisted_N70509 :: Int)))
         (GDObject.usesMultipleDirections this) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
             normalized <- jpure ((jirem ((jint (((jirem angle 360)) + 360))) 360))
             javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral ((jirem ((jidiv ((jint (normalized + 22))) 45)) 8)) :: Int32) :: Int) :: Int)
@@ -668,8 +670,8 @@ setAnimationByIndex_super object_ a1 = (setAnimationByIndex_impl (javaCast objec
 
 setAnimationByIndex_impl :: GDObject -> Int -> IO (Bool)
 setAnimationByIndex_impl this !index = do
-        hoisted_N70417 <- (GDObject.getAnimationFromIndex this index)
-        (GDObject.setAnimation this (hoisted_N70417))
+        hoisted_N70838 <- (GDObject.getAnimationFromIndex this index)
+        (GDObject.setAnimation this (hoisted_N70838))
 
 
 getAnimationFromIndex :: (JavaObjectClass this_) => this_ -> Int -> IO (String)
@@ -680,8 +682,8 @@ getAnimationFromIndex_super object_ a1 = (getAnimationFromIndex_impl (javaCast o
 
 getAnimationFromIndex_impl :: GDObject -> Int -> IO (String)
 getAnimationFromIndex_impl this !index = do
-        hoisted_N70501 <- (StringUtil.getInstance)
-        jpure ((jget (hoisted_N70501).eMPTY_STRING))
+        hoisted_N70930 <- (StringUtil.getInstance)
+        jpure ((jget (hoisted_N70930).eMPTY_STRING))
 
 
 getAnimation :: (JavaObjectClass this_) => this_ -> String -> IO (String)
@@ -737,7 +739,7 @@ addX_super object_ a1 = (addX_impl (javaCast object_ :: GDObject)) a1
 addX_impl :: GDObject -> Double -> IO (())
 addX_impl this !change = do
         jset (this).remainderX (((jget (this).remainderX) + change))
-        delta <- jpure ((Prelude.fromInteger (jnumericInteger (jroundd (jget (this).remainderX)))))
+        delta <- jpure ((jint (Prelude.fromIntegral (jroundd (jget (this).remainderX)))))
         jset (this).remainderX (((jget (this).remainderX) - (Prelude.fromIntegral delta)))
         jset (this).xP ((jint ((jget (this).xP) + delta)))
         pure ()
@@ -759,7 +761,7 @@ setX_overload1_super object_ a1 = (setX_overload1_impl (javaCast object_ :: GDOb
 
 setX_overload1_impl :: GDObject -> Double -> IO (())
 setX_overload1_impl this !x = do
-        Control.Monad.void (GDObject.setX this (jd2i x))
+        Control.Monad.void (GDObject.setX_overload2 this (jd2i x))
         pure ()
 
 
@@ -784,7 +786,7 @@ addY_super object_ a1 = (addY_impl (javaCast object_ :: GDObject)) a1
 addY_impl :: GDObject -> Double -> IO (())
 addY_impl this !change = do
         jset (this).remainderY (((jget (this).remainderY) + change))
-        delta <- jpure ((Prelude.fromInteger (jnumericInteger (jroundd (jget (this).remainderY)))))
+        delta <- jpure ((jint (Prelude.fromIntegral (jroundd (jget (this).remainderY)))))
         jset (this).remainderY (((jget (this).remainderY) - (Prelude.fromIntegral delta)))
         jset (this).yP ((jint ((jget (this).yP) + delta)))
         pure ()
@@ -806,7 +808,7 @@ setY_overload1_super object_ a1 = (setY_overload1_impl (javaCast object_ :: GDOb
 
 setY_overload1_impl :: GDObject -> Double -> IO (())
 setY_overload1_impl this !y = do
-        Control.Monad.void (GDObject.setY this (jd2i y))
+        Control.Monad.void (GDObject.setY_overload2 this (jd2i y))
         pure ()
 
 
@@ -852,9 +854,9 @@ angleToObject_super object_ a1 = (angleToObject_impl (javaCast object_ :: GDObje
 
 angleToObject_impl :: GDObject -> GDObject -> IO (Int)
 angleToObject_impl this other = do
-        hoisted_N71727 <- (GDObject.centerX other)
-        hoisted_N71743 <- (GDObject.centerY other)
-        (GDObject.angleToPosition this (hoisted_N71727) (hoisted_N71743))
+        hoisted_N72250 <- (GDObject.centerX other)
+        hoisted_N72269 <- (GDObject.centerY other)
+        (GDObject.angleToPosition this (hoisted_N72250) (hoisted_N72269))
 
 
 angleToPosition :: (JavaObjectClass this_) => this_ -> Int -> Int -> IO (Int)
@@ -865,9 +867,9 @@ angleToPosition_super object_ a1 a2 = (angleToPosition_impl (javaCast object_ ::
 
 angleToPosition_impl :: GDObject -> Int -> Int -> IO (Int)
 angleToPosition_impl this !x !y = do
-        hoisted_N71884 <- (GDObject.centerY this)
-        hoisted_N71908 <- (GDObject.centerX this)
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((Prelude.fromInteger (jnumericInteger (jroundd ((atan2 ((jint (y - hoisted_N71884))) ((jint (x - hoisted_N71908)))) * 180 / pi))))) :: Int32) :: Int))
+        hoisted_N72421 <- (GDObject.centerY this)
+        hoisted_N72455 <- (GDObject.centerX this)
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (Prelude.fromIntegral (jroundd ((Prelude.atan2 ((Prelude.fromIntegral (jint (y - hoisted_N72421)))) ((Prelude.fromIntegral (jint (x - hoisted_N72455))))) * 180 / pi))))) :: Int32) :: Int))
 
 
 boundingBoxLeft :: (JavaObjectClass this_) => this_ -> IO (Int)
@@ -911,8 +913,8 @@ xFromAngleAndDistance_super object_ a1 a2 = (xFromAngleAndDistance_impl (javaCas
 
 xFromAngleAndDistance_impl :: GDObject -> Double -> Double -> IO (Double)
 xFromAngleAndDistance_impl this !degrees !distance = do
-        hoisted_N72131 <- (GDObject.centerX this)
-        jpure (((Prelude.fromIntegral hoisted_N72131) + (distance * (Prelude.cos (degrees * pi / 180)))))
+        hoisted_N72698 <- (GDObject.centerX this)
+        jpure ((((Prelude.fromIntegral hoisted_N72698)) + (distance * (Prelude.cos (degrees * pi / 180)))))
 
 
 yFromAngleAndDistance :: (JavaObjectClass this_) => this_ -> Double -> Double -> IO (Double)
@@ -923,8 +925,8 @@ yFromAngleAndDistance_super object_ a1 a2 = (yFromAngleAndDistance_impl (javaCas
 
 yFromAngleAndDistance_impl :: GDObject -> Double -> Double -> IO (Double)
 yFromAngleAndDistance_impl this !degrees !distance = do
-        hoisted_N72279 <- (GDObject.centerY this)
-        jpure (((Prelude.fromIntegral hoisted_N72279) + (distance * (Prelude.sin (degrees * pi / 180)))))
+        hoisted_N72862 <- (GDObject.centerY this)
+        jpure ((((Prelude.fromIntegral hoisted_N72862)) + (distance * (Prelude.sin (degrees * pi / 180)))))
 
 
 boundingBoxCenterX :: (JavaObjectClass this_) => this_ -> IO (Int)
@@ -1002,29 +1004,29 @@ intersectsCenteredParts_super object_ a1 = (intersectsCenteredParts_impl (javaCa
 intersectsCenteredParts_impl :: GDObject -> GDObject -> IO (Bool)
 intersectsCenteredParts_impl this box = do
     javaCatchReturn $ do
-        when (((jget (this).scaleX) == 0.0) || ((jget (this).scaleY) == 0.0)) $ do
+        when (((jget (this).scaleX) == ((0 :: Float))) || ((jget (this).scaleY) == ((0 :: Float)))) $ do
             javaReturn (False :: Bool)
-        hoisted_N73194 <- (GDObject.x box)
-        hoisted_N73214 <- jpure ((jget (box).width))
-        hoisted_N73240 <- jpure ((jget (box).boxOriginX))
-        hoisted_N73273 <- jpure ((jget (box).scaleX))
-        hoisted_N73293 <- (GDObject.x this)
-        cx <- jpure (((((((Prelude.fromIntegral hoisted_N73194) + ((Prelude.fromIntegral hoisted_N73214) * 0.5)) - (hoisted_N73240 * (jf2d (Prelude.abs (hoisted_N73273))))) - (Prelude.fromIntegral hoisted_N73293))) / (jf2d (jget (this).scaleX))))
-        hoisted_N73367 <- (GDObject.y box)
-        hoisted_N73387 <- jpure ((jget (box).height))
-        hoisted_N73413 <- jpure ((jget (box).boxOriginY))
-        hoisted_N73446 <- jpure ((jget (box).scaleY))
-        hoisted_N73466 <- (GDObject.y this)
-        cy <- jpure (((((((Prelude.fromIntegral hoisted_N73367) + ((Prelude.fromIntegral hoisted_N73387) * 0.5)) - (hoisted_N73413 * (jf2d (Prelude.abs (hoisted_N73446))))) - (Prelude.fromIntegral hoisted_N73466))) / (jf2d (jget (this).scaleY))))
-        halfWidth <- jpure ((Prelude.abs (((Prelude.fromIntegral (jget (box).width)) * 0.5) / (jf2d (jget (this).scaleX)))))
-        halfHeight <- jpure ((Prelude.abs (((Prelude.fromIntegral (jget (box).height)) * 0.5) / (jf2d (jget (this).scaleY)))))
+        hoisted_N73895 <- (GDObject.x box)
+        hoisted_N73926 <- jpure ((jget (box).width))
+        hoisted_N73961 <- jpure ((jget (box).boxOriginX))
+        hoisted_N74003 <- jpure ((jget (box).scaleX))
+        hoisted_N74034 <- (GDObject.x this)
+        cx <- jpure ((((((((Prelude.fromIntegral hoisted_N73895)) + (((Prelude.fromIntegral hoisted_N73926)) * 0.5)) - (hoisted_N73961 * ((jf2d (Prelude.abs (hoisted_N74003)))))) - ((Prelude.fromIntegral hoisted_N74034)))) / ((jf2d (jget (this).scaleX)))))
+        hoisted_N74134 <- (GDObject.y box)
+        hoisted_N74165 <- jpure ((jget (box).height))
+        hoisted_N74200 <- jpure ((jget (box).boxOriginY))
+        hoisted_N74242 <- jpure ((jget (box).scaleY))
+        hoisted_N74273 <- (GDObject.y this)
+        cy <- jpure ((((((((Prelude.fromIntegral hoisted_N74134)) + (((Prelude.fromIntegral hoisted_N74165)) * 0.5)) - (hoisted_N74200 * ((jf2d (Prelude.abs (hoisted_N74242)))))) - ((Prelude.fromIntegral hoisted_N74273)))) / ((jf2d (jget (this).scaleY)))))
+        halfWidth <- jpure ((Prelude.abs ((((Prelude.fromIntegral (jget (box).width))) * 0.5) / ((jf2d (jget (this).scaleX))))))
+        halfHeight <- jpure ((Prelude.abs ((((Prelude.fromIntegral (jget (box).height))) * 0.5) / ((jf2d (jget (this).scaleY))))))
         (GDObject.collisionParts this) >>= \iterable_ -> jarrayToList iterable_ >>= \elements_ -> forM_ elements_ $ \element_ -> newIORef element_ >>= \vertices -> javaIteration (pure ()) $ do
             separated <- newIORef =<< jpure (False :: Bool)
             Control.Exception.handle (\JavaBreak -> pure ()) $ forM_ [(Prelude.negate 4), (Prelude.negate 4) + (2) .. (jlength (jget vertices)) - 1] $ \edge -> javaIteration (pure ()) $ do
                 next <- jpure ((if ((jint (edge + 2)) == (jlength (jget vertices))) then 0 else (jint (edge + 2))))
                 nx <- jpure ((if (edge < 0) then (Prelude.fromIntegral ((if (edge == (Prelude.negate 4)) then 1 else 0))) else ((jindex ((jget vertices)) ((jint (next + 1)))) - (jindex ((jget vertices)) ((jint (edge + 1)))))))
                 ny <- jpure ((if (edge < 0) then (Prelude.fromIntegral ((if (edge == (Prelude.negate 2)) then 1 else 0))) else ((jindex ((jget vertices)) (edge)) - (jindex ((jget vertices)) (next)))))
-                when ((nx == 0.0) && (ny == 0.0)) $ do
+                when ((nx == ((0 :: Double))) && (ny == ((0 :: Double)))) $ do
                     throwIO JavaContinue
                 radius <- jpure (((halfWidth * (Prelude.abs nx)) + (halfHeight * (Prelude.abs ny))))
                 min <- newIORef =<< jpure ((1 / 0 :: Double) :: Double)
@@ -1050,14 +1052,14 @@ rotateAboutOrigin_super object_ a1 a2 = (rotateAboutOrigin_impl (javaCast object
 rotateAboutOrigin_impl :: GDObject -> Double -> Double -> IO (())
 rotateAboutOrigin_impl this !originX !originY = do
         jset (this).centerAtOrigin (True)
-        hoisted_N75082 <- (GDObject.angle_j0 this)
-        radians <- jpure (((hoisted_N75082) * pi / 180))
+        hoisted_N76138 <- (GDObject.angle_j0 this)
+        radians <- jpure (((Prelude.fromIntegral hoisted_N76138) * pi / 180))
         cosine <- jpure ((Prelude.cos radians))
         sine <- jpure ((Prelude.sin radians))
-        x <- jpure ((((Prelude.fromIntegral (jget (this).width)) * 0.5) - originX))
-        y <- jpure ((((Prelude.fromIntegral (jget (this).height)) * 0.5) - originY))
-        jset (this).boxOriginX ((((Prelude.fromIntegral (jget (this).width)) * 0.5) - (((x * cosine) - (y * sine)))))
-        jset (this).boxOriginY ((((Prelude.fromIntegral (jget (this).height)) * 0.5) - (((x * sine) + (y * cosine)))))
+        x <- jpure (((((Prelude.fromIntegral (jget (this).width))) * 0.5) - originX))
+        y <- jpure (((((Prelude.fromIntegral (jget (this).height))) * 0.5) - originY))
+        jset (this).boxOriginX (((((Prelude.fromIntegral (jget (this).width))) * 0.5) - (((x * cosine) - (y * sine)))))
+        jset (this).boxOriginY (((((Prelude.fromIntegral (jget (this).height))) * 0.5) - (((x * sine) + (y * cosine)))))
         pure ()
 
 
@@ -1069,8 +1071,8 @@ centerX_super object_ = (centerX_impl (javaCast object_ :: GDObject))
 
 centerX_impl :: GDObject -> IO (Int)
 centerX_impl this = do
-        hoisted_N75617 <- jpure ((jget (this).centerAtOrigin))
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((if hoisted_N75617 then (jio (GDObject.x this)) else (jint ((jint ((jio (GDObject.x this)) + (jidiv (jget (this).width) 2))) - (jd2i (((Prelude.fromIntegral (jget (this).width)) * (jget (this).maskAnchorX)))))))) :: Int32) :: Int))
+        hoisted_N76768 <- jpure ((jget (this).centerAtOrigin))
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((if hoisted_N76768 then (jio (GDObject.x this)) else (jint ((jint ((jio (GDObject.x this)) + (jidiv (jget (this).width) 2))) - (jd2i ((((Prelude.fromIntegral (jget (this).width))) * (jget (this).maskAnchorX)))))))) :: Int32) :: Int))
 
 
 centerY :: (JavaObjectClass this_) => this_ -> IO (Int)
@@ -1081,8 +1083,8 @@ centerY_super object_ = (centerY_impl (javaCast object_ :: GDObject))
 
 centerY_impl :: GDObject -> IO (Int)
 centerY_impl this = do
-        hoisted_N75753 <- jpure ((jget (this).centerAtOrigin))
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((if hoisted_N75753 then (jio (GDObject.y this)) else (jint ((jint ((jio (GDObject.y this)) + (jidiv (jget (this).height) 2))) - (jd2i (((Prelude.fromIntegral (jget (this).height)) * (jget (this).maskAnchorY)))))))) :: Int32) :: Int))
+        hoisted_N76941 <- jpure ((jget (this).centerAtOrigin))
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((if hoisted_N76941 then (jio (GDObject.y this)) else (jint ((jint ((jio (GDObject.y this)) + (jidiv (jget (this).height) 2))) - (jd2i ((((Prelude.fromIntegral (jget (this).height))) * (jget (this).maskAnchorY)))))))) :: Int32) :: Int))
 
 
 x2 :: (JavaObjectClass this_) => this_ -> IO (Int)
@@ -1115,18 +1117,18 @@ pointX_super object_ a1 = (pointX_impl (javaCast object_ :: GDObject)) a1
 
 pointX_impl :: GDObject -> GPoint.GPoint -> IO (Int)
 pointX_impl this point = do
-        adjustedAngle <- newIORef =<< jpure ((Prelude.fromIntegral (jget (this).angleP) :: Int) :: Int)
+        adjustedAngle <- newIORef =<< jpure ((Prelude.fromIntegral (Prelude.fromIntegral (jget (this).angleP) :: Int)) :: Int)
         fix $ \loop -> pure () >>= \() -> readIORef adjustedAngle >>= \javaGuardValue_ -> when (javaGuardValue_ > 359) $ javaIteration (loop) $ do
             jset adjustedAngle ((jint ((jget adjustedAngle) - 360)))
         fix $ \loop -> pure () >>= \() -> readIORef adjustedAngle >>= \javaGuardValue_ -> when (javaGuardValue_ < 0) $ javaIteration (loop) $ do
             jset adjustedAngle ((jint ((jget adjustedAngle) + 360)))
-        hoisted_N76249 <- (NoDecimalTrigTable.cos ((jget (this).noDecimalTrigTable)) (jget adjustedAngle))
-        hoisted_N76290 <- (GPoint.getX point)
-        x <- jpure ((jquot ((hoisted_N76249 * ((jint ((hoisted_N76290 - (jget (this).halfWidth)) - ((jidiv (jget (this).halfWidth) 2))))))) (jget ((jget (this).noDecimalTrigTable)).sCALE)))
-        hoisted_N76400 <- jpure ((jget (this).xP))
-        hoisted_N76426 <- jpure ((jget (this).offsetX))
-        hoisted_N76440 <- (BaseOffsetBehavior.pointX ((jget (this).offsetBehavior)) (jget (this).halfWidth))
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jd2i ((((Prelude.fromIntegral hoisted_N76400) + (((Prelude.fromIntegral x) * hoisted_N76426))) + (Prelude.fromIntegral hoisted_N76440))))) :: Int32) :: Int))
+        hoisted_N77522 <- (NoDecimalTrigTable.cos ((jget (this).noDecimalTrigTable)) (jget adjustedAngle))
+        hoisted_N77577 <- (GPoint.getX point)
+        x <- jpure ((jidiv (jint (Prelude.fromIntegral ((hoisted_N77522 * ((Prelude.fromIntegral ((jint ((jint (hoisted_N77577 - (jget (this).halfWidth))) - ((jidiv (jget (this).halfWidth) 2))))))))))) (jget ((jget (this).noDecimalTrigTable)).sCALE)))
+        hoisted_N77719 <- jpure ((jget (this).xP))
+        hoisted_N77762 <- jpure ((jget (this).offsetX))
+        hoisted_N77784 <- (BaseOffsetBehavior.pointX ((jget (this).offsetBehavior)) (jget (this).halfWidth))
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jd2i (((((Prelude.fromIntegral hoisted_N77719)) + ((((Prelude.fromIntegral x)) * hoisted_N77762))) + ((Prelude.fromIntegral hoisted_N77784)))))) :: Int32) :: Int))
 
 
 pointY :: (JavaObjectClass this_) => this_ -> GPoint.GPoint -> IO (Int)
@@ -1138,27 +1140,27 @@ pointY_super object_ a1 = (pointY_impl (javaCast object_ :: GDObject)) a1
 pointY_impl :: GDObject -> GPoint.GPoint -> IO (Int)
 pointY_impl this point = do
     javaCatchReturn $ do
-        adjustedAngle <- newIORef =<< jpure ((Prelude.fromIntegral (jget (this).angleP) :: Int) :: Int)
+        adjustedAngle <- newIORef =<< jpure ((Prelude.fromIntegral (Prelude.fromIntegral (jget (this).angleP) :: Int)) :: Int)
         fix $ \loop -> pure () >>= \() -> readIORef adjustedAngle >>= \javaGuardValue_ -> when (javaGuardValue_ > 359) $ javaIteration (loop) $ do
             jset adjustedAngle ((jint ((jget adjustedAngle) - 360)))
         fix $ \loop -> pure () >>= \() -> readIORef adjustedAngle >>= \javaGuardValue_ -> when (javaGuardValue_ < 0) $ javaIteration (loop) $ do
             jset adjustedAngle ((jint ((jget adjustedAngle) + 360)))
         (GPoint.getX point) >>= \javaGuardValue_ -> if (javaGuardValue_ > (jget (this).halfWidth)) then do
-            hoisted_N77006 <- (NoDecimalTrigTable.sin ((jget (this).noDecimalTrigTable)) (jget adjustedAngle))
-            hoisted_N77043 <- (GPoint.getY point)
-            y <- jpure ((jquot ((hoisted_N77006 * ((hoisted_N77043 - ((jidiv (jget (this).halfHeight) 2)))))) (jget ((jget (this).noDecimalTrigTable)).sCALE)))
-            hoisted_N77141 <- jpure ((jget (this).yP))
-            hoisted_N77167 <- jpure ((jget (this).offsetY))
-            hoisted_N77181 <- (BaseOffsetBehavior.pointY ((jget (this).offsetBehavior)) (jget (this).halfHeight))
-            javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral ((jd2i ((((Prelude.fromIntegral hoisted_N77141) + (((Prelude.fromIntegral y) * hoisted_N77167))) + (Prelude.fromIntegral hoisted_N77181))))) :: Int32) :: Int) :: Int)
+            hoisted_N78480 <- (NoDecimalTrigTable.sin ((jget (this).noDecimalTrigTable)) (jget adjustedAngle))
+            hoisted_N78530 <- (GPoint.getY point)
+            y <- jpure ((jidiv (jint (Prelude.fromIntegral ((hoisted_N78480 * ((Prelude.fromIntegral ((jint (hoisted_N78530 - ((jidiv (jget (this).halfHeight) 2))))))))))) (jget ((jget (this).noDecimalTrigTable)).sCALE)))
+            hoisted_N78656 <- jpure ((jget (this).yP))
+            hoisted_N78699 <- jpure ((jget (this).offsetY))
+            hoisted_N78721 <- (BaseOffsetBehavior.pointY ((jget (this).offsetBehavior)) (jget (this).halfHeight))
+            javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral ((jd2i (((((Prelude.fromIntegral hoisted_N78656)) + ((((Prelude.fromIntegral y)) * hoisted_N78699))) + ((Prelude.fromIntegral hoisted_N78721)))))) :: Int32) :: Int) :: Int)
         else do
-            hoisted_N76746 <- (NoDecimalTrigTable.sin ((jget (this).noDecimalTrigTable)) (jget adjustedAngle))
-            hoisted_N76787 <- (GPoint.getY point)
-            y <- jpure ((jquot ((hoisted_N76746 * (jint (Prelude.negate ((hoisted_N76787 - ((jidiv (jget (this).halfHeight) 2)))))))) (jget ((jget (this).noDecimalTrigTable)).sCALE)))
-            hoisted_N76886 <- jpure ((jget (this).yP))
-            hoisted_N76912 <- jpure ((jget (this).offsetY))
-            hoisted_N76926 <- (BaseOffsetBehavior.pointY ((jget (this).offsetBehavior)) (jget (this).halfHeight))
-            javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral ((jd2i ((((Prelude.fromIntegral hoisted_N76886) + (((Prelude.fromIntegral y) * hoisted_N76912))) + (Prelude.fromIntegral hoisted_N76926))))) :: Int32) :: Int) :: Int)
+            hoisted_N78136 <- (NoDecimalTrigTable.sin ((jget (this).noDecimalTrigTable)) (jget adjustedAngle))
+            hoisted_N78191 <- (GPoint.getY point)
+            y <- jpure ((jidiv (jint (Prelude.fromIntegral ((hoisted_N78136 * ((Prelude.fromIntegral (jint (Prelude.negate ((jint (hoisted_N78191 - ((jidiv (jget (this).halfHeight) 2))))))))))))) (jget ((jget (this).noDecimalTrigTable)).sCALE)))
+            hoisted_N78318 <- jpure ((jget (this).yP))
+            hoisted_N78361 <- jpure ((jget (this).offsetY))
+            hoisted_N78383 <- (BaseOffsetBehavior.pointY ((jget (this).offsetBehavior)) (jget (this).halfHeight))
+            javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral ((jd2i (((((Prelude.fromIntegral hoisted_N78318)) + ((((Prelude.fromIntegral y)) * hoisted_N78361))) + ((Prelude.fromIntegral hoisted_N78383)))))) :: Int32) :: Int) :: Int)
 
 
 setAngle_j1 :: (JavaObjectClass this_) => this_ -> Int16 -> IO (())
@@ -1183,11 +1185,11 @@ setAngle_j2_impl :: GDObject -> Int16 -> GDGameLayer.GDGameLayer -> IO (())
 setAngle_j2_impl this !angle gameLayer = do
         jset (this).updateSinceSetAngle (False)
         adjustedAngle <- newIORef =<< jpure (angle :: Int16)
-        fix $ \loop -> pure () >>= \() -> readIORef adjustedAngle >>= \javaGuardValue_ -> when ((Prelude.fromIntegral javaGuardValue_ :: Int) > 359) $ javaIteration (loop) $ do
+        fix $ \loop -> pure () >>= \() -> when (((Prelude.fromIntegral (Prelude.fromIntegral (jget adjustedAngle) :: Int))) > 359) $ javaIteration (loop) $ do
             jset adjustedAngle ((Prelude.fromIntegral (jint ((Prelude.fromIntegral (jget adjustedAngle) :: Int) - 360))))
-        fix $ \loop -> pure () >>= \() -> readIORef adjustedAngle >>= \javaGuardValue_ -> when ((Prelude.fromIntegral javaGuardValue_ :: Int) < 0) $ javaIteration (loop) $ do
+        fix $ \loop -> pure () >>= \() -> when (((Prelude.fromIntegral (Prelude.fromIntegral (jget adjustedAngle) :: Int))) < 0) $ javaIteration (loop) $ do
             jset adjustedAngle ((Prelude.fromIntegral (jint ((Prelude.fromIntegral (jget adjustedAngle) :: Int) + 360))))
-        change <- jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((((Prelude.fromIntegral (jget adjustedAngle) :: Int) - (Prelude.fromIntegral (jget (this).angleP) :: Int)) :: Int)) :: Int16)))
+        change <- jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (((Prelude.fromIntegral (Prelude.fromIntegral (jget adjustedAngle) :: Int))) - ((Prelude.fromIntegral (Prelude.fromIntegral (jget (this).angleP) :: Int)))))) :: Int16)))
         jset (this).angleP ((jget adjustedAngle))
         Control.Monad.void (GDGameLayer.setRotation gameLayer change)
         pure ()
@@ -1336,9 +1338,9 @@ toShortString_impl this = do
         positionStrings <- (PositionStrings.getInstance)
         commonLabels <- (CommonLabels.getInstance)
         stringBuilder <- (StringMaker.new_)
-        hoisted_N78598 <- (StringMaker.append stringBuilder (jget (gdObjectStrings).gDOBJECT))
-        hoisted_N78642 <- (CommonSeps.getInstance)
-        (StringMaker.toString ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.append hoisted_N78598 (jget (hoisted_N78642).cOLON)))) (jget (this).name)))) (jget (commonSeps).sPACE)))) (jget (positionStrings).x_LABEL)))) (jget (this).xP)))) (jget (positionStrings).y_LABEL)))) (jget (this).yP)))) (jget (commonLabels).wIDTH_LABEL)))) (jget (this).width)))) (jget (commonLabels).hEIGHT_LABEL)))) (jget (this).height)))))
+        hoisted_N80286 <- (StringMaker.append stringBuilder (jget (gdObjectStrings).gDOBJECT))
+        hoisted_N80342 <- (CommonSeps.getInstance)
+        (StringMaker.toString ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.append hoisted_N80286 (jget (hoisted_N80342).cOLON)))) (jget (this).name)))) (jget (commonSeps).sPACE)))) (jget (positionStrings).x_LABEL)))) (jget (this).xP)))) (jget (positionStrings).y_LABEL)))) (jget (this).yP)))) (jget (commonLabels).wIDTH_LABEL)))) (jget (this).width)))) (jget (commonLabels).hEIGHT_LABEL)))) (jget (this).height)))))
 
 
 toString :: (JavaObjectClass this_) => this_ -> IO (String)
@@ -1355,11 +1357,10 @@ toString_impl this = do
         commonLabels <- (CommonLabels.getInstance)
         gdObjectStrings <- (GDObjectStrings.getInstance)
         stringBuilder <- (StringMaker.new_)
-        hoisted_N79473 <- (StringMaker.append stringBuilder (jget (gdObjectStrings).gDOBJECT))
-        hoisted_N79517 <- (CommonSeps.getInstance)
-        hoisted_N79538 <- jpure ((jget (this).name))
-        hoisted_N79459 <- (StringMaker.append ((jio (StringMaker.append hoisted_N79473 (jget (hoisted_N79517).cOLON)))) hoisted_N79538)
-        hoisted_N79553 <- (GDObject.hashCode this)
-        (StringMaker.toString ((jio (StringMaker.appendfloat ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.appendfloat ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.appendint hoisted_N79459 (hoisted_N79553)))) (jget (commonSeps).sPACE)))) (jget (positionStrings).x_LABEL)))) (jget (this).xP)))) (jget (positionStrings).y_LABEL)))) (jget (this).yP)))) (jget (commonSeps).sPACE)))) (jget (positionStrings).z_LABEL)))) (jget (this).zOrder)))) (jget (commonSeps).sPACE)))) (jget (commonLabels).wIDTH_LABEL)))) (jget (this).width)))) (jget (commonSeps).sPACE)))) (jget (commonLabels).hEIGHT_LABEL)))) (jget (this).height)))) (jget (commonSeps).sPACE)))) (jget (commonLabels).wIDTH_LABEL)))) (jget (this).halfWidth)))) (jget (commonSeps).sPACE)))) (jget (commonLabels).hEIGHT_LABEL)))) (jget (this).halfHeight)))) (jget (commonSeps).sPACE)))) (jget (graphicsStrings).aNIMATION)))) (jget (this).animation)))) (jget (commonSeps).sPACE)))) (jget (graphicsStrings).aNGLE)))) (jget (commonSeps).cOLON)))) (Prelude.fromIntegral (jget (this).angleP) :: Int)))) (jget (commonSeps).sPACE)))) (jget (graphicsStrings).mOVEMENT_ANGLE)))) (jget (commonSeps).cOLON)))) (jget (this).movement_angle)))) (jget (commonSeps).sPACE)))) (jget (graphicsStrings).rOTATION)))) (jget (commonSeps).cOLON)))) (jget (this).rotationP)))) (jget (commonSeps).sPACE)))) (jget (graphicsStrings).oPACITY)))) (jget (commonSeps).cOLON)))) (jget (this).opacity)))))
+        hoisted_N81319 <- (StringMaker.append stringBuilder (jget (gdObjectStrings).gDOBJECT))
+        hoisted_N81375 <- (CommonSeps.getInstance)
+        hoisted_N81398 <- jpure ((jget (this).name))
+        hoisted_N81301 <- (StringMaker.append ((jio (StringMaker.append hoisted_N81319 (jget (hoisted_N81375).cOLON)))) hoisted_N81398)
+        (StringMaker.toString ((jio (StringMaker.appendfloat ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.appendfloat ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append ((jio (StringMaker.appendint hoisted_N81301 (javaHashCode this)))) (jget (commonSeps).sPACE)))) (jget (positionStrings).x_LABEL)))) (jget (this).xP)))) (jget (positionStrings).y_LABEL)))) (jget (this).yP)))) (jget (commonSeps).sPACE)))) (jget (positionStrings).z_LABEL)))) (jget (this).zOrder)))) (jget (commonSeps).sPACE)))) (jget (commonLabels).wIDTH_LABEL)))) (jget (this).width)))) (jget (commonSeps).sPACE)))) (jget (commonLabels).hEIGHT_LABEL)))) (jget (this).height)))) (jget (commonSeps).sPACE)))) (jget (commonLabels).wIDTH_LABEL)))) (jget (this).halfWidth)))) (jget (commonSeps).sPACE)))) (jget (commonLabels).hEIGHT_LABEL)))) (jget (this).halfHeight)))) (jget (commonSeps).sPACE)))) (jget (graphicsStrings).aNIMATION)))) (jget (this).animation)))) (jget (commonSeps).sPACE)))) (jget (graphicsStrings).aNGLE)))) (jget (commonSeps).cOLON)))) (Prelude.fromIntegral (Prelude.fromIntegral (jget (this).angleP) :: Int))))) (jget (commonSeps).sPACE)))) (jget (graphicsStrings).mOVEMENT_ANGLE)))) (jget (commonSeps).cOLON)))) (jget (this).movement_angle)))) (jget (commonSeps).sPACE)))) (jget (graphicsStrings).rOTATION)))) (jget (commonSeps).cOLON)))) (jget (this).rotationP)))) (jget (commonSeps).sPACE)))) (jget (graphicsStrings).oPACITY)))) (jget (commonSeps).cOLON)))) (jget (this).opacity)))))
 
 

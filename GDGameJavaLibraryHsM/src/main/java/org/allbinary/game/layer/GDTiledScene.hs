@@ -21,7 +21,7 @@ import Numeric (showHex)
 import System.IO
 import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
-import qualified MapData -- same package or java.lang
+import qualified GDTiledSceneMapData -- same package or java.lang
 import qualified GDWorldImage -- same package or java.lang
 import qualified HashMap -- java.util.HashMap
 import qualified Arrays -- java.util.Arrays
@@ -206,21 +206,21 @@ add_impl this !file !texture !w !h !tileSize !animated layers = do
             source <- (GDWorldImage.load texture)
             assignedValue <- (Image.getWidth source)
             jset (this).stride (assignedValue)
-            hoisted_N67441 <- jpure ((jget (this).stride))
-            hoisted_N67452 <- (Image.getHeight source)
-            jset (this).atlas ((jnewArray ((hoisted_N67441 * hoisted_N67452)) 0 :: JavaArray (Int)))
-            hoisted_N67494 <- jpure ((jget (this).atlas))
-            hoisted_N67509 <- jpure ((jget (this).stride))
-            hoisted_N67528 <- jpure ((jget (this).stride))
-            hoisted_N67539 <- (Image.getHeight source)
-            Control.Monad.void (Image.getRGB source hoisted_N67494 0 hoisted_N67509 0 0 hoisted_N67528 (hoisted_N67539))
+            hoisted_N67626 <- jpure ((jget (this).stride))
+            hoisted_N67641 <- (Image.getHeight source)
+            jset (this).atlas ((jnewArray ((jint (hoisted_N67626 * hoisted_N67641))) 0 :: JavaArray (Int)))
+            hoisted_N67688 <- jpure ((jget (this).atlas))
+            hoisted_N67709 <- jpure ((jget (this).stride))
+            hoisted_N67734 <- jpure ((jget (this).stride))
+            hoisted_N67749 <- (Image.getHeight source)
+            Control.Monad.void (Image.getRGB source hoisted_N67688 0 hoisted_N67709 0 0 hoisted_N67734 (hoisted_N67749))
             jset (this).width (w)
             jset (this).height (h)
             jset (this).frame ((jnewArray ((jint (w * h))) 0 :: JavaArray (Int)))
         when (((jget (this).width) /= w) || ((jget (this).height) /= h)) $ do
             javaThrow ((JavaException "IllegalArgumentException" (jconcatStrings [("Inconsistent map size "), (file)])))
-        hoisted_N67804 <- (MapData.new_3 tileSize animated layers)
-        Control.Monad.void (HashMap.put ((jget (this).maps)) file (hoisted_N67804))
+        hoisted_N68071 <- (GDTiledSceneMapData.new_3 tileSize animated layers)
+        Control.Monad.void (HashMap.put ((jget (this).maps)) file (hoisted_N68071))
         pure ()
 
 
@@ -233,11 +233,12 @@ update_super object_ a1 a2 = (update_impl (javaCast object_ :: GDTiledScene)) a1
 update_impl :: GDTiledScene -> GDWorldImage.GDWorldImage -> Int64 -> IO (())
 update_impl this image !milliseconds = do
     javaCatchReturn $ do
-        map <- (fmap (\value_ -> javaCast value_ :: MapData.MapData) (HashMap.get ((jget (this).maps)) (jget (this).file)))
+        hoisted_N68334 <- (HashMap.get ((jget (this).maps)) (jget (this).file))
+        map <- jpure ((javaCast hoisted_N68334 :: GDTiledSceneMapData.GDTiledSceneMapData))
         when (map == javaNull) $ do
             javaThrow ((JavaException "IllegalArgumentException" (jconcatStrings [("Unknown Tiled map "), ((jget (this).file))])))
-        when (((jget (map).animated) && ((jget (this).speed) > 0.0)) && ((jget (this).fps) > 0.0)) $ do
-            jset (this).elapsed (((jget (this).elapsed) + ((((Prelude.fromIntegral milliseconds) * 0.001) * (jget (this).fps)) * (jget (this).speed))))
+        when (((jget (map).animated) && ((jget (this).speed) > ((0 :: Double)))) && ((jget (this).fps) > ((0 :: Double)))) $ do
+            jset (this).elapsed (((jget (this).elapsed) + (((((Prelude.fromIntegral milliseconds)) * 0.001) * (jget (this).fps)) * (jget (this).speed))))
             frames <- jpure ((jd2i (jget (this).elapsed)))
             jset (this).tick ((jint ((jget (this).tick) + frames)))
             jset (this).elapsed (((jget (this).elapsed) - (Prelude.fromIntegral frames)))
@@ -251,20 +252,19 @@ update_impl this image !milliseconds = do
             size <- jpure ((jget (map).tileSize))
             offset <- newIORef =<< jpure (1 :: Int)
             fix $ \loop -> pure () >>= \() -> readIORef offset >>= \javaGuardValue_ -> when (javaGuardValue_ < (jlength layer)) $ javaIteration (loop) $ do
-                hoisted_N68923 <- jpure (layer)
-                hoisted_N68910 <- jpure ((jpostIncrement offset (jint . (+ 1))))
-                x <- jpure ((jindex hoisted_N68923 (hoisted_N68910)))
-                hoisted_N68978 <- jpure (layer)
-                hoisted_N68965 <- jpure ((jpostIncrement offset (jint . (+ 1))))
-                y <- jpure ((jindex hoisted_N68978 (hoisted_N68965)))
-                hoisted_N69033 <- jpure (layer)
-                hoisted_N69020 <- jpure ((jpostIncrement offset (jint . (+ 1))))
-                flags <- jpure ((jindex hoisted_N69033 (hoisted_N69020)))
-                hoisted_N69088 <- jpure (layer)
-                hoisted_N69075 <- jpure ((jpostIncrement offset (jint . (+ 1))))
-                count <- jpure ((jindex hoisted_N69088 (hoisted_N69075)))
-                hoisted_N69143 <- (Math.floorMod (jget (this).tick) count)
-                sample <- jpure (((jget offset) + (hoisted_N69143 * 2)))
+                hoisted_N69397 <- jpure (layer)
+                hoisted_N69382 <- jpure ((jpostIncrement offset (jint . (+ 1))))
+                x <- jpure ((jindex hoisted_N69397 (hoisted_N69382)))
+                hoisted_N69457 <- jpure (layer)
+                hoisted_N69442 <- jpure ((jpostIncrement offset (jint . (+ 1))))
+                y <- jpure ((jindex hoisted_N69457 (hoisted_N69442)))
+                hoisted_N69517 <- jpure (layer)
+                hoisted_N69502 <- jpure ((jpostIncrement offset (jint . (+ 1))))
+                flags <- jpure ((jindex hoisted_N69517 (hoisted_N69502)))
+                hoisted_N69577 <- jpure (layer)
+                hoisted_N69562 <- jpure ((jpostIncrement offset (jint . (+ 1))))
+                count <- jpure ((jindex hoisted_N69577 (hoisted_N69562)))
+                sample <- jpure ((jint ((jget offset) + (jint ((jfloorMod (jget (this).tick) count) * 2)))))
                 u <- jpure ((jindex layer (sample)))
                 v <- jpure ((jindex layer ((jint (sample + 1)))))
                 jset offset ((jint ((jget offset) + (jint (count * 2)))))
@@ -286,5 +286,5 @@ update_impl this image !milliseconds = do
         Control.Monad.void (GDWorldImage.setFrame image (jget (this).frame))
     pure ()
 
--- Java nested class MapData: move it to its own module MapData
+-- Java nested class GDTiledSceneMapData: move it to its own module GDTiledSceneMapData
 

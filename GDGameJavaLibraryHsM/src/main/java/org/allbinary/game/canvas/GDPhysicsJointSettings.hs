@@ -87,15 +87,15 @@ init_ this = do
 
 axisAngle :: Vec2.Vec2 -> IO (Double)
 axisAngle axis = do
-        jpure (((atan2 ((jget (axis).y)) ((jget (axis).x))) * 180 / pi))
+        jpure (((Prelude.atan2 ((jf2d (jget (axis).y))) ((jf2d (jget (axis).x)))) * 180 / pi))
 
 
 id :: HashMap.HashMap -> Joint.Joint -> IO (Int)
 id joints joint = do
     javaCatchReturn $ do
         (HashMap.keySet joints) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: Int) >>= \key -> javaIteration (pure ()) $ do
-            when ((jtoObject joint) == (jtoObject (jio (HashMap.get joints (jget key))))) $ do
-                javaReturn ((jget key) :: Int)
+            when (joint == ((javaCast (jio (HashMap.get joints (jget key))) :: Joint.Joint))) $ do
+                javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral (((jget key))) :: Int32) :: Int) :: Int)
         jpure ((Prelude.fromIntegral (Prelude.fromIntegral (0) :: Int32) :: Int))
 
 
@@ -105,177 +105,198 @@ read joints joint !property !scale !inverseDt = do
         when (javaInstanceOf joint "DistanceJoint") $ do
             current <- jpure ((javaCast joint :: DistanceJoint.DistanceJoint))
             when ("DistanceJointDampingRatio" == property) $ do
-                javaReturn =<< (DistanceJoint.getDampingRatio current)
+                hoisted_N66508 <- (DistanceJoint.getDampingRatio current)
+                javaReturn ((jf2d hoisted_N66508) :: Double)
             when ("DistanceJointFrequency" == property) $ do
-                javaReturn =<< (DistanceJoint.getFrequency current)
+                hoisted_N66575 <- (DistanceJoint.getFrequency current)
+                javaReturn ((jf2d hoisted_N66575) :: Double)
             when ("DistanceJointLength" == property) $ do
-                hoisted_N66553 <- (DistanceJoint.getLength current)
-                javaReturn ((hoisted_N66553 * scale) :: Double)
-            javaReturn (0.0 :: Double)
+                hoisted_N66647 <- (DistanceJoint.getLength current)
+                javaReturn ((jf2d (hoisted_N66647 * scale)) :: Double)
+            javaReturn ((0 :: Double) :: Double)
         when (javaInstanceOf joint "RevoluteJoint") $ do
             current <- jpure ((javaCast joint :: RevoluteJoint.RevoluteJoint))
             when ("RevoluteJointReferenceAngle" == property) $ do
-                hoisted_N66726 <- (RevoluteJoint.getReferenceAngle current)
-                javaReturn (((hoisted_N66726) * 180 / pi) :: Double)
+                hoisted_N66848 <- (RevoluteJoint.getReferenceAngle current)
+                javaReturn (((jf2d hoisted_N66848) * 180 / pi) :: Double)
             when ("RevoluteJointAngle" == property) $ do
-                hoisted_N66799 <- (RevoluteJoint.getJointAngle current)
-                javaReturn (((hoisted_N66799) * 180 / pi) :: Double)
+                hoisted_N66935 <- (RevoluteJoint.getJointAngle current)
+                javaReturn (((jf2d hoisted_N66935) * 180 / pi) :: Double)
             when ("RevoluteJointSpeed" == property) $ do
-                hoisted_N66872 <- (RevoluteJoint.getJointSpeed current)
-                javaReturn (((hoisted_N66872) * 180 / pi) :: Double)
+                hoisted_N67022 <- (RevoluteJoint.getJointSpeed current)
+                javaReturn (((jf2d hoisted_N67022) * 180 / pi) :: Double)
             when ("RevoluteJointMinAngle" == property) $ do
-                hoisted_N66945 <- (RevoluteJoint.getLowerLimit current)
-                javaReturn (((hoisted_N66945) * 180 / pi) :: Double)
+                hoisted_N67109 <- (RevoluteJoint.getLowerLimit current)
+                javaReturn (((jf2d hoisted_N67109) * 180 / pi) :: Double)
             when ("RevoluteJointMaxAngle" == property) $ do
-                hoisted_N67018 <- (RevoluteJoint.getUpperLimit current)
-                javaReturn (((hoisted_N67018) * 180 / pi) :: Double)
+                hoisted_N67196 <- (RevoluteJoint.getUpperLimit current)
+                javaReturn (((jf2d hoisted_N67196) * 180 / pi) :: Double)
             when ("RevoluteJointMaxMotorTorque" == property) $ do
-                javaReturn =<< (RevoluteJoint.getMaxMotorTorque current)
+                hoisted_N67265 <- (RevoluteJoint.getMaxMotorTorque current)
+                javaReturn ((jf2d hoisted_N67265) :: Double)
             when ("RevoluteJointMotorTorque" == property) $ do
-                javaReturn =<< (RevoluteJoint.getMotorTorque current inverseDt)
+                hoisted_N67332 <- (RevoluteJoint.getMotorTorque current inverseDt)
+                javaReturn ((jf2d hoisted_N67332) :: Double)
             when ("RevoluteJointMotorSpeed" == property) $ do
-                hoisted_N67210 <- (RevoluteJoint.getMotorSpeed current)
-                javaReturn (((hoisted_N67210) * 180 / pi) :: Double)
+                hoisted_N67429 <- (RevoluteJoint.getMotorSpeed current)
+                javaReturn (((jf2d hoisted_N67429) * 180 / pi) :: Double)
             when ("RevoluteJointMotorEnabled" == property) $ do
-                hoisted_N67269 <- (RevoluteJoint.isMotorEnabled current)
-                javaReturn ((Prelude.fromIntegral (if hoisted_N67269 then 1 else 0)) :: Double)
+                hoisted_N67502 <- (RevoluteJoint.isMotorEnabled current)
+                javaReturn ((Prelude.fromIntegral (if hoisted_N67502 then 1 else 0)) :: Double)
             when ("RevoluteJointLimitsEnabled" == property) $ do
-                hoisted_N67335 <- (RevoluteJoint.isLimitEnabled current)
-                javaReturn ((Prelude.fromIntegral (if hoisted_N67335 then 1 else 0)) :: Double)
-            javaReturn (0.0 :: Double)
+                hoisted_N67584 <- (RevoluteJoint.isLimitEnabled current)
+                javaReturn ((Prelude.fromIntegral (if hoisted_N67584 then 1 else 0)) :: Double)
+            javaReturn ((0 :: Double) :: Double)
         when (javaInstanceOf joint "PrismaticJoint") $ do
             current <- jpure ((javaCast joint :: PrismaticJoint.PrismaticJoint))
             when ("PrismaticJointAxisAngle" == property) $ do
-                hoisted_N67508 <- (PrismaticJoint.getLocalAxisA current)
-                javaReturn =<< (GDPhysicsJointSettings.axisAngle (hoisted_N67508))
+                hoisted_N67784 <- (PrismaticJoint.getLocalAxisA current)
+                javaReturn =<< (GDPhysicsJointSettings.axisAngle (hoisted_N67784))
             when ("PrismaticJointSpeed" == property) $ do
-                hoisted_N67568 <- (PrismaticJoint.getJointSpeed current)
-                javaReturn ((hoisted_N67568 * scale) :: Double)
+                hoisted_N67856 <- (PrismaticJoint.getJointSpeed current)
+                javaReturn ((jf2d (hoisted_N67856 * scale)) :: Double)
             when ("PrismaticJointTranslation" == property) $ do
-                hoisted_N67635 <- (PrismaticJoint.getJointTranslation current)
-                javaReturn ((hoisted_N67635 * scale) :: Double)
+                hoisted_N67938 <- (PrismaticJoint.getJointTranslation current)
+                javaReturn ((jf2d (hoisted_N67938 * scale)) :: Double)
             when ("PrismaticJointReferenceAngle" == property) $ do
-                hoisted_N67715 <- (PrismaticJoint.getReferenceAngle current)
-                javaReturn (((hoisted_N67715) * 180 / pi) :: Double)
+                hoisted_N68033 <- (PrismaticJoint.getReferenceAngle current)
+                javaReturn (((jf2d hoisted_N68033) * 180 / pi) :: Double)
             when ("PrismaticJointMinTranslation" == property) $ do
-                hoisted_N67775 <- (PrismaticJoint.getLowerLimit current)
-                javaReturn ((hoisted_N67775 * scale) :: Double)
+                hoisted_N68107 <- (PrismaticJoint.getLowerLimit current)
+                javaReturn ((jf2d (hoisted_N68107 * scale)) :: Double)
             when ("PrismaticJointMaxTranslation" == property) $ do
-                hoisted_N67842 <- (PrismaticJoint.getUpperLimit current)
-                javaReturn ((hoisted_N67842 * scale) :: Double)
+                hoisted_N68189 <- (PrismaticJoint.getUpperLimit current)
+                javaReturn ((jf2d (hoisted_N68189 * scale)) :: Double)
             when ("PrismaticJointMotorForce" == property) $ do
-                javaReturn =<< (PrismaticJoint.getMotorForce current inverseDt)
+                hoisted_N68266 <- (PrismaticJoint.getMotorForce current inverseDt)
+                javaReturn ((jf2d hoisted_N68266) :: Double)
             when ("PrismaticJointMotorSpeed" == property) $ do
-                hoisted_N67974 <- (PrismaticJoint.getMotorSpeed current)
-                javaReturn ((hoisted_N67974 * scale) :: Double)
+                hoisted_N68350 <- (PrismaticJoint.getMotorSpeed current)
+                javaReturn ((jf2d (hoisted_N68350 * scale)) :: Double)
             when ("PrismaticJointMaxMotorForce" == property) $ do
-                javaReturn =<< (PrismaticJoint.getMaxMotorForce current)
+                hoisted_N68427 <- (PrismaticJoint.getMaxMotorForce current)
+                javaReturn ((jf2d hoisted_N68427) :: Double)
             when ("PrismaticJointMotorEnabled" == property) $ do
-                hoisted_N68094 <- (PrismaticJoint.isMotorEnabled current)
-                javaReturn ((Prelude.fromIntegral (if hoisted_N68094 then 1 else 0)) :: Double)
+                hoisted_N68498 <- (PrismaticJoint.isMotorEnabled current)
+                javaReturn ((Prelude.fromIntegral (if hoisted_N68498 then 1 else 0)) :: Double)
             when ("PrismaticJointLimitsEnabled" == property) $ do
-                hoisted_N68160 <- (PrismaticJoint.isLimitEnabled current)
-                javaReturn ((Prelude.fromIntegral (if hoisted_N68160 then 1 else 0)) :: Double)
-            javaReturn (0.0 :: Double)
+                hoisted_N68580 <- (PrismaticJoint.isLimitEnabled current)
+                javaReturn ((Prelude.fromIntegral (if hoisted_N68580 then 1 else 0)) :: Double)
+            javaReturn ((0 :: Double) :: Double)
         when (javaInstanceOf joint "PulleyJoint") $ do
             current <- jpure ((javaCast joint :: PulleyJoint.PulleyJoint))
             when ("PulleyJointFirstLength" == property) $ do
-                hoisted_N68320 <- (PulleyJoint.getLengthA current)
-                javaReturn ((hoisted_N68320 * scale) :: Double)
+                hoisted_N68769 <- (PulleyJoint.getLengthA current)
+                javaReturn ((jf2d (hoisted_N68769 * scale)) :: Double)
             when ("PulleyJointSecondLength" == property) $ do
-                hoisted_N68387 <- (PulleyJoint.getLengthB current)
-                javaReturn ((hoisted_N68387 * scale) :: Double)
+                hoisted_N68851 <- (PulleyJoint.getLengthB current)
+                javaReturn ((jf2d (hoisted_N68851 * scale)) :: Double)
             when ("PulleyJointFirstGroundAnchorX" == property) $ do
-                hoisted_N68461 <- (PulleyJoint.getGroundAnchorA current)
-                javaReturn (((jget (hoisted_N68461).x) * scale) :: Double)
+                hoisted_N68942 <- (PulleyJoint.getGroundAnchorA current)
+                javaReturn ((jf2d ((jget (hoisted_N68942).x) * scale)) :: Double)
             when ("PulleyJointFirstGroundAnchorY" == property) $ do
-                hoisted_N68536 <- (PulleyJoint.getGroundAnchorA current)
-                javaReturn (((jget (hoisted_N68536).y) * scale) :: Double)
+                hoisted_N69035 <- (PulleyJoint.getGroundAnchorA current)
+                javaReturn ((jf2d ((jget (hoisted_N69035).y) * scale)) :: Double)
             when ("PulleyJointSecondGroundAnchorX" == property) $ do
-                hoisted_N68611 <- (PulleyJoint.getGroundAnchorB current)
-                javaReturn (((jget (hoisted_N68611).x) * scale) :: Double)
+                hoisted_N69128 <- (PulleyJoint.getGroundAnchorB current)
+                javaReturn ((jf2d ((jget (hoisted_N69128).x) * scale)) :: Double)
             when ("PulleyJointSecondGroundAnchorY" == property) $ do
-                hoisted_N68686 <- (PulleyJoint.getGroundAnchorB current)
-                javaReturn (((jget (hoisted_N68686).y) * scale) :: Double)
+                hoisted_N69221 <- (PulleyJoint.getGroundAnchorB current)
+                javaReturn ((jf2d ((jget (hoisted_N69221).y) * scale)) :: Double)
             when ("PulleyJointRatio" == property) $ do
-                javaReturn =<< (PulleyJoint.getRatio current)
-            javaReturn (0.0 :: Double)
+                hoisted_N69300 <- (PulleyJoint.getRatio current)
+                javaReturn ((jf2d hoisted_N69300) :: Double)
+            javaReturn ((0 :: Double) :: Double)
         when (javaInstanceOf joint "GearJoint") $ do
             current <- jpure ((javaCast joint :: GearJoint.GearJoint))
             when ("GearJointRatio" == property) $ do
-                javaReturn =<< (GearJoint.getRatio current)
+                hoisted_N69473 <- (GearJoint.getRatio current)
+                javaReturn ((jf2d hoisted_N69473) :: Double)
             when ("GearJointFirstJoint" == property) $ do
-                hoisted_N68976 <- (GearJoint.getJoint1 current)
-                javaReturn =<< (fmap Prelude.fromIntegral (GDPhysicsJointSettings.id joints (hoisted_N68976)))
+                hoisted_N69568 <- (GearJoint.getJoint1 current)
+                hoisted_N69540 <- (GDPhysicsJointSettings.id joints (hoisted_N69568))
+                javaReturn ((Prelude.fromIntegral hoisted_N69540) :: Double)
             when ("GearJointSecondJoint" == property) $ do
-                hoisted_N69057 <- (GearJoint.getJoint2 current)
-                javaReturn =<< (fmap Prelude.fromIntegral (GDPhysicsJointSettings.id joints (hoisted_N69057)))
-            javaReturn (0.0 :: Double)
+                hoisted_N69666 <- (GearJoint.getJoint2 current)
+                hoisted_N69638 <- (GDPhysicsJointSettings.id joints (hoisted_N69666))
+                javaReturn ((Prelude.fromIntegral hoisted_N69638) :: Double)
+            javaReturn ((0 :: Double) :: Double)
         when (javaInstanceOf joint "MouseJoint") $ do
             current <- jpure ((javaCast joint :: MouseJoint.MouseJoint))
             when ("MouseJointTargetX" == property) $ do
-                hoisted_N69217 <- (MouseJoint.getTarget current)
-                javaReturn (((jget (hoisted_N69217).x) * scale) :: Double)
+                hoisted_N69856 <- (MouseJoint.getTarget current)
+                javaReturn ((jf2d ((jget (hoisted_N69856).x) * scale)) :: Double)
             when ("MouseJointTargetY" == property) $ do
-                hoisted_N69292 <- (MouseJoint.getTarget current)
-                javaReturn (((jget (hoisted_N69292).y) * scale) :: Double)
+                hoisted_N69949 <- (MouseJoint.getTarget current)
+                javaReturn ((jf2d ((jget (hoisted_N69949).y) * scale)) :: Double)
             when ("MouseJointMaxForce" == property) $ do
-                javaReturn =<< (MouseJoint.getMaxForce current)
+                hoisted_N70028 <- (MouseJoint.getMaxForce current)
+                javaReturn ((jf2d hoisted_N70028) :: Double)
             when ("MouseJointFrequency" == property) $ do
-                javaReturn =<< (MouseJoint.getFrequency current)
+                hoisted_N70095 <- (MouseJoint.getFrequency current)
+                javaReturn ((jf2d hoisted_N70095) :: Double)
             when ("MouseJointDampingRatio" == property) $ do
-                javaReturn =<< (MouseJoint.getDampingRatio current)
-            javaReturn (0.0 :: Double)
+                hoisted_N70162 <- (MouseJoint.getDampingRatio current)
+                javaReturn ((jf2d hoisted_N70162) :: Double)
+            javaReturn ((0 :: Double) :: Double)
         when (javaInstanceOf joint "WheelJoint") $ do
             current <- jpure ((javaCast joint :: WheelJoint.WheelJoint))
             when ("WheelJointAxisAngle" == property) $ do
-                hoisted_N69628 <- (WheelJoint.getLocalAxisA current)
-                javaReturn =<< (GDPhysicsJointSettings.axisAngle (hoisted_N69628))
+                hoisted_N70351 <- (WheelJoint.getLocalAxisA current)
+                javaReturn =<< (GDPhysicsJointSettings.axisAngle (hoisted_N70351))
             when ("WheelJointTranslation" == property) $ do
-                hoisted_N69688 <- (WheelJoint.getJointTranslation current)
-                javaReturn ((hoisted_N69688 * scale) :: Double)
+                hoisted_N70423 <- (WheelJoint.getJointTranslation current)
+                javaReturn ((jf2d (hoisted_N70423 * scale)) :: Double)
             when ("WheelJointSpeed" == property) $ do
-                hoisted_N69768 <- (WheelJoint.getJointSpeed current)
-                javaReturn (((hoisted_N69768) * 180 / pi) :: Double)
+                hoisted_N70518 <- (WheelJoint.getJointSpeed current)
+                javaReturn (((jf2d hoisted_N70518) * 180 / pi) :: Double)
             when ("WheelJointMaxMotorTorque" == property) $ do
-                javaReturn =<< (WheelJoint.getMaxMotorTorque current)
+                hoisted_N70587 <- (WheelJoint.getMaxMotorTorque current)
+                javaReturn ((jf2d hoisted_N70587) :: Double)
             when ("WheelJointMotorTorque" == property) $ do
-                javaReturn =<< (WheelJoint.getMotorTorque current inverseDt)
+                hoisted_N70654 <- (WheelJoint.getMotorTorque current inverseDt)
+                javaReturn ((jf2d hoisted_N70654) :: Double)
             when ("WheelJointMotorSpeed" == property) $ do
-                hoisted_N69960 <- (WheelJoint.getMotorSpeed current)
-                javaReturn (((hoisted_N69960) * 180 / pi) :: Double)
+                hoisted_N70751 <- (WheelJoint.getMotorSpeed current)
+                javaReturn (((jf2d hoisted_N70751) * 180 / pi) :: Double)
             when ("WheelJointFrequency" == property) $ do
-                javaReturn =<< (WheelJoint.getSpringFrequencyHz current)
+                hoisted_N70820 <- (WheelJoint.getSpringFrequencyHz current)
+                javaReturn ((jf2d hoisted_N70820) :: Double)
             when ("WheelJointDampingRatio" == property) $ do
-                javaReturn =<< (WheelJoint.getSpringDampingRatio current)
+                hoisted_N70887 <- (WheelJoint.getSpringDampingRatio current)
+                javaReturn ((jf2d hoisted_N70887) :: Double)
             when ("WheelJointMotorEnabled" == property) $ do
-                hoisted_N70127 <- (WheelJoint.isMotorEnabled current)
-                javaReturn ((Prelude.fromIntegral (if hoisted_N70127 then 1 else 0)) :: Double)
-            javaReturn (0.0 :: Double)
+                hoisted_N70958 <- (WheelJoint.isMotorEnabled current)
+                javaReturn ((Prelude.fromIntegral (if hoisted_N70958 then 1 else 0)) :: Double)
+            javaReturn ((0 :: Double) :: Double)
         when (javaInstanceOf joint "FrictionJoint") $ do
             current <- jpure ((javaCast joint :: FrictionJoint.FrictionJoint))
             when ("FrictionJointMaxForce" == property) $ do
-                javaReturn =<< (FrictionJoint.getMaxForce current)
+                hoisted_N71142 <- (FrictionJoint.getMaxForce current)
+                javaReturn ((jf2d hoisted_N71142) :: Double)
             when ("FrictionJointMaxTorque" == property) $ do
-                javaReturn =<< (FrictionJoint.getMaxTorque current)
-            javaReturn (0.0 :: Double)
+                hoisted_N71209 <- (FrictionJoint.getMaxTorque current)
+                javaReturn ((jf2d hoisted_N71209) :: Double)
+            javaReturn ((0 :: Double) :: Double)
         when (javaInstanceOf joint "RopeJoint") $ do
             current <- jpure ((javaCast joint :: RopeJoint.RopeJoint))
             when ("RopeJointMaxLength" == property) $ do
-                hoisted_N70488 <- (RopeJoint.getMaxLength current)
-                javaReturn ((hoisted_N70488 * scale) :: Double)
-            javaReturn (0.0 :: Double)
+                hoisted_N71387 <- (RopeJoint.getMaxLength current)
+                javaReturn ((jf2d (hoisted_N71387 * scale)) :: Double)
+            javaReturn ((0 :: Double) :: Double)
         when (javaInstanceOf joint "WeldJoint") $ do
             current <- jpure ((javaCast joint :: WeldJoint.WeldJoint))
             when ("WeldJointReferenceAngle" == property) $ do
-                hoisted_N70661 <- (WeldJoint.getReferenceAngle current)
-                javaReturn (((hoisted_N70661) * 180 / pi) :: Double)
+                hoisted_N71588 <- (WeldJoint.getReferenceAngle current)
+                javaReturn (((jf2d hoisted_N71588) * 180 / pi) :: Double)
             when ("WeldJointFrequency" == property) $ do
-                javaReturn =<< (WeldJoint.getFrequency current)
+                hoisted_N71657 <- (WeldJoint.getFrequency current)
+                javaReturn ((jf2d hoisted_N71657) :: Double)
             when ("WeldJointDampingRatio" == property) $ do
-                javaReturn =<< (WeldJoint.getDampingRatio current)
-            javaReturn (0.0 :: Double)
-        jpure (0.0)
+                hoisted_N71724 <- (WeldJoint.getDampingRatio current)
+                javaReturn ((jf2d hoisted_N71724) :: Double)
+            javaReturn ((0 :: Double) :: Double)
+        jpure ((0 :: Double))
 
 
 update :: Joint.Joint -> String -> Double -> Float -> IO (())
@@ -286,57 +307,57 @@ update joint !property !value !scale = do
         v <- jpure ((jd2f value))
         if (javaInstanceOf joint "DistanceJoint") then do
             target <- jpure ((javaCast joint :: DistanceJoint.DistanceJoint))
-            if ((property == "DistanceJointLength") && (v > 0.0)) then do
+            if ((property == "DistanceJointLength") && (v > ((0 :: Float)))) then do
                 Control.Monad.void (DistanceJoint.setLength target (v / scale))
-            else if ((property == "DistanceJointFrequency") && (v >= 0.0)) then do
+            else if ((property == "DistanceJointFrequency") && (v >= ((0 :: Float)))) then do
                 Control.Monad.void (DistanceJoint.setFrequency target v)
-            else when ((property == "DistanceJointDampingRatio") && (v >= 0.0)) $ do
+            else when ((property == "DistanceJointDampingRatio") && (v >= ((0 :: Float)))) $ do
                 Control.Monad.void (DistanceJoint.setDampingRatio target v)
         else if (javaInstanceOf joint "RevoluteJoint") then do
             target <- jpure ((javaCast joint :: RevoluteJoint.RevoluteJoint))
-            if ((property == "RevoluteJointMaxMotorTorque") && (v >= 0.0)) then do
+            if ((property == "RevoluteJointMaxMotorTorque") && (v >= ((0 :: Float)))) then do
                 Control.Monad.void (RevoluteJoint.setMaxMotorTorque target v)
             else when (property == "RevoluteJointMotorSpeed") $ do
                 Control.Monad.void (RevoluteJoint.setMotorSpeed target (jd2f (value * pi / 180)))
         else if (javaInstanceOf joint "PrismaticJoint") then do
             target <- jpure ((javaCast joint :: PrismaticJoint.PrismaticJoint))
-            if ((property == "PrismaticJointMaxMotorForce") && (v >= 0.0)) then do
+            if ((property == "PrismaticJointMaxMotorForce") && (v >= ((0 :: Float)))) then do
                 Control.Monad.void (PrismaticJoint.setMaxMotorForce target v)
             else when (property == "PrismaticJointMotorSpeed") $ do
                 Control.Monad.void (PrismaticJoint.setMotorSpeed target (v / scale))
         else if (javaInstanceOf joint "MouseJoint") then do
             target <- jpure ((javaCast joint :: MouseJoint.MouseJoint))
-            if ((property == "MouseJointFrequency") && (v >= 0.0)) then do
+            if ((property == "MouseJointFrequency") && (v >= ((0 :: Float)))) then do
                 Control.Monad.void (MouseJoint.setFrequency target v)
-            else if ((property == "MouseJointDampingRatio") && (v >= 0.0)) then do
+            else if ((property == "MouseJointDampingRatio") && (v >= ((0 :: Float)))) then do
                 Control.Monad.void (MouseJoint.setDampingRatio target v)
-            else when ((property == "MouseJointMaxForce") && (v >= 0.0)) $ do
+            else when ((property == "MouseJointMaxForce") && (v >= ((0 :: Float)))) $ do
                 Control.Monad.void (MouseJoint.setMaxForce target v)
         else if (javaInstanceOf joint "WheelJoint") then do
             target <- jpure ((javaCast joint :: WheelJoint.WheelJoint))
-            if ((property == "WheelJointFrequency") && (v >= 0.0)) then do
+            if ((property == "WheelJointFrequency") && (v >= ((0 :: Float)))) then do
                 Control.Monad.void (WheelJoint.setSpringFrequencyHz target v)
-            else if ((property == "WheelJointDampingRatio") && (v >= 0.0)) then do
+            else if ((property == "WheelJointDampingRatio") && (v >= ((0 :: Float)))) then do
                 Control.Monad.void (WheelJoint.setSpringDampingRatio target v)
-            else if ((property == "WheelJointMaxMotorTorque") && (v >= 0.0)) then do
+            else if ((property == "WheelJointMaxMotorTorque") && (v >= ((0 :: Float)))) then do
                 Control.Monad.void (WheelJoint.setMaxMotorTorque target v)
             else when (property == "WheelJointMotorSpeed") $ do
                 Control.Monad.void (WheelJoint.setMotorSpeed target (jd2f (value * pi / 180)))
         else if (javaInstanceOf joint "WeldJoint") then do
             target <- jpure ((javaCast joint :: WeldJoint.WeldJoint))
-            if ((property == "WeldJointFrequency") && (v >= 0.0)) then do
+            if ((property == "WeldJointFrequency") && (v >= ((0 :: Float)))) then do
                 Control.Monad.void (WeldJoint.setFrequency target v)
-            else when ((property == "WeldJointDampingRatio") && (v >= 0.0)) $ do
+            else when ((property == "WeldJointDampingRatio") && (v >= ((0 :: Float)))) $ do
                 Control.Monad.void (WeldJoint.setDampingRatio target v)
         else if (javaInstanceOf joint "FrictionJoint") then do
             target <- jpure ((javaCast joint :: FrictionJoint.FrictionJoint))
-            if ((property == "FrictionJointMaxTorque") && (v >= 0.0)) then do
+            if ((property == "FrictionJointMaxTorque") && (v >= ((0 :: Float)))) then do
                 Control.Monad.void (FrictionJoint.setMaxTorque target v)
-            else when ((property == "FrictionJointMaxForce") && (v >= 0.0)) $ do
+            else when ((property == "FrictionJointMaxForce") && (v >= ((0 :: Float)))) $ do
                 Control.Monad.void (FrictionJoint.setMaxForce target v)
         else if ((javaInstanceOf joint "GearJoint") && (property == "GearJointRatio")) then do
             Control.Monad.void (GearJoint.setRatio (((javaCast joint :: GearJoint.GearJoint))) v)
-        else when (((javaInstanceOf joint "RopeJoint") && (property == "RopeJointMaxLength")) && (v > 0.0)) $ do
+        else when (((javaInstanceOf joint "RopeJoint") && (property == "RopeJointMaxLength")) && (v > ((0 :: Float)))) $ do
             Control.Monad.void (RopeJoint.setMaxLength (((javaCast joint :: RopeJoint.RopeJoint))) (v / scale))
     pure ()
 

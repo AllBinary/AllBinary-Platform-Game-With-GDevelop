@@ -148,17 +148,22 @@ field_impl this ownerObject_ !key = do
         type_ <- (jobjectGetClass owner)
         (HashMap.containsKey ((jget (this).fields)) type_) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
             names <- (HashMap.new_)
-            (Class.getFields type_) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: Field.Field) >>= \field -> javaIteration (pure ()) $ do
+            (Class.getFields type_) >>= \iterable_ -> jarrayToList iterable_ >>= \elements_ -> forM_ elements_ $ \element_ -> newIORef element_ >>= \field -> javaIteration (pure ()) $ do
                 (Modifier.isStatic (jio (Field.getModifiers ((jget field))))) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
-                    hoisted_N66343 <- (Field.getName ((jget field)))
-                    previous <- (fmap (\value_ -> javaCast value_ :: Field.Field) (HashMap.get names (hoisted_N66343)))
-                    when ((previous == javaNull) || (jio (Field.isAssignableFrom ((jio (Field.getDeclaringClass previous))) (jio (Field.getDeclaringClass ((jget field))))))) $ do
-                        hoisted_N66473 <- (Field.getName ((jget field)))
-                        Control.Monad.void (HashMap.put names (hoisted_N66473) (jget field))
+                    hoisted_N66383 <- (Field.getName ((jget field)))
+                    hoisted_N66362 <- (HashMap.get names (hoisted_N66383))
+                    previous <- jpure ((javaCast hoisted_N66362 :: Field.Field))
+                    when ((previous == javaNull) || (jio (Class.isAssignableFrom ((jio (Field.getDeclaringClass previous))) (jio (Field.getDeclaringClass ((jget field))))))) $ do
+                        hoisted_N66540 <- (Field.getName ((jget field)))
+                        Control.Monad.void (HashMap.put names (hoisted_N66540) (jget field))
             Control.Monad.void (HashMap.put ((jget (this).fields)) type_ names)
         when ((Prelude.not (Prelude.null key)) && (Data.Char.isDigit (key Prelude.!! 0))) $ do
-            javaReturn =<< (HashMap.get ((jio (HashMap.get ((jget (this).fields)) type_))) (jconcatStrings [("_"), (key)]))
-        (HashMap.get ((jio (HashMap.get ((jget (this).fields)) type_))) key)
+            hoisted_N66793 <- (HashMap.get ((jget (this).fields)) type_)
+            hoisted_N66780 <- (HashMap.get (((javaCast hoisted_N66793 :: HashMap.HashMap))) (jconcatStrings [("_"), (key)]))
+            javaReturn ((javaCast hoisted_N66780 :: Field.Field))
+        hoisted_N66891 <- (HashMap.get ((jget (this).fields)) type_)
+        hoisted_N66878 <- (HashMap.get (((javaCast hoisted_N66891 :: HashMap.HashMap))) key)
+        jpure ((javaCast hoisted_N66878 :: Field.Field))
 
 
 -- throws Exception
@@ -176,8 +181,8 @@ get_impl this ownerObject_ !path = do
             javaReturn ((jtoObject (jget (this).removed)))
         dot <- jpure ((jstringIndexOf path '.' 0))
         when (dot > 0) $ do
-            hoisted_N67043 <- (GDInstructionVariables.get this owner (Prelude.take ((dot) - (0)) (Prelude.drop (0) path)))
-            javaReturn =<< (fmap jtoObject (GDInstructionVariables.get this (hoisted_N67043) (Prelude.drop (jint (dot + 1)) path)))
+            hoisted_N67232 <- (GDInstructionVariables.get this owner (Prelude.take ((dot) - (0)) (Prelude.drop (0) path)))
+            javaReturn =<< (fmap jtoObject (GDInstructionVariables.get this (hoisted_N67232) (Prelude.drop (jint (dot + 1)) path)))
         when (((jio (Class.isArray ((jio (jobjectGetClass owner))))) && (Prelude.not (Prelude.null path))) && (Data.Char.isDigit (path Prelude.!! 0))) $ do
             index <- (jparseInt path)
             when ((index >= 0) && (index < (jio (Array.getLength owner)))) $ do
@@ -186,15 +191,16 @@ get_impl this ownerObject_ !path = do
             index <- (jparseInt path)
             when (javaInstanceOf owner "ArrayList") $ do
                 list <- jpure ((javaCast owner :: ArrayList.ArrayList))
-                hoisted_N67714 <- (ArrayList.size list)
-                javaReturn ((jtoObject (if (index < hoisted_N67714) then (jio (ArrayList.get list index)) else (jget (this).removed))))
+                hoisted_N67986 <- (ArrayList.size list)
+                javaReturn ((jtoObject (if (index < hoisted_N67986) then (jio (ArrayList.get list index)) else (jget (this).removed))))
             list <- jpure ((javaCast owner :: BasicArrayList.BasicArrayList))
-            hoisted_N67846 <- (BasicArrayList.size list)
-            javaReturn ((jtoObject (if (index < hoisted_N67846) then (jio (BasicArrayList.get list index)) else (jget (this).removed))))
+            hoisted_N68137 <- (BasicArrayList.size list)
+            javaReturn ((jtoObject (if (index < hoisted_N68137) then (jio (BasicArrayList.get list index)) else (jget (this).removed))))
         when (javaInstanceOf owner "Map") $ do
             javaReturn =<< (fmap jtoObject (Map.get (((javaCast owner :: Map.Map))) path))
-        (WeakHashMap.containsKey ((jget (this).dynamic)) owner) >>= \javaGuardValue_ -> when (javaGuardValue_ && (jio (HashMap.containsKey ((jio (WeakHashMap.get ((jget (this).dynamic)) owner))) path))) $ do
-            javaReturn =<< (fmap jtoObject (HashMap.get ((jio (WeakHashMap.get ((jget (this).dynamic)) owner))) path))
+        (WeakHashMap.containsKey ((jget (this).dynamic)) owner) >>= \javaGuardValue_ -> when (javaGuardValue_ && (jio (HashMap.containsKey (((javaCast (jio (WeakHashMap.get ((jget (this).dynamic)) owner)) :: HashMap.HashMap))) path))) $ do
+            hoisted_N68446 <- (WeakHashMap.get ((jget (this).dynamic)) owner)
+            javaReturn =<< (fmap jtoObject (HashMap.get (((javaCast hoisted_N68446 :: HashMap.HashMap))) path))
         field <- (GDInstructionVariables.field this owner path)
         when (field == javaNull) $ do
             when (javaInstanceOf owner "GDVariableNames") $ do
@@ -218,8 +224,8 @@ has_impl this ownerObject_ !path = do
     javaCatchReturn $ do
         when ((jstringIndexOf path '.' 0) > 0) $ do
             dot <- jpure ((jstringIndexOf path '.' 0))
-            hoisted_N68631 <- (GDInstructionVariables.has this owner (Prelude.take ((dot) - (0)) (Prelude.drop (0) path)))
-            javaReturn ((hoisted_N68631 && (jio (GDInstructionVariables.has this (jio (GDInstructionVariables.get this owner (Prelude.take ((dot) - (0)) (Prelude.drop (0) path)))) (Prelude.drop (jint (dot + 1)) path)))) :: Bool)
+            hoisted_N69054 <- (GDInstructionVariables.has this owner (Prelude.take ((dot) - (0)) (Prelude.drop (0) path)))
+            javaReturn ((hoisted_N69054 && (jio (GDInstructionVariables.has this (jio (GDInstructionVariables.get this owner (Prelude.take ((dot) - (0)) (Prelude.drop (0) path)))) (Prelude.drop (jint (dot + 1)) path)))) :: Bool)
         value <- (GDInstructionVariables.get this owner path)
         jpure (((value /= (jget (this).removed)) && (value /= javaNull)))
 
@@ -233,15 +239,20 @@ convert type_ valueObject_ = do
         when (javaInstanceOf value "Number") $ do
             number <- jpure ((javaCast value :: Number.Number))
             when (type_ == (JavaClass "int")) $ do
-                javaReturn =<< (fmap jtoObject (fmap jtoObject (Number.intValue number)))
+                hoisted_N69672 <- (Number.intValue number)
+                javaReturn ((jtoObject ((hoisted_N69672))))
             when (type_ == (JavaClass "long")) $ do
-                javaReturn =<< (fmap jtoObject (fmap jtoObject (Number.longValue number)))
+                hoisted_N69751 <- (Number.longValue number)
+                javaReturn ((jtoObject (Prelude.fromIntegral (hoisted_N69751) :: Int64)))
             when (type_ == (JavaClass "float")) $ do
-                javaReturn =<< (fmap jtoObject (fmap jtoObject (Number.floatValue number)))
+                hoisted_N69830 <- (Number.floatValue number)
+                javaReturn ((jtoObject (Prelude.realToFrac (hoisted_N69830) :: Float)))
             when (type_ == (JavaClass "double")) $ do
-                javaReturn =<< (fmap jtoObject (fmap jtoObject (Number.doubleValue number)))
+                hoisted_N69909 <- (Number.doubleValue number)
+                javaReturn ((jtoObject (Prelude.realToFrac (hoisted_N69909) :: Double)))
             when (type_ == (JavaClass "short")) $ do
-                javaReturn =<< (fmap jtoObject (fmap jtoObject (Number.shortValue number)))
+                hoisted_N69988 <- (Number.shortValue number)
+                javaReturn ((jtoObject ((hoisted_N69988))))
         jpure ((jtoObject value))
 
 
@@ -263,17 +274,17 @@ set_impl this ownerObject_ !path valueObject_ = do
         when (dot > 0) $ do
             name <- jpure ((Prelude.take ((dot) - (0)) (Prelude.drop (0) path)))
             (GDInstructionVariables.has this owner name) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
-                hoisted_N69777 <- (HashMap.new_)
-                Control.Monad.void (GDInstructionVariables.set this owner name (hoisted_N69777))
-            hoisted_N69829 <- (GDInstructionVariables.get this owner name)
-            Control.Monad.void (GDInstructionVariables.set this (hoisted_N69829) (Prelude.drop (jint (dot + 1)) path) value)
+                hoisted_N70396 <- (HashMap.new_)
+                Control.Monad.void (GDInstructionVariables.set this owner name (hoisted_N70396))
+            hoisted_N70452 <- (GDInstructionVariables.get this owner name)
+            Control.Monad.void (GDInstructionVariables.set this (hoisted_N70452) (Prelude.drop (jint (dot + 1)) path) value)
             javaReturn (())
         when (((jio (Class.isArray ((jio (jobjectGetClass owner))))) && (Data.Char.isDigit (path Prelude.!! 0))) && (value /= (jget (this).removed))) $ do
             index <- (jparseInt path)
             when ((index >= 0) && (index < (jio (Array.getLength owner)))) $ do
-                hoisted_N70200 <- (Class.getComponentType ((jio (jobjectGetClass owner))))
-                hoisted_N70183 <- (GDInstructionVariables.convert (hoisted_N70200) value)
-                Control.Monad.void (Array.set owner index (hoisted_N70183))
+                hoisted_N70877 <- (Class.getComponentType ((jio (jobjectGetClass owner))))
+                hoisted_N70858 <- (GDInstructionVariables.convert (hoisted_N70877) value)
+                Control.Monad.void (Array.set owner index (hoisted_N70858))
                 javaReturn (())
         when (javaInstanceOf owner "Map") $ do
             values <- jpure ((javaCast owner :: Map.Map))
@@ -285,12 +296,13 @@ set_impl this ownerObject_ !path valueObject_ = do
         field <- (GDInstructionVariables.field this owner path)
         when ((((field == javaNull) && (value /= (jget (this).removed))) && (javaInstanceOf owner "GDVariableNames")) && (jio (GDVariableNames.setVariableByName (((javaCast owner :: GDVariableNames.GDVariableNames))) path value))) $ do
             javaReturn (())
-        if (((((field /= javaNull) && (value /= (jget (this).removed))) && (Prelude.not (jio (Modifier.isFinal (jio (Field.getModifiers field)))))) && (((Prelude.not (jio (Field.isPrimitive ((jio (Field.getType field)))))) || (Prelude.not ((javaInstanceOf value "String")))))) && (((Prelude.not (jio (Class.isArray ((jio (jobjectGetClass value)))))) || (jio (Field.isAssignableFrom ((jio (Field.getType field))) (jio (jobjectGetClass value))))))) then do
-            hoisted_N71038 <- (Field.getType field)
-            hoisted_N71021 <- (GDInstructionVariables.convert (hoisted_N71038) value)
-            Control.Monad.void (Field.set field owner (hoisted_N71021))
+        if (((((field /= javaNull) && (value /= (jget (this).removed))) && (Prelude.not (jio (Modifier.isFinal (jio (Field.getModifiers field)))))) && (((Prelude.not (jio (Class.isPrimitive ((jio (Field.getType field)))))) || (Prelude.not ((javaInstanceOf value "String")))))) && (((Prelude.not (jio (Class.isArray ((jio (jobjectGetClass value)))))) || (jio (Class.isAssignableFrom ((jio (Field.getType field))) (jio (jobjectGetClass value))))))) then do
+            hoisted_N71854 <- (Field.getType field)
+            hoisted_N71835 <- (GDInstructionVariables.convert (hoisted_N71854) value)
+            Control.Monad.void (Field.set field owner (hoisted_N71835))
             (WeakHashMap.containsKey ((jget (this).dynamic)) owner) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
-                Control.Monad.void (HashMap.remove ((jio (WeakHashMap.get ((jget (this).dynamic)) owner))) path)
+                hoisted_N71952 <- (WeakHashMap.get ((jget (this).dynamic)) owner)
+                Control.Monad.void (HashMap.remove (((javaCast hoisted_N71952 :: HashMap.HashMap))) path)
         else do
             Control.Monad.void (GDInstructionVariables.putDynamic this owner path value)
     pure ()
@@ -307,9 +319,10 @@ putDynamic_impl this ownerObject_ !path valueObject_ = do
         let owner = jtoObject ownerObject_
         let value = jtoObject valueObject_
         (WeakHashMap.containsKey ((jget (this).dynamic)) owner) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
-            hoisted_N71357 <- (HashMap.new_)
-            Control.Monad.void (WeakHashMap.put ((jget (this).dynamic)) owner (hoisted_N71357))
-        Control.Monad.void (HashMap.put ((jio (WeakHashMap.get ((jget (this).dynamic)) owner))) path value)
+            hoisted_N72229 <- (HashMap.new_)
+            Control.Monad.void (WeakHashMap.put ((jget (this).dynamic)) owner (hoisted_N72229))
+        hoisted_N72285 <- (WeakHashMap.get ((jget (this).dynamic)) owner)
+        Control.Monad.void (HashMap.put (((javaCast hoisted_N72285 :: HashMap.HashMap))) path value)
         pure ()
 
 
@@ -332,21 +345,21 @@ appendAll_impl this ownerObject_ !source !name = do
             joined <- jpure ((jnewArray ((jint ((jlength previous) + (jlength rows)))) javaNull))
             Control.Monad.void (jarraycopy previous 0 joined 0 (jlength previous))
             forM_ [0 .. (jlength rows) - 1] $ \index -> javaIteration (pure ()) $ do
-                hoisted_N72085 <- jpure ((jlength previous))
-                assignedValue <- (Arrays.copyOf (jindex rows (index)) (jlength (jindex rows (index))))
-                jsetIndex joined ((jint (hoisted_N72085 + index))) (assignedValue)
+                hoisted_N73038 <- jpure ((jlength previous))
+                hoisted_N73080 <- (Arrays.copyOf (javaCast (jindex rows (index)) :: JavaArray (JavaObject)) (jlength (jindex rows (index))))
+                jsetIndex joined ((jint (hoisted_N73038 + index))) ((javaCast hoisted_N73080 :: JavaArray (String)))
             Control.Monad.void (GDInstructionVariables.set this owner name joined)
             javaReturn (())
         start <- (Array.getLength target)
         size <- (Array.getLength array)
-        hoisted_N72459 <- (Class.getComponentType ((jio (jobjectGetClass target))))
-        result <- (Array.newInstance (hoisted_N72459) (jint (start + size)))
+        hoisted_N73473 <- (Class.getComponentType ((jio (jobjectGetClass target))))
+        result <- (Array.newInstance (hoisted_N73473) (jint (start + size)))
         Control.Monad.void (jarraycopy target 0 result 0 start)
         forM_ [0 .. size - 1] $ \i -> javaIteration (pure ()) $ do
             value <- (Array.get array i)
             if (javaInstanceOf value "") then do
-                hoisted_N72803 <- (Arrays.copyOf (javaCast value :: JavaArray (String)) (jlength ((javaCast value :: JavaArray (String)))))
-                Control.Monad.void (Array.set result (jint (start + i)) (hoisted_N72803))
+                hoisted_N73853 <- (Arrays.copyOf (javaCast ((javaCast value :: JavaArray (String))) :: JavaArray (JavaObject)) (jlength ((javaCast value :: JavaArray (String)))))
+                Control.Monad.void (Array.set result (jint (start + i)) (hoisted_N73853))
             else do
                 Control.Monad.void (Array.set result (jint (start + i)) value)
         Control.Monad.void (GDInstructionVariables.set this owner name result)
@@ -364,22 +377,22 @@ reorder_impl :: GDInstructionVariables -> JavaObject -> String -> Bool -> IO (()
 reorder_impl this ownerObject_ !name !shuffle = do
         let owner = jtoObject ownerObject_
         array <- (GDInstructionVariables.get this owner name)
-        forM_ [((jio (Array.getLength array)) - 1), ((jio (Array.getLength array)) - 1) + (-1) .. 0 + 1] $ \i -> javaIteration (pure ()) $ do
+        forM_ [(jint ((jio (Array.getLength array)) - 1)), (jint ((jio (Array.getLength array)) - 1)) + (-1) .. 0 + 1] $ \i -> javaIteration (pure ()) $ do
             if shuffle then do
-                hoisted_N73685 <- jrandom
-                pick <- jpure ((jd2i ((hoisted_N73685 * (Prelude.fromIntegral ((jint (i + 1))))))))
+                hoisted_N74828 <- jrandom
+                pick <- jpure ((jd2i ((hoisted_N74828 * ((Prelude.fromIntegral ((jint (i + 1)))))))))
                 value <- (Array.get array i)
-                hoisted_N73846 <- (Array.get array pick)
-                Control.Monad.void (Array.set array i (hoisted_N73846))
+                hoisted_N75009 <- (Array.get array pick)
+                Control.Monad.void (Array.set array i (hoisted_N75009))
                 Control.Monad.void (Array.set array pick value)
             else do
                 minimum <- newIORef =<< jpure (i :: Int)
                 forM_ [0 .. i - 1] $ \j -> javaIteration (pure ()) $ do
-                    (jparseDouble (jio (Array.toString ((jio (Array.get array j)))))) >>= \javaGuardValue_ -> when (javaGuardValue_ < (jio (jparseDouble (jio (Array.toString ((jio (Array.get array (jget minimum))))))))) $ do
+                    (jparseDouble (jio (Any.toString ((jio (Array.get array j)))))) >>= \javaGuardValue_ -> when (javaGuardValue_ < (jio (jparseDouble (jio (Any.toString ((jio (Array.get array (jget minimum))))))))) $ do
                         jset minimum (j)
                 value <- (Array.get array i)
-                hoisted_N73565 <- (Array.get array (jget minimum))
-                Control.Monad.void (Array.set array i (hoisted_N73565))
+                hoisted_N74695 <- (Array.get array (jget minimum))
+                Control.Monad.void (Array.set array i (hoisted_N74695))
                 Control.Monad.void (Array.set array (jget minimum) value)
         pure ()
 
@@ -398,8 +411,8 @@ pushString_impl this ownerObject_ !path !value = do
         size <- jpure ((if ((current /= javaNull) && (jio (Class.isArray ((jio (jobjectGetClass current)))))) then (jio (Array.getLength current)) else 0))
         result <- jpure ((jnewArray ((jint (size + 1))) javaNull))
         forM_ [0 .. size - 1] $ \index -> javaIteration (pure ()) $ do
-            hoisted_N74429 <- (Array.get current index)
-            jsetIndex result (index) (jforceString ((javaToString (hoisted_N74429))))
+            hoisted_N75648 <- (Array.get current index)
+            jsetIndex result (index) (jforceString ((javaToString (hoisted_N75648))))
         jsetIndex result (size) (jforceString (value))
         Control.Monad.void (GDInstructionVariables.set this owner path result)
         pure ()
@@ -416,8 +429,8 @@ removeChild_impl :: GDInstructionVariables -> JavaObject -> String -> String -> 
 removeChild_impl this ownerObject_ !path !child = do
         let owner = jtoObject ownerObject_
         (GDInstructionVariables.has this owner path) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
-            hoisted_N74770 <- (GDInstructionVariables.get this owner path)
-            Control.Monad.void (GDInstructionVariables.set this (hoisted_N74770) child (jget (this).removed))
+            hoisted_N76026 <- (GDInstructionVariables.get this owner path)
+            Control.Monad.void (GDInstructionVariables.set this (hoisted_N76026) child (jget (this).removed))
         pure ()
 
 
@@ -439,22 +452,23 @@ childKeys_impl this ownerObject_ !path = do
             names <- (ArrayList.new_)
             (Map.keySet (((javaCast value :: Map.Map)))) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef element_ >>= \key -> javaIteration (pure ()) $ do
                 Control.Monad.void (ArrayList.add names (javaToString (jget key)))
-            javaReturn =<< (ArrayList.toArray names (jnewArray (0) javaNull :: JavaArray (String)))
+            hoisted_N76603 <- (ArrayList.toArray names (javaCast (jnewArray (0) javaNull :: JavaArray (String)) :: JavaArray (JavaObject)))
+            javaReturn ((javaCast ((javaCast hoisted_N76603 :: JavaArray (String))) :: JavaArray (String)))
         when (((jio (Class.isArray ((jio (jobjectGetClass value))))) || (javaInstanceOf value "ArrayList")) || (javaInstanceOf value "BasicArrayList")) $ do
-            hoisted_N75450 <- (GDInstructionVariables.count this owner path)
-            indices <- jpure ((jnewArray (hoisted_N75450) javaNull))
+            hoisted_N76810 <- (GDInstructionVariables.count this owner path)
+            indices <- jpure ((jnewArray (hoisted_N76810) javaNull))
             forM_ [0 .. (jlength indices) - 1] $ \index -> javaIteration (pure ()) $ do
                 jsetIndex indices (index) (jforceString ((javaToString index)))
             javaReturn (indices)
         when (((javaInstanceOf value "String") || (javaInstanceOf value "Boolean")) || (javaInstanceOf value "Number")) $ do
             javaReturn ((jnewArray (0) javaNull :: JavaArray (String)))
         names <- (ArrayList.new_)
-        (Class.getFields ((jio (jobjectGetClass value)))) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: Field.Field) >>= \field -> javaIteration (pure ()) $ do
+        (Class.getFields ((jio (jobjectGetClass value)))) >>= \iterable_ -> jarrayToList iterable_ >>= \elements_ -> forM_ elements_ $ \element_ -> newIORef element_ >>= \field -> javaIteration (pure ()) $ do
             (Modifier.isStatic (jio (Field.getModifiers ((jget field))))) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
-                hoisted_N75900 <- (Field.getName ((jget field)))
-                Control.Monad.void (ArrayList.add names (hoisted_N75900))
-        hoisted_N76002 <- (ArrayList.toArray names (jnewArray (0) javaNull :: JavaArray (String)))
-        (GDInstructionVariables.structureKeys this value (hoisted_N76002))
+                hoisted_N77312 <- (Field.getName ((jget field)))
+                Control.Monad.void (ArrayList.add names (hoisted_N77312))
+        hoisted_N77434 <- (ArrayList.toArray names (javaCast (jnewArray (0) javaNull :: JavaArray (String)) :: JavaArray (JavaObject)))
+        (GDInstructionVariables.structureKeys this value (javaCast ((javaCast hoisted_N77434 :: JavaArray (String))) :: JavaArray (String)))
 
 
 -- throws Exception
@@ -472,10 +486,11 @@ structureKeys_impl this structureObject_ declared = do
             (GDInstructionVariables.has this structure (jget name)) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
                 Control.Monad.void (ArrayList.add names (jget name))
         (WeakHashMap.containsKey ((jget (this).dynamic)) structure) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
-            (HashMap.keySet ((jio (WeakHashMap.get ((jget (this).dynamic)) structure)))) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: String) >>= \name -> javaIteration (pure ()) $ do
+            (HashMap.keySet (((javaCast (jio (WeakHashMap.get ((jget (this).dynamic)) structure)) :: HashMap.HashMap)))) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: String) >>= \name -> javaIteration (pure ()) $ do
                 when ((Prelude.not (jio (ArrayList.contains names (jget name)))) && (jio (GDInstructionVariables.has this structure (jget name)))) $ do
                     Control.Monad.void (ArrayList.add names (jget name))
-        (ArrayList.toArray names (jnewArray (0) javaNull :: JavaArray (String)))
+        hoisted_N78080 <- (ArrayList.toArray names (javaCast (jnewArray (0) javaNull :: JavaArray (String)) :: JavaArray (JavaObject)))
+        jpure ((javaCast ((javaCast hoisted_N78080 :: JavaArray (String))) :: JavaArray (String)))
 
 
 -- throws Exception
@@ -503,7 +518,7 @@ count_impl this ownerObject_ !name = do
         when (((javaInstanceOf value "Number") || (javaInstanceOf value "String")) || (javaInstanceOf value "Boolean")) $ do
             javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral (0) :: Int32) :: Int) :: Int)
         count <- newIORef =<< jpure (0 :: Int)
-        (Class.getDeclaredFields ((jio (jobjectGetClass value)))) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: Field.Field) >>= \field -> javaIteration (pure ()) $ do
+        (Class.getDeclaredFields ((jio (jobjectGetClass value)))) >>= \iterable_ -> jarrayToList iterable_ >>= \elements_ -> forM_ elements_ $ \element_ -> newIORef element_ >>= \field -> javaIteration (pure ()) $ do
             when (((jio (Modifier.isPublic (jio (Field.getModifiers ((jget field)))))) && (Prelude.not (jio (Modifier.isStatic (jio (Field.getModifiers ((jget field)))))))) && (jio (GDInstructionVariables.has this value (jio (Field.getName ((jget field))))))) $ do
                 jset count (jint ((jget count) + 1))
         jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jget count)) :: Int32) :: Int))
@@ -560,7 +575,7 @@ resize_impl this ownerObject_ !name !index !number !push = do
             if push then do
                 Control.Monad.void (BasicArrayList.add list (Prelude.realToFrac number :: Double))
             else do
-                Control.Monad.void (BasicArrayList.remove list index)
+                Control.Monad.void (BasicArrayList.remove list (index))
             javaReturn (())
         type_ <- (Class.getComponentType ((jio (jobjectGetClass array))))
         when (type_ == javaNull) $ do
@@ -568,8 +583,8 @@ resize_impl this ownerObject_ !name !index !number !push = do
         result <- (Array.newInstance type_ (if push then (jint (size + 1)) else (jint (size - 1))))
         if push then do
             Control.Monad.void (jarraycopy array 0 result 0 size)
-            hoisted_N79202 <- (GDInstructionVariables.convert type_ number)
-            Control.Monad.void (Array.set result size (hoisted_N79202))
+            hoisted_N81070 <- (GDInstructionVariables.convert type_ (Prelude.realToFrac number :: Double))
+            Control.Monad.void (Array.set result size (hoisted_N81070))
         else do
             Control.Monad.void (jarraycopy array 0 result 0 index)
             Control.Monad.void (jarraycopy array (jint (index + 1)) result index (jint ((jint (size - index)) - 1)))
@@ -589,16 +604,16 @@ collect_impl this ownerObject_ !anyType layers = do
         let owner = jtoObject ownerObject_
         list <- jpure ((jconcatStrings [(anyType), ("GDGameLayerList")]))
         (GDInstructionVariables.has this owner list) >>= \javaGuardValue_ -> if javaGuardValue_ then do
-            hoisted_N79867 <- (GDInstructionVariables.get this owner list)
-            Control.Monad.void (GDInstructionVariables.collectList this (javaCast hoisted_N79867 :: BasicArrayList.BasicArrayList) layers)
+            hoisted_N81845 <- (GDInstructionVariables.get this owner list)
+            Control.Monad.void (GDInstructionVariables.collectList this (javaCast hoisted_N81845 :: BasicArrayList.BasicArrayList) layers)
         else (GDInstructionVariables.has this owner (jconcatStrings [(list), ("OfList")])) >>= \javaGuardValue_ -> if javaGuardValue_ then do
-            hoisted_N79782 <- (GDInstructionVariables.get this owner (jconcatStrings [(list), ("OfList")]))
-            Control.Monad.void (GDInstructionVariables.collectList this (javaCast hoisted_N79782 :: BasicArrayList.BasicArrayList) layers)
+            hoisted_N81742 <- (GDInstructionVariables.get this owner (jconcatStrings [(list), ("OfList")]))
+            Control.Monad.void (GDInstructionVariables.collectList this (javaCast hoisted_N81742 :: BasicArrayList.BasicArrayList) layers)
         else when (javaInstanceOf owner "GDSceneGlobals") $ do
             state <- jpure ((jget (((javaCast owner :: GDSceneGlobals.GDSceneGlobals))).instructions))
             (HashMap.containsKey ((jget (state).layerListMap)) anyType) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
-                hoisted_N79707 <- (HashMap.get ((jget (state).layerListMap)) anyType)
-                Control.Monad.void (GDInstructionVariables.collectList this (hoisted_N79707) layers)
+                hoisted_N81647 <- (HashMap.get ((jget (state).layerListMap)) anyType)
+                Control.Monad.void (GDInstructionVariables.collectList this (javaCast hoisted_N81647 :: BasicArrayList.BasicArrayList) layers)
         pure ()
 
 

@@ -72,7 +72,7 @@ class GDButtonEffect
              {
 
     private: static JavaVar<GDButtonEffect*>& EMPTY_owner();
-    public: static /*final*/JavaFin<GDButtonEffect*> EMPTY;
+    public: static JavaOwned<JavaVar<GDButtonEffect*>, &EMPTY_owner> EMPTY;
 
     public: using JavaTwoStep = void;
     public: explicit GDButtonEffect(JavaBlank javaBlank);

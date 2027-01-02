@@ -145,8 +145,8 @@ init_4 this channels index target duration = do
         initFields_ this
         jset (this).channels (channels)
         jset (this).index (index)
-        assignedValue <- (HashMap.get channels index)
-        jset (this).channel (assignedValue)
+        hoisted_N66892 <- (HashMap.get channels (index))
+        jset (this).channel ((javaCast hoisted_N66892 :: Channel.Channel))
         jset (this).initial ((jget ((jget (this).channel)).volume))
         jset (this).target ((jmax (0) (jmin (100) (target))))
         jset (this).duration (duration)
@@ -162,13 +162,13 @@ step_super object_ a1 = (step_impl (javaCast object_ :: Fade)) a1
 step_impl :: Fade -> Int64 -> IO (Bool)
 step_impl this !now = do
     javaCatchReturn $ do
-        (HashMap.get ((jget (this).channels)) (jget (this).index)) >>= \javaGuardValue_ -> when ((jtoObject javaGuardValue_) /= (jtoObject (jget (this).channel))) $ do
+        when (((javaCast (jio (HashMap.get ((jget (this).channels)) ((jget (this).index)))) :: Channel.Channel)) /= (jget (this).channel)) $ do
             javaReturn (True :: Bool)
-        hoisted_N67257 <- jpure ((jget (this).duration))
-        ratio <- jpure ((if (hoisted_N67257 <= 0) then 1 else (jmin (1) ((Prelude.fromIntegral (jmax (0) (now - (jget (this).start)))) / (Prelude.fromIntegral (jget (this).duration))))))
-        volume <- jpure ((Prelude.fromInteger (jnumericInteger (jroundd ((Prelude.fromIntegral (jget (this).initial)) + ((Prelude.fromIntegral ((jint ((jget (this).target) - (jget (this).initial))))) * ratio))))))
+        hoisted_N67372 <- jpure ((jget (this).duration))
+        ratio <- jpure ((if (hoisted_N67372 <= ((0 :: Int64))) then (1 :: Double) else (jmin (1 :: Double) (((Prelude.fromIntegral (jmax (0 :: Int64) (now - (jget (this).start))))) / (Prelude.fromIntegral (jget (this).duration))))))
+        volume <- jpure ((jint (Prelude.fromIntegral (jroundd (((Prelude.fromIntegral (jget (this).initial))) + (((Prelude.fromIntegral ((jint ((jget (this).target) - (jget (this).initial)))))) * ratio))))))
         Control.Monad.void (Channel.setVolume ((jget (this).channel)) volume)
-        jset ((jget (this).channel)).volumeFraction (0)
-        jpure ((ratio >= 1.0))
+        jset ((jget (this).channel)).volumeFraction ((0 :: Double))
+        jpure ((ratio >= ((1 :: Double))))
 
 

@@ -461,67 +461,99 @@ class GDInstructionOperands : JObjectBase
             if (String::contains(function, ".Swipe::") && String::endsWith(function, "Average8Direction")) {
                 return this.state.objectSwipe.average(true);
             }
-            switch (function) {
-            case "":
+            { string jswitch2 = function; int jcase2 = -1;
+            switch (int(jswitch2.length())) {
+            case 0: if (jswitch2 == "") { jcase2 = 0; } break;
+            case 22: if (jswitch2 == "FileSystem.DesktopPath") { jcase2 = 1; } break;
+            case 23: if (jswitch2 == "FileSystem::DesktopPath") { jcase2 = 2; } else if (jswitch2 == "FileSystem.UserHomePath") { jcase2 = 10; } else if (jswitch2 == "TimeFormatter::ClipTime") { jcase2 = 42; } break;
+            case 35: if (jswitch2 == "FileSystem::this.gdUtil.DesktopPath") { jcase2 = 3; } else if (jswitch2 == "TimeFormatter::this.gdUtil.ClipTime") { jcase2 = 43; } break;
+            case 24: if (jswitch2 == "FileSystem.DocumentsPath") { jcase2 = 4; } else if (jswitch2 == "FileSystem.PathDelimiter") { jcase2 = 7; } else if (jswitch2 == "FileSystem::UserHomePath") { jcase2 = 11; } else if (jswitch2 == "FileSystem.DirectoryName") { jcase2 = 13; } else if (jswitch2 == "FileSystem.ExtensionName") { jcase2 = 16; } else if (jswitch2 == "ColorConversion::RgbMean") { jcase2 = 54; } break;
+            case 25: if (jswitch2 == "FileSystem::DocumentsPath") { jcase2 = 5; } else if (jswitch2 == "FileSystem::PathDelimiter") { jcase2 = 8; } else if (jswitch2 == "FileSystem::DirectoryName") { jcase2 = 14; } else if (jswitch2 == "FileSystem::ExtensionName") { jcase2 = 17; } else if (jswitch2 == "ColorConversion::HslToRgb") { jcase2 = 52; } break;
+            case 37: if (jswitch2 == "FileSystem::this.gdUtil.DocumentsPath") { jcase2 = 6; } else if (jswitch2 == "FileSystem::this.gdUtil.PathDelimiter") { jcase2 = 9; } else if (jswitch2 == "FileSystem::this.gdUtil.DirectoryName") { jcase2 = 15; } else if (jswitch2 == "FileSystem::this.gdUtil.ExtensionName") { jcase2 = 18; } else if (jswitch2 == "VoiceRecognition::RetrievetResultText") { jcase2 = 37; } else if (jswitch2 == "ColorConversion::this.gdUtil.HslToRgb") { jcase2 = 53; } break;
+            case 36: if (jswitch2 == "FileSystem::this.gdUtil.UserHomePath") { jcase2 = 12; } else if (jswitch2 == "ColorConversion::this.gdUtil.RgbMean") { jcase2 = 55; } break;
+            case 14: if (jswitch2 == "LastPressedKey") { jcase2 = 19; } else if (jswitch2 == "VariableString") { jcase2 = 24; } break;
+            case 21: if (jswitch2 == "Toolbar::SelectedTool") { jcase2 = 20; } break;
+            case 33: if (jswitch2 == "Toolbar::this.gdUtil.SelectedTool") { jcase2 = 21; } else if (jswitch2 == "Gamepads::this.gdUtil.GamepadType") { jcase2 = 39; } break;
+            case 7: if (jswitch2 == "NewLine") { jcase2 = 22; } break;
+            case 19: if (jswitch2 == "GetArgumentAsString") { jcase2 = 23; } else if (jswitch2 == "SwipeGesture::Layer") { jcase2 = 46; } else if (jswitch2 == "LargeNumberToString") { jcase2 = 48; } break;
+            case 20: if (jswitch2 == "GlobalVariableString") { jcase2 = 25; } else if (jswitch2 == "Choose::RandomString") { jcase2 = 26; } break;
+            case 32: if (jswitch2 == "Choose::this.gdUtil.RandomString") { jcase2 = 27; } else if (jswitch2 == "VoiceRecognition::RetrieveStatus") { jcase2 = 33; } break;
+            case 16: if (jswitch2 == "ArrayTools::Join") { jcase2 = 28; } break;
+            case 28: if (jswitch2 == "ArrayTools::this.gdUtil.Join") { jcase2 = 29; } break;
+            case 13: if (jswitch2 == "StrReplaceAll") { jcase2 = 30; } else if (jswitch2 == "StrReplaceOne") { jcase2 = 31; } break;
+            case 6: if (jswitch2 == "SubStr") { jcase2 = 32; } break;
+            case 44: if (jswitch2 == "VoiceRecognition::this.gdUtil.RetrieveStatus") { jcase2 = 34; } break;
+            case 31: if (jswitch2 == "VoiceRecognition::RetrieveError") { jcase2 = 35; } else if (jswitch2 == "SwipeGesture::this.gdUtil.Layer") { jcase2 = 47; } break;
+            case 43: if (jswitch2 == "VoiceRecognition::this.gdUtil.RetrieveError") { jcase2 = 36; } break;
+            case 49: if (jswitch2 == "VoiceRecognition::this.gdUtil.RetrievetResultText") { jcase2 = 38; } break;
+            case 38: if (jswitch2 == "Gamepads::this.gdUtil.LastButtonString") { jcase2 = 40; } break;
+            case 39: if (jswitch2 == "CommonUtils::this.gdUtil.ToLocaleString") { jcase2 = 41; } break;
+            case 45: if (jswitch2 == "TimeFormatter::this.gdUtil.SecondsToHHMMSS000") { jcase2 = 44; } break;
+            case 42: if (jswitch2 == "PlayerAuthentication::this.gdUtil.Username") { jcase2 = 45; } break;
+            case 8: if (jswitch2 == "ToString") { jcase2 = 49; } break;
+            case 18: if (jswitch2 == "PlayingCard::Color") { jcase2 = 50; } break;
+            case 30: if (jswitch2 == "PlayingCard::this.gdUtil.Color") { jcase2 = 51; } break; }
+            switch (jcase2) {
+            case 0:
                     return this.text(arg);
-            case "FileSystem.DesktopPath":
-            case "FileSystem::DesktopPath":
-            case "FileSystem::this.gdUtil.DesktopPath":
+            case 1:
+            case 2:
+            case 3:
                     return GDDirectories::getInstance().desktopPath();
-            case "FileSystem.DocumentsPath":
-            case "FileSystem::DocumentsPath":
-            case "FileSystem::this.gdUtil.DocumentsPath":
+            case 4:
+            case 5:
+            case 6:
                     return GDDirectories::getInstance().documentsPath();
-            case "FileSystem.PathDelimiter":
-            case "FileSystem::PathDelimiter":
-            case "FileSystem::this.gdUtil.PathDelimiter":
+            case 7:
+            case 8:
+            case 9:
                     return jcharToString(FileSystem::PathDelimiter());
-            case "FileSystem.UserHomePath":
-            case "FileSystem::UserHomePath":
-            case "FileSystem::this.gdUtil.UserHomePath":
+            case 10:
+            case 11:
+            case 12:
                     return FileSystem::UserHomePath();
-            case "FileSystem.DirectoryName":
-            case "FileSystem::DirectoryName":
-            case "FileSystem::this.gdUtil.DirectoryName":
+            case 13:
+            case 14:
+            case 15:
                     return FileSystem::DirectoryName(this.text(arg));
-            case "FileSystem.ExtensionName":
-            case "FileSystem::ExtensionName":
-            case "FileSystem::this.gdUtil.ExtensionName":
+            case 16:
+            case 17:
+            case 18:
                     return FileSystem::ExtensionName(this.text(arg));
-            case "LastPressedKey":
+            case 19:
                     return this.state.lastPressedKey();
-            case "Toolbar::SelectedTool":
-            case "Toolbar::this.gdUtil.SelectedTool":
+            case 20:
+            case 21:
                     return this.state.selectedTool;
-            case "NewLine":
+            case 22:
                     return "\n";
-            case "GetArgumentAsString":
+            case 23:
                     return GDInstructionOperands::stringValue(this.arguments.getOrDefault(jbox(GDInstructionOperands::unquote(arg)), jbox("")));
-            case "VariableString": {
+            case 24: {
                     auto jo13 = this.scope(arg); return this.variableText(jo13, (String::contains(arg, "[") ? this.structurePath(arg) : GDInstructionOperands::path(arg)));
                 }
-            case "GlobalVariableString": {
+            case 25: {
                     string globalTextPath = (String::contains(arg, "][") || String::contains(arg, ".") ? this.structurePath(arg) : GDInstructionOperands::path(arg));
                     if (this.game.implicitStructureStrings.containsKey(jbox(globalTextPath))) {
                         return (jstringOf(this.game.implicitStructureStrings.get(jbox(globalTextPath))));
                     }
                     return this.variableText(this.game, globalTextPath);
                 }
-            case "Choose::RandomString":
-            case "Choose::this.gdUtil.RandomString":
+            case 26:
+            case 27:
                     return this.choose(arg);
-            case "ArrayTools::Join":
-            case "ArrayTools::this.gdUtil.Join": {
+            case 28:
+            case 29: {
                     int comma = GDInstructionOperands::operator(arg, ",");
                     string source = String::trim(String::substring(arg, 0, comma));
                     auto jo14 = this.scope(source); JObject@ values = this.variables.get(jo14, GDInstructionOperands::path(source));
                     if (!((cast<JArray_String>(values) !is null))) {
                         return "";
                     }
-                    return string::join(this.text(String::substring(arg, comma + 1)), jarrayOf_String(values));
+                    return String::join(this.text(String::substring(arg, comma + 1)), jarrayOf_String(values));
                 }
-            case "StrReplaceAll":
-            case "StrReplaceOne": {
+            case 30:
+            case 31: {
                     int last = GDInstructionOperands::operator(arg, ",");
                     int first = GDInstructionOperands::operator(String::substring(arg, 0, last), ",");
                     string whole = this.text(String::substring(arg, 0, first));
@@ -533,7 +565,7 @@ class GDInstructionOperands : JObjectBase
                     int found = String::indexOf(whole, find);
                     return (found < 0 ? whole : String::substring(whole, 0, found) + replacement + String::substring(whole, found + int(find.length())));
                 }
-            case "SubStr": {
+            case 32: {
                     int end = GDInstructionOperands::operator(arg, ",");
                     int split = GDInstructionOperands::operator(String::substring(arg, 0, end), ",");
                     string original = this.text(String::substring(arg, 0, split));
@@ -541,54 +573,54 @@ class GDInstructionOperands : JObjectBase
                     int length = Math::max(0, int(jdoubleToInt(this.number(String::substring(arg, end + 1)))));
                     return String::substring(original, begin, begin + Math::min(length, int(original.length()) - begin));
                 }
-            case "VoiceRecognition::RetrieveStatus":
-            case "VoiceRecognition::this.gdUtil.RetrieveStatus":
+            case 33:
+            case 34:
                     return this.state.voiceRecognition.status();
-            case "VoiceRecognition::RetrieveError":
-            case "VoiceRecognition::this.gdUtil.RetrieveError":
+            case 35:
+            case 36:
                     return this.state.voiceRecognition.error();
-            case "VoiceRecognition::RetrievetResultText":
-            case "VoiceRecognition::this.gdUtil.RetrievetResultText":
+            case 37:
+            case 38:
                     return this.state.voiceRecognition.result();
-            case "Gamepads::this.gdUtil.GamepadType": {
+            case 39: {
                     auto jo16 = this.state; return jo16.gamepadType(int(jdoubleToInt(this.number(arg))));
                 }
-            case "Gamepads::this.gdUtil.LastButtonString": {
+            case 40: {
                     int layoutComma = GDInstructionOperands::operator(arg, ",");
                     auto jo17 = this.state; auto jo18 = int(jdoubleToInt(this.number(String::substring(arg, 0, layoutComma)))); return jo17.lastGamepadButton(jo18, this.text(String::substring(arg, layoutComma + 1)));
                 }
-            case "CommonUtils::this.gdUtil.ToLocaleString": {
+            case 41: {
                     auto jo19 = NumberFormat::getNumberInstance(); return jo19.format(this.number(arg));
                 }
-            case "TimeFormatter::ClipTime":
-            case "TimeFormatter::this.gdUtil.ClipTime": {
+            case 42:
+            case 43: {
                     {
                         int64 seconds = Math::max(int64(0), Math::round(this.number(arg)));
                         string partial = this.digits(seconds / 60 % 60, 2) + ":" + this.digits(seconds % 60, 2);
                         return (seconds < 3600 ? partial : this.digits(seconds / 3600, 2) + ":" + partial);
                     }
                 }
-            case "TimeFormatter::this.gdUtil.SecondsToHHMMSS000": {
+            case 44: {
                     int64 millis = Math::floorMod(jdoubleToLong((this.number(arg) * 1000.0)), int64(86400000));
                     string clock = this.digits(millis / 3600000, 2) + ":" + this.digits(millis / 60000 % 60, 2) + ":" + this.digits(millis / 1000 % 60, 2) + "." + this.digits(millis % 1000, 3);
                     return (millis < 3600000 ? String::substring(clock, 3) : clock);
                 }
-            case "PlayerAuthentication::this.gdUtil.Username":
+            case 45:
                     return "";
-            case "SwipeGesture::Layer":
-            case "SwipeGesture::this.gdUtil.Layer":
+            case 46:
+            case 47:
                     return this.state.swipe.layer;
-            case "LargeNumberToString":
-            case "ToString":
+            case 48:
+            case 49:
                     return GDInstructionOperands::stringValue(Double::valueOf(this.number(arg)));
-            case "PlayingCard::Color":
-            case "PlayingCard::this.gdUtil.Color":
+            case 50:
+            case 51:
                     return GDInstructionOperands::cardColor(this.number(arg));
-            case "ColorConversion::HslToRgb":
-            case "ColorConversion::this.gdUtil.HslToRgb":
+            case 52:
+            case 53:
                     return this.hslToRgb(arg);
-            case "ColorConversion::RgbMean":
-            case "ColorConversion::this.gdUtil.RgbMean":
+            case 54:
+            case 55:
                     return this.rgbMean(arg);
             default: {
                     if (String::endsWith(function, ".VariableString") && this.selected < this.selection.size()) {
@@ -656,7 +688,7 @@ class GDInstructionOperands : JObjectBase
                     }
                     return GDInstructionOperands::stringValue(Double::valueOf(this.number(expression)));
                 }
-            }
+            } }
         }
         if (this.state.eventNumbers.containsKey(jbox(expression))) {
             return GDInstructionOperands::stringValue(cast<JDouble>(this.state.eventNumbers.get(jbox(expression))));
@@ -839,14 +871,63 @@ class GDInstructionOperands : JObjectBase
             if (String::startsWith(function, "SwipeGesture::")) {
                 return this.state.swipe.value(function, this.state.sceneTime());
             }
-            switch (function) {
-            case "Gamepads::GamepadCount":
-            case "Gamepads::this.gdUtil.GamepadCount":
+            { string jswitch4 = function; int jcase4 = -1;
+            switch (int(jswitch4.length())) {
+            case 22: if (jswitch4 == "Gamepads::GamepadCount") { jcase4 = 0; } else if (jswitch4 == "Gamepads::LastButtonID") { jcase4 = 10; } else if (jswitch4 == "Inventories::ItemCount") { jcase4 = 180; } break;
+            case 34: if (jswitch4 == "Gamepads::this.gdUtil.GamepadCount") { jcase4 = 1; } else if (jswitch4 == "Gamepads::this.gdUtil.LastButtonID") { jcase4 = 11; } else if (jswitch4 == "MousePointerLock::TouchSpeedFactor") { jcase4 = 135; } else if (jswitch4 == "Inventories::this.gdUtil.ItemCount") { jcase4 = 181; } break;
+            case 36: if (jswitch4 == "SpriteMultitouchJoystick::StickAngle") { jcase4 = 2; } else if (jswitch4 == "SpriteMultitouchJoystick::StickForce") { jcase4 = 4; } else if (jswitch4 == "DungeonGenerator::this.gdUtil.RoomID") { jcase4 = 41; } else if (jswitch4 == "ReadPixels::this.gdUtil.ReadPixelRed") { jcase4 = 80; } else if (jswitch4 == "CurvedMovement::this.gdUtil.PathEndX") { jcase4 = 107; } else if (jswitch4 == "CurvedMovement::this.gdUtil.PathEndY") { jcase4 = 108; } else if (jswitch4 == "MousePointerLock::this.gdUtil.TouchX") { jcase4 = 138; } else if (jswitch4 == "MousePointerLock::this.gdUtil.TouchY") { jcase4 = 140; } else if (jswitch4 == "WithThreeJS::this.gdUtil.CameraAngle") { jcase4 = 141; } break;
+            case 48: if (jswitch4 == "SpriteMultitouchJoystick::this.gdUtil.StickAngle") { jcase4 = 3; } else if (jswitch4 == "SpriteMultitouchJoystick::this.gdUtil.StickForce") { jcase4 = 5; } break;
+            case 20: if (jswitch4 == "Gamepads::StickAngle") { jcase4 = 6; } else if (jswitch4 == "Gamepads::StickForce") { jcase4 = 8; } else if (jswitch4 == "PlayingCard::SuiteId") { jcase4 = 97; } else if (jswitch4 == "Choose::RandomNumber") { jcase4 = 111; } else if (jswitch4 == "ColorConversion::Hue") { jcase4 = 147; } else if (jswitch4 == "PickedInstancesCount") { jcase4 = 185; } break;
+            case 32: if (jswitch4 == "Gamepads::this.gdUtil.StickAngle") { jcase4 = 7; } else if (jswitch4 == "Gamepads::this.gdUtil.StickForce") { jcase4 = 9; } else if (jswitch4 == "PlayingCard::this.gdUtil.SuiteId") { jcase4 = 98; } else if (jswitch4 == "Choose::this.gdUtil.RandomNumber") { jcase4 = 112; } else if (jswitch4 == "ColorConversion::this.gdUtil.Hue") { jcase4 = 148; } break;
+            case 19: if (jswitch4 == "Gamepads::AxisValue") { jcase4 = 12; } else if (jswitch4 == "GetArgumentAsNumber") { jcase4 = 51; } else if (jswitch4 == "ArrayTools::IndexOf") { jcase4 = 177; } else if (jswitch4 == "SceneInstancesCount") { jcase4 = 184; } break;
+            case 31: if (jswitch4 == "Gamepads::this.gdUtil.AxisValue") { jcase4 = 13; } else if (jswitch4 == "DeviceSensors::OrientationAlpha") { jcase4 = 19; } else if (jswitch4 == "DeviceSensors::OrientationGamma") { jcase4 = 23; } else if (jswitch4 == "DungeonGenerator::NeighborCount") { jcase4 = 42; } else if (jswitch4 == "ArrayTools::this.gdUtil.IndexOf") { jcase4 = 178; } break;
+            case 27: if (jswitch4 == "SettingsDialog::NumberValue") { jcase4 = 14; } else if (jswitch4 == "Noise::this.gdUtil.Simplex2") { jcase4 = 117; } else if (jswitch4 == "MousePointerLock::MovementX") { jcase4 = 131; } else if (jswitch4 == "MousePointerLock::MovementY") { jcase4 = 133; } else if (jswitch4 == "ColorConversion::Saturation") { jcase4 = 149; } break;
+            case 39: if (jswitch4 == "SettingsDialog::this.gdUtil.NumberValue") { jcase4 = 15; } else if (jswitch4 == "MousePointerLock::this.gdUtil.MovementX") { jcase4 = 132; } else if (jswitch4 == "MousePointerLock::this.gdUtil.MovementY") { jcase4 = 134; } else if (jswitch4 == "ColorConversion::this.gdUtil.Saturation") { jcase4 = 150; } break;
+            case 7: if (jswitch4 == "StrFind") { jcase4 = 16; } else if (jswitch4 == "CursorX") { jcase4 = 58; } else if (jswitch4 == "CursorY") { jcase4 = 60; } else if (jswitch4 == "roundTo") { jcase4 = 88; } else if (jswitch4 == "CameraX") { jcase4 = 166; } else if (jswitch4 == "CameraY") { jcase4 = 168; } break;
+            case 9: if (jswitch4 == "StrLength") { jcase4 = 17; } else if (jswitch4 == "TimeDelta") { jcase4 = 157; } else if (jswitch4 == "TimeScale") { jcase4 = 162; } break;
+            case 24: if (jswitch4 == "DistanceBetweenPositions") { jcase4 = 18; } else if (jswitch4 == "DungeonGenerator::RoomID") { jcase4 = 40; } else if (jswitch4 == "StartedTouchOrMouseCount") { jcase4 = 69; } else if (jswitch4 == "ReadPixels::ReadPixelRed") { jcase4 = 84; } else if (jswitch4 == "CurvedMovement::PathEndX") { jcase4 = 105; } else if (jswitch4 == "CurvedMovement::PathEndY") { jcase4 = 106; } else if (jswitch4 == "MousePointerLock::TouchX") { jcase4 = 137; } else if (jswitch4 == "MousePointerLock::TouchY") { jcase4 = 139; } else if (jswitch4 == "GlobalVariableChildCount") { jcase4 = 187; } break;
+            case 43: if (jswitch4 == "DeviceSensors::this.gdUtil.OrientationAlpha") { jcase4 = 20; } else if (jswitch4 == "DeviceSensors::this.gdUtil.OrientationGamma") { jcase4 = 24; } else if (jswitch4 == "DungeonGenerator::this.gdUtil.NeighborCount") { jcase4 = 43; } break;
+            case 30: if (jswitch4 == "DeviceSensors::OrientationBeta") { jcase4 = 21; } else if (jswitch4 == "PlayingCard::this.gdUtil.Value") { jcase4 = 96; } else if (jswitch4 == "PlayingCard::this.gdUtil.Count") { jcase4 = 100; } else if (jswitch4 == "LinkTools::this.gdUtil.CostSum") { jcase4 = 154; } break;
+            case 42: if (jswitch4 == "DeviceSensors::this.gdUtil.OrientationBeta") { jcase4 = 22; } break;
+            case 28: if (jswitch4 == "SaveState::TimeSinceLastSave") { jcase4 = 25; } else if (jswitch4 == "SaveState::TimeSinceLastLoad") { jcase4 = 27; } else if (jswitch4 == "PinchGesture::CurrentCenterX") { jcase4 = 65; } else if (jswitch4 == "PinchGesture::CurrentCenterY") { jcase4 = 67; } break;
+            case 40: if (jswitch4 == "SaveState::this.gdUtil.TimeSinceLastSave") { jcase4 = 26; } else if (jswitch4 == "SaveState::this.gdUtil.TimeSinceLastLoad") { jcase4 = 28; } else if (jswitch4 == "PinchGesture::this.gdUtil.CurrentCenterX") { jcase4 = 66; } else if (jswitch4 == "PinchGesture::this.gdUtil.CurrentCenterY") { jcase4 = 68; } else if (jswitch4 == "RectangleMovement::DistanceToClosestEdge") { jcase4 = 101; } break;
+            case 5: if (jswitch4 == "ToRad") { jcase4 = 29; } else if (jswitch4 == "ToDeg") { jcase4 = 30; } else if (jswitch4 == "atan2") { jcase4 = 34; } else if (jswitch4 == "Count") { jcase4 = 46; } else if (jswitch4 == "clamp") { jcase4 = 64; } else if (jswitch4 == "floor") { jcase4 = 79; } else if (jswitch4 == "round") { jcase4 = 89; } break;
+            case 3: if (jswitch4 == "cos") { jcase4 = 31; } else if (jswitch4 == "sin") { jcase4 = 33; } else if (jswitch4 == "min") { jcase4 = 61; } else if (jswitch4 == "max") { jcase4 = 62; } else if (jswitch4 == "mod") { jcase4 = 77; } else if (jswitch4 == "pow") { jcase4 = 78; } else if (jswitch4 == "exp") { jcase4 = 129; } else if (jswitch4 == "abs") { jcase4 = 130; } break;
+            case 4: if (jswitch4 == "sign") { jcase4 = 32; } else if (jswitch4 == "lerp") { jcase4 = 63; } else if (jswitch4 == "sqrt") { jcase4 = 76; } else if (jswitch4 == "ceil") { jcase4 = 90; } else if (jswitch4 == "Time") { jcase4 = 164; } break;
+            case 21: if (jswitch4 == "AngleBetweenPositions") { jcase4 = 35; } else if (jswitch4 == "StartedTouchOrMouseId") { jcase4 = 71; } else if (jswitch4 == "PlayingCard::MaxValue") { jcase4 = 103; } else if (jswitch4 == "XFromAngleAndDistance") { jcase4 = 109; } else if (jswitch4 == "YFromAngleAndDistance") { jcase4 = 110; } break;
+            case 37: if (jswitch4 == "FindCenterOfObjects::CenterOfObjectsX") { jcase4 = 36; } else if (jswitch4 == "FindCenterOfObjects::CenterOfObjectsY") { jcase4 = 38; } else if (jswitch4 == "ReadPixels::this.gdUtil.ReadPixelBlue") { jcase4 = 82; } else if (jswitch4 == "Inventories::this.gdUtil.ItemCapacity") { jcase4 = 183; } break;
+            case 49: if (jswitch4 == "FindCenterOfObjects::this.gdUtil.CenterOfObjectsX") { jcase4 = 37; } else if (jswitch4 == "FindCenterOfObjects::this.gdUtil.CenterOfObjectsY") { jcase4 = 39; } else if (jswitch4 == "ValuesOfMultipleObjects::AbsoluteCenterOfObjectsX") { jcase4 = 91; } else if (jswitch4 == "ValuesOfMultipleObjects::AbsoluteCenterOfObjectsY") { jcase4 = 92; } break;
+            case 35: if (jswitch4 == "MinesweeperFunctions::NeighborCount") { jcase4 = 44; } break;
+            case 47: if (jswitch4 == "MinesweeperFunctions::this.gdUtil.NeighborCount") { jcase4 = 45; } break;
+            case 0: if (jswitch4 == "") { jcase4 = 47; } break;
+            case 8: if (jswitch4 == "Variable") { jcase4 = 48; } else if (jswitch4 == "ToNumber") { jcase4 = 75; } else if (jswitch4 == "FPS::FPS") { jcase4 = 155; } break;
+            case 14: if (jswitch4 == "VariableNumber") { jcase4 = 49; } else if (jswitch4 == "GlobalVariable") { jcase4 = 50; } else if (jswitch4 == "StartedTouchId") { jcase4 = 72; } else if (jswitch4 == "RandomWithStep") { jcase4 = 113; } else if (jswitch4 == "Noise::Noise2d") { jcase4 = 118; } else if (jswitch4 == "LayerTimeScale") { jcase4 = 163; } else if (jswitch4 == "CameraRotation") { jcase4 = 170; } break;
+            case 16: if (jswitch4 == "SceneWindowWidth") { jcase4 = 52; } else if (jswitch4 == "TimerElapsedTime") { jcase4 = 142; } else if (jswitch4 == "CameraBorderLeft") { jcase4 = 173; } else if (jswitch4 == "Inventory::Count") { jcase4 = 179; } break;
+            case 11: if (jswitch4 == "CameraWidth") { jcase4 = 53; } else if (jswitch4 == "Noise::Seed") { jcase4 = 114; } else if (jswitch4 == "RandomFloat") { jcase4 = 122; } else if (jswitch4 == "VueRotation") { jcase4 = 171; } else if (jswitch4 == "CameraAngle") { jcase4 = 172; } break;
+            case 12: if (jswitch4 == "ScreenHeight") { jcase4 = 54; } else if (jswitch4 == "CameraHeight") { jcase4 = 56; } break;
+            case 17: if (jswitch4 == "SceneWindowHeight") { jcase4 = 55; } else if (jswitch4 == "StartedTouchCount") { jcase4 = 70; } else if (jswitch4 == "ExtendedMath::Map") { jcase4 = 120; } else if (jswitch4 == "CameraBorderRight") { jcase4 = 175; } break;
+            case 6: if (jswitch4 == "MouseX") { jcase4 = 57; } else if (jswitch4 == "MouseY") { jcase4 = 59; } else if (jswitch4 == "TouchX") { jcase4 = 73; } else if (jswitch4 == "TouchY") { jcase4 = 74; } else if (jswitch4 == "Random") { jcase4 = 125; } break;
+            case 38: if (jswitch4 == "ReadPixels::this.gdUtil.ReadPixelGreen") { jcase4 = 81; } else if (jswitch4 == "ReadPixels::this.gdUtil.ReadPixelAlpha") { jcase4 = 83; } else if (jswitch4 == "DialogueTree::this.gdUtil.OptionsCount") { jcase4 = 127; } else if (jswitch4 == "Raycaster3D::this.gdUtil.IntersectionX") { jcase4 = 144; } else if (jswitch4 == "Raycaster3D::this.gdUtil.IntersectionY") { jcase4 = 146; } else if (jswitch4 == "ColorConversion::this.gdUtil.Lightness") { jcase4 = 152; } break;
+            case 26: if (jswitch4 == "ReadPixels::ReadPixelGreen") { jcase4 = 85; } else if (jswitch4 == "ReadPixels::ReadPixelAlpha") { jcase4 = 87; } else if (jswitch4 == "Noise::this.gdUtil.Noise2d") { jcase4 = 119; } else if (jswitch4 == "DialogueTree::OptionsCount") { jcase4 = 126; } else if (jswitch4 == "Raycaster3D::IntersectionX") { jcase4 = 143; } else if (jswitch4 == "Raycaster3D::IntersectionY") { jcase4 = 145; } else if (jswitch4 == "ColorConversion::Lightness") { jcase4 = 151; } break;
+            case 25: if (jswitch4 == "ReadPixels::ReadPixelBlue") { jcase4 = 86; } else if (jswitch4 == "MusicChannelPlayingOffset") { jcase4 = 160; } else if (jswitch4 == "Inventories::ItemCapacity") { jcase4 = 182; } break;
+            case 61: if (jswitch4 == "ValuesOfMultipleObjects::this.gdUtil.AbsoluteCenterOfObjectsX") { jcase4 = 93; } else if (jswitch4 == "ValuesOfMultipleObjects::this.gdUtil.AbsoluteCenterOfObjectsY") { jcase4 = 94; } break;
+            case 18: if (jswitch4 == "PlayingCard::Value") { jcase4 = 95; } else if (jswitch4 == "PlayingCard::Count") { jcase4 = 99; } else if (jswitch4 == "RandomFloatInRange") { jcase4 = 123; } else if (jswitch4 == "LinkTools::CostSum") { jcase4 = 153; } else if (jswitch4 == "SoundChannelVolume") { jcase4 = 158; } else if (jswitch4 == "MusicChannelVolume") { jcase4 = 159; } else if (jswitch4 == "CameraBorderBottom") { jcase4 = 176; } else if (jswitch4 == "VariableChildCount") { jcase4 = 186; } break;
+            case 52: if (jswitch4 == "RectangleMovement::this.gdUtil.DistanceToClosestEdge") { jcase4 = 102; } break;
+            case 33: if (jswitch4 == "PlayingCard::this.gdUtil.MaxValue") { jcase4 = 104; } break;
+            case 23: if (jswitch4 == "Noise::this.gdUtil.Seed") { jcase4 = 115; } break;
+            case 15: if (jswitch4 == "Noise::Simplex2") { jcase4 = 116; } else if (jswitch4 == "AngleDifference") { jcase4 = 128; } else if (jswitch4 == "FPS::PreciseFPS") { jcase4 = 156; } else if (jswitch4 == "CameraBorderTop") { jcase4 = 174; } break;
+            case 29: if (jswitch4 == "ExtendedMath::this.gdUtil.Map") { jcase4 = 121; } break;
+            case 13: if (jswitch4 == "RandomInRange") { jcase4 = 124; } else if (jswitch4 == "TimeFromStart") { jcase4 = 161; } else if (jswitch4 == "CameraCenterX") { jcase4 = 167; } else if (jswitch4 == "CameraCenterY") { jcase4 = 169; } break;
+            case 46: if (jswitch4 == "MousePointerLock::this.gdUtil.TouchSpeedFactor") { jcase4 = 136; } break;
+            case 10: if (jswitch4 == "CameraZoom") { jcase4 = 165; } break; }
+            switch (jcase4) {
+            case 0:
+            case 1:
                     return double(this.state.gamepadCount());
-            case "SpriteMultitouchJoystick::StickAngle":
-            case "SpriteMultitouchJoystick::this.gdUtil.StickAngle":
-            case "SpriteMultitouchJoystick::StickForce":
-            case "SpriteMultitouchJoystick::this.gdUtil.StickForce": {
+            case 2:
+            case 3:
+            case 4:
+            case 5: {
                     {
                         int separator = GDInstructionOperands::operator(arg, ",");
                         if (separator < 0) {
@@ -855,32 +936,32 @@ class GDInstructionOperands : JObjectBase
                         auto jo24 = this.state; auto jo25 = int(jdoubleToInt(this.number(String::substring(arg, 0, separator)))); auto jo26 = this.text(String::substring(arg, separator + 1)); return jo24.touchStick(jo25, jo26, String::endsWith(function, "StickAngle"));
                     }
                 }
-            case "Gamepads::StickAngle":
-            case "Gamepads::this.gdUtil.StickAngle":
-            case "Gamepads::StickForce":
-            case "Gamepads::this.gdUtil.StickForce": {
+            case 6:
+            case 7:
+            case 8:
+            case 9: {
                     {
                         int stickComma = GDInstructionOperands::operator(arg, ",");
                         auto jo27 = this.state; auto jo28 = int(jdoubleToInt(this.number(String::substring(arg, 0, stickComma)))); auto jo29 = this.text(String::substring(arg, stickComma + 1)); return jo27.stick(jo28, jo29, String::endsWith(function, "StickAngle"));
                     }
                 }
-            case "Gamepads::LastButtonID":
-            case "Gamepads::this.gdUtil.LastButtonID": {
+            case 10:
+            case 11: {
                     auto jo30 = this.state; return double(jo30.lastButtonId(int(jdoubleToInt(this.number(arg)))));
                 }
-            case "Gamepads::AxisValue":
-            case "Gamepads::this.gdUtil.AxisValue": {
+            case 12:
+            case 13: {
                     {
                         int lastComma = GDInstructionOperands::operator(arg, ",");
                         int firstComma = GDInstructionOperands::operator(String::substring(arg, 0, lastComma), ",");
                         auto jo31 = this.state; auto jo32 = int(jdoubleToInt(this.number(String::substring(arg, 0, firstComma)))); auto jo33 = this.text(String::substring(arg, firstComma + 1, lastComma)); return double(jo31.axisValue(jo32, jo33, this.text(String::substring(arg, lastComma + 1))));
                     }
                 }
-            case "SettingsDialog::NumberValue":
-            case "SettingsDialog::this.gdUtil.NumberValue": {
+            case 14:
+            case 15: {
                     auto jo34 = this.state.dialogs; return jo34.number(this.text(arg));
                 }
-            case "StrFind": {
+            case 16: {
                     {
                         int separator = GDInstructionOperands::operator(arg, ",");
                         if (separator < 0) {
@@ -890,45 +971,45 @@ class GDInstructionOperands : JObjectBase
                         return double(String::indexOf(searched, this.text(String::substring(arg, separator + 1))));
                     }
                 }
-            case "StrLength":
+            case 17:
                     return double(int(this.text(arg).length()));
-            case "DistanceBetweenPositions":
+            case 18:
                     return this.betweenPositions(arg, true);
-            case "DeviceSensors::OrientationAlpha":
-            case "DeviceSensors::this.gdUtil.OrientationAlpha":
+            case 19:
+            case 20:
                     return this.state.orientationAlpha();
-            case "DeviceSensors::OrientationBeta":
-            case "DeviceSensors::this.gdUtil.OrientationBeta":
+            case 21:
+            case 22:
                     return this.state.orientationBeta();
-            case "DeviceSensors::OrientationGamma":
-            case "DeviceSensors::this.gdUtil.OrientationGamma":
+            case 23:
+            case 24:
                     return this.state.orientationGamma();
-            case "SaveState::TimeSinceLastSave":
-            case "SaveState::this.gdUtil.TimeSinceLastSave":
+            case 25:
+            case 26:
                     return this.state.saves.elapsed(true, this.state.sceneTime());
-            case "SaveState::TimeSinceLastLoad":
-            case "SaveState::this.gdUtil.TimeSinceLastLoad":
+            case 27:
+            case 28:
                     return this.state.saves.elapsed(false, this.state.sceneTime());
-            case "ToRad":
+            case 29:
                     return Math::toRadians(this.number(arg));
-            case "ToDeg":
+            case 30:
                     return Math::toDegrees(this.number(arg));
-            case "cos":
+            case 31:
                     return Math::cos(this.number(arg));
-            case "sign":
+            case 32:
                     return Math::signum(this.number(arg));
-            case "sin":
+            case 33:
                     return Math::sin(this.number(arg));
-            case "atan2": {
+            case 34: {
                     int axes = GDInstructionOperands::operator(arg, ",");
                     auto jo35 = this.number(String::substring(arg, 0, axes)); return Math::atan2(jo35, this.number(String::substring(arg, axes + 1)));
                 }
-            case "AngleBetweenPositions":
+            case 35:
                     return this.betweenPositions(arg, false);
-            case "FindCenterOfObjects::CenterOfObjectsX":
-            case "FindCenterOfObjects::this.gdUtil.CenterOfObjectsX":
-            case "FindCenterOfObjects::CenterOfObjectsY":
-            case "FindCenterOfObjects::this.gdUtil.CenterOfObjectsY": {
+            case 36:
+            case 37:
+            case 38:
+            case 39: {
                     {
                         this.collect(GDInstructionOperands::path(arg), this.other_GDInstructionOperands);
                         bool horizontal = String::endsWith(function, "X");
@@ -947,88 +1028,88 @@ class GDInstructionOperands : JObjectBase
                         return (double(max) + double(min)) / 2.0;
                     }
                 }
-            case "DungeonGenerator::RoomID":
-            case "DungeonGenerator::this.gdUtil.RoomID":
-            case "DungeonGenerator::NeighborCount":
-            case "DungeonGenerator::this.gdUtil.NeighborCount": {
+            case 40:
+            case 41:
+            case 42:
+            case 43: {
                     this.collect(GDInstructionOperands::path(arg), this.other_GDInstructionOperands);
                     GDObject@ jo36; return (this.other_GDInstructionOperands.isEmpty() ? 0 : (((@jo36 = this.sourceLayer(this.other_GDInstructionOperands).gdObject) is null || true) ? this.numericVariable(jo36, (String::endsWith(function, "RoomID") ? "__DungeonGenerator.RoomID" : "__DungeonGenerator.Neighbors")) : this.numericVariable(jo36, (String::endsWith(function, "RoomID") ? "__DungeonGenerator.RoomID" : "__DungeonGenerator.Neighbors"))));
                 }
-            case "MinesweeperFunctions::NeighborCount":
-            case "MinesweeperFunctions::this.gdUtil.NeighborCount":
+            case 44:
+            case 45:
                     this.collect(GDInstructionOperands::path(arg), this.other_GDInstructionOperands);
                     return (this.other_GDInstructionOperands.isEmpty() ? 0 : this.numericVariable(this.sourceLayer(this.other_GDInstructionOperands).gdObject, GDInstructionOperands::GRID_NEIGHBORS));
-            case "Count":
+            case 46:
                     return double(this.countInstances(GDInstructionOperands::path(arg), true));
-            case "":
-            case "Variable":
-            case "VariableNumber":
+            case 47:
+            case 48:
+            case 49:
                     if (String::contains(arg, "][") || String::contains(arg, "].") || String::contains(arg, ".VariableString(") || String::contains(arg, "[\"")) {
                         auto jo37 = this.scope(arg); return this.numericVariable(jo37, this.structurePath(arg));
                     }
                     return this.number(arg);
-            case "GlobalVariable":
+            case 50:
                     return this.numericVariable(this.game, GDInstructionOperands::path(arg));
-            case "GetArgumentAsNumber": {
+            case 51: {
                     {
                         auto jo38 = jbox(GDInstructionOperands::unquote(arg)); string argument = String::trim(this.arguments.getOrDefault(jo38, Integer::valueOf(0)).toString());
                         return (argument.isEmpty() ? 0.0 : Double::parseDouble(argument));
                     }
                 }
-            case "SceneWindowWidth":
-            case "CameraWidth":
+            case 52:
+            case 53:
                     return double(this.util.SceneWindowWidth());
-            case "ScreenHeight":
-            case "SceneWindowHeight":
-            case "CameraHeight":
+            case 54:
+            case 55:
+            case 56:
                     return double(this.util.SceneWindowHeight());
-            case "MouseX":
-            case "CursorX": {
+            case 57:
+            case 58: {
                     double centerX = double(this.util.SceneWindowWidth()) / 2.0;
                     string mouseLayerX = this.cameraLayer(arg);
                     return double(this.state.projectedOrigin(mouseLayerX, true)) + centerX + jdiv(this.state.cameraZoom(mouseLayerX), (double(this.util.MouseX()) - centerX));
                 }
-            case "MouseY":
-            case "CursorY": {
+            case 59:
+            case 60: {
                     double centerY = double(this.util.SceneWindowHeight()) / 2.0;
                     string mouseLayerY = this.cameraLayer(arg);
                     return double(this.state.projectedOrigin(mouseLayerY, false)) + centerY + jdiv(this.state.cameraZoom(mouseLayerY), (double(this.util.MouseY()) - centerY));
                 }
-            case "min":
-            case "max": {
+            case 61:
+            case 62: {
                     int divider = GDInstructionOperands::operator(arg, ",");
                     double lhs = this.number(String::substring(arg, 0, divider));
                     double rhs = this.number(String::substring(arg, divider + 1));
                     return (("min" == function) ? Math::min(lhs, rhs) : Math::max(lhs, rhs));
                 }
-            case "lerp": {
+            case 63: {
                     int weight = GDInstructionOperands::operator(arg, ",");
                     int boundary = GDInstructionOperands::operator(String::substring(arg, 0, weight), ",");
                     double from = this.number(String::substring(arg, 0, boundary));
                     return from + (this.number(String::substring(arg, boundary + 1, weight)) - from) * this.number(String::substring(arg, weight + 1));
                 }
-            case "clamp": {
+            case 64: {
                     int last = GDInstructionOperands::operator(arg, ",");
                     int first = GDInstructionOperands::operator(String::substring(arg, 0, last), ",");
                     auto jo39 = this.number(String::substring(arg, first + 1, last)); auto jo40 = this.number(String::substring(arg, last + 1)); return Math::max(jo39, Math::min(jo40, this.number(String::substring(arg, 0, first))));
                 }
-            case "PinchGesture::CurrentCenterX":
-            case "PinchGesture::this.gdUtil.CurrentCenterX": {
+            case 65:
+            case 66: {
                     auto jo41 = this.state; return jo41.pinchCenter(true, this.text(arg));
                 }
-            case "PinchGesture::CurrentCenterY":
-            case "PinchGesture::this.gdUtil.CurrentCenterY": {
+            case 67:
+            case 68: {
                     auto jo42 = this.state; return jo42.pinchCenter(false, this.text(arg));
                 }
-            case "StartedTouchOrMouseCount":
-            case "StartedTouchCount":
+            case 69:
+            case 70:
                     return double(this.state.startedTouches());
-            case "StartedTouchOrMouseId":
-            case "StartedTouchId": {
+            case 71:
+            case 72: {
                     auto jo43 = this.state; return double(jo43.startedId(int(jdoubleToInt(this.number(arg)))));
                 }
-            case "TouchX":
-            case "TouchY": {
+            case 73:
+            case 74: {
                     string idExpression = arg;
                     int touchSeparator = GDInstructionOperands::operator(idExpression, ",");
                     while (touchSeparator >= 0) {
@@ -1038,7 +1119,7 @@ class GDInstructionOperands : JObjectBase
                     int touchId = int(jdoubleToInt(this.number(idExpression)));
                     return double(this.state.touchCoordinate(touchId, ("TouchX" == function)));
                 }
-            case "ToNumber":
+            case 75:
                     try {
                         return Double::parseDouble(this.text(arg));
                     } catch {
@@ -1049,57 +1130,57 @@ class GDInstructionOperands : JObjectBase
                         }
                         else { jthrow(jex1); }
                     }
-            case "sqrt":
+            case 76:
                     return Math::sqrt(this.number(arg));
-            case "mod": {
+            case 77: {
                     int moduloComma = GDInstructionOperands::operator(arg, ",");
                     double divisor = this.number(String::substring(arg, moduloComma + 1));
                     return (divisor == 0.0 ? 0 : (divisor == 0 ? jrem(divisor, this.number(String::substring(arg, 0, moduloComma))) : this.number(String::substring(arg, 0, moduloComma)) % divisor));
                 }
-            case "pow": {
+            case 78: {
                     int powerComma = GDInstructionOperands::operator(arg, ",");
                     auto jo44 = this.number(String::substring(arg, 0, powerComma)); return Math::pow(jo44, this.number(String::substring(arg, powerComma + 1)));
                 }
-            case "floor":
+            case 79:
                     return Math::floor(this.number(arg));
-            case "ReadPixels::this.gdUtil.ReadPixelRed":
-            case "ReadPixels::this.gdUtil.ReadPixelGreen":
-            case "ReadPixels::this.gdUtil.ReadPixelBlue":
-            case "ReadPixels::this.gdUtil.ReadPixelAlpha":
-            case "ReadPixels::ReadPixelRed":
-            case "ReadPixels::ReadPixelGreen":
-            case "ReadPixels::ReadPixelBlue":
-            case "ReadPixels::ReadPixelAlpha": {
+            case 80:
+            case 81:
+            case 82:
+            case 83:
+            case 84:
+            case 85:
+            case 86:
+            case 87: {
                     int pixelComma = GDInstructionOperands::operator(arg, ",");
                     int px = int(jdoubleToInt(this.number(String::substring(arg, 0, pixelComma))));
                     int py = int(jdoubleToInt(this.number(String::substring(arg, pixelComma + 1))));
                     return this.state.channel(function, px, py);
                 }
-            case "roundTo": {
+            case 88: {
                     int roundSeparator = GDInstructionOperands::operator(arg, ",");
                     double precision = Math::pow(10, this.number(String::substring(arg, roundSeparator + 1)));
                     return (precision == 0 ? jdiv(precision, Math::floor(this.number(String::substring(arg, 0, roundSeparator)) * precision + 0.5)) : Math::floor(this.number(String::substring(arg, 0, roundSeparator)) * precision + 0.5) / precision);
                 }
-            case "round":
+            case 89:
                     return Math::floor(this.number(arg) + 0.5);
-            case "ceil":
+            case 90:
                     return Math::ceil(this.number(arg));
-            case "ValuesOfMultipleObjects::AbsoluteCenterOfObjectsX":
-            case "ValuesOfMultipleObjects::AbsoluteCenterOfObjectsY":
-            case "ValuesOfMultipleObjects::this.gdUtil.AbsoluteCenterOfObjectsX":
-            case "ValuesOfMultipleObjects::this.gdUtil.AbsoluteCenterOfObjectsY":
+            case 91:
+            case 92:
+            case 93:
+            case 94:
                     return this.groupCenter(arg, String::endsWith(function, "X"));
-            case "PlayingCard::Value":
-            case "PlayingCard::this.gdUtil.Value":
-            case "PlayingCard::SuiteId":
-            case "PlayingCard::this.gdUtil.SuiteId": {
+            case 95:
+            case 96:
+            case 97:
+            case 98: {
                     auto jo45 = this.number(arg); return GDInstructionOperands::cardNumber(jo45, String::replace(String::substring(function, String::lastIndexOf(function, "::") + 2), "this.gdUtil.", ""));
                 }
-            case "PlayingCard::Count":
-            case "PlayingCard::this.gdUtil.Count":
+            case 99:
+            case 100:
                     return double(GDInstructionOperands::RANKS_PER_SUIT * GDInstructionOperands::SUITS);
-            case "RectangleMovement::DistanceToClosestEdge":
-            case "RectangleMovement::this.gdUtil.DistanceToClosestEdge": {
+            case 101:
+            case 102: {
                     {
                         int edgeSeparator = GDInstructionOperands::operator(arg, ",");
                         if (edgeSeparator < 0) {
@@ -1117,17 +1198,17 @@ class GDInstructionOperands : JObjectBase
                         return GDInstructionOperands::distanceToClosestEdge(center, this.sourceLayer(this.other_GDInstructionOperands));
                     }
                 }
-            case "PlayingCard::MaxValue":
-            case "PlayingCard::this.gdUtil.MaxValue":
+            case 103:
+            case 104:
                     return double(GDInstructionOperands::RANKS_PER_SUIT - 1);
-            case "CurvedMovement::PathEndX":
-            case "CurvedMovement::PathEndY":
-            case "CurvedMovement::this.gdUtil.PathEndX":
-            case "CurvedMovement::this.gdUtil.PathEndY": {
+            case 105:
+            case 106:
+            case 107:
+            case 108: {
                     auto jo46 = this.state.curves; auto jo47 = this.text(arg); return jo46.endpoint(jo47, String::endsWith(function, "X"));
                 }
-            case "XFromAngleAndDistance":
-            case "YFromAngleAndDistance": {
+            case 109:
+            case 110: {
                     {
                         int splitAt = GDInstructionOperands::operator(arg, ",");
                         if (splitAt < 0) {
@@ -1138,26 +1219,26 @@ class GDInstructionOperands : JObjectBase
                         return distance * ((String::startsWith(function, "X") ? Math::cos(radians) : Math::sin(radians)));
                     }
                 }
-            case "Choose::RandomNumber":
-            case "Choose::this.gdUtil.RandomNumber":
+            case 111:
+            case 112:
                     return GDInstructionOperands::parseChoice(this.choose(arg));
-            case "RandomWithStep": {
+            case 113: {
                     int stepSeparator = GDInstructionOperands::operator(arg, ",");
                     int limitSeparator = GDInstructionOperands::operator(String::substring(arg, 0, stepSeparator), ",");
                     auto jo48 = int(jdoubleToInt(this.number(String::substring(arg, 0, limitSeparator)))); auto jo49 = int(jdoubleToInt(this.number(String::substring(arg, limitSeparator + 1, stepSeparator)))); return this.util.RandomWithStep(jo48, jo49, int(jdoubleToInt(this.number(String::substring(arg, stepSeparator + 1)))));
                 }
-            case "Noise::Seed":
-            case "Noise::this.gdUtil.Seed":
+            case 114:
+            case 115:
                     return double(this.state.noise.seed());
-            case "Noise::Simplex2":
-            case "Noise::this.gdUtil.Simplex2": {
+            case 116:
+            case 117: {
                     {
                         int noiseSeparator = GDInstructionOperands::operator(arg, ",");
                         auto jo50 = this.state; auto jo51 = this.number(String::substring(arg, 0, noiseSeparator)); return jo50.noise2d("", jo51, this.number(String::substring(arg, noiseSeparator + 1)));
                     }
                 }
-            case "Noise::Noise2d":
-            case "Noise::this.gdUtil.Noise2d": {
+            case 118:
+            case 119: {
                     {
                         int noiseSecondComma = GDInstructionOperands::operator(arg, ",");
                         int noiseFirstComma = GDInstructionOperands::operator(String::substring(arg, 0, noiseSecondComma), ",");
@@ -1165,8 +1246,8 @@ class GDInstructionOperands : JObjectBase
                         auto jo52 = this.state; auto jo53 = this.number(String::substring(arg, noiseFirstComma + 1, noiseSecondComma)); return jo52.noise2d(generator, jo53, this.number(String::substring(arg, noiseSecondComma + 1)));
                     }
                 }
-            case "ExtendedMath::Map":
-            case "ExtendedMath::this.gdUtil.Map": {
+            case 120:
+            case 121: {
                     {
                         double[]@ numbers = array<double>(5);
                         int end = int(arg.length());
@@ -1181,46 +1262,46 @@ class GDInstructionOperands : JObjectBase
                         return numbers[3] + jdiv((numbers[2] - numbers[1]), (numbers[0] - numbers[1]) * (numbers[4] - numbers[3]));
                     }
                 }
-            case "RandomFloat":
+            case 122:
                     return double(this.util.RandomFloat(this.number(arg)));
-            case "RandomFloatInRange": {
+            case 123: {
                     int floatComma = GDInstructionOperands::operator(arg, ",");
                     auto jo54 = this.number(String::substring(arg, 0, floatComma)); return double(this.util.RandomFloatInRange(jo54, this.number(String::substring(arg, floatComma + 1))));
                 }
-            case "RandomInRange": {
+            case 124: {
                     int comma = GDInstructionOperands::operator(arg, ",");
                     auto jo55 = int(jdoubleToInt(this.number(String::substring(arg, 0, comma)))); return double(this.util.RandomInRange(jo55, int(jdoubleToInt(this.number(String::substring(arg, comma + 1))))));
                 }
-            case "Random":
+            case 125:
                     return this.util.Random(int(jdoubleToInt(this.number(arg))));
-            case "DialogueTree::OptionsCount":
-            case "DialogueTree::this.gdUtil.OptionsCount":
+            case 126:
+            case 127:
                     return double(this.state.dialogue.optionCount());
-            case "AngleDifference": {
+            case 128: {
                     int angleSeparator = GDInstructionOperands::operator(arg, ",");
                     return Math::IEEEremainder(this.number(String::substring(arg, 0, angleSeparator)) - this.number(String::substring(arg, angleSeparator + 1)), 360.0);
                 }
-            case "exp":
+            case 129:
                     return Math::exp(this.number(arg));
-            case "abs":
+            case 130:
                     return Math::abs(this.number(arg));
-            case "MousePointerLock::MovementX":
-            case "MousePointerLock::this.gdUtil.MovementX":
-            case "MousePointerLock::MovementY":
-            case "MousePointerLock::this.gdUtil.MovementY": {
+            case 131:
+            case 132:
+            case 133:
+            case 134: {
                     auto jo56 = this.util.MouseX(); this.state.relativePointer.hover(jo56, this.util.MouseY());
                     return (String::endsWith(function, "MovementX") ? this.state.relativePointer.dx : this.state.relativePointer.dy);
                 }
-            case "MousePointerLock::TouchSpeedFactor":
-            case "MousePointerLock::this.gdUtil.TouchSpeedFactor":
+            case 135:
+            case 136:
                     return this.state.relativePointer.touchSpeed;
-            case "MousePointerLock::TouchX":
-            case "MousePointerLock::this.gdUtil.TouchX":
-            case "MousePointerLock::TouchY":
-            case "MousePointerLock::this.gdUtil.TouchY": {
+            case 137:
+            case 138:
+            case 139:
+            case 140: {
                     auto jo57 = this.state; auto jo58 = int(jdoubleToInt(this.number(arg))); return double(jo57.touchCoordinate(jo58, String::endsWith(function, "TouchX")));
                 }
-            case "WithThreeJS::this.gdUtil.CameraAngle": {
+            case 141: {
                     string axis = this.text(arg);
                     if (("X" == axis)) {
                         return -Math::IEEEremainder(this.state.cameraPitch, 360);
@@ -1230,86 +1311,86 @@ class GDInstructionOperands : JObjectBase
                     }
                     jthrow(UnsupportedOperationException().jinit_UnsupportedOperationException("Camera axis " + axis));
                 }
-            case "TimerElapsedTime": {
+            case 142: {
                     auto jo59 = this.state; return jo59.timerSeconds(this.text(arg));
                 }
-            case "Raycaster3D::IntersectionX":
-            case "Raycaster3D::this.gdUtil.IntersectionX":
+            case 143:
+            case 144:
                     return this.state.intersectionX;
-            case "Raycaster3D::IntersectionY":
-            case "Raycaster3D::this.gdUtil.IntersectionY":
+            case 145:
+            case 146:
                     return this.state.intersectionY;
-            case "ColorConversion::Hue":
-            case "ColorConversion::this.gdUtil.Hue":
+            case 147:
+            case 148:
                     return GDRecolorizer_Hsl().jinit_GDRecolorizer_Hsl(GDInstruction::tintColor(this.text(arg))).hue * 360.0;
-            case "ColorConversion::Saturation":
-            case "ColorConversion::this.gdUtil.Saturation":
+            case 149:
+            case 150:
                     return GDRecolorizer_Hsl().jinit_GDRecolorizer_Hsl(GDInstruction::tintColor(this.text(arg))).saturation * 100.0;
-            case "ColorConversion::Lightness":
-            case "ColorConversion::this.gdUtil.Lightness":
+            case 151:
+            case 152:
                     return GDRecolorizer_Hsl().jinit_GDRecolorizer_Hsl(GDInstruction::tintColor(this.text(arg))).lightness * 100.0;
-            case "LinkTools::CostSum":
-            case "LinkTools::this.gdUtil.CostSum":
+            case 153:
+            case 154:
                     this.collect(String::trim(arg), this.other_GDInstructionOperands);
                     if (this.other_GDInstructionOperands.isEmpty()) {
                         return 0.0;
                     }
                     return this.numericVariable(this.sourceLayer(this.other_GDInstructionOperands).gdObject, GDLinkedGrid::DISTANCE);
-            case "FPS::FPS":
-            case "FPS::PreciseFPS":
+            case 155:
+            case 156:
                     return this.state.frameRate();
-            case "TimeDelta":
+            case 157:
                     return this.util.TimeDelta();
-            case "SoundChannelVolume":
-            case "MusicChannelVolume": {
+            case 158:
+            case 159: {
                     {
                         auto jo60 = ((("SoundChannelVolume" == function) ? this.game.soundChannels : this.game.musicChannels)); GDGlobals_Channel@ volumeChannel = cast<GDGlobals_Channel>(jo60.get(Integer::valueOf(int(jdoubleToInt(this.number(arg))))));
                         return (volumeChannel is null ? 0 : double(volumeChannel.volume) + volumeChannel.volumeFraction);
                     }
                 }
-            case "MusicChannelPlayingOffset": {
+            case 160: {
                     GDGlobals_Channel@ music = cast<GDGlobals_Channel>(this.game.musicChannels.get(Integer::valueOf(int(jdoubleToInt(this.number(arg))))));
                     return (music is null ? 0 : double(music.player.getMediaTime()) / 1000000.0);
                 }
-            case "TimeFromStart":
+            case 161:
                     return double(this.state.sceneTime()) * (4611686018427388.0 / 1125899906842624.0 / 4096.0);
-            case "TimeScale":
+            case 162:
                     return this.state.timeScale;
-            case "LayerTimeScale": {
+            case 163: {
                     auto jo61 = this.state.layerTimeScale; auto jo62 = jbox(this.text(arg)); return (cast<JDouble>(jo61.getOrDefault(jo62, Double::valueOf(1.0)))).doubleValue();
                 }
-            case "Time":
+            case 164:
                     return double(this.util.Time(this.text(arg)));
-            case "CameraZoom": {
+            case 165: {
                     auto jo63 = this.state; return jo63.cameraZoom(this.cameraLayer(arg));
                 }
-            case "CameraX":
-            case "CameraCenterX": {
+            case 166:
+            case 167: {
                     auto jo64 = this.state; return double(jo64.cameraLeft(this.cameraLayer(arg))) + double(this.util.SceneWindowWidth()) / 2.0;
                 }
-            case "CameraY":
-            case "CameraCenterY": {
+            case 168:
+            case 169: {
                     auto jo65 = this.state; return double(jo65.cameraTop(this.cameraLayer(arg))) + double(this.util.SceneWindowHeight()) / 2.0;
                 }
-            case "CameraRotation":
-            case "VueRotation":
-            case "CameraAngle": {
+            case 170:
+            case 171:
+            case 172: {
                     auto jo66 = this.state.cameraAngles; auto jo67 = jbox(this.cameraLayer(arg)); return (cast<JDouble>(jo66.getOrDefault(jo67, Double::valueOf(0.0)))).doubleValue();
                 }
-            case "CameraBorderLeft": {
+            case 173: {
                     auto jo68 = this.state; return double(jo68.cameraLeft(this.cameraLayer(arg)));
                 }
-            case "CameraBorderTop": {
+            case 174: {
                     auto jo69 = this.state; return double(jo69.cameraTop(this.cameraLayer(arg)));
                 }
-            case "CameraBorderRight": {
+            case 175: {
                     auto jo70 = this.state; return double(jo70.cameraLeft(this.cameraLayer(arg)) + this.util.SceneWindowWidth());
                 }
-            case "CameraBorderBottom": {
+            case 176: {
                     auto jo71 = this.state; return double(jo71.cameraTop(this.cameraLayer(arg)) + this.util.SceneWindowHeight());
                 }
-            case "ArrayTools::IndexOf":
-            case "ArrayTools::this.gdUtil.IndexOf": {
+            case 177:
+            case 178: {
                     int splitAt = GDInstructionOperands::operator(arg, ",");
                     if (splitAt < 0) {
                         return double(-1);
@@ -1328,11 +1409,11 @@ class GDInstructionOperands : JObjectBase
                     }
                     return double(-1);
                 }
-            case "Inventory::Count":
-            case "Inventories::ItemCount":
-            case "Inventories::this.gdUtil.ItemCount":
-            case "Inventories::ItemCapacity":
-            case "Inventories::this.gdUtil.ItemCapacity": {
+            case 179:
+            case 180:
+            case 181:
+            case 182:
+            case 183: {
                     int separator = GDInstructionOperands::operator(arg, ",");
                     if (separator < 0) {
                         return 0.0;
@@ -1344,14 +1425,14 @@ class GDInstructionOperands : JObjectBase
                     }
                     return this.numericVariable(this.scene, "Inventories." + inventoryName + "." + itemName + ((String::endsWith(function, "ItemCapacity") ? ".Capacity" : ".Count")));
                 }
-            case "SceneInstancesCount":
+            case 184:
                     return double(this.countInstances(GDInstructionOperands::path(arg), false));
-            case "PickedInstancesCount":
+            case 185:
                     return double(this.countInstances(GDInstructionOperands::path(arg), true));
-            case "VariableChildCount": {
+            case 186: {
                     auto jo72 = this.scope(arg); return double(this.variables.count(jo72, (String::contains(arg, "][") ? this.structurePath(arg) : GDInstructionOperands::path(arg))));
                 }
-            case "GlobalVariableChildCount":
+            case 187:
                     return double(this.variables.count(this.game, GDInstructionOperands::path(arg)));
             default: {
                     int dot = String::indexOf(function, uint16('.'));
@@ -1419,16 +1500,18 @@ class GDInstructionOperands : JObjectBase
                         }
                         if (String::startsWith(method, "PlatformerObject::")) {
                             string setting = String::replace(String::substring(method, behaviorSeparator + 2), "this.gdUtil.", "");
-                            switch (setting) {
-                            case "Gravity":
+                            { string jswitch5 = setting; int jcase5 = -1;
+                            if (jswitch5 == "Gravity") { jcase5 = 0; } else if (jswitch5 == "MaxFallingSpeed") { jcase5 = 1; } else if (jswitch5 == "JumpSustainTime") { jcase5 = 2; } else if (jswitch5 == "JumpSpeed") { jcase5 = 3; }
+                            switch (jcase5) {
+                            case 0:
                                     return this.state.platforms.gravity(layer);
-                            case "MaxFallingSpeed":
+                            case 1:
                                     return this.state.platforms.maxFall(layer);
-                            case "JumpSustainTime":
+                            case 2:
                                     return this.state.platforms.sustain(layer);
-                            case "JumpSpeed":
+                            case 3:
                                     return this.state.platforms.jumpSpeed(layer);
-                            }
+                            } }
                         }
                         if (String::startsWith(method, "PlatformerEvaluator::")) {
                             string measurement = String::replace(String::substring(method, behaviorSeparator + 2), "this.gdUtil.", "");
@@ -1636,7 +1719,7 @@ class GDInstructionOperands : JObjectBase
                         return this.expressionProperty(layer.gdObject, method);
                     }
                 }
-            }
+            } }
             jthrow(IllegalArgumentException().jinit_IllegalArgumentException("Unsupported numeric expression " + expression));
         }
         if (this.arguments.containsKey(jbox(expression))) {
@@ -1789,24 +1872,28 @@ namespace GDInstructionOperands
 
     bool compare(double left, string op, double right)
     {
-        switch (op) {
-        case "=":
-        case "==":
+        { string jswitch0 = op; int jcase0 = -1;
+        switch (int(jswitch0.length())) {
+        case 1: if (jswitch0 == "=") { jcase0 = 0; } else if (jswitch0 == "<") { jcase0 = 4; } else if (jswitch0 == ">") { jcase0 = 6; } break;
+        case 2: if (jswitch0 == "==") { jcase0 = 1; } else if (jswitch0 == "!=") { jcase0 = 2; } else if (jswitch0 == "<>") { jcase0 = 3; } else if (jswitch0 == "<=") { jcase0 = 5; } else if (jswitch0 == ">=") { jcase0 = 7; } break; }
+        switch (jcase0) {
+        case 0:
+        case 1:
                 return left == right;
-        case "!=":
-        case "<>":
+        case 2:
+        case 3:
                 return left != right;
-        case "<":
+        case 4:
                 return left < right;
-        case "<=":
+        case 5:
                 return left <= right;
-        case ">":
+        case 6:
                 return right < left;
-        case ">=":
+        case 7:
                 return right <= left;
         default:
                 jthrow(IllegalArgumentException().jinit_IllegalArgumentException("Comparison " + op));
-        }
+        } }
         return false;
     }
     
@@ -1861,59 +1948,77 @@ namespace GDInstructionOperands
 
     double property(GDObject@ anyType, string name)
     {
-        switch (name) {
-        case "Opacity":
+        { string jswitch1 = name; int jcase1 = -1;
+        switch (int(jswitch1.length())) {
+        case 7: if (jswitch1 == "Opacity") { jcase1 = 0; } else if (jswitch1 == "CenterX") { jcase1 = 11; } else if (jswitch1 == "CenterY") { jcase1 = 13; } break;
+        case 11: if (jswitch1 == "CurrentTime") { jcase1 = 1; } break;
+        case 8: if (jswitch1 == "Duration") { jcase1 = 2; } break;
+        case 6: if (jswitch1 == "Volume") { jcase1 = 3; } else if (jswitch1 == "Height") { jcase1 = 6; } else if (jswitch1 == "ZOrder") { jcase1 = 21; } else if (jswitch1 == "ScaleX") { jcase1 = 23; } else if (jswitch1 == "ScaleY") { jcase1 = 24; } break;
+        case 13: if (jswitch1 == "PlaybackSpeed") { jcase1 = 4; } break;
+        case 5: if (jswitch1 == "Width") { jcase1 = 5; } else if (jswitch1 == "Angle") { jcase1 = 25; } break;
+        case 1: if (jswitch1 == "X") { jcase1 = 7; } else if (jswitch1 == "Y") { jcase1 = 8; } break;
+        case 15: if (jswitch1 == "BoundingBoxLeft") { jcase1 = 9; } break;
+        case 14: if (jswitch1 == "BoundingBoxTop") { jcase1 = 10; } break;
+        case 18: if (jswitch1 == "BoundingBoxCenterX") { jcase1 = 12; } else if (jswitch1 == "BoundingBoxCenterY") { jcase1 = 14; } break;
+        case 16: if (jswitch1 == "BoundingBoxRight") { jcase1 = 15; } break;
+        case 17: if (jswitch1 == "BoundingBoxBottom") { jcase1 = 16; } break;
+        case 9: if (jswitch1 == "Animation") { jcase1 = 17; } else if (jswitch1 == "Direction") { jcase1 = 22; } break;
+        case 19: if (jswitch1 == "AnimationSpeedScale") { jcase1 = 18; } break;
+        case 22: if (jswitch1 == "SpineObject::Animation") { jcase1 = 19; } break;
+        case 35: if (jswitch1 == "SpineObject::SpineObject::Animation") { jcase1 = 20; } break; }
+        switch (jcase1) {
+        case 0:
                 return double(anyType.opacity);
-        case "CurrentTime":
+        case 1:
                 return anyType.video.time();
-        case "Duration":
+        case 2:
                 return anyType.video.duration();
-        case "Volume":
+        case 3:
                 return anyType.video.volume();
-        case "PlaybackSpeed":
+        case 4:
                 return 1.0;
-        case "Width":
+        case 5:
                 return double(anyType.width);
-        case "Height":
+        case 6:
                 return double(anyType.height);
-        case "X":
+        case 7:
                 return double(anyType.X());
-        case "Y":
+        case 8:
                 return double(anyType.Y());
-        case "BoundingBoxLeft":
+        case 9:
                 return double(anyType.X()) + double(anyType.width) * 0.5 - GDInstructionOperands::halfExtent(anyType, true);
-        case "BoundingBoxTop":
+        case 10:
                 return double(anyType.Y()) + double(anyType.height) * 0.5 - GDInstructionOperands::halfExtent(anyType, false);
-        case "CenterX":
-        case "BoundingBoxCenterX":
+        case 11:
+        case 12:
                 return double(anyType.X()) + double(anyType.width) * (0.5 - anyType.maskAnchorX);
-        case "CenterY":
-        case "BoundingBoxCenterY":
+        case 13:
+        case 14:
                 return double(anyType.Y()) + double(anyType.height) * (0.5 - anyType.maskAnchorY);
-        case "BoundingBoxRight":
+        case 15:
                 return double(anyType.X()) + double(anyType.width) * 0.5 + GDInstructionOperands::halfExtent(anyType, true);
-        case "BoundingBoxBottom":
+        case 16:
                 return double(anyType.Y()) + double(anyType.height) * 0.5 + GDInstructionOperands::halfExtent(anyType, false);
-        case "Animation":
+        case 17:
                 return double(anyType.animation);
-        case "AnimationSpeedScale":
+        case 18:
                 return double(anyType.timeScale);
-        case "SpineObject::Animation":
-        case "SpineObject::SpineObject::Animation":
+        case 19:
+        case 20:
                 return double(anyType.animationMixingDuration);
-        case "ZOrder":
+        case 21:
                 return double(anyType.zOrder - anyType.placementDepthBase);
-        case "Direction":
+        case 22:
                 return double(anyType.directionOrAngle());
-        case "ScaleX":
+        case 23:
                 return double(anyType.scaleX);
-        case "ScaleY":
+        case 24:
                 return double(anyType.scaleY);
-        case "Angle":
+        case 25:
                 return double(anyType.Angle());
         default:
                 jthrow(IllegalArgumentException().jinit_IllegalArgumentException("Object property " + name));
-        }
+        } }
         return 0.0;
     }
     

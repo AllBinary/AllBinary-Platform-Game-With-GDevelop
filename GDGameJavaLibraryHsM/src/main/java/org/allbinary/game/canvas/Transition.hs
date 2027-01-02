@@ -186,7 +186,7 @@ init_8 this layer name horizontal target easing start duration destroy = do
         jset (this).owner ((jget (layer).gdObject))
         jset (this).name (jforceString (name))
         jset (this).horizontal (horizontal)
-        jset (this).distance ((target - ((if horizontal then (jio (GDGameLayer.getXP layer)) else (jio (GDGameLayer.getYP layer))))))
+        jset (this).distance ((target - ((Prelude.fromIntegral ((if horizontal then (jio (GDGameLayer.getXP layer)) else (jio (GDGameLayer.getYP layer))))))))
         jset (this).easing (jforceString (easing))
         jset (this).start (start)
         jset (this).duration (duration)
@@ -202,8 +202,8 @@ progress_super object_ a1 = (progress_impl (javaCast object_ :: Transition)) a1
 
 progress_impl :: Transition -> Int64 -> IO (Double)
 progress_impl this !now = do
-        hoisted_N66691 <- jpure ((jget (this).duration))
-        jpure ((if (hoisted_N66691 <= 0) then 1.0 else (jmax (0) (jmin (1) ((Prelude.fromIntegral ((now - (jget (this).start)))) / (Prelude.fromIntegral (jget (this).duration)))))))
+        hoisted_N66791 <- jpure ((jget (this).duration))
+        jpure ((if (hoisted_N66791 <= ((0 :: Int64))) then 1.0 else (jmax (0 :: Double) (jmin (1 :: Double) (((Prelude.fromIntegral ((now - (jget (this).start))))) / (Prelude.fromIntegral (jget (this).duration)))))))
 
 
 -- throws Exception
@@ -219,11 +219,11 @@ update_impl this !now = do
         when (((jget ((jget (this).layer)).gdObject) /= (jget (this).owner)) || (jio (GDGameLayer.isDestroyed ((jget (this).layer))))) $ do
             javaReturn (True :: Bool)
         t <- (Transition.progress this now)
-        hoisted_N66998 <- (GDPositionTweens.eased (t) (jget (this).easing))
-        Control.Monad.void (Transition.apply this (hoisted_N66998))
-        when ((t >= 1.0) && (jget (this).destroy)) $ do
+        hoisted_N67165 <- (GDPositionTweens.eased (t) (jget (this).easing))
+        Control.Monad.void (Transition.apply this (hoisted_N67165))
+        when ((t >= ((1 :: Double))) && (jget (this).destroy)) $ do
             Control.Monad.void (GDGameLayer.setDestroyed ((jget (this).layer)) True)
-        jpure ((t >= 1.0))
+        jpure ((t >= ((1 :: Double))))
 
 
 -- throws Exception
@@ -235,34 +235,34 @@ apply_super object_ a1 = (apply_impl (javaCast object_ :: Transition)) a1
 
 apply_impl :: Transition -> Double -> IO (())
 apply_impl this !progress = do
-        amount <- jpure ((Prelude.fromInteger (jnumericInteger (jroundd ((jget (this).distance) * progress)))))
+        amount <- jpure ((jint (Prelude.fromIntegral (jroundd ((jget (this).distance) * progress)))))
         delta <- jpure ((jint (amount - (jget (this).advanced))))
         jset (this).advanced (amount)
-        otherAmount <- jpure ((Prelude.fromInteger (jnumericInteger (jroundd ((jget (this).otherDistance) * progress)))))
+        otherAmount <- jpure ((jint (Prelude.fromIntegral (jroundd ((jget (this).otherDistance) * progress)))))
         otherDelta <- jpure ((jint (otherAmount - (jget (this).otherAdvanced))))
         jset (this).otherAdvanced (otherAmount)
         readIORef (this).scaling >>= \javaGuardValue_ -> if javaGuardValue_ then do
-            jset ((jget (this).owner)).scaleX ((jd2f (((jf2d (jget (this).initialScaleX)) + ((jget (this).distance) * progress)))))
-            jset ((jget (this).owner)).scaleY ((jd2f (((jf2d (jget (this).initialScaleY)) + ((jget (this).otherDistance) * progress)))))
-            Control.Monad.void (GDGameLayer.updateGDObject ((jget (this).layer)) 0)
+            jset ((jget (this).owner)).scaleX ((jd2f ((((jf2d (jget (this).initialScaleX))) + ((jget (this).distance) * progress)))))
+            jset ((jget (this).owner)).scaleY ((jd2f ((((jf2d (jget (this).initialScaleY))) + ((jget (this).otherDistance) * progress)))))
+            Control.Monad.void (GDGameLayer.updateGDObject ((jget (this).layer)) (0 :: Int64))
         else readIORef (this).resizing >>= \javaGuardValue_ -> if javaGuardValue_ then do
             dimension <- jpure ((jmax (0) (jint ((jget (this).initialSize) + amount))))
             Control.Monad.void (GDObject.updateSize ((jget ((jget (this).layer)).gdObject)) (if (jget (this).horizontal) then dimension else (jget ((jget ((jget (this).layer)).gdObject)).width)) (if (jget (this).horizontal) then (jget ((jget ((jget (this).layer)).gdObject)).height) else dimension))
             Control.Monad.void (GDGameLayer.updateSize ((jget (this).layer)))
         else readIORef (this).alpha >>= \javaGuardValue_ -> if javaGuardValue_ then do
-            jset ((jget ((jget (this).layer)).gdObject)).opacity ((jd2f (((jf2d (jget (this).initialOpacity)) + ((jget (this).distance) * progress)))))
-            Control.Monad.void (GDGameLayer.updateGDObject ((jget (this).layer)) 0)
+            jset ((jget ((jget (this).layer)).gdObject)).opacity ((jd2f ((((jf2d (jget (this).initialOpacity))) + ((jget (this).distance) * progress)))))
+            Control.Monad.void (GDGameLayer.updateGDObject ((jget (this).layer)) (0 :: Int64))
         else readIORef (this).angular >>= \javaGuardValue_ -> if javaGuardValue_ then do
             when (delta /= 0) $ do
                 Control.Monad.void (GDObject.setAngle_j2 ((jget ((jget (this).layer)).gdObject)) (Prelude.fromIntegral (Prelude.fromIntegral ((jint ((jget (this).initialAngle) + amount))) :: Int16)) (jget (this).layer))
         else when ((delta /= 0) || (otherDelta /= 0)) $ do
-            hoisted_N67648 <- (GDGameLayer.getXP ((jget (this).layer)))
-            hoisted_N67673 <- jpure ((jget (this).horizontal))
-            hoisted_N67707 <- (GDGameLayer.getYP ((jget (this).layer)))
-            hoisted_N67732 <- jpure ((jget (this).horizontal))
-            hoisted_N67762 <- (GDGameLayer.getZP ((jget (this).layer)))
-            Control.Monad.void (GDGameLayer.setPosition ((jget (this).layer)) (hoisted_N67648 + ((if hoisted_N67673 then delta else otherDelta))) (hoisted_N67707 + ((if hoisted_N67732 then otherDelta else delta))) (hoisted_N67762))
-            Control.Monad.void (GDGameLayer.updateGDObject ((jget (this).layer)) 0)
+            hoisted_N67908 <- (GDGameLayer.getXP ((jget (this).layer)))
+            hoisted_N67940 <- jpure ((jget (this).horizontal))
+            hoisted_N67980 <- (GDGameLayer.getYP ((jget (this).layer)))
+            hoisted_N68012 <- jpure ((jget (this).horizontal))
+            hoisted_N68047 <- (GDGameLayer.getZP ((jget (this).layer)))
+            Control.Monad.void (GDGameLayer.setPosition ((jget (this).layer)) (jint (hoisted_N67908 + ((if hoisted_N67940 then delta else otherDelta)))) (jint (hoisted_N67980 + ((if hoisted_N68012 then otherDelta else delta)))) (hoisted_N68047))
+            Control.Monad.void (GDGameLayer.updateGDObject ((jget (this).layer)) (0 :: Int64))
         pure ()
 
 

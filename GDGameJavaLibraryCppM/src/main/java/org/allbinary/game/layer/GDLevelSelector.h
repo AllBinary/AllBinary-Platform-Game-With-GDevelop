@@ -60,7 +60,7 @@ class GDLevelSelector
              {
 
     private: static JavaVar<GDLevelSelector*>& NONE_owner();
-    public: static /*final*/JavaFin<GDLevelSelector*> NONE;
+    public: static JavaOwned<JavaVar<GDLevelSelector*>, &NONE_owner> NONE;
 
     public: using JavaTwoStep = void;
     public: explicit GDLevelSelector(JavaBlank javaBlank);

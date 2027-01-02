@@ -23,17 +23,20 @@ type PathFindingBehavior =
     static member instance with get() : PathFindingBehavior = (PathFindingBehavior.jclinit(); PathFindingBehavior.jcell_instance) and set (jvalue: PathFindingBehavior) = (PathFindingBehavior.jclinit(); PathFindingBehavior.jcell_instance <- jvalue)
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not PathFindingBehavior.jclinitDone then
-            PathFindingBehavior.jclinitDone <- true
-            PathFindingBehavior.jclinitBody()
+        if not PathFindingBehavior.jclinitDone then PathFindingBehavior.jclinitRun()
+    static member private jclinitRun() : unit =
+        PathFindingBehavior.jclinitDone <- true
+        try PathFindingBehavior.jclinitBody() with jex -> JR.clinitFailed(jex)
     static member private jclinitBody() : unit =
         PathFindingBehavior.jcell_instance <- (new PathFindingBehavior())
         ()
     
     static member getInstance() : PathFindingBehavior =
+        PathFindingBehavior.jclinit()
         PathFindingBehavior.instance
     
     new () =
+        PathFindingBehavior.jclinit()
         { inherit GDBehavior() }
     
     override this.process_(gameLayerList: BasicArrayList, index: int, graphics: Graphics) : bool =

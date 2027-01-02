@@ -52,10 +52,10 @@ instance (a ~ (Int)) => JavaFieldOf.JFieldOf "seedField" GDNoise2D a where
     jfieldOf object = object.seedField
 
 sKEW :: Double
-sKEW = ((((Prelude.sqrt 3) - 1.0)) / 2.0)
+sKEW = ((((Prelude.sqrt (3 :: Double)) - ((1 :: Double)))) / ((2 :: Double)))
 
 uNSKEW :: Double
-uNSKEW = (((3.0 - (Prelude.sqrt 3))) / 6.0)
+uNSKEW = (((((3 :: Double)) - (Prelude.sqrt (3 :: Double)))) / ((6 :: Double)))
 
 x :: JavaArray (Int)
 x = (jarrayFromList [1, (Prelude.negate 1), 1, (Prelude.negate 1), 1, (Prelude.negate 1), 1, (Prelude.negate 1), 0, 0, 0, 0] :: JavaArray Int)
@@ -120,7 +120,7 @@ setSeed_super object_ a1 = (setSeed_impl (javaCast object_ :: GDNoise2D)) a1
 setSeed_impl :: GDNoise2D -> Int -> IO (())
 setSeed_impl this !seed = do
         jset (this).seedField (seed)
-        random <- (Random.new_1 seed)
+        random <- (Random.new_1 (Prelude.fromIntegral seed))
         forM_ [0 .. (jlength (jget (this).permutation)) - 1] $ \i -> javaIteration (pure ()) $ do
             j <- (Random.nextInt random (jint (i + 1)))
             jsetIndex ((jget (this).permutation)) (i) ((jindex ((jget (this).permutation)) (j)))
@@ -138,11 +138,11 @@ contribution_impl :: GDNoise2D -> Int -> Int -> Double -> Double -> IO (Double)
 contribution_impl this !i !j !x_Local !y_Local = do
     javaCatchReturn $ do
         weight <- jpure (((0.5 - (x_Local * x_Local)) - (y_Local * y_Local)))
-        when (weight <= 0.0) $ do
-            javaReturn (0.0 :: Double)
+        when (weight <= ((0 :: Double))) $ do
+            javaReturn ((0 :: Double) :: Double)
         gradient <- jpure ((jirem (jindex ((jget (this).permutation)) ((((jint (i + (jindex ((jget (this).permutation)) ((j Data.Bits..&. 255)))))) Data.Bits..&. 255))) (jlength GDNoise2D.x)))
         square <- jpure ((weight * weight))
-        jpure (((square * square) * (((x_Local * (Prelude.fromIntegral (jindex GDNoise2D.x (gradient)))) + (y_Local * (Prelude.fromIntegral (jindex GDNoise2D.y (gradient))))))))
+        jpure (((square * square) * (((x_Local * ((Prelude.fromIntegral (jindex GDNoise2D.x (gradient))))) + (y_Local * ((Prelude.fromIntegral (jindex GDNoise2D.y (gradient)))))))))
 
 
 value :: (JavaObjectClass this_) => this_ -> Double -> Double -> IO (Double)
@@ -154,18 +154,18 @@ value_super object_ a1 a2 = (value_impl (javaCast object_ :: GDNoise2D)) a1 a2
 value_impl :: GDNoise2D -> Double -> Double -> IO (Double)
 value_impl this !x_Local !y_Local = do
         skew <- jpure ((((x_Local + y_Local)) * GDNoise2D.sKEW))
-        i <- jpure ((Prelude.fromInteger (jnumericInteger (Prelude.fromIntegral (Prelude.floor (x_Local + skew) :: Integer) :: Double))))
-        j <- jpure ((Prelude.fromInteger (jnumericInteger (Prelude.fromIntegral (Prelude.floor (y_Local + skew) :: Integer) :: Double))))
-        unskew <- jpure (((Prelude.fromIntegral ((jint (i + j)))) * GDNoise2D.uNSKEW))
-        a <- jpure (((x_Local - (Prelude.fromIntegral i)) + unskew))
-        b <- jpure (((y_Local - (Prelude.fromIntegral j)) + unskew))
+        i <- jpure ((jd2i (Prelude.fromIntegral (Prelude.floor (x_Local + skew) :: Integer) :: Double)))
+        j <- jpure ((jd2i (Prelude.fromIntegral (Prelude.floor (y_Local + skew) :: Integer) :: Double)))
+        unskew <- jpure ((((Prelude.fromIntegral ((jint (i + j))))) * GDNoise2D.uNSKEW))
+        a <- jpure (((x_Local - ((Prelude.fromIntegral i))) + unskew))
+        b <- jpure (((y_Local - ((Prelude.fromIntegral j))) + unskew))
         stepX <- jpure ((if (a > b) then 1 else 0))
         stepY <- jpure ((jint (1 - stepX)))
-        far <- jpure (((2.0 * GDNoise2D.uNSKEW) - 1.0))
-        hoisted_N67712 <- (GDNoise2D.contribution this i j (a) (b))
-        hoisted_N67768 <- (GDNoise2D.contribution this (jint (i + stepX)) (jint (j + stepY)) ((a - (Prelude.fromIntegral stepX)) + GDNoise2D.uNSKEW) ((b - (Prelude.fromIntegral stepY)) + GDNoise2D.uNSKEW))
-        hoisted_N67919 <- (GDNoise2D.contribution this (jint (i + 1)) (jint (j + 1)) (a + far) (b + far))
-        total <- jpure (((hoisted_N67712 + hoisted_N67768) + hoisted_N67919))
-        jpure ((jmax (Prelude.negate 1.0) (jmin (1.0) (70.0 * total))))
+        far <- jpure (((((2 :: Double)) * GDNoise2D.uNSKEW) - ((1 :: Double))))
+        hoisted_N68038 <- (GDNoise2D.contribution this i j (a) (b))
+        hoisted_N68101 <- (GDNoise2D.contribution this (jint (i + stepX)) (jint (j + stepY)) ((a - ((Prelude.fromIntegral stepX))) + GDNoise2D.uNSKEW) ((b - ((Prelude.fromIntegral stepY))) + GDNoise2D.uNSKEW))
+        hoisted_N68285 <- (GDNoise2D.contribution this (jint (i + 1)) (jint (j + 1)) (a + far) (b + far))
+        total <- jpure (((hoisted_N68038 + hoisted_N68101) + hoisted_N68285))
+        jpure ((jmax (Prelude.negate 1.0) (jmin (1.0) (((70 :: Double)) * total))))
 
 

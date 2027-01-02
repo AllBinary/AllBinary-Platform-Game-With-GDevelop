@@ -77,7 +77,7 @@ class GDGameGameInputMappingFactory
 public: GDGameGameInputMappingFactory();
 public: void javaConstruct();
 
-    public: JavaArray<GameInputMapping*> get();
+    public: virtual JavaArray<GameInputMapping*> get();
 
     private: void javaFields();
 

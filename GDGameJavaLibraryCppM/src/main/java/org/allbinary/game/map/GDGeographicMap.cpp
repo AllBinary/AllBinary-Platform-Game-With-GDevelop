@@ -118,7 +118,7 @@
 #include <org/mapeditor/core/TiledAnimation.h>
 
       
-#include <org/mapeditor/core/Frame.h>
+#include <org/mapeditor/core/TiledFrame.h>
 
       
 #include <org/mapeditor/core/Tile.h>
@@ -331,7 +331,7 @@ this->map= map;
     
 (JavaTemps(), this->animationTileIndexArray[index]= animationTileIndex);
     
-(JavaTemps(), allBinaryJ2METiledLayer->updateCells(JavaTemps().keep(javaHere(JavaTemps().keep((javaCast<TileLayer*>(JavaTemps().keep(javaHere(this->map)->getLayer(int32_t(0)))))))->getMapArray()), JavaTemps().keep(javaHere(JavaTemps().keep((javaCast<Frame*>(JavaTemps().keep(javaHere(JavaTemps().keep(animation->getFrame()))->get(int32_t(0)))))))->getTileid()), animationTileIndex));
+(JavaTemps(), allBinaryJ2METiledLayer->updateCells(JavaTemps().keep(javaHere(JavaTemps().keep((javaCast<TileLayer*>(JavaTemps().keep(javaHere(this->map)->getLayer(int32_t(0)))))))->getMapArray()), JavaTemps().keep(javaHere(JavaTemps().keep((javaCast<TiledFrame*>(JavaTemps().keep(javaHere(JavaTemps().keep(animation->getFrame()))->get(int32_t(0)))))))->getTileid()), animationTileIndex));
     
 }
 
@@ -369,7 +369,7 @@ this->map= map;
     JavaVar<TiledAnimation*> animation;;
     
 
-    JavaVar<Frame*> frame;;
+    JavaVar<TiledFrame*> frame;;
     
 
     JavaFin<TiledLayer*> tiledLayer = (JavaTemps(), javaFresh(javaHere(JavaTemps().keep((javaCast<AllBinaryJ2METiledLayer*>(JavaTemps().keep(this->getAllBinaryTiledLayer())))))->getTiledLayer()));;
@@ -383,7 +383,7 @@ this->map= map;
         {
 (JavaTemps(), animation= javaFresh(javaCast<TiledAnimation*>(JavaTemps().keep(this->animationArray[index]))));
     
-(JavaTemps(), frame= javaFresh(javaCast<Frame*>(JavaTemps().keep(javaHere(JavaTemps().keep(animation->getFrame()))->get(JavaTemps().keep(this->currentFrameArray[index]))))));
+(JavaTemps(), frame= javaFresh(javaCast<TiledFrame*>(JavaTemps().keep(javaHere(JavaTemps().keep(animation->getFrame()))->get(JavaTemps().keep(this->currentFrameArray[index]))))));
     
 
                         if((JavaTemps(), startTime -this->startTimeFrameArray[index] > frame->getDuration()))

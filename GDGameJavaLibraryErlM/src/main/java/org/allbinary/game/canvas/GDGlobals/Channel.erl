@@ -66,7 +66,7 @@ setVolume(This, Volume) when is_integer(Volume) ->
         Horizontal = allbinary_java:math_hypot(Dx, Dz),
         Pan = case (Horizontal == 0.0) of true -> 0; false -> (Dx / Horizontal) end,
         Level = allbinary_java:divide(((Volume * erlang:get({erlang:get({This, jouter}), 'masterVolume_pGDGlobals'})) * erlang:get({erlang:get({This, jouter}), 'soundShare_pGDGlobals'})), ((10000 * erlang:max(1, Distance)))),
-        Angle = allbinary_java:divide((((Pan + 1.0)) * erlang:get(allbinary_java:static_key('Math', 'PI'))), 4),
+        Angle = allbinary_java:divide((((Pan + 1.0)) * math:pi()), 4),
         (fun(Target_N66973) -> (erlang:get({Target_N66973, '$class'})):setVolume(Target_N66973, trunc(erlang:round((Level * math:cos(Angle)))), trunc(erlang:round((Level * math:sin(Angle))))) end)(erlang:get({This, player}))
         catch throw:{'$return', ReturnValue} -> ReturnValue end.
 

@@ -89,7 +89,7 @@ public: ScrollBarAnimationInterfaceFactory(JavaArray<AnimationInterfaceFactoryIn
 public: void javaConstruct(JavaArray<AnimationInterfaceFactoryInterface*> basicAnimationInterfaceFactoryInterfaceArray, int32_t width, int32_t height, AnimationBehaviorFactory* animationBehaviorFactory);
     public: //array parameters by reference: temporaries
 
-    /*protected*/ public: JavaArray<Animation*> createArray(int32_t size);
+    /*protected*/ public: virtual JavaArray<Animation*> createArray(int32_t size);
 
     /*protected*/ public: virtual Animation* createAnimation(JavaArray<Animation*> animationInterfaceArray);
     /*protected*/ public: //array parameters by reference: temporaries

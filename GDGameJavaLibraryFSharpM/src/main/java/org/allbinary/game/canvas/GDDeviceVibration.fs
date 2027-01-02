@@ -9,8 +9,8 @@ type GDDeviceVibration =
     [<DefaultValue(false)>] val mutable remaining : int
     [<DefaultValue(false)>] val mutable pulseCount_jfield : int
     [<DefaultValue(false)>] val mutable lastPulse_jfield : int
-    [<DefaultValue(false)>] static val mutable private jcell_output : Output
-    static member output with get() : Output = (GDDeviceVibration.jclinit(); GDDeviceVibration.jcell_output) and set (jvalue: Output) = (GDDeviceVibration.jclinit(); GDDeviceVibration.jcell_output <- jvalue)
+    [<DefaultValue(false)>] static val mutable private jcell_output : GDDeviceVibration_Output
+    static member output with get() : GDDeviceVibration_Output = (GDDeviceVibration.jclinit(); GDDeviceVibration.jcell_output) and set (jvalue: GDDeviceVibration_Output) = (GDDeviceVibration.jclinit(); GDDeviceVibration.jcell_output <- jvalue)
     [<DefaultValue(false)>] static val mutable private jcell_platformInstalled : bool
     static member platformInstalled with get() : bool = (GDDeviceVibration.jclinit(); GDDeviceVibration.jcell_platformInstalled) and set (jvalue: bool) = (GDDeviceVibration.jclinit(); GDDeviceVibration.jcell_platformInstalled <- jvalue)
     [<DefaultValue(false)>] static val mutable private jcell_EMPTY : int[]
@@ -22,7 +22,7 @@ type GDDeviceVibration =
         GDDeviceVibration.jclinitDone <- true
         try GDDeviceVibration.jclinitBody() with jex -> JR.clinitFailed(jex)
     static member private jclinitBody() : unit =
-        GDDeviceVibration.jcell_output <- (new Output())
+        GDDeviceVibration.jcell_output <- (new GDDeviceVibration_Output())
         GDDeviceVibration.jcell_EMPTY <- (Array.zeroCreate<int> (0))
         ()
     new () as this =
@@ -34,12 +34,12 @@ type GDDeviceVibration =
         this.pattern <- GDDeviceVibration.EMPTY
         ()
     
-    static member installPlatform(output: Output) : unit =
+    static member installPlatform(output: GDDeviceVibration_Output) : unit =
         GDDeviceVibration.jclinit()
         GDDeviceVibration.output <- output
         GDDeviceVibration.platformInstalled <- true
     
-    static member installDisplay(output: Output) : unit =
+    static member installDisplay(output: GDDeviceVibration_Output) : unit =
         GDDeviceVibration.jclinit()
         if not (GDDeviceVibration.platformInstalled) then
             GDDeviceVibration.output <- output
@@ -93,7 +93,7 @@ type GDDeviceVibration =
         ()
     
     member this.advance(elapsed: int64) : unit =
-        if elapsed > int64 (0L) then
+        if elapsed > (0L) then
             this.advance(elapsed, false)
     
     member this.advance(elapsed: int64, starting: bool) : unit =
@@ -103,7 +103,7 @@ type GDDeviceVibration =
         if jflow = 0 then
             let mutable previous : int = this.index
             let mutable delta : int64 = JMath.max(0L, elapsed)
-            while this.active() && (delta >= int64 (int64 (this.remaining))) do
+            while this.active() && (delta >= (int64 (this.remaining))) do
                 delta <- delta - int64 (this.remaining)
                 this.index <- this.index + 1
                 if this.active() then
@@ -119,12 +119,12 @@ type GDDeviceVibration =
 
 
 [<AllowNullLiteral>]
-type Output =
+type GDDeviceVibration_Output =
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not Output.jclinitDone then
-            Output.jclinitDone <- true
-            Output.jclinitBody()
+        if not GDDeviceVibration_Output.jclinitDone then
+            GDDeviceVibration_Output.jclinitDone <- true
+            GDDeviceVibration_Output.jclinitBody()
     static member private jclinitBody() : unit =
         ()
     new () =

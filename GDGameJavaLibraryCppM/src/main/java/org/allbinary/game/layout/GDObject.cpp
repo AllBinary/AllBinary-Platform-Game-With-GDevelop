@@ -164,8 +164,8 @@ GDObject::GDObject(JavaBlank javaBlank) {
             (void) javaBlank;
         }
 
-        decltype(GDObject::NO_SHARED_FRAME) GDObject::NO_SHARED_FRAME = (JavaTemps(), JavaArray<GDWorldImage*>(0));
-decltype(GDObject::NO_TURRETS) GDObject::NO_TURRETS = (JavaTemps(), JavaArray<GDTurret*>(0));
+        decltype(GDObject::NO_SHARED_FRAME) GDObject::NO_SHARED_FRAME __attribute__((init_priority(1000))) = (JavaTemps(), JavaArray<GDWorldImage*>(0));
+decltype(GDObject::NO_TURRETS) GDObject::NO_TURRETS __attribute__((init_priority(1000))) = (JavaTemps(), JavaArray<GDTurret*>(0));
 
     auto GDObject::configureTurret(std::string name, double minimum, double maximum, double speedMax, double acceleration, double deceleration, bool rotate) -> void{
 
@@ -651,8 +651,8 @@ this->yP= y;
                         return this->scaleY;
 }
 
-decltype(GDObject::NO_PARTS) GDObject::NO_PARTS = (JavaTemps(), JavaArray<JavaArray<double>>(0));
-decltype(GDObject::NO_ANIMATION_PARTS) GDObject::NO_ANIMATION_PARTS = (JavaTemps(), JavaArray<JavaArray<JavaArray<double>>>(0));
+decltype(GDObject::NO_PARTS) GDObject::NO_PARTS __attribute__((init_priority(1000))) = (JavaTemps(), JavaArray<JavaArray<double>>(0));
+decltype(GDObject::NO_ANIMATION_PARTS) GDObject::NO_ANIMATION_PARTS __attribute__((init_priority(1000))) = (JavaTemps(), JavaArray<JavaArray<JavaArray<double>>>(0));
 
     auto GDObject::collisionParts() -> JavaArray<JavaArray<double>>{
 

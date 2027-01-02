@@ -76,7 +76,7 @@ this()
             }
         }
         this.rotationAnimationInterfaceArrayP = initIndexedAnimationInterfaceArray;
-        return initIndexedAnimationInterfaceArray;
+        return jarrayOf!(IndexedAnimation[])(initIndexedAnimationInterfaceArray);
     }
     
 

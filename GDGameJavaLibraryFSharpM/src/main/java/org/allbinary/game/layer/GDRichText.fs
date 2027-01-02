@@ -12,7 +12,7 @@ type GDRichText =
     [<DefaultValue(false)>] val mutable fontPixels : float
     [<DefaultValue(false)>] val mutable naturalWrap : float
     [<DefaultValue(false)>] val mutable wrap : int
-    [<DefaultValue(false)>] val mutable color_jfield : int
+    [<DefaultValue(false)>] val mutable color : int
     [<DefaultValue(false)>] val mutable outline : int
     [<DefaultValue(false)>] val mutable outlineWidth : int
     [<DefaultValue(false)>] val mutable shadow : bool
@@ -46,7 +46,7 @@ type GDRichText =
         this.size <- 24
         this.fontScale <- 1.0
         this.fontPixels <- 24.0
-        this.color_jfield <- 0xffffff
+        this.color <- 0xffffff
         ()
     
     static member install(renderer: Renderer) : unit =
@@ -64,7 +64,7 @@ type GDRichText =
         this.size <- fontSize
         this.fontPixels <- float (fontSize)
         this.naturalWrap <- float (width)
-        this.color_jfield <- color
+        this.color <- color
         this.wrap <- width
     
     member this.configureOutlined(alignment: string, fontSize: int, color: int, width: int, strokeColor: string, strokeWidth: int) : unit =

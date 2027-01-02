@@ -67,38 +67,38 @@ class GDGameSoundsFactory;
         
 class GDGameDesktopMIDlet: public GDGameMIDlet, public virtual MidletJOGLInterface {
 
-                    static int32_t javaStaticInitResult;
-                static int32_t javaStaticInit();
-            
-                    static int32_t javaStaticInitResult1;
-                static int32_t javaStaticInit1();
-            
-    private: const int32_t DEVICE_ID = 0;
+    public: using JavaTwoStep = void;
+    public: explicit GDGameDesktopMIDlet(JavaBlank javaBlank);
+        
+    private: const /*final*/int32_t DEVICE_ID = 0;
 
-    private: AllMotionRecognizer* motionRecognizer;
+    private: /*final*/JavaFin<AllMotionRecognizer*> motionRecognizer = {};
 
 public: GDGameDesktopMIDlet();
+public: void javaConstruct();
 
-    /*protected*/ public: void init();
+    /*protected*/ public: virtual void init();
 
-    public: void stopAll();
+    public: virtual void stopAll();
 
-    public: void mouseClicked(int32_t x, int32_t y, int32_t button);
+    public: virtual void mouseClicked(int32_t x, int32_t y, int32_t button);
 
-    public: void mousePressed(int32_t x, int32_t y, int32_t button);
+    public: virtual void mousePressed(int32_t x, int32_t y, int32_t button);
 
-    public: void mouseReleased(int32_t x, int32_t y, int32_t button);
+    public: virtual void mouseReleased(int32_t x, int32_t y, int32_t button);
 
-    public: void mouseMoved(int32_t x, int32_t y, int32_t button);
+    public: virtual void mouseMoved(int32_t x, int32_t y, int32_t button);
 
-    private: bool dragged = false;
+    private: bool dragged = {};
 
-    public: void mouseDragged(int32_t x, int32_t y, int32_t button);
+    public: virtual void mouseDragged(int32_t x, int32_t y, int32_t button);
 
-    public: void mouseWheelMoved(int32_t x, int32_t y, int32_t button);
+    public: virtual void mouseWheelMoved(int32_t x, int32_t y, int32_t button);
+
+    private: void javaFields();
 
     public: using GDGameMIDlet::initView;
-    public: void initView() override { return GDGameMIDlet::initView(); } //inherited interface method
+    public: void initView() override { (JavaTemps(), GDGameMIDlet::initView()); } //inherited interface method
 
 };
 

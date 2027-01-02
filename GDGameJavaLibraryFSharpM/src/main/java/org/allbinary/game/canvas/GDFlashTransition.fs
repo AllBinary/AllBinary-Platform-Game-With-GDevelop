@@ -36,7 +36,7 @@ type GDFlashTransition =
     member this.jctor1(clock: GDInstructionState, color: int, seconds: float, type_: string, direction: string, opacity: int) : unit =
         this.clock <- clock
         this.start <- clock.sceneTime()
-        this.duration <- JMath.max(0L, JMath.round((seconds * float (1000.0))))
+        this.duration <- JMath.max(0L, JMath.round((seconds * (1000.0))))
         this.color <- color &&& 0xffffff
         this.opacity <- (if opacity <= 0 then 255 else JMath.min(255, opacity))
         this.type_ <- (if JString.isEmpty(type_) then "Flash" else type_)
@@ -50,13 +50,13 @@ type GDFlashTransition =
         let mutable jflow = 0
         let mutable jret : float = Unchecked.defaultof<float>
         let mutable elapsed : int64 = JMath.max(0L, (this.clock.sceneTime() - this.start))
-        let mutable t : float = (if this.duration = int64 (0L) then float (1) else JMath.min(1.0, (float (elapsed) / float (float (this.duration)))))
+        let mutable t : float = (if this.duration = (0L) then 1.0 else JMath.min(1.0, (float (elapsed) / (float (this.duration)))))
         if JString.equals(this.direction, "Backward") then
-            jret <- float (1.0) - t
+            jret <- (1.0) - t
             jflow <- 1
         if jflow = 0 then
             if JString.equals(this.direction, "Both") then
-                jret <- JMath.min((float (2.0) * t), (float (2.0) * (float (1.0) - t)))
+                jret <- JMath.min(((2.0) * t), ((2.0) * ((1.0) - t)))
                 jflow <- 1
             if jflow = 0 then
                 jret <- t
@@ -66,7 +66,7 @@ type GDFlashTransition =
     member this.paint(graphics: Graphics) : unit =
         let mutable jflow = 0
         let mutable progress : float = this.progress()
-        if progress <= float (0.0) then
+        if progress <= (0.0) then
             jflow <- 1
         if jflow = 0 then
             let mutable left : int = graphics.getClipX()
@@ -76,17 +76,17 @@ type GDFlashTransition =
             if (width <= 0) || (height <= 0) then
                 jflow <- 1
             if jflow = 0 then
-                let mutable alpha : int = (if JString.equals(this.type_, "Flash") then int (JMath.round((progress * float (float (this.opacity))))) else this.opacity)
+                let mutable alpha : int = (if JString.equals(this.type_, "Flash") then int (JMath.round((progress * (float (this.opacity))))) else this.opacity)
                 if alpha = 0 then
                     jflow <- 1
                 if jflow = 0 then
-                    let mutable w : int = (if JString.equals(this.type_, "Horizontal") then int (JMath.round((progress * float (float (width))))) else width)
-                    let mutable h : int = (if JString.equals(this.type_, "Vertical") then int (JMath.round((progress * float (float (height))))) else height)
+                    let mutable w : int = (if JString.equals(this.type_, "Horizontal") then int (JMath.round((progress * (float (width))))) else width)
+                    let mutable h : int = (if JString.equals(this.type_, "Vertical") then int (JMath.round((progress * (float (height))))) else height)
                     if (w = 0) || (h = 0) then
                         jflow <- 1
                     if jflow = 0 then
-                        let mutable circle : bool = JString.equals(this.type_, "Circular") && (progress < float (1.0))
-                        let mutable radius : int = JR.d2i(float (JMath.ceil(float (float (((float (JMath.hypot(float (width), float (height))) * 0.5) + 1)) * progress))))
+                        let mutable circle : bool = JString.equals(this.type_, "Circular") && (progress < (1.0))
+                        let mutable radius : int = JR.d2i(float (JMath.ceil((((JMath.hypot(float (width), float (height)) * 0.5) + (1.0)) * progress))))
                         if alpha = 255 then
                             let mutable original : int = graphics.getColor()
                             try
@@ -110,7 +110,7 @@ type GDFlashTransition =
                                     if JMath.abs(dy) >= radius then
                                         jflow <- 200001
                                     if jflow = 0 then
-                                        let mutable half : int = JR.d2i(float (JMath.sqrt(((float (radius) * float (float (radius))) - (float (dy) * float (float (dy)))))))
+                                        let mutable half : int = JR.d2i(float (JMath.sqrt(((float (radius) * (float (radius))) - (float (dy) * (float (dy)))))))
                                         inset <- JMath.max(0, ((width / 2) - half))
                                 if jflow = 0 then
                                     graphics.drawRGB(this.row, 0, w, (left + inset), (top + y), (w - (2 * inset)), 1, true)

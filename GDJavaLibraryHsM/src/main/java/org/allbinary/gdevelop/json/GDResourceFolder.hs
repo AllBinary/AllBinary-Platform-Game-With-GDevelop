@@ -1,4 +1,4 @@
-{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules #-}
+{-# LANGUAGE OverloadedRecordDot, ScopedTypeVariables, DuplicateRecordFields, ExtendedDefaultRules, BangPatterns #-}
 {-# LANGUAGE TypeOperators, FlexibleInstances, FlexibleContexts, DataKinds, TypeApplications, MultiParamTypeClasses, UndecidableInstances #-}
 {-# OPTIONS_GHC -fno-cse -fno-full-laziness #-}
 -- 
@@ -108,9 +108,11 @@ init_1 this jsonObject = do
         forM_ [0 .. size - 1] $ \index -> javaIteration (pure ()) $ do
             assignedValue <- (JSONArray.getJSONObject jsonArray index)
             jset nextJSONObject (assignedValue)
-            Control.Monad.void (BasicArrayList.add ((jget (this).resourceList)) (jio (JSONObject.getString ((jget nextJSONObject)) (jget (gdProjectStrings).nAME))))
+            hoisted_N66239 <- (JSONObject.getString ((jget nextJSONObject)) (jget (gdProjectStrings).nAME))
+            Control.Monad.void (BasicArrayList.add ((jget (this).resourceList)) (hoisted_N66239))
         commonStrings <- (CommonStrings.getInstance)
-        Control.Monad.void (LogUtil.putF ((jget (this).logUtil)) (GDResourceFolder.rESOURCES ++ javaToString (jio (BasicArrayList.size ((jget (this).resourceList))))) this (jget (commonStrings).cONSTRUCTOR))
+        hoisted_N66436 <- (BasicArrayList.size ((jget (this).resourceList)))
+        Control.Monad.void (LogUtil.putF ((jget (this).logUtil)) (jconcatStrings [(GDResourceFolder.rESOURCES), (javaToString hoisted_N66436)]) this (jget (commonStrings).cONSTRUCTOR))
         pure ()
 
 

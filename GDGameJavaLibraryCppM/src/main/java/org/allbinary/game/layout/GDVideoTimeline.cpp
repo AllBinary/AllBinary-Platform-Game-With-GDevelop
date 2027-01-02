@@ -53,7 +53,7 @@ GDVideoTimeline::GDVideoTimeline(JavaBlank javaBlank) {
         }
 
         auto GDVideoTimeline::EMPTY_owner() -> JavaVar<GDVideoTimeline*>& { static JavaOnce<JavaVar<GDVideoTimeline*>> value; return value.get([](JavaVar<GDVideoTimeline*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDVideoTimeline>(javaOrdered(int32_t(0)),javaOrdered( 1),javaOrdered( 1),javaOrdered( false), int32_t(0)).get())); }); }
-/*final*/JavaFin<GDVideoTimeline*> GDVideoTimeline::EMPTY = std::move(GDVideoTimeline::EMPTY_owner());
+decltype(GDVideoTimeline::EMPTY) GDVideoTimeline::EMPTY = std::move(GDVideoTimeline::EMPTY_owner());
 
 GDVideoTimeline::GDVideoTimeline(int32_t frames, int32_t stripSize, double rate, bool loop_, double volume_) : GDVideoTimeline(javaBlankValue) {
             (JavaTemps(), this->javaConstruct(frames, stripSize, rate, loop_, volume_));

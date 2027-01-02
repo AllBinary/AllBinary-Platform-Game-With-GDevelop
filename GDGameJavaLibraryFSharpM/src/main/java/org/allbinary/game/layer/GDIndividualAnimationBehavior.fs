@@ -54,7 +54,7 @@ type GDIndividualAnimationBehavior =
     override this.animate(gdObject: GDObject, initIndexedAnimationInterfaceArray: IndexedAnimation[], timeDelta: int64) : unit =
         let mutable jflow = 0
         try
-            if (timeDelta <= int64 (0L)) || (gdObject.timeScale = float32 (0.0f)) then
+            if (timeDelta <= (0L)) || (gdObject.timeScale = (0.0f)) then
                 jflow <- 1
             if jflow = 0 then
                 let mutable indexedAnimation : IndexedAnimation = initIndexedAnimationInterfaceArray.[gdObject.animation]
@@ -63,19 +63,19 @@ type GDIndividualAnimationBehavior =
                     jflow <- 1
                 if jflow = 0 then
                     let mutable timing : IndexedAnimationBehavior = (box (indexedAnimation.getAnimationBehavior()) :?> IndexedAnimationBehavior)
-                    let mutable forward : bool = gdObject.timeScale > float32 (0.0f)
+                    let mutable forward : bool = gdObject.timeScale > (0.0f)
                     let mutable looping : bool = timing.loopTotal < 0
                     let mutable delay : int64 = timing.frameDelayTime
-                    let mutable scaledDelta : int64 = JMath.round((float (float (timeDelta)) * JMath.abs(float (gdObject.timeScale))))
+                    let mutable scaledDelta : int64 = JMath.round(((float (timeDelta)) * JMath.abs(float (gdObject.timeScale))))
                     let mutable elapsed : int64 = JMath.min(timing.elapsedTime, (Long.MAX_VALUE - scaledDelta)) + scaledDelta
-                    let mutable steps : int64 = (if delay > int64 (0L) then JR.idiv(elapsed, delay) else int64 (1))
-                    timing.elapsedTime <- (if delay > int64 (0L) then JR.irem(elapsed, delay) else int64 (0))
+                    let mutable steps : int64 = (if delay > (0L) then JR.idiv(elapsed, delay) else 1L)
+                    timing.elapsedTime <- (if delay > (0L) then JR.irem(elapsed, delay) else 0L)
                     let mutable size : int = indexedAnimation.getSize()
                     if looping && (size > 0) then
                         steps <- JR.irem(steps, int64 (size))
                     else
                         steps <- JMath.min(steps, int64 (JMath.max(1, size)))
-                    while jflow = 0 && (steps > int64 (0L)) do
+                    while jflow = 0 && (steps > (0L)) do
                         if ((not (looping)) && forward) && indexedAnimation.isLastFrame() then
                             timing.elapsedTime <- delay
                             jflow <- 100001

@@ -68,7 +68,7 @@ class GDMotionGestureEventListener
             , public virtual BaseMotionGestureEventListener {
 
     private: static JavaVar<GDMotionGestureEventListener*>& NULL_GD_MOTION_GESTURE_EVENT_LISTENER_owner();
-    public: static /*final*/JavaFin<GDMotionGestureEventListener*> NULL_GD_MOTION_GESTURE_EVENT_LISTENER;
+    public: static JavaOwned<JavaVar<GDMotionGestureEventListener*>, &NULL_GD_MOTION_GESTURE_EVENT_LISTENER_owner> NULL_GD_MOTION_GESTURE_EVENT_LISTENER;
 
 
             

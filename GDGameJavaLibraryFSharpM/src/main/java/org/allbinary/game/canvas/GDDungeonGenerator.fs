@@ -5,8 +5,8 @@ namespace rec AllBinary
 [<AllowNullLiteral>]
 type GDDungeonGenerator =
     [<DefaultValue(false)>] val mutable random : Random
-    [<DefaultValue(false)>] val mutable width_jfield : int
-    [<DefaultValue(false)>] val mutable height_jfield : int
+    [<DefaultValue(false)>] val mutable width : int
+    [<DefaultValue(false)>] val mutable height : int
     [<DefaultValue(false)>] val mutable tiles : int[]
     [<DefaultValue(false)>] val mutable rooms_jfield : ArrayList
     [<DefaultValue(false)>] val mutable steps : int
@@ -33,8 +33,8 @@ type GDDungeonGenerator =
     member this.jctor1(width: int, height: int, random: Random) : unit =
         if ((width < 3) || (height < 3)) || (width > (JR.idiv(GDDungeonGenerator.MAX_CELLS, height))) then
             raise ((new JIllegalArgumentException("Invalid dungeon grid")))
-        this.width_jfield <- width
-        this.height_jfield <- height
+        this.width <- width
+        this.height <- height
         this.tiles <- (Array.zeroCreate<int> (width * height))
         this.random <- random
         ()
@@ -49,7 +49,7 @@ type GDDungeonGenerator =
         while jflow = 0 && (row <= (y + h)) do
             let mutable col : int = x - 1
             while jflow = 0 && (col <= (x + w)) do
-                if this.tiles.[(row * this.width_jfield) + col] <> 0 then
+                if this.tiles.[(row * this.width) + col] <> 0 then
                     jret <- false
                     jflow <- 1
                 if jflow = 200002 then jflow <- 0
@@ -65,15 +65,15 @@ type GDDungeonGenerator =
     
     member this.rooms(count: int, minW: int, maxW: int, minH: int, maxH: int, attempts: int, thickness: int, loop: bool, extra: int) : unit =
         let mutable jflow = 0
-        if (minW > (this.width_jfield - 2)) || (minH > (this.height_jfield - 2)) then
+        if (minW > (this.width - 2)) || (minH > (this.height - 2)) then
             jflow <- 1
         if jflow = 0 then
             let mutable attempt : int = 0
             while jflow = 0 && ((attempt < attempts) && (this.rooms_jfield.size() < count)) do
-                let mutable w : int = this.range(JMath.max(1, minW), JMath.min((this.width_jfield - 2), maxW))
-                let mutable h : int = this.range(JMath.max(1, minH), JMath.min((this.height_jfield - 2), maxH))
-                let mutable x : int = this.range(1, ((this.width_jfield - w) - 1))
-                let mutable y : int = this.range(1, ((this.height_jfield - h) - 1))
+                let mutable w : int = this.range(JMath.max(1, minW), JMath.min((this.width - 2), maxW))
+                let mutable h : int = this.range(JMath.max(1, minH), JMath.min((this.height - 2), maxH))
+                let mutable x : int = this.range(1, ((this.width - w) - 1))
+                let mutable y : int = this.range(1, ((this.height - h) - 1))
                 if not (this.free(x, y, w, h)) then
                     jflow <- 200003
                 if jflow = 0 then
@@ -82,7 +82,7 @@ type GDDungeonGenerator =
                     while row < (y + h) do
                         let mutable col : int = x
                         while col < (x + w) do
-                            this.tiles.[(row * this.width_jfield) + col] <- this.rooms_jfield.size()
+                            this.tiles.[(row * this.width) + col] <- this.rooms_jfield.size()
                             col <- col + 1
                         row <- row + 1
                 if jflow = 200003 then jflow <- 0
@@ -106,24 +106,24 @@ type GDDungeonGenerator =
                         i <- i + 1
     
     member this.join(from: int, to_: int, thickness: int) : unit =
-        let mutable a : int[] = this.rooms_jfield.get(from)
-        let mutable b : int[] = this.rooms_jfield.get(to_)
+        let mutable a : int[] = (box (this.rooms_jfield.get(from)) :?> int[])
+        let mutable b : int[] = (box (this.rooms_jfield.get(to_)) :?> int[])
         let mutable x : int = a.[0] + (a.[2] / 2)
         let mutable y : int = a.[1] + (a.[3] / 2)
         let mutable targetX : int = b.[0] + (b.[2] / 2)
         let mutable targetY : int = b.[1] + (b.[3] / 2)
         let mutable horizontal : bool = this.random.nextBoolean()
-        let mutable size : int = JMath.max(1, JMath.min(thickness, JMath.min(this.width_jfield, this.height_jfield)))
+        let mutable size : int = JMath.max(1, JMath.min(thickness, JMath.min(this.width, this.height)))
         while (x <> targetX) || (y <> targetY) do
             if (x <> targetX) && (horizontal || (y = targetY)) then
                 x <- x + ((if x < targetX then 1 else -1))
             else
                 y <- y + ((if y < targetY then 1 else -1))
             let mutable row : int = JMath.max(1, (y - (size / 2)))
-            while row < JMath.min((this.height_jfield - 1), (y + ((size + 1) / 2))) do
+            while row < JMath.min((this.height - 1), (y + ((size + 1) / 2))) do
                 let mutable col : int = JMath.max(1, (x - (size / 2)))
-                while col < JMath.min((this.width_jfield - 1), (x + ((size + 1) / 2))) do
-                    let mutable cell : int = (row * this.width_jfield) + col
+                while col < JMath.min((this.width - 1), (x + ((size + 1) / 2))) do
+                    let mutable cell : int = (row * this.width) + col
                     if this.tiles.[cell] = 0 then
                         this.tiles.[cell] <- GDDungeonGenerator.CORRIDOR
                     col <- col + 1
@@ -133,21 +133,21 @@ type GDDungeonGenerator =
     member this.cave(fraction: float, brush: int, border: int) : unit =
         let mutable jflow = 0
         let mutable margin : int = JMath.max(1, border)
-        if margin > ((JMath.min(this.width_jfield, this.height_jfield) - 1) / 2) then
+        if margin > ((JMath.min(this.width, this.height) - 1) / 2) then
             jflow <- 1
         if jflow = 0 then
-            let mutable target : int = JMath.min(((this.width_jfield - (2 * margin)) * (this.height_jfield - (2 * margin))), int (JMath.round((JMath.min(1.0, fraction) * float (float (this.tiles.Length))))))
+            let mutable target : int = JMath.min(((this.width - (2 * margin)) * (this.height - (2 * margin))), int (JMath.round((JMath.min(1.0, fraction) * (float (this.tiles.Length))))))
             let mutable frontier : int[] = (Array.zeroCreate<int> (this.tiles.Length))
             let mutable queued : bool[] = (Array.zeroCreate<bool> (this.tiles.Length))
-            let mutable center : int = ((this.height_jfield / 2) * this.width_jfield) + (this.width_jfield / 2)
+            let mutable center : int = ((this.height / 2) * this.width) + (this.width / 2)
             let mutable head : int = center
             frontier.[0] <- head
             queued.[head] <- true
             let mutable active : int = 1
             let mutable carved : int = 0
             let mutable retraced : int = 0
-            let mutable directions : int[] = ([| 1; -1; this.width_jfield; -(this.width_jfield) |] : int[])
-            let mutable size : int = JMath.max(1, JMath.min(brush, JMath.min(this.width_jfield, this.height_jfield)))
+            let mutable directions : int[] = ([| 1; -1; this.width; -(this.width) |] : int[])
+            let mutable size : int = JMath.max(1, JMath.min(brush, JMath.min(this.width, this.height)))
             while jflow = 0 && ((carved < target) && (active > 0)) do
                 if retraced >= (size * 4) then
                     let mutable index : int = this.random.nextInt(active)
@@ -159,13 +159,13 @@ type GDDungeonGenerator =
                         this.restarts <- this.restarts + 1
                 if jflow = 0 then
                     let mutable previous : int = carved
-                    let mutable x : int = JR.irem(head, this.width_jfield)
-                    let mutable y : int = JR.idiv(head, this.width_jfield)
+                    let mutable x : int = JR.irem(head, this.width)
+                    let mutable y : int = JR.idiv(head, this.width)
                     let mutable row : int = JMath.max(margin, (y - (size / 2)))
-                    while jflow = 0 && (row < JMath.min((this.height_jfield - margin), (y + ((size + 1) / 2)))) do
+                    while jflow = 0 && (row < JMath.min((this.height - margin), (y + ((size + 1) / 2)))) do
                         let mutable col : int = JMath.max(margin, (x - (size / 2)))
-                        while jflow = 0 && (col < JMath.min((this.width_jfield - margin), (x + ((size + 1) / 2)))) do
-                            let mutable cell : int = (row * this.width_jfield) + col
+                        while jflow = 0 && (col < JMath.min((this.width - margin), (x + ((size + 1) / 2)))) do
+                            let mutable cell : int = (row * this.width) + col
                             if this.tiles.[cell] <> 0 then
                                 jflow <- 200013
                             if jflow = 0 then
@@ -177,9 +177,9 @@ type GDDungeonGenerator =
                                     let mutable delta : int = jarr14.[ji14]
                                     ji14 <- ji14 + 1
                                     let mutable next : int = cell + delta
-                                    let mutable nx : int = JR.irem(next, this.width_jfield)
-                                    let mutable ny : int = JR.idiv(next, this.width_jfield)
-                                    if (((((not (queued.[next])) && (this.tiles.[next] = 0)) && (nx >= margin)) && (nx < (this.width_jfield - margin))) && (ny >= margin)) && (ny < (this.height_jfield - margin)) then
+                                    let mutable nx : int = JR.irem(next, this.width)
+                                    let mutable ny : int = JR.idiv(next, this.width)
+                                    if (((((not (queued.[next])) && (this.tiles.[next] = 0)) && (nx >= margin)) && (nx < (this.width - margin))) && (ny >= margin)) && (ny < (this.height - margin)) then
                                         frontier.[(let jt = active in active <- active + 1; jt)] <- next
                                         queued.[next] <- true
                             if jflow = 200013 then jflow <- 0
@@ -192,7 +192,7 @@ type GDDungeonGenerator =
                         this.steps <- this.steps + 1
                         retraced <- (if previous = carved then retraced + 1 else 0)
                         let mutable next : int = head + directions.[this.random.nextInt(4)]
-                        if ((((JR.irem(next, this.width_jfield)) < margin) || ((JR.irem(next, this.width_jfield)) >= (this.width_jfield - margin))) || ((JR.idiv(next, this.width_jfield)) < margin)) || ((JR.idiv(next, this.width_jfield)) >= (this.height_jfield - margin)) then
+                        if ((((JR.irem(next, this.width)) < margin) || ((JR.irem(next, this.width)) >= (this.width - margin))) || ((JR.idiv(next, this.width)) < margin)) || ((JR.idiv(next, this.width)) >= (this.height - margin)) then
                             head <- center
                             this.restarts <- this.restarts + 1
                         else
@@ -208,12 +208,12 @@ type GDDungeonGenerator =
         while jflow = 0 && (dy <= 1) do
             let mutable dx : int = -1
             while jflow = 0 && (dx <= 1) do
-                let mutable x : int = (JR.irem(cell, this.width_jfield)) + dx
-                let mutable y : int = (JR.idiv(cell, this.width_jfield)) + dy
-                if (((((dx = 0) && (dy = 0)) || (x < 0)) || (y < 0)) || (x >= this.width_jfield)) || (y >= this.height_jfield) then
+                let mutable x : int = (JR.irem(cell, this.width)) + dx
+                let mutable y : int = (JR.idiv(cell, this.width)) + dy
+                if (((((dx = 0) && (dy = 0)) || (x < 0)) || (y < 0)) || (x >= this.width)) || (y >= this.height) then
                     jflow <- 200016
                 if jflow = 0 then
-                    let mutable adjacent : int = this.tiles.[(y * this.width_jfield) + x]
+                    let mutable adjacent : int = this.tiles.[(y * this.width) + x]
                     if adjacent <> 0 then
                         count <- count + 1
                 if jflow = 200016 then jflow <- 0
@@ -228,7 +228,7 @@ type GDDungeonGenerator =
         jret
     
     member this.entrance(cell: int) : bool =
-        (this.tiles.[cell] = GDDungeonGenerator.CORRIDOR) && ((((this.tiles.[cell - 1] > 0) || (this.tiles.[cell + 1] > 0)) || (this.tiles.[cell - this.width_jfield] > 0)) || (this.tiles.[cell + this.width_jfield] > 0))
+        (this.tiles.[cell] = GDDungeonGenerator.CORRIDOR) && ((((this.tiles.[cell - 1] > 0) || (this.tiles.[cell + 1] > 0)) || (this.tiles.[cell - this.width] > 0)) || (this.tiles.[cell + this.width] > 0))
     
     static member enabled(value: string) : bool =
         (JString.equalsIgnoreCase("yes", value) || JString.equalsIgnoreCase("true", value)) || JString.equals("1", value)
@@ -256,22 +256,22 @@ type GDDungeonGenerator =
                     map.cave(call.n(8), JR.d2i(float (call.n(9))), JR.d2i(float (call.n(10))))
                 else
                     map.rooms(JR.d2i(float (call.n(7))), JR.d2i(float (call.n(9))), JR.d2i(float (call.n(10))), JR.d2i(float (call.n(11))), JR.d2i(float (call.n(12))), JR.d2i(float (call.n(15))), JR.d2i(float (call.n(17))), GDDungeonGenerator.enabled(call.p(16)), JR.d2i(float (call.n(18))))
-                call.variables.set(call.scene, "__DungeonGenerator.StepsTaken", map.steps)
-                call.variables.set(call.scene, "__DungeonGenerator.WalkerRestarts", map.restarts)
+                call.variables.set(call.scene, "__DungeonGenerator.StepsTaken", Integer.valueOf(map.steps))
+                call.variables.set(call.scene, "__DungeonGenerator.WalkerRestarts", Integer.valueOf(map.restarts))
                 let mutable state : GDInstructionState = call.state
                 if state.dungeonLayers.add(layer) then
                     state.centerWorldView(layer, (((width * tile) - call.util.SceneWindowWidth()) / 2), (((height * tile) - call.util.SceneWindowHeight()) / 2))
                     let mutable preview : float = call.numericVariable(call.scene, "ZoomTarget")
-                    if preview > float (0.0) then
+                    if preview > (0.0) then
                         state.setCameraZoom(layer, preview)
                 let mutable i : int = 0
                 while i < map.rooms_jfield.size() do
-                    let mutable bounds : int[] = map.rooms_jfield.get(i)
-                    let mutable room : GDGameLayer = GDDungeonGenerator.place(state, objects.get(floor), images.get(floor), layer, (tile * bounds.[0]), (tile * bounds.[1]), (tile * bounds.[2]), (tile * bounds.[3]))
-                    state.variables.set(room.gdObject, "__DungeonGenerator.RoomID", (i + 1))
-                    state.variables.set(room.gdObject, "__DungeonGenerator.RoomWidth", bounds.[2])
-                    state.variables.set(room.gdObject, "__DungeonGenerator.RoomHeight", bounds.[3])
-                    state.variables.set(room.gdObject, "__DungeonGenerator.Visited", true)
+                    let mutable bounds : int[] = (box (map.rooms_jfield.get(i)) :?> int[])
+                    let mutable room : GDGameLayer = GDDungeonGenerator.place(state, (box (objects.get(floor)) :?> GDExtensionObjectList), (box (images.get(floor)) :?> string), layer, (tile * bounds.[0]), (tile * bounds.[1]), (tile * bounds.[2]), (tile * bounds.[3]))
+                    state.variables.set(room.gdObject, "__DungeonGenerator.RoomID", Integer.valueOf((i + 1)))
+                    state.variables.set(room.gdObject, "__DungeonGenerator.RoomWidth", Integer.valueOf(bounds.[2]))
+                    state.variables.set(room.gdObject, "__DungeonGenerator.RoomHeight", Integer.valueOf(bounds.[3]))
+                    state.variables.set(room.gdObject, "__DungeonGenerator.Visited", Boolean.valueOf(true))
                     i <- i + 1
                 let mutable cell : int = 0
                 while jflow = 0 && (cell < map.tiles.Length) do
@@ -291,11 +291,11 @@ type GDDungeonGenerator =
                         else
                             jflow <- 200018
                         if jflow = 0 then
-                            let mutable item : GDGameLayer = GDDungeonGenerator.place(state, objects.get(name), images.get(name), layer, (tile * (JR.irem(cell, width))), (tile * (JR.idiv(cell, width))), tile, tile)
+                            let mutable item : GDGameLayer = GDDungeonGenerator.place(state, (box (objects.get(name)) :?> GDExtensionObjectList), (box (images.get(name)) :?> string), layer, (tile * (JR.irem(cell, width))), (tile * (JR.idiv(cell, width))), tile, tile)
                             if kind = GDDungeonGenerator.CORRIDOR then
-                                state.variables.set(item.gdObject, "__DungeonGenerator.IsRoomEntrance", (if map.entrance(cell) then 1 else 0))
+                                state.variables.set(item.gdObject, "__DungeonGenerator.IsRoomEntrance", Integer.valueOf((if map.entrance(cell) then 1 else 0)))
                             elif (kind = GDDungeonGenerator.FLOOR) && GDDungeonGenerator.enabled(call.p(13)) then
-                                state.variables.set(item.gdObject, "__DungeonGenerator.Neighbors", map.neighbors(cell))
+                                state.variables.set(item.gdObject, "__DungeonGenerator.Neighbors", Integer.valueOf(map.neighbors(cell)))
                     if jflow = 200018 then jflow <- 0
                     if jflow = 0 then cell <- cell + 1
                 if jflow = 100018 then jflow <- 0

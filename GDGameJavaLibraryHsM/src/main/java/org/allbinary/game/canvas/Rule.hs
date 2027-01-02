@@ -104,15 +104,15 @@ init_5 this from to hue saturation lightness = do
         jset (this).from (assignedValue)
         assignedValue <- (Hsl.new_1 to)
         jset (this).to (assignedValue)
-        jset (this).hueScope ((jmax (0) (hue / 360.0)))
-        jset (this).saturationScope ((jmax (0) (saturation / 100.0)))
-        jset (this).lightnessScope ((jmax (0) (lightness / 100.0)))
+        jset (this).hueScope ((jmax (0 :: Double) (hue / ((360 :: Double)))))
+        jset (this).saturationScope ((jmax (0 :: Double) (saturation / ((100 :: Double)))))
+        jset (this).lightnessScope ((jmax (0 :: Double) (lightness / ((100 :: Double)))))
         pure ()
 
 
 clamp :: Double -> IO (Double)
 clamp !value = do
-        jpure ((jmax (0) (jmin (1) (value))))
+        jpure ((jmax (0 :: Double) (jmin (1 :: Double) (value))))
 
 
 wrap :: Double -> IO (Double)
@@ -128,10 +128,10 @@ matches_super object_ a1 = (matches_impl (javaCast object_ :: Rule)) a1
 
 matches_impl :: Rule -> Hsl.Hsl -> IO (Bool)
 matches_impl this pixel = do
-        hoisted_N66434 <- (Rule.wrap (((jget (pixel).hue) - (jget ((jget (this).from)).hue)) + 0.5))
-        difference <- jpure ((hoisted_N66434 - 0.5))
-        hoisted_N66541 <- jpure ((jget (this).hueScope))
-        jpure ((((((hoisted_N66541 >= 0.5) || ((Prelude.abs difference) <= (jget (this).hueScope)))) && ((Prelude.abs ((jget (pixel).saturation) - (jget ((jget (this).from)).saturation))) <= (jget (this).saturationScope))) && ((Prelude.abs ((jget (pixel).lightness) - (jget ((jget (this).from)).lightness))) <= (jget (this).lightnessScope))))
+        hoisted_N66534 <- (Rule.wrap (((jget (pixel).hue) - (jget ((jget (this).from)).hue)) + 0.5))
+        difference <- jpure ((hoisted_N66534 - 0.5))
+        hoisted_N66659 <- jpure ((jget (this).hueScope))
+        jpure ((((((hoisted_N66659 >= 0.5) || ((Prelude.abs difference) <= (jget (this).hueScope)))) && ((Prelude.abs ((jget (pixel).saturation) - (jget ((jget (this).from)).saturation))) <= (jget (this).saturationScope))) && ((Prelude.abs ((jget (pixel).lightness) - (jget ((jget (this).from)).lightness))) <= (jget (this).lightnessScope))))
 
 
 rgb :: (JavaObjectClass this_) => this_ -> Hsl.Hsl -> IO (Int)
@@ -142,14 +142,14 @@ rgb_super object_ a1 = (rgb_impl (javaCast object_ :: Rule)) a1
 
 rgb_impl :: Rule -> Hsl.Hsl -> IO (Int)
 rgb_impl this pixel = do
-        hoisted_N66837 <- jpure ((jget (pixel).saturation))
-        hue <- jpure ((360.0 * ((if (hoisted_N66837 == 0.0) then (jget ((jget (this).to)).hue) else (jio (Rule.wrap (((jget (pixel).hue) - (jget ((jget (this).from)).hue)) + (jget ((jget (this).to)).hue))))))))
-        hoisted_N67000 <- jpure ((jget (pixel).lightness))
-        saturation <- jpure ((if (hoisted_N67000 > 0.999) then (jget ((jget (this).to)).saturation) else (jio (Rule.clamp (((jget (pixel).saturation) + (jget ((jget (this).to)).saturation)) - (jget ((jget (this).from)).saturation))))))
+        hoisted_N67005 <- jpure ((jget (pixel).saturation))
+        hue <- jpure ((((360 :: Double)) * ((if (hoisted_N67005 == ((0 :: Double))) then (jget ((jget (this).to)).hue) else (jio (Rule.wrap (((jget (pixel).hue) - (jget ((jget (this).from)).hue)) + (jget ((jget (this).to)).hue))))))))
+        hoisted_N67202 <- jpure ((jget (pixel).lightness))
+        saturation <- jpure ((if (hoisted_N67202 > 0.999) then (jget ((jget (this).to)).saturation) else (jio (Rule.clamp (((jget (pixel).saturation) + (jget ((jget (this).to)).saturation)) - (jget ((jget (this).from)).saturation))))))
         lightness <- (Rule.clamp (((jget (pixel).lightness) + (jget ((jget (this).to)).lightness)) - (jget ((jget (this).from)).lightness)))
-        hoisted_N67264 <- (GDInstructionOperands.channel (hue) (saturation) (lightness) 0)
-        hoisted_N67335 <- (GDInstructionOperands.channel (hue) (saturation) (lightness) 8)
-        hoisted_N67403 <- (GDInstructionOperands.channel (hue) (saturation) (lightness) 4)
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((((jishl hoisted_N67264 16) Data.Bits..|. (jishl hoisted_N67335 8)) Data.Bits..|. hoisted_N67403)) :: Int32) :: Int))
+        hoisted_N67510 <- (GDInstructionOperands.channel (hue) (saturation) (lightness) 0)
+        hoisted_N67588 <- (GDInstructionOperands.channel (hue) (saturation) (lightness) 8)
+        hoisted_N67662 <- (GDInstructionOperands.channel (hue) (saturation) (lightness) 4)
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((((jishl hoisted_N67510 16) Data.Bits..|. (jishl hoisted_N67588 8)) Data.Bits..|. hoisted_N67662)) :: Int32) :: Int))
 
 

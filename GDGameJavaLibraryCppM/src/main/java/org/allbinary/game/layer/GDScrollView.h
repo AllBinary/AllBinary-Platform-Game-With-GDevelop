@@ -64,7 +64,7 @@ class GDScrollView
              {
 
     private: static JavaVar<GDScrollView*>& EMPTY_owner();
-    public: static /*final*/JavaFin<GDScrollView*> EMPTY;
+    public: static JavaOwned<JavaVar<GDScrollView*>, &EMPTY_owner> EMPTY;
 
     public: using JavaTwoStep = void;
     public: explicit GDScrollView(JavaBlank javaBlank);

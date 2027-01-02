@@ -218,7 +218,7 @@ createDigitEvents(This) ->
         try
         erlang:put({local, ?MODULE, 'N69712', events}, array:new(array:size(erlang:get(allbinary_java:static_key('GDGameInputProcessor', 'DIGITS'))), {default, undefined})),
         lists:foreach(fun(Digit) ->
-            erlang:put({local, ?MODULE, 'N69712', events}, allbinary_java:rc_set(Digit, 'GameKeyEvent':createEvent(This, 0, erlang:get({array:get(Digit, erlang:get(allbinary_java:static_key('GDGameInputProcessor', 'DIGITS'))), code})), erlang:get({local, ?MODULE, 'N69712', events})))
+            erlang:put({local, ?MODULE, 'N69712', events}, allbinary_java:rc_set(Digit, 'GameKeyEvent':createEvent(This, 0, erlang:get({array:get(Digit, erlang:get(allbinary_java:static_key('GDGameInputProcessor', 'DIGITS'))), 'code_pPhysicalKey'})), erlang:get({local, ?MODULE, 'N69712', events})))
         end, allbinary_java:seq(0, array:size(erlang:get({local, ?MODULE, 'N69712', events})) - 1)),
         allbinary_java:handout({local, ?MODULE, 'N69712', events})
         after

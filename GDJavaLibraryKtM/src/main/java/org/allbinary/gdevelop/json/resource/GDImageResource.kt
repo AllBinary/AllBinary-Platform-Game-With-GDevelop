@@ -37,7 +37,7 @@ public constructor (kind: String, jsonObject: JSONObject)
 
     var gdProjectStrings: GDProjectStrings = GDProjectStrings.getInstance()!!
 
-this.smooth= jsonObject!!.getBoolean(gdProjectStrings!!.SMOOTHED)
+this.smooth= jsonObject!!.optBoolean(gdProjectStrings!!.SMOOTHED, false)
 }
 
 

@@ -78,7 +78,7 @@ GDRenderView::GDRenderView(JavaBlank javaBlank) {
         }
 
         auto GDRenderView::EMPTY_owner() -> JavaVar<GDRenderView*>& { static JavaOnce<JavaVar<GDRenderView*>> value; return value.get([](JavaVar<GDRenderView*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDRenderView>().get())); }); }
-/*final*/JavaFin<GDRenderView*> GDRenderView::EMPTY = std::move(GDRenderView::EMPTY_owner());
+decltype(GDRenderView::EMPTY) GDRenderView::EMPTY = std::move(GDRenderView::EMPTY_owner());
 
     auto GDRenderView::showProject(std::string part, int32_t width, int32_t height) -> void{
 this->width= width;

@@ -14,7 +14,7 @@ type GDShopDialog =
     [<DefaultValue(false)>] val mutable title : string
     [<DefaultValue(false)>] val mutable counter : bool
     [<DefaultValue(false)>] val mutable autoEquip : bool
-    [<DefaultValue(false)>] val mutable page_jfield : int
+    [<DefaultValue(false)>] val mutable page : int
     [<DefaultValue(false)>] val mutable offset : int
     [<DefaultValue(false)>] val mutable amount_jfield : int
     [<DefaultValue(false)>] val mutable last : int64
@@ -63,7 +63,7 @@ type GDShopDialog =
         ()
     
     member this.money(currency: string) : int =
-        this.balances.getOrDefault(currency, 0)
+        ((box (this.balances.getOrDefault(currency, Integer.valueOf(0))) :?> Integer)).intValue()
     
     member this.amount() : int =
         this.amount_jfield
@@ -72,13 +72,13 @@ type GDShopDialog =
         this.items.size()
     
     member this.level(id_: string) : int =
-        (if this.byId.containsKey(id_) then this.byId.get(id_).level else 0)
+        (if this.byId.containsKey(id_) then ((box (this.byId.get(id_)) :?> GDShopDialog_Item)).level else 0)
     
     member this.image(id_: string) : string =
-        (if this.byId.containsKey(id_) then this.byId.get(id_).icon else "")
+        (if this.byId.containsKey(id_) then ((box (this.byId.get(id_)) :?> GDShopDialog_Item)).icon else "")
     
     member this.equipped(group: string) : string =
-        this.equipped_jfield.getOrDefault(group, "")
+        (box (this.equipped_jfield.getOrDefault(group, "")) :?> string)
     
     member this.failure() : string =
         this.failure_jfield
@@ -92,11 +92,11 @@ type GDShopDialog =
     member this.known(id_: string) : bool =
         this.byId.containsKey(id_)
     
-    member this.item(id_: string) : Item =
-        this.byId.get(id_)
+    member this.item(id_: string) : GDShopDialog_Item =
+        (box (this.byId.get(id_)) :?> GDShopDialog_Item)
     
     member this.money(currency: string, total: int) : unit =
-        ignore (this.balances.put(currency, JMath.max(0, total)))
+        ignore (this.balances.put(currency, Integer.valueOf(JMath.max(0, total))))
         ()
     
     member this.amount(total: int) : unit =
@@ -121,13 +121,13 @@ type GDShopDialog =
         if JString.isEmpty(id_) || this.byId.containsKey(id_) then
             jflow <- 1
         if jflow = 0 then
-            let mutable item : Item = (new Item(id_, title, description, price, icon, category))
+            let mutable item : GDShopDialog_Item = (new GDShopDialog_Item(id_, title, description, price, icon, category))
             ignore (this.items.add(item))
             ignore (this.byId.put(id_, item))
             if not (this.groups.contains(category)) then
                 ignore (this.groups.add(category))
     
-    member this.equip(item: Item) : unit =
+    member this.equip(item: GDShopDialog_Item) : unit =
         if item.equip && (item.level > 0) then
             ignore (this.equipped_jfield.put(item.category, item.id))
     
@@ -138,7 +138,7 @@ type GDShopDialog =
         let jarr1 = JR.toArray(this.items)
         let mutable ji1 = 0
         while jflow = 0 && (ji1 < jarr1.Length) do
-            let mutable item : Item = (box (jarr1.[ji1]) :?> Item)
+            let mutable item : GDShopDialog_Item = (box (jarr1.[ji1]) :?> GDShopDialog_Item)
             ji1 <- ji1 + 1
             if item.level <= 0 then
                 jflow <- 200001
@@ -163,7 +163,7 @@ type GDShopDialog =
             let jarr2 = JR.toArray(this.items)
             let mutable ji2 = 0
             while jflow = 0 && (ji2 < jarr2.Length) do
-                let mutable item : Item = (box (jarr2.[ji2]) :?> Item)
+                let mutable item : GDShopDialog_Item = (box (jarr2.[ji2]) :?> GDShopDialog_Item)
                 ji2 <- ji2 + 1
                 if not (data.has(item.id)) then
                     jflow <- 200002
@@ -176,7 +176,7 @@ type GDShopDialog =
             if jflow = 100002 then jflow <- 0
     
     member this.open_(layer: GDGameLayer, frame: int64) : unit =
-        this.page_jfield <- 0
+        this.page <- 0
         this.offset <- 0
         this.bought_jfield <- ""
         this.failure_jfield <- ""
@@ -185,7 +185,7 @@ type GDShopDialog =
         layer.setVisible(true)
         ()
     
-    member this.spendTokens(item: Item) : unit =
+    member this.spendTokens(item: GDShopDialog_Item) : unit =
         let mutable jflow = 0
         if item.locked then
             this.failure_jfield <- "Locked"
@@ -210,8 +210,8 @@ type GDShopDialog =
                         this.equip(item)
                     this.bought_jfield <- item.id
     
-    member this.current(item: Item) : bool =
-        this.groups.isEmpty() || JR.equals(this.groups.get(this.page_jfield), item.category)
+    member this.current(item: GDShopDialog_Item) : bool =
+        this.groups.isEmpty() || JString.equals(((box (this.groups.get(this.page)) :?> string)), item.category)
     
     member this.columns() : int =
         JMath.max(1, this.bounds.[2])
@@ -233,7 +233,7 @@ type GDShopDialog =
         let jarr3 = JR.toArray(this.items)
         let mutable ji3 = 0
         while ji3 < jarr3.Length do
-            let mutable item : Item = (box (jarr3.[ji3]) :?> Item)
+            let mutable item : GDShopDialog_Item = (box (jarr3.[ji3]) :?> GDShopDialog_Item)
             ji3 <- ji3 + 1
             if this.current(item) then
                 size <- size + 1
@@ -260,7 +260,7 @@ type GDShopDialog =
                     if (((this.groups.size() > 1) && (x >= this.bounds.[9])) && (y >= this.bounds.[10])) && (y < (this.bounds.[10] + this.bounds.[12])) then
                         let mutable tab : int = JR.idiv((x - this.bounds.[9]), (this.bounds.[11] + this.bounds.[4]))
                         if tab < this.groups.size() then
-                            this.page_jfield <- tab
+                            this.page <- tab
                             this.offset <- 0
                         jflow <- 1
                     if jflow = 0 then
@@ -283,7 +283,7 @@ type GDShopDialog =
                                 let jarr4 = JR.toArray(this.items)
                                 let mutable ji4 = 0
                                 while jflow = 0 && (ji4 < jarr4.Length) do
-                                    let mutable item : Item = (box (jarr4.[ji4]) :?> Item)
+                                    let mutable item : GDShopDialog_Item = (box (jarr4.[ji4]) :?> GDShopDialog_Item)
                                     ji4 <- ji4 + 1
                                     if not (this.current(item)) then
                                         jflow <- 200004
@@ -305,9 +305,9 @@ type GDShopDialog =
     
     member this.glyph(g: Graphics, key: string, x: int, y: int, size: int) : unit =
         if this.icons.containsKey(key) then
-            this.icons.get(key).[0].draw(g, x, y, 0, size, size)
+            ((box (this.icons.get(key)) :?> GDWorldImage[])).[0].draw(g, x, y, 0, size, size)
     
-    member this.paintRow(g: Graphics, item: Item, left: int, top: int) : unit =
+    member this.paintRow(g: Graphics, item: GDShopDialog_Item, left: int, top: int) : unit =
         let mutable w : int = this.bounds.[7]
         let mutable h : int = this.rowHeight()
         GDSettingsDialog.box(g, left, top, w, h, (if item.locked then 0x503b54 else 0x283f5e))
@@ -330,7 +330,7 @@ type GDShopDialog =
         let mutable font : Font = g.getFont()
         let mutable color : int = g.getColor()
         try
-            g.setFont(Font.getFont_jstatic(Font.FACE_SYSTEM, Font.STYLE_BOLD, 26))
+            g.setFont(Font.getFont(Font.FACE_SYSTEM, Font.STYLE_BOLD, 26))
             let mutable w : int = g.getFont().stringWidth(message) + 22
             GDSettingsDialog.box(g, (x - (w / 2)), (y - 20), w, 40, 0x18354e)
             GDSettingsDialog.center(g, message, x, y)
@@ -345,7 +345,7 @@ type GDShopDialog =
         let mutable width : int = this.bounds.[0]
         let mutable height : int = this.bounds.[1]
         try
-            g.setFont(Font.getFont_jstatic(Font.FACE_SYSTEM, Font.STYLE_BOLD, 22))
+            g.setFont(Font.getFont(Font.FACE_SYSTEM, Font.STYLE_BOLD, 22))
             if this.counter then
                 GDSettingsDialog.box(g, (x + 5), (y + 5), (width - 10), (height - 10), 0x162944)
                 this.glyph(g, this.title, (x + 13), (y + 7), 32)
@@ -353,9 +353,9 @@ type GDShopDialog =
                 jflow <- 1
             if jflow = 0 then
                 GDSettingsDialog.box(g, (x + 15), (y + 15), (width - 30), (height - 30), 0x18263a)
-                g.setFont(Font.getFont_jstatic(Font.FACE_SYSTEM, Font.STYLE_BOLD, 30))
+                g.setFont(Font.getFont(Font.FACE_SYSTEM, Font.STYLE_BOLD, 30))
                 GDSettingsDialog.text(g, this.title, (x + this.bounds.[5]), (y + 64), 0xffffff)
-                g.setFont(Font.getFont_jstatic(Font.FACE_SYSTEM, Font.STYLE_BOLD, 22))
+                g.setFont(Font.getFont(Font.FACE_SYSTEM, Font.STYLE_BOLD, 22))
                 GDSettingsDialog.text(g, (JR.nn(JR.nn(JR.nn("Coins ") + JR.str(this.money("Coins"))) + JR.nn("     Gems ")) + JR.str(this.money("Gems"))), (x + (width / 2)), (y + 64), 0xfadb77)
                 GDSettingsDialog.box(g, (x + this.bounds.[13]), (y + this.bounds.[14]), this.bounds.[15], this.bounds.[16], 0x9b4564)
                 GDSettingsDialog.center(g, "X", ((x + this.bounds.[13]) + (this.bounds.[15] / 2)), ((y + this.bounds.[14]) + (this.bounds.[16] / 2)))
@@ -363,14 +363,14 @@ type GDShopDialog =
                     let mutable i : int = 0
                     while i < this.groups.size() do
                         let mutable tab : int = (x + this.bounds.[9]) + (i * (this.bounds.[11] + this.bounds.[4]))
-                        GDSettingsDialog.box(g, tab, (y + this.bounds.[10]), this.bounds.[11], this.bounds.[12], (if this.page_jfield = i then 0x3574aa else 0x324763))
-                        GDSettingsDialog.center(g, this.groups.get(i), (tab + (this.bounds.[11] / 2)), ((y + this.bounds.[10]) + (this.bounds.[12] / 2)))
+                        GDSettingsDialog.box(g, tab, (y + this.bounds.[10]), this.bounds.[11], this.bounds.[12], (if this.page = i then 0x3574aa else 0x324763))
+                        GDSettingsDialog.center(g, (box (this.groups.get(i)) :?> string), (tab + (this.bounds.[11] / 2)), ((y + this.bounds.[10]) + (this.bounds.[12] / 2)))
                         i <- i + 1
                 let mutable available : int = 0
                 let jarr6 = JR.toArray(this.items)
                 let mutable ji6 = 0
                 while jflow = 0 && (ji6 < jarr6.Length) do
-                    let mutable item : Item = (box (jarr6.[ji6]) :?> Item)
+                    let mutable item : GDShopDialog_Item = (box (jarr6.[ji6]) :?> GDShopDialog_Item)
                     ji6 <- ji6 + 1
                     if not (this.current(item)) then
                         jflow <- 200006
@@ -400,7 +400,7 @@ type GDShopDialog =
 
 
 [<AllowNullLiteral>]
-type Item =
+type GDShopDialog_Item =
     [<DefaultValue(false)>] val mutable id : string
     [<DefaultValue(false)>] val mutable title : string
     [<DefaultValue(false)>] val mutable description : string
@@ -416,12 +416,12 @@ type Item =
     [<DefaultValue(false)>] val mutable locked : bool
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not Item.jclinitDone then
-            Item.jclinitDone <- true
-            Item.jclinitBody()
+        if not GDShopDialog_Item.jclinitDone then
+            GDShopDialog_Item.jclinitDone <- true
+            GDShopDialog_Item.jclinitBody()
     static member private jclinitBody() : unit =
         ()
-    member this.jfields_Item() : unit =
+    member this.jfields_GDShopDialog_Item() : unit =
         this.currency <- "Coins"
         this.lockReason <- ""
         this.multiplier <- 1.0
@@ -431,7 +431,7 @@ type Item =
     new (id_: string, title: string, description: string, price: int, icon: string, category: string) as this =
         {  }
         then
-            this.jfields_Item()
+            this.jfields_GDShopDialog_Item()
             this.jctor1(id_, title, description, price, icon, category)
     member this.jctor1(id_: string, title: string, description: string, price: int, icon: string, category: string) : unit =
         this.id <- id_
@@ -443,7 +443,7 @@ type Item =
         ()
     
     member this.price() : int =
-        int (JMath.min(int64 (Integer.MAX_VALUE), JMath.round((float (float (this.base_)) * JMath.pow(this.multiplier, float (this.level))))))
+        int (JMath.min(int64 (Integer.MAX_VALUE), JMath.round(((float (this.base_)) * JMath.pow(this.multiplier, float (this.level))))))
     
     member this.maxed() : bool =
         (this.max > 0) && (this.level >= this.max)

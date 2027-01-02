@@ -69,7 +69,7 @@ class GDTiledScene
 private: class MapData;
 
     private: static JavaVar<GDTiledScene*>& EMPTY_owner();
-    public: static /*final*/JavaFin<GDTiledScene*> EMPTY;
+    public: static JavaOwned<JavaVar<GDTiledScene*>, &EMPTY_owner> EMPTY;
 
 //inner= member=true isStatic=static
 private: class MapData

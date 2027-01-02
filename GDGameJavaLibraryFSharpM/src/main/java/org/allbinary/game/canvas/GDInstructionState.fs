@@ -321,23 +321,23 @@ type GDInstructionState =
         ()
     
     member this.cameraZoom(layer: string) : float =
-        this.cameraZooms.getOrDefault(layer, 1.0)
+        ((box (this.cameraZooms.getOrDefault(layer, Double.valueOf(1.0))) :?> Double)).doubleValue()
     
     member this.setCameraZoom(layer: string, zoom: float) : unit =
-        if (zoom > float (0.0)) && Double.isFinite(zoom) then
-            ignore (this.cameraZooms.put(layer, zoom))
+        if (zoom > (0.0)) && Double.isFinite(zoom) then
+            ignore (this.cameraZooms.put(layer, Double.valueOf(zoom)))
             if this.dungeonLayers.contains(layer) then
                 this.projectView(layer, this.cameraLeft(layer), this.cameraTop(layer))
     
     member this.copyCameraAngle(source: string, destination: string) : unit =
-        ignore (this.cameraAngles.put(destination, this.cameraAngles.getOrDefault(source, 0.0)))
+        ignore (this.cameraAngles.put(destination, (box (this.cameraAngles.getOrDefault(source, Double.valueOf(0.0))) :?> Double)))
         ()
     
     member this.cameraLeft(layer: string) : int =
-        this.cameraX.getOrDefault(layer, 0)
+        ((box (this.cameraX.getOrDefault(layer, Integer.valueOf(0))) :?> Integer)).intValue()
     
     member this.cameraTop(layer: string) : int =
-        this.cameraY.getOrDefault(layer, 0)
+        ((box (this.cameraY.getOrDefault(layer, Integer.valueOf(0))) :?> Integer)).intValue()
     
     member this.installVoiceRecognition(service: GDVoiceRecognition) : unit =
         this.voiceRecognition <- service
@@ -346,10 +346,10 @@ type GDInstructionState =
         let mutable jflow = 0
         let mutable jret : bool = Unchecked.defaultof<bool>
         if active then
-            jret <- this.heldEvents.add(event_)
+            jret <- this.heldEvents.add(Integer.valueOf(event_))
             jflow <- 1
         if jflow = 0 then
-            ignore (this.heldEvents.remove(event_))
+            ignore (this.heldEvents.remove(Integer.valueOf(event_)))
             jret <- false
             jflow <- 1
         jret
@@ -367,17 +367,17 @@ type GDInstructionState =
         jret
     
     member this.swipePoint(expression: string) : int =
-        int (this.objectSwipe.measure(expression))
+        JR.d2i(float (this.objectSwipe.measure(expression)))
     
     member this.layerVisible(name: string) : bool =
-        this.layersVisible.getOrDefault(name, true)
+        ((box (this.layersVisible.getOrDefault(name, Boolean.valueOf(true))) :?> Boolean)).booleanValue()
     
     member this.setLayerVisible(name: string, visible: bool) : unit =
-        ignore (this.layersVisible.put(name, visible))
+        ignore (this.layersVisible.put(name, Boolean.valueOf(visible)))
         ()
     
     member this.initiallyHidden(name: string) : unit =
-        ignore (this.layersVisible.putIfAbsent(name, false))
+        ignore (this.layersVisible.putIfAbsent(name, Boolean.valueOf(false)))
         ()
     
     member this.inside(layer: GDGameLayer, point: GPoint) : bool =
@@ -401,33 +401,33 @@ type GDInstructionState =
     member this.enableBehavior(layer: GDGameLayer, behavior: string, enabled: bool) : unit =
         if enabled then
             if this.disabledBehaviors.containsKey(layer) then
-                ignore (this.disabledBehaviors.get(layer).remove(behavior))
+                ignore (((box (this.disabledBehaviors.get(layer)) :?> HashSet)).remove(behavior))
         else
             if not (this.disabledBehaviors.containsKey(layer)) then
                 ignore (this.disabledBehaviors.put(layer, (new HashSet())))
-            ignore (this.disabledBehaviors.get(layer).add(behavior))
+            ignore (((box (this.disabledBehaviors.get(layer)) :?> HashSet)).add(behavior))
     
     member this.initializeBombPlayer(layer: GDGameLayer, behavior: string, id_: float, capacity: float, range: float, bombKey: string) : unit =
         let mutable prefix : string = JR.nn(JR.nn("__behavior.") + JR.nn(behavior)) + JR.nn(".")
-        this.variables.set(layer.gdObject, (JR.nn(prefix) + JR.nn("Id")), id_)
-        this.variables.set(layer.gdObject, (JR.nn(prefix) + JR.nn("InitialBombCapacity")), capacity)
-        this.variables.set(layer.gdObject, (JR.nn(prefix) + JR.nn("InitialBombRange")), range)
-        this.variables.set(layer.gdObject, (JR.nn(prefix) + JR.nn("BombCapacity")), capacity)
-        this.variables.set(layer.gdObject, (JR.nn(prefix) + JR.nn("BombRange")), range)
-        this.variables.set(layer.gdObject, (JR.nn(prefix) + JR.nn("IsDead")), false)
+        this.variables.set(layer.gdObject, (JR.nn(prefix) + JR.nn("Id")), Double.valueOf(id_))
+        this.variables.set(layer.gdObject, (JR.nn(prefix) + JR.nn("InitialBombCapacity")), Double.valueOf(capacity))
+        this.variables.set(layer.gdObject, (JR.nn(prefix) + JR.nn("InitialBombRange")), Double.valueOf(range))
+        this.variables.set(layer.gdObject, (JR.nn(prefix) + JR.nn("BombCapacity")), Double.valueOf(capacity))
+        this.variables.set(layer.gdObject, (JR.nn(prefix) + JR.nn("BombRange")), Double.valueOf(range))
+        this.variables.set(layer.gdObject, (JR.nn(prefix) + JR.nn("IsDead")), Boolean.valueOf(false))
         if not (JString.isEmpty(bombKey)) then
             this.variables.set(layer.gdObject, "Keys.Bomb", bombKey)
     
     member this.enabled(layer: GDGameLayer, behavior: string) : bool =
-        (not (this.disabledBehaviors.containsKey(layer))) || (not (this.disabledBehaviors.get(layer).contains(behavior)))
+        (not (this.disabledBehaviors.containsKey(layer))) || (not (((box (this.disabledBehaviors.get(layer)) :?> HashSet)).contains(behavior)))
     
     member this.stack(owner: GDGameLayer) : ArrayList =
         if not (this.stacks.containsKey(owner)) then
             ignore (this.stacks.put(owner, (new ArrayList())))
-        let mutable stack : ArrayList = this.stacks.get(owner)
+        let mutable stack : ArrayList = (box (this.stacks.get(owner)) :?> ArrayList)
         let mutable i : int = stack.size() - 1
         while i >= 0 do
-            if stack.get(i).isDestroyed() then
+            if ((box (stack.get(i)) :?> GDGameLayer)).isDestroyed() then
                 ignore (stack.remove(i))
             i <- i - 1
         stack
@@ -437,11 +437,11 @@ type GDInstructionState =
             ignore (this.flipNames.put(layer, ([| front; back |] : string[])))
     
     member this.flipped(layer: GDGameLayer) : bool =
-        this.flipNames.containsKey(layer) && JR.equals(this.flipNames.get(layer).[1], layer.gdObject.getAnimationFromIndex(layer.gdObject.animation))
+        this.flipNames.containsKey(layer) && JString.equals(((box (this.flipNames.get(layer)) :?> string[])).[1], layer.gdObject.getAnimationFromIndex(layer.gdObject.animation))
     
     member this.flip(layer: GDGameLayer, back: bool) : unit =
         if this.flipNames.containsKey(layer) then
-            let mutable name : string = this.flipNames.get(layer).[(if back then 1 else 0)]
+            let mutable name : string = ((box (this.flipNames.get(layer)) :?> string[])).[(if back then 1 else 0)]
             if layer.gdObject.setAnimation(layer.gdObject.getAnimation(name)) then
                 layer.resetAnimation()
     
@@ -457,20 +457,20 @@ type GDInstructionState =
         ()
     
     member this.hasOffsetOrigin(anyType: GDObject, point: string) : bool =
-        let mutable xy : int[] = this.spritePoints.get((JR.nn(JR.nn(JR.nn(JR.nn(anyType.name) + JR.nn("/")) + JR.str(anyType.animation)) + JR.nn("/")) + JR.nn(point)))
+        let mutable xy : int[] = (box (this.spritePoints.get((JR.nn(JR.nn(JR.nn(JR.nn(anyType.name) + JR.nn("/")) + JR.str(anyType.animation)) + JR.nn("/")) + JR.nn(point)))) :?> int[])
         (not (JR.same(xy, null))) && ((xy.[2] <> 0) || (xy.[3] <> 0))
     
     member this.spriteWorldPoint(anyType: GDObject, point: string, horizontal: bool) : int =
         let mutable jflow = 0
         let mutable jret : int = Unchecked.defaultof<int>
-        let mutable xy : int[] = this.spritePoints.get((JR.nn(JR.nn(JR.nn(JR.nn(anyType.name) + JR.nn("/")) + JR.str(anyType.animation)) + JR.nn("/")) + JR.nn(point)))
+        let mutable xy : int[] = (box (this.spritePoints.get((JR.nn(JR.nn(JR.nn(JR.nn(anyType.name) + JR.nn("/")) + JR.str(anyType.animation)) + JR.nn("/")) + JR.nn(point)))) :?> int[])
         let mutable base_ : int = (if horizontal then anyType.X() else anyType.Y())
         if (JR.same(xy, null)) then
             jret <- base_
             jflow <- 1
         if jflow = 0 then
-            let mutable x : float = float (float32 (float32 ((xy.[0] - xy.[2]))) * anyType.scaleX)
-            let mutable y : float = float (float32 (float32 ((xy.[1] - xy.[3]))) * anyType.scaleY)
+            let mutable x : float = float ((float32 ((xy.[0] - xy.[2]))) * anyType.scaleX)
+            let mutable y : float = float ((float32 ((xy.[1] - xy.[3]))) * anyType.scaleY)
             let mutable angle : float = JMath.toRadians(float (anyType.Angle()))
             let mutable offset : float = (if horizontal then (x * JMath.cos(angle)) - (y * JMath.sin(angle)) else (x * JMath.sin(angle)) + (y * JMath.cos(angle)))
             jret <- base_ + int (JMath.round(offset))
@@ -484,8 +484,8 @@ type GDInstructionState =
             jret <- fallback
             jflow <- 1
         if jflow = 0 then
-            let mutable key : string = JR.nn(JR.nn(JR.nn(JR.str(layer.gdObject.name) + JR.nn("/")) + JR.str(layer.gdObject.animation)) + JR.nn("/")) + JR.nn(point)
-            jret <- (if this.spritePoints.containsKey(key) then this.spritePoints.get(key).[axis] else fallback)
+            let mutable key : string = JR.nn(JR.nn(JR.nn(JR.nn(layer.gdObject.name) + JR.nn("/")) + JR.str(layer.gdObject.animation)) + JR.nn("/")) + JR.nn(point)
+            jret <- (if this.spritePoints.containsKey(key) then ((box (this.spritePoints.get(key)) :?> int[])).[axis] else fallback)
             jflow <- 1
         jret
     
@@ -504,7 +504,7 @@ type GDInstructionState =
         while jflow = 0 && (ji4 < jarr4.Length) do
             let mutable id_ : Integer = (box (jarr4.[ji4]) :?> Integer)
             ji4 <- ji4 + 1
-            if this.pressedPoints.containsKey(id_) && ((this.pressedPoints.get(id_).getX() < (width / 2)) = left) then
+            if this.pressedPoints.containsKey(id_) && ((((box (this.pressedPoints.get(id_)) :?> GPoint)).getX() < (width / 2)) = left) then
                 jret <- true
                 jflow <- 1
             if jflow = 200004 then jflow <- 0
@@ -532,7 +532,7 @@ type GDInstructionState =
                 jflow <- 200005
             if jflow = 0 then
                 count <- count + 1
-                if (JMath.random() * float (float (count))) < float (1.0) then
+                if (JMath.random() * (float (count))) < (1.0) then
                     this.randomIndex_jfield <- index
             if jflow = 200005 then jflow <- 0
             if jflow = 0 then index <- index + 1
@@ -560,16 +560,16 @@ type GDInstructionState =
         jret
     
     member this.startingSelectors() : bool =
-        (this.selectorStart >= int64 (0L)) && (this.selectorStart = this.frameIndex_jfield)
+        (this.selectorStart >= (0L)) && (this.selectorStart = this.frameIndex_jfield)
     
     member this.updateSelector(layer: GDGameLayer) : unit =
-        if this.selectorStart < int64 (0L) then
+        if this.selectorStart < (0L) then
             this.selectorStart <- this.frameIndex_jfield
         layer.selector.chosen <- 0
         let mutable index : int = 0
         while index < this.clickEnds.size() do
             let mutable point : GPoint = (box (this.clickEnds.get(index)) :?> GPoint)
-            if this.inside(layer, this.clickStarts.get(index)) && this.inside(layer, point) then
+            if this.inside(layer, (box (this.clickStarts.get(index)) :?> GPoint)) && this.inside(layer, point) then
                 layer.selector.click((point.getX() - layer.getXP()), (point.getY() - layer.getYP()))
             index <- index + 1
     
@@ -593,23 +593,23 @@ type GDInstructionState =
         (not (this.pressedPoints.isEmpty())) || (not (this.clickEnds.isEmpty()))
     
     member this.updateSwitch(layer: GDGameLayer, initial: bool) : unit =
-        let mutable value : bool = this.switches.getOrDefault(layer, initial)
-        ignore (this.previousSwitches.put(layer, value))
+        let mutable value : bool = ((box (this.switches.getOrDefault(layer, Boolean.valueOf(initial))) :?> Boolean)).booleanValue()
+        ignore (this.previousSwitches.put(layer, Boolean.valueOf(value)))
         if not (this.switches.containsKey(layer)) then
             this.setSwitch(layer, value)
         if this.clicked(layer) then
             this.setSwitch(layer, not (value))
     
     member this.setSwitch(layer: GDGameLayer, checked_: bool) : unit =
-        ignore (this.switches.put(layer, checked_))
+        ignore (this.switches.put(layer, Boolean.valueOf(checked_)))
         if layer.gdObject.setAnimation(layer.gdObject.getAnimationFromIndex((if checked_ then 1 else 0))) then
             layer.resetAnimation()
     
     member this.checked_(layer: GDGameLayer) : bool =
-        this.switches.getOrDefault(layer, false)
+        ((box (this.switches.getOrDefault(layer, Boolean.valueOf(false))) :?> Boolean)).booleanValue()
     
     member this.justSwitched(layer: GDGameLayer, value: bool) : bool =
-        (this.checked_(layer) = value) && (this.previousSwitches.getOrDefault(layer, false) <> value)
+        (this.checked_(layer) = value) && (((box (this.previousSwitches.getOrDefault(layer, Boolean.valueOf(false))) :?> Boolean)).booleanValue() <> value)
     
     member this.registerTouchStick(player: int, identifier: string, layers: BasicArrayList) : unit =
         ignore (this.touchSticks.put((JR.nn(JR.str(player) + JR.nn(":")) + JR.nn(identifier)), layers))
@@ -633,7 +633,7 @@ type GDInstructionState =
                 if jflow = 0 then index <- index + 1
             if jflow = 100009 then jflow <- 0
             if jflow = 0 then
-                jret <- (if angle then this.joystick((box (layers.get(0)) :?> GDGameLayer), true) else float (0))
+                jret <- (if angle then this.joystick((box (layers.get(0)) :?> GDGameLayer), true) else 0.0)
                 jflow <- 1
         jret
     
@@ -645,8 +645,8 @@ type GDInstructionState =
         while jflow = 0 && (ji10 < jarr10.Length) do
             let mutable id_ : Integer = (box (jarr10.[ji10]) :?> Integer)
             ji10 <- ji10 + 1
-            if this.inside(layer, this.pressedPoints.get(id_)) && this.touchPoints.containsKey(id_) then
-                jret <- this.touchPoints.get(id_)
+            if this.inside(layer, (box (this.pressedPoints.get(id_)) :?> GPoint)) && this.touchPoints.containsKey(id_) then
+                jret <- (box (this.touchPoints.get(id_)) :?> GPoint)
                 jflow <- 1
             if jflow = 200010 then jflow <- 0
         if jflow = 100010 then jflow <- 0
@@ -660,15 +660,15 @@ type GDInstructionState =
         let mutable jret : float = Unchecked.defaultof<float>
         let mutable point : GPoint = this.stickPosition(layer)
         if (JR.same(point, this.idlePoint)) then
-            jret <- (if angle then this.stickAngles.getOrDefault(layer, 0.0) else 0)
+            jret <- (if angle then ((box (this.stickAngles.getOrDefault(layer, Double.valueOf(0.0))) :?> Double)).doubleValue() else 0.0)
             jflow <- 1
         if jflow = 0 then
             let mutable x : float = float (point.getX() - layer.gdObject.CenterX())
             let mutable y : float = float (point.getY() - layer.gdObject.CenterY())
-            let mutable radius : float = JMath.max(1, (float (JMath.min(layer.gdObject.width_jfield, layer.gdObject.height_jfield)) * 0.5))
-            if (x <> float (0.0)) || (y <> float (0.0)) then
-                ignore (this.stickAngles.put(layer, JMath.toDegrees(JMath.atan2(y, x))))
-            jret <- (if angle then this.stickAngles.getOrDefault(layer, 0.0) else JMath.min(1, (float (JMath.hypot(x, y)) / radius)))
+            let mutable radius : float = JMath.max(1.0, ((float (JMath.min(layer.gdObject.width, layer.gdObject.height))) * 0.5))
+            if (x <> (0.0)) || (y <> (0.0)) then
+                ignore (this.stickAngles.put(layer, Double.valueOf(JMath.toDegrees(JMath.atan2(y, x)))))
+            jret <- (if angle then ((box (this.stickAngles.getOrDefault(layer, Double.valueOf(0.0))) :?> Double)).doubleValue() else JMath.min(1.0, (JMath.hypot(x, y) / radius)))
             jflow <- 1
         jret
     
@@ -677,9 +677,9 @@ type GDInstructionState =
             ignore (this.joystickPads.put(layer, pad.create(this, layer.getXP(), layer.getYP(), layer.gdObject.gdLayerName)))
         let mutable handle : GDGameLayer = (box (this.joystickPads.get(layer)) :?> GDGameLayer)
         let mutable radians : float = JMath.toRadians(this.joystick(layer, true))
-        let mutable distance : float = float (this.joystick(layer, false) * float (JMath.min(layer.gdObject.width_jfield, layer.gdObject.height_jfield))) * 0.5
-        let mutable x : int = (layer.gdObject.CenterX() - (handle.gdObject.width_jfield / 2)) + int (JMath.round((distance * JMath.cos(radians))))
-        let mutable y : int = (layer.gdObject.CenterY() - (handle.gdObject.height_jfield / 2)) + int (JMath.round((distance * JMath.sin(radians))))
+        let mutable distance : float = (this.joystick(layer, false) * (float (JMath.min(layer.gdObject.width, layer.gdObject.height)))) * 0.5
+        let mutable x : int = (layer.gdObject.CenterX() - (handle.gdObject.width / 2)) + int (JMath.round((distance * JMath.cos(radians))))
+        let mutable y : int = (layer.gdObject.CenterY() - (handle.gdObject.height / 2)) + int (JMath.round((distance * JMath.sin(radians))))
         handle.setPosition(x, y, (layer.getZP() + 1))
         handle.updateGDObject(0L)
         ()
@@ -692,7 +692,7 @@ type GDInstructionState =
         while jflow = 0 && (ji11 < jarr11.Length) do
             let mutable id_ : Integer = (box (jarr11.[ji11]) :?> Integer)
             ji11 <- ji11 + 1
-            if this.inside(layer, this.pressedPoints.get(id_)) && this.touchPoints.containsKey(id_) then
+            if this.inside(layer, (box (this.pressedPoints.get(id_)) :?> GPoint)) && this.touchPoints.containsKey(id_) then
                 let mutable point : GPoint = (box (this.touchPoints.get(id_)) :?> GPoint)
                 jret <- layer.sliderCoordinate(point.getX(), point.getY(), true)
                 jflow <- 1
@@ -711,7 +711,7 @@ type GDInstructionState =
         while jflow = 0 && (ji12 < jarr12.Length) do
             let mutable id_ : Integer = (box (jarr12.[ji12]) :?> Integer)
             ji12 <- ji12 + 1
-            if (this.inside(layer, this.pressedPoints.get(id_)) && this.touchPoints.containsKey(id_)) && (not (this.inside(layer, this.touchPoints.get(id_)))) then
+            if (this.inside(layer, (box (this.pressedPoints.get(id_)) :?> GPoint)) && this.touchPoints.containsKey(id_)) && (not (this.inside(layer, (box (this.touchPoints.get(id_)) :?> GPoint)))) then
                 jret <- true
                 jflow <- 1
             if jflow = 200012 then jflow <- 0
@@ -729,7 +729,7 @@ type GDInstructionState =
         while jflow = 0 && (ji13 < jarr13.Length) do
             let mutable id_ : Integer = (box (jarr13.[ji13]) :?> Integer)
             ji13 <- ji13 + 1
-            if this.inside(layer, this.pressedPoints.get(id_)) && this.inside(layer, this.touchPoints.get(id_)) then
+            if this.inside(layer, (box (this.pressedPoints.get(id_)) :?> GPoint)) && this.inside(layer, (box (this.touchPoints.get(id_)) :?> GPoint)) then
                 jret <- true
                 jflow <- 1
             if jflow = 200013 then jflow <- 0
@@ -807,16 +807,16 @@ type GDInstructionState =
     member this.updateInputFocus(layer: GDGameLayer) : unit =
         if not (this.clickEnds.isEmpty()) then
             let mutable last : int = this.clickEnds.size() - 1
-            let mutable focused : bool = ((layer.isVisible() && layer.sceneLayerVisible) && this.inside(layer, this.clickStarts.get(last))) && this.inside(layer, this.clickEnds.get(last))
+            let mutable focused : bool = ((layer.isVisible() && layer.sceneLayerVisible) && this.inside(layer, (box (this.clickStarts.get(last)) :?> GPoint))) && this.inside(layer, (box (this.clickEnds.get(last)) :?> GPoint))
             GDTextInputFocus.getInstance().click(layer, focused)
             if focused then
-                GDTextInputFocus.getInstance().press(layer, (this.clickEnds.get(last).getX() - layer.getXP()))
+                GDTextInputFocus.getInstance().press(layer, (((box (this.clickEnds.get(last)) :?> GPoint)).getX() - layer.getXP()))
     
     static member insideChoice(layer: GDGameLayer, point: GPoint, bounds: int[], start: int) : bool =
         let mutable x : int = (point.getX() - layer.getXP()) * bounds.[0]
         let mutable y : int = (point.getY() - layer.getYP()) * bounds.[1]
-        let mutable width : int = layer.gdObject.width_jfield
-        let mutable height : int = layer.gdObject.height_jfield
+        let mutable width : int = layer.gdObject.width
+        let mutable height : int = layer.gdObject.height
         (((x >= (bounds.[start] * width)) && (x < ((bounds.[start] + bounds.[start + 2]) * width))) && (y >= (bounds.[start + 1] * height))) && (y < ((bounds.[start + 1] + bounds.[start + 3]) * height))
     
     member this.dialogCoordinate(layer: GDGameLayer, horizontal: bool) : int =
@@ -848,7 +848,7 @@ type GDInstructionState =
             while jflow = 0 && (i < this.clickEnds.size()) do
                 let mutable start : int = 2
                 while jflow = 0 && ((start + 3) < bounds.Length) do
-                    if GDInstructionState.insideChoice(layer, this.clickStarts.get(i), bounds, start) && GDInstructionState.insideChoice(layer, this.clickEnds.get(i), bounds, start) then
+                    if GDInstructionState.insideChoice(layer, (box (this.clickStarts.get(i)) :?> GPoint), bounds, start) && GDInstructionState.insideChoice(layer, (box (this.clickEnds.get(i)) :?> GPoint), bounds, start) then
                         jret <- (start - 2) / 4
                         jflow <- 1
                     if jflow = 200018 then jflow <- 0
@@ -873,7 +873,7 @@ type GDInstructionState =
             while jflow = 0 && (i < this.clickEnds.size()) do
                 let mutable start : int = 2
                 while jflow = 0 && ((start + 3) < bounds.Length) do
-                    if GDInstructionState.insideChoice(layer, this.clickStarts.get(i), bounds, start) && GDInstructionState.insideChoice(layer, this.clickEnds.get(i), bounds, start) then
+                    if GDInstructionState.insideChoice(layer, (box (this.clickStarts.get(i)) :?> GPoint), bounds, start) && GDInstructionState.insideChoice(layer, (box (this.clickEnds.get(i)) :?> GPoint), bounds, start) then
                         jret <- true
                         jflow <- 1
                     if jflow = 200020 then jflow <- 0
@@ -895,7 +895,7 @@ type GDInstructionState =
         let mutable jret : bool = Unchecked.defaultof<bool>
         let mutable i : int = 0
         while jflow = 0 && (i < this.clickEnds.size()) do
-            if this.inside(layer, this.clickStarts.get(i)) && this.inside(layer, this.clickEnds.get(i)) then
+            if this.inside(layer, (box (this.clickStarts.get(i)) :?> GPoint)) && this.inside(layer, (box (this.clickEnds.get(i)) :?> GPoint)) then
                 this.clickedObject <- layer.gdObject.name
                 jret <- true
                 jflow <- 1
@@ -917,7 +917,7 @@ type GDInstructionState =
         if jflow = 0 then
             let mutable util : GDUtil = GDUtil.getInstance()
             let mutable center : int = ((if horizontal then util.SceneWindowWidth() else util.SceneWindowHeight())) / 2
-            jret <- (this.projectedOrigin(name, horizontal) + center) + int (JMath.round((float (float ((pixel - center))) / this.cameraZoom(name))))
+            jret <- (this.projectedOrigin(name, horizontal) + center) + int (JMath.round(((float ((pixel - center))) / this.cameraZoom(name))))
             jflow <- 1
         jret
     
@@ -1009,10 +1009,10 @@ type GDInstructionState =
     
     member this.beginDrag(id_: int, candidates: BasicArrayList, behavior: string, originX: float, originY: float) : unit =
         let mutable jflow = 0
-        if not (this.pressedPoints.containsKey(id_)) then
+        if not (this.pressedPoints.containsKey(Integer.valueOf(id_))) then
             jflow <- 1
         if jflow = 0 then
-            let mutable point : GPoint = (box (this.pressedPoints.get(id_)) :?> GPoint)
+            let mutable point : GPoint = (box (this.pressedPoints.get(Integer.valueOf(id_))) :?> GPoint)
             let mutable selected : int = this.pickAt(candidates, (point.getX() + int (JMath.round(originX))), (point.getY() + int (JMath.round(originY))))
             if selected < 0 then
                 jflow <- 1
@@ -1021,7 +1021,7 @@ type GDInstructionState =
                 if (not (this.enabled(layer, behavior))) || (not (layer.isVisible())) then
                     jflow <- 1
                 if jflow = 0 then
-                    if this.drags.containsKey(id_) && (this.drags.get(id_).layer.getZP() > layer.getZP()) then
+                    if this.drags.containsKey(Integer.valueOf(id_)) && (((box (this.drags.get(Integer.valueOf(id_))) :?> Drag)).layer.getZP() > layer.getZP()) then
                         jflow <- 1
                     if jflow = 0 then
                         let jarr29 = JR.toArray(this.drags.values())
@@ -1035,12 +1035,12 @@ type GDInstructionState =
                         if jflow = 100029 then jflow <- 0
                         if jflow = 0 then
                             ignore (this.dragOrigins.put(layer, (new DragOrigin(layer, behavior))))
-                            ignore (this.drags.put(id_, (new Drag(layer, behavior, this.groupCoordinate(layer, point.getX(), true), this.groupCoordinate(layer, point.getY(), false)))))
+                            ignore (this.drags.put(Integer.valueOf(id_), (new Drag(layer, behavior, this.groupCoordinate(layer, point.getX(), true), this.groupCoordinate(layer, point.getY(), false)))))
         ()
     
     member this.startTouch(id_: int, point: GPoint) : unit =
         this.relativePointer.pressed(id_, point)
-        ignore (this.drags.remove(id_))
+        ignore (this.drags.remove(Integer.valueOf(id_)))
         this.pressedButton <- GDPointer.getInstance().latestButton()
         if this.pressedButton = 1 then
             this.controlInput(id_, point, true, false)
@@ -1049,44 +1049,44 @@ type GDInstructionState =
         if this.pressedButton = 1 then
             this.swipe.begin_(id_, point, this.sceneMillis)
             this.objectSwipe.begin_(id_, point, this.sceneMillis)
-        ignore (this.touchStarts.add(id_))
-        ignore (this.pressedPoints.put(id_, point))
-        ignore (this.touchPoints.put(id_, point))
+        ignore (this.touchStarts.add(Integer.valueOf(id_)))
+        ignore (this.pressedPoints.put(Integer.valueOf(id_), point))
+        ignore (this.touchPoints.put(Integer.valueOf(id_), point))
         ()
     
     member this.moveTouch(id_: int, point: GPoint, ended: bool) : unit =
         this.controlInput(id_, point, false, ended)
         this.swipe.move(id_, point, ended, this.sceneMillis, this.frameIndex_jfield)
         this.objectSwipe.move(id_, point, ended, this.sceneMillis, this.frameIndex_jfield)
-        if this.drags.containsKey(id_) then
-            let mutable drag : Drag = (box (this.drags.get(id_)) :?> Drag)
+        if this.drags.containsKey(Integer.valueOf(id_)) then
+            let mutable drag : Drag = (box (this.drags.get(Integer.valueOf(id_))) :?> Drag)
             if (not (drag.layer.isDestroyed())) && this.enabled(drag.layer, drag.behavior) then
-                let mutable previous : GPoint = this.touchPoints.getOrDefault(id_, point)
+                let mutable previous : GPoint = (box (this.touchPoints.getOrDefault(Integer.valueOf(id_), point)) :?> GPoint)
                 if ((not (ended)) || (previous.getX() <> point.getX())) || (previous.getY() <> point.getY()) then
                     drag.layer.setPosition((this.groupCoordinate(drag.layer, point.getX(), true) - drag.offsetX), (this.groupCoordinate(drag.layer, point.getY(), false) - drag.offsetY), drag.layer.getZP())
                     drag.layer.updateGDObject(0L)
                 if ended then
                     ignore (this.dropped_jfield.add(drag.layer))
             else
-                ignore (this.drags.remove(id_))
+                ignore (this.drags.remove(Integer.valueOf(id_)))
             if ended then
-                ignore (this.drags.remove(id_))
+                ignore (this.drags.remove(Integer.valueOf(id_)))
         this.relativePointer.moved(id_, point, ended)
         if ended then
-            ignore (this.touchEnds.add(id_))
-            if this.pressedPoints.containsKey(id_) then
-                ignore (this.clickStarts.add(this.pressedPoints.remove(id_)))
+            ignore (this.touchEnds.add(Integer.valueOf(id_)))
+            if this.pressedPoints.containsKey(Integer.valueOf(id_)) then
+                ignore (this.clickStarts.add((box (this.pressedPoints.remove(Integer.valueOf(id_))) :?> GPoint)))
                 ignore (this.clickEnds.add(point))
-            ignore (this.touchPoints.remove(id_))
-        elif this.touchPoints.containsKey(id_) then
-            ignore (this.touchPoints.put(id_, point))
+            ignore (this.touchPoints.remove(Integer.valueOf(id_)))
+        elif this.touchPoints.containsKey(Integer.valueOf(id_)) then
+            ignore (this.touchPoints.put(Integer.valueOf(id_), point))
     
     member this.updateButton(layer: GDGameLayer, type_: string, asset: string, idle: string, focused: string, pressed: string, easeIn: string, easeOut: string, fadeIn: int64, fadeOut: int64, thickness: int, outline: string, x: int, y: int) : unit =
         let mutable jflow = 0
         if (not (layer.sceneLayerVisible)) || layer.isDestroyed() then
             jflow <- 1
         if jflow = 0 then
-            if (((not (JR.same(layer.bitmapText, GDBitmapText.EMPTY))) && (layer.bitmapText.width() > 0)) && (layer.bitmapText.height() > 0)) && ((((layer.gdObject.width_jfield <> layer.bitmapText.width()) || (layer.gdObject.height_jfield <> layer.bitmapText.height())) || (layer.getWidth() <> layer.bitmapText.width())) || (layer.getHeight() <> layer.bitmapText.height())) then
+            if (((not (JR.same(layer.bitmapText, GDBitmapText.EMPTY))) && (layer.bitmapText.width() > 0)) && (layer.bitmapText.height() > 0)) && ((((layer.gdObject.width <> layer.bitmapText.width()) || (layer.gdObject.height <> layer.bitmapText.height())) || (layer.getWidth() <> layer.bitmapText.width())) || (layer.getHeight() <> layer.bitmapText.height())) then
                 layer.setTextGeometry(layer.bitmapText.width(), layer.bitmapText.height())
             let mutable down : bool = this.pressing(layer)
             let mutable over : bool = (not (this.pressedOutside(layer))) && this.hovered(layer, x, y)
@@ -1107,7 +1107,7 @@ type GDInstructionState =
     member this.spawner(layer: GDGameLayer) : GDObjectSpawner =
         if not (this.spawners.containsKey(layer)) then
             ignore (this.spawners.put(layer, (new GDObjectSpawner())))
-        this.spawners.get(layer)
+        (box (this.spawners.get(layer)) :?> GDObjectSpawner)
     
     member this.stepLinkedPaths(layers: BasicArrayList, behavior: string, elapsed: int64, acceleration: float, maximum: float, rotate: bool, rotationSpeed: float, offset: float) : unit =
         let mutable i : int = 0
@@ -1116,7 +1116,7 @@ type GDInstructionState =
             if actor.isDestroyed() then
                 ignore (this.linkMotion.remove(actor))
             elif this.linkMotion.containsKey(actor) && this.enabled(actor, behavior) then
-                this.linkMotion.get(actor).step(actor, this.layerDelta(actor.gdObject.gdLayerName, elapsed), acceleration, maximum, rotate, rotationSpeed, offset)
+                ((box (this.linkMotion.get(actor)) :?> GDLinkedGrid_Motion)).step(actor, this.layerDelta(actor.gdObject.gdLayerName, elapsed), acceleration, maximum, rotate, rotationSpeed, offset)
             i <- i + 1
     
     member this.stepTurrets(layers: BasicArrayList, name: string, elapsed: int64) : unit =
@@ -1158,15 +1158,15 @@ type GDInstructionState =
             let jarr34 = JR.toArray(this.pressedPoints.keySet())
             let mutable ji34 = 0
             while ji34 < jarr34.Length do
-                let mutable id_ : int = (box (jarr34.[ji34]) :?> int)
+                let mutable id_ : int = JR.unbox<int>(jarr34.[ji34])
                 ji34 <- ji34 + 1
-                let mutable start : GPoint = (box (this.pressedPoints.get(id_)) :?> GPoint)
-                if this.touchPoints.containsKey(id_) then
-                    layer.scrollView.drag(id_, (start.getX() - x), (start.getY() - y), (this.touchPoints.get(id_).getY() - y), false)
+                let mutable start : GPoint = (box (this.pressedPoints.get(Integer.valueOf(id_))) :?> GPoint)
+                if this.touchPoints.containsKey(Integer.valueOf(id_)) then
+                    layer.scrollView.drag(id_, (start.getX() - x), (start.getY() - y), (((box (this.touchPoints.get(Integer.valueOf(id_))) :?> GPoint)).getY() - y), false)
             let mutable i : int = 0
             while i < this.clickStarts.size() do
                 let mutable start : GPoint = (box (this.clickStarts.get(i)) :?> GPoint)
-                layer.scrollView.drag(0, (start.getX() - x), (start.getY() - y), (this.clickEnds.get(i).getY() - y), true)
+                layer.scrollView.drag(0, (start.getX() - x), (start.getY() - y), (((box (this.clickEnds.get(i)) :?> GPoint)).getY() - y), true)
                 i <- i + 1
             if this.pressedPoints.isEmpty() then
                 layer.scrollView.end_()
@@ -1188,7 +1188,7 @@ type GDInstructionState =
                 let mutable point : GPoint = (box (jarr36.[ji36]) :?> GPoint)
                 ji36 <- ji36 + 1
                 sum <- sum + (float ((if horizontal then point.getX() else point.getY())))
-            jret <- (sum / float (2.0)) + float (float (((if horizontal then this.cameraLeft(layer) else this.cameraTop(layer)))))
+            jret <- (sum / (2.0)) + (float (((if horizontal then this.cameraLeft(layer) else this.cameraTop(layer)))))
             jflow <- 1
         jret
     
@@ -1196,7 +1196,7 @@ type GDInstructionState =
         this.touchStarts.size()
     
     member this.hasPointer(id_: int) : bool =
-        this.touchPoints.containsKey(id_)
+        this.touchPoints.containsKey(Integer.valueOf(id_))
     
     member this.startedId(index: int) : int =
         let mutable jflow = 0
@@ -1205,7 +1205,7 @@ type GDInstructionState =
             jret <- -1
             jflow <- 1
         if jflow = 0 then
-            jret <- this.touchStarts.get(index)
+            jret <- ((box (this.touchStarts.get(index)) :?> Integer)).intValue()
             jflow <- 1
         jret
     
@@ -1213,16 +1213,16 @@ type GDInstructionState =
         not (this.touchEnds.isEmpty())
     
     member this.ended(id_: int) : bool =
-        this.touchEnds.contains(id_)
+        this.touchEnds.contains(Integer.valueOf(id_))
     
     member this.touchCoordinate(id_: int, horizontal: bool) : int =
         let mutable jflow = 0
         let mutable jret : int = Unchecked.defaultof<int>
-        if not (this.touchPoints.containsKey(id_)) then
+        if not (this.touchPoints.containsKey(Integer.valueOf(id_))) then
             jret <- 0
             jflow <- 1
         if jflow = 0 then
-            let mutable point : GPoint = (box (this.touchPoints.get(id_)) :?> GPoint)
+            let mutable point : GPoint = (box (this.touchPoints.get(Integer.valueOf(id_))) :?> GPoint)
             jret <- (if horizontal then point.getX() else point.getY())
             jflow <- 1
         jret
@@ -1240,24 +1240,24 @@ type GDInstructionState =
     member this.controlInput(id_: int, point: GPoint, press: bool, ended: bool) : unit =
         let mutable jflow = 0
         if press then
-            ignore (this.controlPointers.remove(id_))
+            ignore (this.controlPointers.remove(Integer.valueOf(id_)))
             let jarr37 = JR.toArray(this.viewControls)
             let mutable ji37 = 0
             while jflow = 0 && (ji37 < jarr37.Length) do
                 let mutable control : GDGameLayer = (box (jarr37.[ji37]) :?> GDGameLayer)
                 ji37 <- ji37 + 1
                 if ((control.isVisible() && (not (control.isDestroyed()))) && this.layerVisible(control.gdObject.gdLayerName)) && control.viewControl.contains((point.getX() - control.getXP()), (point.getY() - control.getYP())) then
-                    ignore (this.controlPointers.put(id_, control))
+                    ignore (this.controlPointers.put(Integer.valueOf(id_), control))
                     jflow <- 100037
                 if jflow = 200037 then jflow <- 0
             if jflow = 100037 then jflow <- 0
         if jflow = 0 then
-            if this.controlPointers.containsKey(id_) then
-                let mutable control : GDGameLayer = (box (this.controlPointers.get(id_)) :?> GDGameLayer)
+            if this.controlPointers.containsKey(Integer.valueOf(id_)) then
+                let mutable control : GDGameLayer = (box (this.controlPointers.get(Integer.valueOf(id_))) :?> GDGameLayer)
                 ignore (control.viewControl.input((point.getX() - control.getXP()), press))
-                ignore (this.sliderValues.put(control, control.viewControl.value()))
+                ignore (this.sliderValues.put(control, Double.valueOf(control.viewControl.value())))
                 if ended then
-                    ignore (this.controlPointers.remove(id_))
+                    ignore (this.controlPointers.remove(Integer.valueOf(id_)))
     
     member this.addStrokeSurface(layer: GDGameLayer, width: int, height: int, background: int, color: int) : unit =
         let mutable jflow = 0
@@ -1336,7 +1336,7 @@ type GDInstructionState =
                 if ((not (this.sampled)) || (this.sampledX <> x)) || (this.sampledY <> y) then
                     let mutable frame : obj = null
                     try
-                        let mutable device : obj = JClass.forName("org.microemu.device.DeviceFactory").getMethod("getDevice").invoke(null)
+                        let mutable device : obj = JClass.getMethod(JClass.forName("org.microemu.device.DeviceFactory"), "getDevice").invoke(null)
                         let mutable display : obj = JClass.getMethod(JR.getClass(device), "getDeviceDisplay").invoke(device)
                         frame <- JClass.getMethod(JR.getClass(display), "getDisplayImage").invoke(display)
                     with jex ->
@@ -1358,10 +1358,10 @@ type GDInstructionState =
                             jret <- 0
                             jflow <- 1
                         if jflow = 0 then
-                            let mutable pixel : int = (box (JClass.getMethod(type_, "getPixel", Integer.TYPE, Integer.TYPE).invoke(data, x, y)) :?> Integer)
+                            let mutable pixel : int = ((box (JClass.getMethod(type_, "getPixel", Integer.TYPE, Integer.TYPE).invoke(data, Integer.valueOf(x), Integer.valueOf(y))) :?> Integer)).intValue()
                             let mutable palette : obj = JClass.getField(type_, "palette").get(data)
-                            let mutable rgb : obj = JClass.getMethod(JR.getClass(palette), "getRGB", Integer.TYPE).invoke(palette, pixel)
-                            let mutable alpha : int = (box (JClass.getMethod(type_, "getAlpha", Integer.TYPE, Integer.TYPE).invoke(data, x, y)) :?> Integer)
+                            let mutable rgb : obj = JClass.getMethod(JR.getClass(palette), "getRGB", Integer.TYPE).invoke(palette, Integer.valueOf(pixel))
+                            let mutable alpha : int = ((box (JClass.getMethod(type_, "getAlpha", Integer.TYPE, Integer.TYPE).invoke(data, Integer.valueOf(x), Integer.valueOf(y))) :?> Integer)).intValue()
                             this.sampledColor <- (((alpha <<< 24) ||| (JClass.getField(JR.getClass(rgb), "red").getInt(rgb) <<< 16)) ||| (JClass.getField(JR.getClass(rgb), "green").getInt(rgb) <<< 8)) ||| JClass.getField(JR.getClass(rgb), "blue").getInt(rgb)
                             this.sampledX <- x
                             this.sampledY <- y
@@ -1377,25 +1377,25 @@ type GDInstructionState =
         ()
     
     member this.noise2d(generator: string, x: float, y: float) : float =
-        let mutable frequency : float = this.noiseFrequencies.getOrDefault(generator, 1.0)
-        let mutable persistence : float = this.noisePersistence.getOrDefault(generator, 0.5)
-        let mutable lacunarity : float = this.noiseLacunarity.getOrDefault(generator, 2.0)
-        let mutable octaves : int = this.noiseOctaves.getOrDefault(generator, 1)
+        let mutable frequency : float = ((box (this.noiseFrequencies.getOrDefault(generator, Double.valueOf(1.0))) :?> Double)).doubleValue()
+        let mutable persistence : float = ((box (this.noisePersistence.getOrDefault(generator, Double.valueOf(0.5))) :?> Double)).doubleValue()
+        let mutable lacunarity : float = ((box (this.noiseLacunarity.getOrDefault(generator, Double.valueOf(2.0))) :?> Double)).doubleValue()
+        let mutable octaves : int = ((box (this.noiseOctaves.getOrDefault(generator, Integer.valueOf(1))) :?> Integer)).intValue()
         let mutable amplitude : float = 1.0
         let mutable weights : float = 0.0
         let mutable total : float = 0.0
         let mutable i : int = 0
         while i < octaves do
-            total <- total + (amplitude * float (this.noise.value((x * frequency), (y * frequency))))
+            total <- total + (amplitude * this.noise.value((x * frequency), (y * frequency)))
             weights <- weights + JMath.abs(amplitude)
             amplitude <- amplitude * persistence
             frequency <- frequency * lacunarity
             i <- i + 1
-        (if weights = float (0.0) then float (0) else total / weights)
+        (if weights = (0.0) then 0.0 else total / weights)
     
     member this.setViewRay(x: float, y: float, z: float, dx: float, dy: float, dz: float) : unit =
         let mutable length : float = JMath.sqrt((((dx * dx) + (dy * dy)) + (dz * dz)))
-        if (not ((length > float (0.0)))) || (not (Double.isFinite(length))) then
+        if (not ((length > (0.0)))) || (not (Double.isFinite(length))) then
             raise ((new JIllegalArgumentException("Invalid view direction")))
         this.rayX <- x
         this.rayY <- y
@@ -1423,7 +1423,7 @@ type GDInstructionState =
             jflow <- 1
         if jflow = 0 then
             this.orientationFromDevice <- true
-            this.alpha <- ((heading % float (360.0)) + float (360.0)) % float (360.0)
+            this.alpha <- ((heading % (360.0)) + (360.0)) % (360.0)
             this.beta <- pitch
             this.gamma <- roll
             this.orientationAvailable <- true
@@ -1438,7 +1438,7 @@ type GDInstructionState =
             let mutable pitch : int = ((if this.held("Down") then 1 else 0)) - ((if this.held("Up") then 1 else 0))
             if ((spin <> 0) || (roll <> 0)) || (pitch <> 0) then
                 this.orientationAvailable <- true
-            this.alpha <- ((this.alpha + float (360.0)) + (float (float (int64 (int64 (spin)) * JMath.min(100L, elapsed))) * 0.12)) % float (360.0)
+            this.alpha <- ((this.alpha + (360.0)) + ((float ((int64 (spin)) * JMath.min(100L, elapsed))) * 0.12)) % (360.0)
             this.beta <- float (20 * pitch)
             this.gamma <- float (20 * roll)
     
@@ -1454,30 +1454,30 @@ type GDInstructionState =
     member this.objectTimer(layer: GDGameLayer, name: string) : ObjectTimer =
         if not (this.objectTimers.containsKey(layer.gdObject)) then
             ignore (this.objectTimers.put(layer.gdObject, (new HashMap())))
-        let mutable clocks : HashMap = this.objectTimers.get(layer.gdObject)
+        let mutable clocks : HashMap = (box (this.objectTimers.get(layer.gdObject)) :?> HashMap)
         if not (clocks.containsKey(name)) then
             ignore (clocks.put(name, (new ObjectTimer(this.sceneMillis))))
-        clocks.get(name)
+        (box (clocks.get(name)) :?> ObjectTimer)
     
     member this.resetObjectTimer(layer: GDGameLayer, name: string) : unit =
         let mutable clock : ObjectTimer = this.objectTimer(layer, name)
         clock.start <- this.sceneMillis
-        if clock.pausedAt >= int64 (0L) then
+        if clock.pausedAt >= (0L) then
             clock.pausedAt <- clock.start
     
     member this.pauseObjectTimer(layer: GDGameLayer, name: string, paused: bool) : unit =
         let mutable clock : ObjectTimer = this.objectTimer(layer, name)
-        if paused && (clock.pausedAt < int64 (0L)) then
+        if paused && (clock.pausedAt < (0L)) then
             clock.pausedAt <- this.sceneMillis
-        elif (not (paused)) && (clock.pausedAt >= int64 (0L)) then
+        elif (not (paused)) && (clock.pausedAt >= (0L)) then
             clock.start <- clock.start + (this.sceneMillis - clock.pausedAt)
             clock.pausedAt <- int64 (-1)
     
     member this.hasObjectTimer(layer: GDGameLayer, name: string) : bool =
-        this.objectTimers.containsKey(layer.gdObject) && this.objectTimers.get(layer.gdObject).containsKey(name)
+        this.objectTimers.containsKey(layer.gdObject) && ((box (this.objectTimers.get(layer.gdObject)) :?> HashMap)).containsKey(name)
     
     member this.objectTimerPaused(layer: GDGameLayer, name: string) : bool =
-        this.hasObjectTimer(layer, name) && (this.objectTimers.get(layer.gdObject).get(name).pausedAt >= 0)
+        this.hasObjectTimer(layer, name) && (((box (((box (this.objectTimers.get(layer.gdObject)) :?> HashMap)).get(name)) :?> ObjectTimer)).pausedAt >= (0L))
     
     member this.objectTimerReached(layer: GDGameLayer, name: string, seconds: float) : bool =
         let mutable jflow = 0
@@ -1492,14 +1492,14 @@ type GDInstructionState =
         jret
     
     member this.readObjectTimer(layer: GDGameLayer, name: string) : float =
-        (if this.hasObjectTimer(layer, name) then this.objectSeconds(layer, name) else float (0))
+        (if this.hasObjectTimer(layer, name) then this.objectSeconds(layer, name) else 0.0)
     
     member this.removeObjectTimer(layer: GDGameLayer, name: string) : unit =
         if this.objectTimers.containsKey(layer.gdObject) then
-            ignore (this.objectTimers.get(layer.gdObject).remove(name))
+            ignore (((box (this.objectTimers.get(layer.gdObject)) :?> HashMap)).remove(name))
     
     member this.objectSeconds(layer: GDGameLayer, name: string) : float =
-        float (this.objectTimer(layer, name).elapsed(this.sceneMillis)) * 0.001
+        (float (this.objectTimer(layer, name).elapsed(this.sceneMillis))) * 0.001
     
     member this.sceneTime() : int64 =
         this.sceneMillis
@@ -1515,10 +1515,10 @@ type GDInstructionState =
         this.movedCursor
     
     member this.cursorStill(x: int, y: int, seconds: float) : bool =
-        (not (this.cursorMoving(x, y))) && (float (float (this.sceneMillis - this.lastCursorMotion)) >= (seconds * float (1000.0)))
+        (not (this.cursorMoving(x, y))) && ((float (this.sceneMillis - this.lastCursorMotion)) >= (seconds * (1000.0)))
     
     member this.afterSeconds(seconds: float, action: Runnable) : unit =
-        ignore (this.deferred.add((new DeferredCall((this.sceneMillis + JMath.max(0L, JMath.round((seconds * float (1000.0))))), action))))
+        ignore (this.deferred.add((new DeferredCall((this.sceneMillis + JMath.max(0L, JMath.round((seconds * (1000.0))))), action))))
         ()
     
     member this.afterSeconds(seconds: float, action: GDNode) : unit =
@@ -1535,8 +1535,8 @@ type GDInstructionState =
                 ready <- (new ArrayList())
                 let mutable i : int = 0
                 while i < this.deferred.size() do
-                    if int64 (this.deferred.get(i).due) <= this.sceneMillis then
-                        ignore (ready.add(this.deferred.remove(i)))
+                    if ((box (this.deferred.get(i)) :?> DeferredCall)).due <= this.sceneMillis then
+                        ignore (ready.add((box (this.deferred.remove(i)) :?> DeferredCall)))
                     else
                         i <- i + 1)
         if jflow = 0 then
@@ -1557,20 +1557,20 @@ type GDInstructionState =
     
     member this.pauseTimer(timer: string, paused: bool) : unit =
         if paused then
-            ignore (this.pausedTimers.putIfAbsent(timer, this.sceneMillis))
+            ignore (this.pausedTimers.putIfAbsent(timer, Long.valueOf(this.sceneMillis)))
         elif this.pausedTimers.containsKey(timer) then
-            let mutable duration : int64 = this.sceneMillis - int64 (this.pausedTimers.remove(timer))
-            ignore (this.timerStarts.put(timer, (int64 (this.timerStarts.getOrDefault(timer, 0L)) + duration)))
+            let mutable duration : int64 = this.sceneMillis - ((box (this.pausedTimers.remove(timer)) :?> Long)).longValue()
+            ignore (this.timerStarts.put(timer, Long.valueOf((((box (this.timerStarts.getOrDefault(timer, Long.valueOf(0L))) :?> Long)).longValue() + duration))))
     
     member this.resetTimer(timer: string) : unit =
         ignore (this.pausedTimers.remove(timer))
-        ignore (this.timerStarts.put(timer, this.sceneMillis))
+        ignore (this.timerStarts.put(timer, Long.valueOf(this.sceneMillis)))
         ()
     
     member this.repeatEvery(timer: string, interval: float) : bool =
         let mutable jflow = 0
         let mutable jret : bool = Unchecked.defaultof<bool>
-        ignore (this.timerStarts.putIfAbsent(timer, this.sceneMillis))
+        ignore (this.timerStarts.putIfAbsent(timer, Long.valueOf(this.sceneMillis)))
         if this.timerSeconds(timer) < interval then
             jret <- false
             jflow <- 1
@@ -1581,25 +1581,25 @@ type GDInstructionState =
         jret
     
     member this.timerSeconds(timer: string) : float =
-        float ((this.pausedTimers.getOrDefault(timer, this.sceneMillis) - this.timerStarts.getOrDefault(timer, 0L))) * 0.001
+        (float ((((box (this.pausedTimers.getOrDefault(timer, Long.valueOf(this.sceneMillis))) :?> Long)).longValue() - ((box (this.timerStarts.getOrDefault(timer, Long.valueOf(0L))) :?> Long)).longValue()))) * 0.001
     
     member this.recordFrame(now: int64) : unit =
-        if (not (this.frameTimes.isEmpty())) && (now < int64 (this.frameTimes.getLast())) then
+        if (not (this.frameTimes.isEmpty())) && (now < ((box (this.frameTimes.getLast()) :?> Long)).longValue()) then
             this.frameTimes.clear()
-        let mutable duration : int64 = (if this.frameTimes.isEmpty() then 0 else now - int64 (this.frameTimes.getFirst()))
-        if duration > int64 (0L) then
-            this.framesPerSecond <- (float (float (this.frameTimes.size())) * 1000.0) / float (float (duration))
-        while (not (this.frameTimes.isEmpty())) && (int64 (this.frameTimes.getFirst()) < (now - int64 (1000L))) do
+        let mutable duration : int64 = (if this.frameTimes.isEmpty() then 0L else now - ((box (this.frameTimes.getFirst()) :?> Long)).longValue())
+        if duration > (0L) then
+            this.framesPerSecond <- ((float (this.frameTimes.size())) * 1000.0) / (float (duration))
+        while (not (this.frameTimes.isEmpty())) && (((box (this.frameTimes.getFirst()) :?> Long)).longValue() < (now - (1000L))) do
             ignore (this.frameTimes.removeFirst())
-        ignore (this.frameTimes.addLast(now))
+        this.frameTimes.addLast(Long.valueOf(now))
         ()
     
     member this.frameRate() : float =
         this.framesPerSecond
     
     member this.showFrameRate(labels: BasicArrayList, prefix: string, decimals: int) : unit =
-        let mutable factor : float = JMath.pow(float (10), float (JMath.max(0, decimals)))
-        let mutable rounded : float = float (float (JMath.round((this.framesPerSecond * factor)))) / factor
+        let mutable factor : float = JMath.pow(10.0, float (JMath.max(0, decimals)))
+        let mutable rounded : float = (float (JMath.round((this.framesPerSecond * factor)))) / factor
         let mutable value : string = (if decimals <= 0 then Long.toString_jstatic(JR.d2l(float (rounded))) else Double.toString_jstatic(rounded))
         if (decimals > 0) && (JString.indexOf(value, int ('.')) >= 0) then
             while ((JString.length(value) - JString.indexOf(value, int ('.'))) - 1) < decimals do
@@ -1620,7 +1620,7 @@ type GDInstructionState =
     
     member this.beginFrame(elapsed: int64, minimumFPS: int) : int64 =
         this.frameIndex_jfield <- this.frameIndex_jfield + 1L
-        this.dialogueDelta <- float (float (JMath.max(0L, JMath.min(elapsed, 100L)))) / 1000.0
+        this.dialogueDelta <- (float (JMath.max(0L, JMath.min(elapsed, 100L)))) / 1000.0
         let jarr45 = JR.toArray(this.viewControls)
         let mutable ji45 = 0
         while ji45 < jarr45.Length do
@@ -1629,10 +1629,10 @@ type GDInstructionState =
             control.viewControl.beginFrame()
         this.sampled <- false
         ignore (this.layerDeltas.clear())
-        let mutable bounded : float = (if minimumFPS > 0 then JMath.min(elapsed, (1000.0 / float (float (minimumFPS)))) else elapsed)
+        let mutable bounded : float = (if minimumFPS > 0 then JMath.min(float (elapsed), (1000.0 / (float (minimumFPS)))) else float (elapsed))
         let mutable scaled : float = (bounded * this.timeScale) + this.sceneRemainder
         let mutable delta : int64 = JR.d2l(float (scaled))
-        this.sceneRemainder <- scaled - float (float (delta))
+        this.sceneRemainder <- scaled - (float (delta))
         this.sceneMillis <- this.sceneMillis + delta
         this.vibration.advance(elapsed)
         ignore (GDInstructionState.orientationSource.update(this, this.orientationListening))
@@ -1647,11 +1647,11 @@ type GDInstructionState =
             jflow <- 1
         if jflow = 0 then
             if not (this.layerDeltas.containsKey(layer)) then
-                let mutable scaled : float = (elapsed * int64 (this.layerTimeScale.get(layer))) + this.layerRemainders.getOrDefault(layer, 0.0)
+                let mutable scaled : float = ((float (elapsed)) * ((box (this.layerTimeScale.get(layer)) :?> Double)).doubleValue()) + ((box (this.layerRemainders.getOrDefault(layer, Double.valueOf(0.0))) :?> Double)).doubleValue()
                 let mutable delta : int64 = JR.d2l(float (scaled))
-                ignore (this.layerRemainders.put(layer, (scaled - float (float (delta)))))
-                ignore (this.layerDeltas.put(layer, delta))
-            jret <- this.layerDeltas.get(layer)
+                ignore (this.layerRemainders.put(layer, Double.valueOf((scaled - (float (delta))))))
+                ignore (this.layerDeltas.put(layer, Long.valueOf(delta)))
+            jret <- ((box (this.layerDeltas.get(layer)) :?> Long)).longValue()
             jflow <- 1
         jret
     
@@ -1664,10 +1664,10 @@ type GDInstructionState =
     member this.flash(layer: GDGameLayer, behavior: string, kind: string, period: float) : GDFlash =
         if not (this.flashes.containsKey(layer)) then
             ignore (this.flashes.put(layer, (new HashMap())))
-        let mutable group : HashMap = this.flashes.get(layer)
+        let mutable group : HashMap = (box (this.flashes.get(layer)) :?> HashMap)
         if not (group.containsKey(behavior)) then
             ignore (group.put(behavior, (new GDFlash(kind, period))))
-        group.get(behavior)
+        (box (group.get(behavior)) :?> GDFlash)
     
     member this.updateFlash(layer: GDGameLayer, behavior: string, kind: string, period: float, delta: int64) : unit =
         this.flash(layer, behavior, kind, period).step(layer, this, delta)
@@ -1695,7 +1695,7 @@ type GDInstructionState =
             jflow <- 1
         if jflow = 0 then
             if not (JString.isEmpty(keyVariable)) then
-                this.variables.set(scene, keyVariable, index)
+                this.variables.set(scene, keyVariable, Integer.valueOf(index))
             if not (JString.isEmpty(valueVariable)) then
                 this.variables.set(scene, valueVariable, this.variables.get(children, key))
             jret <- true
@@ -1721,7 +1721,7 @@ type GDInstructionState =
     member this.jointConnector(marker: GDGameLayer) : GDJointConnector =
         if not (this.jointConnectors.containsKey(marker)) then
             ignore (this.jointConnectors.put(marker, (new GDJointConnector())))
-        this.jointConnectors.get(marker)
+        (box (this.jointConnectors.get(marker)) :?> GDJointConnector)
     
     member this.placeExternalLayout(scene: GDSceneGlobals, game: GDGlobals, layout: GDNode, x: string, y: string) : unit =
         let mutable priorX : int = this.externalX
@@ -1742,7 +1742,7 @@ type GDInstructionState =
     member this.physics() : GDPhysicsWorld =
         if this.worlds.isEmpty() then
             ignore (this.worlds.add((new GDPhysicsWorld())))
-        this.worlds.get(0)
+        (box (this.worlds.get(0)) :?> GDPhysicsWorld)
     
     member this.physicsCoordinate(layer: GDGameLayer, point: GPoint, horizontal: bool) : float =
         let mutable jflow = 0
@@ -1754,8 +1754,8 @@ type GDInstructionState =
             jflow <- 1
         if jflow = 0 then
             let mutable util : GDUtil = GDUtil.getInstance()
-            let mutable center : float = float (float (((if horizontal then util.SceneWindowWidth() else util.SceneWindowHeight())))) * 0.5
-            jret <- (float (float (origin)) + center) + ((float (float (pixel)) - center) / layer.viewZoom)
+            let mutable center : float = (float (((if horizontal then util.SceneWindowWidth() else util.SceneWindowHeight())))) * 0.5
+            jret <- ((float (origin)) + center) + (((float (pixel)) - center) / layer.viewZoom)
             jflow <- 1
         jret
     
@@ -1774,7 +1774,7 @@ type GDInstructionState =
                 let mutable x : int = int (JMath.round(this.physicsCoordinate(layer, start, true)))
                 let mutable y : int = int (JMath.round(this.physicsCoordinate(layer, start, false)))
                 if this.inside(layer, x, y) then
-                    jret <- id_
+                    jret <- (id_).intValue()
                     jflow <- 1
             if jflow = 200046 then jflow <- 0
         if jflow = 100046 then jflow <- 0
@@ -1784,10 +1784,10 @@ type GDInstructionState =
         jret
     
     member this.physicsHeld(id_: int) : bool =
-        this.touchPoints.containsKey(id_)
+        this.touchPoints.containsKey(Integer.valueOf(id_))
     
     member this.physicsPointer(layer: GDGameLayer, id_: int, start: bool, horizontal: bool) : float =
-        this.physicsCoordinate(layer, (if start then this.pressedPoints.get(id_) else this.touchPoints.get(id_)), horizontal)
+        this.physicsCoordinate(layer, (if start then ((box (this.pressedPoints.get(Integer.valueOf(id_))) :?> GPoint)) else ((box (this.touchPoints.get(Integer.valueOf(id_))) :?> GPoint))), horizontal)
     
     member this.pointerReleased(button: string) : bool =
         let mutable code : int = (if JString.equalsIgnoreCase("Right", button) then 3 else (if JString.equalsIgnoreCase("Middle", button) then 2 else 1))
@@ -1795,29 +1795,29 @@ type GDInstructionState =
     
     static member followAxis(current: float, desired: float, rate: float, elapsed: int64) : float =
         let mutable speed : float = JMath.max(0.0, JMath.min(1.0, rate))
-        desired + ((current - desired) * JMath.pow((float (1.0) - speed), (float (float (elapsed)) * 0.001)))
+        desired + ((current - desired) * JMath.pow(((1.0) - speed), ((float (elapsed)) * 0.001)))
     
     member this.worldImage(resource: string) : GDWorldImage[] =
         if not (this.worldImages.containsKey(resource)) then
             ignore (this.worldImages.put(resource, ([| (new GDWorldImage(resource)) |] : GDWorldImage[])))
-        this.worldImages.get(resource)
+        (box (this.worldImages.get(resource)) :?> GDWorldImage[])
     
     member this.spriteEffect(layer: GDGameLayer, resource: string, name: string, type_: string, size: float, color: string) : unit =
         let mutable jflow = 0
         let mutable base_ : GDWorldImage[] = this.worldImage(resource)
-        if not (Boolean.parseBoolean(this.effects(layer).getOrDefault(name, "false"))) then
+        if not (Boolean.parseBoolean((box (this.effects(layer).getOrDefault(name, "false")) :?> string))) then
             layer.worldImage <- base_
             jflow <- 1
         if jflow = 0 then
             let mutable key : string = JR.nn(JR.nn(JR.nn(JR.nn(JR.nn(JR.nn(resource) + JR.nn("/")) + JR.nn(type_)) + JR.nn("/")) + JR.str(size)) + JR.nn("/")) + JR.nn(color)
             if not (this.worldImages.containsKey(key)) then
                 ignore (this.worldImages.put(key, ([| base_.[0].filter(type_, int (JMath.round(size)), GDInstruction.tintColor(color)) |] : GDWorldImage[])))
-            layer.worldImage <- this.worldImages.get(key)
+            layer.worldImage <- (box (this.worldImages.get(key)) :?> GDWorldImage[])
     
     member this.limitFollow(layer: string, left: int, top: int, right: int, bottom: int, width: int, height: int) : unit =
         if not (this.followLimits.containsKey(layer)) then
             ignore (this.followLimits.put(layer, (Array.zeroCreate<int> (7))))
-        let mutable limits : int[] = this.followLimits.get(layer)
+        let mutable limits : int[] = (box (this.followLimits.get(layer)) :?> int[])
         limits.[0] <- left
         limits.[1] <- top
         limits.[2] <- right
@@ -1844,15 +1844,15 @@ type GDInstructionState =
         if jflow = 0 then
             let mutable target : GDGameLayer = (box (layers.get(0)) :?> GDGameLayer)
             let mutable name : string = target.gdObject.gdLayerName
-            let mutable x : float = (if horizontal then (float (float (target.gdObject.CenterX())) + offsetX) - float (float (halfWidth)) else float (0))
-            let mutable y : float = (if vertical then (float (float (target.gdObject.CenterY())) + offsetY) - float (float (halfHeight)) else float (0))
+            let mutable x : float = (if horizontal then ((float (target.gdObject.CenterX())) + offsetX) - (float (halfWidth)) else 0.0)
+            let mutable y : float = (if vertical then ((float (target.gdObject.CenterY())) + offsetY) - (float (halfHeight)) else 0.0)
             if not (this.followedViews.containsKey(name)) then
                 ignore (this.followedViews.put(name, ([| x; y |] : float[])))
-            let mutable view : float[] = this.followedViews.get(name)
+            let mutable view : float[] = (box (this.followedViews.get(name)) :?> float[])
             view.[0] <- GDInstructionState.followAxis(view.[0], x, (if view.[0] > x then left else right), elapsed)
             view.[1] <- GDInstructionState.followAxis(view.[1], y, (if view.[1] > y then up else down), elapsed)
-            if this.followLimits.containsKey(name) && (this.followLimits.get(name).[6] = int (this.frameIndex_jfield)) then
-                let mutable limits : int[] = this.followLimits.get(name)
+            if this.followLimits.containsKey(name) && (((box (this.followLimits.get(name)) :?> int[])).[6] = int (this.frameIndex_jfield)) then
+                let mutable limits : int[] = (box (this.followLimits.get(name)) :?> int[])
                 view.[0] <- float (GDInstruction.clamp(int (JMath.round(view.[0])), limits.[0], limits.[2], limits.[4]))
                 view.[1] <- float (GDInstruction.clamp(int (JMath.round(view.[1])), limits.[1], limits.[3], limits.[5]))
             this.projectView(name, int (JMath.round(view.[0])), int (JMath.round(view.[1])))
@@ -1862,7 +1862,7 @@ type GDInstructionState =
         this.groupCamera <- true
         if not (this.followedViews.containsKey(name)) then
             ignore (this.followedViews.put(name, ([| float (this.cameraLeft(name)); float (this.cameraTop(name)) |] : float[])))
-        let mutable view : float[] = this.followedViews.get(name)
+        let mutable view : float[] = (box (this.followedViews.get(name)) :?> float[])
         view.[0] <- view.[0] + ((left - view.[0]) * ratio)
         view.[1] <- view.[1] + ((top - view.[1]) * ratio)
         this.projectView(name, int (JMath.round(view.[0])), int (JMath.round(view.[1])))
@@ -1873,15 +1873,15 @@ type GDInstructionState =
     member this.centerWorldView(name: string, x: int, y: int) : unit =
         if not (this.followedViews.containsKey(name)) then
             ignore (this.followedViews.put(name, (Array.zeroCreate<float> (2))))
-        let mutable view : float[] = this.followedViews.get(name)
+        let mutable view : float[] = (box (this.followedViews.get(name)) :?> float[])
         view.[0] <- float (x)
         view.[1] <- float (y)
         this.projectView(name, x, y)
         ()
     
     member this.projectView(name: string, originX: int, originY: int) : unit =
-        ignore (this.cameraX.put(name, originX))
-        ignore (this.cameraY.put(name, originY))
+        ignore (this.cameraX.put(name, Integer.valueOf(originX)))
+        ignore (this.cameraY.put(name, Integer.valueOf(originY)))
         let mutable index : int = 0
         while index < this.layerManager.getSize() do
             if (box (this.layerManager.getLayerAt(index)) :? GDGameLayer) then
@@ -1905,14 +1905,14 @@ type GDInstructionState =
         this.attachments.clear()
         this.oscillations.clear()
         this.objectSwipe.enabled <- false
-        this.objectSwipe.active_jfield <- false
-        this.objectSwipe.endFrame <- -1
+        this.objectSwipe.active <- false
+        this.objectSwipe.endFrame <- int64 (-1)
         this.attracted.clear()
         this.swipe.enabled <- false
-        this.swipe.active_jfield <- false
-        this.swipe.endFrame <- -1
-        this.swipe.start <- 0
-        this.swipe.end_ <- 0
+        this.swipe.active <- false
+        this.swipe.endFrame <- int64 (-1)
+        this.swipe.start <- 0L
+        this.swipe.end_ <- 0L
         this.swipe.x <- (this.swipe.lastX <- 0; this.swipe.lastX)
         this.swipe.y <- (this.swipe.lastY <- 0; this.swipe.lastY)
         this.swipe.layer <- ""
@@ -1995,7 +1995,7 @@ type GDInstructionState =
         while ji48 < jarr48.Length do
             let mutable layer : GDGameLayer = (box (jarr48.[ji48]) :?> GDGameLayer)
             ji48 <- ji48 + 1
-            layer.gdObject.basicColor <- this.originalColors.get(layer)
+            layer.gdObject.basicColor <- (box (this.originalColors.get(layer)) :?> BasicColor)
             layer.setBasicColor(layer.gdObject.basicColor)
         this.originalColors.clear()
         this.effects_jfield.clear()
@@ -2085,21 +2085,21 @@ type GDInstructionState =
     member this.gamepadButtonState(player: int, controller: string, layout: string, button: string, id_: int, held: bool) : unit =
         if held then
             this.gamepadButton(player, controller, layout, button, id_)
-        elif this.controllerDown.containsKey(player) && this.controllerDown.get(player).remove(id_) then
-            ignore (this.releasedControllers.add(player))
-            ignore (this.heldButtons.get(player).remove(button))
-            if not (this.controllerReleases.containsKey(player)) then
-                ignore (this.controllerReleases.put(player, (new HashSet())))
-            ignore (this.controllerReleases.get(player).add(button))
+        elif this.controllerDown.containsKey(Integer.valueOf(player)) && ((box (this.controllerDown.get(Integer.valueOf(player))) :?> HashSet)).remove(Integer.valueOf(id_)) then
+            ignore (this.releasedControllers.add(Integer.valueOf(player)))
+            ignore (((box (this.heldButtons.get(Integer.valueOf(player))) :?> HashSet)).remove(button))
+            if not (this.controllerReleases.containsKey(Integer.valueOf(player))) then
+                ignore (this.controllerReleases.put(Integer.valueOf(player), (new HashSet())))
+            ignore (((box (this.controllerReleases.get(Integer.valueOf(player))) :?> HashSet)).add(button))
     
     member this.gamepadCount() : int =
         this.controllerNames.size()
     
     member this.buttonHeld(player: int, button: string) : bool =
-        this.heldButtons.containsKey(player) && ((if JString.isEmpty(button) then not (this.heldButtons.get(player).isEmpty()) else this.heldButtons.get(player).contains(button)))
+        this.heldButtons.containsKey(Integer.valueOf(player)) && ((if JString.isEmpty(button) then not (((box (this.heldButtons.get(Integer.valueOf(player))) :?> HashSet)).isEmpty()) else ((box (this.heldButtons.get(Integer.valueOf(player))) :?> HashSet)).contains(button)))
     
     member this.buttonReleased(player: int, button: string) : bool =
-        this.controllerReleases.containsKey(player) && this.controllerReleases.get(player).contains(button)
+        this.controllerReleases.containsKey(Integer.valueOf(player)) && ((box (this.controllerReleases.get(Integer.valueOf(player))) :?> HashSet)).contains(button)
     
     member this.stick(player: int, name: string, angle: bool) : float =
         let mutable x : float = float (this.axisValue(player, name, "Horizontal"))
@@ -2107,32 +2107,32 @@ type GDInstructionState =
         (if angle then JMath.toDegrees(JMath.atan2(y, x)) else JMath.min(1.0, JMath.sqrt(((x * x) + (y * y)))))
     
     member this.anyGamepadButtonReleased(player: int) : bool =
-        this.releasedControllers.contains(player)
+        this.releasedControllers.contains(Integer.valueOf(player))
     
     member this.gamepadJustPressed(player: int, button: string) : bool =
-        this.controllerPresses.containsKey(player) && this.controllerPresses.get(player).contains(button)
+        this.controllerPresses.containsKey(Integer.valueOf(player)) && ((box (this.controllerPresses.get(Integer.valueOf(player))) :?> HashSet)).contains(button)
     
     member this.gamepadButton(player: int, controller: string, layout: string, button: string, id_: int) : unit =
         this.gamepadButton(player, controller, layout, button)
-        ignore (this.lastButtonIds.put(player, id_))
-        if not (this.controllerDown.containsKey(player)) then
-            ignore (this.controllerDown.put(player, (new HashSet())))
-        if this.controllerDown.get(player).add(id_) then
-            if not (this.heldButtons.containsKey(player)) then
-                ignore (this.heldButtons.put(player, (new HashSet())))
-            ignore (this.heldButtons.get(player).add(button))
-            if not (this.controllerPresses.containsKey(player)) then
-                ignore (this.controllerPresses.put(player, (new HashSet())))
-            ignore (this.controllerPresses.get(player).add(button))
+        ignore (this.lastButtonIds.put(Integer.valueOf(player), Integer.valueOf(id_)))
+        if not (this.controllerDown.containsKey(Integer.valueOf(player))) then
+            ignore (this.controllerDown.put(Integer.valueOf(player), (new HashSet())))
+        if ((box (this.controllerDown.get(Integer.valueOf(player))) :?> HashSet)).add(Integer.valueOf(id_)) then
+            if not (this.heldButtons.containsKey(Integer.valueOf(player))) then
+                ignore (this.heldButtons.put(Integer.valueOf(player), (new HashSet())))
+            ignore (((box (this.heldButtons.get(Integer.valueOf(player))) :?> HashSet)).add(button))
+            if not (this.controllerPresses.containsKey(Integer.valueOf(player))) then
+                ignore (this.controllerPresses.put(Integer.valueOf(player), (new HashSet())))
+            ignore (((box (this.controllerPresses.get(Integer.valueOf(player))) :?> HashSet)).add(button))
     
     member this.lastButtonId(player: int) : int =
-        this.lastButtonIds.getOrDefault(player, -1)
+        ((box (this.lastButtonIds.getOrDefault(Integer.valueOf(player), Integer.valueOf(-1))) :?> Integer)).intValue()
     
     member this.gamepadStick(player: int, controller: string, right: bool, x: float32, y: float32) : unit =
-        ignore (this.controllerNames.put(player, controller))
-        if not (this.stickPositions.containsKey(player)) then
-            ignore (this.stickPositions.put(player, (Array.zeroCreate<float32> (4))))
-        let mutable axes : float32[] = this.stickPositions.get(player)
+        ignore (this.controllerNames.put(Integer.valueOf(player), controller))
+        if not (this.stickPositions.containsKey(Integer.valueOf(player))) then
+            ignore (this.stickPositions.put(Integer.valueOf(player), (Array.zeroCreate<float32> (4))))
+        let mutable axes : float32[] = (box (this.stickPositions.get(Integer.valueOf(player))) :?> float32[])
         let mutable index : int = (if right then 2 else 0)
         axes.[index] <- JMath.max(float32 (-1), JMath.min(1.0f, x))
         axes.[index + 1] <- JMath.max(float32 (-1), JMath.min(1.0f, y))
@@ -2140,11 +2140,11 @@ type GDInstructionState =
     member this.axisValue(player: int, stick: string, direction: string) : float32 =
         let mutable jflow = 0
         let mutable jret : float32 = Unchecked.defaultof<float32>
-        if not (this.stickPositions.containsKey(player)) then
+        if not (this.stickPositions.containsKey(Integer.valueOf(player))) then
             jret <- 0.0f
             jflow <- 1
         if jflow = 0 then
-            let mutable axes : float32[] = this.stickPositions.get(player)
+            let mutable axes : float32[] = (box (this.stickPositions.get(Integer.valueOf(player))) :?> float32[])
             let mutable index : int = (if JString.equalsIgnoreCase("right", stick) then 2 else 0)
             if JString.equalsIgnoreCase("horizontal", direction) then
                 jret <- axes.[index]
@@ -2175,35 +2175,35 @@ type GDInstructionState =
         jret
     
     member this.gamepadButton(player: int, controller: string, layout: string, button: string) : unit =
-        ignore (this.controllerNames.put(player, controller))
-        if not (this.controllerButtons.containsKey(player)) then
-            ignore (this.controllerButtons.put(player, (new HashMap())))
-        ignore (this.controllerButtons.get(player).put(layout, button))
+        ignore (this.controllerNames.put(Integer.valueOf(player), controller))
+        if not (this.controllerButtons.containsKey(Integer.valueOf(player))) then
+            ignore (this.controllerButtons.put(Integer.valueOf(player), (new HashMap())))
+        ignore (((box (this.controllerButtons.get(Integer.valueOf(player))) :?> HashMap)).put(layout, button))
         ()
     
     member this.disconnectGamepad(player: int) : unit =
-        ignore (this.lastButtonIds.remove(player))
-        ignore (this.controllerDown.remove(player))
-        ignore (this.controllerPresses.remove(player))
-        ignore (this.controllerReleases.remove(player))
-        ignore (this.heldButtons.remove(player))
-        ignore (this.releasedControllers.remove(player))
-        ignore (this.stickPositions.remove(player))
-        ignore (this.controllerNames.remove(player))
-        ignore (this.controllerButtons.remove(player))
+        ignore (this.lastButtonIds.remove(Integer.valueOf(player)))
+        ignore (this.controllerDown.remove(Integer.valueOf(player)))
+        ignore (this.controllerPresses.remove(Integer.valueOf(player)))
+        ignore (this.controllerReleases.remove(Integer.valueOf(player)))
+        ignore (this.heldButtons.remove(Integer.valueOf(player)))
+        ignore (this.releasedControllers.remove(Integer.valueOf(player)))
+        ignore (this.stickPositions.remove(Integer.valueOf(player)))
+        ignore (this.controllerNames.remove(Integer.valueOf(player)))
+        ignore (this.controllerButtons.remove(Integer.valueOf(player)))
         ()
     
     member this.gamepadType(player: int) : string =
-        this.controllerNames.getOrDefault(player, "")
+        (box (this.controllerNames.getOrDefault(Integer.valueOf(player), "")) :?> string)
     
     member this.lastGamepadButton(player: int, layout: string) : string =
         let mutable jflow = 0
         let mutable jret : string = Unchecked.defaultof<string>
-        if not (this.controllerButtons.containsKey(player)) then
+        if not (this.controllerButtons.containsKey(Integer.valueOf(player))) then
             jret <- ""
             jflow <- 1
         if jflow = 0 then
-            jret <- this.controllerButtons.get(player).getOrDefault(layout, "")
+            jret <- (box (((box (this.controllerButtons.get(Integer.valueOf(player))) :?> HashMap)).getOrDefault(layout, "")) :?> string)
             jflow <- 1
         jret
     
@@ -2220,7 +2220,7 @@ type GDInstructionState =
                 let jarr50 = JR.toArray(this.pressed)
                 let mutable ji50 = 0
                 while ji50 < jarr50.Length do
-                    let mutable code : int = (box (jarr50.[ji50]) :?> int)
+                    let mutable code : int = JR.unbox<int>(jarr50.[ji50])
                     ji50 <- ji50 + 1
                     if (code = 8) && (not (JString.isEmpty(entry.textEntryValue))) then
                         entry.textEntryValue <- JString.substring(entry.textEntryValue, 0, (JString.length(entry.textEntryValue) - 1))
@@ -2232,13 +2232,13 @@ type GDInstructionState =
     
     member this.key(code: int, held: bool) : unit =
         if held then
-            if this.down.add(code) then
-                ignore (this.pressed.add(code))
+            if this.down.add(Integer.valueOf(code)) then
+                ignore (this.pressed.add(Integer.valueOf(code)))
                 this.lastPressedCode <- code
                 this.keySeen <- true
         else
-            if this.down.remove(code) then
-                ignore (this.released.add(code))
+            if this.down.remove(Integer.valueOf(code)) then
+                ignore (this.released.add(Integer.valueOf(code)))
     
     member this.justPressed(name: string) : bool =
         this.hasKey(this.pressed, name)
@@ -2263,68 +2263,68 @@ type GDInstructionState =
         let mutable jret : bool = Unchecked.defaultof<bool>
         if JString.length(name) = 1 then
             let mutable letter : char = Character.toUpperCase(JString.charAt(name, 0))
-            if (letter >= 'A') && (letter <= 'Z') then
-                this.polledLetters <- this.polledLetters ||| (1 <<< (int (letter) - int ('A')))
+            if ((int (letter)) >= int ('A')) && ((int (letter)) <= int ('Z')) then
+                this.polledLetters <- this.polledLetters ||| (1 <<< ((int (letter)) - int ('A')))
         if JString.equalsIgnoreCase("Add", name) then
-            jret <- keys.contains(107) || keys.contains(43)
+            jret <- keys.contains(Integer.valueOf(107)) || keys.contains(Integer.valueOf(43))
             jflow <- 1
         if jflow = 0 then
             if JString.equalsIgnoreCase("Subtract", name) then
-                jret <- keys.contains(109) || keys.contains(45)
+                jret <- keys.contains(Integer.valueOf(109)) || keys.contains(Integer.valueOf(45))
                 jflow <- 1
             if jflow = 0 then
                 if JString.equalsIgnoreCase("LShift", name) || JString.equalsIgnoreCase("RShift", name) then
-                    jret <- keys.contains(16)
+                    jret <- keys.contains(Integer.valueOf(16))
                     jflow <- 1
                 if jflow = 0 then
                     if JString.equalsIgnoreCase("LControl", name) then
                         this.pollsControl <- true
-                        jret <- keys.contains(17)
+                        jret <- keys.contains(Integer.valueOf(17))
                         jflow <- 1
                     if jflow = 0 then
                         if JString.equalsIgnoreCase("Back", name) || JString.equalsIgnoreCase("Backspace", name) then
-                            jret <- keys.contains(8)
+                            jret <- keys.contains(Integer.valueOf(8))
                             jflow <- 1
                         if jflow = 0 then
                             if ((JString.length(name) = 4) && JString.startsWith(name, "Num")) && Character.isDigit(JString.charAt(name, 3)) then
-                                jret <- keys.contains(int (JString.charAt(name, 3)))
+                                jret <- keys.contains(Integer.valueOf(int (JString.charAt(name, 3))))
                                 jflow <- 1
                             if jflow = 0 then
                                 if ((JString.length(name) = 7) && JString.startsWith(name, "Numpad")) && Character.isDigit(JString.charAt(name, 6)) then
-                                    jret <- keys.contains(int (JString.charAt(name, 6)))
+                                    jret <- keys.contains(Integer.valueOf(int (JString.charAt(name, 6))))
                                     jflow <- 1
                                 if jflow = 0 then
                                     if JString.equalsIgnoreCase("Escape", name) then
-                                        jret <- keys.contains(27)
+                                        jret <- keys.contains(Integer.valueOf(27))
                                         jflow <- 1
                                     if jflow = 0 then
                                         if JString.equalsIgnoreCase("Delete", name) then
-                                            jret <- keys.contains(127)
+                                            jret <- keys.contains(Integer.valueOf(127))
                                             jflow <- 1
                                         if jflow = 0 then
                                             if JString.equalsIgnoreCase("Space", name) then
                                                 this.pollsSpace <- true
-                                                jret <- keys.contains(32)
+                                                jret <- keys.contains(Integer.valueOf(32))
                                                 jflow <- 1
                                             if jflow = 0 then
                                                 if JString.equalsIgnoreCase("Up", name) then
-                                                    jret <- keys.contains(Canvas.UP)
+                                                    jret <- keys.contains(Integer.valueOf(Canvas.UP))
                                                     jflow <- 1
                                                 if jflow = 0 then
                                                     if JString.equalsIgnoreCase("Down", name) then
-                                                        jret <- keys.contains(Canvas.DOWN)
+                                                        jret <- keys.contains(Integer.valueOf(Canvas.DOWN))
                                                         jflow <- 1
                                                     if jflow = 0 then
                                                         if JString.equalsIgnoreCase("Left", name) then
-                                                            jret <- keys.contains(Canvas.LEFT)
+                                                            jret <- keys.contains(Integer.valueOf(Canvas.LEFT))
                                                             jflow <- 1
                                                         if jflow = 0 then
                                                             if JString.equalsIgnoreCase("Right", name) then
-                                                                jret <- keys.contains(Canvas.RIGHT)
+                                                                jret <- keys.contains(Integer.valueOf(Canvas.RIGHT))
                                                                 jflow <- 1
                                                             if jflow = 0 then
                                                                 if (JString.equalsIgnoreCase("Return", name) || JString.equalsIgnoreCase("NumpadReturn", name)) || JString.equalsIgnoreCase("Fire", name) then
-                                                                    jret <- keys.contains(Canvas.KEY_NUM0)
+                                                                    jret <- keys.contains(Integer.valueOf(Canvas.KEY_NUM0))
                                                                     jflow <- 1
                                                                 if jflow = 0 then
                                                                     let jarr51 = JR.toArray(keys)
@@ -2332,15 +2332,15 @@ type GDInstructionState =
                                                                     while jflow = 0 && (ji51 < jarr51.Length) do
                                                                         let mutable code : Integer = (box (jarr51.[ji51]) :?> Integer)
                                                                         ji51 <- ji51 + 1
-                                                                        if (JString.length(name) = 1) && (Character.toLowerCase(char (code.intValue())) = Character.toLowerCase(JString.charAt(name, 0))) then
+                                                                        if (JString.length(name) = 1) && ((int (Character.toLowerCase(char (code.intValue())))) = (int (Character.toLowerCase(JString.charAt(name, 0))))) then
                                                                             jret <- true
                                                                             jflow <- 1
                                                                         if jflow = 0 then
-                                                                            if ((JString.length(name) = 1) && (code >= 32)) && (code <= 126) then
+                                                                            if ((JString.length(name) = 1) && ((code).intValue() >= 32)) && ((code).intValue() <= 126) then
                                                                                 jflow <- 200051
                                                                             if jflow = 0 then
                                                                                 try
-                                                                                    if (not (JR.same(ABToGBUtil.getInstance().abCanvas, null))) && JString.equalsIgnoreCase(name, ABToGBUtil.getInstance().abCanvas.getKeyName(code)) then
+                                                                                    if (not (JR.same(ABToGBUtil.getInstance().abCanvas, null))) && JString.equalsIgnoreCase(name, ABToGBUtil.getInstance().abCanvas.getKeyName((code).intValue())) then
                                                                                         jret <- true
                                                                                         jflow <- 1
                                                                                 with jex ->
@@ -2358,7 +2358,7 @@ type GDInstructionState =
     member this.beginLinkedPress(scene: GDSceneGlobals, sourceName: string, targetName: string, pointerId: int, slots: GDGameLayer[], sourceSlot: int, targetSlot: int) : bool =
         let mutable jflow = 0
         let mutable jret : bool = Unchecked.defaultof<bool>
-        if (not (this.pressedPoints.containsKey(pointerId))) || (not (this.touchPoints.containsKey(pointerId))) then
+        if (not (this.pressedPoints.containsKey(Integer.valueOf(pointerId)))) || (not (this.touchPoints.containsKey(Integer.valueOf(pointerId)))) then
             jret <- false
             jflow <- 1
         if jflow = 0 then
@@ -2369,7 +2369,7 @@ type GDInstructionState =
             let mutable index : int = sources.size() - 1
             while jflow = 0 && (index >= 0) do
                 let mutable source : GDGameLayer = (box (sources.get(index)) :?> GDGameLayer)
-                if (((source.isDestroyed() || (not (source.isVisible()))) || (not (source.sceneLayerVisible))) || (not (this.inside(source, this.pressedPoints.get(pointerId))))) || (not (this.inside(source, this.touchPoints.get(pointerId)))) then
+                if (((source.isDestroyed() || (not (source.isVisible()))) || (not (source.sceneLayerVisible))) || (not (this.inside(source, (box (this.pressedPoints.get(Integer.valueOf(pointerId))) :?> GPoint))))) || (not (this.inside(source, (box (this.touchPoints.get(Integer.valueOf(pointerId))) :?> GPoint)))) then
                     jflow <- 200052
                 if jflow = 0 then
                     let jarr53 = JR.toArray(targets)
@@ -2380,7 +2380,7 @@ type GDInstructionState =
                         if target.isDestroyed() || (not ((source.linkedGDGameLayerList.contains(target) || target.linkedGDGameLayerList.contains(source)))) then
                             jflow <- 200053
                         if jflow = 0 then
-                            ignore (this.linkedPresses.push((new LinkedPress(slots, sourceSlot, targetSlot, this.releasedGroups))))
+                            this.linkedPresses.push((new LinkedPress(slots, sourceSlot, targetSlot, this.releasedGroups)))
                             ignore (this.releasedGroups.put(sourceName, source))
                             ignore (this.releasedGroups.put(targetName, target))
                             slots.[sourceSlot] <- source
@@ -2439,13 +2439,13 @@ type GDInstructionState =
         let mutable index : int = objects.size() - 1
         while index >= 0 do
             let mutable anyType : GDGameLayer = (box (objects.get(index)) :?> GDGameLayer)
-            if (((not (anyType.isDestroyed())) && this.layerVisible(anyType.gdObject.gdLayerName)) && rectangles.isInside(anyType.getXP(), anyType.getYP(), anyType.getX2(), anyType.getY2(), this.groupCoordinate(anyType, x, true), this.groupCoordinate(anyType, y, false))) && ((not (this.releasedGroups.containsKey(group))) || (this.releasedGroups.get(group).getZP() < anyType.getZP())) then
+            if (((not (anyType.isDestroyed())) && this.layerVisible(anyType.gdObject.gdLayerName)) && rectangles.isInside(anyType.getXP(), anyType.getYP(), anyType.getX2(), anyType.getY2(), this.groupCoordinate(anyType, x, true), this.groupCoordinate(anyType, y, false))) && ((not (this.releasedGroups.containsKey(group))) || (((box (this.releasedGroups.get(group)) :?> GDGameLayer)).getZP() < anyType.getZP())) then
                 ignore (this.releasedGroups.put(group, anyType))
             index <- index - 1
         this.releasedGroups.containsKey(group)
     
     member this.groupPick(group: string) : GDGameLayer =
-        this.releasedGroups.get(group)
+        (box (this.releasedGroups.get(group)) :?> GDGameLayer)
     
     member this.endGroupPick(group: string) : unit =
         ignore (this.releasedGroups.remove(group))
@@ -2482,12 +2482,12 @@ type GDInstructionState =
         let mutable layers : ArrayList = (new ArrayList())
         this.variables.collect(scene, name, layers)
         this.picks(node).restrict(layers)
-        layers.toArray((Array.zeroCreate<GDGameLayer> (0)))
+        (box ((box (layers.toArray((box ((Array.zeroCreate<GDGameLayer> (0))) :?> obj[]))) :?> GDGameLayer[])) :?> GDGameLayer[])
     
     member this.picks(node: int) : GDInstanceSelection =
-        if not (this.instancePicks.containsKey(node)) then
-            ignore (this.instancePicks.put(node, (new GDInstanceSelection())))
-        this.instancePicks.get(node)
+        if not (this.instancePicks.containsKey(Integer.valueOf(node))) then
+            ignore (this.instancePicks.put(Integer.valueOf(node), (new GDInstanceSelection())))
+        (box (this.instancePicks.get(Integer.valueOf(node))) :?> GDInstanceSelection)
     
     member this.isPicked(node: int, layer: GDGameLayer) : bool =
         this.picks(node).includes(layer)
@@ -2538,15 +2538,15 @@ type GDInstructionState =
         this.sceneStarted <- false
     
     member this.setLoopIndex(key: string, index: int) : unit =
-        ignore (this.eventNumbers.put(key, float (index)))
+        ignore (this.eventNumbers.put(key, Double.valueOf(float (index))))
         ()
     
     member this.eventNumber(key: string) : int =
-        this.eventNumbers.getOrDefault(key, 0.0).intValue()
+        ((box (this.eventNumbers.getOrDefault(key, Double.valueOf(0.0))) :?> Double)).intValue()
     
     member this.structureNumber(array_: string, index: string, key: string) : int =
         let mutable path : string = JR.nn(JR.nn(JR.nn(JR.nn(array_) + JR.nn("[")) + JR.str(this.eventNumber(index))) + JR.nn("].")) + JR.nn(key)
-        JR.d2i(float (Double.parseDouble(this.structureStrings.getOrDefault(path, "0"))))
+        JR.d2i(float (Double.parseDouble((box (this.structureStrings.getOrDefault(path, "0")) :?> string))))
     
     member this.readText(scene: GDSceneGlobals, game: GDGlobals, expression: string) : string =
         (new GDInstructionOperands(scene, game)).text(expression)
@@ -2562,12 +2562,12 @@ type GDInstructionState =
     
     member this.repeatExtensionCount(scene: GDSceneGlobals, game: GDGlobals, expression: GDNode, argument: string) : int =
         let mutable operands : GDInstructionOperands = (new GDInstructionOperands(scene, game))
-        let mutable args : obj[] = (if JString.isEmpty(argument) then (Array.zeroCreate<obj> (1)) else ([| ""; operands.number(argument) |] : obj[]))
+        let mutable args : obj[] = (if JString.isEmpty(argument) then (Array.zeroCreate<obj> (1)) else ([| ""; Double.valueOf(operands.number(argument)) |] : obj[]))
         ignore (expression.processExtensionParams(args, (Array.zeroCreate<int> (args.Length)), (Array.zeroCreate<int64> (args.Length)), (Array.zeroCreate<float32> (args.Length))))
         ((box (expression.getReturnValue()) :?> Number)).intValue()
     
     member this.repeatCount(scene: GDSceneGlobals, game: GDGlobals, expression: string) : int =
-        int ((new GDInstructionOperands(scene, game)).number(expression))
+        JR.d2i(float ((new GDInstructionOperands(scene, game)).number(expression)))
     
     member this.sineMotion(layers: BasicArrayList, behavior: string, x: float, y: float, horizontal: float, vertical: float, speedX: float, speedY: float, phaseX: float, phaseY: float, elapsed: int64) : unit =
         let mutable jflow = 0
@@ -2578,21 +2578,21 @@ type GDInstructionState =
                 jflow <- 200059
             if jflow = 0 then
                 if not (this.oscillations.containsKey(layer)) then
-                    let mutable initial : bool = (x = float (0.0)) && (y = float (0.0))
-                    ignore (this.oscillations.put(layer, ([| (if initial then layer.gdObject.X() else x); (if initial then layer.gdObject.Y() else y); phaseX; phaseY |] : float[])))
-                let mutable location : float[] = this.oscillations.get(layer)
-                let mutable left : int = (if horizontal = float (0.0) then layer.gdObject.X() else int (JMath.round((location.[0] + (JMath.cos(JMath.toRadians(location.[2])) * horizontal)))))
-                let mutable top : int = (if vertical = float (0.0) then layer.gdObject.Y() else int (JMath.round((location.[1] + (JMath.sin(JMath.toRadians(location.[3])) * vertical)))))
+                    let mutable initial : bool = (x = (0.0)) && (y = (0.0))
+                    ignore (this.oscillations.put(layer, ([| (if initial then float (layer.gdObject.X()) else x); (if initial then float (layer.gdObject.Y()) else y); phaseX; phaseY |] : float[])))
+                let mutable location : float[] = (box (this.oscillations.get(layer)) :?> float[])
+                let mutable left : int = (if horizontal = (0.0) then layer.gdObject.X() else int (JMath.round((location.[0] + (JMath.cos(JMath.toRadians(location.[2])) * horizontal)))))
+                let mutable top : int = (if vertical = (0.0) then layer.gdObject.Y() else int (JMath.round((location.[1] + (JMath.sin(JMath.toRadians(location.[3])) * vertical)))))
                 layer.setPosition(left, top, layer.getZP())
                 layer.updateGDObject(0L)
-                location.[2] <- (location.[2] + ((speedX * float (float (elapsed))) * 0.001)) % float (360.0)
-                location.[3] <- (location.[3] + ((speedY * float (float (elapsed))) * 0.001)) % float (360.0)
+                location.[2] <- (location.[2] + ((speedX * (float (elapsed))) * 0.001)) % (360.0)
+                location.[3] <- (location.[3] + ((speedY * (float (elapsed))) * 0.001)) % (360.0)
             if jflow = 200059 then jflow <- 0
             if jflow = 0 then i <- i + 1
         if jflow = 100059 then jflow <- 0
     
     member this.attached(child: GDGameLayer, base_: GDGameLayer) : bool =
-        (this.attachments.containsKey(child) && ((JR.same(this.attachments.get(child).base_, base_)))) && (not (base_.isDestroyed()))
+        (this.attachments.containsKey(child) && ((JR.same(((box (this.attachments.get(child)) :?> Attachment)).base_, base_)))) && (not (base_.isDestroyed()))
     
     member this.stick(child: GDGameLayer, base_: GDGameLayer) : unit =
         if not (JR.same(child, base_)) then
@@ -2617,16 +2617,16 @@ type GDInstructionState =
         let mutable layer : string = anyType.gdLayerName
         let mutable offset : int = anyType.zOrder - logicalDepth
         anyType.placementDepthBase <- offset
-        ignore (this.depthOffsets.put(layer, offset))
+        ignore (this.depthOffsets.put(layer, Integer.valueOf(offset)))
         let mutable next : int = (if zeroDefault then offset else (if anyType.zOrder = Integer.MAX_VALUE then Integer.MAX_VALUE else anyType.zOrder + 1))
-        if (not (this.creationDepths.containsKey(layer))) || (next > this.creationDepths.get(layer)) then
-            ignore (this.creationDepths.put(layer, next))
+        if (not (this.creationDepths.containsKey(layer))) || (next > ((box (this.creationDepths.get(layer)) :?> Integer)).intValue()) then
+            ignore (this.creationDepths.put(layer, Integer.valueOf(next)))
     
     member this.layerDepthOffset(layer: string) : int =
-        this.depthOffsets.getOrDefault(layer, (if JString.isEmpty(layer) then 200 else 0))
+        ((box (this.depthOffsets.getOrDefault(layer, Integer.valueOf((if JString.isEmpty(layer) then 200 else 0)))) :?> Integer)).intValue()
     
     member this.creationDepth(layer: string) : int =
-        this.creationDepths.getOrDefault(layer, this.layerDepthOffset(layer))
+        ((box (this.creationDepths.getOrDefault(layer, Integer.valueOf(this.layerDepthOffset(layer)))) :?> Integer)).intValue()
     
     member this.sortByY(layer: GDGameLayer) : unit =
         let mutable depth : int = layer.gdObject.placementDepthBase + layer.getYP()
@@ -2664,7 +2664,7 @@ type GDInstructionState =
         if not (this.shadows.isEmpty()) then
             let mutable trails : Iterator = this.shadows.values().iterator()
             while trails.hasNext() do
-                if trails.next().expired() then
+                if ((box (trails.next()) :?> GDShadowClones)).expired() then
                     trails.remove()
         if this.initialDepthPending then
             this.initializeDepthOrder()
@@ -2674,17 +2674,17 @@ type GDInstructionState =
         let mutable now : int64 = JSystem.currentTimeMillis()
         let mutable i : int = this.fades.size() - 1
         while i >= 0 do
-            if this.fades.get(i).step(now) then
+            if ((box (this.fades.get(i)) :?> Fade)).step(now) then
                 ignore (this.fades.remove(i))
             i <- i - 1
         let mutable response : Response = null
         while not (JR.same(((response <- (box (this.responses.poll()) :?> Response); response)), null)) do
             if response.generation = this.generation then
                 this.variables.set(scene, response.destination, response.body)
-                let jarr65 = JR.toArray(response.continuation)
+                let jarr65 = response.continuation
                 let mutable ji65 = 0
                 while ji65 < jarr65.Length do
-                    let mutable action : GDNode = (box (jarr65.[ji65]) :?> GDNode)
+                    let mutable action : GDNode = jarr65.[ji65]
                     ji65 <- ji65 + 1
                     ignore (action.process_())
     
@@ -2692,7 +2692,7 @@ type GDInstructionState =
         let mutable jflow = 0
         if JString.equals("FadeMusicVolume", action) || JString.equals("FadeSoundVolume", action) then
             let mutable channels : HashMap = (if JString.equals("FadeSoundVolume", action) then game.soundChannels else game.musicChannels)
-            if not (channels.containsKey(index)) then
+            if not (channels.containsKey(Integer.valueOf(index))) then
                 jflow <- 1
             if jflow = 0 then
                 let mutable j : int = this.fades.size() - 1
@@ -2701,13 +2701,13 @@ type GDInstructionState =
                     if ((JR.same(current.channels, channels))) && (current.index = index) then
                         ignore (this.fades.remove(j))
                     j <- j - 1
-                let mutable fade : Fade = (new Fade(channels, index, volume, JR.d2l(float ((seconds * float (1000.0))))))
+                let mutable fade : Fade = (new Fade(channels, index, volume, JR.d2l(float ((seconds * (1000.0))))))
                 if not (fade.step(JSystem.currentTimeMillis())) then
                     ignore (this.fades.add(fade))
                 jflow <- 1
         if jflow = 0 then
             let mutable music : bool = JString.equals("PauseMusicChannel", action) || JString.equals("ResumeMusicChannel", action)
-            let mutable sound : Channel = (box (((if music then game.musicChannels else game.soundChannels)).get(index)) :?> Channel)
+            let mutable sound : GDGlobals_Channel = (box (((if music then game.musicChannels else game.soundChannels)).get(Integer.valueOf(index))) :?> GDGlobals_Channel)
             if (JR.same(sound, null)) then
                 jflow <- 1
             if jflow = 0 then
@@ -2717,7 +2717,7 @@ type GDInstructionState =
                         sound.paused <- true
                 elif sound.paused then
                     let mutable pausedAt : int64 = sound.player.getMediaTime()
-                    if pausedAt > int64 (0L) then
+                    if pausedAt > (0L) then
                         ignore (sound.player.setMediaTime(pausedAt))
                         sound.player.getPlayerP().start()
                     else
@@ -2727,7 +2727,7 @@ type GDInstructionState =
     member this.effects(layer: GDGameLayer) : HashMap =
         if not (this.effects_jfield.containsKey(layer)) then
             ignore (this.effects_jfield.put(layer, (new HashMap())))
-        this.effects_jfield.get(layer)
+        (box (this.effects_jfield.get(layer)) :?> HashMap)
     
     member this.deleteStorage(name: string, client: AbeClientInformationInterface) : unit =
         let mutable storageFile : JSONPersistance = (new JSONPersistance(name))
@@ -2770,7 +2770,7 @@ type GDInstructionState =
         let mutable jflow = 0
         let mutable jret : JSONObject = Unchecked.defaultof<JSONObject>
         if (not (cache)) && this.storage.containsKey(name) then
-            jret <- this.storage.get(name)
+            jret <- (box (this.storage.get(name)) :?> JSONObject)
             jflow <- 1
         if jflow = 0 then
             let mutable persistence : JSONPersistance = (new JSONPersistance(name))
@@ -2794,7 +2794,7 @@ type GDInstructionState =
 [<AllowNullLiteral>]
 type Swipe =
     [<DefaultValue(false)>] val mutable enabled : bool
-    [<DefaultValue(false)>] val mutable active_jfield : bool
+    [<DefaultValue(false)>] val mutable active : bool
     [<DefaultValue(false)>] val mutable pointer : int
     [<DefaultValue(false)>] val mutable start : int64
     [<DefaultValue(false)>] val mutable end_ : int64
@@ -2822,10 +2822,10 @@ type Swipe =
     
     member this.begin_(pointer: int, point: GPoint, now: int64) : unit =
         let mutable jflow = 0
-        if (not (this.enabled)) || this.active_jfield then
+        if (not (this.enabled)) || this.active then
             jflow <- 1
         if jflow = 0 then
-            this.active_jfield <- true
+            this.active <- true
             this.pointer <- pointer
             this.start <- now
             this.x <- point.getX()
@@ -2835,13 +2835,13 @@ type Swipe =
     
     member this.move(pointer: int, point: GPoint, ended: bool, now: int64, frame: int64) : unit =
         let mutable jflow = 0
-        if (not (this.active_jfield)) || (pointer <> this.pointer) then
+        if (not (this.active)) || (pointer <> this.pointer) then
             jflow <- 1
         if jflow = 0 then
             this.lastX <- point.getX()
             this.lastY <- point.getY()
             if ended then
-                this.active_jfield <- false
+                this.active <- false
                 this.end_ <- now
                 this.endFrame <- frame
     
@@ -2850,7 +2850,7 @@ type Swipe =
         let mutable jret : float = Unchecked.defaultof<float>
         let mutable dx : int = this.lastX - this.x
         let mutable dy : int = this.lastY - this.y
-        let mutable length : float = JMath.ceil(float (JMath.hypot(float (dx), float (dy))))
+        let mutable length : float = JMath.ceil(JMath.hypot(float (dx), float (dy)))
         let jsw1 = JString.replace(JString.replace(JString.substring(expression, (JString.lastIndexOf(expression, int (':')) + 1)), "this.gdUtil.", ""), "()", "")
         let mutable jfall1 = false
         if jflow = 0 && (jfall1 || jsw1 = "StartPointX") then
@@ -2878,11 +2878,11 @@ type Swipe =
             jflow <- 1
             jfall1 <- true
         if jflow = 0 && (jfall1 || jsw1 = "DirectionNormX") then
-            jret <- (if length = float (0.0) then float (0) else float (float (dx)) / length)
+            jret <- (if length = (0.0) then 0.0 else (float (dx)) / length)
             jflow <- 1
             jfall1 <- true
         if jflow = 0 && (jfall1 || jsw1 = "DirectionNormY") then
-            jret <- (if length = float (0.0) then float (0) else float (float (dy)) / length)
+            jret <- (if length = (0.0) then 0.0 else (float (dy)) / length)
             jflow <- 1
             jfall1 <- true
         if jflow = 0 && (jfall1 || jsw1 = "Length") then
@@ -2900,7 +2900,7 @@ type Swipe =
         jret
     
     member this.average(diagonal: bool) : string =
-        let mutable index : int = JMath.floorMod(JR.d2i(float (JMath.floor(((this.measure("Angle") / float (float (((if diagonal then 45 else 90))))) + 0.5)))), (if diagonal then 8 else 4))
+        let mutable index : int = JMath.floorMod(JR.d2i(float (JMath.floor(((this.measure("Angle") / (float (((if diagonal then 45 else 90))))) + 0.5)))), (if diagonal then 8 else 4))
         (if diagonal then ([| "RIGHT"; "DOWN-RIGHT"; "DOWN"; "DOWN-LEFT"; "LEFT"; "UP-LEFT"; "UP"; "UP-RIGHT" |] : string[]).[index] else ([| "RIGHT"; "DOWN"; "LEFT"; "UP" |] : string[]).[index])
     
     member this.value(function_: string, now: int64) : float =
@@ -2919,11 +2919,11 @@ type Swipe =
             jflow <- 1
             jfall2 <- true
         if jflow = 0 && (jfall2 || jsw2 = "EndX") then
-            jret <- float ((if this.active_jfield then 0 else this.lastX))
+            jret <- float ((if this.active then 0 else this.lastX))
             jflow <- 1
             jfall2 <- true
         if jflow = 0 && (jfall2 || jsw2 = "EndY") then
-            jret <- float ((if this.active_jfield then 0 else this.lastY))
+            jret <- float ((if this.active then 0 else this.lastY))
             jflow <- 1
             jfall2 <- true
         if jflow = 0 && (jfall2 || jsw2 = "DistanceX") then
@@ -2935,7 +2935,7 @@ type Swipe =
             jflow <- 1
             jfall2 <- true
         if jflow = 0 && (jfall2 || jsw2 = "Distance") then
-            jret <- JMath.sqrt(((float (dx) * float (float (dx))) + (float (dy) * float (float (dy)))))
+            jret <- JMath.sqrt(((float (dx) * (float (dx))) + (float (dy) * (float (dy)))))
             jflow <- 1
             jfall2 <- true
         if jflow = 0 && (jfall2 || jsw2 = "Angle") then
@@ -2943,7 +2943,7 @@ type Swipe =
             jflow <- 1
             jfall2 <- true
         if jflow = 0 && (jfall2 || jsw2 = "Duration") then
-            jret <- float (float ((((if this.active_jfield then now else this.end_)) - this.start))) * 0.001
+            jret <- (float ((((if this.active then now else this.end_)) - this.start))) * 0.001
             jflow <- 1
             jfall2 <- true
         if jflow = 0 && (jfall2 || not (false || jsw2 = "StartX" || jsw2 = "StartY" || jsw2 = "EndX" || jsw2 = "EndY" || jsw2 = "DistanceX" || jsw2 = "DistanceY" || jsw2 = "Distance" || jsw2 = "Angle" || jsw2 = "Duration")) then
@@ -2965,7 +2965,7 @@ type Orbit =
     [<DefaultValue(false)>] val mutable radiusX : float
     [<DefaultValue(false)>] val mutable radiusY : float
     [<DefaultValue(false)>] val mutable spin : float
-    [<DefaultValue(false)>] val mutable angle_jfield : float
+    [<DefaultValue(false)>] val mutable angle : float
     [<DefaultValue(false)>] val mutable depth : int
     [<DefaultValue(false)>] val mutable fillGap : bool
     [<DefaultValue(false)>] val mutable offsets : WeakHashMap
@@ -3005,15 +3005,15 @@ type Orbit =
             ignore (center.linkedGDGameLayerList.add(child))
             ignore (child.linkedGDGameLayerList.add(center))
             ignore (children.add(child))
-        this.angle_jfield <- (this.angle_jfield + (this.speed * seconds)) % float (360.0)
+        this.angle <- (this.angle + (this.speed * seconds)) % (360.0)
         let mutable index : int = 0
         while index < count do
             let mutable child : GDGameLayer = (box (children.get(index)) :?> GDGameLayer)
             if (not (this.offsets.containsKey(child))) || (changed && this.fillGap) then
-                ignore (this.offsets.put(child, ((360.0 * float (float ((index + 1)))) / float (float (count)))))
-            let mutable radians : float = JMath.toRadians(float (this.angle_jfield + float (this.offsets.get(child))))
-            let mutable x : int = center.getXP() + int (JMath.round((float (float ((center.gdObject.width_jfield - child.gdObject.width_jfield)) * 0.5) + (this.radiusX * JMath.cos(radians)))))
-            let mutable y : int = center.getYP() + int (JMath.round((float (float ((center.gdObject.height_jfield - child.gdObject.height_jfield)) * 0.5) + (this.radiusY * JMath.sin(radians)))))
+                ignore (this.offsets.put(child, Double.valueOf(((360.0 * (float ((index + 1)))) / (float (count))))))
+            let mutable radians : float = JMath.toRadians((this.angle + ((box (this.offsets.get(child)) :?> Double)).doubleValue()))
+            let mutable x : int = center.getXP() + int (JMath.round((((float ((center.gdObject.width - child.gdObject.width))) * 0.5) + (this.radiusX * JMath.cos(radians)))))
+            let mutable y : int = center.getYP() + int (JMath.round((((float ((center.gdObject.height - child.gdObject.height))) * 0.5) + (this.radiusY * JMath.sin(radians)))))
             let mutable z : int = center.getZP() + this.depth
             let mutable reorder : bool = child.getZP() <> z
             child.setPosition(x, y, z)
@@ -3021,7 +3021,7 @@ type Orbit =
             child.updateGDObject(0L)
             if reorder then
                 state.updateDepth(child)
-            if this.spin <> float (0.0) then
+            if this.spin <> (0.0) then
                 state.eventForces.rotate(child, (this.spin * seconds))
             index <- index + 1
 
@@ -3120,7 +3120,7 @@ type ObjectTimer =
         ()
     
     member this.elapsed(now: int64) : int64 =
-        ((if this.pausedAt < int64 (0L) then now else this.pausedAt)) - this.start
+        ((if this.pausedAt < (0L) then now else this.pausedAt)) - this.start
 
 
 [<AllowNullLiteral>]
@@ -3200,32 +3200,32 @@ type Attachment =
             this.jctor1(child, base_)
     member this.jctor1(child: GDGameLayer, base_: GDGameLayer) : unit =
         this.base_ <- base_
-        this.start <- int64 (base_.gdObject.Angle())
+        this.start <- int (base_.gdObject.Angle())
         this.baseX <- JMath.max(0.0001f, JMath.abs(base_.gdObject.scaleX))
         this.baseY <- JMath.max(0.0001f, JMath.abs(base_.gdObject.scaleY))
-        this.lastX <- JR.d2i(float (this.baseX))
-        this.lastY <- JR.d2i(float (this.baseY))
-        this.offset <- int (int64 (int64 (child.gdObject.Angle())) - this.start)
+        this.lastX <- this.baseX
+        this.lastY <- this.baseY
+        this.offset <- (int (child.gdObject.Angle())) - this.start
         this.dx <- child.gdObject.CenterX() - base_.gdObject.CenterX()
         this.dy <- child.gdObject.CenterY() - base_.gdObject.CenterY()
         ()
     
     member this.apply(child: GDGameLayer) : unit =
         let mutable angle : int = int (this.base_.gdObject.Angle())
-        let mutable radians : float = JMath.toRadians(float (int64 (int64 (angle)) - this.start))
+        let mutable radians : float = JMath.toRadians(float (angle - this.start))
         let mutable cos : float = JMath.cos(radians)
         let mutable sin : float = JMath.sin(radians)
         let mutable sx : float32 = JMath.max(0.0001f, JMath.abs(this.base_.gdObject.scaleX))
         let mutable sy : float32 = JMath.max(0.0001f, JMath.abs(this.base_.gdObject.scaleY))
-        let mutable dx : float = float ((float32 (float32 (this.dx)) * sx) / this.baseX)
-        let mutable dy : float = float ((float32 (float32 (this.dy)) * sy) / this.baseY)
-        if (sx <> float32 (float32 (this.lastX))) || (sy <> float32 (float32 (this.lastY))) then
-            child.gdObject.scaleX <- child.gdObject.scaleX * (sx / float32 (float32 (this.lastX)))
-            child.gdObject.scaleY <- child.gdObject.scaleY * (sy / float32 (float32 (this.lastY)))
+        let mutable dx : float = float (((float32 (this.dx)) * sx) / this.baseX)
+        let mutable dy : float = float (((float32 (this.dy)) * sy) / this.baseY)
+        if (sx <> this.lastX) || (sy <> this.lastY) then
+            child.gdObject.scaleX <- child.gdObject.scaleX * (sx / this.lastX)
+            child.gdObject.scaleY <- child.gdObject.scaleY * (sy / this.lastY)
             child.updateSize()
-            this.lastX <- JR.d2i(float (sx))
-            this.lastY <- JR.d2i(float (sy))
-        child.setPosition(((this.base_.gdObject.CenterX() + int (JMath.round(((dx * cos) - (dy * sin))))) - (child.gdObject.width_jfield / 2)), ((this.base_.gdObject.CenterY() + int (JMath.round(((dx * sin) + (dy * cos))))) - (child.gdObject.height_jfield / 2)), child.getZP())
+            this.lastX <- sx
+            this.lastY <- sy
+        child.setPosition(((this.base_.gdObject.CenterX() + int (JMath.round(((dx * cos) - (dy * sin))))) - (child.gdObject.width / 2)), ((this.base_.gdObject.CenterY() + int (JMath.round(((dx * sin) + (dy * cos))))) - (child.gdObject.height / 2)), child.getZP())
         child.gdObject.setAngle(int16 ((angle + this.offset)), child)
         child.updateGDObject(0L)
         ()
@@ -3235,9 +3235,9 @@ type Attachment =
 type Fade =
     [<DefaultValue(false)>] val mutable channels : HashMap
     [<DefaultValue(false)>] val mutable index : int
-    [<DefaultValue(false)>] val mutable channel : Channel
+    [<DefaultValue(false)>] val mutable channel : GDGlobals_Channel
     [<DefaultValue(false)>] val mutable initial : int
-    [<DefaultValue(false)>] val mutable target_jfield : int
+    [<DefaultValue(false)>] val mutable target : int
     [<DefaultValue(false)>] val mutable start : int64
     [<DefaultValue(false)>] val mutable duration : int64
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
@@ -3259,24 +3259,24 @@ type Fade =
     member this.jctor1(channels: HashMap, index: int, target: int, duration: int64) : unit =
         this.channels <- channels
         this.index <- index
-        this.channel <- channels.get(index)
-        this.initial <- this.channel.volume_jfield
-        this.target_jfield <- JMath.max(0, JMath.min(100, target))
+        this.channel <- (box (channels.get(Integer.valueOf(index))) :?> GDGlobals_Channel)
+        this.initial <- this.channel.volume
+        this.target <- JMath.max(0, JMath.min(100, target))
         this.duration <- duration
         ()
     
     member this.step(now: int64) : bool =
         let mutable jflow = 0
         let mutable jret : bool = Unchecked.defaultof<bool>
-        if not (JR.same(this.channels.get(this.index), this.channel)) then
+        if not (JR.same(((box (this.channels.get(Integer.valueOf(this.index))) :?> GDGlobals_Channel)), this.channel)) then
             jret <- true
             jflow <- 1
         if jflow = 0 then
-            let mutable ratio : float = (if this.duration <= int64 (0L) then float (1) else JMath.min(1.0, (float (float (JMath.max(0L, (now - this.start)))) / float (this.duration))))
-            let mutable volume : int = int (JMath.round((float (float (this.initial)) + (float (float ((this.target_jfield - this.initial))) * ratio))))
+            let mutable ratio : float = (if this.duration <= (0L) then 1.0 else JMath.min(1.0, ((float (JMath.max(0L, (now - this.start)))) / float (this.duration))))
+            let mutable volume : int = int (JMath.round(((float (this.initial)) + ((float ((this.target - this.initial))) * ratio))))
             this.channel.setVolume(volume)
             this.channel.volumeFraction <- 0.0
-            jret <- ratio >= float (1.0)
+            jret <- ratio >= (1.0)
             jflow <- 1
         jret
 

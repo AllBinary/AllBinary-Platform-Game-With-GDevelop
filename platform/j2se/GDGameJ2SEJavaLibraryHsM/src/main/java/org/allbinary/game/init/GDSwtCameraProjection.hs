@@ -24,6 +24,12 @@ import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
 import qualified EclipseImage -- same package or java.lang
 import qualified WidthGraphics -- same package or java.lang
+import qualified PaletteData -- same package or java.lang
+import qualified SwtGraphics -- same package or java.lang
+import qualified EclipseDevice -- same package or java.lang
+import qualified Widget -- same package or java.lang
+import qualified Item -- same package or java.lang
+import qualified Decorations -- same package or java.lang
 import qualified Graphics -- javax.microedition.lcdui.Graphics
 import qualified Image -- javax.microedition.lcdui.Image
 import qualified GDCameraProjection -- org.allbinary.game.layer.GDCameraProjection
@@ -104,12 +110,12 @@ readFrame_impl this graphics pixels !width !height = do
         display <- jpure ((javaCast graphics :: SwtDisplayGraphics.SwtDisplayGraphics))
         when (Prelude.not ((javaInstanceOf (jio (SwtDisplayGraphics.getImage display)) "SwtMutableImage"))) $ do
             javaReturn (False :: Bool)
-        hoisted_N66037 <- (SwtDisplayGraphics.getImage display)
-        image <- jpure ((javaCast hoisted_N66037 :: SwtMutableImage.SwtMutableImage))
+        hoisted_N66057 <- (SwtDisplayGraphics.getImage display)
+        image <- jpure ((javaCast hoisted_N66057 :: SwtMutableImage.SwtMutableImage))
         when (((jio (SwtMutableImage.getWidth image)) < width) || ((jio (SwtMutableImage.getHeight image)) < height)) $ do
             javaReturn (False :: Bool)
-        hoisted_N66191 <- (SwtMutableImage.getImage image)
-        data_ <- (EclipseImage.getImageData (((javaCast hoisted_N66191 :: EclipseImage.EclipseImage))))
+        hoisted_N66233 <- (SwtMutableImage.getImage image)
+        data_ <- (EclipseImage.getImageData (((javaCast hoisted_N66233 :: EclipseImage.EclipseImage))))
         readIORef ((jget (data_).palette)).isDirect >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
             javaReturn (False :: Bool)
         forM_ [0 .. height - 1] $ \y -> javaIteration (pure ()) $ do
@@ -138,13 +144,13 @@ viewport_impl this graphics !x !y !scaleX !scaleY = do
     javaCatchReturn $ do
         when (Prelude.not ((javaInstanceOf graphics "SwtDisplayGraphics"))) $ do
             javaReturn (False :: Bool)
-        hoisted_N67413 <- (EclipseDisplay.getDefault)
-        transform <- (Transform.new_1 (hoisted_N67413))
-        flip Control.Exception.finally (do
+        hoisted_N67577 <- (EclipseDisplay.getDefault)
+        transform <- (Transform.new_1 (javaCast hoisted_N67577))
+        (\cleanup_ action_ -> Control.Exception.finally action_ cleanup_) (do
             Control.Monad.void (Transform.dispose transform)
             ) $ do
-            Control.Monad.void (Transform.setElements transform scaleX 0 0 scaleY x y)
-            Control.Monad.void (setTransform ((jget (((javaCast graphics :: SwtDisplayGraphics.SwtDisplayGraphics))).g)) transform)
+            Control.Monad.void (Transform.setElements transform (scaleX) (0 :: Float) (0 :: Float) (scaleY) (Prelude.fromIntegral x) (Prelude.fromIntegral y))
+            Control.Monad.void (SwtGraphics.setTransform ((jget (((javaCast graphics :: SwtDisplayGraphics.SwtDisplayGraphics))).g)) transform)
         jpure (True)
 
 
@@ -170,21 +176,21 @@ rotateSlider_impl this graphics !zoom !angle !centerX !centerY = do
     javaCatchReturn $ do
         when (Prelude.not ((javaInstanceOf graphics "SwtDisplayGraphics"))) $ do
             javaReturn (())
-        hoisted_N67874 <- (EclipseDisplay.getDefault)
-        matrix <- (Transform.new_1 (hoisted_N67874))
-        flip Control.Exception.finally (do
+        hoisted_N68100 <- (EclipseDisplay.getDefault)
+        matrix <- (Transform.new_1 (javaCast hoisted_N68100))
+        (\cleanup_ action_ -> Control.Exception.finally action_ cleanup_) (do
             Control.Monad.void (Transform.dispose matrix)
             ) $ do
             swt <- jpure ((javaCast graphics :: SwtDisplayGraphics.SwtDisplayGraphics))
             util <- (GDUtil.getInstance)
             scale <- jpure ((jd2f zoom))
-            hoisted_N68145 <- (GDUtil.sceneWindowWidth util)
-            hoisted_N68196 <- (GDUtil.sceneWindowHeight util)
-            Control.Monad.void (Transform.setElements matrix scale 0 0 scale ((hoisted_N68145 * ((1.0 - scale))) / 2) ((hoisted_N68196 * ((1.0 - scale))) / 2))
-            Control.Monad.void (Transform.translate matrix centerX centerY)
-            Control.Monad.void (Transform.rotate matrix angle)
-            Control.Monad.void (Transform.translate matrix (jint (Prelude.negate centerX)) (jint (Prelude.negate centerY)))
-            Control.Monad.void (setTransform ((jget (swt).g)) matrix)
+            hoisted_N68417 <- (GDUtil.sceneWindowWidth util)
+            hoisted_N68504 <- (GDUtil.sceneWindowHeight util)
+            Control.Monad.void (Transform.setElements matrix (scale) (0 :: Float) (0 :: Float) (scale) ((((Prelude.fromIntegral hoisted_N68417)) * ((((1 :: Float)) - scale))) / ((2 :: Float))) ((((Prelude.fromIntegral hoisted_N68504)) * ((((1 :: Float)) - scale))) / ((2 :: Float))))
+            Control.Monad.void (Transform.translate matrix (Prelude.fromIntegral centerX) (Prelude.fromIntegral centerY))
+            Control.Monad.void (Transform.rotate matrix (Prelude.fromIntegral angle))
+            Control.Monad.void (Transform.translate matrix (Prelude.fromIntegral (jint (Prelude.negate centerX))) (Prelude.fromIntegral (jint (Prelude.negate centerY))))
+            Control.Monad.void (SwtGraphics.setTransform ((jget (swt).g)) matrix)
     pure ()
 
 
@@ -224,17 +230,17 @@ reflect_impl this graphics !zoom !y !height = do
     javaCatchReturn $ do
         when (Prelude.not ((javaInstanceOf graphics "SwtDisplayGraphics"))) $ do
             javaReturn (())
-        hoisted_N70058 <- (EclipseDisplay.getDefault)
-        matrix <- (Transform.new_1 (hoisted_N70058))
-        flip Control.Exception.finally (do
+        hoisted_N70587 <- (EclipseDisplay.getDefault)
+        matrix <- (Transform.new_1 (javaCast hoisted_N70587))
+        (\cleanup_ action_ -> Control.Exception.finally action_ cleanup_) (do
             Control.Monad.void (Transform.dispose matrix)
             ) $ do
             util <- (GDUtil.getInstance)
             scale <- jpure ((jd2f zoom))
-            hoisted_N70280 <- (GDUtil.sceneWindowWidth util)
-            hoisted_N70335 <- (GDUtil.sceneWindowHeight util)
-            Control.Monad.void (Transform.setElements matrix scale 0 0 (Prelude.negate scale) ((hoisted_N70280 * ((1.0 - scale))) / 2) (((hoisted_N70335 * ((1.0 - scale))) / 2) + ((Prelude.fromIntegral ((jint ((jint (2 * y)) + height)))) * scale)))
-            Control.Monad.void (setTransform ((jget (((javaCast graphics :: SwtDisplayGraphics.SwtDisplayGraphics))).g)) matrix)
+            hoisted_N70852 <- (GDUtil.sceneWindowWidth util)
+            hoisted_N70944 <- (GDUtil.sceneWindowHeight util)
+            Control.Monad.void (Transform.setElements matrix (scale) (0 :: Float) (0 :: Float) (Prelude.negate scale) ((((Prelude.fromIntegral hoisted_N70852)) * ((((1 :: Float)) - scale))) / ((2 :: Float))) (((((Prelude.fromIntegral hoisted_N70944)) * ((((1 :: Float)) - scale))) / ((2 :: Float))) + (((Prelude.fromIntegral ((jint ((jint (2 * y)) + height))))) * scale)))
+            Control.Monad.void (SwtGraphics.setTransform ((jget (((javaCast graphics :: SwtDisplayGraphics.SwtDisplayGraphics))).g)) matrix)
     pure ()
 
 
@@ -249,17 +255,17 @@ transform_impl this graphics !zoom = do
     javaCatchReturn $ do
         when (Prelude.not ((javaInstanceOf graphics "SwtDisplayGraphics"))) $ do
             javaReturn (())
-        hoisted_N70684 <- (EclipseDisplay.getDefault)
-        matrix <- (Transform.new_1 (hoisted_N70684))
-        flip Control.Exception.finally (do
+        hoisted_N71354 <- (EclipseDisplay.getDefault)
+        matrix <- (Transform.new_1 (javaCast hoisted_N71354))
+        (\cleanup_ action_ -> Control.Exception.finally action_ cleanup_) (do
             Control.Monad.void (Transform.dispose matrix)
             ) $ do
             util <- (GDUtil.getInstance)
             scale <- jpure ((jd2f zoom))
-            hoisted_N70901 <- (GDUtil.sceneWindowWidth util)
-            hoisted_N70952 <- (GDUtil.sceneWindowHeight util)
-            Control.Monad.void (Transform.setElements matrix scale 0 0 scale ((hoisted_N70901 * ((1.0 - scale))) / 2) ((hoisted_N70952 * ((1.0 - scale))) / 2))
-            Control.Monad.void (setTransform ((jget (((javaCast graphics :: SwtDisplayGraphics.SwtDisplayGraphics))).g)) matrix)
+            hoisted_N71613 <- (GDUtil.sceneWindowWidth util)
+            hoisted_N71700 <- (GDUtil.sceneWindowHeight util)
+            Control.Monad.void (Transform.setElements matrix (scale) (0 :: Float) (0 :: Float) (scale) ((((Prelude.fromIntegral hoisted_N71613)) * ((((1 :: Float)) - scale))) / ((2 :: Float))) ((((Prelude.fromIntegral hoisted_N71700)) * ((((1 :: Float)) - scale))) / ((2 :: Float))))
+            Control.Monad.void (SwtGraphics.setTransform ((jget (((javaCast graphics :: SwtDisplayGraphics.SwtDisplayGraphics))).g)) matrix)
     pure ()
 
 -- Java nested class WidthGraphics: move it to its own module WidthGraphics

@@ -16,12 +16,12 @@ type GDLinkedGrid =
     new () =
         {  }
     
-    static member enqueue(open_: ArrayList, node: Node) : unit =
+    static member enqueue(open_: ArrayList, node: GDLinkedGrid_Node) : unit =
         let mutable left : int = 0
         let mutable right : int = open_.size()
         while left < right do
             let mutable middle : int = (left + right) / 2
-            let mutable current : Node = (box (open_.get(middle)) :?> Node)
+            let mutable current : GDLinkedGrid_Node = (box (open_.get(middle)) :?> GDLinkedGrid_Node)
             if (current.cost < node.cost) || ((current.cost = node.cost) && (current.depth < node.depth)) then
                 right <- middle
             else
@@ -39,14 +39,14 @@ type GDLinkedGrid =
             data.collect(data.p(2), terrain)
             data.collect(data.p(3), destinations)
         let mutable result : bool = false
-        data.selected_jfield <- 0
-        while jflow = 0 && (data.selected_jfield < data.selection.size()) do
-            let mutable actor : GDGameLayer = (box (data.selection.get(data.selected_jfield)) :?> GDGameLayer)
+        data.selected <- 0
+        while jflow = 0 && (data.selected < data.selection.size()) do
+            let mutable actor : GDGameLayer = (box (data.selection.get(data.selected)) :?> GDGameLayer)
             if actor.isDestroyed() then
                 jflow <- 200007
             if jflow = 0 then
                 if JString.equals(operation, "MoveTo") then
-                    let mutable motion : Motion = (new Motion())
+                    let mutable motion : GDLinkedGrid_Motion = (new GDLinkedGrid_Motion())
                     if motion.route(data, actor, terrain, destinations, data.text(data.p(4))) then
                         ignore (data.state.linkMotion.put(actor, motion))
                         result <- true
@@ -54,7 +54,7 @@ type GDLinkedGrid =
                         ignore (data.state.linkMotion.remove(actor))
                     jflow <- 200007
                 if jflow = 0 then
-                    let mutable motion : Motion = (box (data.state.linkMotion.get(actor)) :?> Motion)
+                    let mutable motion : GDLinkedGrid_Motion = (box (data.state.linkMotion.get(actor)) :?> GDLinkedGrid_Motion)
                     if (JR.same(motion, null)) then
                         jflow <- 200007
                     if jflow = 0 then
@@ -64,7 +64,7 @@ type GDLinkedGrid =
                         elif ((JString.equals(operation, "HasReachedNode") && motion.atNode) || (JString.equals(operation, "HasReachedDestination") && motion.arrived())) || (JString.equals(operation, "IsMoving") && motion.moving()) then
                             result <- true
             if jflow = 200007 then jflow <- 0
-            if jflow = 0 then data.selected_jfield <- data.selected_jfield + 1
+            if jflow = 0 then data.selected <- data.selected + 1
         if jflow = 100007 then jflow <- 0
         if jflow = 0 then
             jret <- result
@@ -102,7 +102,7 @@ type GDLinkedGrid =
             let mutable initial : string = (if weighted then data.text(data.p(3)) else "")
             let mutable limit : float = data.n((if weighted then 4 else 3))
             let mutable costClass : string = data.text(data.p((if weighted then 5 else 4)))
-            let mutable maxDepth : float = (if weighted then data.n(6) else Integer.MAX_VALUE)
+            let mutable maxDepth : float = (if weighted then data.n(6) else float (Integer.MAX_VALUE))
             let mutable skipFirst : bool = weighted && (JString.equalsIgnoreCase("yes", data.p(7)) || JString.equalsIgnoreCase("true", data.p(7)))
             let mutable path : string = JR.nn("linktools_Cost.") + JR.nn(costClass)
             let mutable open_ : ArrayList = (new ArrayList())
@@ -114,16 +114,16 @@ type GDLinkedGrid =
                 if target.isDestroyed() then
                     jflow <- 200010
                 if jflow = 0 then
-                    let mutable start : float = (if JString.isEmpty(initial) then float (0) else data.numericVariable(target.gdObject, initial))
-                    data.variables.set(target.gdObject, GDLinkedGrid.DISTANCE, start)
-                    GDLinkedGrid.enqueue(open_, (new Node(target, start, 0)))
+                    let mutable start : float = (if JString.isEmpty(initial) then 0.0 else data.numericVariable(target.gdObject, initial))
+                    data.variables.set(target.gdObject, GDLinkedGrid.DISTANCE, Double.valueOf(start))
+                    GDLinkedGrid.enqueue(open_, (new GDLinkedGrid_Node(target, start, 0)))
                 if jflow = 200010 then jflow <- 0
             if jflow = 100010 then jflow <- 0
             if jflow = 0 then
                 let mutable found : bool = false
                 while jflow = 0 && (not (open_.isEmpty())) do
-                    let mutable current : Node = (box (open_.remove((open_.size() - 1))) :?> Node)
-                    if float (float (current.depth)) >= maxDepth then
+                    let mutable current : GDLinkedGrid_Node = (box (open_.remove((open_.size() - 1))) :?> GDLinkedGrid_Node)
+                    if (float (current.depth)) >= maxDepth then
                         jflow <- 200011
                     if jflow = 0 then
                         let mutable links : BasicArrayList = current.layer.linkedGDGameLayerList
@@ -136,8 +136,8 @@ type GDLinkedGrid =
                                 if (not (JString.isEmpty(costClass))) && (not (data.variables.has(next.gdObject, path))) then
                                     jflow <- 200012
                                 if jflow = 0 then
-                                    let mutable terrain : float = (if JString.isEmpty(costClass) then float (1) else data.numericVariable(next.gdObject, path))
-                                    let mutable cost : float = (if (terrain = float (0.0)) || weighted then terrain else float (1))
+                                    let mutable terrain : float = (if JString.isEmpty(costClass) then 1.0 else data.numericVariable(next.gdObject, path))
+                                    let mutable cost : float = (if (terrain = (0.0)) || weighted then terrain else 1.0)
                                     if (current.cost + cost) > limit then
                                         jflow <- 200012
                                     if jflow = 0 then
@@ -145,8 +145,8 @@ type GDLinkedGrid =
                                         ignore (available.remove(next))
                                         matches.include_(next)
                                         found <- true
-                                        data.variables.set(next.gdObject, GDLinkedGrid.DISTANCE, sum)
-                                        GDLinkedGrid.enqueue(open_, (new Node(next, sum, (current.depth + 1))))
+                                        data.variables.set(next.gdObject, GDLinkedGrid.DISTANCE, Double.valueOf(sum))
+                                        GDLinkedGrid.enqueue(open_, (new GDLinkedGrid_Node(next, sum, (current.depth + 1))))
                             if jflow = 200012 then jflow <- 0
                             if jflow = 0 then i <- i + 1
                         if jflow = 100012 then jflow <- 0
@@ -162,7 +162,7 @@ type GDLinkedGrid =
         let mutable jret : bool = Unchecked.defaultof<bool>
         let mutable width : float = data.n(2)
         let mutable height : float = data.n(3)
-        if not (((width > float (0.0)) && (height > float (0.0)))) then
+        if not (((width > (0.0)) && (height > (0.0)))) then
             jret <- false
             jflow <- 1
         if jflow = 0 then
@@ -177,18 +177,18 @@ type GDLinkedGrid =
                 if layer.isDestroyed() then
                     jflow <- 200013
                 if jflow = 0 then
-                    let mutable x : float = (float (float (layer.gdObject.X())) - offsetX) / width
-                    let mutable y : float = (float (float (layer.gdObject.Y())) - offsetY) / height
-                    let mutable col : int64 = JMath.round((float (2.0) * x))
-                    let mutable row : int64 = JMath.round((float (2.0) * y))
-                    if ((col + row) % int64 (2L)) <> int64 (0L) then
-                        let mutable dx : float = x - (float (float (col)) * 0.5)
-                        let mutable dy : float = y - (float (float (row)) * 0.5)
+                    let mutable x : float = ((float (layer.gdObject.X())) - offsetX) / width
+                    let mutable y : float = ((float (layer.gdObject.Y())) - offsetY) / height
+                    let mutable col : int64 = JMath.round(((2.0) * x))
+                    let mutable row : int64 = JMath.round(((2.0) * y))
+                    if (JR.irem((col + row), (2L))) <> (0L) then
+                        let mutable dx : float = x - ((float (col)) * 0.5)
+                        let mutable dy : float = y - ((float (row)) * 0.5)
                         if JMath.abs(dx) > JMath.abs(dy) then
-                            col <- col + (int64 ((if dx > float (0.0) then 1 else -1)))
+                            col <- col + (int64 ((if dx > (0.0) then 1 else -1)))
                         else
-                            row <- row + (int64 ((if dy > float (0.0) then 1 else -1)))
-                    layer.setPosition(int (JMath.round((offsetX + ((float (float (col)) * 0.5) * width)))), int (JMath.round((offsetY + ((float (float (row)) * 0.5) * height)))), layer.getZP())
+                            row <- row + (int64 ((if dy > (0.0) then 1 else -1)))
+                    layer.setPosition(int (JMath.round((offsetX + (((float (col)) * 0.5) * width)))), int (JMath.round((offsetY + (((float (row)) * 0.5) * height)))), layer.getZP())
                     layer.updateGDObject(0L)
                 if jflow = 200013 then jflow <- 0
             if jflow = 100013 then jflow <- 0
@@ -202,7 +202,7 @@ type GDLinkedGrid =
         let mutable jret : bool = Unchecked.defaultof<bool>
         let mutable width : float = data.n(3)
         let mutable height : float = data.n(4)
-        if not (((width > float (0.0)) && (height > float (0.0)))) then
+        if not (((width > (0.0)) && (height > (0.0)))) then
             jret <- false
             jflow <- 1
         if jflow = 0 then
@@ -244,15 +244,15 @@ type GDLinkedGrid =
 
 
 [<AllowNullLiteral>]
-type Node =
+type GDLinkedGrid_Node =
     [<DefaultValue(false)>] val mutable layer : GDGameLayer
     [<DefaultValue(false)>] val mutable cost : float
     [<DefaultValue(false)>] val mutable depth : int
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not Node.jclinitDone then
-            Node.jclinitDone <- true
-            Node.jclinitBody()
+        if not GDLinkedGrid_Node.jclinitDone then
+            GDLinkedGrid_Node.jclinitDone <- true
+            GDLinkedGrid_Node.jclinitBody()
     static member private jclinitBody() : unit =
         ()
     
@@ -268,7 +268,7 @@ type Node =
 
 
 [<AllowNullLiteral>]
-type Motion =
+type GDLinkedGrid_Motion =
     [<DefaultValue(false)>] val mutable path : ArrayList
     [<DefaultValue(false)>] val mutable next : int
     [<DefaultValue(false)>] val mutable x : float
@@ -277,16 +277,16 @@ type Motion =
     [<DefaultValue(false)>] val mutable atNode : bool
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not Motion.jclinitDone then
-            Motion.jclinitDone <- true
-            Motion.jclinitBody()
+        if not GDLinkedGrid_Motion.jclinitDone then
+            GDLinkedGrid_Motion.jclinitDone <- true
+            GDLinkedGrid_Motion.jclinitBody()
     static member private jclinitBody() : unit =
         ()
     new () as this =
         {  }
         then
-            this.jfields_Motion()
-    member this.jfields_Motion() : unit =
+            this.jfields_GDLinkedGrid_Motion()
+    member this.jfields_GDLinkedGrid_Motion() : unit =
         this.path <- (new ArrayList())
         ()
     
@@ -321,11 +321,11 @@ type Motion =
             let mutable destination : GDGameLayer = (box (jarr3.[ji3]) :?> GDGameLayer)
             ji3 <- ji3 + 1
             if not (destination.isDestroyed()) then
-                ignore (open_.add((new Node(destination, 0.0, 0))))
+                ignore (open_.add((new GDLinkedGrid_Node(destination, 0.0, 0))))
                 ignore (available.remove(destination))
         let mutable field : string = JR.nn("linktools_Cost.") + JR.nn(costClass)
         while jflow = 0 && ((not (open_.isEmpty())) && (not (toward.containsKey(actor)))) do
-            let mutable current : Node = (box (open_.remove((open_.size() - 1))) :?> Node)
+            let mutable current : GDLinkedGrid_Node = (box (open_.remove((open_.size() - 1))) :?> GDLinkedGrid_Node)
             let mutable linked : BasicArrayList = current.layer.linkedGDGameLayerList
             let mutable i : int = 0
             while jflow = 0 && (i < linked.size()) do
@@ -334,15 +334,15 @@ type Motion =
                     ignore (toward.put(actor, current.layer))
                     jflow <- 100005
                 if jflow = 0 then
-                    if (JR.same(available.remove(adjacent), null)) then
+                    if (JR.same(((box (available.remove(adjacent)) :?> Boolean)), null)) then
                         jflow <- 200005
                     if jflow = 0 then
                         if (not (JString.isEmpty(costClass))) && (not (data.variables.has(adjacent.gdObject, field))) then
                             jflow <- 200005
                         if jflow = 0 then
-                            let mutable weight : float = (if JString.isEmpty(costClass) then float (1) else data.numericVariable(adjacent.gdObject, field))
+                            let mutable weight : float = (if JString.isEmpty(costClass) then 1.0 else data.numericVariable(adjacent.gdObject, field))
                             ignore (toward.put(adjacent, current.layer))
-                            GDLinkedGrid.enqueue(open_, (new Node(adjacent, (current.cost + weight), (current.depth + 1))))
+                            GDLinkedGrid.enqueue(open_, (new GDLinkedGrid_Node(adjacent, (current.cost + weight), (current.depth + 1))))
                 if jflow = 200005 then jflow <- 0
                 if jflow = 0 then i <- i + 1
             if jflow = 100005 then jflow <- 0
@@ -364,11 +364,11 @@ type Motion =
         if not (this.moving()) then
             jflow <- 1
         if jflow = 0 then
-            let mutable dt : float = float (float (millis)) / 1000.0
+            let mutable dt : float = (float (millis)) / 1000.0
             this.speed <- JMath.min(maximum, (this.speed + (acceleration * dt)))
-            let mutable target : int[] = this.path.get(this.next)
-            let mutable dx : float = float (float (target.[0])) - this.x
-            let mutable dy : float = float (float (target.[1])) - this.y
+            let mutable target : int[] = (box (this.path.get(this.next)) :?> int[])
+            let mutable dx : float = (float (target.[0])) - this.x
+            let mutable dy : float = (float (target.[1])) - this.y
             let mutable remaining : float = JMath.hypot(dx, dy)
             let mutable travel : float = this.speed * dt
             this.atNode <- remaining <= travel
@@ -384,7 +384,7 @@ type Motion =
             if rotate then
                 let mutable heading : float = JMath.toDegrees(JMath.atan2(dy, dx)) + offset
                 let mutable angle : float = float (actor.gdObject.Angle())
-                let mutable turn : float = JMath.IEEEremainder((heading - angle), 360)
+                let mutable turn : float = JMath.IEEEremainder((heading - angle), 360.0)
                 let mutable maxTurn : float = rotationSpeed * dt
                 actor.gdObject.setAngle(int16 (JMath.round((angle + JMath.max(-(maxTurn), JMath.min(maxTurn, turn))))), actor)
             actor.setPosition(int (JMath.round(this.x)), int (JMath.round(this.y)), actor.getZP())

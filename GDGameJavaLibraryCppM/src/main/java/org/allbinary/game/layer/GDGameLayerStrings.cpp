@@ -68,7 +68,7 @@ GDGameLayerStrings::GDGameLayerStrings(JavaBlank javaBlank) {
         }
 
         auto GDGameLayerStrings::instance_owner() -> JavaVar<GDGameLayerStrings*>& { static JavaOnce<JavaVar<GDGameLayerStrings*>> value; return value.get([](JavaVar<GDGameLayerStrings*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDGameLayerStrings>().get())); }); }
-/*final*/JavaFin<GDGameLayerStrings*> GDGameLayerStrings::instance = std::move(GDGameLayerStrings::instance_owner());
+/*final*/JavaFin<GDGameLayerStrings*> GDGameLayerStrings::instance = nullptr;
 
     auto GDGameLayerStrings::getInstance() -> GDGameLayerStrings* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 

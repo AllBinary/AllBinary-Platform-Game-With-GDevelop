@@ -122,7 +122,7 @@ type ScrollBarAnimation =
             usedThumbX <- 0
         elif thumbY > maxY then
             usedThumbX <- maxY
-        let mutable value : int = ((100 * usedThumbX) / this.height)
+        let mutable value : int = (JR.idiv((100 * usedThumbX), this.height))
         if value > 100 then
             value <- 100
         this.setValue(value)

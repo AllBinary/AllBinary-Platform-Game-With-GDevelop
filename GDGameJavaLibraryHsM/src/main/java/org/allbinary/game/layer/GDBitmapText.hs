@@ -219,14 +219,14 @@ init_6 this asset metrics scale wrap tint initial = do
         image <- (GDWorldImage.load asset)
         assignedValue <- (Image.getWidth image)
         jset (this).atlasWidth (assignedValue)
-        hoisted_N66825 <- jpure ((jget (this).atlasWidth))
-        hoisted_N66836 <- (Image.getHeight image)
-        jset (this).atlas ((jnewArray ((hoisted_N66825 * hoisted_N66836)) 0 :: JavaArray (Int)))
-        hoisted_N66878 <- jpure ((jget (this).atlas))
-        hoisted_N66893 <- jpure ((jget (this).atlasWidth))
-        hoisted_N66912 <- jpure ((jget (this).atlasWidth))
-        hoisted_N66923 <- (Image.getHeight image)
-        Control.Monad.void (Image.getRGB image hoisted_N66878 0 hoisted_N66893 0 0 hoisted_N66912 (hoisted_N66923))
+        hoisted_N66935 <- jpure ((jget (this).atlasWidth))
+        hoisted_N66950 <- (Image.getHeight image)
+        jset (this).atlas ((jnewArray ((jint (hoisted_N66935 * hoisted_N66950))) 0 :: JavaArray (Int)))
+        hoisted_N66997 <- jpure ((jget (this).atlas))
+        hoisted_N67018 <- jpure ((jget (this).atlasWidth))
+        hoisted_N67043 <- jpure ((jget (this).atlasWidth))
+        hoisted_N67058 <- (Image.getHeight image)
+        Control.Monad.void (Image.getRGB image hoisted_N66997 0 hoisted_N67018 0 0 hoisted_N67043 (hoisted_N67058))
         jset (this).scale (scale)
         jset (this).wrap (wrap)
         jset (this).tintField (tint)
@@ -239,15 +239,15 @@ init_6 this asset metrics scale wrap tint initial = do
             forM_ [0 .. 7 - 1] $ \k -> javaIteration (pure ()) $ do
                 assignedValue <- (jparseInt (jindex fields ((jint ((jint ((jget i) + k)) + 1)))))
                 jsetIndex glyph (k) (assignedValue)
-            hoisted_N67388 <- (jparseInt (jindex fields ((jget i))))
-            Control.Monad.void (HashMap.put ((jget (this).glyphs)) (hoisted_N67388) glyph)
+            hoisted_N67604 <- (jparseInt (jindex fields ((jget i))))
+            Control.Monad.void (HashMap.put ((jget (this).glyphs)) ((hoisted_N67604)) glyph)
         value <- (StringBuilder.new_)
         when (Prelude.not (Prelude.null initial)) $ do
-            (pure (jstringSplit initial ",")) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: String) >>= \code -> javaIteration (pure ()) $ do
-                hoisted_N67631 <- (jparseInt (jget code))
-                Control.Monad.void (StringBuilder.append value (Prelude.toEnum (Prelude.fromInteger (jnumericInteger hoisted_N67631))))
-        hoisted_N67740 <- (StringBuilder.toString value)
-        Control.Monad.void (GDBitmapText.setText this (hoisted_N67740))
+            (pure (jstringSplit initial ",")) >>= \iterable_ -> jarrayToList iterable_ >>= \elements_ -> forM_ elements_ $ \element_ -> newIORef element_ >>= \code -> javaIteration (pure ()) $ do
+                hoisted_N67878 <- (jparseInt (jget code))
+                Control.Monad.void (StringBuilder.append value (Prelude.toEnum (Prelude.fromIntegral hoisted_N67878) :: Char))
+        hoisted_N67998 <- (StringBuilder.toString value)
+        Control.Monad.void (GDBitmapText.setText this (hoisted_N67998))
         pure ()
 
 
@@ -320,7 +320,8 @@ wordWidth_impl this !start = do
         length <- newIORef =<< jpure (0 :: Int)
         i <- newIORef =<< jpure (start :: Int)
         fix $ \loop -> pure () >>= \() -> when (((jget i) < (Prelude.length (jget (this).textField))) && (Prelude.not (Data.Char.isSpace ((jget (this).textField) Prelude.!! (jget i))))) $ javaIteration (do { jset i (jint ((jget i) + 1)); loop }) $ do
-            glyph <- (fmap (\value_ -> javaCast value_ :: JavaArray (Int)) (HashMap.get ((jget (this).glyphs)) (Prelude.fromIntegral (Prelude.fromEnum ((jget (this).textField) Prelude.!! (jget i))))))
+            hoisted_N68618 <- (HashMap.get ((jget (this).glyphs)) ((Prelude.fromIntegral (Prelude.fromEnum ((jget (this).textField) Prelude.!! (jget i))))))
+            glyph <- jpure ((javaCast hoisted_N68618 :: JavaArray (Int)))
             when (glyph /= javaNull) $ do
                 jset length ((jint ((jget length) + (jindex glyph (6)))))
         jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jget length)) :: Int32) :: Int))
@@ -336,7 +337,8 @@ colorGlyphs_impl :: GDBitmapText -> String -> Int -> IO (())
 colorGlyphs_impl this !symbols !rgb = do
         jset (this).outlined (jforceString ((if (((rgb Data.Bits..&. 0xffffff)) == 0xffffff) then symbols else "")))
         forM_ [0 .. (Prelude.length symbols) - 1] $ \i -> javaIteration (pure ()) $ do
-            glyph <- (fmap (\value_ -> javaCast value_ :: JavaArray (Int)) (HashMap.get ((jget (this).glyphs)) (Prelude.fromIntegral (Prelude.fromEnum (symbols Prelude.!! i)))))
+            hoisted_N69135 <- (HashMap.get ((jget (this).glyphs)) ((Prelude.fromIntegral (Prelude.fromEnum (symbols Prelude.!! i)))))
+            glyph <- jpure ((javaCast hoisted_N69135 :: JavaArray (Int)))
             when (glyph == javaNull) $ do
                 throwIO JavaContinue
             forM_ [0 .. (jindex glyph (3)) - 1] $ \y -> javaIteration (pure ()) $ do
@@ -364,25 +366,26 @@ setText_impl this !value = do
             y <- newIORef =<< jpure (0 :: Int)
             forM_ [0 .. (Prelude.length value) - 1] $ \i -> javaIteration (pure ()) $ do
                 letter <- jpure ((value Prelude.!! i))
-                when (letter == '\n') $ do
+                when (((Prelude.fromIntegral (Prelude.fromEnum letter))) == (Prelude.fromIntegral (Prelude.fromEnum ('\n' :: Char)))) $ do
                     jset x (0)
                     jset y ((jint ((jget y) + (jget (this).lineHeight))))
                     throwIO JavaContinue
-                glyph <- (fmap (\value_ -> javaCast value_ :: JavaArray (Int)) (HashMap.get ((jget (this).glyphs)) (Prelude.fromIntegral (Prelude.fromEnum letter))))
+                hoisted_N70278 <- (HashMap.get ((jget (this).glyphs)) ((Prelude.fromIntegral (Prelude.fromEnum letter))))
+                glyph <- jpure ((javaCast hoisted_N70278 :: JavaArray (Int)))
                 when (glyph == javaNull) $ do
                     throwIO JavaContinue
-                when ((((((jget (this).wrap) > 0) && ((jget x) > 0)) && (i > 0)) && (Data.Char.isSpace (value Prelude.!! (jint (i - 1))))) && (((Prelude.fromIntegral ((jint ((jget x) + (jio (GDBitmapText.wordWidth this i)))))) * (jget (this).scale)) > (Prelude.fromIntegral (jget (this).wrap)))) $ do
+                when ((((((jget (this).wrap) > 0) && ((jget x) > 0)) && (i > 0)) && (Data.Char.isSpace (value Prelude.!! (jint (i - 1))))) && ((((Prelude.fromIntegral ((jint ((jget x) + (jio (GDBitmapText.wordWidth this i))))))) * (jget (this).scale)) > ((Prelude.fromIntegral (jget (this).wrap))))) $ do
                     jset x (0)
                     jset y ((jint ((jget y) + (jget (this).lineHeight))))
                 when (pass == 1) $ do
-                    when ((jstringIndexOf (jget (this).outlined) letter 0) >= 0) $ do
+                    when ((jstringIndexOf (jget (this).outlined) (Data.Char.chr ((Prelude.fromIntegral (Prelude.fromEnum letter)))) 0) >= 0) $ do
                         Control.Monad.void (GDBitmapText.outline this glyph (jint ((jget x) + (jindex glyph (4)))) (jint ((jget y) + (jindex glyph (5)))))
                     Control.Monad.void (GDBitmapText.drawGlyph this glyph (jint ((jget x) + (jindex glyph (4)))) (jint ((jget y) + (jindex glyph (5)))))
                 jset maxWidth ((jmax (jget maxWidth) (jint ((jint ((jget x) + (jindex glyph (4)))) + (jindex glyph (2))))))
                 jset x ((jint ((jget x) + (jindex glyph (6)))))
             when (pass == 0) $ do
-                jset (this).widthField ((jmax (1) (jd2i (Prelude.fromIntegral (Prelude.ceiling ((Prelude.fromIntegral (jget maxWidth)) * (jget (this).scale)) :: Integer) :: Double))))
-                jset (this).heightField ((jmax (1) (jd2i (Prelude.fromIntegral (Prelude.ceiling ((Prelude.fromIntegral ((jint ((jget y) + (jget (this).lineHeight))))) * (jget (this).scale)) :: Integer) :: Double))))
+                jset (this).widthField ((jmax (1) (jd2i (Prelude.fromIntegral (Prelude.ceiling (((Prelude.fromIntegral (jget maxWidth))) * (jget (this).scale)) :: Integer) :: Double))))
+                jset (this).heightField ((jmax (1) (jd2i (Prelude.fromIntegral (Prelude.ceiling (((Prelude.fromIntegral ((jint ((jget y) + (jget (this).lineHeight)))))) * (jget (this).scale)) :: Integer) :: Double))))
                 jset (this).mask ((jnewArray ((jint ((jget (this).widthField) * (jget (this).heightField)))) 0 :: JavaArray (Int)))
                 jset (this).pixels ((jnewArray ((jlength (jget (this).mask))) 0 :: JavaArray (Int)))
         jset (this).recolor (True)
@@ -397,17 +400,17 @@ drawGlyph_super object_ a1 a2 a3 = (drawGlyph_impl (javaCast object_ :: GDBitmap
 
 drawGlyph_impl :: GDBitmapText -> JavaArray (Int) -> Int -> Int -> IO (())
 drawGlyph_impl this glyph !dx !dy = do
-        left <- jpure ((Prelude.fromInteger (jnumericInteger (jroundd ((Prelude.fromIntegral dx) * (jget (this).scale))))))
-        top <- jpure ((Prelude.fromInteger (jnumericInteger (jroundd ((Prelude.fromIntegral dy) * (jget (this).scale))))))
+        left <- jpure ((jint (Prelude.fromIntegral (jroundd (((Prelude.fromIntegral dx)) * (jget (this).scale))))))
+        top <- jpure ((jint (Prelude.fromIntegral (jroundd (((Prelude.fromIntegral dy)) * (jget (this).scale))))))
         y <- newIORef =<< jpure (0 :: Int)
-        fix $ \loop -> pure () >>= \() -> when (((Prelude.fromIntegral (jget y)) < ((Prelude.fromIntegral (jindex glyph (3))) * (jget (this).scale))) && ((jint (top + (jget y))) < (jget (this).heightField))) $ javaIteration (do { jset y (jint ((jget y) + 1)); loop }) $ do
+        fix $ \loop -> pure () >>= \() -> when ((((Prelude.fromIntegral (jget y))) < (((Prelude.fromIntegral (jindex glyph (3)))) * (jget (this).scale))) && ((jint (top + (jget y))) < (jget (this).heightField))) $ javaIteration (do { jset y (jint ((jget y) + 1)); loop }) $ do
             when ((jint (top + (jget y))) < 0) $ do
                 throwIO JavaContinue
             x <- newIORef =<< jpure (0 :: Int)
-            fix $ \loop -> pure () >>= \() -> when (((Prelude.fromIntegral (jget x)) < ((Prelude.fromIntegral (jindex glyph (2))) * (jget (this).scale))) && ((jint (left + (jget x))) < (jget (this).widthField))) $ javaIteration (do { jset x (jint ((jget x) + 1)); loop }) $ do
+            fix $ \loop -> pure () >>= \() -> when ((((Prelude.fromIntegral (jget x))) < (((Prelude.fromIntegral (jindex glyph (2)))) * (jget (this).scale))) && ((jint (left + (jget x))) < (jget (this).widthField))) $ javaIteration (do { jset x (jint ((jget x) + 1)); loop }) $ do
                 when ((jint (left + (jget x))) < 0) $ do
                     throwIO JavaContinue
-                pixel <- jpure ((jindex ((jget (this).atlas)) ((jint ((jint ((jint (((jint ((jindex glyph (1)) + (jd2i (((Prelude.fromIntegral (jget y)) / (jget (this).scale))))))) * (jget (this).atlasWidth))) + (jindex glyph (0)))) + (jd2i (((Prelude.fromIntegral (jget x)) / (jget (this).scale)))))))))
+                pixel <- jpure ((jindex ((jget (this).atlas)) ((jint ((jint ((jint (((jint ((jindex glyph (1)) + (jd2i ((((Prelude.fromIntegral (jget y))) / (jget (this).scale))))))) * (jget (this).atlasWidth))) + (jindex glyph (0)))) + (jd2i ((((Prelude.fromIntegral (jget x))) / (jget (this).scale)))))))))
                 when (((jiushr pixel 24)) /= 0) $ do
                     jsetIndex ((jget (this).mask)) ((jint ((jint ((jint (((jint (top + (jget y)))) * (jget (this).widthField))) + left)) + (jget x)))) (pixel)
         pure ()
@@ -421,15 +424,17 @@ outline_super object_ a1 a2 a3 = (outline_impl (javaCast object_ :: GDBitmapText
 
 outline_impl :: GDBitmapText -> JavaArray (Int) -> Int -> Int -> IO (())
 outline_impl this glyph !dx !dy = do
-        left <- jpure ((jd2i (((Prelude.fromIntegral dx) * (jget (this).scale)))))
-        top <- jpure ((jd2i (((Prelude.fromIntegral dy) * (jget (this).scale)))))
-        forM_ [0 .. ((Prelude.fromIntegral (jindex glyph (3))) * (jget (this).scale)) - 1] $ \y -> javaIteration (pure ()) $ do
-            forM_ [0 .. ((Prelude.fromIntegral (jindex glyph (2))) * (jget (this).scale)) - 1] $ \x -> javaIteration (pure ()) $ do
-                pixel <- jpure ((jindex ((jget (this).atlas)) ((jint ((jint ((jint (((jint ((jindex glyph (1)) + (jd2i (((Prelude.fromIntegral y) / (jget (this).scale))))))) * (jget (this).atlasWidth))) + (jindex glyph (0)))) + (jd2i (((Prelude.fromIntegral x) / (jget (this).scale)))))))))
+        left <- jpure ((jd2i ((((Prelude.fromIntegral dx)) * (jget (this).scale)))))
+        top <- jpure ((jd2i ((((Prelude.fromIntegral dy)) * (jget (this).scale)))))
+        y <- newIORef =<< jpure (0 :: Int)
+        fix $ \loop -> pure () >>= \() -> when (((Prelude.fromIntegral (jget y))) < (((Prelude.fromIntegral (jindex glyph (3)))) * (jget (this).scale))) $ javaIteration (do { jset y (jint ((jget y) + 1)); loop }) $ do
+            x <- newIORef =<< jpure (0 :: Int)
+            fix $ \loop -> pure () >>= \() -> when (((Prelude.fromIntegral (jget x))) < (((Prelude.fromIntegral (jindex glyph (2)))) * (jget (this).scale))) $ javaIteration (do { jset x (jint ((jget x) + 1)); loop }) $ do
+                pixel <- jpure ((jindex ((jget (this).atlas)) ((jint ((jint ((jint (((jint ((jindex glyph (1)) + (jd2i ((((Prelude.fromIntegral (jget y))) / (jget (this).scale))))))) * (jget (this).atlasWidth))) + (jindex glyph (0)))) + (jd2i ((((Prelude.fromIntegral (jget x))) / (jget (this).scale)))))))))
                 when (((jiushr pixel 24)) < 128) $ do
                     throwIO JavaContinue
-                forM_ [(jmax (0) (jint ((jint (top + y)) - 1))) .. (jmin (jint ((jget (this).heightField) - 1)) (jint ((jint (top + y)) + 1)))] $ \row -> javaIteration (pure ()) $ do
-                    forM_ [(jmax (0) (jint ((jint (left + x)) - 1))) .. (jmin (jint ((jget (this).widthField) - 1)) (jint ((jint (left + x)) + 1)))] $ \col -> javaIteration (pure ()) $ do
+                forM_ [(jmax (0) (jint ((jint (top + (jget y))) - 1))) .. (jmin (jint ((jget (this).heightField) - 1)) (jint ((jint (top + (jget y))) + 1)))] $ \row -> javaIteration (pure ()) $ do
+                    forM_ [(jmax (0) (jint ((jint (left + (jget x))) - 1))) .. (jmin (jint ((jget (this).widthField) - 1)) (jint ((jint (left + (jget x))) + 1)))] $ \col -> javaIteration (pure ()) $ do
                         index <- jpure ((jint ((jint (row * (jget (this).widthField))) + col)))
                         when ((jindex ((jget (this).mask)) (index)) == 0) $ do
                             jsetIndex ((jget (this).mask)) (index) ((0xff202020 - 0x100000000))
@@ -461,10 +466,10 @@ paint_impl this graphics !x !y = do
             jset (this).recolor (False)
         readIORef (this).buttonThickness >>= \javaGuardValue_ -> when (javaGuardValue_ > 0) $ do
             forM_ [0 .. 16 - 1] $ \step -> javaIteration (pure ()) $ do
-                hoisted_N74116 <- jpure ((jget (this).buttonThickness))
-                dx <- jpure ((Prelude.fromInteger (jnumericInteger (jroundd ((Prelude.fromIntegral hoisted_N74116) * (Prelude.cos (((Prelude.fromIntegral step) * (Prelude.pi :: Double)) / 8.0)))))))
-                hoisted_N74246 <- jpure ((jget (this).buttonThickness))
-                dy <- jpure ((Prelude.fromInteger (jnumericInteger (jroundd ((Prelude.fromIntegral hoisted_N74246) * (Prelude.sin (((Prelude.fromIntegral step) * (Prelude.pi :: Double)) / 8.0)))))))
+                hoisted_N75523 <- jpure ((jget (this).buttonThickness))
+                dx <- jpure ((jint (Prelude.fromIntegral (jroundd (((Prelude.fromIntegral hoisted_N75523)) * (Prelude.cos ((((Prelude.fromIntegral step)) * (Prelude.pi :: Double)) / ((8 :: Double)))))))))
+                hoisted_N75687 <- jpure ((jget (this).buttonThickness))
+                dy <- jpure ((jint (Prelude.fromIntegral (jroundd (((Prelude.fromIntegral hoisted_N75687)) * (Prelude.sin ((((Prelude.fromIntegral step)) * (Prelude.pi :: Double)) / ((8 :: Double)))))))))
                 Control.Monad.void (Graphics.drawRGB graphics (jget (this).buttonPixels) 0 (jget (this).widthField) (jint (x + dx)) (jint (y + dy)) (jget (this).widthField) (jget (this).heightField) True)
         Control.Monad.void (Graphics.drawRGB graphics (jget (this).pixels) 0 (jget (this).widthField) x y (jget (this).widthField) (jget (this).heightField) True)
     pure ()

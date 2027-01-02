@@ -133,7 +133,7 @@ init_8 this scene variables name path target easing start duration = do
         jset (this).start (start)
         jset (this).duration (duration)
         value <- (GDInstructionVariables.get variables scene path)
-        jset (this).initial ((if (javaInstanceOf value "Number") then (jio (Number.doubleValue (((javaCast value :: Number.Number))))) else 0))
+        jset (this).initial ((if (javaInstanceOf value "Number") then (jio (Number.doubleValue (((javaCast value :: Number.Number))))) else (0 :: Double)))
         pure ()
 
 
@@ -146,10 +146,12 @@ update_super object_ a1 = (update_impl (javaCast object_ :: SceneTransition)) a1
 
 update_impl :: SceneTransition -> Int64 -> IO (Bool)
 update_impl this !now = do
-        hoisted_N66604 <- jpure ((jget (this).duration))
-        t <- jpure ((if (hoisted_N66604 <= 0) then 1 else (jmin (1) (jmax (0) ((Prelude.fromIntegral ((now - (jget (this).start)))) / (Prelude.fromIntegral (jget (this).duration)))))))
-        value <- jpure ((if (t >= 1.0) then (jget (this).target) else ((jget (this).initial) + ((((jget (this).target) - (jget (this).initial))) * (jio (GDPositionTweens.eased (t) (jget (this).easing)))))))
-        Control.Monad.void (GDInstructionVariables.set ((jget (this).variables)) (jget (this).scene) (jget (this).path) value)
-        jpure ((t >= 1.0))
+        hoisted_N66699 <- jpure ((jget (this).duration))
+        t <- jpure ((if (hoisted_N66699 <= ((0 :: Int64))) then (1 :: Double) else (jmin (1 :: Double) (jmax (0 :: Double) (((Prelude.fromIntegral ((now - (jget (this).start))))) / (Prelude.fromIntegral (jget (this).duration)))))))
+        value <- jpure ((if (t >= ((1 :: Double))) then (jget (this).target) else ((jget (this).initial) + ((((jget (this).target) - (jget (this).initial))) * (jio (GDPositionTweens.eased (t) (jget (this).easing)))))))
+        hoisted_N67096 <- jpure ((jget (this).scene))
+        hoisted_N67111 <- jpure ((jget (this).path))
+        Control.Monad.void (GDInstructionVariables.set ((jget (this).variables)) hoisted_N67096 hoisted_N67111 (Prelude.realToFrac value :: Double))
+        jpure ((t >= ((1 :: Double))))
 
 

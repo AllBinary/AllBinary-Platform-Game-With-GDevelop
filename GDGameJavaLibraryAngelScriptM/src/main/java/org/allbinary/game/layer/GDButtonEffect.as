@@ -177,8 +177,8 @@ class GDButtonEffect : JObjectBase
             return;
         }
         bool scale = String::endsWith(this.mode_GDButtonEffect, "ButtonScaleTween");
-        this.drawWidth_GDButtonEffect = Math::max(1, (scale ? int(Math::round(double(this.width_GDButtonEffect) * this.value_GDButtonEffect)) : layer.gdObject.width_GDButtonEffect));
-        this.drawHeight_GDButtonEffect = Math::max(1, (scale ? int(Math::round(double(this.height_GDButtonEffect) * this.value_GDButtonEffect)) : layer.gdObject.height_GDButtonEffect));
+        this.drawWidth_GDButtonEffect = Math::max(1, (scale ? int(Math::round(double(this.width_GDButtonEffect) * this.value_GDButtonEffect)) : layer.gdObject.width));
+        this.drawHeight_GDButtonEffect = Math::max(1, (scale ? int(Math::round(double(this.height_GDButtonEffect) * this.value_GDButtonEffect)) : layer.gdObject.height));
         int count = this.drawWidth_GDButtonEffect * this.drawHeight_GDButtonEffect;
         if (int(this.output_GDButtonEffect.length()) < count) {
             @this.output_GDButtonEffect = array<int>(count);

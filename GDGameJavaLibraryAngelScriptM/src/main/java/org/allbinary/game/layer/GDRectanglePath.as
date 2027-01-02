@@ -78,19 +78,21 @@ class GDRectanglePath : JObjectBase
 
     void corner(string corner)
     {
-        switch (corner) {
-        case "Top-right corner":
+        { string jswitch0 = corner; int jcase0 = -1;
+        if (jswitch0 == "Top-right corner") { jcase0 = 0; } else if (jswitch0 == "Bottom-right corner") { jcase0 = 1; } else if (jswitch0 == "Bottom-left corner") { jcase0 = 2; }
+        switch (jcase0) {
+        case 0:
                 this.progress_GDRectanglePath = jdiv(this.duration(), this.horizontal_GDRectanglePath);
                 break;
-        case "Bottom-right corner":
+        case 1:
                 this.progress_GDRectanglePath = 0.5;
                 break;
-        case "Bottom-left corner":
+        case 2:
                 this.progress_GDRectanglePath = 0.5 + jdiv(this.duration(), this.horizontal_GDRectanglePath);
                 break;
         default:
                 this.progress_GDRectanglePath = 0.0;
-        }
+        } }
     }
     
 
@@ -114,58 +116,77 @@ class GDRectanglePath : JObjectBase
     {
         int edge = this.edge();
         int moving = (edge + ((this.clockwise_GDRectanglePath ? 0 : 2))) % 4;
-        switch (condition) {
-        case "IsMovingClockwise":
+        { string jswitch1 = condition; int jcase1 = -1;
+        switch (int(jswitch1.length())) {
+        case 17: if (jswitch1 == "IsMovingClockwise") { jcase1 = 0; } break;
+        case 13: if (jswitch1 == "IsMovingRight") { jcase1 = 1; } break;
+        case 12: if (jswitch1 == "IsMovingDown") { jcase1 = 2; } else if (jswitch1 == "IsMovingLeft") { jcase1 = 3; } break;
+        case 10: if (jswitch1 == "IsMovingUp") { jcase1 = 4; } else if (jswitch1 == "IsOnBottom") { jcase1 = 7; } break;
+        case 7: if (jswitch1 == "IsOnTop") { jcase1 = 5; } break;
+        case 9: if (jswitch1 == "IsOnRight") { jcase1 = 6; } break;
+        case 8: if (jswitch1 == "IsOnLeft") { jcase1 = 8; } break; }
+        switch (jcase1) {
+        case 0:
                 return this.clockwise_GDRectanglePath;
-        case "IsMovingRight":
+        case 1:
                 return moving == 0;
-        case "IsMovingDown":
+        case 2:
                 return moving == 1;
-        case "IsMovingLeft":
+        case 3:
                 return moving == 2;
-        case "IsMovingUp":
+        case 4:
                 return moving == 3;
-        case "IsOnTop":
+        case 5:
                 return edge == 0;
-        case "IsOnRight":
+        case 6:
                 return edge == 1;
-        case "IsOnBottom":
+        case 7:
                 return edge == 2;
-        case "IsOnLeft":
+        case 8:
                 return edge == 3;
         default:
                 jthrow(IllegalArgumentException().jinit_IllegalArgumentException(condition));
-        }
+        } }
         return false;
     }
     
 
     double value(string property)
     {
-        switch (property) {
-        case "HorizontalEdgeDuration":
+        { string jswitch2 = property; int jcase2 = -1;
+        switch (int(jswitch2.length())) {
+        case 22: if (jswitch2 == "HorizontalEdgeDuration") { jcase2 = 0; } break;
+        case 20: if (jswitch2 == "VerticalEdgeDuration") { jcase2 = 1; } break;
+        case 4: if (jswitch2 == "Left") { jcase2 = 2; } break;
+        case 5: if (jswitch2 == "Right") { jcase2 = 3; } else if (jswitch2 == "Width") { jcase2 = 6; } break;
+        case 3: if (jswitch2 == "Top") { jcase2 = 4; } break;
+        case 6: if (jswitch2 == "Bottom") { jcase2 = 5; } else if (jswitch2 == "Height") { jcase2 = 7; } break;
+        case 12: if (jswitch2 == "LoopDuration") { jcase2 = 8; } break;
+        case 11: if (jswitch2 == "CurrentTime") { jcase2 = 9; } break; }
+        switch (jcase2) {
+        case 0:
                 return this.horizontal_GDRectanglePath;
-        case "VerticalEdgeDuration":
+        case 1:
                 return this.vertical_GDRectanglePath;
-        case "Left":
+        case 2:
                 return this.left_GDRectanglePath;
-        case "Right":
+        case 3:
                 return this.right_GDRectanglePath;
-        case "Top":
+        case 4:
                 return this.top_GDRectanglePath;
-        case "Bottom":
+        case 5:
                 return this.bottom_GDRectanglePath;
-        case "Width":
+        case 6:
                 return this.right_GDRectanglePath - this.left_GDRectanglePath;
-        case "Height":
+        case 7:
                 return this.bottom_GDRectanglePath - this.top_GDRectanglePath;
-        case "LoopDuration":
+        case 8:
                 return this.duration();
-        case "CurrentTime":
+        case 9:
                 return this.progress_GDRectanglePath * this.duration();
         default:
                 jthrow(IllegalArgumentException().jinit_IllegalArgumentException(property));
-        }
+        } }
         return 0.0;
     }
     
@@ -178,28 +199,36 @@ class GDRectanglePath : JObjectBase
 
     void set(string property, double value)
     {
-        switch (property) {
-        case "SetLeft":
+        { string jswitch3 = property; int jcase3 = -1;
+        switch (int(jswitch3.length())) {
+        case 7: if (jswitch3 == "SetLeft") { jcase3 = 0; } break;
+        case 8: if (jswitch3 == "SetRight") { jcase3 = 1; } break;
+        case 6: if (jswitch3 == "SetTop") { jcase3 = 2; } break;
+        case 9: if (jswitch3 == "SetBottom") { jcase3 = 3; } break;
+        case 25: if (jswitch3 == "SetHorizontalEdgeDuration") { jcase3 = 4; } break;
+        case 23: if (jswitch3 == "SetVerticalEdgeDuration") { jcase3 = 5; } break; }
+        switch (jcase3) {
+        case 0:
                 this.left_GDRectanglePath = value;
                 break;
-        case "SetRight":
+        case 1:
                 this.right_GDRectanglePath = value;
                 break;
-        case "SetTop":
+        case 2:
                 this.top_GDRectanglePath = value;
                 break;
-        case "SetBottom":
+        case 3:
                 this.bottom_GDRectanglePath = value;
                 break;
-        case "SetHorizontalEdgeDuration":
+        case 4:
                 this.horizontal_GDRectanglePath = Math::max((4611686018427388.0 / 1125899906842624.0 / 4096.0), value);
                 break;
-        case "SetVerticalEdgeDuration":
+        case 5:
                 this.vertical_GDRectanglePath = Math::max((4611686018427388.0 / 1125899906842624.0 / 4096.0), value);
                 break;
         default:
                 jthrow(IllegalArgumentException().jinit_IllegalArgumentException(property));
-        }
+        } }
     }
     
 

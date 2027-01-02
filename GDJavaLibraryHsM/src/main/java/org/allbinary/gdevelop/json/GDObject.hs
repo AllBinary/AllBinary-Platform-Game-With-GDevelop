@@ -129,7 +129,7 @@ init_2 this type_ jsonObject = do
             jset (this).tags (assignedValue)
         else do
             hoisted_N66218 <- (StringUtil.getInstance)
-            jset (this).tags ((jget (hoisted_N66218).eMPTY_STRING))
+            jset (this).tags (jforceString ((jget (hoisted_N66218).eMPTY_STRING)))
         hoisted_N66323 <- (JSONObject.has jsonObject (jget (gdProjectStrings).vARIABLES))
         variableJSONArray <- jpure ((if hoisted_N66323 then (jio (JSONObject.getJSONArray jsonObject (jget (gdProjectStrings).vARIABLES))) else (jio (JSONArray.new_))))
         size <- newIORef =<< (JSONArray.length variableJSONArray)

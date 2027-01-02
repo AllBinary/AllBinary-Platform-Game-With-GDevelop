@@ -486,30 +486,37 @@ class GDInstruction : GDInstructionOperands
             behaviors.put(jbox(name), initial);
         }
         GDInstructionState_Orbit@ orbit = cast<GDInstructionState_Orbit>(behaviors.get(jbox(name)));
-        switch (String::substring(this.type_GDInstruction, String::lastIndexOf(this.type_GDInstruction, "::") + 2)) {
-        case "SetRadiusX":
+        { string jswitch0 = String::substring(this.type_GDInstruction, String::lastIndexOf(this.type_GDInstruction, "::") + 2); int jcase0 = -1;
+        switch (int(jswitch0.length())) {
+        case 10: if (jswitch0 == "SetRadiusX") { jcase0 = 0; } else if (jswitch0 == "SetRadiusY") { jcase0 = 1; } break;
+        case 11: if (jswitch0 == "SetQuantity") { jcase0 = 2; } break;
+        case 20: if (jswitch0 == "SetOrbitAngularSpeed") { jcase0 = 3; } break;
+        case 15: if (jswitch0 == "SetSpiningSpeed") { jcase0 = 4; } break;
+        case 22: if (jswitch0 == "AnimateOrbitingObjects") { jcase0 = 5; } break; }
+        switch (jcase0) {
+        case 0:
                 orbit.radiusX = this.adjusted(orbit.radiusX, 2);
                 break;
-        case "SetRadiusY":
+        case 1:
                 orbit.radiusY = this.adjusted(orbit.radiusY, 2);
                 break;
-        case "SetQuantity":
+        case 2:
                 orbit.quantity = this.adjusted(orbit.quantity, 2);
                 break;
-        case "SetOrbitAngularSpeed":
+        case 3:
                 orbit.speed = this.adjusted(orbit.speed, 2);
                 break;
-        case "SetSpiningSpeed":
+        case 4:
                 orbit.spin = this.adjusted(orbit.spin, 2);
                 break;
-        case "AnimateOrbitingObjects":
+        case 5:
                 if (!this.creationBindings_GDInstruction.isEmpty()) {
                     orbit.animate(this.state, layer, cast<GDExtensionObjectList>(this.creationBindings_GDInstruction.get(0)), this.util.TimeDelta());
                 }
                 break;
         default:
                 jthrow(IllegalArgumentException().jinit_IllegalArgumentException(this.type_GDInstruction));
-        }
+        } }
     }
     
 
@@ -815,8 +822,8 @@ class GDInstruction : GDInstructionOperands
         }
         if ((cast<GDStructure>(value) !is null)) {
             JSONObject@ fields = JSONObject().jinit_JSONObject();
-            { Iterator@ jeach2 = jclass_getDeclaredFields(jClassName(value)).iterator(); while (jeach2.hasNext()) {
-                Field@ field = cast<Field>(jeach2.next());
+            { auto@ jeach2 = jclass_getDeclaredFields(jClassName(value)); for (uint jindex2 = 0; jindex2 < jeach2.length(); jindex2++) {
+                Field@ field = jeach2[jindex2];
                 string key = field.getName();
                 if (!Modifier::isPublic(field.getModifiers()) || Modifier::isStatic(field.getModifiers()) || field.isSynthetic() || (String::endsWith(key, "Index") && this.variables.has(value, String::substring(key, 0, int(key.length()) - 5)))) {
                     continue;
@@ -932,20 +939,22 @@ class GDInstruction : GDInstructionOperands
     double adjusted(double original, int operator)
     {
         double delta = this.n(operator + 1);
-        switch (this.p(operator)) {
-        case "+":
+        { string jswitch1 = this.p(operator); int jcase1 = -1;
+        if (jswitch1 == "+") { jcase1 = 0; } else if (jswitch1 == "-") { jcase1 = 1; } else if (jswitch1 == "*") { jcase1 = 2; } else if (jswitch1 == "/") { jcase1 = 3; } else if (jswitch1 == "=") { jcase1 = 4; }
+        switch (jcase1) {
+        case 0:
                 return original + delta;
-        case "-":
+        case 1:
                 return original - delta;
-        case "*":
+        case 2:
                 return original * delta;
-        case "/":
+        case 3:
                 return (delta == 0.0 ? original : (delta == 0 ? jdiv(delta, original) : original / delta));
-        case "=":
+        case 4:
                 return delta;
         default:
                 jthrow(IllegalArgumentException().jinit_IllegalArgumentException("Audio operator " + this.p(operator)));
-        }
+        } }
         return 0.0;
     }
     
@@ -1229,69 +1238,84 @@ class GDInstruction : GDInstructionOperands
                 continue;
             }
             box.input(this.state, layer);
-            switch (operation) {
-            case "IsOpen":
+            { string jswitch2 = operation; int jcase2 = -1;
+            switch (int(jswitch2.length())) {
+            case 6: if (jswitch2 == "IsOpen") { jcase2 = 0; } break;
+            case 8: if (jswitch2 == "IsTyping") { jcase2 = 1; } else if (jswitch2 == "ShowLine") { jcase2 = 14; } break;
+            case 18: if (jswitch2 == "IsWaitingForChoice") { jcase2 = 2; } else if (jswitch2 == "SetShouldPauseGame") { jcase2 = 17; } break;
+            case 11: if (jswitch2 == "WasFinished") { jcase2 = 3; } break;
+            case 15: if (jswitch2 == "HasJustAdvanced") { jcase2 = 4; } else if (jswitch2 == "WasChoicePicked") { jcase2 = 6; } break;
+            case 17: if (jswitch2 == "WasTypedCharacter") { jcase2 = 5; } break;
+            case 14: if (jswitch2 == "IsChoicePicked") { jcase2 = 7; } else if (jswitch2 == "SetTypingSpeed") { jcase2 = 16; } break;
+            case 4: if (jswitch2 == "Open") { jcase2 = 8; } break;
+            case 5: if (jswitch2 == "Close") { jcase2 = 9; } else if (jswitch2 == "Clear") { jcase2 = 10; } break;
+            case 10: if (jswitch2 == "SkipTyping") { jcase2 = 11; } break;
+            case 7: if (jswitch2 == "Advance") { jcase2 = 12; } else if (jswitch2 == "AddLine") { jcase2 = 13; } break;
+            case 9: if (jswitch2 == "AddChoice") { jcase2 = 15; } break;
+            case 21: if (jswitch2 == "SetShouldShowPortrait") { jcase2 = 18; } break; }
+            switch (jcase2) {
+            case 0:
                     matches = (box.isOpen()) || matches;
                     continue;
-            case "IsTyping":
+            case 1:
                     matches = (box.typing()) || matches;
                     continue;
-            case "IsWaitingForChoice":
+            case 2:
                     matches = (box.waiting()) || matches;
                     continue;
-            case "WasFinished":
+            case 3:
                     matches = (box.finished(frame)) || matches;
                     continue;
-            case "HasJustAdvanced":
+            case 4:
                     matches = (box.advanced(frame)) || matches;
                     continue;
-            case "WasTypedCharacter":
+            case 5:
                     matches = (box.typed(frame)) || matches;
                     continue;
-            case "WasChoicePicked":
+            case 6:
                     matches = (box.chose(frame)) || matches;
                     continue;
-            case "IsChoicePicked": {
+            case 7: {
                     string jo54; matches = (box.chose(frame) && (((jo54 = box.picked(frame)) == jo54 || true) && (jo54 == this.s(1)))) || matches;
                     continue;
                 }
-            case "Open":
+            case 8:
                     box.open(this.state);
                     break;
-            case "Close":
+            case 9:
                     box.close(this.state);
                     break;
-            case "Clear":
+            case 10:
                     box.clear();
                     break;
-            case "SkipTyping":
+            case 11:
                     box.skip();
                     break;
-            case "Advance":
+            case 12:
                     box.advance(this.state);
                     break;
-            case "AddLine":
-            case "ShowLine": {
+            case 13:
+            case 14: {
                     auto jo55 = this.state; auto jo56 = this.s(1); auto jo57 = this.s(2); auto jo58 = this.s(3); box.addLine(jo55, jo56, jo57, jo58, (operation == "ShowLine"));
                     break;
                 }
-            case "AddChoice": {
+            case 15: {
                     auto jo59 = this.s(1); box.addChoice(jo59, this.s(2));
                     break;
                 }
-            case "SetTypingSpeed":
+            case 16:
                     box.setSpeed(this.n(1));
                     break;
-            case "SetShouldPauseGame": {
+            case 17: {
                     auto jo60 = this.state; box.setPause(jo60, String::equalsIgnoreCase("yes", this.p(1)) || Boolean::parseBoolean(this.p(1)));
                     break;
                 }
-            case "SetShouldShowPortrait":
+            case 18:
                     box.setPortrait(String::equalsIgnoreCase("yes", this.p(1)) || Boolean::parseBoolean(this.p(1)));
                     break;
             default:
                     return false;
-            }
+            } }
             matches = true;
         } }
         return this.inverted_GDInstruction != matches;
@@ -1320,34 +1344,40 @@ class GDInstruction : GDInstructionOperands
             if (hud is GDWeaponHud::EMPTY) {
                 continue;
             }
-            switch (operation) {
-            case "WasWeaponChanged":
+            { string jswitch3 = operation; int jcase3 = -1;
+            switch (int(jswitch3.length())) {
+            case 16: if (jswitch3 == "WasWeaponChanged") { jcase3 = 0; } else if (jswitch3 == "TriggerFireFlash") { jcase3 = 5; } break;
+            case 7: if (jswitch3 == "SetSlot") { jcase3 = 1; } else if (jswitch3 == "SetAmmo") { jcase3 = 3; } break;
+            case 10: if (jswitch3 == "SelectSlot") { jcase3 = 2; } break;
+            case 17: if (jswitch3 == "SetReloadTimeLeft") { jcase3 = 4; } else if (jswitch3 == "TriggerEmptyFlash") { jcase3 = 6; } break; }
+            switch (jcase3) {
+            case 0:
                     matched = (hud.changed(this.state, layer)) || matched;
                     continue;
-            case "SetSlot": {
+            case 1: {
                     auto jo62 = int(jdoubleToInt(this.n(1))); auto jo63 = this.s(3); auto jo64 = int(jdoubleToInt(this.n(5))); auto jo65 = int(jdoubleToInt(this.n(6))); auto jo66 = int(jdoubleToInt(this.n(7))); hud.setSlot(jo62, jo63, jo64, jo65, jo66, ("yes" == this.p(8)) || Boolean::parseBoolean(this.p(8)));
                     break;
                 }
-            case "SelectSlot": {
+            case 2: {
                     auto jo67 = int(jdoubleToInt(this.n(1))); hud.select(jo67, this.state.frameIndex());
                     break;
                 }
-            case "SetAmmo": {
+            case 3: {
                     auto jo68 = int(jdoubleToInt(this.n(1))); auto jo69 = int(jdoubleToInt(this.n(2))); hud.ammo(jo68, jo69, int(jdoubleToInt(this.n(3))));
                     break;
                 }
-            case "SetReloadTimeLeft": {
+            case 4: {
                     auto jo70 = this.n(1); hud.reload(jo70, this.n(2));
                     break;
                 }
-            case "TriggerFireFlash":
-            case "TriggerEmptyFlash": {
+            case 5:
+            case 6: {
                     auto jo71 = System::currentTimeMillis(); hud.flash(jo71, (operation == "TriggerEmptyFlash"));
                     break;
                 }
             default:
                     return false;
-            }
+            } }
             matched = true;
         } }
         return this.inverted_GDInstruction != matched;
@@ -1367,47 +1397,58 @@ class GDInstruction : GDInstructionOperands
                 continue;
             }
             picker.input(this.state, layer);
-            switch (operation) {
-            case "IsOpen":
+            { string jswitch4 = operation; int jcase4 = -1;
+            switch (int(jswitch4.length())) {
+            case 6: if (jswitch4 == "IsOpen") { jcase4 = 0; } break;
+            case 13: if (jswitch4 == "WasCardPicked") { jcase4 = 1; } else if (jswitch4 == "SetRerollText") { jcase4 = 8; } break;
+            case 12: if (jswitch4 == "IsCardPicked") { jcase4 = 2; } break;
+            case 11: if (jswitch4 == "WasRerolled") { jcase4 = 3; } else if (jswitch4 == "SetSubtitle") { jcase4 = 7; } break;
+            case 5: if (jswitch4 == "Clear") { jcase4 = 4; } else if (jswitch4 == "Close") { jcase4 = 11; } break;
+            case 7: if (jswitch4 == "AddCard") { jcase4 = 5; } break;
+            case 8: if (jswitch4 == "SetTitle") { jcase4 = 6; } break;
+            case 14: if (jswitch4 == "SetRerollCount") { jcase4 = 9; } break;
+            case 4: if (jswitch4 == "Open") { jcase4 = 10; } break; }
+            switch (jcase4) {
+            case 0:
                     matches = (picker.isOpen()) || matches;
                     continue;
-            case "WasCardPicked":
+            case 1:
                     matches = (picker.wasPicked(frame)) || matches;
                     continue;
-            case "IsCardPicked":
+            case 2:
                     matches = (picker.picked(frame, this.s(1))) || matches;
                     continue;
-            case "WasRerolled":
+            case 3:
                     matches = (picker.rerolled(frame)) || matches;
                     continue;
-            case "Clear":
+            case 4:
                     picker.clear();
                     break;
-            case "AddCard": {
+            case 5: {
                     auto jo73 = this.s(1); auto jo74 = this.s(2); auto jo75 = this.s(3); auto jo76 = this.s(4); auto jo77 = this.s(5); auto jo78 = this.s(6); picker.add(jo73, jo74, jo75, jo76, jo77, jo78, this.s(7));
                     break;
                 }
-            case "SetTitle":
+            case 6:
                     picker.title = this.s(1);
                     break;
-            case "SetSubtitle":
+            case 7:
                     picker.subtitle = this.s(1);
                     break;
-            case "SetRerollText":
+            case 8:
                     picker.rerollText = this.s(1);
                     break;
-            case "SetRerollCount":
+            case 9:
                     picker.rerolls = Math::max(0, int(jdoubleToInt(this.n(1))));
                     break;
-            case "Open":
+            case 10:
                     picker.open(this.state);
                     break;
-            case "Close":
+            case 11:
                     picker.close(this.state);
                     break;
             default:
                     return false;
-            }
+            } }
             matches = true;
         } }
         return this.inverted_GDInstruction != matches;
@@ -1426,47 +1467,60 @@ class GDInstruction : GDInstructionOperands
                 continue;
             }
             shop.input(this.state, layer);
-            switch (op) {
-            case "IsOpen":
+            { string jswitch5 = op; int jcase5 = -1;
+            switch (int(jswitch5.length())) {
+            case 6: if (jswitch5 == "IsOpen") { jcase5 = 0; } else if (jswitch5 == "Amount") { jcase5 = 7; } break;
+            case 12: if (jswitch5 == "IsItemBought") { jcase5 = 1; } else if (jswitch5 == "IsItemLocked") { jcase5 = 5; } break;
+            case 13: if (jswitch5 == "WasItemBought") { jcase5 = 2; } break;
+            case 16: if (jswitch5 == "IsPurchaseFailed") { jcase5 = 3; } else if (jswitch5 == "LoadFromVariable") { jcase5 = 14; } break;
+            case 9: if (jswitch5 == "WasClosed") { jcase5 = 4; } else if (jswitch5 == "SetAmount") { jcase5 = 8; } break;
+            case 4: if (jswitch5 == "Open") { jcase5 = 6; } break;
+            case 18: if (jswitch5 == "SetAmountInstantly") { jcase5 = 9; } break;
+            case 8: if (jswitch5 == "SetMoney") { jcase5 = 10; } break;
+            case 7: if (jswitch5 == "AddItem") { jcase5 = 11; } break;
+            case 20: if (jswitch5 == "AddItemsFromVariable") { jcase5 = 12; } break;
+            case 14: if (jswitch5 == "SaveToVariable") { jcase5 = 13; } break; }
+            switch (jcase5) {
+            case 0:
                     matched = (layer.isVisible()) || matched;
                     continue;
-            case "IsItemBought":
+            case 1:
                     matched = (!shop.bought().isEmpty()) || matched;
                     continue;
-            case "WasItemBought": {
+            case 2: {
                     auto jo80 = shop.bought(); matched = ((jo80 == this.s(1))) || matched;
                     continue;
                 }
-            case "IsPurchaseFailed":
+            case 3:
                     matched = (!shop.failure().isEmpty()) || matched;
                     continue;
-            case "WasClosed":
+            case 4:
                     matched = (shop.closed(this.state.frameIndex())) || matched;
                     continue;
-            case "IsItemLocked":
+            case 5:
                     matched = (shop.known(this.s(1)) && shop.item(this.s(1)).locked) || matched;
                     continue;
-            case "Open":
+            case 6:
                     shop.open(layer, this.state.frameIndex());
                     break;
-            case "Amount":
+            case 7:
                     matched = (this.matches(shop.amount(), 1)) || matched;
                     continue;
-            case "SetAmount":
+            case 8:
                     shop.amount(int(jdoubleToInt(this.adjusted(shop.amount(), 1))));
                     break;
-            case "SetAmountInstantly":
+            case 9:
                     shop.amount(int(jdoubleToInt(this.n(1))));
                     break;
-            case "SetMoney": {
+            case 10: {
                     auto jo81 = this.s(1); shop.money(jo81, int(jdoubleToInt(this.n(2))));
                     break;
                 }
-            case "AddItem": {
+            case 11: {
                     auto jo82 = this.s(1); auto jo83 = this.s(2); auto jo84 = this.s(3); auto jo85 = int(jdoubleToInt(this.n(4))); auto jo86 = this.s(5); shop.add(jo82, jo83, jo84, jo85, jo86, this.s(6));
                     break;
                 }
-            case "AddItemsFromVariable": {
+            case 12: {
                     string source = this.p(1);
                     JObject@ values = this.variables.get(this.owner(source), source);
                     for (int i = 0; this.variables.has(values, Integer::toString(i)); i++) {
@@ -1475,8 +1529,8 @@ class GDInstruction : GDInstructionOperands
                     }
                     break;
                 }
-            case "SaveToVariable":
-            case "LoadFromVariable": {
+            case 13:
+            case 14: {
                     string path = this.p(1) + ".ShopInventory";
                     if (("SaveToVariable" == op)) {
                         auto jo92 = this.owner(path); this.variables.set(jo92, path, jbox(shop.save()));
@@ -1491,35 +1545,43 @@ class GDInstruction : GDInstructionOperands
                         continue;
                     }
                     GDShopDialog_Item@ item = shop.item(id);
-                    switch (op) {
-                    case "SetItemMaxLevel":
+                    { string jswitch6 = op; int jcase6 = -1;
+                    switch (int(jswitch6.length())) {
+                    case 15: if (jswitch6 == "SetItemMaxLevel") { jcase6 = 0; } else if (jswitch6 == "SetItemCurrency") { jcase6 = 3; } break;
+                    case 12: if (jswitch6 == "SetItemLevel") { jcase6 = 1; } break;
+                    case 22: if (jswitch6 == "SetItemPriceMultiplier") { jcase6 = 2; } break;
+                    case 20: if (jswitch6 == "SetItemCanBeEquipped") { jcase6 = 4; } break;
+                    case 9: if (jswitch6 == "EquipItem") { jcase6 = 5; } break;
+                    case 8: if (jswitch6 == "LockItem") { jcase6 = 6; } break; }
+                    switch (jcase6) {
+                    case 0:
                             item.max = Math::max(0, int(jdoubleToInt(this.n(2))));
                             break;
-                    case "SetItemLevel":
+                    case 1:
                             item.level = Math::max(0, int(jdoubleToInt(this.n(2))));
                             break;
-                    case "SetItemPriceMultiplier":
+                    case 2:
                             item.multiplier = Math::max(0, this.n(2));
                             break;
-                    case "SetItemCurrency":
+                    case 3:
                             item.currency = this.s(2);
                             break;
-                    case "SetItemCanBeEquipped":
+                    case 4:
                             item.equip = ("yes" == this.p(2)) || Boolean::parseBoolean(this.p(2));
                             break;
-                    case "EquipItem":
+                    case 5:
                             shop.equip(item);
                             break;
-                    case "LockItem":
+                    case 6:
                             item.locked = ("yes" == this.p(2)) || Boolean::parseBoolean(this.p(2));
                             item.lockReason = this.s(3);
                             break;
                     default:
                             return false;
-                    }
+                    } }
                     break;
                 }
-            }
+            } }
             matched = true;
         } }
         return this.inverted_GDInstruction != matched;
@@ -1544,44 +1606,53 @@ class GDInstruction : GDInstructionOperands
                 continue;
             }
             dialog.input(this.state, layer);
-            switch (operation) {
-            case "AddSlider": {
+            { string jswitch7 = operation; int jcase7 = -1;
+            switch (int(jswitch7.length())) {
+            case 9: if (jswitch7 == "AddSlider") { jcase7 = 0; } else if (jswitch7 == "AddChoice") { jcase7 = 1; } else if (jswitch7 == "AddToggle") { jcase7 = 2; } else if (jswitch7 == "WasClosed") { jcase7 = 6; } break;
+            case 14: if (jswitch7 == "SetDescription") { jcase7 = 3; } break;
+            case 4: if (jswitch7 == "Open") { jcase7 = 4; } break;
+            case 6: if (jswitch7 == "IsOpen") { jcase7 = 5; } break;
+            case 20: if (jswitch7 == "WasAnySettingChanged") { jcase7 = 7; } break;
+            case 16: if (jswitch7 == "IsSelectionMoved") { jcase7 = 8; } break;
+            case 15: if (jswitch7 == "IsButtonClicked") { jcase7 = 9; } break; }
+            switch (jcase7) {
+            case 0: {
                     auto jo98 = this.state; auto jo99 = this.s(1); auto jo100 = this.s(2); auto jo101 = this.n(3); auto jo102 = this.n(4); auto jo103 = this.n(5); auto jo104 = this.n(6); auto jo105 = this.s(7); dialog.slider(jo98, jo99, jo100, jo101, jo102, jo103, jo104, jo105, this.s(8));
                     break;
                 }
-            case "AddChoice": {
+            case 1: {
                     auto jo106 = this.state; auto jo107 = this.s(1); auto jo108 = this.s(2); auto jo109 = this.s(3); auto jo110 = int(jdoubleToInt(this.n(4))); dialog.choice(jo106, jo107, jo108, jo109, jo110, this.s(5));
                     break;
                 }
-            case "AddToggle": {
+            case 2: {
                     auto jo111 = this.state; auto jo112 = this.s(1); auto jo113 = this.s(2); auto jo114 = String::equalsIgnoreCase("yes", this.p(3)) || Boolean::parseBoolean(this.p(3)); dialog.toggle(jo111, jo112, jo113, jo114, this.s(4));
                     break;
                 }
-            case "SetDescription": {
+            case 3: {
                     auto jo115 = this.s(1); dialog.describe(jo115, this.s(2));
                     break;
                 }
-            case "Open":
+            case 4:
                     dialog.open(this.state, layer);
                     break;
-            case "IsOpen":
+            case 5:
                     matched = (layer.isVisible()) || matched;
                     continue;
-            case "WasClosed":
+            case 6:
                     matched = (dialog.wasClosed(this.state.frameIndex())) || matched;
                     continue;
-            case "WasAnySettingChanged":
+            case 7:
                     matched = (dialog.changed(this.state.frameIndex())) || matched;
                     continue;
-            case "IsSelectionMoved":
+            case 8:
                     matched = (dialog.moved(this.state.frameIndex())) || matched;
                     continue;
-            case "IsButtonClicked":
+            case 9:
                     matched = (dialog.clicked(this.s(1))) || matched;
                     continue;
             default:
                     return false;
-            }
+            } }
             matched = true;
         } }
         return this.inverted_GDInstruction != matched;
@@ -1795,10 +1866,60 @@ class GDInstruction : GDInstructionOperands
             return this.evaluateSceneCondition(index, picked);
         }
         string name = this.p(0);
-        switch (this.type_GDInstruction) {
-        case "ObjectSlicer::SliceObjectIntoPieces":
+        { string jswitch8 = this.type_GDInstruction; int jcase8 = -1;
+        switch (int(jswitch8.length())) {
+        case 35: if (jswitch8 == "ObjectSlicer::SliceObjectIntoPieces") { jcase8 = 0; } else if (jswitch8 == "SpriteMasking::MaskWithShapePainter") { jcase8 = 24; } else if (jswitch8 == "Physics2::RevoluteJointMotorEnabled") { jcase8 = 222; } else if (jswitch8 == "Physics2::DistanceJointDampingRatio") { jcase8 = 224; } else if (jswitch8 == "Physics2::EnablePrismaticJointMotor") { jcase8 = 228; } else if (jswitch8 == "Physics2::EnableRevoluteJointLimits") { jcase8 = 253; } else if (jswitch8 == "SnapToGrid::SnapObjectToVirtualGrid") { jcase8 = 306; } else if (jswitch8 == "WithThreeJS::Rotate3DCameraLikeHead") { jcase8 = 320; } break;
+        case 12: if (jswitch8 == "CreateByName") { jcase8 = 1; } else if (jswitch8 == "GlobalVolume") { jcase8 = 58; } else if (jswitch8 == "MusicPlaying") { jcase8 = 77; } else if (jswitch8 == "LayerVisible") { jcase8 = 87; } else if (jswitch8 == "MontreSouris") { jcase8 = 94; } else if (jswitch8 == "RotateCamera") { jcase8 = 102; } else if (jswitch8 == "SoundStopped") { jcase8 = 126; } else if (jswitch8 == "SoundPlaying") { jcase8 = 127; } else if (jswitch8 == "ModVarGlobal") { jcase8 = 135; } else if (jswitch8 == "SourisBouton") { jcase8 = 204; } else if (jswitch8 == "VarGlobalTxt") { jcase8 = 266; } else if (jswitch8 == "UnPauseTimer") { jcase8 = 270; } else if (jswitch8 == "CompareTimer") { jcase8 = 274; } else if (jswitch8 == "CentreCamera") { jcase8 = 317; } break;
+        case 24: if (jswitch8 == "TileMapTools::SnapOnTile") { jcase8 = 2; } else if (jswitch8 == "GlobalVariablePushString") { jcase8 = 33; } else if (jswitch8 == "FileSystem.MakeDirectory") { jcase8 = 83; } else if (jswitch8 == "JSONToVariableStructure2") { jcase8 = 132; } else if (jswitch8 == "PinchGesture::IsPinching") { jcase8 = 139; } else if (jswitch8 == "Physics2::GearJointRatio") { jcase8 = 233; } break;
+        case 31: if (jswitch8 == "TileMapTools::SetTileIdAtObject") { jcase8 = 3; } else if (jswitch8 == "SetAdaptGameResolutionAtRuntime") { jcase8 = 89; } else if (jswitch8 == "Gamepads::C_any_button_released") { jcase8 = 155; } else if (jswitch8 == "CursorMovement::CursorStayStill") { jcase8 = 172; } else if (jswitch8 == "BackButton::onBackButtonPressed") { jcase8 = 179; } else if (jswitch8 == "DeviceVibration::StartVibration") { jcase8 = 182; } else if (jswitch8 == "SwipeGesture::IsSwipeInProgress") { jcase8 = 209; } else if (jswitch8 == "SwipeGesture::HasSwipeJustEnded") { jcase8 = 210; } else if (jswitch8 == "Physics2::EnableWheelJointMotor") { jcase8 = 230; } else if (jswitch8 == "Physics2::FrictionJointMaxForce") { jcase8 = 231; } else if (jswitch8 == "Physics2::WeldJointDampingRatio") { jcase8 = 248; } else if (jswitch8 == "LinkedObjects::RemoveAllLinksOf") { jcase8 = 295; } break;
+        case 32: if (jswitch8 == "TileMapTools::RemoveTileAtObject") { jcase8 = 4; } else if (jswitch8 == "Tween::TweenSceneVariableNumber3") { jcase8 = 108; } else if (jswitch8 == "VoiceRecognition::StartListening") { jcase8 = 146; } else if (jswitch8 == "Physics2::WheelJointMotorEnabled") { jcase8 = 223; } else if (jswitch8 == "Physics2::DistanceJointFrequency") { jcase8 = 225; } else if (jswitch8 == "Physics2::FrictionJointMaxTorque") { jcase8 = 232; } else if (jswitch8 == "Physics2::MouseJointDampingRatio") { jcase8 = 239; } else if (jswitch8 == "Physics2::WheelJointDampingRatio") { jcase8 = 250; } else if (jswitch8 == "LinkTools::CanReachWithMaxWeight") { jcase8 = 287; } else if (jswitch8 == "LinkTools::CanReachWithMaxLength") { jcase8 = 288; } else if (jswitch8 == "LinkedObjects::RemoveLinkBetween") { jcase8 = 294; } break;
+        case 34: if (jswitch8 == "RTSUnitSelection::RTSUnitSelection") { jcase8 = 5; } else if (jswitch8 == "MousePointerLock::TouchSpeedFactor") { jcase8 = 167; } else if (jswitch8 == "SwipeGesture::EnableSwipeDetection") { jcase8 = 206; } else if (jswitch8 == "Physics2::EnableRevoluteJointMotor") { jcase8 = 229; } else if (jswitch8 == "Physics2::PrismaticJointMotorSpeed") { jcase8 = 244; } else if (jswitch8 == "Physics2::WheelJointMaxMotorTorque") { jcase8 = 254; } else if (jswitch8 == "LinkTools::LinkPathFinding::MoveTo") { jcase8 = 281; } else if (jswitch8 == "LinkedObjects::PickObjectsLinkedTo") { jcase8 = 293; } break;
+        case 42: if (jswitch8 == "RoomBasedCameraMovement::ActiveRoomChanged") { jcase8 = 6; } else if (jswitch8 == "RectangularFloodFill::RectangularFloodFill") { jcase8 = 20; } else if (jswitch8 == "MousePointerLock::isPointerLockUnavailable") { jcase8 = 161; } else if (jswitch8 == "DeviceSensors::ActivateOrientationListener") { jcase8 = 191; } else if (jswitch8 == "LinkTools::LinkPathFinding::HasReachedNode") { jcase8 = 283; } else if (jswitch8 == "Isometry::SnapObjectToIsometricVirtualGrid") { jcase8 = 289; } else if (jswitch8 == "RectangleMovement::MoveAlongBorderOfObject") { jcase8 = 297; } break;
+        case 39: if (jswitch8 == "RoomBasedCameraMovement::IsCameraMoving") { jcase8 = 7; } else if (jswitch8 == "SaveState::SetVariableSaveConfiguration") { jcase8 = 184; } break;
+        case 40: if (jswitch8 == "RoomBasedCameraMovement::IsCameraZooming") { jcase8 = 8; } else if (jswitch8 == "MousePointerLock::isEmulatingPointerLock") { jcase8 = 163; } break;
+        case 47: if (jswitch8 == "RoomBasedCameraMovement::MoveCameraToActiveRoom") { jcase8 = 9; } else if (jswitch8 == "SpriteMultitouchJoystick::IsDirectionPushed4Way") { jcase8 = 176; } break;
+        case 13: if (jswitch8 == "Noise::Create") { jcase8 = 10; } else if (jswitch8 == "HasTouchEnded") { jcase8 = 142; } else if (jswitch8 == "AnyKeyPressed") { jcase8 = 214; } else if (jswitch8 == "CameraCenterX") { jcase8 = 324; } else if (jswitch8 == "CameraCenterY") { jcase8 = 325; } break;
+        case 14: if (jswitch8 == "Noise::SetSeed") { jcase8 = 11; } else if (jswitch8 == "UnloadAllAudio") { jcase8 = 76; } else if (jswitch8 == "SetWindowTitle") { jcase8 = 88; } else if (jswitch8 == "SetCameraAngle") { jcase8 = 101; } else if (jswitch8 == "NumberVariable") { jcase8 = 129; } else if (jswitch8 == "StringVariable") { jcase8 = 130; } else if (jswitch8 == "ModVarSceneTxt") { jcase8 = 136; } else if (jswitch8 == "AnyKeyReleased") { jcase8 = 145; } else if (jswitch8 == "LayerTimeScale") { jcase8 = 326; } break;
+        case 19: if (jswitch8 == "Noise::SetFrequency") { jcase8 = 12; } else if (jswitch8 == "SpriteMasking::Mask") { jcase8 = 23; } else if (jswitch8 == "ArrayTools::Shuffle") { jcase8 = 37; } else if (jswitch8 == "VariableRemoveChild") { jcase8 = 45; } else if (jswitch8 == "ModVolumeMusicCanal") { jcase8 = 67; } else if (jswitch8 == "IsMouseInsideCanvas") { jcase8 = 95; } else if (jswitch8 == "MouseButtonReleased") { jcase8 = 217; } else if (jswitch8 == "Physics2::TimeScale") { jcase8 = 257; } else if (jswitch8 == "KeyFromTextReleased") { jcase8 = 273; } else if (jswitch8 == "LinkTools::CanReach") { jcase8 = 286; } else if (jswitch8 == "SceneInstancesCount") { jcase8 = 310; } break;
+        case 17: if (jswitch8 == "Noise::SetOctaves") { jcase8 = 13; } else if (jswitch8 == "SoundChannelPitch") { jcase8 = 73; } else if (jswitch8 == "CameraBorderRight") { jcase8 = 98; } else if (jswitch8 == "PauseMusicChannel") { jcase8 = 115; } else if (jswitch8 == "SetStringVariable") { jcase8 = 131; } else if (jswitch8 == "SetNumberVariable") { jcase8 = 138; } else if (jswitch8 == "AnyCollisionPoint") { jcase8 = 197; } else if (jswitch8 == "NoJoystickPressed") { jcase8 = 201; } else if (jswitch8 == "Physics2::Gravity") { jcase8 = 256; } break;
+        case 21: if (jswitch8 == "Noise::SetPersistence") { jcase8 = 14; } else if (jswitch8 == "ArrayTools::AppendAll") { jcase8 = 35; } else if (jswitch8 == "VariableClearChildren") { jcase8 = 39; } else if (jswitch8 == "ClearVariableChildren") { jcase8 = 40; } else if (jswitch8 == "SceneVariableRemoveAt") { jcase8 = 41; } else if (jswitch8 == "Toolbar::SelectedTool") { jcase8 = 59; } else if (jswitch8 == "SetSoundChannelVolume") { jcase8 = 65; } else if (jswitch8 == "SetMusicChannelVolume") { jcase8 = 66; } else if (jswitch8 == "SetGameResolutionSize") { jcase8 = 103; } else if (jswitch8 == "SystemInfo::IsPreview") { jcase8 = 144; } else if (jswitch8 == "ObjectStack::Contains") { jcase8 = 302; } else if (jswitch8 == "ObjectStack::HasOnTop") { jcase8 = 304; } break;
+        case 20: if (jswitch8 == "Noise::SetLacunarity") { jcase8 = 15; } else if (jswitch8 == "VariableChildExists2") { jcase8 = 46; } else if (jswitch8 == "SetSoundChannelPitch") { jcase8 = 64; } else if (jswitch8 == "ModPitchMusicChannel") { jcase8 = 68; } else if (jswitch8 == "Gamepads::StickForce") { jcase8 = 153; } else if (jswitch8 == "Inventories::HasItem") { jcase8 = 275; } else if (jswitch8 == "Inventories::AddItem") { jcase8 = 276; } else if (jswitch8 == "CenterCameraOnObject") { jcase8 = 318; } else if (jswitch8 == "ChangeLayerTimeScale") { jcase8 = 322; } break;
+        case 27: if (jswitch8 == "Checkpoints::SaveCheckpoint") { jcase8 = 16; } else if (jswitch8 == "Checkpoints::LoadCheckpoint") { jcase8 = 18; } else if (jswitch8 == "SetGameResolutionResizeMode") { jcase8 = 90; } else if (jswitch8 == "VoiceRecognition::OnSuccess") { jcase8 = 147; } else if (jswitch8 == "Gamepads::C_Button_released") { jcase8 = 150; } else if (jswitch8 == "MousePointerLock::MovementX") { jcase8 = 165; } else if (jswitch8 == "MousePointerLock::MovementY") { jcase8 = 166; } else if (jswitch8 == "Gamepads::C_Controller_type") { jcase8 = 174; } else if (jswitch8 == "RepeatEveryXSeconds::Repeat") { jcase8 = 271; } else if (jswitch8 == "RenderToSprite::RenderScene") { jcase8 = 315; } break;
+        case 28: if (jswitch8 == "Checkpoints::CheckpointExist") { jcase8 = 17; } else if (jswitch8 == "ToggleSceneVariableAsBoolean") { jcase8 = 29; } else if (jswitch8 == "Toolbar::UpdateToolSelection") { jcase8 = 61; } else if (jswitch8 == "ModPlayingOffsetMusicChannel") { jcase8 = 69; } else if (jswitch8 == "ModPlayingOffsetSoundChannel") { jcase8 = 70; } else if (jswitch8 == "SaveState::SaveJustSucceeded") { jcase8 = 185; } else if (jswitch8 == "SaveState::LoadJustSucceeded") { jcase8 = 187; } else if (jswitch8 == "SaveState::TimeSinceLastSave") { jcase8 = 189; } else if (jswitch8 == "SaveState::TimeSinceLastLoad") { jcase8 = 190; } else if (jswitch8 == "Physics2::MotorJointMaxForce") { jcase8 = 236; } else if (jswitch8 == "Physics2::MouseJointMaxForce") { jcase8 = 241; } else if (jswitch8 == "Physics2::RopeJointMaxLength") { jcase8 = 247; } else if (jswitch8 == "Physics2::WeldJointFrequency") { jcase8 = 249; } else if (jswitch8 == "Physics2::JointReactionForce") { jcase8 = 258; } else if (jswitch8 == "ObjectStack::ContainsBetween") { jcase8 = 305; } else if (jswitch8 == "RenderToSprite::RenderObject") { jcase8 = 313; } break;
+        case 58: if (jswitch8 == "CreateMultipleCopiesOfObject::CreateMultipleCopiesOfObject") { jcase8 = 19; } break;
+        case 38: if (jswitch8 == "ChatBubble::ChatBubble::DrawChatBubble") { jcase8 = 21; } else if (jswitch8 == "CopyCameraSettings::CopyCameraSettings") { jcase8 = 106; } else if (jswitch8 == "DeviceVibration::StartVibrationPattern") { jcase8 = 183; } else if (jswitch8 == "DeviceSensors::OrientationSensorActive") { jcase8 = 193; } else if (jswitch8 == "LinkTools::LinkPathFinding::ForgetPath") { jcase8 = 282; } else if (jswitch8 == "RectangleMovement::MoveToNearestCorner") { jcase8 = 296; } break;
+        case 49: if (jswitch8 == "ChatBubble::ChatBubble::DrawChatBubbleWithNameTag") { jcase8 = 22; } else if (jswitch8 == "LinkTools::LinkPathFinding::HasReachedDestination") { jcase8 = 284; } break;
+        case 33: if (jswitch8 == "CurvedMovement::CreatePathFromSvg") { jcase8 = 25; } else if (jswitch8 == "SpatialSound::SetListenerPosition") { jcase8 = 55; } else if (jswitch8 == "MousePointerLock::ExitPointerLock") { jcase8 = 159; } else if (jswitch8 == "MousePointerLock::isPointerLocked") { jcase8 = 162; } else if (jswitch8 == "SwipeGesture::SwipeDirection_4way") { jcase8 = 211; } else if (jswitch8 == "Physics2::MotorJointAngularOffset") { jcase8 = 234; } else if (jswitch8 == "Physics2::RevoluteJointMotorSpeed") { jcase8 = 252; } else if (jswitch8 == "LinkTools::LinkHexagonalNeighbors") { jcase8 = 292; } break;
+        case 25: if (jswitch8 == "CurvedMovement::ScalePath") { jcase8 = 26; } else if (jswitch8 == "SetSceneVariableAsBoolean") { jcase8 = 27; } else if (jswitch8 == "ArrayTools::ObjectShuffle") { jcase8 = 36; } else if (jswitch8 == "SoundChannelPlayingOffset") { jcase8 = 71; } else if (jswitch8 == "MusicChannelPlayingOffset") { jcase8 = 72; } else if (jswitch8 == "FileSystem::MakeDirectory") { jcase8 = 82; } else if (jswitch8 == "VoiceRecognition::OnError") { jcase8 = 148; } else if (jswitch8 == "Player::IsSteppingOnFloor") { jcase8 = 157; } else if (jswitch8 == "SaveState::SaveJustFailed") { jcase8 = 186; } else if (jswitch8 == "SaveState::LoadJustFailed") { jcase8 = 188; } else if (jswitch8 == "HasAnyTouchOrMouseStarted") { jcase8 = 261; } else if (jswitch8 == "Sticker::Sticker::IsStuck") { jcase8 = 279; } break;
+        case 22: if (jswitch8 == "SceneVariableAsBoolean") { jcase8 = 28; } else if (jswitch8 == "GlobalVariableRemoveAt") { jcase8 = 42; } else if (jswitch8 == "CopyVariableToArgument") { jcase8 = 49; } else if (jswitch8 == "SwipeGesture::SetLayer") { jcase8 = 207; } else if (jswitch8 == "SwipeGesture::Distance") { jcase8 = 212; } else if (jswitch8 == "SwipeGesture::Duration") { jcase8 = 213; } else if (jswitch8 == "Physics2::Remove joint") { jcase8 = 260; } else if (jswitch8 == "KeyFromTextJustPressed") { jcase8 = 263; } else if (jswitch8 == "AllBinaryProject::Show") { jcase8 = 314; } break;
+        case 29: if (jswitch8 == "ToggleGlobalVariableAsBoolean") { jcase8 = 30; } else if (jswitch8 == "JSONToGlobalVariableStructure") { jcase8 = 133; } else if (jswitch8 == "Gamepads::IsButtonJustPressed") { jcase8 = 154; } else if (jswitch8 == "Physics2::DistanceJointLength") { jcase8 = 226; } else if (jswitch8 == "Physics2::MotorJointMaxTorque") { jcase8 = 237; } else if (jswitch8 == "Physics2::MouseJointFrequency") { jcase8 = 240; } else if (jswitch8 == "Physics2::RevoluteJointLimits") { jcase8 = 245; } else if (jswitch8 == "Physics2::WheelJointFrequency") { jcase8 = 251; } break;
+        case 10: if (jswitch8 == "PushNumber") { jcase8 = 31; } else if (jswitch8 == "PushString") { jcase8 = 34; } else if (jswitch8 == "UnloadFile") { jcase8 = 53; } else if (jswitch8 == "HideCursor") { jcase8 = 91; } else if (jswitch8 == "ShowCursor") { jcase8 = 93; } else if (jswitch8 == "ZoomCamera") { jcase8 = 110; } else if (jswitch8 == "KeyPressed") { jcase8 = 181; } else if (jswitch8 == "ResetTimer") { jcase8 = 195; } else if (jswitch8 == "PauseTimer") { jcase8 = 269; } break;
+        case 23: if (jswitch8 == "SceneVariablePushNumber") { jcase8 = 32; } else if (jswitch8 == "SceneVariableChildCount") { jcase8 = 43; } else if (jswitch8 == "CompareArgumentAsNumber") { jcase8 = 48; } else if (jswitch8 == "CopyVariableToArgument2") { jcase8 = 50; } else if (jswitch8 == "CopyArgumentToVariable2") { jcase8 = 51; } else if (jswitch8 == "GlobalVariableAsBoolean") { jcase8 = 56; } else if (jswitch8 == "Gamepads::C_Axis_pushed") { jcase8 = 175; } else if (jswitch8 == "NoCursorOnVisibleObject") { jcase8 = 198; } else if (jswitch8 == "SwipeGesture::DrawSwipe") { jcase8 = 208; } else if (jswitch8 == "Inventories::RemoveItem") { jcase8 = 277; } else if (jswitch8 == "ObjectStack::ContainsAt") { jcase8 = 303; } break;
+        case 16: if (jswitch8 == "ArrayTools::Sort") { jcase8 = 38; } else if (jswitch8 == "RemoveVariableAt") { jcase8 = 44; } else if (jswitch8 == "SendAsyncRequest") { jcase8 = 52; } else if (jswitch8 == "Toolbar::SetTool") { jcase8 = 60; } else if (jswitch8 == "StopSoundChannel") { jcase8 = 74; } else if (jswitch8 == "StopMusicChannel") { jcase8 = 75; } else if (jswitch8 == "MusicCanalVolume") { jcase8 = 81; } else if (jswitch8 == "CameraBorderLeft") { jcase8 = 96; } else if (jswitch8 == "SetCameraCenterX") { jcase8 = 111; } else if (jswitch8 == "SetCameraCenterY") { jcase8 = 112; } else if (jswitch8 == "RePlaySoundCanal") { jcase8 = 117; } else if (jswitch8 == "NoCollisionPoint") { jcase8 = 196; } else if (jswitch8 == "NoCursorOnObject") { jcase8 = 199; } else if (jswitch8 == "Sticker::IsStuck") { jcase8 = 278; } else if (jswitch8 == "PickAllInstances") { jcase8 = 308; } else if (jswitch8 == "SceneJustResumed") { jcase8 = 319; } break;
+        case 18: if (jswitch8 == "VariableChildCount") { jcase8 = 47; } else if (jswitch8 == "SoundChannelVolume") { jcase8 = 79; } else if (jswitch8 == "MusicChannelVolume") { jcase8 = 80; } else if (jswitch8 == "CameraBorderBottom") { jcase8 = 99; } else if (jswitch8 == "ResumeMusicChannel") { jcase8 = 116; } else if (jswitch8 == "KeyFromTextPressed") { jcase8 = 180; } else if (jswitch8 == "MouseButtonPressed") { jcase8 = 205; } else if (jswitch8 == "Physics2::GravityY") { jcase8 = 218; } else if (jswitch8 == "HasAnyTouchStarted") { jcase8 = 262; } else if (jswitch8 == "SetBooleanVariable") { jcase8 = 264; } else if (jswitch8 == "PickRandomInstance") { jcase8 = 300; } break;
+        case 30: if (jswitch8 == "SpatialSound::SetSoundPosition") { jcase8 = 54; } else if (jswitch8 == "Gamepads::C_Any_Button_pressed") { jcase8 = 149; } else if (jswitch8 == "MousePointerLock::SetMovementX") { jcase8 = 168; } else if (jswitch8 == "MousePointerLock::SetMovementY") { jcase8 = 169; } else if (jswitch8 == "CursorMovement::CursorIsMoving") { jcase8 = 171; } else if (jswitch8 == "DeviceVibration::StopVibration") { jcase8 = 194; } else if (jswitch8 == "Physics2::PrismaticJointLimits") { jcase8 = 242; } else if (jswitch8 == "Physics2::WheelJointMotorSpeed") { jcase8 = 255; } break;
+        case 26: if (jswitch8 == "SetGlobalVariableAsBoolean") { jcase8 = 57; } else if (jswitch8 == "Screenshot::TakeScreenshot") { jcase8 = 84; } else if (jswitch8 == "Tween::TweenCameraPosition") { jcase8 = 109; } else if (jswitch8 == "SystemInfo::HasTouchScreen") { jcase8 = 143; } else if (jswitch8 == "MousePointerLock::IsMoving") { jcase8 = 164; } else if (jswitch8 == "Gamepads::C_Button_pressed") { jcase8 = 177; } else if (jswitch8 == "MouseButtonFromTextPressed") { jcase8 = 203; } else if (jswitch8 == "Physics2::MotorJointOffset") { jcase8 = 238; } else if (jswitch8 == "Physics2::MouseJointTarget") { jcase8 = 259; } else if (jswitch8 == "LinkedObjects::LinkObjects") { jcase8 = 298; } break;
+        case 15: if (jswitch8 == "SetGlobalVolume") { jcase8 = 62; } else if (jswitch8 == "ModGlobalVolume") { jcase8 = 63; } else if (jswitch8 == "CameraBorderTop") { jcase8 = 97; } else if (jswitch8 == "PauseSoundCanal") { jcase8 = 118; } else if (jswitch8 == "FadeMusicVolume") { jcase8 = 119; } else if (jswitch8 == "FadeSoundVolume") { jcase8 = 120; } else if (jswitch8 == "ModVarGlobalTxt") { jcase8 = 134; } else if (jswitch8 == "BooleanVariable") { jcase8 = 265; } else if (jswitch8 == "AjoutObjConcern") { jcase8 = 307; } else if (jswitch8 == "ChangeTimeScale") { jcase8 = 321; } break;
+        case 11: if (jswitch8 == "MusicPaused") { jcase8 = 78; } else if (jswitch8 == "CacheSouris") { jcase8 = 92; } else if (jswitch8 == "CameraAngle") { jcase8 = 100; } else if (jswitch8 == "ClampCamera") { jcase8 = 113; } else if (jswitch8 == "SoundPaused") { jcase8 = 125; } else if (jswitch8 == "ModVarScene") { jcase8 = 137; } else if (jswitch8 == "CursorOnAny") { jcase8 = 200; } else if (jswitch8 == "KeyReleased") { jcase8 = 216; } else if (jswitch8 == "TimerPaused") { jcase8 = 268; } else if (jswitch8 == "AjoutHasard") { jcase8 = 301; } break;
+        case 9: if (jswitch8 == "ShowLayer") { jcase8 = 85; } else if (jswitch8 == "HideLayer") { jcase8 = 86; } else if (jswitch8 == "FixCamera") { jcase8 = 316; } else if (jswitch8 == "TimeScale") { jcase8 = 323; } break;
+        case 48: if (jswitch8 == "FollowObjectsWithCamera::FollowObjectsWithCamera") { jcase8 = 104; } else if (jswitch8 == "TravelToRandomPositions::TravelToRandomPositions") { jcase8 = 107; } break;
+        case 56: if (jswitch8 == "FollowObjectsWithCamera::FollowMultipleObjectsWithCamera") { jcase8 = 105; } break;
+        case 44: if (jswitch8 == "DragCameraWithPointer::DragCameraWithPointer") { jcase8 = 114; } else if (jswitch8 == "DeviceSensors::DeactivateOrientationListener") { jcase8 = 192; } else if (jswitch8 == "LinkTools::LinkIsometricRectangularNeighbors") { jcase8 = 290; } else if (jswitch8 == "MinesweeperFunctions::CalculateGridNeighbors") { jcase8 = 291; } break;
+        case 6: if (jswitch8 == "MouseX") { jcase8 = 121; } else if (jswitch8 == "MouseY") { jcase8 = 123; } else if (jswitch8 == "TouchX") { jcase8 = 140; } else if (jswitch8 == "TouchY") { jcase8 = 141; } break;
+        case 7: if (jswitch8 == "CursorX") { jcase8 = 122; } else if (jswitch8 == "SourisY") { jcase8 = 124; } else if (jswitch8 == "NbObjet") { jcase8 = 215; } break;
+        case 8: if (jswitch8 == "VarScene") { jcase8 = 128; } else if (jswitch8 == "Distance") { jcase8 = 280; } break;
+        case 36: if (jswitch8 == "SpriteMultitouchJoystick::StickForce") { jcase8 = 151; } else if (jswitch8 == "SpriteMultitouchJoystick::StickAngle") { jcase8 = 152; } else if (jswitch8 == "MousePointerLock::RequestPointerLock") { jcase8 = 158; } else if (jswitch8 == "Physics2::PrismaticJointMotorEnabled") { jcase8 = 220; } else if (jswitch8 == "Physics2::RevoluteJointLimitsEnabled") { jcase8 = 221; } else if (jswitch8 == "Physics2::EnablePrismaticJointLimits") { jcase8 = 227; } else if (jswitch8 == "Physics2::MotorJointCorrectionFactor") { jcase8 = 235; } else if (jswitch8 == "LinkTools::LinkPathFinding::IsMoving") { jcase8 = 285; } else if (jswitch8 == "Raycaster3D::RaycastFromCameraCenter") { jcase8 = 309; } break;
+        case 53: if (jswitch8 == "SpriteMultitouchJoystick::HasTouchStartedOnScreenSide") { jcase8 = 156; } break;
+        case 41: if (jswitch8 == "MousePointerLock::isPointerActuallyLocked") { jcase8 = 160; } else if (jswitch8 == "SpriteMultitouchJoystick::IsButtonPressed") { jcase8 = 178; } else if (jswitch8 == "BuiltinCommonInstructions::CompareStrings") { jcase8 = 267; } else if (jswitch8 == "BuiltinCommonInstructions::CompareNumbers") { jcase8 = 311; } break;
+        case 37: if (jswitch8 == "MousePointerLock::SetTouchSpeedFactor") { jcase8 = 170; } else if (jswitch8 == "Gamepads::C_Controller_X_is_connected") { jcase8 = 173; } else if (jswitch8 == "Physics2::PrismaticJointLimitsEnabled") { jcase8 = 219; } else if (jswitch8 == "Physics2::PrismaticJointMaxMotorForce") { jcase8 = 243; } else if (jswitch8 == "Physics2::RevoluteJointMaxMotorTorque") { jcase8 = 246; } break;
+        case 61: if (jswitch8 == "SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsPressed") { jcase8 = 202; } break;
+        case 5: if (jswitch8 == "Timer") { jcase8 = 272; } break;
+        case 43: if (jswitch8 == "CharacterMovement::ChooseAnimationDirection") { jcase8 = 299; } break;
+        case 4: if (jswitch8 == "Egal") { jcase8 = 312; } break; }
+        switch (jcase8) {
+        case 0:
                 return this.sliceObjects(picked);
-        case "CreateByName": {
+        case 1: {
                 {
                     string requested = this.s(2);
                     if (!this.namedObjects_GDInstruction.containsKey(jbox(requested))) {
@@ -1809,11 +1930,11 @@ class GDInstruction : GDInstructionOperands
                     return true;
                 }
             }
-        case "TileMapTools::SnapOnTile":
-        case "TileMapTools::SetTileIdAtObject":
-        case "TileMapTools::RemoveTileAtObject":
+        case 2:
+        case 3:
+        case 4:
                 return this.gridCell();
-        case "RTSUnitSelection::RTSUnitSelection": {
+        case 5: {
                 {
                     if (int(this.selectionBoxes_GDInstruction.length()) == 0) {
                         return false;
@@ -1831,13 +1952,13 @@ class GDInstruction : GDInstructionOperands
                     return true;
                 }
             }
-        case "RoomBasedCameraMovement::ActiveRoomChanged":
+        case 6:
                 return this.inverted_GDInstruction != this.state.roomCamera.changed;
-        case "RoomBasedCameraMovement::IsCameraMoving":
+        case 7:
                 return this.inverted_GDInstruction != this.state.roomCamera.moving;
-        case "RoomBasedCameraMovement::IsCameraZooming":
+        case 8:
                 return this.inverted_GDInstruction != this.state.roomCamera.zooming;
-        case "RoomBasedCameraMovement::MoveCameraToActiveRoom": {
+        case 9: {
                 {
                     auto jo142 = this.p(1); this.collect(jo142, this.selection);
                     ArrayList@ triggers = ArrayList().jinit_ArrayList();
@@ -1849,33 +1970,33 @@ class GDInstruction : GDInstructionOperands
                     return true;
                 }
             }
-        case "Noise::Create": {
+        case 10: {
                 auto jo153 = this.state.noiseFrequencies; auto jo154 = jbox(this.s(1)); jo153.putIfAbsent(jo154, Double::valueOf(1.0));
                 return true;
             }
-        case "Noise::SetSeed": {
+        case 11: {
                 auto jo155 = this.state.noise; jo155.setSeed(int(jdoubleToInt(this.n(1))));
                 return true;
             }
-        case "Noise::SetFrequency": {
+        case 12: {
                 auto jo156 = this.state.noiseFrequencies; auto jo157 = jbox(this.s(2)); jo156.put(jo157, Double::valueOf(this.n(1)));
                 return true;
             }
-        case "Noise::SetOctaves": {
+        case 13: {
                 auto jo158 = this.state.noiseOctaves; auto jo159 = jbox(this.s(2)); jo158.put(jo159, Integer::valueOf(Math::max(1, int(jdoubleToInt(this.n(1))))));
                 return true;
             }
-        case "Noise::SetPersistence": {
+        case 14: {
                 auto jo160 = this.state.noisePersistence; auto jo161 = jbox(this.s(2)); jo160.put(jo161, Double::valueOf(this.n(1)));
                 return true;
             }
-        case "Noise::SetLacunarity": {
+        case 15: {
                 auto jo162 = this.state.noiseLacunarity; auto jo163 = jbox(this.s(2)); jo162.put(jo163, Double::valueOf(this.n(1)));
                 return true;
             }
-        case "Checkpoints::SaveCheckpoint":
-        case "Checkpoints::CheckpointExist":
-        case "Checkpoints::LoadCheckpoint": {
+        case 16:
+        case 17:
+        case 18: {
                 {
                     auto jo164 = this.p(1); this.collect(jo164, this.selection);
                     bool save = String::endsWith(this.type_GDInstruction, "::SaveCheckpoint");
@@ -1927,7 +2048,7 @@ class GDInstruction : GDInstructionOperands
                     return true;
                 }
             }
-        case "CreateMultipleCopiesOfObject::CreateMultipleCopiesOfObject": {
+        case 19: {
                 {
                     GDExtensionObjectList@ copies = cast<GDExtensionObjectList>(this.namedObjects_GDInstruction.get(jbox(this.p(1))));
                     if (copies is null) {
@@ -1937,7 +2058,7 @@ class GDInstruction : GDInstructionOperands
                     return true;
                 }
             }
-        case "RectangularFloodFill::RectangularFloodFill": {
+        case 20: {
                 {
                     if (int(this.floodTiles_GDInstruction.length()) == 0) {
                         return false;
@@ -1950,8 +2071,8 @@ class GDInstruction : GDInstructionOperands
                     return true;
                 }
             }
-        case "ChatBubble::ChatBubble::DrawChatBubble":
-        case "ChatBubble::ChatBubble::DrawChatBubbleWithNameTag": {
+        case 21:
+        case 22: {
                 this.collect(name, this.selection);
                 if (this.selection.isEmpty() || this.bubble_GDInstruction is GDChatBubble::NONE) {
                     return false;
@@ -1959,7 +2080,7 @@ class GDInstruction : GDInstructionOperands
                 auto jo181 = int(jdoubleToInt(this.n(2))); auto jo182 = int(jdoubleToInt(this.n(3))); auto jo183 = this.bubbleString(0); this.bubble_GDInstruction.update(jo181, jo182, jo183, this.bubbleString(1));
                 return true;
             }
-        case "SpriteMasking::Mask": {
+        case 23: {
                 ArrayList@ masks = ArrayList().jinit_ArrayList();
                 this.collect(this.p(2), masks);
                 if (masks.isEmpty()) {
@@ -1972,7 +2093,7 @@ class GDInstruction : GDInstructionOperands
                 } }
                 return !this.selection.isEmpty();
             }
-        case "SpriteMasking::MaskWithShapePainter": {
+        case 24: {
                 ArrayList@ painters = ArrayList().jinit_ArrayList();
                 this.collect(this.p(2), painters);
                 if (painters.isEmpty()) {
@@ -1985,15 +2106,15 @@ class GDInstruction : GDInstructionOperands
                 } }
                 return !this.selection.isEmpty();
             }
-        case "CurvedMovement::CreatePathFromSvg": {
+        case 25: {
                 auto jo186 = this.state.curves; auto jo187 = this.s(1); jo186.create(jo187, this.s(2));
                 return true;
             }
-        case "CurvedMovement::ScalePath": {
+        case 26: {
                 auto jo188 = this.state.curves; auto jo189 = this.s(1); auto jo190 = this.n(2); jo188.scale(jo189, jo190, this.n(3));
                 return true;
             }
-        case "SetSceneVariableAsBoolean": {
+        case 27: {
                 JObject@ beforeFlag = (this.variables.has(this.scene, name) ? this.variables.get(this.scene, name) : null);
                 bool sceneFlag = this.flag(((cast<Number>(beforeFlag) !is null) ? (cast<Number>(beforeFlag)).doubleValue() != 0.0 : Boolean::TRUE.equals(beforeFlag)));
                 if ((cast<Number>(beforeFlag) !is null)) {
@@ -2003,32 +2124,32 @@ class GDInstruction : GDInstructionOperands
                 }
                 return true;
             }
-        case "SceneVariableAsBoolean": {
+        case 28: {
                 JObject@ flagValue = this.variables.get(this.scene, name);
                 bool actualFlag = ((cast<Number>(flagValue) !is null) ? (cast<Number>(flagValue)).doubleValue() != 0.0 : Boolean::TRUE.equals(flagValue));
                 return this.inverted_GDInstruction != (actualFlag == Boolean::parseBoolean(this.p(1)));
             }
-        case "ToggleSceneVariableAsBoolean":
+        case 29:
                 this.toggle(this.scene, name);
                 return true;
-        case "ToggleGlobalVariableAsBoolean":
+        case 30:
                 this.toggle(this.game, name);
                 return true;
-        case "PushNumber":
-        case "SceneVariablePushNumber": {
+        case 31:
+        case 32: {
                 auto jo192 = ((this.type_GDInstruction == "PushNumber") ? this.owner(name) : (this.scene)); this.variables.resize(jo192, name, 0, this.n(1), true);
                 return true;
             }
-        case "GlobalVariablePushString":
-        case "PushString": {
+        case 33:
+        case 34: {
                 auto jo193 = ((this.type_GDInstruction == "GlobalVariablePushString") ? (this.game) : this.owner(name)); this.variables.pushString(jo193, name, this.s(1));
                 return true;
             }
-        case "ArrayTools::AppendAll": {
+        case 35: {
                 auto jo194 = this.scene; auto jo195 = this.p(1); this.variables.appendAll(jo194, jo195, this.p(2));
                 return true;
             }
-        case "ArrayTools::ObjectShuffle": {
+        case 36: {
                 auto jo196 = this.p(1); this.collect(jo196, this.selection);
                 { Iterator@ jeach31 = this.selection.iterator(); while (jeach31.hasNext()) {
                     GDGameLayer@ targetLayer = cast<GDGameLayer>(jeach31.next());
@@ -2036,13 +2157,13 @@ class GDInstruction : GDInstructionOperands
                 } }
                 return true;
             }
-        case "ArrayTools::Shuffle":
-        case "ArrayTools::Sort": {
+        case 37:
+        case 38: {
                 auto jo198 = this.scene; auto jo199 = this.p(1); this.variables.reorder(jo198, jo199, (this.type_GDInstruction == "ArrayTools::Shuffle"));
                 return true;
             }
-        case "VariableClearChildren":
-        case "ClearVariableChildren": {
+        case 39:
+        case 40: {
                 JObject@ owner = this.owner(name);
                 JObject@ children = this.variables.get(owner, name);
                 if ((cast<JArrayRef>(children) !is null)) {
@@ -2054,32 +2175,32 @@ class GDInstruction : GDInstructionOperands
                 }
                 return true;
             }
-        case "SceneVariableRemoveAt":
-        case "GlobalVariableRemoveAt": {
-                auto jo200 = ((this.type_GDInstruction == "GlobalVariableRemoveAt") ? (this.game) : (this.scene)); this.variables.removeAt(jo200, name, int(jdoubleToInt(this.n(1))));
+        case 41:
+        case 42: {
+                auto jo200 = ((this.type_GDInstruction == "GlobalVariableRemoveAt") ? cast<JObject>((this.game)) : cast<JObject>((this.scene))); this.variables.removeAt(jo200, name, int(jdoubleToInt(this.n(1))));
                 return true;
             }
-        case "SceneVariableChildCount":
+        case 43:
                 return this.inverted_GDInstruction != this.matches(this.variables.count(this.scene, name), 1);
-        case "RemoveVariableAt": {
+        case 44: {
                 auto jo201 = this.owner(name); this.variables.resize(jo201, name, int(jdoubleToInt(this.n(1))), 0, false);
                 return true;
             }
-        case "VariableRemoveChild": {
+        case 45: {
                 auto jo202 = this.owner(name); this.variables.removeChild(jo202, name, this.s(1));
                 return true;
             }
-        case "VariableChildExists2": {
+        case 46: {
                 auto jo203 = this.owner(name); return this.inverted_GDInstruction != this.variables.has(jo203, name + "." + this.s(1));
             }
-        case "VariableChildCount":
+        case 47:
                 return this.inverted_GDInstruction != this.matches(this.variables.count(this.owner(name), name), 1);
-        case "CompareArgumentAsNumber":
+        case 48:
                 return this.inverted_GDInstruction != this.matches(this.number(GDInstructionOperands::unquote(name)), 1);
-        case "CopyVariableToArgument":
-        case "CopyVariableToArgument2":
+        case 49:
+        case 50:
                 return this.copyToArgument(name, this.structurePath(this.p(1)));
-        case "CopyArgumentToVariable2": {
+        case 51: {
                 string key = GDInstructionOperands::unquote(name);
                 if (!this.arguments.containsKey(jbox(key))) {
                     return false;
@@ -2088,36 +2209,36 @@ class GDInstruction : GDInstructionOperands
                 auto jo204 = this.owner(destination); this.variables.set(jo204, destination, GDInstruction::copyValue(this.arguments.get(jbox(key))));
                 return true;
             }
-        case "SendAsyncRequest": {
+        case 52: {
                 auto jo205 = this.state; auto jo206 = this.s(0); auto jo207 = this.s(1); auto jo208 = this.s(2); auto jo209 = this.s(3); auto jo210 = this.p(4); jo205.request(jo206, jo207, jo208, jo209, jo210, this.p(5), array<GDNode@>(0));
                 return true;
             }
-        case "UnloadFile": {
+        case 53: {
                 auto jo211 = this.state; jo211.unloadStorage(this.s(0));
                 return true;
             }
-        case "SpatialSound::SetSoundPosition": {
+        case 54: {
                 auto jo212 = int(jdoubleToInt(this.n(1))); auto jo213 = this.n(2); auto jo214 = this.n(3); this.game.positionSound(jo212, jo213, jo214, this.n(4));
                 return true;
             }
-        case "SpatialSound::SetListenerPosition": {
+        case 55: {
                 auto jo215 = this.n(0); auto jo216 = this.n(1); this.game.moveListener(jo215, jo216, this.n(2));
                 return true;
             }
-        case "GlobalVariableAsBoolean": {
+        case 56: {
                 JObject@ globalFlag = this.variables.get(this.game, name);
                 bool activeFlag = ((cast<Number>(globalFlag) !is null) ? (cast<Number>(globalFlag)).doubleValue() != 0.0 : Boolean::TRUE.equals(globalFlag));
                 return this.inverted_GDInstruction != (activeFlag == Boolean::parseBoolean(this.p(1)));
             }
-        case "SetGlobalVariableAsBoolean":
+        case 57:
                 this.variables.set(this.game, name, Boolean::valueOf(Boolean::parseBoolean(this.p(1))));
                 return true;
-        case "GlobalVolume":
+        case 58:
                 return this.inverted_GDInstruction != this.matches(this.game.masterVolume(), 1);
-        case "Toolbar::SelectedTool": {
+        case 59: {
                 auto jo217 = this.state.selectedTool; auto jo218 = String::compareTo(jo217, this.s(2)); return this.inverted_GDInstruction != GDInstructionOperands::compare(jo218, this.p(1), 0);
             }
-        case "Toolbar::SetTool": {
+        case 60: {
                 auto jo219 = this.state; jo219.selectedTool = this.s(2);
                 auto jo220 = this.p(1); this.collect(jo220, this.selection);
                 { Iterator@ jeach32 = this.selection.iterator(); while (jeach32.hasNext()) {
@@ -2126,7 +2247,7 @@ class GDInstruction : GDInstructionOperands
                 } }
                 return true;
             }
-        case "Toolbar::UpdateToolSelection": {
+        case 61: {
                 auto jo223 = this.p(1); this.collect(jo223, this.selection);
                 { Iterator@ jeach33 = this.selection.iterator(); while (jeach33.hasNext()) {
                     GDGameLayer@ button = cast<GDGameLayer>(jeach33.next());
@@ -2150,51 +2271,51 @@ class GDInstruction : GDInstructionOperands
                 } }
                 return true;
             }
-        case "SetGlobalVolume":
-        case "ModGlobalVolume":
+        case 62:
+        case 63:
                 this.game.setMasterVolume(this.adjusted(this.game.masterVolume(), 1));
                 return true;
-        case "SetSoundChannelPitch":
-        case "SetSoundChannelVolume":
-        case "SetMusicChannelVolume":
-        case "ModVolumeMusicCanal":
-        case "ModPitchMusicChannel":
-        case "ModPlayingOffsetMusicChannel":
-        case "ModPlayingOffsetSoundChannel":
+        case 64:
+        case 65:
+        case 66:
+        case 67:
+        case 68:
+        case 69:
+        case 70:
                 return this.adjustAudioChannel();
-        case "SoundChannelPlayingOffset":
-        case "MusicChannelPlayingOffset": {
+        case 71:
+        case 72: {
                 auto jo225 = ((("SoundChannelPlayingOffset" == this.type_GDInstruction) ? this.game.soundChannels : this.game.musicChannels)); GDGlobals_Channel@ playback = cast<GDGlobals_Channel>(jo225.get(Integer::valueOf(int(jdoubleToInt(this.n(1))))));
                 return this.inverted_GDInstruction != this.matches((playback is null ? 0 : double(playback.player.getMediaTime()) / 1000000.0), 2);
             }
-        case "SoundChannelPitch":
+        case 73:
                 return this.inverted_GDInstruction != this.matches(GDGlobals::pitch(cast<GDGlobals_Channel>(this.game.soundChannels.get(Integer::valueOf(int(jdoubleToInt(this.n(1))))))), 2);
-        case "StopSoundChannel":
+        case 74:
                 this.game.stopSoundChannel(int(jdoubleToInt(this.n(1))));
                 return true;
-        case "StopMusicChannel":
+        case 75:
                 this.game.stopMusicChannel(int(jdoubleToInt(this.n(1))));
                 return true;
-        case "UnloadAllAudio":
+        case 76:
                 this.game.unloadAllAudio(this.channels_GDInstruction);
                 return true;
-        case "MusicPlaying":
+        case 77:
                 return this.inverted_GDInstruction != this.game.musicPlaying(int(jdoubleToInt(this.n(1))));
-        case "MusicPaused":
+        case 78:
                 return this.inverted_GDInstruction != this.game.musicPaused(int(jdoubleToInt(this.n(1))));
-        case "SoundChannelVolume": {
+        case 79: {
                 {
                     GDGlobals_Channel@ channel = cast<GDGlobals_Channel>(this.game.soundChannels.get(Integer::valueOf(int(jdoubleToInt(this.n(1))))));
                     return this.inverted_GDInstruction != this.matches((channel is null ? 0 : double(channel.volume) + channel.volumeFraction), 2);
                 }
             }
-        case "MusicChannelVolume":
-        case "MusicCanalVolume": {
+        case 80:
+        case 81: {
                 GDGlobals_Channel@ music = cast<GDGlobals_Channel>(this.game.musicChannels.get(Integer::valueOf(int(jdoubleToInt(this.n(1))))));
                 return this.inverted_GDInstruction != this.matches((music is null ? 0 : double(music.volume) + music.volumeFraction), 2);
             }
-        case "FileSystem::MakeDirectory":
-        case "FileSystem.MakeDirectory": {
+        case 82:
+        case 83: {
                 {
                     bool created = GDDirectories::getInstance().makeDirectory(this.s(0));
                     if (!this.p(1).isEmpty()) {
@@ -2203,172 +2324,176 @@ class GDInstruction : GDInstructionOperands
                     return created;
                 }
             }
-        case "Screenshot::TakeScreenshot":
+        case 84:
                 GDScreenshot::getInstance().save(this.s(1));
                 return true;
-        case "ShowLayer":
-        case "HideLayer": {
+        case 85:
+        case 86: {
                 auto jo227 = this.state; auto jo228 = this.s(1); jo227.setLayerVisible(jo228, (this.type_GDInstruction == "ShowLayer"));
                 return true;
             }
-        case "LayerVisible": {
+        case 87: {
                 auto jo229 = this.state; return this.inverted_GDInstruction != jo229.layerVisible(this.s(1));
             }
-        case "SetWindowTitle": {
+        case 88: {
                 auto jo230 = ABToGBUtil::getInstance().abCanvas; jo230.setTitle(this.s(1));
                 return true;
             }
-        case "SetAdaptGameResolutionAtRuntime": {
+        case 89: {
                 auto jo231 = ("yes" == this.p(1)) || ("oui" == this.p(1)) || Boolean::parseBoolean(this.p(1)); auto jo232 = (int(this.parameters_GDInstruction.length()) >= 4 ? int(jdoubleToInt(this.n(2))) : 0); this.util.setAdaptResolution(jo231, jo232, (int(this.parameters_GDInstruction.length()) >= 4 ? int(jdoubleToInt(this.n(3))) : 0));
                 return true;
             }
-        case "SetGameResolutionResizeMode":
+        case 90:
                 this.util.setResizeMode(this.s(1));
                 return true;
-        case "HideCursor":
-        case "CacheSouris":
+        case 91:
+        case 92:
                 GDPointer::getInstance().setVisible(false);
                 return true;
-        case "ShowCursor":
-        case "MontreSouris":
+        case 93:
+        case 94:
                 GDPointer::getInstance().setVisible(true);
                 return true;
-        case "IsMouseInsideCanvas":
+        case 95:
                 return this.inverted_GDInstruction != this.util.mouseInsideCanvas();
-        case "CameraBorderLeft": {
+        case 96: {
                 auto jo233 = this.state; return this.inverted_GDInstruction != this.matches(jo233.cameraLeft(this.s(1)), 3);
             }
-        case "CameraBorderTop": {
+        case 97: {
                 auto jo234 = this.state; return this.inverted_GDInstruction != this.matches(jo234.cameraTop(this.s(1)), 3);
             }
-        case "CameraBorderRight": {
+        case 98: {
                 auto jo235 = this.state; return this.inverted_GDInstruction != this.matches(jo235.cameraLeft(this.s(1)) + this.util.SceneWindowWidth(), 3);
             }
-        case "CameraBorderBottom": {
+        case 99: {
                 auto jo236 = this.state; return this.inverted_GDInstruction != this.matches(jo236.cameraTop(this.s(1)) + this.util.SceneWindowHeight(), 3);
             }
-        case "CameraAngle": {
+        case 100: {
                 auto jo237 = this.state.cameraAngles; auto jo238 = jbox(this.s(3)); return this.inverted_GDInstruction != this.matches((cast<JDouble>(jo237.getOrDefault(jo238, Double::valueOf(0.0)))).doubleValue(), 1);
             }
-        case "SetCameraAngle":
-        case "RotateCamera": {
+        case 101:
+        case 102: {
                 string angleLayer = this.s(3);
                 double previousAngle = (cast<JDouble>(this.state.cameraAngles.getOrDefault(jbox(angleLayer), Double::valueOf(0.0)))).doubleValue();
                 double angleValue = this.n(2);
-                switch (this.p(1)) {
-                case "+":
+                { string jswitch9 = this.p(1); int jcase9 = -1;
+                switch (int(jswitch9.length())) {
+                case 1: if (jswitch9 == "+") { jcase9 = 0; } else if (jswitch9 == "-") { jcase9 = 1; } else if (jswitch9 == "*") { jcase9 = 2; } else if (jswitch9 == "/") { jcase9 = 3; } else if (jswitch9 == "=") { jcase9 = 4; } break;
+                case 0: if (jswitch9 == "") { jcase9 = 5; } break; }
+                switch (jcase9) {
+                case 0:
                         angleValue = previousAngle + angleValue;
                         break;
-                case "-":
+                case 1:
                         angleValue = previousAngle - angleValue;
                         break;
-                case "*":
+                case 2:
                         angleValue = previousAngle * angleValue;
                         break;
-                case "/":
+                case 3:
                         if (angleValue == 0.0) {
                             return false;
                         }
                         angleValue = (angleValue == 0 ? jdiv(angleValue, previousAngle) : previousAngle / angleValue);
                         break;
-                case "=":
-                case "":
+                case 4:
+                case 5:
                         break;
                 default:
                         jthrow(IllegalArgumentException().jinit_IllegalArgumentException("Camera rotation operator " + this.p(1)));
-                }
+                } }
                 this.state.cameraAngles.put(jbox(angleLayer), Double::valueOf(angleValue));
                 return true;
             }
-        case "SetGameResolutionSize": {
+        case 103: {
                 auto jo239 = int(jdoubleToInt(this.n(1))); this.util.setResolution(jo239, int(jdoubleToInt(this.n(2))));
                 return true;
             }
-        case "FollowObjectsWithCamera::FollowObjectsWithCamera":
-        case "FollowObjectsWithCamera::FollowMultipleObjectsWithCamera":
+        case 104:
+        case 105:
                 return this.followGroup();
-        case "CopyCameraSettings::CopyCameraSettings":
+        case 106:
                 return this.copyView();
-        case "TravelToRandomPositions::TravelToRandomPositions":
+        case 107:
                 return this.travel(index, picked);
-        case "Tween::TweenSceneVariableNumber3": {
+        case 108: {
                 auto jo240 = this.state.tweens; auto jo241 = this.scene; auto jo242 = this.s(1); auto jo243 = this.structurePath(this.p(2)); auto jo244 = this.n(3); auto jo245 = this.s(4); auto jo246 = this.state.sceneTime(); jo240.startSceneVariable(jo241, this.variables, jo242, jo243, jo244, jo245, jo246, Math::round(1000.0 * this.n(5)));
                 return true;
             }
-        case "Tween::TweenCameraPosition": {
+        case 109: {
                 auto jo247 = this.state.tweens; auto jo248 = this.state; auto jo249 = this.s(1); auto jo250 = this.s(4); auto jo251 = this.n(2) - double(this.util.SceneWindowWidth()) / 2.0; auto jo252 = this.n(3) - double(this.util.SceneWindowHeight()) / 2.0; auto jo253 = this.s(6); jo247.startCamera(jo248, jo249, jo250, jo251, jo252, jo253, Math::round(this.n(5)));
                 return true;
             }
-        case "ZoomCamera": {
+        case 110: {
                 auto jo254 = this.state; auto jo255 = this.s(2); jo254.setCameraZoom(jo255, this.n(1));
                 return true;
             }
-        case "SetCameraCenterX":
+        case 111:
                 return this.moveCamera(true);
-        case "SetCameraCenterY":
+        case 112:
                 return this.moveCamera(false);
-        case "ClampCamera":
+        case 113:
                 this.clampCamera();
                 return true;
-        case "DragCameraWithPointer::DragCameraWithPointer":
+        case 114:
                 this.dragCamera();
                 return true;
-        case "PauseMusicChannel":
-        case "ResumeMusicChannel":
-        case "RePlaySoundCanal":
-        case "PauseSoundCanal":
-        case "FadeMusicVolume":
-        case "FadeSoundVolume": {
+        case 115:
+        case 116:
+        case 117:
+        case 118:
+        case 119:
+        case 120: {
                 int channel = int(jdoubleToInt(this.n(1)));
                 if (channel >= 0) {
                     auto jo256 = this.state; auto jo257 = this.type_GDInstruction; auto jo258 = int(jdoubleToInt(this.n(2))); jo256.channel(this.game, channel, jo257, jo258, this.n(3));
                 }
                 return true;
             }
-        case "MouseX":
-        case "CursorX": {
+        case 121:
+        case 122: {
                 auto jo259 = this.util.MouseX(); auto jo260 = this.state.cameraX; auto jo261 = jbox(this.s(3)); return this.inverted_GDInstruction != this.matches(jo259 + (cast<JInteger>(jo260.getOrDefault(jo261, Integer::valueOf(0)))).intValue(), 1);
             }
-        case "MouseY":
-        case "SourisY": {
+        case 123:
+        case 124: {
                 auto jo262 = this.util.MouseY(); auto jo263 = this.state.cameraY; auto jo264 = jbox(this.s(3)); return this.inverted_GDInstruction != this.matches(jo262 + (cast<JInteger>(jo263.getOrDefault(jo264, Integer::valueOf(0)))).intValue(), 1);
             }
-        case "SoundPaused":
+        case 125:
                 return this.inverted_GDInstruction != this.game.soundPaused(int(jdoubleToInt(this.n(1))));
-        case "SoundStopped":
+        case 126:
                 return this.inverted_GDInstruction != this.game.soundStopped(int(jdoubleToInt(this.n(1))));
-        case "SoundPlaying": {
+        case 127: {
                 int soundIndex = int(jdoubleToInt(this.n(1)));
                 return this.inverted_GDInstruction != (!this.game.soundPaused(soundIndex) && !this.game.soundStopped(soundIndex));
             }
-        case "VarScene": {
+        case 128: {
                 if (String::contains(name, "[")) {
                     string reference = this.structurePath(name);
                     double left = (this.variables.has(this.scene, reference) ? (cast<Number>(this.variables.get(this.scene, reference))).doubleValue() : 0);
                     return this.inverted_GDInstruction != this.matches(left, 1);
                 }
             }
-        case "NumberVariable":
+        case 129:
                 return this.inverted_GDInstruction != this.matches(this.number(name), 1);
-        case "StringVariable": {
+        case 130: {
                 string stringField = (String::contains(name, "].") ? this.structurePath(name) : name);
                 JObject@ stringOwner = this.owner(stringField);
                 string currentText = (this.variables.has(stringOwner, stringField) ? this.variables.get(stringOwner, stringField).toString() : "");
                 auto jo265 = String::compareTo(currentText, this.s(2)); return this.inverted_GDInstruction != GDInstructionOperands::compare(jo265, this.p(1), 0);
             }
-        case "SetStringVariable": {
+        case 131: {
                 auto jo266 = this.owner(name); auto jo267 = (String::contains(name, "].") ? this.structurePath(name) : name); this.variables.set(jo266, jo267, jbox(this.s(2)));
                 return true;
             }
-        case "JSONToVariableStructure2":
-        case "JSONToGlobalVariableStructure": {
+        case 132:
+        case 133: {
                 string serialized = this.s(0);
                 if (serialized.isEmpty()) {
                     return false;
                 }
                 JSONObject@ parsed = JSONObject().jinit_JSONObject(serialized);
                 string destinationPath = this.p(1);
-                JObject@ destinationOwner = ((this.type_GDInstruction == "JSONToVariableStructure2") ? (this.scene) : (this.game));
+                JObject@ destinationOwner = ((this.type_GDInstruction == "JSONToVariableStructure2") ? cast<JObject>((this.scene)) : cast<JObject>((this.game)));
                 if (this.variables.has(destinationOwner, destinationPath)) {
                     this.readStructure(this.variables.get(destinationOwner, destinationPath), parsed);
                 } else {
@@ -2376,7 +2501,7 @@ class GDInstruction : GDInstructionOperands
                 }
                 return true;
             }
-        case "ModVarGlobalTxt": {
+        case 134: {
                 string globalTextPath = this.structurePath(name);
                 int fieldDot = String::indexOf(globalTextPath, uint16('.'));
                 string rootField = (fieldDot > 0 ? String::substring(globalTextPath, 0, fieldDot) : globalTextPath);
@@ -2387,38 +2512,40 @@ class GDInstruction : GDInstructionOperands
                 this.variables.set(this.game, globalTextPath, jbox(this.s(2)));
                 return true;
             }
-        case "ModVarGlobal":
+        case 135:
                 this.variables.set(this.game, name, Double::valueOf(this.adjusted(this.numericVariable(this.game, name), 1)));
                 return true;
-        case "ModVarSceneTxt": {
+        case 136: {
                 string textPath = this.structurePath(name);
                 string textPrefix = (("+" == this.p(1)) && this.variables.has(this.scene, textPath) ? jstr(this.variables.get(this.scene, textPath)) : "");
                 auto jo268 = this.scene; this.variables.set(jo268, textPath, jbox(textPrefix + this.s(2)));
                 return true;
             }
-        case "ModVarScene": {
+        case 137: {
                 string numericPath = this.structurePath(name);
                 double next = this.n(2);
                 bool accumulate = String::contains(this.p(2), "TimeDelta(") && (("+" == this.p(1)) || ("-" == this.p(1)));
                 double stored = (("=" == this.p(1)) || !this.variables.has(this.scene, numericPath) ? 0 : (cast<Number>(this.variables.get(this.scene, numericPath))).doubleValue());
                 double prior = (accumulate ? stored + (cast<JDouble>(this.state.sceneFractions.getOrDefault(jbox(numericPath), Double::valueOf(0.0)))).doubleValue() : stored);
                 double result = 0.0;
-                switch (this.p(1)) {
-                case "+":
+                { string jswitch10 = this.p(1); int jcase10 = -1;
+                if (jswitch10 == "+") { jcase10 = 0; } else if (jswitch10 == "-") { jcase10 = 1; } else if (jswitch10 == "*") { jcase10 = 2; } else if (jswitch10 == "/") { jcase10 = 3; }
+                switch (jcase10) {
+                case 0:
                         result = prior + next;
                         break;
-                case "-":
+                case 1:
                         result = prior - next;
                         break;
-                case "*":
+                case 2:
                         result = prior * next;
                         break;
-                case "/":
+                case 3:
                         result = (next == 0 ? jdiv(next, prior) : prior / next);
                         break;
                 default:
                         result = next;
-                }
+                } }
                 this.variables.set(this.scene, numericPath, Double::valueOf(result));
                 if (String::contains(this.p(2), ".DraggableSliderControl::") || (("=" == this.p(1)) && (String::contains(this.p(2), "/") || String::contains(this.p(2), "ExtendedMath::")) && result != Math::rint(result))) {
                     this.state.sliderNumbers.put(jbox(numericPath), Double::valueOf(result));
@@ -2433,7 +2560,7 @@ class GDInstruction : GDInstructionOperands
                 }
                 return true;
             }
-        case "SetNumberVariable": {
+        case 138: {
                 if (String::contains(name, "].") && String::indexOf(name, uint16('[')) > 0) {
                     string field = this.structurePath(name);
                     JObject@ root = this.owner(field);
@@ -2454,73 +2581,75 @@ class GDInstruction : GDInstructionOperands
                 }
                 double previous = (cast<JDouble>(this.state.eventNumbers.getOrDefault(jbox(name), Double::valueOf(0.0)))).doubleValue();
                 double operand = this.n(2);
-                switch (this.p(1)) {
-                case "+":
+                { string jswitch11 = this.p(1); int jcase11 = -1;
+                if (jswitch11 == "+") { jcase11 = 0; } else if (jswitch11 == "-") { jcase11 = 1; } else if (jswitch11 == "*") { jcase11 = 2; } else if (jswitch11 == "/") { jcase11 = 3; }
+                switch (jcase11) {
+                case 0:
                         this.state.eventNumbers.put(jbox(name), Double::valueOf(previous + operand));
                         break;
-                case "-":
+                case 1:
                         this.state.eventNumbers.put(jbox(name), Double::valueOf(previous - operand));
                         break;
-                case "*":
+                case 2:
                         this.state.eventNumbers.put(jbox(name), Double::valueOf(previous * operand));
                         break;
-                case "/":
+                case 3:
                         this.state.eventNumbers.put(jbox(name), Double::valueOf((operand == 0 ? jdiv(operand, previous) : previous / operand)));
                         break;
                 default:
                         this.state.eventNumbers.put(jbox(name), Double::valueOf(operand));
-                }
+                } }
                 return true;
             }
-        case "PinchGesture::IsPinching":
+        case 139:
                 return this.inverted_GDInstruction != this.state.pinching();
-        case "TouchX":
-        case "TouchY": {
+        case 140:
+        case 141: {
                 bool horizontal = (this.type_GDInstruction == "TouchX");
                 GDInstructionState@ jo273; GDInstructionState@ jo274; auto jo272 = this.state; return this.inverted_GDInstruction != this.matches(jo272.touchCoordinate(int(jdoubleToInt(this.n(1))), horizontal) + ((horizontal ? (((@jo273 = this.state) is null || true) ? jo273.cameraLeft(this.s(4)) : jo273.cameraLeft(this.s(4))) : (((@jo274 = this.state) is null || true) ? jo274.cameraTop(this.s(4)) : jo274.cameraTop(this.s(4))))), 2);
             }
-        case "HasTouchEnded": {
+        case 142: {
                 auto jo275 = this.state; return this.inverted_GDInstruction != jo275.ended(int(jdoubleToInt(this.n(1))));
             }
-        case "SystemInfo::HasTouchScreen": {
+        case 143: {
                 TouchScreenFactory@ touchScreenFactory = TouchScreenFactory::getInstance();
                 return this.inverted_GDInstruction != (touchScreenFactory.isTouch() && (!GDConfig::getInstance().isFingerControls() || touchScreenFactory.getTouchScreenType() !is TouchScreenTypesFactory::getInstance().NOTOUCH));
             }
-        case "SystemInfo::IsPreview":
+        case 144:
                 return this.inverted_GDInstruction;
-        case "AnyKeyReleased":
+        case 145:
                 return this.inverted_GDInstruction != this.state.anyKeyReleased();
-        case "VoiceRecognition::StartListening": {
+        case 146: {
                 auto jo276 = this.state.voiceRecognition; jo276.listen(this.s(1));
                 return true;
             }
-        case "VoiceRecognition::OnSuccess":
+        case 147:
                 return this.inverted_GDInstruction != this.state.voiceRecognition.success();
-        case "VoiceRecognition::OnError":
+        case 148:
                 return this.inverted_GDInstruction != this.state.voiceRecognition.failed();
-        case "Gamepads::C_Any_Button_pressed": {
+        case 149: {
                 auto jo277 = this.state; return this.inverted_GDInstruction != jo277.buttonHeld(int(jdoubleToInt(this.n(1))), "");
             }
-        case "Gamepads::C_Button_released": {
+        case 150: {
                 auto jo278 = this.state; auto jo279 = int(jdoubleToInt(this.n(1))); return this.inverted_GDInstruction != jo278.buttonReleased(jo279, this.s(2));
             }
-        case "SpriteMultitouchJoystick::StickForce":
-        case "SpriteMultitouchJoystick::StickAngle": {
+        case 151:
+        case 152: {
                 auto jo280 = this.state; auto jo281 = int(jdoubleToInt(this.n(3))); auto jo282 = this.s(4); auto jo283 = jo280.touchStick(jo281, jo282, String::endsWith(this.type_GDInstruction, "StickAngle")); auto jo284 = this.p(1); return this.inverted_GDInstruction != GDInstructionOperands::compare(jo283, jo284, this.n(2));
             }
-        case "Gamepads::StickForce": {
+        case 153: {
                 auto jo285 = this.state; auto jo286 = int(jdoubleToInt(this.n(3))); auto jo287 = jo285.stick(jo286, this.s(4), false); auto jo288 = this.p(1); return this.inverted_GDInstruction != GDInstructionOperands::compare(jo287, jo288, this.n(2));
             }
-        case "Gamepads::IsButtonJustPressed": {
+        case 154: {
                 auto jo289 = this.state; auto jo290 = int(jdoubleToInt(this.n(1))); return this.inverted_GDInstruction != jo289.gamepadJustPressed(jo290, this.s(2));
             }
-        case "Gamepads::C_any_button_released": {
+        case 155: {
                 auto jo291 = this.state; return this.inverted_GDInstruction != jo291.anyGamepadButtonReleased(int(jdoubleToInt(this.n(1))));
             }
-        case "SpriteMultitouchJoystick::HasTouchStartedOnScreenSide": {
+        case 156: {
                 auto jo292 = this.state; auto jo293 = String::equalsIgnoreCase("Left", this.s(2)); return this.inverted_GDInstruction != jo292.touchBeganOnSide(jo293, this.util.SceneWindowWidth());
             }
-        case "Player::IsSteppingOnFloor": {
+        case 157: {
                 {
                     int end = int(this.parameters_GDInstruction.length()) - 1;
                     int animationIndex = Integer::parseInt(this.p(end));
@@ -2540,53 +2669,53 @@ class GDInstruction : GDInstructionOperands
                     return this.inverted_GDInstruction;
                 }
             }
-        case "MousePointerLock::RequestPointerLock": {
+        case 158: {
                 auto jo296 = this.util.MouseX(); this.state.relativePointer.request(jo296, this.util.MouseY());
                 return true;
             }
-        case "MousePointerLock::ExitPointerLock":
+        case 159:
                 this.state.relativePointer.exit();
                 return true;
-        case "MousePointerLock::isPointerActuallyLocked":
+        case 160:
                 return this.inverted_GDInstruction;
-        case "MousePointerLock::isPointerLockUnavailable":
+        case 161:
                 return !this.inverted_GDInstruction;
-        case "MousePointerLock::isPointerLocked":
-        case "MousePointerLock::isEmulatingPointerLock":
+        case 162:
+        case 163:
                 return this.inverted_GDInstruction != this.state.relativePointer.active();
-        case "MousePointerLock::IsMoving": {
+        case 164: {
                 auto jo297 = this.util.MouseX(); this.state.relativePointer.hover(jo297, this.util.MouseY());
                 return this.inverted_GDInstruction != (this.state.relativePointer.dx != 0.0 || this.state.relativePointer.dy != 0.0);
             }
-        case "MousePointerLock::MovementX":
-        case "MousePointerLock::MovementY": {
+        case 165:
+        case 166: {
                 auto jo298 = this.util.MouseX(); this.state.relativePointer.hover(jo298, this.util.MouseY());
                 return this.inverted_GDInstruction != this.matches((String::endsWith(this.type_GDInstruction, "MovementX") ? this.state.relativePointer.dx : this.state.relativePointer.dy), 1);
             }
-        case "MousePointerLock::TouchSpeedFactor":
+        case 167:
                 return this.inverted_GDInstruction != this.matches(this.state.relativePointer.touchSpeed, 1);
-        case "MousePointerLock::SetMovementX": {
+        case 168: {
                 auto jo299 = this.state.relativePointer; jo299.dx = this.adjusted(this.state.relativePointer.dx, 1);
                 return true;
             }
-        case "MousePointerLock::SetMovementY": {
+        case 169: {
                 auto jo300 = this.state.relativePointer; jo300.dy = this.adjusted(this.state.relativePointer.dy, 1);
                 return true;
             }
-        case "MousePointerLock::SetTouchSpeedFactor": {
+        case 170: {
                 auto jo301 = this.state.relativePointer; jo301.touchSpeed = this.adjusted(this.state.relativePointer.touchSpeed, 1);
                 return true;
             }
-        case "CursorMovement::CursorIsMoving": {
+        case 171: {
                 auto jo302 = this.util.MouseX(); return this.inverted_GDInstruction != this.state.cursorMoving(jo302, this.util.MouseY());
             }
-        case "CursorMovement::CursorStayStill": {
+        case 172: {
                 auto jo303 = this.state; auto jo304 = this.util.MouseX(); auto jo305 = this.util.MouseY(); return this.inverted_GDInstruction != jo303.cursorStill(jo304, jo305, this.n(1));
             }
-        case "Gamepads::C_Controller_X_is_connected": {
+        case 173: {
                 auto jo306 = this.state; return this.inverted_GDInstruction != !jo306.gamepadType(int(jdoubleToInt(this.n(1)))).isEmpty();
             }
-        case "Gamepads::C_Controller_type": {
+        case 174: {
                 {
                     double controllerPlayer = this.n(1);
                     string controllerType = this.s(2);
@@ -2603,63 +2732,63 @@ class GDInstruction : GDInstructionOperands
                     return this.inverted_GDInstruction;
                 }
             }
-        case "Gamepads::C_Axis_pushed":
-        case "SpriteMultitouchJoystick::IsDirectionPushed4Way": {
+        case 175:
+        case 176: {
                 auto jo307 = this.state; return this.inverted_GDInstruction != jo307.held(this.s(3));
             }
-        case "Gamepads::C_Button_pressed": {
+        case 177: {
                 if (this.state.gamepadCount() > 0) {
                     auto jo308 = this.state; auto jo309 = int(jdoubleToInt(this.n(1))); return this.inverted_GDInstruction != jo308.buttonHeld(jo309, this.s(2));
                 }
                 auto jo310 = this.state; return this.inverted_GDInstruction != jo310.held(this.s(2));
             }
-        case "SpriteMultitouchJoystick::IsButtonPressed": {
+        case 178: {
                 auto jo311 = this.state; return this.inverted_GDInstruction != jo311.held(this.s(2));
             }
-        case "BackButton::onBackButtonPressed":
+        case 179:
                 return this.inverted_GDInstruction != this.state.justPressed("Escape");
-        case "KeyFromTextPressed":
-        case "KeyPressed": {
+        case 180:
+        case 181: {
                 auto jo312 = this.state; return this.inverted_GDInstruction != jo312.held(this.s(1));
             }
-        case "DeviceVibration::StartVibration": {
+        case 182: {
                 auto jo313 = this.state.vibration; jo313.start(int(jdoubleToInt(this.n(0))));
                 return true;
             }
-        case "DeviceVibration::StartVibrationPattern": {
+        case 183: {
                 auto jo314 = this.state.vibration; jo314.startPattern(this.s(0));
                 return true;
             }
-        case "SaveState::SetVariableSaveConfiguration": {
+        case 184: {
                 auto jo315 = this.state.saves; auto jo316 = this.p(1); auto jo317 = String::equalsIgnoreCase("yes", this.p(2)) || Boolean::parseBoolean(this.p(2)); jo315.configure(jo316, jo317, this.s(3));
                 return true;
             }
-        case "SaveState::SaveJustSucceeded":
-        case "SaveState::SaveJustFailed":
-        case "SaveState::LoadJustSucceeded":
-        case "SaveState::LoadJustFailed": {
+        case 185:
+        case 186:
+        case 187:
+        case 188: {
                 auto jo318 = String::startsWith(this.type_GDInstruction, "SaveState::Save"); return this.inverted_GDInstruction != this.state.saves.completed(jo318, String::endsWith(this.type_GDInstruction, "Succeeded"), this.state.frameIndex());
             }
-        case "SaveState::TimeSinceLastSave":
-        case "SaveState::TimeSinceLastLoad":
+        case 189:
+        case 190:
                 return this.inverted_GDInstruction != this.matches(this.state.saves.elapsed(String::endsWith(this.type_GDInstruction, "Save"), this.state.sceneTime()), 1);
-        case "DeviceSensors::ActivateOrientationListener":
+        case 191:
                 this.state.listenForOrientation(true);
                 return true;
-        case "DeviceSensors::DeactivateOrientationListener":
+        case 192:
                 this.state.listenForOrientation(false);
                 return true;
-        case "DeviceSensors::OrientationSensorActive":
+        case 193:
                 return this.inverted_GDInstruction != this.state.orientationActive();
-        case "DeviceVibration::StopVibration":
+        case 194:
                 this.state.vibration.stop();
                 return true;
-        case "ResetTimer": {
+        case 195: {
                 auto jo319 = this.state; jo319.resetTimer(this.s(1));
                 return true;
             }
-        case "NoCollisionPoint":
-        case "AnyCollisionPoint": {
+        case 196:
+        case 197: {
                 {
                     bool requireHit = (this.type_GDInstruction == "AnyCollisionPoint");
                     double pointX = this.n(1);
@@ -2674,9 +2803,9 @@ class GDInstruction : GDInstructionOperands
                     return this.inverted_GDInstruction == requireHit;
                 }
             }
-        case "NoCursorOnVisibleObject":
-        case "NoCursorOnObject":
-        case "CursorOnAny": {
+        case 198:
+        case 199:
+        case 200: {
                 bool matchRequired = (this.type_GDInstruction == "CursorOnAny");
                 bool visibleOnly = (this.type_GDInstruction == "NoCursorOnVisibleObject");
                 this.collect(name, this.selection);
@@ -2691,8 +2820,8 @@ class GDInstruction : GDInstructionOperands
                 } }
                 return this.inverted_GDInstruction == matchRequired;
             }
-        case "NoJoystickPressed":
-        case "SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsPressed": {
+        case 201:
+        case 202: {
                 this.collect(name, this.selection);
                 bool joystickPressed = false;
                 { Iterator@ jeach39 = this.selection.iterator(); while (jeach39.hasNext()) {
@@ -2704,23 +2833,23 @@ class GDInstruction : GDInstructionOperands
                 } }
                 return this.inverted_GDInstruction != ((("NoJoystickPressed" == this.type_GDInstruction) ? !joystickPressed : joystickPressed));
             }
-        case "MouseButtonFromTextPressed":
-        case "SourisBouton":
-        case "MouseButtonPressed": {
+        case 203:
+        case 204:
+        case 205: {
                 auto jo322 = this.state; return this.inverted_GDInstruction != jo322.pointerDown(this.s(1));
             }
-        case "SwipeGesture::EnableSwipeDetection": {
+        case 206: {
                 auto jo323 = this.state.swipe; jo323.enabled = Boolean::parseBoolean(this.p(1));
                 if (!this.state.swipe.enabled) {
                     this.state.swipe.active = false;
                 }
                 return true;
             }
-        case "SwipeGesture::SetLayer": {
+        case 207: {
                 auto jo324 = this.state.swipe; jo324.layer = this.s(2);
                 return true;
             }
-        case "SwipeGesture::DrawSwipe": {
+        case 208: {
                 auto jo325 = this.p(1); this.collect(jo325, this.selection);
                 if (this.state.swipe.active) {
                     { Iterator@ jeach40 = this.selection.iterator(); while (jeach40.hasNext()) {
@@ -2733,96 +2862,96 @@ class GDInstruction : GDInstructionOperands
                 }
                 return true;
             }
-        case "SwipeGesture::IsSwipeInProgress":
+        case 209:
                 return this.inverted_GDInstruction != this.state.swipe.active;
-        case "SwipeGesture::HasSwipeJustEnded":
+        case 210:
                 return this.inverted_GDInstruction != (this.state.frameIndex() == this.state.swipe.endFrame);
-        case "SwipeGesture::SwipeDirection_4way": {
+        case 211: {
                 auto jo330 = this.state.swipe; return this.inverted_GDInstruction != jo330.direction(this.s(1));
             }
-        case "SwipeGesture::Distance":
-        case "SwipeGesture::Duration":
+        case 212:
+        case 213:
                 return this.inverted_GDInstruction != this.matches(this.state.swipe.value(this.type_GDInstruction, this.state.sceneTime()), 1);
-        case "AnyKeyPressed":
+        case 214:
                 return this.inverted_GDInstruction != this.state.anyKeyPressed();
-        case "NbObjet":
+        case 215:
                 return this.inverted_GDInstruction != this.matches(this.countInstances(name, int(this.instanceFilters.length()) > 0), 1);
-        case "KeyReleased": {
+        case 216: {
                 auto jo331 = this.state; return this.inverted_GDInstruction != jo331.justReleased(this.s(1));
             }
-        case "MouseButtonReleased": {
+        case 217: {
                 auto jo332 = this.state; return this.inverted_GDInstruction != jo332.pointerReleased(this.s(1));
             }
-        case "Physics2::GravityY":
+        case 218:
                 this.state.physics().changeGravityY(this);
                 return true;
-        case "Physics2::PrismaticJointLimitsEnabled":
-        case "Physics2::PrismaticJointMotorEnabled":
-        case "Physics2::RevoluteJointLimitsEnabled":
-        case "Physics2::RevoluteJointMotorEnabled":
-        case "Physics2::WheelJointMotorEnabled": {
+        case 219:
+        case 220:
+        case 221:
+        case 222:
+        case 223: {
                 auto jo333 = this.state.physics(); auto jo334 = String::substring(this.type_GDInstruction, int("Physics2::".length())); return this.inverted_GDInstruction != (jo333.jointValue(jo334, int(jdoubleToInt(this.n(2)))) != 0.0);
             }
-        case "Physics2::DistanceJointDampingRatio":
-        case "Physics2::DistanceJointFrequency":
-        case "Physics2::DistanceJointLength":
-        case "Physics2::EnablePrismaticJointLimits":
-        case "Physics2::EnablePrismaticJointMotor":
-        case "Physics2::EnableRevoluteJointMotor":
-        case "Physics2::EnableWheelJointMotor":
-        case "Physics2::FrictionJointMaxForce":
-        case "Physics2::FrictionJointMaxTorque":
-        case "Physics2::GearJointRatio":
-        case "Physics2::MotorJointAngularOffset":
-        case "Physics2::MotorJointCorrectionFactor":
-        case "Physics2::MotorJointMaxForce":
-        case "Physics2::MotorJointMaxTorque":
-        case "Physics2::MotorJointOffset":
-        case "Physics2::MouseJointDampingRatio":
-        case "Physics2::MouseJointFrequency":
-        case "Physics2::MouseJointMaxForce":
-        case "Physics2::PrismaticJointLimits":
-        case "Physics2::PrismaticJointMaxMotorForce":
-        case "Physics2::PrismaticJointMotorSpeed":
-        case "Physics2::RevoluteJointLimits":
-        case "Physics2::RevoluteJointMaxMotorTorque":
-        case "Physics2::RopeJointMaxLength":
-        case "Physics2::WeldJointDampingRatio":
-        case "Physics2::WeldJointFrequency":
-        case "Physics2::WheelJointDampingRatio":
-        case "Physics2::WheelJointFrequency":
-        case "Physics2::RevoluteJointMotorSpeed":
-        case "Physics2::EnableRevoluteJointLimits":
-        case "Physics2::WheelJointMaxMotorTorque":
-        case "Physics2::WheelJointMotorSpeed":
+        case 224:
+        case 225:
+        case 226:
+        case 227:
+        case 228:
+        case 229:
+        case 230:
+        case 231:
+        case 232:
+        case 233:
+        case 234:
+        case 235:
+        case 236:
+        case 237:
+        case 238:
+        case 239:
+        case 240:
+        case 241:
+        case 242:
+        case 243:
+        case 244:
+        case 245:
+        case 246:
+        case 247:
+        case 248:
+        case 249:
+        case 250:
+        case 251:
+        case 252:
+        case 253:
+        case 254:
+        case 255:
                 this.state.physics().adjustJoint(this.type_GDInstruction, this);
                 return true;
-        case "Physics2::Gravity": {
+        case 256: {
                 auto jo335 = this.state.physics(); auto jo336 = this.n(2); jo335.gravity(jo336, this.n(3));
                 return true;
             }
-        case "Physics2::TimeScale": {
+        case 257: {
                 auto jo337 = this.state.physics(); jo337.timeScale(this.n(2));
                 return true;
             }
-        case "Physics2::JointReactionForce": {
+        case 258: {
                 auto jo338 = this.state.physics(); return this.inverted_GDInstruction != this.matches(jo338.reactionForce(int(jdoubleToInt(this.n(2)))), 3);
             }
-        case "Physics2::MouseJointTarget": {
+        case 259: {
                 auto jo339 = this.state.physics(); auto jo340 = int(jdoubleToInt(this.n(2))); auto jo341 = this.n(3); jo339.target(jo340, jo341, this.n(4));
                 return true;
             }
-        case "Physics2::Remove joint": {
+        case 260: {
                 auto jo342 = this.state.physics(); jo342.remove(int(jdoubleToInt(this.n(2))));
                 return true;
             }
-        case "HasAnyTouchOrMouseStarted":
-        case "HasAnyTouchStarted":
+        case 261:
+        case 262:
                 return this.inverted_GDInstruction != this.state.touchStarted;
-        case "KeyFromTextJustPressed": {
+        case 263: {
                 auto jo343 = this.state; return this.inverted_GDInstruction != jo343.justPressed(this.s(1));
             }
-        case "SetBooleanVariable": {
+        case 264: {
                 if (String::contains(name, ".")) {
                     JObject@ booleanOwner = this.owner(name);
                     bool current = this.variables.has(booleanOwner, name) && Boolean::TRUE.equals(this.variables.get(booleanOwner, name));
@@ -2832,7 +2961,7 @@ class GDInstruction : GDInstructionOperands
                 auto jo344 = this.state.eventNumbers; jo344.put(jbox(name), Double::valueOf((this.flag((cast<JDouble>(this.state.eventNumbers.getOrDefault(jbox(name), Double::valueOf(0.0)))).doubleValue() != 0.0) ? 1.0 : 0.0)));
                 return true;
             }
-        case "BooleanVariable": {
+        case 265: {
                 if (String::contains(name, ".")) {
                     JObject@ booleanOwner = this.owner(name);
                     bool current = this.variables.has(booleanOwner, name) && Boolean::TRUE.equals(this.variables.get(booleanOwner, name));
@@ -2840,19 +2969,19 @@ class GDInstruction : GDInstructionOperands
                 }
                 return this.inverted_GDInstruction != (((cast<JDouble>(this.state.eventNumbers.getOrDefault(jbox(name), Double::valueOf(0.0)))).doubleValue() != 0.0) == Boolean::parseBoolean(this.p(1)));
             }
-        case "VarGlobalTxt": {
+        case 266: {
                 {
                     string variable = this.structurePath(name);
                     string value = (this.variables.has(this.game, variable) ? jstr(this.variables.get(this.game, variable)) : (jstringOf(this.game.implicitStructureStrings.getOrDefault(jbox(variable), jbox("")))));
                     auto jo345 = String::compareTo(value, this.s(2)); return this.inverted_GDInstruction != GDInstructionOperands::compare(jo345, this.p(1), 0);
                 }
             }
-        case "BuiltinCommonInstructions::CompareStrings": {
+        case 267: {
                 if (String::endsWith(name, ".ObjectName()") && this.state.hasPointerInput()) {
                     this.collect(String::substring(name, 0, int(name.length()) - int(".ObjectName()".length())), this.selection);
                     { Iterator@ jeach41 = this.selection.iterator(); while (jeach41.hasNext()) {
                         GDGameLayer@ candidate = cast<GDGameLayer>(jeach41.next());
-                        string jo346; JUnknownTemporaryType jo347; if ((this.state.pressing(candidate) || this.state.clicked(candidate)) && (((jo346 = candidate.gdObject.name) == jo346 || true) && ((jo347 = String::compareTo(jo346, this.s(2))) == jo347 || true) && GDInstructionOperands::compare(jo347, this.p(1), 0))) {
+                        string jo346; int jo347; if ((this.state.pressing(candidate) || this.state.clicked(candidate)) && (((jo346 = candidate.gdObject.name) == jo346 || true) && ((jo347 = String::compareTo(jo346, this.s(2))) == jo347 || true) && GDInstructionOperands::compare(jo347, this.p(1), 0))) {
                             return !this.inverted_GDInstruction;
                         }
                     } }
@@ -2860,40 +2989,40 @@ class GDInstruction : GDInstructionOperands
                 }
                 auto jo348 = this.s(0); auto jo349 = String::compareTo(jo348, this.s(2)); return this.inverted_GDInstruction != GDInstructionOperands::compare(jo349, this.p(1), 0);
             }
-        case "TimerPaused": {
+        case 268: {
                 auto jo350 = this.state; return this.inverted_GDInstruction != jo350.timerPaused(this.s(1));
             }
-        case "PauseTimer": {
+        case 269: {
                 auto jo351 = this.state; jo351.pauseTimer(this.s(1), true);
                 return true;
             }
-        case "UnPauseTimer": {
+        case 270: {
                 auto jo352 = this.state; jo352.pauseTimer(this.s(1), false);
                 return true;
             }
-        case "RepeatEveryXSeconds::Repeat": {
+        case 271: {
                 auto jo353 = this.state; auto jo354 = this.s(1); return this.inverted_GDInstruction != jo353.repeatEvery(jo354, this.n(2));
             }
-        case "Timer": {
+        case 272: {
                 auto jo355 = this.state; return this.inverted_GDInstruction != (jo355.timerSeconds(this.s(2)) >= this.n(1));
             }
-        case "KeyFromTextReleased": {
+        case 273: {
                 auto jo356 = this.state; return this.inverted_GDInstruction != jo356.justReleased(this.s(1));
             }
-        case "CompareTimer": {
+        case 274: {
                 auto jo357 = this.state; return this.inverted_GDInstruction != this.matches(jo357.timerSeconds(this.s(1)), 2);
             }
-        case "Inventories::HasItem": {
+        case 275: {
                 string item = this.s(2);
                 string itemCount = "Inventories." + this.s(1) + "." + item + ".Count";
                 return this.inverted_GDInstruction != (!item.isEmpty() && this.variables.has(this.scene, itemCount) && 0.0 < (cast<Number>(this.variables.get(this.scene, itemCount))).doubleValue());
             }
-        case "Inventories::AddItem":
-        case "Inventories::RemoveItem": {
+        case 276:
+        case 277: {
                 auto jo358 = (cast<GDNode>(this.behaviorExpressions_GDInstruction.get(jbox(this.type_GDInstruction)))); return jo358.processExtensionParams(array<JObject@> = {jbox(""), jbox(this.s(1)), jbox(this.s(2))}, array<int>(3), array<int64>(3), array<float>(3));
             }
-        case "Sticker::IsStuck":
-        case "Sticker::Sticker::IsStuck": {
+        case 278:
+        case 279: {
                 {
                     int first = ((this.type_GDInstruction == "Sticker::IsStuck") ? 1 : 0);
                     auto jo359 = this.p(first); this.collect(jo359, this.selection);
@@ -2933,7 +3062,7 @@ class GDInstruction : GDInstructionOperands
                     return this.inverted_GDInstruction;
                 }
             }
-        case "Distance": {
+        case 280: {
                 if (this.distanceTargets_GDInstruction) {
                     return this.selectDistanceTargets();
                 }
@@ -2964,26 +3093,26 @@ class GDInstruction : GDInstructionOperands
                 } }
                 return false;
             }
-        case "LinkTools::LinkPathFinding::MoveTo":
-        case "LinkTools::LinkPathFinding::ForgetPath":
-        case "LinkTools::LinkPathFinding::HasReachedNode":
-        case "LinkTools::LinkPathFinding::HasReachedDestination":
-        case "LinkTools::LinkPathFinding::IsMoving":
+        case 281:
+        case 282:
+        case 283:
+        case 284:
+        case 285:
                 return this.inverted_GDInstruction != GDLinkedGrid::pathAction(this, String::substring(this.type_GDInstruction, String::lastIndexOf(this.type_GDInstruction, "::") + 2));
-        case "LinkTools::CanReach":
+        case 286:
                 return this.canReach(picked);
-        case "LinkTools::CanReachWithMaxWeight":
-        case "LinkTools::CanReachWithMaxLength":
+        case 287:
+        case 288:
                 return this.inverted_GDInstruction != GDLinkedGrid::reach(this, this.resultNode_GDInstruction, (this.type_GDInstruction == "LinkTools::CanReachWithMaxWeight"));
-        case "Isometry::SnapObjectToIsometricVirtualGrid":
+        case 289:
                 return GDLinkedGrid::snap(this);
-        case "LinkTools::LinkIsometricRectangularNeighbors":
+        case 290:
                 return GDLinkedGrid::linkIsometric(this);
-        case "MinesweeperFunctions::CalculateGridNeighbors":
+        case 291:
                 return this.calculateGridNeighbors();
-        case "LinkTools::LinkHexagonalNeighbors":
+        case 292:
                 return this.linkHexagonalNeighbors(picked);
-        case "LinkedObjects::PickObjectsLinkedTo": {
+        case 293: {
                 auto jo360 = this.p(1); this.collect(jo360, this.selection);
                 ArrayList@ sources = ArrayList().jinit_ArrayList();
                 this.collect(this.p(2), sources);
@@ -3012,7 +3141,7 @@ class GDInstruction : GDInstructionOperands
                 } }
                 return this.inverted_GDInstruction != foundLink;
             }
-        case "LinkedObjects::RemoveLinkBetween": {
+        case 294: {
                 auto jo361 = this.p(1); this.collect(jo361, this.selection);
                 ArrayList@ linkedPartners = ArrayList().jinit_ArrayList();
                 this.collect(this.p(2), linkedPartners);
@@ -3026,7 +3155,7 @@ class GDInstruction : GDInstructionOperands
                 } }
                 return true;
             }
-        case "LinkedObjects::RemoveAllLinksOf": {
+        case 295: {
                 auto jo362 = this.p(1); this.collect(jo362, this.selection);
                 { auto@ jeach52 = picked; for (uint jindex52 = 0; jindex52 < jeach52.length(); jindex52++) {
                     GDGameLayer@ selectedOwner = jeach52[jindex52];
@@ -3042,10 +3171,10 @@ class GDInstruction : GDInstructionOperands
                 } }
                 return true;
             }
-        case "RectangleMovement::MoveToNearestCorner":
-        case "RectangleMovement::MoveAlongBorderOfObject":
+        case 296:
+        case 297:
                 return this.followRectangleBorder(picked);
-        case "LinkedObjects::LinkObjects": {
+        case 298: {
                 auto jo363 = this.p(1); this.collect(jo363, this.selection);
                 if (this.createdOrbitTarget_GDInstruction && this.selection.size() > 1) {
                     this.selection.subList(0, this.selection.size() - 1).clear();
@@ -3076,31 +3205,31 @@ class GDInstruction : GDInstructionOperands
                 } }
                 return true;
             }
-        case "CharacterMovement::ChooseAnimationDirection":
+        case 299:
                 return this.objects(this.p(1), index, picked);
-        case "PickRandomInstance":
-        case "AjoutHasard":
+        case 300:
+        case 301:
                 return this.objects((this.p(1).isEmpty() ? name : this.p(1)), index, picked);
-        case "ObjectStack::Contains":
-        case "ObjectStack::ContainsAt":
-        case "ObjectStack::HasOnTop":
-        case "ObjectStack::ContainsBetween":
+        case 302:
+        case 303:
+        case 304:
+        case 305:
                 return this.objects(this.p(3), index, picked);
-        case "SnapToGrid::SnapObjectToVirtualGrid":
+        case 306:
                 return this.objects(this.p(1), index, picked);
-        case "AjoutObjConcern":
-        case "PickAllInstances": {
+        case 307:
+        case 308: {
                 auto jo364 = (this.p(1).isEmpty() ? name : this.p(1)); this.collect(jo364, this.selection);
                 return !this.inverted_GDInstruction;
             }
-        case "Raycaster3D::RaycastFromCameraCenter":
+        case 309:
                 return this.inverted_GDInstruction != this.castViewRay(picked);
-        case "SceneInstancesCount":
+        case 310:
                 return this.inverted_GDInstruction != this.matches(this.countInstances(this.p(1), false), 2);
-        case "BuiltinCommonInstructions::CompareNumbers":
-        case "Egal":
+        case 311:
+        case 312:
                 return this.inverted_GDInstruction != this.matches(this.n(0), 1);
-        case "RenderToSprite::RenderObject": {
+        case 313: {
                 {
                     auto jo365 = this.p(1); this.collect(jo365, this.selection);
                     if (this.selection.isEmpty()) {
@@ -3115,7 +3244,7 @@ class GDInstruction : GDInstructionOperands
                     auto jo366 = this.state; return jo366.renderStroke(this.sourceLayer(this.selection), target);
                 }
             }
-        case "AllBinaryProject::Show": {
+        case 314: {
                 {
                     auto jo367 = this.p(1); this.collect(jo367, this.selection);
                     if (this.selection.isEmpty()) {
@@ -3129,7 +3258,7 @@ class GDInstruction : GDInstructionOperands
                     return true;
                 }
             }
-        case "RenderToSprite::RenderScene": {
+        case 315: {
                 {
                     auto jo371 = this.p(1); this.collect(jo371, this.selection);
                     if (this.selection.isEmpty()) {
@@ -3143,7 +3272,7 @@ class GDInstruction : GDInstructionOperands
                     return true;
                 }
             }
-        case "FixCamera": {
+        case 316: {
                 {
                     auto jo378 = this.p(1); this.collect(jo378, this.selection);
                     if (this.selection.isEmpty()) {
@@ -3159,8 +3288,8 @@ class GDInstruction : GDInstructionOperands
                     return true;
                 }
             }
-        case "CentreCamera":
-        case "CenterCameraOnObject": {
+        case 317:
+        case 318: {
                 auto jo383 = this.p(1); this.collect(jo383, this.selection);
                 if (!this.selection.isEmpty()) {
                     GDObject@ focus = (cast<GDGameLayer>(this.selection.get(0))).gdObject;
@@ -3171,7 +3300,7 @@ class GDInstruction : GDInstructionOperands
                         this.state.centerWorldView(camera, left, top);
                         return true;
                     }
-                    JUnknownTemporaryType jo384; bool physicsTarget = this.state.hasPhysics() && (((jo384 = this.state.physics()) == jo384 || true) && jo384.hasAnchor(cast<GDGameLayer>(this.selection.get(0)), "Center"));
+                    GDPhysicsWorld@ jo384; bool physicsTarget = this.state.hasPhysics() && (((@jo384 = this.state.physics()) is null || true) && jo384.hasAnchor(cast<GDGameLayer>(this.selection.get(0)), "Center"));
                     if (physicsTarget && (String::equalsIgnoreCase("yes", this.p(2)) || String::equalsIgnoreCase("true", this.p(2)))) {
                         auto jo385 = this.state.physics(); jo385.followCamera(camera, cast<GDGameLayer>(this.selection.get(0)));
                     }
@@ -3183,9 +3312,9 @@ class GDInstruction : GDInstructionOperands
                 }
                 return true;
             }
-        case "SceneJustResumed":
+        case 319:
                 return this.inverted_GDInstruction != this.state.resumed;
-        case "WithThreeJS::Rotate3DCameraLikeHead": {
+        case 320: {
                 int sign = (("-" == this.p(1)) ? -1 : 1);
                 if (("=" == this.p(1))) {
                     this.state.cameraPitch = 0.0;
@@ -3199,34 +3328,34 @@ class GDInstruction : GDInstructionOperands
                 }
                 return true;
             }
-        case "ChangeTimeScale": {
+        case 321: {
                 double scale = this.n(1);
                 if (0.0 <= scale && Double::isFinite(scale)) {
                     this.state.timeScale = scale;
                 }
                 return true;
             }
-        case "ChangeLayerTimeScale": {
+        case 322: {
                 double layerScale = this.n(2);
                 if (0.0 <= layerScale && Double::isFinite(layerScale)) {
                     auto jo390 = this.state.layerTimeScale; auto jo391 = jbox(this.s(1)); jo390.put(jo391, Double::valueOf(layerScale));
                 }
                 return true;
             }
-        case "TimeScale":
+        case 323:
                 return this.inverted_GDInstruction != this.matches(this.state.timeScale, 1);
-        case "CameraCenterX": {
+        case 324: {
                 auto jo392 = this.state; return this.inverted_GDInstruction != this.matches(double(jo392.cameraLeft(this.s(3))) + double(this.util.SceneWindowWidth()) / 2.0, 1);
             }
-        case "CameraCenterY": {
+        case 325: {
                 auto jo393 = this.state; return this.inverted_GDInstruction != this.matches(double(jo393.cameraTop(this.s(3))) + double(this.util.SceneWindowHeight()) / 2.0, 1);
             }
-        case "LayerTimeScale": {
+        case 326: {
                 auto jo394 = this.state.layerTimeScale; auto jo395 = jbox(this.s(1)); return this.inverted_GDInstruction != this.matches((cast<JDouble>(jo394.getOrDefault(jo395, Double::valueOf(1.0)))).doubleValue(), 2);
             }
         default:
                 return this.objects(name, index, picked);
-        }
+        } }
         return false;
     }
     
@@ -3354,10 +3483,10 @@ class GDInstruction : GDInstructionOperands
             return double(stack.indexOf(this.sourceLayer(elements)));
         }
         if (String::endsWith(name, ".ObjectSpawner::SpawnerCapacity")) {
-            return double(this.state.spawner(layer).capacity);
+            return double(this.state.spawner(layer).capacity_jfield);
         }
         if (String::endsWith(name, ".ObjectSpawner::SpawnPeriod")) {
-            return this.state.spawner(layer).period;
+            return this.state.spawner(layer).period_jfield;
         }
         if (String::endsWith(name, "::AimingAngle") || String::contains(name, ".PlayingCard::")) {
             return GDInstructionOperands::behaviorValue(layer, function, argument);
@@ -4426,23 +4555,70 @@ class GDInstruction : GDInstructionOperands
             }
             return Boolean::TRUE.equals(result);
         }
-        switch (this.type_GDInstruction) {
-        case "Tween::Exists":
-        case "Tween::HasFinished": {
+        { string jswitch12 = this.type_GDInstruction; int jcase12 = -1;
+        switch (int(jswitch12.length())) {
+        case 13: if (jswitch12 == "Tween::Exists") { jcase12 = 0; } else if (jswitch12 == "Video::Volume") { jcase12 = 39; } else if (jswitch12 == "AnimationName") { jcase12 = 95; } break;
+        case 18: if (jswitch12 == "Tween::HasFinished") { jcase12 = 1; } else if (jswitch12 == "CompareObjectTimer") { jcase12 = 3; } else if (jswitch12 == "Video::CurrentTime") { jcase12 = 40; } else if (jswitch12 == "Physics2::IsStatic") { jcase12 = 88; } break;
+        case 16: if (jswitch12 == "Tween::IsPlaying") { jcase12 = 2; } else if (jswitch12 == "Video::WasPaused") { jcase12 = 34; } else if (jswitch12 == "IsCursorOnObject") { jcase12 = 97; } break;
+        case 47: if (jswitch12 == "AnimatableCapability::AnimatableBehavior::Index") { jcase12 = 4; } else if (jswitch12 == "PanelSpriteButton::PanelSpriteButton::IsClicked") { jcase12 = 75; } else if (jswitch12 == "PanelSpriteButton::PanelSpriteButton::IsPressed") { jcase12 = 80; } break;
+        case 41: if (jswitch12 == "OpacityCapability::OpacityBehavior::Value") { jcase12 = 5; } break;
+        case 73: if (jswitch12 == "SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsDirectionPushed4Way") { jcase12 = 6; } else if (jswitch12 == "SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsDirectionPushed8Way") { jcase12 = 7; } break;
+        case 71: if (jswitch12 == "TopDownMovementBehavior::TopDownMovementBehavior::IsMovementAngleAround") { jcase12 = 8; } break;
+        case 33: if (jswitch12 == "TopDownMovementBehavior::IsMoving") { jcase12 = 9; } break;
+        case 8: if (jswitch12 == "Distance") { jcase12 = 10; } else if (jswitch12 == "VarObjet") { jcase12 = 54; } break;
+        case 6: if (jswitch12 == "ZOrder") { jcase12 = 11; } else if (jswitch12 == "Sprite") { jcase12 = 16; } break;
+        case 4: if (jswitch12 == "Plan") { jcase12 = 12; } else if (jswitch12 == "PosX") { jcase12 = 44; } else if (jswitch12 == "PosY") { jcase12 = 45; } break;
+        case 24: if (jswitch12 == "TileMap::TilemapJsonFile") { jcase12 = 13; } else if (jswitch12 == "ObjectVariableChildCount") { jcase12 = 46; } else if (jswitch12 == "Turret::Turret::IsMoving") { jcase12 = 69; } break;
+        case 20: if (jswitch12 == "TileMap::DisplayMode") { jcase12 = 14; } else if (jswitch12 == "Physics2::IsSleeping") { jcase12 = 23; } else if (jswitch12 == "NumberObjectVariable") { jcase12 = 55; } else if (jswitch12 == "StringObjectVariable") { jcase12 = 56; } break;
+        case 19: if (jswitch12 == "TileMap::LayerIndex") { jcase12 = 15; } else if (jswitch12 == "TextObject::Opacity") { jcase12 = 43; } else if (jswitch12 == "Physics2::Collision") { jcase12 = 91; } else if (jswitch12 == "AngleOfDisplacement") { jcase12 = 101; } break;
+        case 63: if (jswitch12 == "PathfindingBehavior::PathfindingBehavior::MovementAngleIsAround") { jcase12 = 17; } else if (jswitch12 == "PlatformBehavior::PlatformerObjectBehavior::IsMovingEvenALittle") { jcase12 = 71; } else if (jswitch12 == "CancellableDraggable::CancellableDraggable::DraggingIsCancelled") { jcase12 = 86; } break;
+        case 26: if (jswitch12 == "PathfindingBehavior::Speed") { jcase12 = 18; } else if (jswitch12 == "Physics2::JointFirstObject") { jcase12 = 24; } else if (jswitch12 == "PlatformBehavior::IsMoving") { jcase12 = 70; } else if (jswitch12 == "DraggableBehavior::Dragged") { jcase12 = 85; } else if (jswitch12 == "DraggableBehavior::Dropped") { jcase12 = 87; } else if (jswitch12 == "Physics2::CollisionStarted") { jcase12 = 90; } break;
+        case 17: if (jswitch12 == "BehaviorActivated") { jcase12 = 19; } else if (jswitch12 == "Video::WasPlaying") { jcase12 = 33; } else if (jswitch12 == "CompareObjectText") { jcase12 = 51; } else if (jswitch12 == "ObjectTimerPaused") { jcase12 = 77; } break;
+        case 27: if (jswitch12 == "CharacterMovement::IsMoving") { jcase12 = 20; } else if (jswitch12 == "PlatformBehavior::IsJumping") { jcase12 = 68; } else if (jswitch12 == "PlatformBehavior::IsFalling") { jcase12 = 72; } else if (jswitch12 == "PlatformBehavior::IsOnFloor") { jcase12 = 74; } break;
+        case 38: if (jswitch12 == "NavMeshPathfinding::DestinationReached") { jcase12 = 21; } break;
+        case 29: if (jswitch12 == "NavMeshPathfinding::PathFound") { jcase12 = 22; } else if (jswitch12 == "Checkbox::Checkbox::IsChecked") { jcase12 = 58; } break;
+        case 30: if (jswitch12 == "PathfindingBehavior::PathFound") { jcase12 = 25; } else if (jswitch12 == "Physics2::LinearVelocityLength") { jcase12 = 89; } break;
+        case 39: if (jswitch12 == "ScalableCapability::ScalableBehavior::X") { jcase12 = 26; } else if (jswitch12 == "ScalableCapability::ScalableBehavior::Y") { jcase12 = 27; } break;
+        case 45: if (jswitch12 == "ResizableCapability::ResizableBehavior::Width") { jcase12 = 28; } break;
+        case 46: if (jswitch12 == "ResizableCapability::ResizableBehavior::Height") { jcase12 = 29; } else if (jswitch12 == "LevelSelector::LevelSelector::IsAnyLevelChosen") { jcase12 = 60; } else if (jswitch12 == "AnimatableCapability::AnimatableBehavior::Name") { jcase12 = 94; } break;
+        case 10: if (jswitch12 == "ScaleWidth") { jcase12 = 30; } break;
+        case 23: if (jswitch12 == "BBText::IsWrappingWidth") { jcase12 = 31; } else if (jswitch12 == "ObjectVariableAsBoolean") { jcase12 = 48; } else if (jswitch12 == "IsTotalForceAngleAround") { jcase12 = 102; } break;
+        case 22: if (jswitch12 == "Video::ToggleRequested") { jcase12 = 32; } break;
+        case 11: if (jswitch12 == "Video::Play") { jcase12 = 35; } else if (jswitch12 == "Video::Mute") { jcase12 = 37; } else if (jswitch12 == "Video::Loop") { jcase12 = 38; } else if (jswitch12 == "ObjectTimer") { jcase12 = 78; } else if (jswitch12 == "HasNoForces") { jcase12 = 84; } break;
+        case 12: if (jswitch12 == "Video::Pause") { jcase12 = 36; } break;
+        case 7: if (jswitch12 == "Opacity") { jcase12 = 41; } else if (jswitch12 == "Visible") { jcase12 = 63; } break;
+        case 14: if (jswitch12 == "CompareOpacity") { jcase12 = 42; } else if (jswitch12 == "CollisionPoint") { jcase12 = 92; } else if (jswitch12 == "SourisSurObjet") { jcase12 = 96; } else if (jswitch12 == "AnimationEnded") { jcase12 = 99; } break;
+        case 21: if (jswitch12 == "BooleanObjectVariable") { jcase12 = 47; } break;
+        case 44: if (jswitch12 == "TextInput::TextInputObject::IsInputSubmitted") { jcase12 = 49; } break;
+        case 35: if (jswitch12 == "TextInput::TextInputObject::Focused") { jcase12 = 50; } else if (jswitch12 == "SpineObject::SpineObject::Animation") { jcase12 = 93; } break;
+        case 32: if (jswitch12 == "TextInput::TextInputObject::Text") { jcase12 = 52; } break;
+        case 53: if (jswitch12 == "TextContainerCapability::TextContainerBehavior::Value") { jcase12 = 53; } break;
+        case 15: if (jswitch12 == "IsEffectEnabled") { jcase12 = 57; } else if (jswitch12 == "AnimationEnded2") { jcase12 = 100; } break;
+        case 52: if (jswitch12 == "PanelSpriteSlider::PanelSpriteSlider::IsBeingDragged") { jcase12 = 59; } break;
+        case 34: if (jswitch12 == "TopDownMovementBehavior::XVelocity") { jcase12 = 61; } else if (jswitch12 == "TopDownMovementBehavior::YVelocity") { jcase12 = 62; } else if (jswitch12 == "ButtonStates::ButtonFSM::IsClicked") { jcase12 = 76; } else if (jswitch12 == "ButtonStates::ButtonFSM::IsHovered") { jcase12 = 79; } else if (jswitch12 == "ButtonStates::ButtonFSM::IsPressed") { jcase12 = 81; } break;
+        case 9: if (jswitch12 == "Invisible") { jcase12 = 64; } else if (jswitch12 == "Animation") { jcase12 = 66; } break;
+        case 5: if (jswitch12 == "Arret") { jcase12 = 65; } break;
+        case 25: if (jswitch12 == "PlatformBehavior::CanJump") { jcase12 = 67; } break;
+        case 28: if (jswitch12 == "PlatformBehavior::IsOnLadder") { jcase12 = 73; } break;
+        case 48: if (jswitch12 == "FlippableCapability::FlippableBehavior::FlippedX") { jcase12 = 82; } else if (jswitch12 == "FlippableCapability::FlippableBehavior::FlippedY") { jcase12 = 83; } break;
+        case 59: if (jswitch12 == "AnimatableCapability::AnimatableBehavior::HasAnimationEnded") { jcase12 = 98; } break; }
+        switch (jcase12) {
+        case 0:
+        case 1: {
                 auto jo441 = this.state.tweens; return jo441.finished(layer, this.s(2));
             }
-        case "Tween::IsPlaying": {
+        case 2: {
                 auto jo442 = this.state.tweens; return jo442.playing(layer, this.s(2));
             }
-        case "CompareObjectTimer": {
+        case 3: {
                 auto jo443 = this.state; return this.matches(jo443.objectSeconds(layer, this.s(1)), 2);
             }
-        case "AnimatableCapability::AnimatableBehavior::Index":
+        case 4:
                 return this.matches(anyType.animation, 2);
-        case "OpacityCapability::OpacityBehavior::Value":
+        case 5:
                 return this.matches(anyType.opacity, 2);
-        case "SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsDirectionPushed4Way":
-        case "SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsDirectionPushed8Way": {
+        case 6:
+        case 7: {
                 if (!((cast<SoftJoystickInterface>(anyType) !is null)) || !this.state.pointerDown()) {
                     return false;
                 }
@@ -4463,12 +4639,12 @@ class GDInstruction : GDInstructionOperands
                 string pushed = (Math::abs(stickX) > Math::abs(stickY) ? ((stickX < 0.0 ? "Left" : "Right")) : ((stickY < 0.0 ? "Down" : "Up")));
                 return String::equalsIgnoreCase(pushed, this.s(1));
             }
-        case "TopDownMovementBehavior::TopDownMovementBehavior::IsMovementAngleAround": {
+        case 8: {
                 auto jo445 = this.state.topDown; auto jo446 = this.n(2); return jo445.movingAround(layer, jo446, this.n(3));
             }
-        case "TopDownMovementBehavior::IsMoving":
+        case 9:
                 return this.state.topDown.moving(layer) || layer.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled() != 0 || layer.getVelocityProperties().getVelocityYBasicDecimalP().getUnscaled() != 0;
-        case "Distance": {
+        case 10: {
                 ArrayList@ distanceTargets = ArrayList().jinit_ArrayList();
                 this.collect(this.p(1), distanceTargets);
                 double limit = this.n(2);
@@ -4480,54 +4656,54 @@ class GDInstruction : GDInstructionOperands
                 } }
                 return false;
             }
-        case "ZOrder":
-        case "Plan":
+        case 11:
+        case 12:
                 return this.matches(anyType.zOrder - anyType.placementDepthBase, 1);
-        case "TileMap::TilemapJsonFile": {
+        case 13: {
                 auto jo447 = layer.tiledScene.file; return (jo447 == this.p(1));
             }
-        case "TileMap::DisplayMode": {
+        case 14: {
                 auto jo448 = layer.tiledScene.mode; return (jo448 == this.s(1));
             }
-        case "TileMap::LayerIndex":
+        case 15:
                 return this.matches(layer.tiledScene.index, 1);
-        case "Sprite":
+        case 16:
                 return this.matches(layer.getIndexedAnimationInterface().getFrame(), 1);
-        case "PathfindingBehavior::PathfindingBehavior::MovementAngleIsAround": {
+        case 17: {
                 auto jo449 = this.state.paths; auto jo450 = this.n(2); return jo449.movingAround(layer, jo450, this.n(3));
             }
-        case "PathfindingBehavior::Speed":
+        case 18:
                 return this.matches(this.state.paths.speed(layer), 2);
-        case "BehaviorActivated": {
+        case 19: {
                 auto jo451 = this.state; return jo451.enabled(layer, this.p(1));
             }
-        case "CharacterMovement::IsMoving": {
+        case 20: {
                 GDInstructionState@ jo452; return this.state.topDown.moving(layer) || (((@jo452 = this.state) is null || true) && jo452.enabled(layer, this.p(2)) && this.state.navigation.distanceSquared(layer) > 9);
             }
-        case "NavMeshPathfinding::DestinationReached":
+        case 21:
                 return this.state.navigation.reached(layer);
-        case "NavMeshPathfinding::PathFound":
+        case 22:
                 return this.state.navigation.found(layer);
-        case "Physics2::IsSleeping":
+        case 23:
                 return this.state.physics().sleeping(layer);
-        case "Physics2::JointFirstObject": {
+        case 24: {
                 auto jo453 = this.state.physics(); return jo453.firstJointBody(layer, int(jdoubleToInt(this.n(2))));
             }
-        case "PathfindingBehavior::PathFound":
+        case 25:
                 return this.state.paths.found(layer);
-        case "ScalableCapability::ScalableBehavior::X":
+        case 26:
                 return this.matches(anyType.scaleX, 2);
-        case "ScalableCapability::ScalableBehavior::Y":
+        case 27:
                 return this.matches(anyType.scaleY, 2);
-        case "ResizableCapability::ResizableBehavior::Width":
+        case 28:
                 return this.matches(anyType.width, 2);
-        case "ResizableCapability::ResizableBehavior::Height":
+        case 29:
                 return this.matches(anyType.height, 2);
-        case "ScaleWidth":
+        case 30:
                 return this.matches(anyType.scaleX, 1);
-        case "BBText::IsWrappingWidth":
+        case 31:
                 return this.matches(layer.textStyle().wrap, 1);
-        case "Video::ToggleRequested": {
+        case 32: {
                 {
                     auto jo454 = this.util.MouseX(); if (!this.state.overPointer(layer, jo454, this.util.MouseY())) {
                         return anyType.video.toggleRequested(false);
@@ -4556,162 +4732,162 @@ class GDInstruction : GDInstructionOperands
                     return anyType.video.toggleRequested(this.state.clicked(layer));
                 }
             }
-        case "Video::WasPlaying":
+        case 33:
                 return anyType.video.wasPlaying();
-        case "Video::WasPaused":
+        case 34:
                 return !anyType.video.wasPlaying();
-        case "Video::Play":
+        case 35:
                 return anyType.video.playing();
-        case "Video::Pause":
+        case 36:
                 return !anyType.video.playing();
-        case "Video::Mute":
+        case 37:
                 return anyType.video.muted();
-        case "Video::Loop":
+        case 38:
                 return anyType.video.looping();
-        case "Video::Volume":
+        case 39:
                 return this.matches(anyType.video.volume(), 1);
-        case "Video::CurrentTime":
+        case 40:
                 return this.matches(anyType.video.time(), 1);
-        case "Opacity":
-        case "CompareOpacity":
-        case "TextObject::Opacity":
+        case 41:
+        case 42:
+        case 43:
                 return this.matches(anyType.opacity, 1);
-        case "PosX":
+        case 44:
                 return this.matches(anyType.X(), 1);
-        case "PosY":
+        case 45:
                 return this.matches(anyType.Y(), 1);
-        case "ObjectVariableChildCount":
+        case 46:
                 return this.matches(this.variables.count(anyType, this.structurePath(this.p(1))), 2);
-        case "BooleanObjectVariable": {
+        case 47: {
                 string booleanPath = (String::contains(this.p(1), "[") ? this.structurePath(this.p(1)) : this.p(1));
                 return (this.variables.has(anyType, booleanPath) && Boolean::TRUE.equals(this.variables.get(anyType, booleanPath))) == Boolean::parseBoolean(this.p(2));
             }
-        case "ObjectVariableAsBoolean":
+        case 48:
                 return Boolean::TRUE.equals(this.variables.get(anyType, this.p(1))) == Boolean::parseBoolean(this.p(2));
-        case "TextInput::TextInputObject::IsInputSubmitted":
+        case 49:
                 return this.isSubmitted(layer);
-        case "TextInput::TextInputObject::Focused":
+        case 50:
                 return layer.getDimensionalBehavior().getAnimationBehavior().hasFocus();
-        case "CompareObjectText":
-        case "TextInput::TextInputObject::Text": {
+        case 51:
+        case 52: {
                 auto jo455 = layer.Text(); auto jo456 = String::compareTo(jo455, this.s(2)); return GDInstructionOperands::compare(jo456, this.p(1), 0);
             }
-        case "TextContainerCapability::TextContainerBehavior::Value": {
+        case 53: {
                 auto jo457 = layer.Text(); auto jo458 = String::compareTo(jo457, this.s(3)); return GDInstructionOperands::compare(jo458, this.p(2), 0);
             }
-        case "VarObjet":
+        case 54:
                 if (String::contains(this.p(3), ".Variable(") || (cast<JString>(this.variables.get(anyType, this.p(1))) !is null)) {
                     return this.matches(this.numericVariable(anyType, this.p(1)), 2);
                 }
-        case "NumberObjectVariable": {
+        case 55: {
                 JObject@ objectNumber = this.variables.get(anyType, this.p(1));
                 return this.matches(((cast<Number>(objectNumber) !is null) ? (cast<Number>(objectNumber)).doubleValue() : 0), 2);
             }
-        case "StringObjectVariable": {
+        case 56: {
                 string value = (this.variables.has(anyType, this.p(1)) ? this.variables.get(anyType, this.p(1)).toString() : "");
                 auto jo459 = String::compareTo(value, this.s(3)); return GDInstructionOperands::compare(jo459, this.p(2), 0);
             }
-        case "IsEffectEnabled": {
+        case 57: {
                 string effect = this.s(1);
                 return anyType.hasEffect(effect) && !("false" == jstringOf(this.state.effects(layer).get(jbox(effect))));
             }
-        case "Checkbox::Checkbox::IsChecked":
+        case 58:
                 return layer.control().checked();
-        case "PanelSpriteSlider::PanelSpriteSlider::IsBeingDragged":
+        case 59:
                 return this.state.enabled(layer, "PanelSpriteSlider") && this.state.pressing(layer);
-        case "LevelSelector::LevelSelector::IsAnyLevelChosen":
+        case 60:
                 return layer.selector.chosen > 0;
-        case "TopDownMovementBehavior::XVelocity":
+        case 61:
                 return this.matches(this.state.topDown.velocity(layer, true), 2);
-        case "TopDownMovementBehavior::YVelocity":
+        case 62:
                 return this.matches(this.state.topDown.velocity(layer, false), 2);
-        case "Visible":
+        case 63:
                 return layer.isVisible();
-        case "Invisible":
+        case 64:
                 return !layer.isVisible();
-        case "Arret":
+        case 65:
                 return layer.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled() == 0 && layer.getVelocityProperties().getVelocityYBasicDecimalP().getUnscaled() == 0 && layer.getVelocityProperties().getVelocityZBasicDecimalP().getUnscaled() == 0;
-        case "Animation":
+        case 66:
                 return this.matches(anyType.animation, 1);
-        case "PlatformBehavior::CanJump":
+        case 67:
                 return this.state.platforms.canJump(layer);
-        case "PlatformBehavior::IsJumping":
+        case 68:
                 return this.state.platforms.jumping(layer);
-        case "Turret::Turret::IsMoving": {
+        case 69: {
                 auto jo460 = layer.gdObject; return jo460.turret(this.p(1)).moving();
             }
-        case "PlatformBehavior::IsMoving":
+        case 70:
                 return this.state.platforms.moving(layer);
-        case "PlatformBehavior::PlatformerObjectBehavior::IsMovingEvenALittle":
+        case 71:
                 return this.state.platforms.movingEvenALittle(layer);
-        case "PlatformBehavior::IsFalling":
+        case 72:
                 return this.state.platforms.falling(layer);
-        case "PlatformBehavior::IsOnLadder":
+        case 73:
                 return this.state.platforms.onLadder(layer);
-        case "PlatformBehavior::IsOnFloor":
+        case 74:
                 return this.state.platforms.grounded(layer);
-        case "PanelSpriteButton::PanelSpriteButton::IsClicked":
-        case "ButtonStates::ButtonFSM::IsClicked":
+        case 75:
+        case 76:
                 return this.state.clicked(layer);
-        case "ObjectTimerPaused": {
+        case 77: {
                 auto jo461 = this.state; return jo461.objectTimerPaused(layer, this.s(1));
             }
-        case "ObjectTimer": {
+        case 78: {
                 auto jo462 = this.state; auto jo463 = this.s(1); return jo462.objectTimerReached(layer, jo463, this.n(2));
             }
-        case "ButtonStates::ButtonFSM::IsHovered": {
+        case 79: {
                 auto jo464 = this.util.MouseX(); return this.state.hovered(layer, jo464, this.util.MouseY());
             }
-        case "PanelSpriteButton::PanelSpriteButton::IsPressed":
-        case "ButtonStates::ButtonFSM::IsPressed":
+        case 80:
+        case 81:
                 return this.state.pressing(layer);
-        case "FlippableCapability::FlippableBehavior::FlippedX":
+        case 82:
                 return anyType.scaleX < 0.0f;
-        case "FlippableCapability::FlippableBehavior::FlippedY":
+        case 83:
                 return anyType.scaleY < 0.0f;
-        case "HasNoForces":
+        case 84:
                 return this.state.eventForces.speed(layer) == 0.0 && layer.isMovingX() == 0 && layer.isMovingY() == 0;
-        case "DraggableBehavior::Dragged": {
+        case 85: {
                 auto jo465 = this.state; return jo465.dragging(layer, this.p(1));
             }
-        case "CancellableDraggable::CancellableDraggable::DraggingIsCancelled":
+        case 86:
                 return this.state.dragCancelled(layer);
-        case "DraggableBehavior::Dropped":
+        case 87:
                 return this.state.dropped(layer);
-        case "Physics2::IsStatic":
+        case 88:
                 return this.state.physics().stationary(layer);
-        case "Physics2::LinearVelocityLength": {
+        case 89: {
                 auto jo466 = this.state.physics().velocity(layer, true); return this.matches(Math::hypot(jo466, this.state.physics().velocity(layer, false)), 2);
             }
-        case "Physics2::CollisionStarted":
-        case "Physics2::Collision": {
+        case 90:
+        case 91: {
                 ArrayList@ colliders = ArrayList().jinit_ArrayList();
                 this.collect(this.p(2), colliders);
                 auto jo467 = this.state.physics(); return jo467.touching(layer, colliders, ("Physics2::CollisionStarted" == this.type_GDInstruction));
             }
-        case "CollisionPoint": {
+        case 92: {
                 auto jo468 = this.state.platforms; auto jo469 = int(Math::round(this.n(1) + this.originX_GDInstruction * Math::abs(anyType.scaleX))); return jo468.contains(layer, jo469, int(Math::round(this.n(2) + this.originY_GDInstruction * Math::abs(anyType.scaleY))));
             }
-        case "SpineObject::SpineObject::Animation": {
+        case 93: {
                 auto jo470 = anyType.animationMixingDuration; auto jo471 = this.p(1); return GDInstructionOperands::compare(jo470, jo471, float(this.n(2)));
             }
-        case "AnimatableCapability::AnimatableBehavior::Name": {
+        case 94: {
                 auto jo472 = anyType.getAnimationFromIndex(anyType.animation); auto jo473 = String::compareTo(jo472, this.s(3)); return GDInstructionOperands::compare(jo473, this.p(2), 0);
             }
-        case "AnimationName": {
+        case 95: {
                 auto jo474 = this.s(1); return (jo474 == anyType.getAnimationFromIndex(anyType.animation));
             }
-        case "SourisSurObjet":
-        case "IsCursorOnObject": {
+        case 96:
+        case 97: {
                 auto jo475 = this.util.MouseX(); return this.state.hovered(layer, jo475, this.util.MouseY());
             }
-        case "AnimatableCapability::AnimatableBehavior::HasAnimationEnded":
+        case 98:
                 return layer.singleFrameEnded() || layer.hasAnimationEnded();
-        case "AnimationEnded":
-        case "AnimationEnded2":
+        case 99:
+        case 100:
                 return layer.hasAnimationEnded();
-        case "AngleOfDisplacement":
-        case "IsTotalForceAngleAround": {
+        case 101:
+        case 102: {
                 double vx = layer.getVelocityProperties().getVelocityXBasicDecimalP().getUnscaled();
                 double vy = layer.getVelocityProperties().getVelocityYBasicDecimalP().getUnscaled();
                 double angle = (0.0 < this.state.eventForces.speed(layer) ? this.state.eventForces.angle(layer) : Math::toDegrees(Math::atan2(vy, vx)));
@@ -4722,7 +4898,7 @@ class GDInstruction : GDInstructionOperands
             }
         default:
                 return this.matches(GDInstructionOperands::property(anyType, this.type_GDInstruction), 1);
-        }
+        } }
         return false;
     }
     
@@ -4731,18 +4907,20 @@ class GDInstruction : GDInstructionOperands
     {
         double center = double(position) + double(size) * 0.5;
         double value = this.n(op + 1);
-        switch (this.p(op)) {
-        case "+":
+        { string jswitch13 = this.p(op); int jcase13 = -1;
+        if (jswitch13 == "+") { jcase13 = 0; } else if (jswitch13 == "-") { jcase13 = 1; } else if (jswitch13 == "*") { jcase13 = 2; } else if (jswitch13 == "/") { jcase13 = 3; }
+        switch (jcase13) {
+        case 0:
                 return position + int(jdoubleToInt(value));
-        case "-":
+        case 1:
                 return position - int(jdoubleToInt(value));
-        case "*":
+        case 2:
                 return int(jdoubleToInt((center * value - double(size) * 0.5)));
-        case "/":
+        case 3:
                 return (value == 0.0 ? position : int(jdoubleToInt(((value == 0 ? jdiv(value, center) : center / value) - double(size) * 0.5))));
         default:
                 return int(jdoubleToInt((value - double(size) * 0.5)));
-        }
+        } }
         return 0;
     }
     
@@ -4853,18 +5031,20 @@ class GDInstruction : GDInstructionOperands
     double speedValue(double current, int operator)
     {
         double operand = this.n(operator + 1);
-        switch (this.p(operator)) {
-        case "+":
+        { string jswitch14 = this.p(operator); int jcase14 = -1;
+        if (jswitch14 == "+") { jcase14 = 0; } else if (jswitch14 == "-") { jcase14 = 1; } else if (jswitch14 == "*") { jcase14 = 2; } else if (jswitch14 == "/") { jcase14 = 3; }
+        switch (jcase14) {
+        case 0:
                 return current + operand;
-        case "-":
+        case 1:
                 return current - operand;
-        case "*":
+        case 2:
                 return current * operand;
-        case "/":
+        case 3:
                 return (operand == 0.0 ? current : (operand == 0 ? jdiv(operand, current) : current / operand));
         default:
                 return operand;
-        }
+        } }
         return 0.0;
     }
     
@@ -4880,15 +5060,17 @@ class GDInstruction : GDInstructionOperands
     {
         if (layer.strokeSurface !is GDStrokeSurface::EMPTY && String::startsWith(this.type_GDInstruction, "PrimitiveDrawing::")) {
             GDStrokeSurface@ surface = layer.strokeSurface;
-            switch (this.type_GDInstruction) {
-            case "PrimitiveDrawing::Drawer::ClearShapes":
+            { string jswitch15 = this.type_GDInstruction; int jcase15 = -1;
+            if (jswitch15 == "PrimitiveDrawing::Drawer::ClearShapes") { jcase15 = 0; } else if (jswitch15 == "PrimitiveDrawing::OutlineColor") { jcase15 = 1; } else if (jswitch15 == "PrimitiveDrawing::FillColor") { jcase15 = 2; } else if (jswitch15 == "PrimitiveDrawing::LineV2") { jcase15 = 3; } else if (jswitch15 == "PrimitiveDrawing::Circle") { jcase15 = 4; }
+            switch (jcase15) {
+            case 0:
                     surface.clear();
                     return;
-            case "PrimitiveDrawing::OutlineColor":
-            case "PrimitiveDrawing::FillColor":
+            case 1:
+            case 2:
                     surface.setColor(GDRichText::rgb(this.s(1)));
                     return;
-            case "PrimitiveDrawing::LineV2": {
+            case 3: {
                     {
                         double x = this.n(3);
                         double y = this.n(4);
@@ -4899,7 +5081,7 @@ class GDInstruction : GDInstructionOperands
                         return;
                     }
                 }
-            case "PrimitiveDrawing::Circle": {
+            case 4: {
                     double centerX = this.n(1) - double(layer.getXP());
                     double centerY = this.n(2) - double(layer.getYP());
                     surface.stroke(centerX, centerY, centerX, centerY, 2.0 * this.n(3));
@@ -4907,7 +5089,7 @@ class GDInstruction : GDInstructionOperands
                 }
             default:
                     break;
-            }
+            } }
         }
         if (this.fieldCellWidth_GDInstruction > 0 && layer.field is GDMarchingField::EMPTY) {
             auto jo494 = this.util.SceneWindowWidth(); layer.initField(jo494, this.util.SceneWindowHeight(), this.fieldCellWidth_GDInstruction, this.fieldCellHeight_GDInstruction);
@@ -4927,28 +5109,91 @@ class GDInstruction : GDInstructionOperands
             }
             return;
         }
-        switch (this.type_GDInstruction) {
-        case "PlayingCard::PlayingCard::SetCardId": {
+        { string jswitch16 = this.type_GDInstruction; int jcase16 = -1;
+        switch (int(jswitch16.length())) {
+        case 35: if (jswitch16 == "PlayingCard::PlayingCard::SetCardId") { jcase16 = 0; } else if (jswitch16 == "SnapToGrid::SnapObjectToVirtualGrid") { jcase16 = 40; } else if (jswitch16 == "PlatformBehavior::SimulateLadderKey") { jcase16 = 102; } else if (jswitch16 == "TextInput::TextInputObject::SetText") { jcase16 = 138; } else if (jswitch16 == "Bounce::Bounce::BounceOffVertically") { jcase16 = 166; } else if (jswitch16 == "PathfindingBehavior::SetDestination") { jcase16 = 233; } break;
+        case 41: if (jswitch16 == "GamepadTester::GamepadTester::SetPlayerId") { jcase16 = 1; } else if (jswitch16 == "Player::PlayerBehavior::AllowToWalkOnBomb") { jcase16 = 3; } else if (jswitch16 == "ObjectSpawner::ObjectSpawner::SpawnObject") { jcase16 = 14; } else if (jswitch16 == "PathPainter::PathPainter::DrawPathOnField") { jcase16 = 28; } else if (jswitch16 == "TopDownMovementBehavior::SimulateRightKey") { jcase16 = 88; } else if (jswitch16 == "AbilityBar::AbilityBar::ResetAllCooldowns") { jcase16 = 173; } break;
+        case 31: if (jswitch16 == "Player::PlayerBehavior::PutBomb") { jcase16 = 2; } else if (jswitch16 == "ObjectStack::ObjectStack::Clear") { jcase16 = 8; } else if (jswitch16 == "PathPainter::PathPainter::Abort") { jcase16 = 29; } else if (jswitch16 == "PathPainter::PathPainter::Reset") { jcase16 = 30; } else if (jswitch16 == "TileMap::SetAnimationSpeedScale") { jcase16 = 80; } else if (jswitch16 == "PlatformBehavior::SimulateUpKey") { jcase16 = 100; } break;
+        case 40: if (jswitch16 == "Player::PlayerBehavior::SeparateFromBomb") { jcase16 = 4; } else if (jswitch16 == "TopDownMovementBehavior::SimulateLeftKey") { jcase16 = 87; } else if (jswitch16 == "TopDownMovementBehavior::SimulateDownKey") { jcase16 = 90; } else if (jswitch16 == "TopDownMovementBehavior::SimulateControl") { jcase16 = 91; } else if (jswitch16 == "BitmapText::BitmapTextObject::SetOpacity") { jcase16 = 271; } break;
+        case 34: if (jswitch16 == "ObjectStack::ObjectStack::MoveInto") { jcase16 = 5; } else if (jswitch16 == "ObjectStack::ObjectStack::AddOnTop") { jcase16 = 6; } else if (jswitch16 == "Physics2::ApplyForceTowardPosition") { jcase16 = 75; } else if (jswitch16 == "PlatformBehavior::SimulateRightKey") { jcase16 = 99; } else if (jswitch16 == "ResourceBar::ResourceBar::SetValue") { jcase16 = 169; } else if (jswitch16 == "AbilityBar::AbilityBar::AddAbility") { jcase16 = 170; } break;
+        case 32: if (jswitch16 == "ObjectStack::ObjectStack::Remove") { jcase16 = 7; } else if (jswitch16 == "Territory::Territory::Initialize") { jcase16 = 27; } else if (jswitch16 == "PrimitiveDrawing::OutlineOpacity") { jcase16 = 41; } break;
+        case 33: if (jswitch16 == "ObjectStack::ObjectStack::Shuffle") { jcase16 = 9; } else if (jswitch16 == "TopDownMovementBehavior::MaxSpeed") { jcase16 = 85; } else if (jswitch16 == "PlatformBehavior::SimulateLeftKey") { jcase16 = 98; } else if (jswitch16 == "PlatformBehavior::SimulateDownKey") { jcase16 = 101; } else if (jswitch16 == "PlatformBehavior::SimulateJumpKey") { jcase16 = 103; } else if (jswitch16 == "TextInput::TextInputObject::Focus") { jcase16 = 137; } else if (jswitch16 == "PlatformBehavior::MaxFallingSpeed") { jcase16 = 142; } else if (jswitch16 == "PlatformBehavior::JumpSustainTime") { jcase16 = 143; } else if (jswitch16 == "PlatformBehavior::SimulateControl") { jcase16 = 148; } else if (jswitch16 == "AbilityBar::AbilityBar::SetLocked") { jcase16 = 171; } break;
+        case 28: if (jswitch16 == "ThreeDFlip::ThreeDFlip::Flip") { jcase16 = 10; } else if (jswitch16 == "Tween::AddObjectOpacityTween") { jcase16 = 108; } else if (jswitch16 == "PlatformBehavior::SetCanJump") { jcase16 = 147; } break;
+        case 36: if (jswitch16 == "ThreeDFlip::ThreeDFlip::FlipToSecond") { jcase16 = 11; } else if (jswitch16 == "Physics2::ApplyImpulseTowardPosition") { jcase16 = 74; } else if (jswitch16 == "ScoreCounter::ScoreCounter::SetScore") { jcase16 = 174; } else if (jswitch16 == "Turret::Turret::MoveCounterClockwise") { jcase16 = 200; } else if (jswitch16 == "Turret::Turret::SetAimingAngleToward") { jcase16 = 202; } break;
+        case 48: if (jswitch16 == "ObjectSpawner::ObjectSpawner::SetSpawnerCapacity") { jcase16 = 12; } else if (jswitch16 == "DraggablePhysics::DraggablePhysics::SetFrequency") { jcase16 = 247; } else if (jswitch16 == "ResizableCapability::ResizableBehavior::SetWidth") { jcase16 = 265; } else if (jswitch16 == "PanelSpriteButton::PanelSpriteButton::SetOpacity") { jcase16 = 270; } break;
+        case 44: if (jswitch16 == "ObjectSpawner::ObjectSpawner::SetSpawnPeriod") { jcase16 = 13; } else if (jswitch16 == "Tween::TweenBehavior::AddObjectOpacityTween3") { jcase16 = 106; } else if (jswitch16 == "Tween::TweenBehavior::AddObjectOpacityTween2") { jcase16 = 107; } else if (jswitch16 == "RectangleMovement::RectangleMovement::SetTop") { jcase16 = 212; } else if (jswitch16 == "OpacityCapability::OpacityBehavior::SetValue") { jcase16 = 268; } break;
+        case 5: if (jswitch16 == "FlipX") { jcase16 = 15; } else if (jswitch16 == "SetXY") { jcase16 = 150; } break;
+        case 45: if (jswitch16 == "FlippableCapability::FlippableBehavior::FlipX") { jcase16 = 16; } else if (jswitch16 == "FlippableCapability::FlippableBehavior::FlipY") { jcase16 = 17; } else if (jswitch16 == "AdvancedJump::HorizontalDash::SimulateDashKey") { jcase16 = 92; } else if (jswitch16 == "Tween::TweenBehavior::AddObjectVariableTween3") { jcase16 = 105; } else if (jswitch16 == "Tween::TweenBehavior::AddObjectPositionTween2") { jcase16 = 112; } else if (jswitch16 == "LevelSelector::LevelSelector::GoToPageOfLevel") { jcase16 = 194; } else if (jswitch16 == "RectangleMovement::RectangleMovement::SetLeft") { jcase16 = 210; } break;
+        case 52: if (jswitch16 == "MarchingSquares::MarchingSquaresBehavior::ClearField") { jcase16 = 18; } else if (jswitch16 == "MarchingSquares::MarchingSquaresBehavior::MergeField") { jcase16 = 23; } else if (jswitch16 == "MarchingSquares::MarchingSquaresBehavior::ClampField") { jcase16 = 32; } else if (jswitch16 == "CurvedMovement::SpeedPathMovement::SetPositionOnPath") { jcase16 = 217; } break;
+        case 54: if (jswitch16 == "MarchingSquares::MarchingSquaresBehavior::SetCellWidth") { jcase16 = 19; } else if (jswitch16 == "MarchingSquares::MarchingSquaresBehavior::SetThreshold") { jcase16 = 22; } else if (jswitch16 == "MarchingSquares::MarchingSquaresBehavior::SetGridValue") { jcase16 = 33; } else if (jswitch16 == "HedgehogPlatformer::HedgehogCharacter::SimulateLeftKey") { jcase16 = 94; } else if (jswitch16 == "HedgehogPlatformer::HedgehogCharacter::SimulateJumpKey") { jcase16 = 96; } else if (jswitch16 == "RectangleMovement::RectangleMovement::TeleportToCorner") { jcase16 = 209; } break;
+        case 55: if (jswitch16 == "MarchingSquares::MarchingSquaresBehavior::SetCellHeight") { jcase16 = 20; } else if (jswitch16 == "HedgehogPlatformer::HedgehogCharacter::SimulateRightKey") { jcase16 = 95; } else if (jswitch16 == "AnimatableCapability::AnimatableBehavior::SetSpeedScale") { jcase16 = 124; } else if (jswitch16 == "AnimatableCapability::AnimatableBehavior::PlayAnimation") { jcase16 = 130; } else if (jswitch16 == "OrbitingObjects::OrbitingObjectEmitter::SetSpiningSpeed") { jcase16 = 185; } break;
+        case 56: if (jswitch16 == "MarchingSquares::MarchingSquaresBehavior::SetFillOutside") { jcase16 = 21; } else if (jswitch16 == "MarchingSquares::MarchingSquaresBehavior::TransformField") { jcase16 = 24; } else if (jswitch16 == "MarchingSquares::MarchingSquaresBehavior::UpdateHitboxes") { jcase16 = 39; } else if (jswitch16 == "AnimatableCapability::AnimatableBehavior::PauseAnimation") { jcase16 = 128; } else if (jswitch16 == "TextContainerCapability::TextContainerBehavior::SetValue") { jcase16 = 136; } else if (jswitch16 == "PlatformerTrajectory::PlatformerEvaluator::SetJumpHeight") { jcase16 = 144; } else if (jswitch16 == "MultitouchJoystick::MultitouchJoystick::ActivateJoystick") { jcase16 = 234; } else if (jswitch16 == "DraggableSliderControl::DraggableSliderControl::SetValue") { jcase16 = 253; } break;
+        case 51: if (jswitch16 == "MarchingSquares::MarchingSquaresBehavior::FloodFrom") { jcase16 = 25; } else if (jswitch16 == "MarchingSquares::MarchingSquaresBehavior::DrawField") { jcase16 = 38; } else if (jswitch16 == "PlatformerTrajectory::PlatformerEvaluator::DrawJump") { jcase16 = 145; } else if (jswitch16 == "OrbitingObjects::OrbitingObjectEmitter::SetQuantity") { jcase16 = 183; } else if (jswitch16 == "LevelSelector::LevelSelector::SetUnlockedLevelCount") { jcase16 = 192; } break;
+        case 61: if (jswitch16 == "MarchingSquares::MarchingSquaresBehavior::UpsidedownFloodFrom") { jcase16 = 26; } else if (jswitch16 == "RectangleMovement::RectangleMovement::SetVerticalEdgeDuration") { jcase16 = 215; } break;
+        case 53: if (jswitch16 == "SpriteToggleSwitch::SpriteToggleSwitch::ToggleChecked") { jcase16 = 31; } else if (jswitch16 == "RectangleMovement::RectangleMovement::ToogleClockwise") { jcase16 = 208; } break;
+        case 49: if (jswitch16 == "MarchingSquares::MarchingSquaresBehavior::AddHill") { jcase16 = 34; } else if (jswitch16 == "MarchingSquares::MarchingSquaresBehavior::AddLine") { jcase16 = 35; } else if (jswitch16 == "MarchingSquares::MarchingSquaresBehavior::AddDisk") { jcase16 = 36; } else if (jswitch16 == "AnimatableCapability::AnimatableBehavior::SetName") { jcase16 = 134; } else if (jswitch16 == "DrawPathfinding::DrawPathfinding::DrawPathfinding") { jcase16 = 229; } else if (jswitch16 == "ResizableCapability::ResizableBehavior::SetHeight") { jcase16 = 266; } break;
+        case 50: if (jswitch16 == "MarchingSquares::MarchingSquaresBehavior::MaskDisk") { jcase16 = 37; } else if (jswitch16 == "AnimatableCapability::AnimatableBehavior::SetIndex") { jcase16 = 133; } else if (jswitch16 == "PanelSpriteButton::PanelSpriteButton::SetLabelText") { jcase16 = 175; } else if (jswitch16 == "OrbitingObjects::OrbitingObjectEmitter::SetRadiusX") { jcase16 = 181; } else if (jswitch16 == "OrbitingObjects::OrbitingObjectEmitter::SetRadiusY") { jcase16 = 182; } else if (jswitch16 == "SpriteToggleSwitch::SpriteToggleSwitch::SetChecked") { jcase16 = 243; } else if (jswitch16 == "DraggablePhysics::DraggablePhysics::SetMouseButton") { jcase16 = 244; } break;
+        case 29: if (jswitch16 == "PrimitiveDrawing::OutlineSize") { jcase16 = 42; } else if (jswitch16 == "PrimitiveDrawing::FillOpacity") { jcase16 = 44; } else if (jswitch16 == "Physics2::LinearVelocityAngle") { jcase16 = 67; } else if (jswitch16 == "Tween::AddObjectPositionTween") { jcase16 = 113; } else if (jswitch16 == "TextObject::Text::SetFontSize") { jcase16 = 176; } else if (jswitch16 == "Turret::Turret::MoveClockwise") { jcase16 = 199; } else if (jswitch16 == "PathfindingBehavior::MaxSpeed") { jcase16 = 230; } else if (jswitch16 == "TiledSpriteObject::SetOpacity") { jcase16 = 269; } else if (jswitch16 == "ToggleObjectVariableAsBoolean") { jcase16 = 286; } break;
+        case 27: if (jswitch16 == "PrimitiveDrawing::Rectangle") { jcase16 = 43; } else if (jswitch16 == "PrimitiveDrawing::FillColor") { jcase16 = 46; } else if (jswitch16 == "Physics2::AddPrismaticJoint") { jcase16 = 52; } else if (jswitch16 == "Physics2::ApplyPolarImpulse") { jcase16 = 70; } else if (jswitch16 == "TileMap::SetTilemapJsonFile") { jcase16 = 83; } else if (jswitch16 == "PlatformBehavior::JumpSpeed") { jcase16 = 140; } break;
+        case 30: if (jswitch16 == "PrimitiveDrawing::OutlineColor") { jcase16 = 45; } else if (jswitch16 == "Tween::AddObjectPositionXTween") { jcase16 = 116; } else if (jswitch16 == "Tween::AddObjectPositionYTween") { jcase16 = 117; } else if (jswitch16 == "Turret::Turret::SetAimingAngle") { jcase16 = 203; } else if (jswitch16 == "Checkbox::Checkbox::SetChecked") { jcase16 = 252; } break;
+        case 24: if (jswitch16 == "PrimitiveDrawing::LineV2") { jcase16 = 47; } else if (jswitch16 == "PrimitiveDrawing::Circle") { jcase16 = 49; } else if (jswitch16 == "Physics2::AddPulleyJoint") { jcase16 = 53; } else if (jswitch16 == "BBText::SetWrappingWidth") { jcase16 = 179; } else if (jswitch16 == "TiledSpriteObject::Width") { jcase16 = 267; } else if (jswitch16 == "SetBooleanObjectVariable") { jcase16 = 285; } break;
+        case 22: if (jswitch16 == "PrimitiveDrawing::Line") { jcase16 = 48; } else if (jswitch16 == "Physics2::AddGearJoint") { jcase16 = 54; } else if (jswitch16 == "Physics2::AddWeldJoint") { jcase16 = 56; } else if (jswitch16 == "Physics2::AddRopeJoint") { jcase16 = 57; } else if (jswitch16 == "Physics2::ApplyImpulse") { jcase16 = 73; } else if (jswitch16 == "TileMap::SetLayerIndex") { jcase16 = 82; } else if (jswitch16 == "VideoAction::SetVolume") { jcase16 = 160; } else if (jswitch16 == "AddForceTowardPosition") { jcase16 = 240; } else if (jswitch16 == "ObjectVariableRemoveAt") { jcase16 = 288; } break;
+        case 26: if (jswitch16 == "Physics2::AddDistanceJoint") { jcase16 = 50; } else if (jswitch16 == "Physics2::AddFrictionJoint") { jcase16 = 58; } else if (jswitch16 == "Physics2::AddRevoluteJoint") { jcase16 = 61; } else if (jswitch16 == "Physics2::SetFixedRotation") { jcase16 = 62; } else if (jswitch16 == "Tween::AddObjectScaleTween") { jcase16 = 110; } else if (jswitch16 == "Tween::AddObjectAngleTween") { jcase16 = 111; } else if (jswitch16 == "PlatformBehavior::MaxSpeed") { jcase16 = 121; } else if (jswitch16 == "Turret::Turret::MoveToward") { jcase16 = 201; } else if (jswitch16 == "NavMeshPathfinding::MoveTo") { jcase16 = 232; } else if (jswitch16 == "TiledSpriteObject::XOffset") { jcase16 = 237; } else if (jswitch16 == "TiledSpriteObject::YOffset") { jcase16 = 238; } else if (jswitch16 == "SetObjectVariableAsBoolean") { jcase16 = 284; } else if (jswitch16 == "PushStringToObjectVariable") { jcase16 = 287; } else if (jswitch16 == "PushNumberToObjectVariable") { jcase16 = 289; } break;
+        case 42: if (jswitch16 == "Physics2::AddRevoluteJointBetweenTwoBodies") { jcase16 = 51; } else if (jswitch16 == "Tween::TweenBehavior::AddObjectScaleTween2") { jcase16 = 109; } else if (jswitch16 == "ScalableCapability::ScalableBehavior::SetY") { jcase16 = 187; } else if (jswitch16 == "ScalableCapability::ScalableBehavior::SetX") { jcase16 = 189; } else if (jswitch16 == "MagneticEffect::MagneticEffect::Attraction") { jcase16 = 207; } else if (jswitch16 == "CurvedMovement::SpeedPathMovement::SetPath") { jcase16 = 216; } else if (jswitch16 == "FaceForward::FaceForward::SetRotationSpeed") { jcase16 = 249; } else if (jswitch16 == "Recolorizer::SpriteRecolorizer::Recolorize") { jcase16 = 258; } else if (jswitch16 == "Recolorizer::SpriteRecolorizer::ResetColor") { jcase16 = 261; } break;
+        case 23: if (jswitch16 == "Physics2::AddWheelJoint") { jcase16 = 55; } else if (jswitch16 == "Physics2::AddMotorJoint") { jcase16 = 59; } else if (jswitch16 == "Physics2::AddMouseJoint") { jcase16 = 60; } else if (jswitch16 == "Physics2::LinearDamping") { jcase16 = 68; } else if (jswitch16 == "TileMap::SetDisplayMode") { jcase16 = 81; } else if (jswitch16 == "SetNumberObjectVariable") { jcase16 = 163; } else if (jswitch16 == "SetStringObjectVariable") { jcase16 = 279; } else if (jswitch16 == "Sticker::Sticker::Stick") { jcase16 = 283; } break;
+        case 20: if (jswitch16 == "Physics2::SetDynamic") { jcase16 = 63; } else if (jswitch16 == "Physics2::ApplyForce") { jcase16 = 69; } else if (jswitch16 == "VideoAction::SetTime") { jcase16 = 161; } else if (jswitch16 == "AddForceTowardObject") { jcase16 = 220; } else if (jswitch16 == "RotateTowardPosition") { jcase16 = 242; } break;
+        case 19: if (jswitch16 == "Physics2::SetStatic") { jcase16 = 64; } else if (jswitch16 == "Health::Health::Hit") { jcase16 = 197; } else if (jswitch16 == "SeparateFromObjects") { jcase16 = 239; } else if (jswitch16 == "BitmapText::SetTint") { jcase16 = 255; } break;
+        case 25: if (jswitch16 == "Physics2::LinearVelocityX") { jcase16 = 65; } else if (jswitch16 == "Physics2::LinearVelocityY") { jcase16 = 66; } else if (jswitch16 == "Physics2::ApplyPolarForce") { jcase16 = 71; } else if (jswitch16 == "ChangeAnimationSpeedScale") { jcase16 = 123; } else if (jswitch16 == "PlatformBehavior::Gravity") { jcase16 = 141; } else if (jswitch16 == "Bounce::Bounce::BounceOff") { jcase16 = 164; } else if (jswitch16 == "TextObject::WrappingWidth") { jcase16 = 178; } else if (jswitch16 == "Health::Health::SetHealth") { jcase16 = 198; } else if (jswitch16 == "Sticker::Sticker::Unstick") { jcase16 = 282; } break;
+        case 21: if (jswitch16 == "Physics2::ApplyTorque") { jcase16 = 72; } break;
+        case 16: if (jswitch16 == "ActivateBehavior") { jcase16 = 76; } else if (jswitch16 == "Tween::StopTween") { jcase16 = 104; } else if (jswitch16 == "SetAnimationName") { jcase16 = 135; } else if (jswitch16 == "BBText::SetColor") { jcase16 = 180; } else if (jswitch16 == "ChangeScaleWidth") { jcase16 = 190; } else if (jswitch16 == "PauseObjectTimer") { jcase16 = 225; } else if (jswitch16 == "ResetObjectTimer") { jcase16 = 228; } break;
+        case 46: if (jswitch16 == "PanelSpriteButton::PanelSpriteButton::Activate") { jcase16 = 77; } else if (jswitch16 == "TopDownMovementBehavior::IgnoreDefaultControls") { jcase16 = 84; } else if (jswitch16 == "Tween::TweenBehavior::AddObjectPositionXTween2") { jcase16 = 114; } else if (jswitch16 == "Tween::TweenBehavior::AddObjectPositionYTween2") { jcase16 = 115; } else if (jswitch16 == "MagneticEffect::MagneticEffect::StopAttraction") { jcase16 = 206; } else if (jswitch16 == "RectangleMovement::RectangleMovement::SetRight") { jcase16 = 211; } else if (jswitch16 == "DraggablePhysics::DraggablePhysics::SetDamping") { jcase16 = 248; } else if (jswitch16 == "PanelSpriteSlider::PanelSpriteSlider::SetValue") { jcase16 = 250; } else if (jswitch16 == "PanelSpriteSlider::PanelSpriteSlider::Activate") { jcase16 = 251; } else if (jswitch16 == "ScalableCapability::ScalableBehavior::SetValue") { jcase16 = 273; } break;
+        case 67: if (jswitch16 == "SpriteMultitouchJoystick::SpriteMultitouchJoystick::ActivateControl") { jcase16 = 78; } break;
+        case 68: if (jswitch16 == "SpriteMultitouchJoystick::SpriteMultitouchJoystick::TeleportAndPress") { jcase16 = 79; } break;
+        case 37: if (jswitch16 == "TopDownMovementBehavior::Deceleration") { jcase16 = 86; } else if (jswitch16 == "PrimitiveDrawing::Drawer::ClearShapes") { jcase16 = 146; } else if (jswitch16 == "Bounce::Bounce::BounceOffHorizontally") { jcase16 = 165; } else if (jswitch16 == "BitmapText::BitmapTextObject::SetText") { jcase16 = 256; } break;
+        case 38: if (jswitch16 == "TopDownMovementBehavior::SimulateUpKey") { jcase16 = 89; } else if (jswitch16 == "SpineObject::SpineObject::SetAnimation") { jcase16 = 122; } else if (jswitch16 == "AbilityBar::AbilityBar::SetHighlighted") { jcase16 = 172; } else if (jswitch16 == "TiledUnitsBar::TiledUnitsBar::SetValue") { jcase16 = 236; } break;
+        case 39: if (jswitch16 == "AdvancedJump::DiveDash::SimulateDiveKey") { jcase16 = 93; } break;
+        case 71: if (jswitch16 == "HedgehogPlatformer::HedgehogCharacterRolling::SimulateSpindashOrJumpKey") { jcase16 = 97; } break;
+        case 9: if (jswitch16 == "SetCenter") { jcase16 = 118; } else if (jswitch16 == "SetZOrder") { jcase16 = 195; } break;
+        case 10: if (jswitch16 == "SetCenterX") { jcase16 = 119; } else if (jswitch16 == "SetCenterY") { jcase16 = 120; } else if (jswitch16 == "ChangePlan") { jcase16 = 196; } else if (jswitch16 == "TourneVers") { jcase16 = 219; } else if (jswitch16 == "AddForceAL") { jcase16 = 222; } else if (jswitch16 == "AddForceXY") { jcase16 = 223; } break;
+        case 4: if (jswitch16 == "Show") { jcase16 = 125; } else if (jswitch16 == "Hide") { jcase16 = 126; } else if (jswitch16 == "SetX") { jcase16 = 152; } else if (jswitch16 == "SetY") { jcase16 = 153; } break;
+        case 14: if (jswitch16 == "PauseAnimation") { jcase16 = 127; } break;
+        case 13: if (jswitch16 == "PlayAnimation") { jcase16 = 129; } else if (jswitch16 == "TourneVersPos") { jcase16 = 241; } break;
+        case 12: if (jswitch16 == "ChangeSprite") { jcase16 = 131; } else if (jswitch16 == "AddForceVers") { jcase16 = 221; } break;
+        case 15: if (jswitch16 == "ChangeAnimation") { jcase16 = 132; } else if (jswitch16 == "PutAroundObject") { jcase16 = 204; } else if (jswitch16 == "ChangeDirection") { jcase16 = 275; } break;
+        case 18: if (jswitch16 == "TextObject::String") { jcase16 = 139; } else if (jswitch16 == "VideoAction::Pause") { jcase16 = 157; } else if (jswitch16 == "UnPauseObjectTimer") { jcase16 = 226; } break;
+        case 11: if (jswitch16 == "ChangeLayer") { jcase16 = 149; } else if (jswitch16 == "ModVarObjet") { jcase16 = 162; } else if (jswitch16 == "ChangeScale") { jcase16 = 191; } else if (jswitch16 == "ChangeColor") { jcase16 = 264; } else if (jswitch16 == "ClearForces") { jcase16 = 278; } break;
+        case 8: if (jswitch16 == "MettreXY") { jcase16 = 151; } else if (jswitch16 == "SetAngle") { jcase16 = 276; } break;
+        case 7: if (jswitch16 == "MettreX") { jcase16 = 154; } else if (jswitch16 == "MettreY") { jcase16 = 155; } else if (jswitch16 == "Opacity") { jcase16 = 272; } else if (jswitch16 == "Arreter") { jcase16 = 277; } break;
+        case 17: if (jswitch16 == "VideoAction::Play") { jcase16 = 156; } else if (jswitch16 == "VideoAction::Mute") { jcase16 = 158; } else if (jswitch16 == "VideoAction::Loop") { jcase16 = 159; } else if (jswitch16 == "TextObject::Scale") { jcase16 = 177; } else if (jswitch16 == "ChangeScaleHeight") { jcase16 = 188; } else if (jswitch16 == "PutAroundPosition") { jcase16 = 205; } else if (jswitch16 == "RemoveObjectTimer") { jcase16 = 227; } else if (jswitch16 == "RotateTowardAngle") { jcase16 = 235; } break;
+        case 63: if (jswitch16 == "PanelSpriteContinuousBar::PanelSpriteContinuousBar::SetMaxValue") { jcase16 = 167; } else if (jswitch16 == "RectangleMovement::RectangleMovement::SetHorizontalEdgeDuration") { jcase16 = 214; } else if (jswitch16 == "CancellableDraggable::CancellableDraggable::CancelLastDraggingS") { jcase16 = 281; } break;
+        case 60: if (jswitch16 == "PanelSpriteContinuousBar::PanelSpriteContinuousBar::SetValue") { jcase16 = 168; } else if (jswitch16 == "OrbitingObjects::OrbitingObjectEmitter::SetOrbitAngularSpeed") { jcase16 = 184; } break;
+        case 62: if (jswitch16 == "OrbitingObjects::OrbitingObjectEmitter::AnimateOrbitingObjects") { jcase16 = 186; } else if (jswitch16 == "CancellableDraggable::CancellableDraggable::CancelLastDragging") { jcase16 = 280; } break;
+        case 47: if (jswitch16 == "LevelSelector::LevelSelector::SetStarsFromArray") { jcase16 = 193; } else if (jswitch16 == "RectangleMovement::RectangleMovement::SetBottom") { jcase16 = 213; } else if (jswitch16 == "CurvedMovement::SpeedPathMovement::AccelarateAt") { jcase16 = 218; } else if (jswitch16 == "DraggablePhysics::DraggablePhysics::ReleaseDrag") { jcase16 = 245; } else if (jswitch16 == "DraggablePhysics::DraggablePhysics::SetMaxForce") { jcase16 = 246; } else if (jswitch16 == "BehaviorRemapper::RemapForPlatformer::SetCustom") { jcase16 = 257; } else if (jswitch16 == "Recolorizer::PanelSpriteRecolorizer::Recolorize") { jcase16 = 259; } else if (jswitch16 == "Recolorizer::TiledSpriteRecolorizer::Recolorize") { jcase16 = 260; } else if (jswitch16 == "Recolorizer::PanelSpriteRecolorizer::ResetColor") { jcase16 = 262; } else if (jswitch16 == "Recolorizer::TiledSpriteRecolorizer::ResetColor") { jcase16 = 263; } break;
+        case 6: if (jswitch16 == "Delete") { jcase16 = 224; } else if (jswitch16 == "Rotate") { jcase16 = 274; } break;
+        case 43: if (jswitch16 == "CharacterMovement::ChooseAnimationDirection") { jcase16 = 231; } break;
+        case 59: if (jswitch16 == "DraggableSliderControl::DraggableSliderControl::SetValueMax") { jcase16 = 254; } break; }
+        switch (jcase16) {
+        case 0: {
                 auto jo500 = this.p(1); this.setCardId(layer, jo500, this.n(2));
                 break;
             }
-        case "GamepadTester::GamepadTester::SetPlayerId": {
+        case 1: {
                 int priorId = (int(layer.gamepadTester.length()) == 0 ? 1 : layer.gamepadTester[0].player);
                 int playerId = int(jdoubleToInt(this.adjusted(priorId, 1)));
                 @layer.gamepadTester = array<GDGamepadTester@> = {GDGamepadTester().jinit_GDGamepadTester(this.state, playerId, this.testerControls_GDInstruction, this.testerWidth_GDInstruction, this.testerHeight_GDInstruction, this.testerSceneWidth_GDInstruction, this.testerSceneHeight_GDInstruction)};
                 layer.setTextGeometry(this.testerWidth_GDInstruction, this.testerHeight_GDInstruction);
                 break;
             }
-        case "Player::PlayerBehavior::PutBomb":
+        case 2:
                 this.putBomb(layer);
                 break;
-        case "Player::PlayerBehavior::AllowToWalkOnBomb":
+        case 3:
                 this.bombContact(layer, true);
                 break;
-        case "Player::PlayerBehavior::SeparateFromBomb":
+        case 4:
                 this.bombContact(layer, false);
                 break;
-        case "ObjectStack::ObjectStack::MoveInto": {
+        case 5: {
                 {
                     ArrayList@ sources = ArrayList().jinit_ArrayList();
                     this.collect(this.p(3), sources);
@@ -4962,7 +5207,7 @@ class GDInstruction : GDInstructionOperands
                     break;
                 }
             }
-        case "ObjectStack::ObjectStack::AddOnTop": {
+        case 6: {
                 ArrayList@ additions = ArrayList().jinit_ArrayList();
                 this.collect(this.p(2), additions);
                 if (this.newestStackMember_GDInstruction && additions.size() > 1) {
@@ -4977,16 +5222,16 @@ class GDInstruction : GDInstructionOperands
                 } }
                 break;
             }
-        case "ObjectStack::ObjectStack::Remove": {
+        case 7: {
                 ArrayList@ removals = ArrayList().jinit_ArrayList();
                 this.collect(this.p(2), removals);
                 this.state.stack(layer).removeAll(removals);
                 break;
             }
-        case "ObjectStack::ObjectStack::Clear":
+        case 8:
                 this.state.stack(layer).clear();
                 break;
-        case "ObjectStack::ObjectStack::Shuffle": {
+        case 9: {
                 {
                     ArrayList@ cards = this.state.stack(layer);
                     for (int i = cards.size() - 1; i > 0; i--) {
@@ -4998,32 +5243,32 @@ class GDInstruction : GDInstructionOperands
                     break;
                 }
             }
-        case "ThreeDFlip::ThreeDFlip::Flip":
+        case 10:
                 layer.gdObject.scaleX = -layer.gdObject.scaleX;
                 break;
-        case "ThreeDFlip::ThreeDFlip::FlipToSecond": {
+        case 11: {
                 auto jo502 = this.state; jo502.flip(layer, ("yes" == this.p(2)) || ("true" == this.p(2)));
                 break;
             }
-        case "ObjectSpawner::ObjectSpawner::SetSpawnerCapacity": {
+        case 12: {
                 GDObjectSpawner@ owner = this.state.spawner(layer);
-                owner.capacity = int(jdoubleToInt(this.adjusted(owner.capacity, 2)));
+                owner.capacity_jfield = int(jdoubleToInt(this.adjusted(owner.capacity_jfield, 2)));
                 break;
             }
-        case "ObjectSpawner::ObjectSpawner::SetSpawnPeriod": {
-                auto jo503 = this.state.spawner(layer); jo503.period = Math::max(0, this.n(2));
+        case 13: {
+                auto jo503 = this.state.spawner(layer); jo503.period_jfield = Math::max(0, this.n(2));
                 break;
             }
-        case "ObjectSpawner::ObjectSpawner::SpawnObject":
+        case 14:
                 this.state.spawner(layer).spawn(this.state, layer, this.spawnTarget_GDInstruction[0]);
                 break;
-        case "FlipX": {
+        case 15: {
                 bool legacyFlip = ("yes" == this.p(1)) || ("oui" == this.p(1)) || Boolean::parseBoolean(this.p(1));
                 layer.gdObject.scaleX = Math::abs(layer.gdObject.scaleX) * ((legacyFlip ? -1 : 1));
                 break;
             }
-        case "FlippableCapability::FlippableBehavior::FlipX":
-        case "FlippableCapability::FlippableBehavior::FlipY": {
+        case 16:
+        case 17: {
                 bool flip = ("yes" == this.p(2)) || ("oui" == this.p(2)) || Boolean::parseBoolean(this.p(2));
                 if (String::endsWith(this.type_GDInstruction, "FlipY")) {
                     layer.gdObject.scaleY = Math::abs(layer.gdObject.scaleY) * ((flip ? -1 : 1));
@@ -5032,26 +5277,26 @@ class GDInstruction : GDInstructionOperands
                 }
                 break;
             }
-        case "MarchingSquares::MarchingSquaresBehavior::ClearField":
+        case 18:
                 layer.field.clear();
                 break;
-        case "MarchingSquares::MarchingSquaresBehavior::SetCellWidth": {
+        case 19: {
                 auto jo504 = layer.field; auto jo505 = this.n(2); jo504.setCellSize(jo505, layer.field.cellHeight());
                 break;
             }
-        case "MarchingSquares::MarchingSquaresBehavior::SetCellHeight": {
+        case 20: {
                 auto jo506 = layer.field; auto jo507 = layer.field.cellWidth(); jo506.setCellSize(jo507, this.n(2));
                 break;
             }
-        case "MarchingSquares::MarchingSquaresBehavior::SetFillOutside": {
+        case 21: {
                 auto jo508 = layer.field; jo508.setFillOutside(this.copySetting(2));
                 break;
             }
-        case "MarchingSquares::MarchingSquaresBehavior::SetThreshold": {
+        case 22: {
                 auto jo509 = layer.field; jo509.setThreshold(this.n(2));
                 break;
             }
-        case "MarchingSquares::MarchingSquaresBehavior::MergeField": {
+        case 23: {
                 {
                     ArrayList@ fields = ArrayList().jinit_ArrayList();
                     this.collect(this.p(2), fields);
@@ -5065,19 +5310,19 @@ class GDInstruction : GDInstructionOperands
                     break;
                 }
             }
-        case "MarchingSquares::MarchingSquaresBehavior::TransformField": {
+        case 24: {
                 auto jo510 = layer.field; auto jo511 = this.n(2); jo510.transform(jo511, this.n(3));
                 break;
             }
-        case "MarchingSquares::MarchingSquaresBehavior::FloodFrom":
-        case "MarchingSquares::MarchingSquaresBehavior::UpsidedownFloodFrom": {
+        case 25:
+        case 26: {
                 auto jo512 = layer.field; auto jo513 = this.n(2); auto jo514 = this.n(3); auto jo515 = this.n(4); auto jo516 = this.n(5); auto jo517 = (this.p(6).isEmpty() ? 0 : this.n(6)); jo512.flood(jo513, jo514, jo515, jo516, jo517, String::endsWith(this.type_GDInstruction, "::UpsidedownFloodFrom"));
                 break;
             }
-        case "Territory::Territory::Initialize":
+        case 27:
                 layer.field.initializeTerritory(19);
                 break;
-        case "PathPainter::PathPainter::DrawPathOnField": {
+        case 28: {
                 {
                     if (!this.state.fieldPaths.containsKey(layer)) {
                         break;
@@ -5093,8 +5338,8 @@ class GDInstruction : GDInstructionOperands
                     break;
                 }
             }
-        case "PathPainter::PathPainter::Abort":
-        case "PathPainter::PathPainter::Reset": {
+        case 29:
+        case 30: {
                 {
                     if (!this.state.fieldPaths.containsKey(layer)) {
                         break;
@@ -5107,39 +5352,39 @@ class GDInstruction : GDInstructionOperands
                     break;
                 }
             }
-        case "SpriteToggleSwitch::SpriteToggleSwitch::ToggleChecked":
+        case 31:
                 this.state.setSwitch(layer, !this.state.checked(layer));
                 break;
-        case "MarchingSquares::MarchingSquaresBehavior::ClampField": {
+        case 32: {
                 auto jo518 = layer.field; auto jo519 = this.n(2); jo518.clamp(jo519, this.n(3));
                 break;
             }
-        case "MarchingSquares::MarchingSquaresBehavior::SetGridValue": {
+        case 33: {
                 auto jo520 = layer.field; auto jo521 = int(jdoubleToInt(this.n(2))); auto jo522 = int(jdoubleToInt(this.n(3))); jo520.setGridValue(jo521, jo522, this.n(4));
                 break;
             }
-        case "MarchingSquares::MarchingSquaresBehavior::AddHill": {
+        case 34: {
                 auto jo523 = layer.field; auto jo524 = this.n(2); auto jo525 = this.n(3); auto jo526 = this.n(4); auto jo527 = this.n(5); auto jo528 = this.n(6); auto jo529 = this.n(7); jo523.hill(jo524, jo525, jo526, jo527, jo528, jo529, this.s(8));
                 break;
             }
-        case "MarchingSquares::MarchingSquaresBehavior::AddLine": {
+        case 35: {
                 auto jo530 = layer.field; auto jo531 = this.n(2); auto jo532 = this.n(3); auto jo533 = this.n(4); auto jo534 = this.n(5); auto jo535 = this.n(6); jo530.stroke(jo531, jo532, jo533, jo534, jo535, this.n(7), false);
                 break;
             }
-        case "MarchingSquares::MarchingSquaresBehavior::AddDisk":
-        case "MarchingSquares::MarchingSquaresBehavior::MaskDisk": {
+        case 36:
+        case 37: {
                 double diskX = this.n(2);
                 double diskY = this.n(3);
                 auto jo536 = layer.field; auto jo537 = this.n(4); auto jo538 = this.n(5); auto jo539 = String::endsWith(this.type_GDInstruction, "MaskDisk"); jo536.stroke(diskX, diskY, diskX, diskY, jo537, jo538, jo539, String::endsWith(this.type_GDInstruction, "AddDisk") && ("Addition" == this.s(6)));
                 break;
             }
-        case "MarchingSquares::MarchingSquaresBehavior::DrawField":
+        case 38:
                 layer.field.draw();
                 break;
-        case "MarchingSquares::MarchingSquaresBehavior::UpdateHitboxes":
+        case 39:
                 layer.field.updateHitboxes();
                 break;
-        case "SnapToGrid::SnapObjectToVirtualGrid": {
+        case 40: {
                 {
                     double cellWidth = this.n(2);
                     double cellHeight = this.n(3);
@@ -5155,14 +5400,14 @@ class GDInstruction : GDInstructionOperands
                     break;
                 }
             }
-        case "PrimitiveDrawing::OutlineOpacity": {
+        case 41: {
                 if ((cast<GDPrimitiveDrawing>(layer.primitiveDrawing) !is null)) {
                     GDPrimitiveDrawing@ outline = cast<GDPrimitiveDrawing>(layer.primitiveDrawing);
                     outline.outlineOpacity = Math::max(0, Math::min(255, int(jdoubleToInt(this.adjusted(outline.outlineOpacity, 1)))));
                 }
                 break;
             }
-        case "PrimitiveDrawing::OutlineSize": {
+        case 42: {
                 if (this.drawingStyle_GDInstruction && (cast<GDPrimitiveDrawing>(layer.primitiveDrawing) !is null)) {
                     GDPrimitiveDrawing@ outlines = cast<GDPrimitiveDrawing>(layer.primitiveDrawing);
                     outlines.outlineSize = Math::max(0, int(jdoubleToInt(this.adjusted(outlines.outlineSize, 1))));
@@ -5171,7 +5416,7 @@ class GDInstruction : GDInstructionOperands
                 auto jo540 = layer.control(); jo540.thickness = Math::max(0, int(Math::round(this.adjusted(layer.control().thickness, 1))));
                 break;
             }
-        case "PrimitiveDrawing::Rectangle": {
+        case 43: {
                 if (this.drawingStyle_GDInstruction && (cast<GDPrimitiveDrawing>(layer.primitiveDrawing) !is null)) {
                     GDPrimitiveDrawing@ rectangles = cast<GDPrimitiveDrawing>(layer.primitiveDrawing);
                     int ox = (rectangles.absolute ? layer.getXP() : 0);
@@ -5186,7 +5431,7 @@ class GDInstruction : GDInstructionOperands
                 auto jo544 = layer.control(); auto jo545 = int(jdoubleToInt(this.n(1))) - shiftX; auto jo546 = int(jdoubleToInt(this.n(2))) - shiftY; auto jo547 = int(jdoubleToInt(this.n(3))) - shiftX; auto jo548 = int(jdoubleToInt(this.n(4))) - shiftY; jo544.rectangle(jo545, jo546, jo547, jo548, layer.control().outline);
                 break;
             }
-        case "PrimitiveDrawing::FillOpacity": {
+        case 44: {
                 if (layer.field !is GDMarchingField::EMPTY) {
                     auto jo549 = layer.field; jo549.setFillOpacity(int(jdoubleToInt(this.adjusted(layer.field.fillOpacity(), 1))));
                 }
@@ -5196,11 +5441,11 @@ class GDInstruction : GDInstructionOperands
                 }
                 break;
             }
-        case "PrimitiveDrawing::OutlineColor":
-        case "PrimitiveDrawing::FillColor":
-        case "PrimitiveDrawing::LineV2":
-        case "PrimitiveDrawing::Line":
-        case "PrimitiveDrawing::Circle": {
+        case 45:
+        case 46:
+        case 47:
+        case 48:
+        case 49: {
                 if (layer.field !is GDMarchingField::EMPTY && (this.type_GDInstruction == "PrimitiveDrawing::FillColor")) {
                     auto jo550 = layer.field; jo550.setFillColor(GDRichText::rgb(this.s(1)));
                     break;
@@ -5219,16 +5464,16 @@ class GDInstruction : GDInstructionOperands
                 }
                 break;
             }
-        case "Physics2::AddDistanceJoint":
-        case "Physics2::AddRevoluteJointBetweenTwoBodies":
-        case "Physics2::AddPrismaticJoint":
-        case "Physics2::AddPulleyJoint":
-        case "Physics2::AddGearJoint":
-        case "Physics2::AddWheelJoint":
-        case "Physics2::AddWeldJoint":
-        case "Physics2::AddRopeJoint":
-        case "Physics2::AddFrictionJoint":
-        case "Physics2::AddMotorJoint": {
+        case 50:
+        case 51:
+        case 52:
+        case 53:
+        case 54:
+        case 55:
+        case 56:
+        case 57:
+        case 58:
+        case 59: {
                 int jointId = 0;
                 if (("Physics2::AddGearJoint" == this.type_GDInstruction)) {
                     jointId = this.state.physics().gear(this);
@@ -5246,14 +5491,14 @@ class GDInstruction : GDInstructionOperands
                 }
                 break;
             }
-        case "Physics2::AddMouseJoint": {
+        case 60: {
                 auto jo558 = this.state.physics(); auto jo559 = this.n(2); auto jo560 = this.n(3); auto jo561 = (this.p(4).isEmpty() ? 500 : this.n(4)); auto jo562 = (this.p(5).isEmpty() ? 10 : this.n(5)); int handle = jo558.mouse(layer, jo559, jo560, jo561, jo562, (this.p(6).isEmpty() ? 1 : this.n(6)));
                 if (!this.p(7).isEmpty()) {
                     auto jo563 = this.scene; auto jo564 = this.p(7); this.variables.set(jo563, jo564, Integer::valueOf(handle));
                 }
                 break;
             }
-        case "Physics2::AddRevoluteJoint": {
+        case 61: {
                 if (!this.state.physics().ready()) {
                     auto jo565 = this.state; jo565.afterSeconds(0, GDInstruction_j1().jinit_GDInstruction_j1(this));
                     break;
@@ -5264,40 +5509,40 @@ class GDInstruction : GDInstructionOperands
                 }
                 break;
             }
-        case "Physics2::SetFixedRotation": {
+        case 62: {
                 auto jo577 = this.state.physics(); jo577.fixedRotation(layer, ("yes" == this.p(2)) || Boolean::parseBoolean(this.p(2)));
                 break;
             }
-        case "Physics2::SetDynamic":
+        case 63:
                 this.state.physics().dynamic(layer);
                 break;
-        case "Physics2::SetStatic":
+        case 64:
                 this.state.physics().stationaryMode(layer);
                 break;
-        case "Physics2::LinearVelocityX":
-        case "Physics2::LinearVelocityY": {
+        case 65:
+        case 66: {
                 GDPhysicsWorld@ physics = this.state.physics();
                 bool velocityX = String::endsWith(this.type_GDInstruction, "X");
                 double v = this.speedValue(physics.velocity(layer, velocityX), 2);
                 auto jo578 = (velocityX ? v : physics.velocity(layer, true)); physics.velocity(layer, jo578, (velocityX ? physics.velocity(layer, false) : v));
                 break;
             }
-        case "Physics2::LinearVelocityAngle": {
+        case 67: {
                 double radians = Math::toRadians(this.n(2));
                 double velocity = this.n(3);
                 auto jo579 = this.state.physics(); auto jo580 = velocity * Math::cos(radians); jo579.velocity(layer, jo580, velocity * Math::sin(radians));
                 break;
             }
-        case "Physics2::LinearDamping": {
+        case 68: {
                 auto jo581 = this.state.physics(); jo581.damping(layer, this.speedValue(this.state.physics().damping(layer), 2));
                 break;
             }
-        case "Physics2::ApplyForce": {
+        case 69: {
                 auto jo582 = this.state.physics(); auto jo583 = this.n(2); auto jo584 = this.n(3); auto jo585 = this.n(4); jo582.forceAt(layer, jo583, jo584, jo585, this.n(5));
                 break;
             }
-        case "Physics2::ApplyPolarImpulse":
-        case "Physics2::ApplyPolarForce": {
+        case 70:
+        case 71: {
                 double forceAngleRadians = Math::toRadians(this.n(2));
                 double magnitude = this.n(3);
                 if ((this.type_GDInstruction == "Physics2::ApplyPolarImpulse")) {
@@ -5307,23 +5552,23 @@ class GDInstruction : GDInstructionOperands
                 }
                 break;
             }
-        case "Physics2::ApplyTorque": {
+        case 72: {
                 auto jo594 = this.state.physics(); jo594.torque(layer, this.n(2));
                 break;
             }
-        case "Physics2::ApplyImpulse": {
+        case 73: {
                 auto jo595 = this.state.physics(); auto jo596 = this.n(2); auto jo597 = this.n(3); auto jo598 = this.n(4); jo595.impulseAt(layer, jo596, jo597, jo598, this.n(5));
                 break;
             }
-        case "Physics2::ApplyImpulseTowardPosition": {
+        case 74: {
                 auto jo599 = this.state.physics(); auto jo600 = this.n(2); auto jo601 = this.n(3); auto jo602 = this.n(4); auto jo603 = this.n(5); jo599.impulseToward(layer, jo600, jo601, jo602, jo603, this.n(6));
                 break;
             }
-        case "Physics2::ApplyForceTowardPosition": {
+        case 75: {
                 auto jo604 = this.state.physics(); auto jo605 = this.n(2); auto jo606 = this.n(3); auto jo607 = this.n(4); auto jo608 = this.n(5); jo604.force(layer, jo605, jo606, jo607, jo608, this.n(6));
                 break;
             }
-        case "ActivateBehavior": {
+        case 76: {
                 bool enabled = ("yes" == this.p(2)) || ("oui" == this.p(2)) || Boolean::parseBoolean(this.p(2));
                 if (("PlatformerObject" == this.p(1))) {
                     this.state.platforms.active(layer, enabled);
@@ -5332,15 +5577,15 @@ class GDInstruction : GDInstructionOperands
                 }
                 break;
             }
-        case "PanelSpriteButton::PanelSpriteButton::Activate": {
+        case 77: {
                 auto jo610 = this.state; jo610.enableBehavior(layer, "ButtonFSM", ("yes" == this.p(1)) || ("oui" == this.p(1)) || Boolean::parseBoolean(this.p(1)));
                 break;
             }
-        case "SpriteMultitouchJoystick::SpriteMultitouchJoystick::ActivateControl": {
+        case 78: {
                 auto jo611 = this.state; jo611.enableBehavior(layer, "Joystick", ("yes" == this.p(1)) || Boolean::parseBoolean(this.p(1)));
                 break;
             }
-        case "SpriteMultitouchJoystick::SpriteMultitouchJoystick::TeleportAndPress": {
+        case 79: {
                 if ((cast<SoftJoystickInterface>(layer.gdObject) !is null) && this.state.startedTouches() > 0) {
                     int id = this.state.startedId(0);
                     (cast<SoftJoystickInterface>(layer.gdObject)).setId(id);
@@ -5350,168 +5595,168 @@ class GDInstruction : GDInstructionOperands
                 }
                 break;
             }
-        case "TileMap::SetAnimationSpeedScale":
+        case 80:
                 layer.tiledScene.speed = this.adjusted(layer.tiledScene.speed, 1);
                 break;
-        case "TileMap::SetDisplayMode":
+        case 81:
                 layer.tiledScene.mode = this.s(1);
                 break;
-        case "TileMap::SetLayerIndex":
+        case 82:
                 layer.tiledScene.index = int(jdoubleToInt(this.adjusted(layer.tiledScene.index, 1)));
                 break;
-        case "TileMap::SetTilemapJsonFile":
+        case 83:
                 layer.tiledScene.file = this.p(1);
                 break;
-        case "TopDownMovementBehavior::IgnoreDefaultControls": {
+        case 84: {
                 auto jo614 = this.state.topDown; jo614.ignoreDefaultControls(layer, ("yes" == this.p(2)) || String::equalsIgnoreCase("true", this.p(2)));
                 break;
             }
-        case "TopDownMovementBehavior::MaxSpeed":
-        case "TopDownMovementBehavior::Deceleration": {
+        case 85:
+        case 86: {
                 bool speedSetting = String::endsWith(this.type_GDInstruction, "::MaxSpeed");
                 double motionSetting = this.state.topDown.setting(layer, speedSetting, this.initialMotionSetting_GDInstruction);
                 auto jo615 = this.state.topDown; jo615.configure(layer, speedSetting, this.adjusted(motionSetting, 2));
                 break;
             }
-        case "TopDownMovementBehavior::SimulateLeftKey":
+        case 87:
                 this.state.topDown.control(layer, "Left");
                 break;
-        case "TopDownMovementBehavior::SimulateRightKey":
+        case 88:
                 this.state.topDown.control(layer, "Right");
                 break;
-        case "TopDownMovementBehavior::SimulateUpKey":
+        case 89:
                 this.state.topDown.control(layer, "Up");
                 break;
-        case "TopDownMovementBehavior::SimulateDownKey":
+        case 90:
                 this.state.topDown.control(layer, "Down");
                 break;
-        case "TopDownMovementBehavior::SimulateControl": {
+        case 91: {
                 auto jo616 = this.state.topDown; jo616.control(layer, this.s(2));
                 break;
             }
-        case "AdvancedJump::HorizontalDash::SimulateDashKey": {
+        case 92: {
                 auto jo617 = this.state; if (jo617.enabled(layer, this.p(1))) {
                     this.state.platforms.dash(layer);
                 }
                 break;
             }
-        case "AdvancedJump::DiveDash::SimulateDiveKey": {
+        case 93: {
                 auto jo618 = this.state; if (jo618.enabled(layer, this.p(1))) {
                     this.state.platforms.dive(layer);
                 }
                 break;
             }
-        case "HedgehogPlatformer::HedgehogCharacter::SimulateLeftKey":
+        case 94:
                 this.state.hedgehog.control(layer, "Left");
                 break;
-        case "HedgehogPlatformer::HedgehogCharacter::SimulateRightKey":
+        case 95:
                 this.state.hedgehog.control(layer, "Right");
                 break;
-        case "HedgehogPlatformer::HedgehogCharacter::SimulateJumpKey":
-        case "HedgehogPlatformer::HedgehogCharacterRolling::SimulateSpindashOrJumpKey":
+        case 96:
+        case 97:
                 this.state.hedgehog.control(layer, "Jump");
                 break;
-        case "PlatformBehavior::SimulateLeftKey":
+        case 98:
                 this.state.platforms.control(layer, "Left");
                 break;
-        case "PlatformBehavior::SimulateRightKey":
+        case 99:
                 this.state.platforms.control(layer, "Right");
                 break;
-        case "PlatformBehavior::SimulateUpKey":
+        case 100:
                 this.state.platforms.control(layer, "Up");
                 break;
-        case "PlatformBehavior::SimulateDownKey":
+        case 101:
                 this.state.platforms.control(layer, "Down");
                 break;
-        case "PlatformBehavior::SimulateLadderKey":
+        case 102:
                 this.state.platforms.control(layer, "Ladder");
                 break;
-        case "PlatformBehavior::SimulateJumpKey":
+        case 103:
                 this.state.platforms.control(layer, "Jump");
                 break;
-        case "Tween::StopTween": {
+        case 104: {
                 auto jo619 = this.state.tweens; auto jo620 = this.s(2); jo619.stop(layer, jo620, ("yes" == this.p(3)) || Boolean::parseBoolean(this.p(3)));
                 break;
             }
-        case "Tween::TweenBehavior::AddObjectVariableTween3": {
+        case 105: {
                 auto jo621 = this.state.tweens; auto jo622 = this.s(2); auto jo623 = this.structurePath(this.p(3)); auto jo624 = this.n(4); auto jo625 = this.s(5); auto jo626 = this.state.sceneTime(); auto jo627 = jdoubleToLong((1000.0 * this.n(6))); jo621.startVariable(layer, jo622, jo623, this.variables, jo624, jo625, jo626, jo627, ("yes" == this.p(7)) || Boolean::parseBoolean(this.p(7)));
                 break;
             }
-        case "Tween::TweenBehavior::AddObjectOpacityTween3": {
+        case 106: {
                 auto jo628 = this.state.tweens; auto jo629 = this.s(3); auto jo630 = this.n(4); auto jo631 = this.s(5); auto jo632 = this.state.sceneTime(); auto jo633 = jdoubleToLong((1000.0 * this.n(6))); jo628.startOpacity(layer, jo629, jo630, jo631, jo632, jo633, ("yes" == this.p(7)) || Boolean::parseBoolean(this.p(7)));
                 break;
             }
-        case "Tween::TweenBehavior::AddObjectOpacityTween2":
-        case "Tween::AddObjectOpacityTween": {
+        case 107:
+        case 108: {
                 auto jo634 = this.state.tweens; auto jo635 = this.s(2); auto jo636 = this.n(3); auto jo637 = this.s(4); auto jo638 = this.state.sceneTime(); auto jo639 = jdoubleToLong((this.n(5) * double(((String::endsWith(this.type_GDInstruction, "Tween2") ? 1000 : 1))))); jo634.startOpacity(layer, jo635, jo636, jo637, jo638, jo639, ("yes" == this.p(6)) || ("oui" == this.p(6)) || Boolean::parseBoolean(this.p(6)));
                 break;
             }
-        case "Tween::TweenBehavior::AddObjectScaleTween2":
-        case "Tween::AddObjectScaleTween": {
+        case 109:
+        case 110: {
                 auto jo640 = this.state.tweens; auto jo641 = this.s(2); auto jo642 = this.n(3); auto jo643 = this.n(4); auto jo644 = this.s(5); auto jo645 = this.state.sceneTime(); auto jo646 = Math::round(this.n(6) * double(((String::endsWith(this.type_GDInstruction, "Tween2") ? 1000 : 1)))); jo640.startScale(layer, jo641, jo642, jo643, jo644, jo645, jo646, ("yes" == this.p(7)) || ("oui" == this.p(7)) || Boolean::parseBoolean(this.p(7)));
                 break;
             }
-        case "Tween::AddObjectAngleTween": {
+        case 111: {
                 auto jo647 = this.state.tweens; auto jo648 = this.s(2); auto jo649 = this.n(3); auto jo650 = this.s(4); auto jo651 = this.state.sceneTime(); auto jo652 = jdoubleToLong(this.n(5)); jo647.startAngle(layer, jo648, jo649, jo650, jo651, jo652, ("yes" == this.p(6)) || ("oui" == this.p(6)));
                 break;
             }
-        case "Tween::TweenBehavior::AddObjectPositionTween2":
-        case "Tween::AddObjectPositionTween": {
+        case 112:
+        case 113: {
                 auto jo653 = this.state.tweens; auto jo654 = this.s(2); auto jo655 = this.n(3); auto jo656 = this.n(4); auto jo657 = this.s(5); auto jo658 = this.state.sceneTime(); auto jo659 = jdoubleToLong((this.n(6) * double(((String::endsWith(this.type_GDInstruction, "Tween2") ? 1000 : 1))))); jo653.startPosition(layer, jo654, jo655, jo656, jo657, jo658, jo659, ("yes" == this.p(7)) || ("oui" == this.p(7)));
                 break;
             }
-        case "Tween::TweenBehavior::AddObjectPositionXTween2":
-        case "Tween::TweenBehavior::AddObjectPositionYTween2": {
+        case 114:
+        case 115: {
                 auto jo660 = this.state.tweens; auto jo661 = this.s(2); auto jo662 = String::endsWith(this.type_GDInstruction, "XTween2"); auto jo663 = this.n(3); auto jo664 = this.s(4); auto jo665 = this.state.sceneTime(); auto jo666 = jdoubleToLong((this.n(5) * 1000.0)); jo660.start(layer, jo661, jo662, jo663, jo664, jo665, jo666, ("yes" == this.p(6)) || ("oui" == this.p(6)) || Boolean::parseBoolean(this.p(6)));
                 break;
             }
-        case "Tween::AddObjectPositionXTween":
-        case "Tween::AddObjectPositionYTween": {
+        case 116:
+        case 117: {
                 auto jo667 = this.state.tweens; auto jo668 = this.s(2); auto jo669 = String::endsWith(this.type_GDInstruction, "XTween"); auto jo670 = this.n(3); auto jo671 = this.s(4); auto jo672 = this.state.sceneTime(); auto jo673 = jdoubleToLong(this.n(5)); jo667.start(layer, jo668, jo669, jo670, jo671, jo672, jo673, ("yes" == this.p(6)) || ("oui" == this.p(6)));
                 break;
             }
-        case "SetCenter":
-        case "SetCenterX":
-        case "SetCenterY": {
+        case 118:
+        case 119:
+        case 120: {
                 int x = ((this.type_GDInstruction == "SetCenterY") ? layer.getXP() : this.centerPosition(layer.getXP(), layer.gdObject.width, 1));
                 int jo674; int y = ((this.type_GDInstruction == "SetCenterX") ? layer.getYP() : (((jo674 = layer.getYP()) == jo674 || true) ? this.centerPosition(jo674, layer.gdObject.height, ((this.type_GDInstruction == "SetCenter") ? 3 : 1)) : this.centerPosition(jo674, layer.gdObject.height, ((this.type_GDInstruction == "SetCenter") ? 3 : 1))));
                 layer.setPosition(x, y, layer.getZP());
                 layer.updateGDObject(0);
                 break;
             }
-        case "PlatformBehavior::MaxSpeed": {
+        case 121: {
                 auto jo675 = this.state.platforms; jo675.setMaximumSpeed(layer, this.speedValue(this.state.platforms.maximumSpeed(layer), 2));
                 break;
             }
-        case "SpineObject::SpineObject::SetAnimation": {
+        case 122: {
                 float duration = float(this.adjusted(layer.gdObject.animationMixingDuration, 1));
                 if (Float::isFinite(duration)) {
                     layer.gdObject.animationMixingDuration = Math::max(0.0f, duration);
                 }
                 break;
             }
-        case "ChangeAnimationSpeedScale":
-        case "AnimatableCapability::AnimatableBehavior::SetSpeedScale": {
+        case 123:
+        case 124: {
                 auto jo676 = layer.gdObject; jo676.timeScale = float(this.speedValue(layer.gdObject.timeScale, (("ChangeAnimationSpeedScale" == this.type_GDInstruction) ? 1 : 2)));
                 break;
             }
-        case "Show":
-        case "Hide":
+        case 125:
+        case 126:
                 layer.setVisible((this.type_GDInstruction == "Show"));
                 break;
-        case "PauseAnimation":
-        case "AnimatableCapability::AnimatableBehavior::PauseAnimation":
+        case 127:
+        case 128:
                 layer.pauseAnimation();
                 break;
-        case "PlayAnimation":
-        case "AnimatableCapability::AnimatableBehavior::PlayAnimation":
+        case 129:
+        case 130:
                 layer.animationPaused = false;
                 break;
-        case "ChangeSprite":
+        case 131:
                 layer.changeFrame(int(jdoubleToInt(this.n(2))));
                 break;
-        case "ChangeAnimation":
-        case "AnimatableCapability::AnimatableBehavior::SetIndex": {
+        case 132:
+        case 133: {
                 int animationOperand = (("ChangeAnimation" == this.type_GDInstruction) ? 2 : 3);
                 if (("=" == this.p(animationOperand - 1)) && String::startsWith(this.p(animationOperand), "\"")) {
                     auto jo677 = layer.gdObject; auto jo678 = layer.gdObject; if (jo677.setAnimation(jo678.getAnimation(this.s(animationOperand)))) {
@@ -5522,17 +5767,19 @@ class GDInstruction : GDInstructionOperands
                 int oldAnimation = layer.gdObject.animation;
                 int change = int(jdoubleToInt(this.n(animationOperand)));
                 int nextAnimation = 0;
-                switch (this.p(animationOperand - 1)) {
-                case "+":
+                { string jswitch17 = this.p(animationOperand - 1); int jcase17 = -1;
+                if (jswitch17 == "+") { jcase17 = 0; } else if (jswitch17 == "-") { jcase17 = 1; } else if (jswitch17 == "*") { jcase17 = 2; } else if (jswitch17 == "/") { jcase17 = 3; }
+                switch (jcase17) {
+                case 0:
                         nextAnimation = oldAnimation + change;
                         break;
-                case "-":
+                case 1:
                         nextAnimation = oldAnimation - change;
                         break;
-                case "*":
+                case 2:
                         nextAnimation = oldAnimation * change;
                         break;
-                case "/":
+                case 3:
                         if (change == 0) {
                             return;
                         }
@@ -5540,51 +5787,51 @@ class GDInstruction : GDInstructionOperands
                         break;
                 default:
                         nextAnimation = change;
-                }
+                } }
                 if (layer.gdObject.setAnimationByIndex(nextAnimation)) {
                     layer.resetAnimation();
                 }
                 break;
             }
-        case "AnimatableCapability::AnimatableBehavior::SetName":
-        case "SetAnimationName": {
+        case 134:
+        case 135: {
                 int nameIndex = ((this.type_GDInstruction == "SetAnimationName") ? 1 : 3);
                 auto jo679 = layer.gdObject; auto jo680 = layer.gdObject; if (jo679.setAnimation(jo680.getAnimation(this.s(nameIndex)))) {
                     layer.resetAnimation();
                 }
                 break;
             }
-        case "TextContainerCapability::TextContainerBehavior::SetValue":
+        case 136:
                 layer.setText(this.s(3));
                 break;
-        case "TextInput::TextInputObject::Focus":
+        case 137:
                 GDTextInputFocus::getInstance().focus(layer);
                 break;
-        case "TextInput::TextInputObject::SetText":
-        case "TextObject::String":
+        case 138:
+        case 139:
                 layer.setText((("+" == this.p(1)) ? layer.Text() + this.s(2) : this.s(2)));
                 break;
-        case "PlatformBehavior::JumpSpeed": {
+        case 140: {
                 auto jo681 = this.state.platforms; jo681.jumpSpeed(layer, this.adjusted(this.state.platforms.jumpSpeed(layer), 2));
                 break;
             }
-        case "PlatformBehavior::Gravity": {
+        case 141: {
                 auto jo682 = this.state.platforms; jo682.gravity(layer, this.adjusted(this.state.platforms.gravity(layer), 2));
                 break;
             }
-        case "PlatformBehavior::MaxFallingSpeed": {
+        case 142: {
                 auto jo683 = this.state.platforms; jo683.maxFall(layer, this.adjusted(this.state.platforms.maxFall(layer), 2));
                 break;
             }
-        case "PlatformBehavior::JumpSustainTime": {
+        case 143: {
                 auto jo684 = this.state.platforms; jo684.sustain(layer, this.adjusted(this.state.platforms.sustain(layer), 2));
                 break;
             }
-        case "PlatformerTrajectory::PlatformerEvaluator::SetJumpHeight": {
+        case 144: {
                 auto jo685 = this.state.platforms; jo685.jumpHeight(layer, this.n(2));
                 break;
             }
-        case "PlatformerTrajectory::PlatformerEvaluator::DrawJump": {
+        case 145: {
                 {
                     ArrayList@ jumpPainters = ArrayList().jinit_ArrayList();
                     this.collect(this.p(2), jumpPainters);
@@ -5597,19 +5844,19 @@ class GDInstruction : GDInstructionOperands
                     break;
                 }
             }
-        case "PrimitiveDrawing::Drawer::ClearShapes":
+        case 146:
                 if ((cast<GDPrimitiveDrawing>(layer.primitiveDrawing) !is null)) {
                     (cast<GDPrimitiveDrawing>(layer.primitiveDrawing)).clearShapes();
                 }
                 break;
-        case "PlatformBehavior::SetCanJump":
+        case 147:
                 this.state.platforms.allowJump(layer);
                 break;
-        case "PlatformBehavior::SimulateControl": {
+        case 148: {
                 auto jo686 = this.state.platforms; jo686.control(layer, this.s(2));
                 break;
             }
-        case "ChangeLayer": {
+        case 149: {
                 {
                     string destination = this.s(1);
                     GDObject@ anyType = layer.gdObject;
@@ -5630,8 +5877,8 @@ class GDInstruction : GDInstructionOperands
                     break;
                 }
             }
-        case "SetXY":
-        case "MettreXY": {
+        case 150:
+        case 151: {
                 if (("+" == this.p(1)) && ("+" == this.p(3))) {
                     auto jo688 = this.state.eventForces; auto jo689 = this.n(2); auto jo690 = this.n(4); jo688.moveBy(layer, jo689, jo690, this.util.globalsGameTickTimeDelayHelper.timeDelta);
                     break;
@@ -5643,29 +5890,33 @@ class GDInstruction : GDInstructionOperands
                 layer.updatePosition();
                 break;
             }
-        case "SetX":
-        case "SetY":
-        case "MettreX":
-        case "MettreY": {
+        case 152:
+        case 153:
+        case 154:
+        case 155: {
                 bool horizontal = (this.type_GDInstruction == "MettreX") || (this.type_GDInstruction == "SetX");
                 int current = (horizontal ? layer.gdObject.X() : layer.gdObject.Y());
                 double operand = this.n(2);
                 int result = 0;
-                switch (this.p(1)) {
-                case "=":
-                case "":
+                { string jswitch18 = this.p(1); int jcase18 = -1;
+                switch (int(jswitch18.length())) {
+                case 1: if (jswitch18 == "=") { jcase18 = 0; } else if (jswitch18 == "+") { jcase18 = 2; } else if (jswitch18 == "-") { jcase18 = 3; } else if (jswitch18 == "*") { jcase18 = 4; } else if (jswitch18 == "/") { jcase18 = 5; } break;
+                case 0: if (jswitch18 == "") { jcase18 = 1; } break; }
+                switch (jcase18) {
+                case 0:
+                case 1:
                         result = int(jdoubleToInt(operand));
                         break;
-                case "+":
+                case 2:
                         result = int(jdoubleToInt((double(current) + operand)));
                         break;
-                case "-":
+                case 3:
                         result = int(jdoubleToInt((double(current) - operand)));
                         break;
-                case "*":
+                case 4:
                         result = int(jdoubleToInt((double(current) * operand)));
                         break;
-                case "/":
+                case 5:
                         if (operand == 0.0) {
                             return;
                         }
@@ -5673,7 +5924,7 @@ class GDInstruction : GDInstructionOperands
                         break;
                 default:
                         jthrow(IllegalArgumentException().jinit_IllegalArgumentException(this.p(1)));
-                }
+                } }
                 if (horizontal) {
                     layer.gdObject.setX(result);
                 } else {
@@ -5682,45 +5933,47 @@ class GDInstruction : GDInstructionOperands
                 layer.updatePosition();
                 break;
             }
-        case "VideoAction::Play":
+        case 156:
                 layer.gdObject.video.play();
                 break;
-        case "VideoAction::Pause":
+        case 157:
                 layer.gdObject.video.pause();
                 break;
-        case "VideoAction::Mute": {
+        case 158: {
                 auto jo691 = layer.gdObject.video; jo691.mute(String::equalsIgnoreCase("yes", this.p(1)) || String::equalsIgnoreCase("true", this.p(1)));
                 break;
             }
-        case "VideoAction::Loop": {
+        case 159: {
                 auto jo692 = layer.gdObject.video; jo692.loop(String::equalsIgnoreCase("yes", this.p(1)) || String::equalsIgnoreCase("true", this.p(1)));
                 break;
             }
-        case "VideoAction::SetVolume": {
+        case 160: {
                 auto jo693 = layer.gdObject.video; jo693.volume(this.adjusted(layer.gdObject.video.volume(), 1));
                 break;
             }
-        case "VideoAction::SetTime": {
+        case 161: {
                 auto jo694 = layer.gdObject.video; jo694.seek(this.adjusted(layer.gdObject.video.time(), 1));
                 break;
             }
-        case "ModVarObjet":
-        case "SetNumberObjectVariable": {
+        case 162:
+        case 163: {
                 string field = (String::contains(this.p(1), "[") ? this.structurePath(this.p(1)) : this.p(1));
                 double number = this.n(3);
                 double priorNumber = (("=" == this.p(2)) || !this.variables.has(layer.gdObject, field) ? 0 : (cast<Number>(this.variables.get(layer.gdObject, field))).doubleValue());
                 double updated = 0.0;
-                switch (this.p(2)) {
-                case "+":
+                { string jswitch19 = this.p(2); int jcase19 = -1;
+                if (jswitch19 == "+") { jcase19 = 0; } else if (jswitch19 == "-") { jcase19 = 1; } else if (jswitch19 == "*") { jcase19 = 2; } else if (jswitch19 == "/") { jcase19 = 3; }
+                switch (jcase19) {
+                case 0:
                         updated = priorNumber + number;
                         break;
-                case "-":
+                case 1:
                         updated = priorNumber - number;
                         break;
-                case "*":
+                case 2:
                         updated = priorNumber * number;
                         break;
-                case "/":
+                case 3:
                         if (number == 0.0) {
                             return;
                         }
@@ -5728,107 +5981,107 @@ class GDInstruction : GDInstructionOperands
                         break;
                 default:
                         updated = number;
-                }
+                } }
                 this.variables.set(layer.gdObject, field, Double::valueOf(updated));
                 break;
             }
-        case "Bounce::Bounce::BounceOff":
-        case "Bounce::Bounce::BounceOffHorizontally":
-        case "Bounce::Bounce::BounceOffVertically":
+        case 164:
+        case 165:
+        case 166:
                 this.bounce(layer);
                 break;
-        case "PanelSpriteContinuousBar::PanelSpriteContinuousBar::SetMaxValue": {
+        case 167: {
                 auto jo695 = layer.control(); jo695.setMaximum(this.adjusted(layer.control().maximum(), 1));
                 break;
             }
-        case "PanelSpriteContinuousBar::PanelSpriteContinuousBar::SetValue":
+        case 168:
                 if (layer.viewControl.isMeter()) {
                     auto jo696 = layer.control(); jo696.setValue(this.adjusted(layer.control().value(), 1));
                     break;
                 }
                 layer.setBarValue(this.adjusted(layer.barValue(), 1));
                 break;
-        case "ResourceBar::ResourceBar::SetValue":
+        case 169:
                 layer.setBarValue(this.adjusted(layer.barValue(), 1));
                 break;
-        case "AbilityBar::AbilityBar::AddAbility": {
+        case 170: {
                 auto jo697 = this.s(1); auto jo698 = this.s(2); auto jo699 = this.s(3); auto jo700 = this.s(4); auto jo701 = this.n(5); layer.abilities.add(jo697, jo698, jo699, jo700, jo701, int(jdoubleToInt(this.n(6))));
                 break;
             }
-        case "AbilityBar::AbilityBar::SetLocked": {
+        case 171: {
                 auto jo702 = this.s(1); layer.abilities.lock(jo702, ("yes" == this.p(2)) || ("oui" == this.p(2)) || Boolean::parseBoolean(this.p(2)));
                 break;
             }
-        case "AbilityBar::AbilityBar::SetHighlighted": {
+        case 172: {
                 auto jo703 = this.s(1); layer.abilities.highlight(jo703, ("yes" == this.p(2)) || ("oui" == this.p(2)) || Boolean::parseBoolean(this.p(2)));
                 break;
             }
-        case "AbilityBar::AbilityBar::ResetAllCooldowns":
+        case 173:
                 layer.abilities.reset();
                 break;
-        case "ScoreCounter::ScoreCounter::SetScore":
+        case 174:
                 layer.setScore(this.adjusted(layer.score(), 1));
                 break;
-        case "PanelSpriteButton::PanelSpriteButton::SetLabelText": {
+        case 175: {
                 auto jo704 = layer.gdObject; auto jo705 = layer.gdObject; if (jo704.setAnimation(jo705.getAnimation(this.s(1)))) {
                     layer.resetAnimation();
                 }
                 break;
             }
-        case "TextObject::Text::SetFontSize": {
+        case 176: {
                 auto jo706 = layer.textStyle(); jo706.fontPixels = this.adjusted(layer.textStyle().fontPixels, 1);
                 layer.textStyle().refreshDimensions();
                 break;
             }
-        case "TextObject::Scale": {
+        case 177: {
                 auto jo707 = layer.textStyle(); jo707.fontScale = Math::abs(this.adjusted(layer.textStyle().fontScale, 1));
                 layer.textStyle().refreshDimensions();
                 break;
             }
-        case "TextObject::WrappingWidth": {
+        case 178: {
                 auto jo708 = layer.textStyle(); jo708.naturalWrap = this.adjusted(layer.textStyle().naturalWrap, 1);
                 layer.textStyle().refreshDimensions();
                 break;
             }
-        case "BBText::SetWrappingWidth": {
+        case 179: {
                 auto jo709 = layer.textStyle(); jo709.wrap = Math::max(0, int(jdoubleToInt(this.adjusted(layer.textStyle().wrap, 1))));
                 break;
             }
-        case "BBText::SetColor": {
+        case 180: {
                 auto jo710 = layer.textStyle(); jo710.color = GDRichText::rgb(this.s(1));
                 break;
             }
-        case "OrbitingObjects::OrbitingObjectEmitter::SetRadiusX":
-        case "OrbitingObjects::OrbitingObjectEmitter::SetRadiusY":
-        case "OrbitingObjects::OrbitingObjectEmitter::SetQuantity":
-        case "OrbitingObjects::OrbitingObjectEmitter::SetOrbitAngularSpeed":
-        case "OrbitingObjects::OrbitingObjectEmitter::SetSpiningSpeed":
-        case "OrbitingObjects::OrbitingObjectEmitter::AnimateOrbitingObjects":
+        case 181:
+        case 182:
+        case 183:
+        case 184:
+        case 185:
+        case 186:
                 this.orbit(layer);
                 break;
-        case "ScalableCapability::ScalableBehavior::SetY":
-        case "ChangeScaleHeight": {
+        case 187:
+        case 188: {
                 auto jo711 = layer.gdObject; jo711.scaleY = float(Math::max(0, this.adjusted(layer.gdObject.scaleY, ((this.type_GDInstruction == "ChangeScaleHeight") ? 1 : 2))));
                 layer.setScalable();
                 layer.updateGDObject(0);
                 layer.updateSize();
                 break;
             }
-        case "ScalableCapability::ScalableBehavior::SetX":
-        case "ChangeScaleWidth":
+        case 189:
+        case 190:
                 layer.setScaleWidth(float(Math::max(0, this.adjusted(layer.gdObject.scaleX, ((this.type_GDInstruction == "ChangeScaleWidth") ? 1 : 2)))));
                 break;
-        case "ChangeScale": {
+        case 191: {
                 float scaleValue = float(this.n(2));
                 layer.gdObject.scaleX = scaleValue;
                 layer.gdObject.scaleY = scaleValue;
                 layer.updateSize();
                 break;
             }
-        case "LevelSelector::LevelSelector::SetUnlockedLevelCount":
+        case 192:
                 layer.selector.unlocked = int(jdoubleToInt(this.adjusted(layer.selector.unlocked, 1)));
                 break;
-        case "LevelSelector::LevelSelector::SetStarsFromArray": {
+        case 193: {
                 string starPath = this.structurePath(this.p(1));
                 JObject@ stars = this.variables.get(this.owner(starPath), starPath);
                 if ((cast<JArray_JObject>(stars) !is null)) {
@@ -5836,11 +6089,11 @@ class GDInstruction : GDInstructionOperands
                 }
                 break;
             }
-        case "LevelSelector::LevelSelector::GoToPageOfLevel":
+        case 194:
                 layer.selector.goToLevel(int(jdoubleToInt(this.n(1))));
                 break;
-        case "SetZOrder":
-        case "ChangePlan": {
+        case 195:
+        case 196: {
                 double operandZ = this.n(2);
                 auto jo712 = layer.gdObject; jo712.zOrder = int(jdoubleToInt(((("+" == this.p(1)) ? double(layer.gdObject.zOrder) + operandZ : (("-" == this.p(1)) ? double(layer.gdObject.zOrder) - operandZ : operandZ)))));
                 if (("=" == this.p(1))) {
@@ -5852,37 +6105,37 @@ class GDInstruction : GDInstructionOperands
                 }
                 break;
             }
-        case "Health::Health::Hit": {
+        case 197: {
                 JObject@[]@ hitArgs = array<JObject@> = {jboxRef(ref(@this.healthDefaults_GDInstruction)), layer, jbox(this.p(1)), Double::valueOf(this.n(2)), jbox(this.p(3)), jbox(this.p(4))};
                 (cast<GDNode>(this.behaviorExpressions_GDInstruction.get(jbox(this.type_GDInstruction)))).processExtensionParams(hitArgs, array<int>(6), array<int64>(6), array<float>(6));
                 break;
             }
-        case "Health::Health::SetHealth": {
+        case 198: {
                 JObject@[]@ healthArgs = array<JObject@> = {jbox(""), layer, jbox(this.p(1)), Double::valueOf(this.n(2))};
                 (cast<GDNode>(this.behaviorExpressions_GDInstruction.get(jbox(this.type_GDInstruction)))).processExtensionParams(healthArgs, array<int>(4), array<int64>(4), array<float>(4));
                 break;
             }
-        case "Turret::Turret::MoveClockwise": {
+        case 199: {
                 auto jo713 = layer.gdObject; jo713.turret(this.p(1)).moveClockwise();
                 break;
             }
-        case "Turret::Turret::MoveCounterClockwise": {
+        case 200: {
                 auto jo714 = layer.gdObject; jo714.turret(this.p(1)).moveCounterClockwise();
                 break;
             }
-        case "Turret::Turret::MoveToward": {
+        case 201: {
                 auto jo715 = layer.gdObject; auto jo716 = jo715.turret(this.p(1)); auto jo717 = layer.gdObject; auto jo718 = this.n(2); auto jo719 = this.n(3); jo716.moveToward(jo717, jo718, jo719, this.n(4));
                 break;
             }
-        case "Turret::Turret::SetAimingAngleToward": {
+        case 202: {
                 auto jo720 = layer.gdObject; auto jo721 = jo720.turret(this.p(1)); auto jo722 = this.n(2); jo721.aimToward(layer, jo722, this.n(3));
                 break;
             }
-        case "Turret::Turret::SetAimingAngle": {
+        case 203: {
                 auto jo723 = layer.gdObject; auto jo724 = jo723.turret(this.p(1)); jo724.aim(layer, this.n(2));
                 break;
             }
-        case "PutAroundObject": {
+        case 204: {
                 {
                     ArrayList@ centers = ArrayList().jinit_ArrayList();
                     this.collect(this.p(1), centers);
@@ -5897,7 +6150,7 @@ class GDInstruction : GDInstructionOperands
                     break;
                 }
             }
-        case "PutAroundPosition": {
+        case 205: {
                 {
                     double radius = this.n(3);
                     double bearing = Math::toRadians(this.n(4));
@@ -5906,10 +6159,10 @@ class GDInstruction : GDInstructionOperands
                     break;
                 }
             }
-        case "MagneticEffect::MagneticEffect::StopAttraction":
+        case 206:
                 this.state.attracted.remove(layer);
                 break;
-        case "MagneticEffect::MagneticEffect::Attraction": {
+        case 207: {
                 ArrayList@ magnets = ArrayList().jinit_ArrayList();
                 this.collect(this.p(2), magnets);
                 if (magnets.isEmpty()) {
@@ -5937,36 +6190,36 @@ class GDInstruction : GDInstructionOperands
                 }
                 break;
             }
-        case "RectangleMovement::RectangleMovement::ToogleClockwise":
+        case 208:
                 layer.rectanglePath.toggle();
                 break;
-        case "RectangleMovement::RectangleMovement::TeleportToCorner":
+        case 209:
                 layer.rectanglePath.corner(this.s(2));
                 break;
-        case "RectangleMovement::RectangleMovement::SetLeft":
-        case "RectangleMovement::RectangleMovement::SetRight":
-        case "RectangleMovement::RectangleMovement::SetTop":
-        case "RectangleMovement::RectangleMovement::SetBottom":
-        case "RectangleMovement::RectangleMovement::SetHorizontalEdgeDuration":
-        case "RectangleMovement::RectangleMovement::SetVerticalEdgeDuration": {
+        case 210:
+        case 211:
+        case 212:
+        case 213:
+        case 214:
+        case 215: {
                 auto jo729 = String::substring(this.type_GDInstruction, String::lastIndexOf(this.type_GDInstruction, uint16(':')) + 1); layer.rectanglePath.set(jo729, this.n(2));
                 break;
             }
-        case "CurvedMovement::SpeedPathMovement::SetPath": {
+        case 216: {
                 auto jo730 = this.state.curves; auto jo731 = this.s(2); jo730.assign(layer, jo731, ("yes" == this.p(4)) || ("true" == this.p(4)));
                 break;
             }
-        case "CurvedMovement::SpeedPathMovement::SetPositionOnPath": {
+        case 217: {
                 auto jo732 = this.state.curves; jo732.position(layer, this.n(3));
                 break;
             }
-        case "CurvedMovement::SpeedPathMovement::AccelarateAt": {
+        case 218: {
                 auto jo733 = this.state.curves; auto jo734 = this.n(2); jo733.accelerate(layer, jo734, this.n(3));
                 break;
             }
-        case "TourneVers":
-        case "AddForceTowardObject":
-        case "AddForceVers": {
+        case 219:
+        case 220:
+        case 221: {
                 ArrayList@ destinations = ArrayList().jinit_ArrayList();
                 this.collect(this.p(1), destinations);
                 if (destinations.isEmpty()) {
@@ -5989,7 +6242,7 @@ class GDInstruction : GDInstructionOperands
                 }
                 break;
             }
-        case "AddForceAL":
+        case 222:
                 if ((this.accumulatedForce_GDInstruction || this.createdOrbitTarget_GDInstruction || String::contains(this.p(2), ".Value(")) && this.n(3) != 0.0) {
                     auto jo739 = this.state.eventForces; auto jo740 = this.n(1); jo739.add(layer, jo740, this.n(2));
                 } else if (this.n(3) == 0.0 && !String::contains(this.p(1), "LinearVelocityAngle(")) {
@@ -5998,7 +6251,7 @@ class GDInstruction : GDInstructionOperands
                     auto jo744 = (String::contains(this.p(1), "LinearVelocityAngle(") ? layer.linearVelocityAngle() : this.n(1)); auto jo745 = this.n(2); layer.AddForceUsingPolarCoordinates(jo744, jo745, this.n(3));
                 }
                 break;
-        case "AddForceXY": {
+        case 223: {
                 double forceX = this.n(1);
                 double forceY = this.n(2);
                 if (("1" == this.p(3))) {
@@ -6008,7 +6261,7 @@ class GDInstruction : GDInstructionOperands
                 }
                 break;
             }
-        case "Delete":
+        case 224:
                 if (this.unlinkOnDelete_GDInstruction) {
                     GDInstruction::unlinkAll(layer);
                 }
@@ -6016,27 +6269,27 @@ class GDInstruction : GDInstructionOperands
                 this.state.flock.remove(layer);
                 layer.setDestroyed(true);
                 break;
-        case "PauseObjectTimer":
-        case "UnPauseObjectTimer": {
+        case 225:
+        case 226: {
                 auto jo746 = this.state; auto jo747 = this.s(1); jo746.pauseObjectTimer(layer, jo747, ("PauseObjectTimer" == this.type_GDInstruction));
                 break;
             }
-        case "RemoveObjectTimer": {
+        case 227: {
                 auto jo748 = this.state; jo748.removeObjectTimer(layer, this.s(1));
                 break;
             }
-        case "ResetObjectTimer": {
+        case 228: {
                 auto jo749 = this.state; jo749.resetObjectTimer(layer, this.s(1));
                 break;
             }
-        case "DrawPathfinding::DrawPathfinding::DrawPathfinding":
+        case 229:
                 @layer.pathOverlay = this.state.paths;
                 break;
-        case "PathfindingBehavior::MaxSpeed": {
+        case 230: {
                 auto jo750 = this.state.paths; jo750.setSpeedLimit(layer, this.adjusted(this.state.paths.limit(layer), 2));
                 break;
             }
-        case "CharacterMovement::ChooseAnimationDirection": {
+        case 231: {
                 bool walking = this.state.topDown.moving(layer);
                 auto jo751 = this.state; bool navigating = jo751.enabled(layer, this.p(2)) && this.state.navigation.distanceSquared(layer) > 9;
                 auto jo752 = this.state; jo752.enableBehavior(layer, this.p(4), walking);
@@ -6046,38 +6299,38 @@ class GDInstruction : GDInstructionOperands
                 }
                 break;
             }
-        case "NavMeshPathfinding::MoveTo": {
+        case 232: {
                 auto jo754 = this.state; if (jo754.enabled(layer, this.p(1))) {
                     auto jo755 = this.state.navigation; auto jo756 = int(Math::round(this.n(2))); jo755.destination(layer, jo756, int(Math::round(this.n(3))));
                 }
                 break;
             }
-        case "PathfindingBehavior::SetDestination": {
+        case 233: {
                 auto jo757 = this.state.paths; auto jo758 = int(jdoubleToInt(this.n(3))); jo757.destination(layer, jo758, int(jdoubleToInt(this.n(4))));
                 break;
             }
-        case "MultitouchJoystick::MultitouchJoystick::ActivateJoystick":
+        case 234:
                 if (!this.creationBindings_GDInstruction.isEmpty()) {
                     this.state.activateJoystick(layer, cast<GDExtensionObjectList>(this.creationBindings_GDInstruction.get(0)));
                 }
                 break;
-        case "RotateTowardAngle": {
+        case 235: {
                 double fromAngle = double(layer.gdObject.Angle());
                 double angleDistance = Math::IEEEremainder(this.n(1) - fromAngle, 360);
                 double turnLimit = (this.n(2) == 0.0 ? 180 : Math::abs(this.n(2)) * this.util.TimeDelta());
                 layer.gdObject.setAngle(int16(Math::round(fromAngle + Math::max(-turnLimit, Math::min(turnLimit, angleDistance)))), layer);
                 break;
             }
-        case "TiledUnitsBar::TiledUnitsBar::SetValue":
+        case 236:
                 layer.setUnits(this.n(2));
                 break;
-        case "TiledSpriteObject::XOffset":
+        case 237:
                 layer.textureOffsetX = this.adjusted(layer.textureOffsetX, 1);
                 break;
-        case "TiledSpriteObject::YOffset":
+        case 238:
                 layer.textureOffsetY = this.adjusted(layer.textureOffsetY, 1);
                 break;
-        case "SeparateFromObjects": {
+        case 239: {
                 ArrayList@ barriers = ArrayList().jinit_ArrayList();
                 this.collect(this.p(1), barriers);
                 { Iterator@ jeach97 = barriers.iterator(); while (jeach97.hasNext()) {
@@ -6092,7 +6345,7 @@ class GDInstruction : GDInstructionOperands
                 } }
                 break;
             }
-        case "AddForceTowardPosition": {
+        case 240: {
                 double aimX = this.n(1) - double(layer.gdObject.CenterX());
                 double aimY = this.n(2) - double(layer.gdObject.CenterY());
                 if (aimX != 0.0 || aimY != 0.0) {
@@ -6105,8 +6358,8 @@ class GDInstruction : GDInstructionOperands
                 }
                 break;
             }
-        case "TourneVersPos":
-        case "RotateTowardPosition": {
+        case 241:
+        case 242: {
                 double dx = this.n(1) - double(layer.gdObject.X()) - layer.gdObject.width * 0.5;
                 double dy = this.n(2) - double(layer.gdObject.Y()) - layer.gdObject.height * 0.5;
                 if (dx != 0.0 || dy != 0.0) {
@@ -6119,41 +6372,41 @@ class GDInstruction : GDInstructionOperands
                 }
                 break;
             }
-        case "SpriteToggleSwitch::SpriteToggleSwitch::SetChecked": {
+        case 243: {
                 string setting = (int(this.parameters_GDInstruction.length()) > 2 && !this.p(2).isEmpty() ? this.p(2) : this.p(1));
                 this.state.setSwitch(layer, String::equalsIgnoreCase("yes", setting) || Boolean::parseBoolean(setting));
                 break;
             }
-        case "DraggablePhysics::DraggablePhysics::SetMouseButton": {
+        case 244: {
                 auto jo762 = this.state.physics(); jo762.dragButton(layer, this.s(3));
                 break;
             }
-        case "DraggablePhysics::DraggablePhysics::ReleaseDrag":
+        case 245:
                 this.state.physics().release(layer);
                 break;
-        case "DraggablePhysics::DraggablePhysics::SetMaxForce":
-        case "DraggablePhysics::DraggablePhysics::SetFrequency":
-        case "DraggablePhysics::DraggablePhysics::SetDamping": {
+        case 246:
+        case 247:
+        case 248: {
                 auto jo763 = this.state.physics(); auto jo764 = String::substring(this.type_GDInstruction, String::lastIndexOf(this.type_GDInstruction, "::") + 2); jo763.dragSetting(layer, jo764, this.n(3));
                 break;
             }
-        case "FaceForward::FaceForward::SetRotationSpeed": {
+        case 249: {
                 auto jo765 = layer.gdObject; auto jo766 = "__behavior." + this.p(1) + ".RotationSpeed"; this.variables.set(jo765, jo766, Double::valueOf(this.n(2)));
                 break;
             }
-        case "PanelSpriteSlider::PanelSpriteSlider::SetValue": {
+        case 250: {
                 auto jo767 = this.state.panelControls; jo767.set(layer, this.n(2));
                 break;
             }
-        case "PanelSpriteSlider::PanelSpriteSlider::Activate": {
+        case 251: {
                 auto jo768 = this.state; jo768.enableBehavior(layer, "PanelSpriteSlider", ("yes" == this.p(1)) || ("oui" == this.p(1)) || Boolean::parseBoolean(this.p(1)));
                 break;
             }
-        case "Checkbox::Checkbox::SetChecked": {
+        case 252: {
                 auto jo769 = layer.control(); jo769.setChecked(this.copySetting(2));
                 break;
             }
-        case "DraggableSliderControl::DraggableSliderControl::SetValue": {
+        case 253: {
                 auto jo770 = this.n(2); double inputValue = Math::min(jo770, (cast<JDouble>(this.state.sliderMaximum.getOrDefault(layer, Double::valueOf(Double::MAX_VALUE)))).doubleValue());
                 this.state.sliderValues.put(layer, Double::valueOf(inputValue));
                 if (this.state.hasViewControl(layer)) {
@@ -6161,7 +6414,7 @@ class GDInstruction : GDInstructionOperands
                 }
                 break;
             }
-        case "DraggableSliderControl::DraggableSliderControl::SetValueMax": {
+        case 254: {
                 {
                     double maximum = this.n(2);
                     this.state.sliderMaximum.put(layer, Double::valueOf(maximum));
@@ -6172,74 +6425,76 @@ class GDInstruction : GDInstructionOperands
                     break;
                 }
             }
-        case "BitmapText::SetTint":
+        case 255:
                 layer.bitmapText.setTint(GDInstruction::tintColor(this.s(1)));
                 break;
-        case "BitmapText::BitmapTextObject::SetText":
+        case 256:
                 layer.bitmapText.setText(((("+" == this.p(1)) ? layer.bitmapText.text() : "")) + this.s(2));
                 break;
-        case "BehaviorRemapper::RemapForPlatformer::SetCustom": {
+        case 257: {
                 auto jo771 = this.state.platforms; auto jo772 = this.p(2); auto jo773 = this.p(3); auto jo774 = this.p(4); auto jo775 = this.p(5); jo771.mapControls(layer, jo772, jo773, jo774, jo775, this.p(6));
                 break;
             }
-        case "Recolorizer::SpriteRecolorizer::Recolorize":
-        case "Recolorizer::PanelSpriteRecolorizer::Recolorize":
-        case "Recolorizer::TiledSpriteRecolorizer::Recolorize":
+        case 258:
+        case 259:
+        case 260:
                 this.recolor(layer);
                 break;
-        case "Recolorizer::SpriteRecolorizer::ResetColor":
-        case "Recolorizer::PanelSpriteRecolorizer::ResetColor":
-        case "Recolorizer::TiledSpriteRecolorizer::ResetColor":
+        case 261:
+        case 262:
+        case 263:
                 @layer.recolorizer = GDRecolorizer::EMPTY;
                 break;
-        case "ChangeColor": {
+        case 264: {
                 int tint = (String::contains(this.p(1), "RandomColor::") ? (int(0xff000000) | this.util.Random(int(0xffffff))) : GDInstruction::tintColor(this.s(1)));
                 @layer.gdObject.basicColor = this.util.createTint(tint);
                 layer.setBasicColor(layer.gdObject.basicColor);
                 break;
             }
-        case "ResizableCapability::ResizableBehavior::SetWidth":
-        case "ResizableCapability::ResizableBehavior::SetHeight": {
+        case 265:
+        case 266: {
                 bool changeWidth = String::endsWith(this.type_GDInstruction, "::SetWidth");
                 int dimension = Math::max(0, int(Math::round(this.adjusted((changeWidth ? layer.gdObject.width : layer.gdObject.height), 2))));
                 layer.gdObject.updateSize((changeWidth ? dimension : layer.gdObject.width), (changeWidth ? layer.gdObject.height : dimension));
                 layer.updateSize();
                 break;
             }
-        case "TiledSpriteObject::Width": {
+        case 267: {
                 auto jo776 = layer.gdObject; auto jo777 = Math::max(0, int(Math::round(this.adjusted(layer.gdObject.width, 1)))); jo776.updateSize(jo777, layer.gdObject.height);
                 layer.updateSize();
                 break;
             }
-        case "OpacityCapability::OpacityBehavior::SetValue":
-        case "TiledSpriteObject::SetOpacity":
-        case "PanelSpriteButton::PanelSpriteButton::SetOpacity":
-        case "BitmapText::BitmapTextObject::SetOpacity":
-        case "Opacity": {
+        case 268:
+        case 269:
+        case 270:
+        case 271:
+        case 272: {
                 int operatorIndex = ((this.type_GDInstruction == "OpacityCapability::OpacityBehavior::SetValue") ? 2 : 1);
                 double value = this.n(operatorIndex + 1);
                 double opacity = 0.0;
-                switch (this.p(operatorIndex)) {
-                case "+":
+                { string jswitch20 = this.p(operatorIndex); int jcase20 = -1;
+                if (jswitch20 == "+") { jcase20 = 0; } else if (jswitch20 == "-") { jcase20 = 1; } else if (jswitch20 == "*") { jcase20 = 2; } else if (jswitch20 == "/") { jcase20 = 3; }
+                switch (jcase20) {
+                case 0:
                         opacity = layer.gdObject.opacity + value;
                         break;
-                case "-":
+                case 1:
                         opacity = layer.gdObject.opacity - value;
                         break;
-                case "*":
+                case 2:
                         opacity = layer.gdObject.opacity * value;
                         break;
-                case "/":
+                case 3:
                         opacity = (value == 0.0 ? layer.gdObject.opacity : (value == 0 ? jdiv(value, layer.gdObject.opacity) : layer.gdObject.opacity / value));
                         break;
                 default:
                         opacity = value;
-                }
+                } }
                 layer.gdObject.opacity = float(Math::max(0, Math::min(255, opacity)));
                 layer.updateGDObject(this.util.globalsGameTickTimeDelayHelper.timeDelta);
                 break;
             }
-        case "ScalableCapability::ScalableBehavior::SetValue": {
+        case 273: {
                 float scale = float(this.adjusted(layer.gdObject.scaleX, 2));
                 layer.gdObject.scaleX = scale;
                 layer.gdObject.scaleY = scale;
@@ -6247,38 +6502,38 @@ class GDInstruction : GDInstructionOperands
                 layer.updateGDObject(this.util.globalsGameTickTimeDelayHelper.timeDelta);
                 break;
             }
-        case "Rotate": {
+        case 274: {
                 auto jo778 = this.state.eventForces; jo778.rotate(layer, this.n(1) * this.util.TimeDelta());
                 break;
             }
-        case "ChangeDirection":
-        case "SetAngle": {
+        case 275:
+        case 276: {
                 double delta = this.n(2);
                 int16 previous = layer.gdObject.Angle();
                 auto jo779 = layer.gdObject; jo779.setAngle(int16(jdoubleToInt(((("+" == this.p(1)) ? double(previous) + delta : (("-" == this.p(1)) ? double(previous) - delta : delta))))), layer);
                 break;
             }
-        case "Arreter":
-        case "ClearForces":
+        case 277:
+        case 278:
                 this.state.eventForces.stop(layer);
                 break;
-        case "SetStringObjectVariable": {
+        case 279: {
                 GDObject@ jo780; GDObject@ jo781; string prefix = (("+" == this.p(2)) && (((@jo780 = layer.gdObject) is null || true) && this.variables.has(jo780, this.p(1))) ? (((@jo781 = layer.gdObject) is null || true) ? this.variables.get(jo781, this.p(1)).toString() : this.variables.get(jo781, this.p(1)).toString()) : "");
                 auto jo782 = layer.gdObject; auto jo783 = this.p(1); this.variables.set(jo782, jo783, jbox(prefix + this.s(3)));
                 break;
             }
-        case "CancellableDraggable::CancellableDraggable::CancelLastDragging":
-        case "CancellableDraggable::CancellableDraggable::CancelLastDraggingS": {
+        case 280:
+        case 281: {
                 if (this.selection.size() == 1 || this.state.dropped(layer)) {
                     double milliseconds = this.n(2) * double(((String::endsWith(this.type_GDInstruction, "DraggingS") ? 1000 : 1)));
                     auto jo784 = this.state; auto jo785 = Math::round(milliseconds); jo784.cancelDrag(layer, jo785, this.s(3));
                 }
                 break;
             }
-        case "Sticker::Sticker::Unstick":
+        case 282:
                 this.state.unstick(layer);
                 break;
-        case "Sticker::Sticker::Stick": {
+        case 283: {
                 ArrayList@ bases = ArrayList().jinit_ArrayList();
                 this.collect(this.p(2), bases);
                 if (!bases.isEmpty()) {
@@ -6296,27 +6551,27 @@ class GDInstruction : GDInstructionOperands
                 }
                 break;
             }
-        case "SetObjectVariableAsBoolean":
-        case "SetBooleanObjectVariable":
+        case 284:
+        case 285:
                 if (String::equalsIgnoreCase("Toggle", this.p(2))) {
                     auto jo786 = layer.gdObject; this.toggle(jo786, this.p(1));
                 } else {
                     auto jo787 = layer.gdObject; auto jo788 = this.p(1); this.variables.set(jo787, jo788, Boolean::valueOf(Boolean::parseBoolean(this.p(2)) || ("yes" == this.p(2))));
                 }
                 break;
-        case "ToggleObjectVariableAsBoolean": {
+        case 286: {
                 auto jo789 = layer.gdObject; this.toggle(jo789, this.p(1));
                 break;
             }
-        case "PushStringToObjectVariable": {
+        case 287: {
                 auto jo790 = layer.gdObject; auto jo791 = this.p(1); this.variables.pushString(jo790, jo791, this.s(2));
                 break;
             }
-        case "ObjectVariableRemoveAt": {
+        case 288: {
                 auto jo792 = layer.gdObject; auto jo793 = this.p(1); this.variables.resize(jo792, jo793, int(jdoubleToInt(this.n(2))), 0, false);
                 break;
             }
-        case "PushNumberToObjectVariable": {
+        case 289: {
                 auto jo794 = layer.gdObject; auto jo795 = this.p(1); this.variables.resize(jo794, jo795, 0, this.n(2), true);
                 break;
             }
@@ -6333,7 +6588,7 @@ class GDInstruction : GDInstructionOperands
                 }
                 this.applyEffectColor(layer, effect, effects);
             }
-        }
+        } }
     }
     
 
@@ -6426,29 +6681,33 @@ class GDInstruction : GDInstructionOperands
         int center = ((horizontal ? left : top)) + halfSize;
         double operand = this.n(2);
         int next = 0;
-        switch (this.p(1)) {
-        case "+":
+        { string jswitch21 = this.p(1); int jcase21 = -1;
+        switch (int(jswitch21.length())) {
+        case 1: if (jswitch21 == "+") { jcase21 = 0; } else if (jswitch21 == "-") { jcase21 = 1; } else if (jswitch21 == "*") { jcase21 = 2; } else if (jswitch21 == "/") { jcase21 = 3; } else if (jswitch21 == "=") { jcase21 = 4; } break;
+        case 0: if (jswitch21 == "") { jcase21 = 5; } break; }
+        switch (jcase21) {
+        case 0:
                 next = int(jdoubleToInt((double(center) + operand)));
                 break;
-        case "-":
+        case 1:
                 next = int(jdoubleToInt((double(center) - operand)));
                 break;
-        case "*":
+        case 2:
                 next = int(jdoubleToInt((double(center) * operand)));
                 break;
-        case "/":
+        case 3:
                 if (operand == 0.0) {
                     return false;
                 }
                 next = int(jdoubleToInt(((operand == 0 ? jdiv(operand, double(center)) : double(center) / operand))));
                 break;
-        case "=":
-        case "":
+        case 4:
+        case 5:
                 next = int(jdoubleToInt(operand));
                 break;
         default:
                 jthrow(IllegalArgumentException().jinit_IllegalArgumentException("Camera operator " + this.p(1)));
-        }
+        } }
         if (this.roomView_GDInstruction) {
             this.state.centerWorldView(name, (horizontal ? next - halfSize : left), (horizontal ? top : next - halfSize));
         } else {

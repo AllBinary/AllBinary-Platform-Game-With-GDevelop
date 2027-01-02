@@ -25,6 +25,7 @@ import qualified AllBinaryGameLayerManager -- same package or java.lang
 import qualified GDCameraProjection -- same package or java.lang
 import qualified GDGameLayer -- same package or java.lang
 import qualified GDObject -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified Graphics -- javax.microedition.lcdui.Graphics
 import qualified GDProjectEditor -- org.allbinary.game.canvas.GDProjectEditor
 
@@ -165,7 +166,7 @@ paint_impl this graphics !x !y !width !height = do
         when ((Prelude.length (jget (this).projectPart)) > 0) $ do
             color <- (Graphics.getColor graphics)
             Control.Monad.void (GDProjectEditor.paintPart ((jio (GDProjectEditor.getInstance))) graphics (jget (this).projectPart) x y (jget (this).width) (jget (this).height))
-            Control.Monad.void (Graphics.setColor graphics color)
+            Control.Monad.void (Graphics.setColor_j1 graphics color)
             javaReturn (True :: Bool)
         when (((((jget (this).width) <= 0) || ((jget (this).height) <= 0)) || (width <= 0)) || (height <= 0)) $ do
             javaReturn (False :: Bool)
@@ -178,20 +179,20 @@ paint_impl this graphics !x !y !width !height = do
         projection <- (GDCameraProjection.getInstance)
         saved <- (GDCameraProjection.clipViewport projection graphics x y width height)
         mapped <- newIORef =<< jpure (False :: Bool)
-        flip Control.Exception.finally (do
+        (\cleanup_ action_ -> Control.Exception.finally action_ cleanup_) (do
             readIORef mapped >>= \javaGuardValue_ -> when javaGuardValue_ $ do
                 Control.Monad.void (GDCameraProjection.transform projection graphics (1.0))
             Control.Monad.void (GDCameraProjection.restoreViewport projection graphics saved clipX clipY clipW clipH)
             ) $ do
-            assignedValue <- (GDCameraProjection.viewport projection graphics x y ((Prelude.fromIntegral width) / (Prelude.fromIntegral (jget (this).width))) ((Prelude.fromIntegral height) / (Prelude.fromIntegral (jget (this).height))))
+            assignedValue <- (GDCameraProjection.viewport projection graphics x y ((Prelude.fromIntegral width) / ((Prelude.fromIntegral (jget (this).width)))) ((Prelude.fromIntegral height) / ((Prelude.fromIntegral (jget (this).height)))))
             jset mapped (assignedValue)
             readIORef mapped >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
                 javaReturn (False :: Bool)
-            forM_ [((jio (AllBinaryGameLayerManager.getSize ((jget (this).layers)))) - 1), ((jio (AllBinaryGameLayerManager.getSize ((jget (this).layers)))) - 1) + (-1) .. 0] $ \i -> javaIteration (pure ()) $ do
+            forM_ [(jint ((jio (AllBinaryGameLayerManager.getSize ((jget (this).layers)))) - 1)), (jint ((jio (AllBinaryGameLayerManager.getSize ((jget (this).layers)))) - 1)) + (-1) .. 0] $ \i -> javaIteration (pure ()) $ do
                 when (Prelude.not ((javaInstanceOf (jio (AllBinaryGameLayerManager.getLayerAt ((jget (this).layers)) i)) "GDGameLayer"))) $ do
                     throwIO JavaContinue
-                hoisted_N67663 <- (AllBinaryGameLayerManager.getLayerAt ((jget (this).layers)) i)
-                item <- jpure ((javaCast hoisted_N67663 :: GDGameLayer.GDGameLayer))
+                hoisted_N67914 <- (AllBinaryGameLayerManager.getLayerAt ((jget (this).layers)) i)
+                item <- jpure ((javaCast hoisted_N67914 :: GDGameLayer.GDGameLayer))
                 when ((((Prelude.not (jio (GDGameLayer.isVisible item))) || (jio (GDGameLayer.isDestroyed item))) || ((jget (item).renderView) /= GDRenderView.eMPTY)) || ((jget (this).excluded) == (jget ((jget (item).gdObject)).name))) $ do
                     throwIO JavaContinue
                 Control.Monad.void (GDGameLayer.paintView item graphics (jget (this).left) (jget (this).top) True)

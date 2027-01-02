@@ -16,16 +16,22 @@ type GDJointConnector =
     [<DefaultValue(false)>] val mutable lower : float
     [<DefaultValue(false)>] val mutable upper : float
     static member ID : string = "JointID"
-    static member WELD_FREQUENCY : float = 30.0
-    static member WELD_DAMPING : float = 1.0
+    [<DefaultValue(false)>] static val mutable private jcell_WELD_FREQUENCY : float
+    static member WELD_FREQUENCY with get() : float = (GDJointConnector.jclinit(); GDJointConnector.jcell_WELD_FREQUENCY) and set (jvalue: float) = (GDJointConnector.jclinit(); GDJointConnector.jcell_WELD_FREQUENCY <- jvalue)
+    [<DefaultValue(false)>] static val mutable private jcell_WELD_DAMPING : float
+    static member WELD_DAMPING with get() : float = (GDJointConnector.jclinit(); GDJointConnector.jcell_WELD_DAMPING) and set (jvalue: float) = (GDJointConnector.jclinit(); GDJointConnector.jcell_WELD_DAMPING <- jvalue)
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not GDJointConnector.jclinitDone then
-            GDJointConnector.jclinitDone <- true
-            GDJointConnector.jclinitBody()
+        if not GDJointConnector.jclinitDone then GDJointConnector.jclinitRun()
+    static member private jclinitRun() : unit =
+        GDJointConnector.jclinitDone <- true
+        try GDJointConnector.jclinitBody() with jex -> JR.clinitFailed(jex)
     static member private jclinitBody() : unit =
+        GDJointConnector.jcell_WELD_FREQUENCY <- 30.0
+        GDJointConnector.jcell_WELD_DAMPING <- 1.0
         ()
     new () =
+        GDJointConnector.jclinit()
         {  }
     
     member this.configure(distance: float, frequency: float, damping: float, breakingForce: float, motor: bool, speed: float, torque: float, limits: bool, lower: float, upper: float) : unit =
@@ -41,12 +47,13 @@ type GDJointConnector =
         this.upper <- upper
     
     static member contains(area: GDObject, point: GDObject) : bool =
+        GDJointConnector.jclinit()
         let mutable angle : float = JMath.toRadians(float (area.Angle()))
         let mutable cos : float = JMath.cos(angle)
         let mutable sin : float = JMath.sin(angle)
         let mutable dx : float = float (point.CenterX() - area.CenterX())
         let mutable dy : float = float (point.CenterY() - area.CenterY())
-        (JMath.abs(((dx * cos) + (dy * sin))) <= (float (float (area.width_jfield)) * 0.5)) && (JMath.abs(((dy * cos) - (dx * sin))) <= (float (float (area.height_jfield)) * 0.5))
+        (JMath.abs(((dx * cos) + (dy * sin))) <= ((float (area.width)) * 0.5)) && (JMath.abs(((dy * cos) - (dx * sin))) <= ((float (area.height)) * 0.5))
     
     static member number(value: float) : string =
         Double.toString_jstatic(value)
@@ -60,7 +67,7 @@ type GDJointConnector =
         let mutable y1 : string = Integer.toString_jstatic(a.CenterY())
         let mutable x2 : string = Integer.toString_jstatic(b.CenterX())
         let mutable y2 : string = Integer.toString_jstatic(b.CenterY())
-        let mutable angle : string = Integer.toString_jstatic((int (second.gdObject.Angle()) - int (first.gdObject.Angle())))
+        let mutable angle : string = Integer.toString_jstatic(((int (second.gdObject.Angle())) - (int (first.gdObject.Angle()))))
         let mutable args : string[] = null
         let mutable type_ : string = null
         let jsw1 = operation
@@ -121,7 +128,7 @@ type GDJointConnector =
                             this.joint <- this.create(data, operation, marker, first, candidate, common)
                             if this.joint <> 0 then
                                 GDInstruction.link(candidate, marker)
-                                data.variables.set(marker.gdObject, GDJointConnector.ID, this.joint)
+                                data.variables.set(marker.gdObject, GDJointConnector.ID, Integer.valueOf(this.joint))
                             jflow <- 100002
                 if jflow = 200002 then jflow <- 0
             if jflow = 100002 then jflow <- 0
@@ -172,7 +179,7 @@ type GDJointConnector =
             jflow <- 100003
             jfall3 <- true
         if jflow = 0 && (jfall3 || jsw3 = "BreakJointIfNeeded") then
-            if (this.joint > 0) && (float (data.state.physics().reactionForce(this.joint)) >= this.breakingForce) then
+            if (this.joint > 0) && (data.state.physics().reactionForce(this.joint) >= this.breakingForce) then
                 ignore (data.state.physics().remove(this.joint))
                 this.joint <- -1
             jflow <- 100003
@@ -188,6 +195,7 @@ type GDJointConnector =
         jret
     
     static member execute(data: GDInstruction, type_: string, picked: GDGameLayer[], index: int) : bool =
+        GDJointConnector.jclinit()
         let mutable jflow = 0
         let mutable jret : bool = Unchecked.defaultof<bool>
         let mutable operation : string = JString.substring(type_, (JString.lastIndexOf(type_, "::") + 2))
@@ -206,7 +214,7 @@ type GDJointConnector =
         if jflow = 0 then
             data.collect(data.p(0), data.selection)
             if index >= 0 then
-                jret <- (index < data.selection.size()) && data.state.jointConnector(data.selection.get(index)).update(data, operation)
+                jret <- (index < data.selection.size()) && data.state.jointConnector((box (data.selection.get(index)) :?> GDGameLayer)).update(data, operation)
                 jflow <- 1
             if jflow = 0 then
                 let jarr5 = picked

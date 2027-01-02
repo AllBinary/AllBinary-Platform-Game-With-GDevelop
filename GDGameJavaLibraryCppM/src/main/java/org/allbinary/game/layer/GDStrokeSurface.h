@@ -55,7 +55,7 @@ class GDStrokeSurface
              {
 
     private: static JavaVar<GDStrokeSurface*>& EMPTY_owner();
-    public: static /*final*/JavaFin<GDStrokeSurface*> EMPTY;
+    public: static JavaOwned<JavaVar<GDStrokeSurface*>, &EMPTY_owner> EMPTY;
 
     public: using JavaTwoStep = void;
     public: explicit GDStrokeSurface(JavaBlank javaBlank);

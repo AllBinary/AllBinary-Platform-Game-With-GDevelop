@@ -81,8 +81,8 @@ type GDDialogueTree =
             ji2 <- ji2 + 1
             let mutable i : int = 0
             while i < JString.length(chunk) do
-                let mutable high : int = JString.indexOf(GDDialogueTree.HEX, JString.charAt(chunk, i))
-                let mutable low : int = JString.indexOf(GDDialogueTree.HEX, JString.charAt(chunk, (i + 1)))
+                let mutable high : int = JString.indexOf(GDDialogueTree.HEX, int (JString.charAt(chunk, i)))
+                let mutable low : int = JString.indexOf(GDDialogueTree.HEX, int (JString.charAt(chunk, (i + 1))))
                 if (high < 0) || (low < 0) then
                     raise ((new JIOException("Invalid dialogue data")))
                 bytes.[(let jt = index in index <- index + 1; jt)] <- sbyte (((high <<< 4) ||| low))
@@ -95,7 +95,7 @@ type GDDialogueTree =
             raise ((new JIOException("Expected a local dialogue resource")))
         if not (GDDialogueTree.RESOURCES.containsKey(file)) then
             raise ((new JIOException((JR.nn("Missing dialogue file ") + JR.nn(file)))))
-        this.read(GDDialogueTree.RESOURCES.get(file))
+        this.read((box (GDDialogueTree.RESOURCES.get(file)) :?> string))
         ()
     
     member this.read(data: string) : unit =
@@ -117,14 +117,14 @@ type GDDialogueTree =
             jflow <- 1
         if jflow = 0 then
             let mutable eq : int = JString.indexOf(text, "==")
-            let mutable key : string = JString.trim(((if eq < 0 then text else JString.substring(text, 0, eq))).replace("$", ""))
+            let mutable key : string = JString.trim(JString.replace(((if eq < 0 then text else JString.substring(text, 0, eq))), "$", ""))
             let mutable expected : bool = (eq < 0) || JString.equalsIgnoreCase("true", JString.trim(JString.substring(text, (eq + 2))))
-            jret <- this.flags.getOrDefault(key, false) = expected
+            jret <- ((box (this.flags.getOrDefault(key, Boolean.valueOf(false))) :?> Boolean)).booleanValue() = expected
             jflow <- 1
         jret
     
     member this.active() : bool =
-        this.enabled.isEmpty() || this.enabled.get((this.enabled.size() - 1))
+        this.enabled.isEmpty() || ((box (this.enabled.get((this.enabled.size() - 1))) :?> Boolean)).booleanValue()
     
     member this.start(title: string, frame: int64) : unit =
         let mutable jflow = 0
@@ -141,7 +141,7 @@ type GDDialogueTree =
             this.waitUntil <- 0L
             this.line <- ""
             this.visible <- 0
-            let mutable body : string = this.branches.get(title)
+            let mutable body : string = (box (this.branches.get(title)) :?> string)
             let mutable at : int = 0
             while at < JString.length(body) do
                 let mutable end_ : int = JString.indexOf(body, int ('\n'), at)
@@ -157,10 +157,10 @@ type GDDialogueTree =
         let mutable name : string = (if space < 0 then token else JString.substring(token, 0, space))
         let mutable arguments : string = (if space < 0 then "" else JString.trim(JString.substring(token, (space + 1))))
         if JString.equals("if", name) then
-            ignore (this.enabled.add((this.active() && this.condition(arguments))))
+            ignore (this.enabled.add(Boolean.valueOf((this.active() && this.condition(arguments)))))
         elif JString.equals("else", name) && (not (this.enabled.isEmpty())) then
-            let mutable prior : bool = this.enabled.remove((this.enabled.size() - 1))
-            ignore (this.enabled.add((this.active() && (not (prior)))))
+            let mutable prior : bool = ((box (this.enabled.remove((this.enabled.size() - 1))) :?> Boolean)).booleanValue()
+            ignore (this.enabled.add(Boolean.valueOf((this.active() && (not (prior))))))
         elif JString.equals("endif", name) && (not (this.enabled.isEmpty())) then
             ignore (this.enabled.remove((this.enabled.size() - 1)))
         elif this.active() then
@@ -168,7 +168,7 @@ type GDDialogueTree =
             if JString.equals("set", name) && (separator > 0) then
                 ignore (this.flags.put(JString.trim(JString.replace(JString.substring(arguments, 0, separator), "$", "")), Boolean.valueOf(JString.trim(JString.substring(arguments, (separator + 4))))))
             elif JString.equals("wait", name) then
-                this.waitUntil <- JSystem.currentTimeMillis() + int64 (int64 (Integer.parseInt(arguments)))
+                this.waitUntil <- JSystem.currentTimeMillis() + (int64 (Integer.parseInt(arguments)))
             else
                 if this.called <> frame then
                     ignore (this.commands.clear())
@@ -183,7 +183,7 @@ type GDDialogueTree =
         ignore (this.choices.clear())
         ignore (this.destinations.clear())
         while jflow = 0 && (this.cursor < this.lines.size()) do
-            let mutable value : string = this.lines.get((let jt = this.cursor in this.cursor <- this.cursor + 1; jt))
+            let mutable value : string = (box (this.lines.get((let jt = this.cursor in this.cursor <- this.cursor + 1; jt))) :?> string)
             while JString.startsWith(value, "<<") && JString.contains(value, ">>") do
                 let mutable end_ : int = JString.indexOf(value, ">>")
                 this.command(JString.trim(JString.substring(value, 2, end_)), frame)
@@ -203,7 +203,7 @@ type GDDialogueTree =
                         ignore (this.choices.add((if bar < 0 then item else JString.trim(JString.substring(item, 0, bar)))))
                         ignore (this.destinations.add(JString.trim(JString.substring(item, (bar + 1)))))
                         value <- JString.trim(JString.substring(value, (close + 2)))
-                    if (this.cursor < this.lines.size()) && this.lines.get(this.cursor).startsWith("[[") then
+                    if (this.cursor < this.lines.size()) && JString.startsWith(((box (this.lines.get(this.cursor)) :?> string)), "[[") then
                         jflow <- 200006
                     if jflow = 0 then
                         this.kind <- "options"
@@ -225,7 +225,7 @@ type GDDialogueTree =
                             jflow <- 100009
                         if jflow = 0 then
                             ignore (content.append(JString.substring(value, start, open_)))
-                            ignore (this.offsets.add(content.length()))
+                            ignore (this.offsets.add(Integer.valueOf(content.length())))
                             ignore (this.directives.add(JString.trim(JString.substring(value, (open_ + 2), close))))
                             start <- close + 2
                         if jflow = 200009 then jflow <- 0
@@ -241,7 +241,7 @@ type GDDialogueTree =
         this.choices.size()
     
     member this.option(index: int) : string =
-        (if (index >= 0) && (index < this.choices.size()) then this.choices.get(index) else "")
+        (if (index >= 0) && (index < this.choices.size()) then ((box (this.choices.get(index)) :?> string)) else "")
     
     member this.expression(function_: string, argument: string) : string =
         let mutable jflow = 0
@@ -272,7 +272,7 @@ type GDDialogueTree =
             while i < this.choices.size() do
                 if i > 0 then
                     ignore (text.append('\n'))
-                ignore (text.append((if i = this.selected then argument else " ")).append(this.choices.get(i)))
+                ignore (text.append((if i = this.selected then argument else " ")).append((box (this.choices.get(i)) :?> string)))
                 i <- i + 1
             jret <- text.ToString()
             jflow <- 1
@@ -296,8 +296,8 @@ type GDDialogueTree =
                 this.changed <- frame
     
     member this.runDirectives(frame: int64) : unit =
-        while (this.nextDirective < this.offsets.size()) && (this.offsets.get(this.nextDirective) <= this.visible) do
-            this.command(this.directives.get((let jt = this.nextDirective in this.nextDirective <- this.nextDirective + 1; jt)), frame)
+        while (this.nextDirective < this.offsets.size()) && (((box (this.offsets.get(this.nextDirective)) :?> Integer)).intValue() <= this.visible) do
+            this.command((box (this.directives.get((let jt = this.nextDirective in this.nextDirective <- this.nextDirective + 1; jt))) :?> string), frame)
     
     member this.saveState() : string =
         let mutable data : JSONObject = (new JSONObject())
@@ -308,7 +308,7 @@ type GDDialogueTree =
         while ji13 < jarr13.Length do
             let mutable name : string = (box (jarr13.[ji13]) :?> string)
             ji13 <- ji13 + 1
-            ignore (variables.put(name, this.flags.get(name)))
+            ignore (variables.put(name, (box (this.flags.get(name)) :?> Boolean)))
         let jarr14 = JR.toArray(this.visited)
         let mutable ji14 = 0
         while ji14 < jarr14.Length do
@@ -329,16 +329,16 @@ type GDDialogueTree =
             let mutable seen : JSONObject = data.getJSONObject("visited")
             ignore (this.flags.clear())
             ignore (this.visited.clear())
-            let jarr15 = JR.toArray(variables.keysAsArray())
+            let jarr15 = variables.keysAsArray()
             let mutable ji15 = 0
             while ji15 < jarr15.Length do
-                let mutable key : obj = (box (jarr15.[ji15]) :?> obj)
+                let mutable key : obj = jarr15.[ji15]
                 ji15 <- ji15 + 1
                 ignore (this.flags.put(key.ToString(), Boolean.valueOf(variables.get(key.ToString()).ToString())))
-            let jarr16 = JR.toArray(seen.keysAsArray())
+            let jarr16 = seen.keysAsArray()
             let mutable ji16 = 0
             while ji16 < jarr16.Length do
-                let mutable key : obj = (box (jarr16.[ji16]) :?> obj)
+                let mutable key : obj = jarr16.[ji16]
                 ji16 <- ji16 + 1
                 if Boolean.parseBoolean(seen.get(key.ToString()).ToString()) then
                     ignore (this.visited.add(key.ToString()))
@@ -379,7 +379,7 @@ type GDDialogueTree =
                 jflow <- 1
             if jflow = 0 then
                 this.command_jfield <- requested
-                this.parameters <- this.commands.get(requested)
+                this.parameters <- (box (this.commands.get(requested)) :?> string)
                 jret <- true
                 jflow <- 1
             jfall17 <- true
@@ -399,7 +399,7 @@ type GDDialogueTree =
         if jflow = 0 && (jfall17 || jsw17 = "ScrollClippedText") then
             if (this.visible < JString.length(this.line)) && (JSystem.currentTimeMillis() >= this.waitUntil) then
                 let mutable first : char = JString.charAt(this.line, (let jt = this.visible in this.visible <- this.visible + 1; jt))
-                if ((int (first) >= 0xd800) && (int (first) <= 0xdbff)) && (this.visible < JString.length(this.line)) then
+                if (((int (first)) >= 0xd800) && ((int (first)) <= 0xdbff)) && (this.visible < JString.length(this.line)) then
                     this.visible <- this.visible + 1
                 this.runDirectives(frame)
             jflow <- 100017
@@ -418,7 +418,7 @@ type GDDialogueTree =
             jfall17 <- true
         if jflow = 0 && (jfall17 || jsw17 = "ConfirmSelectOption") then
             if not (this.destinations.isEmpty()) then
-                this.start(this.destinations.get(this.selected), frame)
+                this.start((box (this.destinations.get(this.selected)) :?> string), frame)
             jflow <- 100017
             jfall17 <- true
         if jflow = 0 && (jfall17 || jsw17 = "HasSelectedOptionChanged") then
@@ -434,7 +434,7 @@ type GDDialogueTree =
             jflow <- 100017
             jfall17 <- true
         if jflow = 0 && (jfall17 || jsw17 = "CompareDialogueStateBooleanVariable") then
-            jret <- this.flags.getOrDefault(instruction.text(instruction.p(0)), false) = Boolean.parseBoolean(instruction.p(1))
+            jret <- ((box (this.flags.getOrDefault(instruction.text(instruction.p(0)), Boolean.valueOf(false))) :?> Boolean)).booleanValue() = Boolean.parseBoolean(instruction.p(1))
             jflow <- 1
             jfall17 <- true
         if jflow = 0 && (jfall17 || jsw17 = "SaveState") then

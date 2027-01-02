@@ -4,7 +4,7 @@ namespace rec AllBinary
 
 [<AllowNullLiteral>]
 type GDRtsSelection =
-    [<DefaultValue(false)>] val mutable selected_jfield : HashSet
+    [<DefaultValue(false)>] val mutable selected : HashSet
     [<DefaultValue(false)>] val mutable preview : HashSet
     [<DefaultValue(false)>] val mutable startX : int
     [<DefaultValue(false)>] val mutable startY : int
@@ -23,17 +23,17 @@ type GDRtsSelection =
         then
             this.jfields_GDRtsSelection()
     member this.jfields_GDRtsSelection() : unit =
-        this.selected_jfield <- (new HashSet())
+        this.selected <- (new HashSet())
         this.preview <- (new HashSet())
         ()
     
     member this.reset() : unit =
-        ignore (this.selected_jfield.clear())
+        ignore (this.selected.clear())
         ignore (this.preview.clear())
         this.dragging <- false
     
     member this.contains(unit_: GDGameLayer, pending: bool) : bool =
-        ((if pending then this.preview else this.selected_jfield)).contains(unit_)
+        ((if pending then this.preview else this.selected)).contains(unit_)
     
     member this.update(state: GDInstructionState, units: ArrayList, painter: GDGameLayer, x: int, y: int, button: string, add: string, subtract: string, color: int) : unit =
         let mutable jflow = 0
@@ -46,7 +46,7 @@ type GDRtsSelection =
             this.additive <- state.held(add)
             this.subtractive <- state.held(subtract)
             if (not (this.additive)) && (not (this.subtractive)) then
-                ignore (this.selected_jfield.clear())
+                ignore (this.selected.clear())
         if not (this.dragging) then
             jflow <- 1
         if jflow = 0 then
@@ -64,7 +64,7 @@ type GDRtsSelection =
                 let mutable unit_ : GDGameLayer = (box (jarr1.[ji1]) :?> GDGameLayer)
                 ji1 <- ji1 + 1
                 if unit_.isDestroyed() then
-                    ignore (this.selected_jfield.remove(unit_))
+                    ignore (this.selected.remove(unit_))
                     jflow <- 200001
                 if jflow = 0 then
                     let mutable anyType : GDObject = unit_.gdObject
@@ -78,9 +78,9 @@ type GDRtsSelection =
             if jflow = 0 then
                 if not (pressed) then
                     if this.subtractive then
-                        ignore (this.selected_jfield.removeAll(this.preview))
+                        ignore (this.selected.removeAll(this.preview))
                     else
-                        ignore (this.selected_jfield.addAll(this.preview))
+                        ignore (this.selected.addAll(this.preview))
                     ignore (this.preview.clear())
                     this.dragging <- false
 

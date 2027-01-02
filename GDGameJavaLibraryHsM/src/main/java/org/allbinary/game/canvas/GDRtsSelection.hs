@@ -24,6 +24,7 @@ import qualified GHC.Float
 import qualified JavaForEach
 import qualified GDInstructionState -- same package or java.lang
 import qualified GDViewControl -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified ArrayList -- java.util.ArrayList
 import qualified HashSet -- java.util.HashSet
 import qualified GDGameLayer -- org.allbinary.game.layer.GDGameLayer
@@ -139,7 +140,7 @@ contains_super object_ a1 a2 = (contains_impl (javaCast object_ :: GDRtsSelectio
 
 contains_impl :: GDRtsSelection -> GDGameLayer.GDGameLayer -> Bool -> IO (Bool)
 contains_impl this unit !pending = do
-        (contains (((if pending then (jget (this).preview) else (jget (this).selected)))) unit)
+        (HashSet.contains (((if pending then (jget (this).preview) else (jget (this).selected)))) unit)
 
 
 -- throws Exception
@@ -179,12 +180,12 @@ update_impl this state units painter !x !y !button !add !subtract !color = do
                 Control.Monad.void (HashSet.remove ((jget (this).selected)) (jget unit))
                 throwIO JavaContinue
             anyType <- jpure ((jget ((jget unit)).gdObject))
-            hoisted_N67173 <- (GDObject.centerX anyType)
-            hoisted_N67189 <- (GDGameLayer.spriteOriginX ((jget unit)))
-            centerX <- jpure ((jint (hoisted_N67173 - hoisted_N67189)))
-            hoisted_N67240 <- (GDObject.centerY anyType)
-            hoisted_N67256 <- (GDGameLayer.spriteOriginY ((jget unit)))
-            centerY <- jpure ((jint (hoisted_N67240 - hoisted_N67256)))
+            hoisted_N67359 <- (GDObject.centerX anyType)
+            hoisted_N67378 <- (GDGameLayer.spriteOriginX ((jget unit)))
+            centerX <- jpure ((jint (hoisted_N67359 - hoisted_N67378)))
+            hoisted_N67433 <- (GDObject.centerY anyType)
+            hoisted_N67452 <- (GDGameLayer.spriteOriginY ((jget unit)))
+            centerY <- jpure ((jint (hoisted_N67433 - hoisted_N67452)))
             contains <- jpure ((if box then ((((centerX >= left) && (centerX <= right)) && (centerY >= top)) && (centerY <= bottom)) else (jio (GDGameLayer.pathContains ((jget unit)) x y))))
             when contains $ do
                 Control.Monad.void (HashSet.add ((jget (this).preview)) (jget unit))

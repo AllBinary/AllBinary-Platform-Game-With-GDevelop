@@ -22,6 +22,7 @@ import System.IO
 import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
 import qualified IndexedAnimation -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified ArrayList -- java.util.ArrayList
 import qualified GDGameLayer -- org.allbinary.game.layer.GDGameLayer
 import qualified GDObject -- org.allbinary.game.layout.GDObject

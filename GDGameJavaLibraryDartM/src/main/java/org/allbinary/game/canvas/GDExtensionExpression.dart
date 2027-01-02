@@ -839,22 +839,7 @@ class Frame extends GDInstructionOperands {
         }
         
 
-        @override
-        dynamic property([dynamic p0 = jnone, dynamic p1 = jnone]) {
-            if (!identical(p0, jnone) && identical(p1, jnone) && jMatchesJavaReference<String>(p0)) {
-                return this.property$1(p0);
-            }
-            if (!identical(p1, jnone) && jMatchesJavaReference<String>(p1)) {
-                return this.property$2(p0, p1);
-            }
-            throw JException('NoSuchMethodError', 'property');
-        }
-
-        dynamic property$2(covariant dynamic p0, covariant dynamic p1) {
-            return super.property(p0, p1);
-        }
-
-        Object property$1(String expression) {
+        Object property(String expression) {
             final int dot = JString.indexOf(expression, 46);
             final int marker = JString.indexOf(expression, "::");
             final String name = expression.substring(jint(dot + 1), marker);

@@ -296,8 +296,8 @@ filter_impl this !type_ !amount !color = do
                                 throwIO JavaBreak
                         when ((jindex result (index)) == color) $ do
                             throwIO JavaBreak
-        hoisted_N68807 <- (Image.createRGBImage result (jget (this).width) (jget (this).height) True)
-        (new_1 (hoisted_N68807))
+        hoisted_N69210 <- (Image.createRGBImage result (jget (this).width) (jget (this).height) True)
+        (new_1 (hoisted_N69210))
 
 
 panelCoordinate :: Int -> Int -> Int -> Int -> Int -> Bool -> IO (Int)
@@ -324,7 +324,7 @@ panel_super object_ a1 a2 a3 a4 a5 a6 a7 = (panel_impl (javaCast object_ :: GDWo
 panel_impl :: GDWorldImage -> Graphics.Graphics -> Int -> Int -> Int -> Int -> JavaArray (Int) -> Bool -> IO (())
 panel_impl this graphics !x !y !w !h borders !tiled = do
     javaCatchReturn $ do
-        when (((w <= 0) || (h <= 0)) || (((Prelude.fromIntegral w) * (Prelude.fromIntegral h)) > 4194304)) $ do
+        when (((w <= 0) || (h <= 0)) || (((Prelude.fromIntegral w) * ((Prelude.fromIntegral h))) > 4194304)) $ do
             javaReturn (())
         when (((((jget (this).panelWidth) /= w) || ((jget (this).panelHeight) /= h)) || ((jget (this).panelBorders) /= borders)) || ((jget (this).tiledPanel) /= tiled)) $ do
             when ((jlength (jget (this).original)) == 0) $ do
@@ -362,8 +362,8 @@ tileImage_impl this !opacity = do
             forM_ [0 .. (jlength tinted) - 1] $ \i -> javaIteration (pure ()) $ do
                 alpha <- jpure ((jidiv (jint (((jiushr (jindex tinted (i)) 24)) * opacity)) 255))
                 jsetIndex tinted (i) (((((jindex tinted (i)) Data.Bits..&. 0xffffff)) Data.Bits..|. ((jishl alpha 24))))
-            hoisted_N71939 <- (Image.createRGBImage tinted (jget (this).width) (jget (this).height) True)
-            jset (this).translucent ((jarrayFromList [hoisted_N71939]))
+            hoisted_N72768 <- (Image.createRGBImage tinted (jget (this).width) (jget (this).height) True)
+            jset (this).translucent ((jarrayFromList [hoisted_N72768]))
             jset (this).lastAlpha (opacity)
         jpure ((jindex ((jget (this).translucent)) (0)))
 
@@ -385,8 +385,8 @@ repeatedTile_impl this = do
             forM_ [0 .. height - 1] $ \y -> javaIteration (pure ()) $ do
                 forM_ [0, 0 + ((jget (this).width)) .. width - 1] $ \x -> javaIteration (pure ()) $ do
                     Control.Monad.void (jarraycopy sourcePixels (jint (((jirem y (jget (this).height))) * (jget (this).width))) pixels (jint ((jint (y * width)) + x)) (jget (this).width))
-            hoisted_N72888 <- (Image.createRGBImage pixels width height True)
-            jset (this).repeated ((jarrayFromList [hoisted_N72888]))
+            hoisted_N73868 <- (Image.createRGBImage pixels width height True)
+            jset (this).repeated ((jarrayFromList [hoisted_N73868]))
         jpure ((jindex ((jget (this).repeated)) (0)))
 
 
@@ -401,28 +401,28 @@ tile_impl this graphics !x !y !w !h !offsetX !offsetY !opacity = do
     javaCatchReturn $ do
         when (opacity <= 0) $ do
             javaReturn (())
-        repeat <- jpure ((((((((Prelude.not (jget (this).suppliedFrame)) && (opacity >= 255)) && ((jget (this).width) > 0)) && ((jget (this).height) > 0)) && ((jget (this).width) <= 128)) && ((jget (this).height) <= 128)) && (((Prelude.fromIntegral w) * (Prelude.fromIntegral h)) > (256 * 256))))
-        hoisted_N73274 <- jpure ((jget (this).suppliedFrame))
-        tile <- jpure ((if hoisted_N73274 then (jget (this).source) else (if repeat then (jio (GDWorldImage.repeatedTile this)) else (jio (GDWorldImage.tileImage this opacity)))))
+        repeat <- jpure ((((((((Prelude.not (jget (this).suppliedFrame)) && (opacity >= 255)) && ((jget (this).width) > 0)) && ((jget (this).height) > 0)) && ((jget (this).width) <= 128)) && ((jget (this).height) <= 128)) && (((Prelude.fromIntegral w) * ((Prelude.fromIntegral h))) > (256 * ((256 :: Int64))))))
+        hoisted_N74334 <- jpure ((jget (this).suppliedFrame))
+        tile <- jpure ((if hoisted_N74334 then (jget (this).source) else (if repeat then (jio (GDWorldImage.repeatedTile this)) else (jio (GDWorldImage.tileImage this opacity)))))
         tileWidth <- (Image.getWidth tile)
         tileHeight <- (Image.getHeight tile)
-        hoisted_N73493 <- (Graphics.getClipX graphics)
-        left <- jpure ((jmax (x) (hoisted_N73493)))
-        hoisted_N73566 <- (Graphics.getClipY graphics)
-        top <- jpure ((jmax (y) (hoisted_N73566)))
-        hoisted_N73656 <- (Graphics.getClipX graphics)
-        hoisted_N73672 <- (Graphics.getClipWidth graphics)
-        right <- jpure ((jmin (jint (x + w)) (hoisted_N73656 + hoisted_N73672)))
-        hoisted_N73763 <- (Graphics.getClipY graphics)
-        hoisted_N73779 <- (Graphics.getClipHeight graphics)
-        bottom <- jpure ((jmin (jint (y + h)) (hoisted_N73763 + hoisted_N73779)))
+        hoisted_N74582 <- (Graphics.getClipX graphics)
+        left <- jpure ((jmax (x) (hoisted_N74582)))
+        hoisted_N74660 <- (Graphics.getClipY graphics)
+        top <- jpure ((jmax (y) (hoisted_N74660)))
+        hoisted_N74758 <- (Graphics.getClipX graphics)
+        hoisted_N74777 <- (Graphics.getClipWidth graphics)
+        right <- jpure ((jmin (jint (x + w)) (jint (hoisted_N74758 + hoisted_N74777))))
+        hoisted_N74876 <- (Graphics.getClipY graphics)
+        hoisted_N74895 <- (Graphics.getClipHeight graphics)
+        bottom <- jpure ((jmin (jint (y + h)) (jint (hoisted_N74876 + hoisted_N74895))))
         row <- newIORef =<< jpure (top :: Int)
         fix $ \loop -> pure () >>= \() -> when ((jget row) < bottom) $ javaIteration (do { loop }) $ do
-            sy <- (Math.floorMod (jint ((jint ((jget row) - y)) + offsetY)) tileHeight)
+            sy <- jpure ((jfloorMod (jint ((jint ((jget row) - y)) + offsetY)) tileHeight))
             rows <- jpure ((jmin (jint (tileHeight - sy)) (jint (bottom - (jget row)))))
             col <- newIORef =<< jpure (left :: Int)
             fix $ \loop -> pure () >>= \() -> when ((jget col) < right) $ javaIteration (do { loop }) $ do
-                sx <- (Math.floorMod (jint ((jint ((jget col) - x)) + offsetX)) tileWidth)
+                sx <- jpure ((jfloorMod (jint ((jint ((jget col) - x)) + offsetX)) tileWidth))
                 columns <- jpure ((jmin (jint (tileWidth - sx)) (jint (right - (jget col)))))
                 readIORef (this).suppliedFrame >>= \javaGuardValue_ -> if javaGuardValue_ then do
                     Control.Monad.void (Graphics.drawRGB graphics (jget (this).original) (jint ((jint (sy * tileWidth)) + sx)) tileWidth (jget col) (jget row) columns rows True)
@@ -485,31 +485,31 @@ draw_j7_impl this graphics !x !y !angle !w !h !tint = do
     javaCatchReturn $ do
         when ((w <= 0) || (h <= 0)) $ do
             javaReturn (())
-        heading <- (Math.floorMod angle 360)
+        heading <- jpure ((jfloorMod angle 360))
         when (((((jget (this).suppliedFrame) && (heading == 0)) && (w == (jget (this).width))) && (h == (jget (this).height))) && (tint == (0xffffffff - 0x100000000))) $ do
             Control.Monad.void (Graphics.drawRGB graphics (jget (this).original) 0 w x y w h True)
             javaReturn (())
-        when ((Prelude.not (jget (this).suppliedFrame)) && (((((((tint == (0xffffffff - 0x100000000)) && (heading == 0)) && (w == (jget (this).width))) && (h == (jget (this).height)))) || (((Prelude.fromIntegral w) * (Prelude.fromIntegral h)) > 1048576)))) $ do
-            hoisted_N76890 <- (Graphics.getClipX graphics)
-            left <- jpure ((jmax (x) (hoisted_N76890)))
-            hoisted_N76963 <- (Graphics.getClipY graphics)
-            top <- jpure ((jmax (y) (hoisted_N76963)))
-            hoisted_N77040 <- jpure ((jget (this).width))
-            hoisted_N77056 <- (Graphics.getClipX graphics)
-            hoisted_N77072 <- (Graphics.getClipWidth graphics)
-            right <- jpure ((jmin (jint (x + hoisted_N77040)) (hoisted_N77056 + hoisted_N77072)))
-            hoisted_N77150 <- jpure ((jget (this).height))
-            hoisted_N77166 <- (Graphics.getClipY graphics)
-            hoisted_N77182 <- (Graphics.getClipHeight graphics)
-            bottom <- jpure ((jmin (jint (y + hoisted_N77150)) (hoisted_N77166 + hoisted_N77182)))
+        when ((Prelude.not (jget (this).suppliedFrame)) && (((((((tint == (0xffffffff - 0x100000000)) && (heading == 0)) && (w == (jget (this).width))) && (h == (jget (this).height)))) || (((Prelude.fromIntegral w) * ((Prelude.fromIntegral h))) > ((1048576 :: Int64)))))) $ do
+            hoisted_N78328 <- (Graphics.getClipX graphics)
+            left <- jpure ((jmax (x) (hoisted_N78328)))
+            hoisted_N78406 <- (Graphics.getClipY graphics)
+            top <- jpure ((jmax (y) (hoisted_N78406)))
+            hoisted_N78489 <- jpure ((jget (this).width))
+            hoisted_N78510 <- (Graphics.getClipX graphics)
+            hoisted_N78529 <- (Graphics.getClipWidth graphics)
+            right <- jpure ((jmin (jint (x + hoisted_N78489)) (jint (hoisted_N78510 + hoisted_N78529))))
+            hoisted_N78613 <- jpure ((jget (this).height))
+            hoisted_N78634 <- (Graphics.getClipY graphics)
+            hoisted_N78653 <- (Graphics.getClipHeight graphics)
+            bottom <- jpure ((jmin (jint (y + hoisted_N78613)) (jint (hoisted_N78634 + hoisted_N78653))))
             when ((left < right) && (top < bottom)) $ do
                 Control.Monad.void (Graphics.drawRegion graphics (jget (this).source) (jint (left - x)) (jint (top - y)) (jint (right - left)) (jint (bottom - top)) 0 left top (Graphics.lEFT Data.Bits..|. Graphics.tOP))
             javaReturn (())
-        columns <- jpure ((if (heading == 0) then w else (jd2i (Prelude.fromIntegral (Prelude.ceiling (jio (Math.hypot w h)) :: Integer) :: Double))))
+        columns <- jpure ((if (heading == 0) then w else (jd2i (Prelude.fromIntegral (Prelude.ceiling (jhypot (Prelude.fromIntegral w) (Prelude.fromIntegral h)) :: Integer) :: Double))))
         rows <- jpure ((if (heading == 0) then h else columns))
         drawX <- jpure ((jint (x + (jidiv ((jint (w - columns))) 2))))
         drawY <- jpure ((jint (y + (jidiv ((jint (h - rows))) 2))))
-        when (((((jint (drawX + columns)) <= (jio (Graphics.getClipX graphics))) || ((jint (drawY + rows)) <= (jio (Graphics.getClipY graphics)))) || (drawX >= ((jio (Graphics.getClipX graphics)) + (jio (Graphics.getClipWidth graphics))))) || (drawY >= ((jio (Graphics.getClipY graphics)) + (jio (Graphics.getClipHeight graphics))))) $ do
+        when (((((jint (drawX + columns)) <= (jio (Graphics.getClipX graphics))) || ((jint (drawY + rows)) <= (jio (Graphics.getClipY graphics)))) || (drawX >= (jint ((jio (Graphics.getClipX graphics)) + (jio (Graphics.getClipWidth graphics)))))) || (drawY >= (jint ((jio (Graphics.getClipY graphics)) + (jio (Graphics.getClipHeight graphics)))))) $ do
             javaReturn (())
         when ((jlength (jget (this).original)) == 0) $ do
             jset (this).original ((jnewArray ((jint ((jget (this).width) * (jget (this).height)))) 0 :: JavaArray (Int)))
@@ -517,16 +517,16 @@ draw_j7_impl this graphics !x !y !angle !w !h !tint = do
         when ((jlength (jget (this).rotated)) /= (jint (columns * rows))) $ do
             jset (this).rotated ((jnewArray ((jint (columns * rows))) 0 :: JavaArray (Int)))
         when (((((jget (this).lastAngle) /= heading) || ((jget (this).lastWidth) /= w)) || ((jget (this).lastHeight) /= h)) || ((jget (this).lastTint) /= tint)) $ do
-            cos <- jpure ((Prelude.cos (heading * pi / 180)))
-            sin <- jpure ((Prelude.sin (heading * pi / 180)))
+            cos <- jpure ((Prelude.cos ((Prelude.fromIntegral heading) * pi / 180)))
+            sin <- jpure ((Prelude.sin ((Prelude.fromIntegral heading) * pi / 180)))
             forM_ [0 .. rows - 1] $ \row -> javaIteration (pure ()) $ do
-                dy <- jpure ((((Prelude.fromIntegral row) + 0.5) - ((Prelude.fromIntegral rows) * 0.5)))
+                dy <- jpure (((((Prelude.fromIntegral row)) + 0.5) - (((Prelude.fromIntegral rows)) * 0.5)))
                 forM_ [0 .. columns - 1] $ \col -> javaIteration (pure ()) $ do
-                    dx <- jpure ((((Prelude.fromIntegral col) + 0.5) - ((Prelude.fromIntegral columns) * 0.5)))
-                    sx <- jpure ((Prelude.fromInteger (jnumericInteger (Prelude.fromIntegral (Prelude.floor (((Prelude.fromIntegral (jget (this).width)) * 0.5) + (((((cos * dx) + (sin * dy))) * (Prelude.fromIntegral (jget (this).width))) / (Prelude.fromIntegral w))) :: Integer) :: Double))))
-                    sy <- jpure ((Prelude.fromInteger (jnumericInteger (Prelude.fromIntegral (Prelude.floor (((Prelude.fromIntegral (jget (this).height)) * 0.5) + ((((((Prelude.negate sin) * dx) + (cos * dy))) * (Prelude.fromIntegral (jget (this).height))) / (Prelude.fromIntegral h))) :: Integer) :: Double))))
-                    hoisted_N79100 <- jpure ((jget (this).rotated))
-                    jsetIndex hoisted_N79100 ((jint ((jint (row * columns)) + col))) ((if ((((sx < 0) || (sy < 0)) || (sx >= (jget (this).width))) || (sy >= (jget (this).height))) then 0 else (jio (GDWorldImage.tint (jindex ((jget (this).original)) ((jint ((jint (sy * (jget (this).width))) + sx)))) tint))))
+                    dx <- jpure (((((Prelude.fromIntegral col)) + 0.5) - (((Prelude.fromIntegral columns)) * 0.5)))
+                    sx <- jpure ((jd2i (Prelude.fromIntegral (Prelude.floor ((((Prelude.fromIntegral (jget (this).width))) * 0.5) + (((((cos * dx) + (sin * dy))) * ((Prelude.fromIntegral (jget (this).width)))) / ((Prelude.fromIntegral w)))) :: Integer) :: Double)))
+                    sy <- jpure ((jd2i (Prelude.fromIntegral (Prelude.floor ((((Prelude.fromIntegral (jget (this).height))) * 0.5) + ((((((Prelude.negate sin) * dx) + (cos * dy))) * ((Prelude.fromIntegral (jget (this).height)))) / ((Prelude.fromIntegral h)))) :: Integer) :: Double)))
+                    hoisted_N80939 <- jpure ((jget (this).rotated))
+                    jsetIndex hoisted_N80939 ((jint ((jint (row * columns)) + col))) ((if ((((sx < 0) || (sy < 0)) || (sx >= (jget (this).width))) || (sy >= (jget (this).height))) then 0 else (jio (GDWorldImage.tint (jindex ((jget (this).original)) ((jint ((jint (sy * (jget (this).width))) + sx)))) tint))))
             jset (this).lastWidth (w)
             jset (this).lastHeight (h)
             jset (this).lastAngle (heading)

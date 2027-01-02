@@ -23,6 +23,7 @@ import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
 import qualified GDInstructionState -- same package or java.lang
 import qualified GDPositionTweens -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified ArrayList -- java.util.ArrayList
 import qualified HashSet -- java.util.HashSet
 import qualified WeakHashMap -- java.util.WeakHashMap
@@ -150,14 +151,14 @@ update_super object_ a1 = (update_impl (javaCast object_ :: CameraTransition)) a
 
 update_impl :: CameraTransition -> Int64 -> IO (Bool)
 update_impl this !now = do
-        hoisted_N66508 <- jpure ((jget (this).duration))
-        t <- jpure ((if (hoisted_N66508 <= 0) then 1 else (jmax (0) (jmin (1) ((Prelude.fromIntegral ((now - (jget (this).start)))) / (Prelude.fromIntegral (jget (this).duration)))))))
-        progress <- jpure ((if (t >= 1.0) then 1 else (jio (GDPositionTweens.eased (t) (jget (this).easing)))))
-        hoisted_N66760 <- jpure ((jget (this).layer))
-        hoisted_N66795 <- jpure ((jget (this).fromX))
-        hoisted_N66817 <- jpure ((jget (this).toX))
-        hoisted_N66828 <- jpure ((jget (this).fromX))
-        Control.Monad.void (GDInstructionState.centerWorldView ((jget (this).state)) hoisted_N66760 (Prelude.fromInteger (jnumericInteger (jroundd ((Prelude.fromIntegral hoisted_N66795) + (((hoisted_N66817 - (Prelude.fromIntegral hoisted_N66828))) * progress))))) (Prelude.fromInteger (jnumericInteger (jroundd ((Prelude.fromIntegral (jget (this).fromY)) + ((((jget (this).toY) - (Prelude.fromIntegral (jget (this).fromY)))) * progress))))))
-        jpure ((t >= 1.0))
+        hoisted_N66592 <- jpure ((jget (this).duration))
+        t <- jpure ((if (hoisted_N66592 <= ((0 :: Int64))) then (1 :: Double) else (jmax (0 :: Double) (jmin (1 :: Double) (((Prelude.fromIntegral ((now - (jget (this).start))))) / (Prelude.fromIntegral (jget (this).duration)))))))
+        progress <- jpure ((if (t >= ((1 :: Double))) then (1 :: Double) else (jio (GDPositionTweens.eased (t) (jget (this).easing)))))
+        hoisted_N66920 <- jpure ((jget (this).layer))
+        hoisted_N66966 <- jpure ((jget (this).fromX))
+        hoisted_N66997 <- jpure ((jget (this).toX))
+        hoisted_N67015 <- jpure ((jget (this).fromX))
+        Control.Monad.void (GDInstructionState.centerWorldView ((jget (this).state)) hoisted_N66920 (jint (Prelude.fromIntegral (jroundd (((Prelude.fromIntegral hoisted_N66966)) + (((hoisted_N66997 - ((Prelude.fromIntegral hoisted_N67015)))) * progress))))) (jint (Prelude.fromIntegral (jroundd (((Prelude.fromIntegral (jget (this).fromY))) + ((((jget (this).toY) - ((Prelude.fromIntegral (jget (this).fromY))))) * progress))))))
+        jpure ((t >= ((1 :: Double))))
 
 

@@ -23,14 +23,14 @@ import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
 import qualified BasicStroke -- java.awt.BasicStroke
 import qualified Color -- java.awt.Color
-import qualified Font -- java.awt.Font
+import qualified AwtFont -- java.awt.AwtFont
 import qualified Graphics2D -- java.awt.Graphics2D
 import qualified RenderingHints -- java.awt.RenderingHints
-import qualified Shape -- java.awt.Shape
+import qualified AwtShape -- java.awt.AwtShape
 import qualified FontRenderContext -- java.awt.font.FontRenderContext
 import qualified LineBreakMeasurer -- java.awt.font.LineBreakMeasurer
 import qualified TextAttribute -- java.awt.font.TextAttribute
-import qualified TextLayout -- java.awt.font.TextLayout
+import qualified AwtTextLayout -- java.awt.font.AwtTextLayout
 import qualified AffineTransform -- java.awt.geom.AffineTransform
 import qualified BufferedImage -- java.awt.image.BufferedImage
 import qualified DataBufferInt -- java.awt.image.DataBufferInt
@@ -154,7 +154,7 @@ init_1_overload1 this base_ = do
         jset (this).color ((jget (base_).color))
         jset (this).outline ((if ((jget (base_).outlineWidth) > 0) then (jget (base_).outline) else (Prelude.negate 1)))
         jset (this).shadow ((if (jget (base_).shadow) then (jget (base_).shadowColor) else (Prelude.negate 1)))
-        jset (this).family ((jget (base_).family))
+        jset (this).family (jforceString ((jget (base_).family)))
         pure ()
 
 new_1_overload2 :: Span -> IO Span
@@ -213,10 +213,10 @@ apply_impl this !tag = do
             ) else throwIO javaCaught_) $ do
             case token of
                 switchValue | switchValue == "b" -> do
-                    jset (this).style (((jget (this).style) Data.Bits..|. Font.bOLD))
+                    jset (this).style (((jget (this).style) Data.Bits..|. AwtFont.bOLD))
                     pure ()
                 switchValue | switchValue == "i" -> do
-                    jset (this).style (((jget (this).style) Data.Bits..|. Font.iTALIC))
+                    jset (this).style (((jget (this).style) Data.Bits..|. AwtFont.iTALIC))
                     pure ()
                 switchValue | switchValue == "color" -> do
                     assignedValue <- (Span.color value)
@@ -234,12 +234,12 @@ apply_impl this !tag = do
                     jset (this).family (jforceString ((if (Prelude.map Data.Char.toLower "times" == Prelude.map Data.Char.toLower value) then "Serif" else value)))
                     pure ()
                 switchValue | switchValue == "size" -> do
-                    hoisted_N67806 <- (jparseInt value)
-                    jset (this).size ((jmin (512) (jmax (1) (hoisted_N67806))))
+                    hoisted_N68049 <- (jparseInt value)
+                    jset (this).size ((jmin (512) (jmax (1) (hoisted_N68049))))
                     pure ()
                 switchValue | switchValue == "spacing" -> do
-                    hoisted_N67880 <- (jparseFloat value)
-                    jset (this).spacing ((jquot hoisted_N67880 (jmax (1) (jget (this).size))))
+                    hoisted_N68133 <- (jparseFloat value)
+                    jset (this).spacing ((hoisted_N68133 / ((Prelude.fromIntegral (jmax (1) (jget (this).size))))))
                     pure ()
                 _ -> do
                     javaReturn (False :: Bool)
@@ -254,18 +254,18 @@ attribute_super object_ a1 = (attribute_impl (javaCast object_ :: Span)) a1
 
 attribute_impl :: Span -> AttributedString.AttributedString -> IO (())
 attribute_impl this text = do
-        font <- (Font.new_3 (jget (this).family) (jget (this).style) (jget (this).size))
-        hoisted_N68189 <- (Font.getFamily font)
-        Control.Monad.void (AttributedString.addAttribute text (TextAttribute.fAMILY) (hoisted_N68189) (jget (this).begin) (jget (this).end))
-        Control.Monad.void (AttributedString.addAttribute text (TextAttribute.sIZE) (Prelude.fromIntegral (jget (this).size)) (jget (this).begin) (jget (this).end))
-        hoisted_N68346 <- (Color.new_1 (jget (this).color))
-        Control.Monad.void (AttributedString.addAttribute text (TextAttribute.fOREGROUND) (hoisted_N68346) (jget (this).begin) (jget (this).end))
-        (Font.isBold font) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
+        font <- (AwtFont.new_3 (jget (this).family) (jget (this).style) (jget (this).size))
+        hoisted_N68476 <- (AwtFont.getFamily font)
+        Control.Monad.void (AttributedString.addAttribute text (TextAttribute.fAMILY) (hoisted_N68476) (jget (this).begin) (jget (this).end))
+        Control.Monad.void (AttributedString.addAttribute text (TextAttribute.sIZE) (Prelude.realToFrac (Prelude.fromIntegral (jget (this).size)) :: Float) (jget (this).begin) (jget (this).end))
+        hoisted_N68672 <- (Color.new_1 (jget (this).color))
+        Control.Monad.void (AttributedString.addAttribute text (TextAttribute.fOREGROUND) (hoisted_N68672) (jget (this).begin) (jget (this).end))
+        (AwtFont.isBold font) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
             Control.Monad.void (AttributedString.addAttribute text (TextAttribute.wEIGHT) (TextAttribute.wEIGHT_BOLD) (jget (this).begin) (jget (this).end))
-        (Font.isItalic font) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
+        (AwtFont.isItalic font) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
             Control.Monad.void (AttributedString.addAttribute text (TextAttribute.pOSTURE) (TextAttribute.pOSTURE_OBLIQUE) (jget (this).begin) (jget (this).end))
-        readIORef (this).spacing >>= \javaGuardValue_ -> when (javaGuardValue_ /= 0.0) $ do
-            Control.Monad.void (AttributedString.addAttribute text (TextAttribute.tRACKING) (jget (this).spacing) (jget (this).begin) (jget (this).end))
+        readIORef (this).spacing >>= \javaGuardValue_ -> when (javaGuardValue_ /= ((0 :: Float))) $ do
+            Control.Monad.void (AttributedString.addAttribute text (TextAttribute.tRACKING) (Prelude.realToFrac (jget (this).spacing) :: Float) (jget (this).begin) (jget (this).end))
         pure ()
 
 

@@ -67,7 +67,7 @@ public: class Hsl;
 public: class Rule;
 
     private: static JavaVar<GDRecolorizer*>& EMPTY_owner();
-    public: static /*final*/JavaFin<GDRecolorizer*> EMPTY;
+    public: static JavaOwned<JavaVar<GDRecolorizer*>, &EMPTY_owner> EMPTY;
 
 //inner= member=true isStatic=static
 public: class Hsl

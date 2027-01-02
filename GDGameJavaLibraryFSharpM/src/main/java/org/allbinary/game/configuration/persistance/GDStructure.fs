@@ -23,13 +23,15 @@ type GDStructure =
     static member instance with get() : GDStructure = (GDStructure.jclinit(); GDStructure.jcell_instance) and set (jvalue: GDStructure) = (GDStructure.jclinit(); GDStructure.jcell_instance <- jvalue)
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not GDStructure.jclinitDone then
-            GDStructure.jclinitDone <- true
-            GDStructure.jclinitBody()
+        if not GDStructure.jclinitDone then GDStructure.jclinitRun()
+    static member private jclinitRun() : unit =
+        GDStructure.jclinitDone <- true
+        try GDStructure.jclinitBody() with jex -> JR.clinitFailed(jex)
     static member private jclinitBody() : unit =
         GDStructure.jcell_instance <- (new GDStructure())
         ()
     new () as this =
+        GDStructure.jclinit()
         {  }
         then
             this.jfields_GDStructure()
@@ -38,6 +40,7 @@ type GDStructure =
         ()
     
     static member getInstance() : GDStructure =
+        GDStructure.jclinit()
         GDStructure.instance
     
     abstract getJSONType : unit -> int

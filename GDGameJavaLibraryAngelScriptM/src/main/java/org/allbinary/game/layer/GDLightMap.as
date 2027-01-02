@@ -293,8 +293,8 @@ class GDLightMap_Obstacle : JObjectBase
             double angle = Math::toRadians(this.layer.gdObject.Angle());
             double cos = Math::cos(angle);
             double sin = Math::sin(angle);
-            int w = this.layer.gdObject.width_GDLightMap;
-            int h = this.layer.gdObject.height_GDLightMap;
+            int w = this.layer.gdObject.width;
+            int h = this.layer.gdObject.height;
             for (int i = 0; i < int(this.vertices.length()); i += 2) {
                 double x = ((this.width_GDLightMap == 0 ? jdiv(this.width_GDLightMap, this.vertices[i]) : this.vertices[i] / this.width_GDLightMap) - 0.5) * w;
                 double y = ((this.height_GDLightMap == 0 ? jdiv(this.height_GDLightMap, this.vertices[i + 1]) : this.vertices[i + 1] / this.height_GDLightMap) - 0.5) * h;

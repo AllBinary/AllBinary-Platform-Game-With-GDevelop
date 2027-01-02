@@ -84,9 +84,9 @@ get(This, Owner, Path) when (is_list(Path) orelse Path =:= undefined) ->
         case (((fun(Target_N67149) -> (erlang:get({Target_N67149, '$class'})):isArray(Target_N67149) end)(erlang:get({Owner, '$class'})) andalso (not (Path =:= ""))) andalso 'Character':isDigit(lists:nth((0) + 1, Path))) of
             true ->
             erlang:put({local, ?MODULE, 'N66867', index}, 'Integer':parseInt(Path)),
-            case ((erlang:get({local, ?MODULE, 'N66867', index}) >= 0) andalso (erlang:get({local, ?MODULE, 'N66867', index}) < 'Array':getLength(Owner))) of
+            case ((erlang:get({local, ?MODULE, 'N66867', index}) >= 0) andalso (erlang:get({local, ?MODULE, 'N66867', index}) < 'JavaArray':getLength(Owner))) of
                 true ->
-                throw({'$return', 'Array':get(Owner, erlang:get({local, ?MODULE, 'N66867', index}))});
+                throw({'$return', 'JavaArray':get(Owner, erlang:get({local, ?MODULE, 'N66867', index}))});
                 false -> ok
             end;
             false -> ok
@@ -211,9 +211,9 @@ set(This, Owner, Path, Value) when (is_list(Path) orelse Path =:= undefined) ->
         case (((fun(Target_N69923) -> (erlang:get({Target_N69923, '$class'})):isArray(Target_N69923) end)(erlang:get({erlang:get({local, ?MODULE, 'N69522', owner}), '$class'})) andalso 'Character':isDigit(lists:nth((0) + 1, Path))) andalso (Value =/= erlang:get({This, 'removed_pGDInstructionVariables'}))) of
             true ->
             Index = 'Integer':parseInt(Path),
-            case ((Index >= 0) andalso (Index < 'Array':getLength(allbinary_java:handout({local, ?MODULE, 'N69522', owner})))) of
+            case ((Index >= 0) andalso (Index < 'JavaArray':getLength(allbinary_java:handout({local, ?MODULE, 'N69522', owner})))) of
                 true ->
-                allbinary_java:array_changed({local, ?MODULE, 'N69522', owner}, 'Array':set(erlang:get({local, ?MODULE, 'N69522', owner}), Index, 'GDInstructionVariables':convert((fun(Target_N70200) -> (erlang:get({Target_N70200, '$class'})):getComponentType(Target_N70200) end)(erlang:get({erlang:get({local, ?MODULE, 'N69522', owner}), '$class'})), Value))),
+                allbinary_java:array_changed({local, ?MODULE, 'N69522', owner}, 'JavaArray':set(erlang:get({local, ?MODULE, 'N69522', owner}), Index, 'GDInstructionVariables':convert((fun(Target_N70200) -> (erlang:get({Target_N70200, '$class'})):getComponentType(Target_N70200) end)(erlang:get({erlang:get({local, ?MODULE, 'N69522', owner}), '$class'})), Value))),
                 throw({'$return', ok});
                 false -> ok
             end;
@@ -284,17 +284,17 @@ appendAll(This, Owner, Source, Name) when (is_list(Source) orelse Source =:= und
             throw({'$return', ok});
             false -> ok
         end,
-        Start = 'Array':getLength(Target),
-        Size = 'Array':getLength(Array),
-        allbinary_java:took({local, ?MODULE, 'N71540', result}, 'Array':newInstance((fun(Target_N72459) -> (erlang:get({Target_N72459, '$class'})):getComponentType(Target_N72459) end)(erlang:get({Target, '$class'})), (((Start + Size) + 16#80000000) band 16#FFFFFFFF - 16#80000000))),
+        Start = 'JavaArray':getLength(Target),
+        Size = 'JavaArray':getLength(Array),
+        allbinary_java:took({local, ?MODULE, 'N71540', result}, 'JavaArray':newInstance((fun(Target_N72459) -> (erlang:get({Target_N72459, '$class'})):getComponentType(Target_N72459) end)(erlang:get({Target, '$class'})), (((Start + Size) + 16#80000000) band 16#FFFFFFFF - 16#80000000))),
         allbinary_java:array_copy_into({local, ?MODULE, 'N71540', result}, Target, 0, erlang:get({local, ?MODULE, 'N71540', result}), 0, Start),
         lists:foreach(fun(I) ->
-            Value = 'Array':get(Array, I),
+            Value = 'JavaArray':get(Array, I),
             case allbinary_java:instance_of(Value, '') of
                 true ->
-                allbinary_java:array_changed({local, ?MODULE, 'N71540', result}, 'Array':set(erlang:get({local, ?MODULE, 'N71540', result}), (((Start + I) + 16#80000000) band 16#FFFFFFFF - 16#80000000), 'Arrays':copyOf(Value, array:size((Value)))));
+                allbinary_java:array_changed({local, ?MODULE, 'N71540', result}, 'JavaArray':set(erlang:get({local, ?MODULE, 'N71540', result}), (((Start + I) + 16#80000000) band 16#FFFFFFFF - 16#80000000), 'Arrays':copyOf(Value, array:size((Value)))));
                 false ->
-                allbinary_java:array_changed({local, ?MODULE, 'N71540', result}, 'Array':set(erlang:get({local, ?MODULE, 'N71540', result}), (((Start + I) + 16#80000000) band 16#FFFFFFFF - 16#80000000), Value))
+                allbinary_java:array_changed({local, ?MODULE, 'N71540', result}, 'JavaArray':set(erlang:get({local, ?MODULE, 'N71540', result}), (((Start + I) + 16#80000000) band 16#FFFFFFFF - 16#80000000), Value))
             end
         end, allbinary_java:seq(0, Size - 1)),
         (erlang:get({This, '$class'})):set(This, Owner, Name, allbinary_java:handout({local, ?MODULE, 'N71540', result}))
@@ -315,23 +315,23 @@ reorder(This, Owner, Name, Shuffle) when (is_list(Name) orelse Name =:= undefine
             case Shuffle of
                 true ->
                 Pick = trunc(((rand:uniform() * ((((I + 1) + 16#80000000) band 16#FFFFFFFF - 16#80000000))))),
-                allbinary_java:took({local, ?MODULE, 'N73094', value}, 'Array':get(allbinary_java:handout({local, ?MODULE, 'N73094', array}), I)),
-                allbinary_java:array_changed({local, ?MODULE, 'N73094', array}, 'Array':set(erlang:get({local, ?MODULE, 'N73094', array}), I, 'Array':get(allbinary_java:handout({local, ?MODULE, 'N73094', array}), Pick))),
-                allbinary_java:array_changed({local, ?MODULE, 'N73094', array}, 'Array':set(erlang:get({local, ?MODULE, 'N73094', array}), Pick, allbinary_java:handout({local, ?MODULE, 'N73094', value})));
+                allbinary_java:took({local, ?MODULE, 'N73094', value}, 'JavaArray':get(allbinary_java:handout({local, ?MODULE, 'N73094', array}), I)),
+                allbinary_java:array_changed({local, ?MODULE, 'N73094', array}, 'JavaArray':set(erlang:get({local, ?MODULE, 'N73094', array}), I, 'JavaArray':get(allbinary_java:handout({local, ?MODULE, 'N73094', array}), Pick))),
+                allbinary_java:array_changed({local, ?MODULE, 'N73094', array}, 'JavaArray':set(erlang:get({local, ?MODULE, 'N73094', array}), Pick, allbinary_java:handout({local, ?MODULE, 'N73094', value})));
                 false ->
                 erlang:put({local, ?MODULE, 'N73094', minimum}, I),
                 lists:foreach(fun(J) ->
-                    case ('Double':parseDouble((fun(Target_N73253) -> (erlang:get({Target_N73253, '$class'})):toString(Target_N73253) end)('Array':get(allbinary_java:handout({local, ?MODULE, 'N73094', array}), J))) < 'Double':parseDouble((fun(Target_N73315) -> (erlang:get({Target_N73315, '$class'})):toString(Target_N73315) end)('Array':get(allbinary_java:handout({local, ?MODULE, 'N73094', array}), erlang:get({local, ?MODULE, 'N73094', minimum}))))) of
+                    case ('Double':parseDouble((fun(Target_N73253) -> (erlang:get({Target_N73253, '$class'})):toString(Target_N73253) end)('JavaArray':get(allbinary_java:handout({local, ?MODULE, 'N73094', array}), J))) < 'Double':parseDouble((fun(Target_N73315) -> (erlang:get({Target_N73315, '$class'})):toString(Target_N73315) end)('JavaArray':get(allbinary_java:handout({local, ?MODULE, 'N73094', array}), erlang:get({local, ?MODULE, 'N73094', minimum}))))) of
                         true ->
                         erlang:put({local, ?MODULE, 'N73094', minimum}, J);
                         false -> ok
                     end
                 end, allbinary_java:seq(0, I - 1)),
-                allbinary_java:took({local, ?MODULE, 'N73094', value}, 'Array':get(allbinary_java:handout({local, ?MODULE, 'N73094', array}), I)),
-                allbinary_java:array_changed({local, ?MODULE, 'N73094', array}, 'Array':set(erlang:get({local, ?MODULE, 'N73094', array}), I, 'Array':get(allbinary_java:handout({local, ?MODULE, 'N73094', array}), erlang:get({local, ?MODULE, 'N73094', minimum})))),
-                allbinary_java:array_changed({local, ?MODULE, 'N73094', array}, 'Array':set(erlang:get({local, ?MODULE, 'N73094', array}), erlang:get({local, ?MODULE, 'N73094', minimum}), allbinary_java:handout({local, ?MODULE, 'N73094', value})))
+                allbinary_java:took({local, ?MODULE, 'N73094', value}, 'JavaArray':get(allbinary_java:handout({local, ?MODULE, 'N73094', array}), I)),
+                allbinary_java:array_changed({local, ?MODULE, 'N73094', array}, 'JavaArray':set(erlang:get({local, ?MODULE, 'N73094', array}), I, 'JavaArray':get(allbinary_java:handout({local, ?MODULE, 'N73094', array}), erlang:get({local, ?MODULE, 'N73094', minimum})))),
+                allbinary_java:array_changed({local, ?MODULE, 'N73094', array}, 'JavaArray':set(erlang:get({local, ?MODULE, 'N73094', array}), erlang:get({local, ?MODULE, 'N73094', minimum}), allbinary_java:handout({local, ?MODULE, 'N73094', value})))
             end
-        end, allbinary_java:seq(('Array':getLength(allbinary_java:handout({local, ?MODULE, 'N73094', array})) - 1), 0 + 1, -1))
+        end, allbinary_java:seq(('JavaArray':getLength(allbinary_java:handout({local, ?MODULE, 'N73094', array})) - 1), 0 + 1, -1))
         after
             erlang:put({'$locals_depth', ?MODULE, 'N73094'}, LocalsDepth),
             lists:foreach(fun({LocalsKey, LocalsValue}) -> erlang:put(LocalsKey, LocalsValue) end, LocalsSaved)
@@ -344,11 +344,11 @@ pushString(This, Owner, Path, Value) when (is_list(Path) orelse Path =:= undefin
         LocalsSaved = case LocalsDepth of 0 -> []; _ -> [{LocalsKey, erlang:get(LocalsKey)} || LocalsKey <- [{local, ?MODULE, 'N74120', result}]] end,
         try
         Current = (erlang:get({This, '$class'})):get(This, Owner, Path),
-        Size = case ((Current =/= undefined) andalso (fun(Target_N74233) -> (erlang:get({Target_N74233, '$class'})):isArray(Target_N74233) end)(erlang:get({Current, '$class'}))) of true -> 'Array':getLength(Current); false -> 0 end,
+        Size = case ((Current =/= undefined) andalso (fun(Target_N74233) -> (erlang:get({Target_N74233, '$class'})):isArray(Target_N74233) end)(erlang:get({Current, '$class'}))) of true -> 'JavaArray':getLength(Current); false -> 0 end,
         erlang:put({local, ?MODULE, 'N74120', result}, array:new((((Size + 1) + 16#80000000) band 16#FFFFFFFF - 16#80000000), {default, undefined})),
         lists:foreach(fun(Index) ->
             OutWriterOld_N74388 = erlang:get({local, ?MODULE, 'N74120', result}),
-            erlang:put({local, ?MODULE, 'N74120', result}, allbinary_java:rc_set(Index, allbinary_java:to_string('Array':get(Current, Index)), erlang:get({local, ?MODULE, 'N74120', result}))), allbinary_java:publish_array_update(OutWriterOld_N74388, erlang:get({local, ?MODULE, 'N74120', result}), {local, ?MODULE, 'N74120', result})
+            erlang:put({local, ?MODULE, 'N74120', result}, allbinary_java:rc_set(Index, allbinary_java:to_string('JavaArray':get(Current, Index)), erlang:get({local, ?MODULE, 'N74120', result}))), allbinary_java:publish_array_update(OutWriterOld_N74388, erlang:get({local, ?MODULE, 'N74120', result}), {local, ?MODULE, 'N74120', result})
         end, allbinary_java:seq(0, Size - 1)),
         OutWriterOld_N74537 = erlang:get({local, ?MODULE, 'N74120', result}),
             erlang:put({local, ?MODULE, 'N74120', result}, allbinary_java:rc_set(Size, Value, erlang:get({local, ?MODULE, 'N74120', result}))), allbinary_java:publish_array_update(OutWriterOld_N74537, erlang:get({local, ?MODULE, 'N74120', result}), {local, ?MODULE, 'N74120', result}),
@@ -463,7 +463,7 @@ count(This, Owner, Name) when (is_list(Name) orelse Name =:= undefined) ->
         Value = (erlang:get({This, '$class'})):get(This, Owner, Name),
         case (fun(Target_N76808) -> (erlang:get({Target_N76808, '$class'})):isArray(Target_N76808) end)(erlang:get({Value, '$class'})) of
             true ->
-            throw({'$return', 'Array':getLength(Value)});
+            throw({'$return', 'JavaArray':getLength(Value)});
             false -> ok
         end,
         case allbinary_java:instance_of(Value, 'Map') of
@@ -569,11 +569,11 @@ resize(This, Owner, Name, Index, Number, Push) when (is_list(Name) orelse Name =
             erlang:error({'IllegalArgumentException', allbinary_java:string_concat(["Expected array ", Name])});
             false -> ok
         end,
-        allbinary_java:took({local, ?MODULE, 'N78163', result}, 'Array':newInstance(Type, case Push of true -> (((Size + 1) + 16#80000000) band 16#FFFFFFFF - 16#80000000); false -> (((Size - 1) + 16#80000000) band 16#FFFFFFFF - 16#80000000) end)),
+        allbinary_java:took({local, ?MODULE, 'N78163', result}, 'JavaArray':newInstance(Type, case Push of true -> (((Size + 1) + 16#80000000) band 16#FFFFFFFF - 16#80000000); false -> (((Size - 1) + 16#80000000) band 16#FFFFFFFF - 16#80000000) end)),
         case Push of
             true ->
             allbinary_java:array_copy_into({local, ?MODULE, 'N78163', result}, Array, 0, erlang:get({local, ?MODULE, 'N78163', result}), 0, Size),
-            allbinary_java:array_changed({local, ?MODULE, 'N78163', result}, 'Array':set(erlang:get({local, ?MODULE, 'N78163', result}), Size, 'GDInstructionVariables':convert(Type, Number)));
+            allbinary_java:array_changed({local, ?MODULE, 'N78163', result}, 'JavaArray':set(erlang:get({local, ?MODULE, 'N78163', result}), Size, 'GDInstructionVariables':convert(Type, Number)));
             false ->
             allbinary_java:array_copy_into({local, ?MODULE, 'N78163', result}, Array, 0, erlang:get({local, ?MODULE, 'N78163', result}), 0, Index),
             allbinary_java:array_copy_into({local, ?MODULE, 'N78163', result}, Array, (((Index + 1) + 16#80000000) band 16#FFFFFFFF - 16#80000000), erlang:get({local, ?MODULE, 'N78163', result}), Index, ((((Size - Index) - 1) + 16#80000000) band 16#FFFFFFFF - 16#80000000))

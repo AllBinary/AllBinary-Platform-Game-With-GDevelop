@@ -102,7 +102,7 @@ public: void javaConstruct(JavaArray<IndexedAnimation*> animationInterfaceArray,
     public: virtual void setSequence(JavaArray<int32_t> sequence);
     public: //array parameters by reference: temporaries
 
-    public: JavaArray<int32_t> getSequence();
+    public: virtual JavaArray<int32_t> getSequence();
 
                 //@Throws(Exception.constructor)
             
@@ -112,7 +112,7 @@ public: void javaConstruct(JavaArray<IndexedAnimation*> animationInterfaceArray,
 
     public: virtual void paintThreedXYZ(Graphics* graphics, int32_t x, int32_t y, int32_t z);
 
-    public: JavaArray<IndexedAnimation*> getAnimationInterfaceArray();
+    public: virtual JavaArray<IndexedAnimation*> getAnimationInterfaceArray();
 
     public: virtual void setAnimationInterfaceArray(JavaArray<IndexedAnimation*> animationInterfaceArray);
     public: //array parameters by reference: temporaries

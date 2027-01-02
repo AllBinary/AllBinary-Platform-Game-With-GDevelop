@@ -73,7 +73,7 @@ GDConditionWithGroupActions::GDConditionWithGroupActions(JavaBlank javaBlank) {
         }
 
         auto GDConditionWithGroupActions::NULL_GD_CONDITION_WITH_GROUP_ACTIONS_owner() -> JavaVar<GDConditionWithGroupActions*>& { static JavaOnce<JavaVar<GDConditionWithGroupActions*>> value; return value.get([](JavaVar<GDConditionWithGroupActions*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDConditionWithGroupActions>().get())); }); }
-/*final*/JavaFin<GDConditionWithGroupActions*> GDConditionWithGroupActions::NULL_GD_CONDITION_WITH_GROUP_ACTIONS = std::move(GDConditionWithGroupActions::NULL_GD_CONDITION_WITH_GROUP_ACTIONS_owner());
+decltype(GDConditionWithGroupActions::NULL_GD_CONDITION_WITH_GROUP_ACTIONS) GDConditionWithGroupActions::NULL_GD_CONDITION_WITH_GROUP_ACTIONS = std::move(GDConditionWithGroupActions::NULL_GD_CONDITION_WITH_GROUP_ACTIONS_owner());
 
 GDConditionWithGroupActions::GDConditionWithGroupActions() : GDConditionWithGroupActions(javaBlankValue) {
             (JavaTemps(), this->javaConstruct());

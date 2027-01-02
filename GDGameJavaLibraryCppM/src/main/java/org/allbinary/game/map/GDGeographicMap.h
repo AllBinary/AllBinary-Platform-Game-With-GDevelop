@@ -65,7 +65,7 @@ class GameTickTimeDelayHelperFactory;
 class BasicArrayList;
 class BasicArrayListD;
 class TiledAnimation;
-class Frame;
+class TiledFrame;
 class Tile;
 class TileLayer;
 class TileSet;
@@ -215,8 +215,8 @@ public: void javaConstruct(AllBinaryTiledLayerFactoryInterface* tiledLayerFactor
 #if __has_include(<org/mapeditor/core/TiledAnimation.h>)
 #include <org/mapeditor/core/TiledAnimation.h>
 #endif
-#if __has_include(<org/mapeditor/core/Frame.h>)
-#include <org/mapeditor/core/Frame.h>
+#if __has_include(<org/mapeditor/core/TiledFrame.h>)
+#include <org/mapeditor/core/TiledFrame.h>
 #endif
 #if __has_include(<org/mapeditor/core/Tile.h>)
 #include <org/mapeditor/core/Tile.h>

@@ -26,6 +26,7 @@ import qualified GDPlatformMotionBody -- same package or java.lang
 import qualified GDPlatformerTrajectory -- same package or java.lang
 import qualified GDInstructionState -- same package or java.lang
 import qualified GDObject -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified ArrayList -- java.util.ArrayList
 import qualified IdentityHashMap -- java.util.IdentityHashMap
 import qualified WeakHashMap -- java.util.WeakHashMap
@@ -171,9 +172,10 @@ body_super object_ a1 = (body_impl (javaCast object_ :: GDPlatformMotion)) a1
 body_impl :: GDPlatformMotion -> GDGameLayer.GDGameLayer -> IO (GDPlatformMotionBody.GDPlatformMotionBody)
 body_impl this layer = do
         (WeakHashMap.containsKey ((jget (this).bodies)) layer) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
-            hoisted_N67277 <- (GDPlatformMotionBody.new_)
-            Control.Monad.void (WeakHashMap.put ((jget (this).bodies)) layer (hoisted_N67277))
-        (WeakHashMap.get ((jget (this).bodies)) layer)
+            hoisted_N67396 <- (GDPlatformMotionBody.new_)
+            Control.Monad.void (WeakHashMap.put ((jget (this).bodies)) layer (hoisted_N67396))
+        hoisted_N67420 <- (WeakHashMap.get ((jget (this).bodies)) layer)
+        jpure ((javaCast hoisted_N67420 :: GDPlatformMotionBody.GDPlatformMotionBody))
 
 
 reset :: (JavaObjectClass this_) => this_ -> IO (())
@@ -248,8 +250,8 @@ addJumpThroughTiles_impl :: GDPlatformMotion -> BasicArrayList.BasicArrayList ->
 addJumpThroughTiles_impl this platforms rectangles = do
         Control.Monad.void (GDPlatformMotion.addSurfaces_j2 this platforms rectangles)
         forM_ [0 .. (jio (BasicArrayList.size platforms)) - 1] $ \i -> javaIteration (pure ()) $ do
-            hoisted_N67858 <- (BasicArrayList.get platforms i)
-            Control.Monad.void (GDPlatformMotion.jumpThrough this (javaCast hoisted_N67858 :: GDGameLayer.GDGameLayer) True)
+            hoisted_N68063 <- (BasicArrayList.get platforms i)
+            Control.Monad.void (GDPlatformMotion.jumpThrough this (javaCast hoisted_N68063 :: GDGameLayer.GDGameLayer) True)
         pure ()
 
 
@@ -261,8 +263,8 @@ onLadder_super object_ a1 = (onLadder_impl (javaCast object_ :: GDPlatformMotion
 
 onLadder_impl :: GDPlatformMotion -> GDGameLayer.GDGameLayer -> IO (Bool)
 onLadder_impl this layer = do
-        hoisted_N68073 <- (GDPlatformMotion.body this layer)
-        jpure ((jget (hoisted_N68073).climbing))
+        hoisted_N68294 <- (GDPlatformMotion.body this layer)
+        jpure ((jget (hoisted_N68294).climbing))
 
 
 -- throws Exception
@@ -275,21 +277,22 @@ nearLadder_super object_ a1 = (nearLadder_impl (javaCast object_ :: GDPlatformMo
 nearLadder_impl :: GDPlatformMotion -> GDGameLayer.GDGameLayer -> IO (Bool)
 nearLadder_impl this layer = do
     javaCatchReturn $ do
-        hoisted_N68165 <- (GDGameLayer.getXP layer)
-        mid <- jpure ((hoisted_N68165 + (jidiv (jget ((jget (layer).gdObject)).width) 2)))
+        hoisted_N68392 <- (GDGameLayer.getXP layer)
+        mid <- jpure ((jint (hoisted_N68392 + (jidiv (jget ((jget (layer).gdObject)).width) 2))))
         jpure ((jget (this).ladders)) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: BasicArrayList.BasicArrayList) >>= \list -> javaIteration (pure ()) $ do
             forM_ [0 .. (jio (BasicArrayList.size ((jget list)))) - 1] $ \i -> javaIteration (pure ()) $ do
-                hoisted_N68264 <- (BasicArrayList.get ((jget list)) i)
-                ladder <- jpure ((javaCast hoisted_N68264 :: GDGameLayer.GDGameLayer))
+                hoisted_N68505 <- (BasicArrayList.get ((jget list)) i)
+                ladder <- jpure ((javaCast hoisted_N68505 :: GDGameLayer.GDGameLayer))
                 (GDGameLayer.isDestroyed ladder) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
                     throwIO JavaContinue
                 (IdentityHashMap.containsKey ((jget (this).bounds)) (jget list)) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
-                    rectangles <- (fmap (\value_ -> javaCast value_ :: JavaArray (Int)) (IdentityHashMap.get ((jget (this).bounds)) (jget list)))
+                    hoisted_N68661 <- (IdentityHashMap.get ((jget (this).bounds)) (jget list))
+                    rectangles <- jpure ((javaCast hoisted_N68661 :: JavaArray (Int)))
                     forM_ [0, 0 + (4) .. (jlength rectangles) - 1] $ \r -> javaIteration (pure ()) $ do
-                        hoisted_N68479 <- (GDGameLayer.getXP ladder)
-                        left <- jpure ((hoisted_N68479 + (jindex rectangles (r))))
-                        hoisted_N68550 <- (GDGameLayer.getYP ladder)
-                        top <- jpure ((hoisted_N68550 + (jindex rectangles ((jint (r + 1))))))
+                        hoisted_N68753 <- (GDGameLayer.getXP ladder)
+                        left <- jpure ((jint (hoisted_N68753 + (jindex rectangles (r)))))
+                        hoisted_N68832 <- (GDGameLayer.getYP ladder)
+                        top <- jpure ((jint (hoisted_N68832 + (jindex rectangles ((jint (r + 1)))))))
                         when ((((mid >= left) && (mid < (jint (left + (jindex rectangles ((jint (r + 2)))))))) && ((jio (GDGameLayer.getY2 layer)) > top)) && ((jio (GDGameLayer.getYP layer)) < (jint (top + (jindex rectangles ((jint (r + 3)))))))) $ do
                             javaReturn (True :: Bool)
                     throwIO JavaContinue
@@ -322,17 +325,18 @@ contains_impl this target !x !y = do
         (IdentityHashMap.keySet ((jget (this).bounds))) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: BasicArrayList.BasicArrayList) >>= \list -> javaIteration (pure ()) $ do
             (BasicArrayList.contains ((jget list)) target) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
                 throwIO JavaContinue
-            rectangles <- (fmap (\value_ -> javaCast value_ :: JavaArray (Int)) (IdentityHashMap.get ((jget (this).bounds)) (jget list)))
+            hoisted_N69801 <- (IdentityHashMap.get ((jget (this).bounds)) (jget list))
+            rectangles <- jpure ((javaCast hoisted_N69801 :: JavaArray (Int)))
             forM_ [0, 0 + (4) .. (jlength rectangles) - 1] $ \r -> javaIteration (pure ()) $ do
-                hoisted_N69485 <- (GDGameLayer.getXP target)
-                left <- jpure ((hoisted_N69485 + (jindex rectangles (r))))
-                hoisted_N69556 <- (GDGameLayer.getYP target)
-                top <- jpure ((hoisted_N69556 + (jindex rectangles ((jint (r + 1))))))
+                hoisted_N69893 <- (GDGameLayer.getXP target)
+                left <- jpure ((jint (hoisted_N69893 + (jindex rectangles (r)))))
+                hoisted_N69972 <- (GDGameLayer.getYP target)
+                top <- jpure ((jint (hoisted_N69972 + (jindex rectangles ((jint (r + 1)))))))
                 when ((((x >= left) && (x < (jint (left + (jindex rectangles ((jint (r + 2)))))))) && (y >= top)) && (y < (jint (top + (jindex rectangles ((jint (r + 3)))))))) $ do
                     javaReturn (True :: Bool)
             javaReturn (False :: Bool)
-        hoisted_N69965 <- (GDGameLayer.getXP target)
-        jpure (((((x >= hoisted_N69965) && (x < (jio (GDGameLayer.getX2 target)))) && (y >= (jio (GDGameLayer.getYP target)))) && (y < (jio (GDGameLayer.getY2 target)))))
+        hoisted_N70442 <- (GDGameLayer.getXP target)
+        jpure (((((x >= hoisted_N70442) && (x < (jio (GDGameLayer.getX2 target)))) && (y >= (jio (GDGameLayer.getYP target)))) && (y < (jio (GDGameLayer.getY2 target)))))
 
 
 addSurfaces_j2 :: (JavaObjectClass this_) => this_ -> BasicArrayList.BasicArrayList -> JavaArray (Int) -> IO (())
@@ -364,8 +368,8 @@ falling_super object_ a1 = (falling_impl (javaCast object_ :: GDPlatformMotion))
 
 falling_impl :: GDPlatformMotion -> GDGameLayer.GDGameLayer -> IO (Bool)
 falling_impl this layer = do
-        hoisted_N70318 <- (GDPlatformMotion.body this layer)
-        jpure (((jget (hoisted_N70318).vy) > 0.0))
+        hoisted_N70832 <- (GDPlatformMotion.body this layer)
+        jpure (((jget (hoisted_N70832).vy) > ((0 :: Double))))
 
 
 grounded :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> IO (Bool)
@@ -376,8 +380,8 @@ grounded_super object_ a1 = (grounded_impl (javaCast object_ :: GDPlatformMotion
 
 grounded_impl :: GDPlatformMotion -> GDGameLayer.GDGameLayer -> IO (Bool)
 grounded_impl this layer = do
-        hoisted_N70403 <- (GDPlatformMotion.body this layer)
-        jpure ((jget (hoisted_N70403).grounded))
+        hoisted_N70932 <- (GDPlatformMotion.body this layer)
+        jpure ((jget (hoisted_N70932).grounded))
 
 
 markFootOrigin :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> IO (())
@@ -388,8 +392,8 @@ markFootOrigin_super object_ a1 = (markFootOrigin_impl (javaCast object_ :: GDPl
 
 markFootOrigin_impl :: GDPlatformMotion -> GDGameLayer.GDGameLayer -> IO (())
 markFootOrigin_impl this layer = do
-        hoisted_N70487 <- (GDPlatformMotion.body this layer)
-        jset (hoisted_N70487).footOrigin (True)
+        hoisted_N71024 <- (GDPlatformMotion.body this layer)
+        jset (hoisted_N71024).footOrigin (True)
         pure ()
 
 
@@ -402,7 +406,7 @@ canJump_super object_ a1 = (canJump_impl (javaCast object_ :: GDPlatformMotion))
 canJump_impl :: GDPlatformMotion -> GDGameLayer.GDGameLayer -> IO (Bool)
 canJump_impl this layer = do
         body <- (GDPlatformMotion.body this layer)
-        jpure (((Prelude.not (jget (body).paused)) && (((jget (body).canJump) || ((jget (body).remainingMillis) > 0)))))
+        jpure (((Prelude.not (jget (body).paused)) && (((jget (body).canJump) || ((jget (body).remainingMillis) > ((0 :: Int64)))))))
 
 
 allowJump :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> IO (())
@@ -413,8 +417,8 @@ allowJump_super object_ a1 = (allowJump_impl (javaCast object_ :: GDPlatformMoti
 
 allowJump_impl :: GDPlatformMotion -> GDGameLayer.GDGameLayer -> IO (())
 allowJump_impl this layer = do
-        hoisted_N70764 <- (GDPlatformMotion.body this layer)
-        jset (hoisted_N70764).canJump (True)
+        hoisted_N71337 <- (GDPlatformMotion.body this layer)
+        jset (hoisted_N71337).canJump (True)
         pure ()
 
 
@@ -426,8 +430,8 @@ jumpSpeed_j1_super object_ a1 = (jumpSpeed_j1_impl (javaCast object_ :: GDPlatfo
 
 jumpSpeed_j1_impl :: GDPlatformMotion -> GDGameLayer.GDGameLayer -> IO (Double)
 jumpSpeed_j1_impl this layer = do
-        hoisted_N70848 <- (GDPlatformMotion.body this layer)
-        jpure ((jget (hoisted_N70848).jumpSpeed))
+        hoisted_N71429 <- (GDPlatformMotion.body this layer)
+        jpure ((jget (hoisted_N71429).jumpSpeed))
 
 
 -- throws Exception
@@ -440,8 +444,8 @@ configureEvaluator_super object_ a1 a2 a3 a4 a5 a6 = (configureEvaluator_impl (j
 configureEvaluator_impl :: GDPlatformMotion -> BasicArrayList.BasicArrayList -> Double -> Double -> Double -> Double -> Double -> IO (())
 configureEvaluator_impl this characters !gravity !maxFall !maxSpeed !sustain !height = do
         forM_ [0 .. (jio (BasicArrayList.size characters)) - 1] $ \index -> javaIteration (pure ()) $ do
-            hoisted_N70947 <- (BasicArrayList.get characters index)
-            layer <- jpure ((javaCast hoisted_N70947 :: GDGameLayer.GDGameLayer))
+            hoisted_N71535 <- (BasicArrayList.get characters index)
+            layer <- jpure ((javaCast hoisted_N71535 :: GDGameLayer.GDGameLayer))
             body <- (GDPlatformMotion.body this layer)
             readIORef (body).evaluator >>= \javaGuardValue_ -> when javaGuardValue_ $ do
                 throwIO JavaContinue
@@ -462,8 +466,8 @@ gravity_j1_super object_ a1 = (gravity_j1_impl (javaCast object_ :: GDPlatformMo
 
 gravity_j1_impl :: GDPlatformMotion -> GDGameLayer.GDGameLayer -> IO (Double)
 gravity_j1_impl this layer = do
-        hoisted_N71538 <- (GDPlatformMotion.body this layer)
-        jpure ((jget (hoisted_N71538).gravity))
+        hoisted_N72179 <- (GDPlatformMotion.body this layer)
+        jpure ((jget (hoisted_N72179).gravity))
 
 
 maxFall_j1 :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> IO (Double)
@@ -474,8 +478,8 @@ maxFall_j1_super object_ a1 = (maxFall_j1_impl (javaCast object_ :: GDPlatformMo
 
 maxFall_j1_impl :: GDPlatformMotion -> GDGameLayer.GDGameLayer -> IO (Double)
 maxFall_j1_impl this layer = do
-        hoisted_N71618 <- (GDPlatformMotion.body this layer)
-        jpure ((jget (hoisted_N71618).maxFall))
+        hoisted_N72266 <- (GDPlatformMotion.body this layer)
+        jpure ((jget (hoisted_N72266).maxFall))
 
 
 sustain_j1 :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> IO (Double)
@@ -486,8 +490,8 @@ sustain_j1_super object_ a1 = (sustain_j1_impl (javaCast object_ :: GDPlatformMo
 
 sustain_j1_impl :: GDPlatformMotion -> GDGameLayer.GDGameLayer -> IO (Double)
 sustain_j1_impl this layer = do
-        hoisted_N71698 <- (GDPlatformMotion.body this layer)
-        jpure ((jget (hoisted_N71698).sustainDuration))
+        hoisted_N72353 <- (GDPlatformMotion.body this layer)
+        jpure ((jget (hoisted_N72353).sustainDuration))
 
 
 gravity_j2 :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> Double -> IO (())
@@ -499,7 +503,7 @@ gravity_j2_super object_ a1 a2 = (gravity_j2_impl (javaCast object_ :: GDPlatfor
 gravity_j2_impl :: GDPlatformMotion -> GDGameLayer.GDGameLayer -> Double -> IO (())
 gravity_j2_impl this layer !value = do
         body <- (GDPlatformMotion.body this layer)
-        jset (body).gravity ((jmax (0) (value)))
+        jset (body).gravity ((jmax (0 :: Double) (value)))
         jset (body).customGravity (True)
         pure ()
 
@@ -521,7 +525,7 @@ maxFall_j2_super object_ a1 a2 = (maxFall_j2_impl (javaCast object_ :: GDPlatfor
 maxFall_j2_impl :: GDPlatformMotion -> GDGameLayer.GDGameLayer -> Double -> IO (())
 maxFall_j2_impl this layer !value = do
         body <- (GDPlatformMotion.body this layer)
-        jset (body).maxFall ((jmax (0) (value)))
+        jset (body).maxFall ((jmax (0 :: Double) (value)))
         jset (body).customMaxFall (True)
         pure ()
 
@@ -543,7 +547,7 @@ sustain_j2_super object_ a1 a2 = (sustain_j2_impl (javaCast object_ :: GDPlatfor
 sustain_j2_impl :: GDPlatformMotion -> GDGameLayer.GDGameLayer -> Double -> IO (())
 sustain_j2_impl this layer !value = do
         body <- (GDPlatformMotion.body this layer)
-        jset (body).sustainDuration ((jmax (0) (value)))
+        jset (body).sustainDuration ((jmax (0 :: Double) (value)))
         jset (body).customSustain (True)
         pure ()
 
@@ -565,8 +569,8 @@ jumpHeight_super object_ a1 a2 = (jumpHeight_impl (javaCast object_ :: GDPlatfor
 jumpHeight_impl :: GDPlatformMotion -> GDGameLayer.GDGameLayer -> Double -> IO (())
 jumpHeight_impl this layer !height = do
         body <- (GDPlatformMotion.body this layer)
-        hoisted_N72467 <- (GDPlatformerTrajectory.speedForHeight (height) (jget (body).sustainDuration) (jget (body).gravity) (jget (body).maxFall))
-        Control.Monad.void (GDPlatformMotion.jumpSpeed_j2 this layer (hoisted_N72467))
+        hoisted_N73202 <- (GDPlatformerTrajectory.speedForHeight (height) (jget (body).sustainDuration) (jget (body).gravity) (jget (body).maxFall))
+        Control.Monad.void (GDPlatformMotion.jumpSpeed_j2 this layer (hoisted_N73202))
         pure ()
 
 
@@ -586,12 +590,12 @@ drawJump_impl this layer painter = do
         released <- jpure ((jnewArray (samples) 0 :: JavaArray (Int)))
         speed <- (GDPlatformMotion.maximumSpeed this layer)
         forM_ [0 .. samples - 1] $ \index -> javaIteration (pure ()) $ do
-            time <- jpure (((Prelude.fromIntegral index) / (Prelude.fromIntegral frequency)))
-            jsetIndex x (index) ((Prelude.fromInteger (jnumericInteger (jroundd (speed * time)))))
-            hoisted_N73191 <- (GDPlatformerTrajectory.jumpY (time) (jget (body).sustainDuration) (jget (body).jumpSpeed) (jget (body).gravity) (jget (body).maxFall))
-            jsetIndex held (index) ((Prelude.fromInteger (jnumericInteger (jroundd (hoisted_N73191)))))
-            hoisted_N73363 <- (GDPlatformerTrajectory.jumpY (time) (0 :: Double) (jget (body).jumpSpeed) (jget (body).gravity) (jget (body).maxFall))
-            jsetIndex released (index) ((Prelude.fromInteger (jnumericInteger (jroundd (hoisted_N73363)))))
+            time <- jpure (((Prelude.fromIntegral index) / ((Prelude.fromIntegral frequency))))
+            jsetIndex x (index) ((jint (Prelude.fromIntegral (jroundd (speed * time)))))
+            hoisted_N73988 <- (GDPlatformerTrajectory.jumpY (time) (jget (body).sustainDuration) (jget (body).jumpSpeed) (jget (body).gravity) (jget (body).maxFall))
+            jsetIndex held (index) ((jint (Prelude.fromIntegral (jroundd (hoisted_N73988)))))
+            hoisted_N74181 <- (GDPlatformerTrajectory.jumpY (time) (0 :: Double) (jget (body).jumpSpeed) (jget (body).gravity) (jget (body).maxFall))
+            jsetIndex released (index) ((jint (Prelude.fromIntegral (jroundd (hoisted_N74181)))))
         Control.Monad.void (GDPrimitiveDrawing.drawBand painter x held released)
         pure ()
 
@@ -624,7 +628,7 @@ jumpSpeed_j2_super object_ a1 a2 = (jumpSpeed_j2_impl (javaCast object_ :: GDPla
 jumpSpeed_j2_impl :: GDPlatformMotion -> GDGameLayer.GDGameLayer -> Double -> IO (())
 jumpSpeed_j2_impl this layer !value = do
         body <- (GDPlatformMotion.body this layer)
-        jset (body).jumpSpeed ((jmax (0) (value)))
+        jset (body).jumpSpeed ((jmax (0 :: Double) (value)))
         jset (body).customJumpSpeed (True)
         pure ()
 
@@ -648,7 +652,7 @@ coyoteTime_impl this layer !seconds = do
         body <- (GDPlatformMotion.body this layer)
         readIORef (body).initialStep >>= \javaGuardValue_ -> when javaGuardValue_ $ do
             jset (body).canJump (False)
-        jset (body).graceMillis ((jmax (0) (jroundd (seconds * 1000.0))))
+        jset (body).graceMillis ((jmax (0) (jroundd (seconds * ((1000 :: Double))))))
         pure ()
 
 
@@ -660,8 +664,8 @@ canCoyoteJump_super object_ a1 = (canCoyoteJump_impl (javaCast object_ :: GDPlat
 
 canCoyoteJump_impl :: GDPlatformMotion -> GDGameLayer.GDGameLayer -> IO (Bool)
 canCoyoteJump_impl this layer = do
-        hoisted_N74941 <- (GDPlatformMotion.body this layer)
-        jpure (((jget (hoisted_N74941).remainingMillis) > 0))
+        hoisted_N75915 <- (GDPlatformMotion.body this layer)
+        jpure (((jget (hoisted_N75915).remainingMillis) > ((0 :: Int64))))
 
 
 jumping :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> IO (Bool)
@@ -672,8 +676,8 @@ jumping_super object_ a1 = (jumping_impl (javaCast object_ :: GDPlatformMotion))
 
 jumping_impl :: GDPlatformMotion -> GDGameLayer.GDGameLayer -> IO (Bool)
 jumping_impl this layer = do
-        hoisted_N75027 <- (GDPlatformMotion.onLadder this layer)
-        jpure (((Prelude.not hoisted_N75027) && ((jget ((jio (GDPlatformMotion.body this layer))).vy) < 0.0)))
+        hoisted_N76016 <- (GDPlatformMotion.onLadder this layer)
+        jpure (((Prelude.not hoisted_N76016) && ((jget ((jio (GDPlatformMotion.body this layer))).vy) < ((0 :: Double)))))
 
 
 hasBodies :: (JavaObjectClass this_) => this_ -> IO (Bool)
@@ -684,8 +688,8 @@ hasBodies_super object_ = (hasBodies_impl (javaCast object_ :: GDPlatformMotion)
 
 hasBodies_impl :: GDPlatformMotion -> IO (Bool)
 hasBodies_impl this = do
-        hoisted_N75144 <- (WeakHashMap.isEmpty ((jget (this).bodies)))
-        jpure ((Prelude.not hoisted_N75144))
+        hoisted_N76155 <- (WeakHashMap.isEmpty ((jget (this).bodies)))
+        jpure ((Prelude.not hoisted_N76155))
 
 
 usesLayerBounds :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> IO (Bool)
@@ -696,8 +700,8 @@ usesLayerBounds_super object_ a1 = (usesLayerBounds_impl (javaCast object_ :: GD
 
 usesLayerBounds_impl :: GDPlatformMotion -> GDGameLayer.GDGameLayer -> IO (Bool)
 usesLayerBounds_impl this layer = do
-        hoisted_N75191 <- (WeakHashMap.containsKey ((jget (this).bodies)) layer)
-        jpure ((hoisted_N75191 && ((jget ((jio (GDPlatformMotion.body this layer))).maxSpeed) > 0.0)))
+        hoisted_N76209 <- (WeakHashMap.containsKey ((jget (this).bodies)) layer)
+        jpure ((hoisted_N76209 && ((jget ((jio (GDPlatformMotion.body this layer))).maxSpeed) > ((0 :: Double)))))
 
 
 horizontalSpeed :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> IO (Double)
@@ -708,8 +712,8 @@ horizontalSpeed_super object_ a1 = (horizontalSpeed_impl (javaCast object_ :: GD
 
 horizontalSpeed_impl :: GDPlatformMotion -> GDGameLayer.GDGameLayer -> IO (Double)
 horizontalSpeed_impl this layer = do
-        hoisted_N75322 <- (GDPlatformMotion.body this layer)
-        jpure ((jget (hoisted_N75322).vx))
+        hoisted_N76366 <- (GDPlatformMotion.body this layer)
+        jpure ((jget (hoisted_N76366).vx))
 
 
 moving :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> IO (Bool)
@@ -721,7 +725,7 @@ moving_super object_ a1 = (moving_impl (javaCast object_ :: GDPlatformMotion)) a
 moving_impl :: GDPlatformMotion -> GDGameLayer.GDGameLayer -> IO (Bool)
 moving_impl this layer = do
         body <- (GDPlatformMotion.body this layer)
-        jpure (((((jget (body).vx) /= 0.0) || ((jget (body).vy) /= 0.0)) || ((jget (body).move) /= 0)))
+        jpure (((((jget (body).vx) /= ((0 :: Double))) || ((jget (body).vy) /= ((0 :: Double)))) || ((jget (body).move) /= 0)))
 
 
 movingEvenALittle :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> IO (Bool)
@@ -733,7 +737,7 @@ movingEvenALittle_super object_ a1 = (movingEvenALittle_impl (javaCast object_ :
 movingEvenALittle_impl :: GDPlatformMotion -> GDGameLayer.GDGameLayer -> IO (Bool)
 movingEvenALittle_impl this layer = do
         body <- (GDPlatformMotion.body this layer)
-        jpure ((((jget (body).vx) /= 0.0) || ((jget (body).vy) /= 0.0)))
+        jpure ((((jget (body).vx) /= ((0 :: Double))) || ((jget (body).vy) /= ((0 :: Double)))))
 
 
 setMaximumSpeed :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> Double -> IO (())
@@ -744,8 +748,8 @@ setMaximumSpeed_super object_ a1 a2 = (setMaximumSpeed_impl (javaCast object_ ::
 
 setMaximumSpeed_impl :: GDPlatformMotion -> GDGameLayer.GDGameLayer -> Double -> IO (())
 setMaximumSpeed_impl this layer !value = do
-        hoisted_N75758 <- (GDPlatformMotion.body this layer)
-        jset (hoisted_N75758).speedLimit ((jmax (0) (value)))
+        hoisted_N76876 <- (GDPlatformMotion.body this layer)
+        jset (hoisted_N76876).speedLimit ((jmax (0 :: Double) (value)))
         pure ()
 
 
@@ -758,7 +762,7 @@ maximumSpeed_super object_ a1 = (maximumSpeed_impl (javaCast object_ :: GDPlatfo
 maximumSpeed_impl :: GDPlatformMotion -> GDGameLayer.GDGameLayer -> IO (Double)
 maximumSpeed_impl this layer = do
         body <- (GDPlatformMotion.body this layer)
-        jpure ((if ((jget (body).speedLimit) >= 0.0) then (jget (body).speedLimit) else (jget (body).maxSpeed)))
+        jpure ((if ((jget (body).speedLimit) >= ((0 :: Double))) then (jget (body).speedLimit) else (jget (body).maxSpeed)))
 
 
 ignoreControls :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> Bool -> IO (())
@@ -769,8 +773,8 @@ ignoreControls_super object_ a1 a2 = (ignoreControls_impl (javaCast object_ :: G
 
 ignoreControls_impl :: GDPlatformMotion -> GDGameLayer.GDGameLayer -> Bool -> IO (())
 ignoreControls_impl this layer !ignore = do
-        hoisted_N76060 <- (GDPlatformMotion.body this layer)
-        jset (hoisted_N76060).ignoreControls (ignore)
+        hoisted_N77218 <- (GDPlatformMotion.body this layer)
+        jset (hoisted_N77218).ignoreControls (ignore)
         pure ()
 
 
@@ -782,8 +786,8 @@ jumpThrough_super object_ a1 a2 = (jumpThrough_impl (javaCast object_ :: GDPlatf
 
 jumpThrough_impl :: GDPlatformMotion -> GDGameLayer.GDGameLayer -> Bool -> IO (())
 jumpThrough_impl this layer !jumpThrough = do
-        hoisted_N76172 <- (GDPlatformMotion.body this layer)
-        jset (hoisted_N76172).jumpThrough (jumpThrough)
+        hoisted_N77339 <- (GDPlatformMotion.body this layer)
+        jset (hoisted_N77339).jumpThrough (jumpThrough)
         pure ()
 
 
@@ -795,8 +799,8 @@ active_super object_ a1 a2 = (active_impl (javaCast object_ :: GDPlatformMotion)
 
 active_impl :: GDPlatformMotion -> GDGameLayer.GDGameLayer -> Bool -> IO (())
 active_impl this layer !active = do
-        hoisted_N76284 <- (GDPlatformMotion.body this layer)
-        jset (hoisted_N76284).paused ((Prelude.not active))
+        hoisted_N77460 <- (GDPlatformMotion.body this layer)
+        jset (hoisted_N77460).paused ((Prelude.not active))
         pure ()
 
 
@@ -841,8 +845,8 @@ dash_super object_ a1 = (dash_impl (javaCast object_ :: GDPlatformMotion)) a1
 
 dash_impl :: GDPlatformMotion -> GDGameLayer.GDGameLayer -> IO (())
 dash_impl this layer = do
-        hoisted_N77094 <- (GDPlatformMotion.body this layer)
-        jset (hoisted_N77094).dashHeld (True)
+        hoisted_N78335 <- (GDPlatformMotion.body this layer)
+        jset (hoisted_N78335).dashHeld (True)
         pure ()
 
 
@@ -855,7 +859,7 @@ dive_super object_ a1 = (dive_impl (javaCast object_ :: GDPlatformMotion)) a1
 dive_impl :: GDPlatformMotion -> GDGameLayer.GDGameLayer -> IO (())
 dive_impl this layer = do
         body <- (GDPlatformMotion.body this layer)
-        when ((((Prelude.not (jget (body).paused)) && (Prelude.not (jget (body).grounded))) && (Prelude.not (jget (body).diving))) && ((jget (body).vy) /= 0.0)) $ do
+        when ((((Prelude.not (jget (body).paused)) && (Prelude.not (jget (body).grounded))) && (Prelude.not (jget (body).diving))) && ((jget (body).vy) /= ((0 :: Double)))) $ do
             jset (body).requestDive (True)
         pure ()
 
@@ -870,7 +874,7 @@ setJumpSustain_impl :: GDPlatformMotion -> GDGameLayer.GDGameLayer -> Double -> 
 setJumpSustain_impl this layer !seconds = do
         body <- (GDPlatformMotion.body this layer)
         readIORef (body).customSustain >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
-            jset (body).sustainDuration ((jmax (0) (seconds)))
+            jset (body).sustainDuration ((jmax (0 :: Double) (seconds)))
         pure ()
 
 
@@ -882,8 +886,8 @@ mapControls_super object_ a1 a2 a3 a4 a5 a6 = (mapControls_impl (javaCast object
 
 mapControls_impl :: GDPlatformMotion -> GDGameLayer.GDGameLayer -> String -> String -> String -> String -> String -> IO (())
 mapControls_impl this layer !up !left !down !right !jump = do
-        hoisted_N77642 <- (GDPlatformMotion.body this layer)
-        jset (hoisted_N77642).controls ((jarrayFromList [up, left, down, right, jump]))
+        hoisted_N78952 <- (GDPlatformMotion.body this layer)
+        jset (hoisted_N78952).controls ((jarrayFromList [up, left, down, right, jump]))
         pure ()
 
 
@@ -939,8 +943,8 @@ defaultControls_impl this layer state = do
             Control.Monad.void (GDPlatformMotion.control this layer "Left")
         (GDInstructionState.held state "Right") >>= \javaGuardValue_ -> when javaGuardValue_ $ do
             Control.Monad.void (GDPlatformMotion.control this layer "Right")
-        hoisted_N79117 <- (GDInstructionState.held state "Space")
-        jset (body).jumpHeld (((hoisted_N79117 || (jio (GDInstructionState.held state "Up"))) || (jio (GDInstructionState.held state "LShift"))))
+        hoisted_N80635 <- (GDInstructionState.held state "Space")
+        jset (body).jumpHeld (((hoisted_N80635 || (jio (GDInstructionState.held state "Up"))) || (jio (GDInstructionState.held state "LShift"))))
         when (((jio (GDInstructionState.justPressed state "Space")) || (jio (GDInstructionState.justPressed state "Up"))) || (jio (GDInstructionState.justPressed state "LShift"))) $ do
             Control.Monad.void (GDPlatformMotion.control this layer "Jump")
     pure ()
@@ -960,8 +964,8 @@ touchControls_impl this layer state !mapper sticks buttons = do
             jset (body).touchJumpHeld (False)
             javaReturn (())
         Control.Exception.handle (\JavaBreak -> pure ()) $ forM_ [0 .. (jio (BasicArrayList.size sticks)) - 1] $ \i -> javaIteration (pure ()) $ do
-            hoisted_N79575 <- (BasicArrayList.get sticks i)
-            stick <- jpure ((javaCast hoisted_N79575 :: GDGameLayer.GDGameLayer))
+            hoisted_N81155 <- (BasicArrayList.get sticks i)
+            stick <- jpure ((javaCast hoisted_N81155 :: GDGameLayer.GDGameLayer))
             (GDInstructionState.joystick state stick False) >>= \javaGuardValue_ -> when (javaGuardValue_ <= 0.2) $ do
                 throwIO JavaContinue
             direction <- (GDInstructionState.joystick state stick True)
@@ -971,7 +975,7 @@ touchControls_impl this layer state !mapper sticks buttons = do
             when (angle > 112.5) $ do
                 Control.Monad.void (GDPlatformMotion.control this layer "Left")
             when (((Prelude.not (jio (ArrayList.isEmpty ((jget (this).ladders))))) && (angle > 22.5)) && (angle < 157.5)) $ do
-                Control.Monad.void (GDPlatformMotion.control this layer (if (direction < 0.0) then "Up" else "Down"))
+                Control.Monad.void (GDPlatformMotion.control this layer (if (direction < ((0 :: Double))) then "Up" else "Down"))
             throwIO JavaBreak
         pressed <- (GDInstructionState.pressingAny state buttons)
         when (pressed && (Prelude.not (jget (body).touchJumpHeld))) $ do
@@ -1016,7 +1020,7 @@ step_super object_ a1 a2 a3 a4 a5 a6 a7 a8 = (step_impl (javaCast object_ :: GDP
 step_impl :: GDPlatformMotion -> GDGameLayer.GDGameLayer -> Int64 -> Double -> Double -> Double -> Double -> Double -> Double -> IO (())
 step_impl this layer !elapsed !gravity !maxFall !jump !maxSpeed !acceleration !deceleration = do
     javaCatchReturn $ do
-        when ((elapsed <= 0) || (jio (GDGameLayer.isDestroyed layer))) $ do
+        when ((elapsed <= ((0 :: Int64))) || (jio (GDGameLayer.isDestroyed layer))) $ do
             javaReturn (())
         body <- (GDPlatformMotion.body this layer)
         readIORef (body).customJumpSpeed >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
@@ -1029,23 +1033,23 @@ step_impl this layer !elapsed !gravity !maxFall !jump !maxSpeed !acceleration !d
             javaReturn (())
         jset (body).maxSpeed (maxSpeed)
         limit <- (GDPlatformMotion.maximumSpeed this layer)
-        seconds <- jpure (((Prelude.fromIntegral (jmin (elapsed) (100))) / 1000.0))
-        readIORef (body).remainingMillis >>= \javaGuardValue_ -> when (javaGuardValue_ > 0) $ do
+        seconds <- jpure ((((Prelude.fromIntegral (jmin (elapsed) (100)))) / 1000.0))
+        readIORef (body).remainingMillis >>= \javaGuardValue_ -> when (javaGuardValue_ > ((0 :: Int64))) $ do
             jset (body).remainingMillis ((jmax (0) ((jget (body).remainingMillis) - elapsed)))
-        hoisted_N81639 <- (ArrayList.isEmpty ((jget (this).ladders)))
-        ladder <- jpure (((((Prelude.not hoisted_N81639) && ((((jget (body).climbing) || (jget (body).grabLadder)) || ((jget (body).climb) /= 0))))) && (jio (GDPlatformMotion.nearLadder this layer))))
+        hoisted_N83495 <- (ArrayList.isEmpty ((jget (this).ladders)))
+        ladder <- jpure (((((Prelude.not hoisted_N83495) && ((((jget (body).climbing) || (jget (body).grabLadder)) || ((jget (body).climb) /= 0))))) && (jio (GDPlatformMotion.nearLadder this layer))))
         jset (body).climbing ((ladder && (((Prelude.not (jget (body).jump)) || ((jget (body).climb) /= 0)))))
         jset (body).grabLadder (False)
         readIORef (body).climbing >>= \javaGuardValue_ -> when javaGuardValue_ $ do
             jset (body).jump (False)
             jset (body).canJump (True)
-            jset (body).sustainLeft (0.0)
-        takingOff <- jpure (((((jget (body).canJump) || ((jget (body).remainingMillis) > 0))) && (jget (body).jump)))
+            jset (body).sustainLeft ((0 :: Double))
+        takingOff <- jpure (((((jget (body).canJump) || ((jget (body).remainingMillis) > ((0 :: Int64))))) && (jget (body).jump)))
         when takingOff $ do
-            jset (body).remainingMillis (0)
+            jset (body).remainingMillis ((0 :: Int64))
             jset (body).vy ((Prelude.negate (jget (body).jumpSpeed)))
             readIORef (body).evaluator >>= \javaGuardValue_ -> when javaGuardValue_ $ do
-                jset (body).flightTime (0.0)
+                jset (body).flightTime ((0 :: Double))
                 jset (body).flightSpeed ((jget (body).jumpSpeed))
                 jset (body).flightSustain ((jget (body).sustainDuration))
             jset (body).sustainLeft ((jget (body).sustainDuration))
@@ -1053,13 +1057,13 @@ step_impl this layer !elapsed !gravity !maxFall !jump !maxSpeed !acceleration !d
         jset (body).jump (False)
         when ((Prelude.not (jget (body).dashing)) && ((jget (body).move) /= 0)) $ do
             jset (body).facing ((if ((jget (body).move) < 0) then (Prelude.negate 1) else 1))
-        when (((jget (body).dashHeld) && (jget (body).dashReady)) && ((jget (body).maxDuration) > 0.0)) $ do
+        when (((jget (body).dashHeld) && (jget (body).dashReady)) && ((jget (body).maxDuration) > ((0 :: Double)))) $ do
             jset (body).dashReady (False)
             jset (body).dashing (True)
-            jset (body).dashTime (0.0)
-            jset (body).vx (((Prelude.fromIntegral (jget (body).facing)) * (jget (body).dashInitial)))
-            jset (body).vy (0.0)
-            jset (body).remainderY (0.0)
+            jset (body).dashTime ((0 :: Double))
+            jset (body).vx ((((Prelude.fromIntegral (jget (body).facing))) * (jget (body).dashInitial)))
+            jset (body).vy ((0 :: Double))
+            jset (body).remainderY ((0 :: Double))
         readIORef (body).dashing >>= \javaGuardValue_ -> when (javaGuardValue_ && ((((jget (body).requestDive) || ((jget (body).dashTime) >= (jget (body).maxDuration))) || (((Prelude.not (jget (body).dashHeld)) && ((jget (body).dashTime) >= (jget (body).minDuration))))))) $ do
             jset (body).dashing (False)
         when (((Prelude.not (jget (body).dashHeld)) && (jget (body).grounded)) && (Prelude.not (jget (body).dashing))) $ do
@@ -1067,65 +1071,64 @@ step_impl this layer !elapsed !gravity !maxFall !jump !maxSpeed !acceleration !d
         jset (body).dashHeld (False)
         readIORef (body).dashing >>= \javaGuardValue_ -> if javaGuardValue_ then do
             jset (body).dashTime (((jget (body).dashTime) + seconds))
-            hoisted_N83623 <- jpure ((jget (body).facing))
-            hoisted_N83656 <- jpure ((jget (body).dashMax))
-            jset (body).vx (((Prelude.fromIntegral hoisted_N83623) * (jmin (hoisted_N83656) ((Prelude.abs (jget (body).vx)) + ((jget (body).dashAcceleration) * seconds)))))
+            hoisted_N85871 <- jpure ((jget (body).facing))
+            hoisted_N85911 <- jpure ((jget (body).dashMax))
+            jset (body).vx ((((Prelude.fromIntegral hoisted_N85871)) * (jmin (hoisted_N85911) ((Prelude.abs (jget (body).vx)) + ((jget (body).dashAcceleration) * seconds)))))
         else readIORef (body).move >>= \javaGuardValue_ -> if (javaGuardValue_ /= 0) then do
-            hoisted_N83471 <- jpure ((jget (body).vx))
-            hoisted_N83495 <- (Math.signum (jget (body).move))
-            jset (body).vx ((jmax (Prelude.negate limit) (jmin (limit) (hoisted_N83471 + ((hoisted_N83495 * acceleration) * seconds)))))
+            hoisted_N85682 <- jpure ((jget (body).vx))
+            jset (body).vx ((jmax (Prelude.negate limit) (jmin (limit) (hoisted_N85682 + ((((jf2d (jsignum (Prelude.fromIntegral (jget (body).move))))) * acceleration) * seconds)))))
         else do
-            hoisted_N83277 <- jpure ((jget (body).vx))
-            hoisted_N83260 <- (Math.signum (hoisted_N83277))
-            jset (body).vx ((hoisted_N83260 * (jmax (0) ((Prelude.abs (jget (body).vx)) - (deceleration * seconds)))))
+            hoisted_N85460 <- jpure ((jget (body).vx))
+            jset (body).vx (((jsignum (hoisted_N85460)) * (jmax (0 :: Double) ((Prelude.abs (jget (body).vx)) - (deceleration * seconds)))))
         jset (body).move (0)
-        readIORef (body).requestDive >>= \javaGuardValue_ -> when (javaGuardValue_ && ((jget (body).diveLimit) > 0.0)) $ do
+        readIORef (body).requestDive >>= \javaGuardValue_ -> when (javaGuardValue_ && ((jget (body).diveLimit) > ((0 :: Double)))) $ do
             jset (body).diving (True)
-            jset (body).remainingMillis (0)
+            jset (body).remainingMillis ((0 :: Int64))
             jset (body).canJump (False)
             jset (body).vy ((jget (body).diveSpeed))
-            jset (body).remainderY (0.0)
+            jset (body).remainderY ((0 :: Double))
         jset (body).requestDive (False)
         when ((Prelude.not (jget (body).jumpHeld)) && (jget (body).evaluator)) $ do
             jset (body).flightSustain ((jmin (jget (body).flightTime) (jget (body).flightSustain)))
-        when ((((Prelude.not (jget (body).jumpHeld)) || ((jget (body).vy) >= 0.0)) || (jget (body).dashing)) || (jget (body).diving)) $ do
-            jset (body).sustainLeft (0.0)
+        when ((((Prelude.not (jget (body).jumpHeld)) || ((jget (body).vy) >= ((0 :: Double)))) || (jget (body).dashing)) || (jget (body).diving)) $ do
+            jset (body).sustainLeft ((0 :: Double))
         jset (body).jumpHeld (False)
         sustained <- jpure ((jmin (seconds) (jget (body).sustainLeft)))
         jset (body).sustainLeft (((jget (body).sustainLeft) - sustained))
         jset (body).remainderX (((jget (body).remainderX) + ((jget (body).vx) * seconds)))
-        if (((((jget (body).evaluator) && ((jget (body).flightSpeed) > 0.0)) && (Prelude.not (jget (body).diving))) && (Prelude.not (jget (body).dashing))) && (Prelude.not (jget (body).climbing))) then do
+        if (((((jget (body).evaluator) && ((jget (body).flightSpeed) > ((0 :: Double)))) && (Prelude.not (jget (body).diving))) && (Prelude.not (jget (body).dashing))) && (Prelude.not (jget (body).climbing))) then do
             before <- (GDPlatformerTrajectory.jumpY (jget (body).flightTime) (jget (body).flightSustain) (jget (body).flightSpeed) (jget (body).gravity) (jget (body).maxFall))
             jset (body).flightTime (((jget (body).flightTime) + seconds))
             after <- (GDPlatformerTrajectory.jumpY (jget (body).flightTime) (jget (body).flightSustain) (jget (body).flightSpeed) (jget (body).gravity) (jget (body).maxFall))
             jset (body).vy ((((after - before)) / seconds))
             jset (body).remainderY (((jget (body).remainderY) + (after - before)))
         else do
-            jset (body).flightSpeed (0.0)
-            hoisted_N84659 <- jpure ((jget (body).diving))
-            jset (body).vy ((if hoisted_N84659 then (jmin (jget (body).diveLimit) ((jget (body).vy) + ((jget (body).diveGravity) * seconds))) else (jmin (jget (body).maxFall) ((jget (body).vy) + (((if (jget (body).dashing) then (jget (body).dashGravity) else (jget (body).gravity))) * ((seconds - sustained)))))))
+            jset (body).flightSpeed ((0 :: Double))
+            hoisted_N87114 <- jpure ((jget (body).diving))
+            jset (body).vy ((if hoisted_N87114 then (jmin (jget (body).diveLimit) ((jget (body).vy) + ((jget (body).diveGravity) * seconds))) else (jmin (jget (body).maxFall) ((jget (body).vy) + (((if (jget (body).dashing) then (jget (body).dashGravity) else (jget (body).gravity))) * ((seconds - sustained)))))))
             readIORef (body).climbing >>= \javaGuardValue_ -> when javaGuardValue_ $ do
-                jset (body).vy (((Prelude.fromIntegral (jget (body).climb)) * limit))
+                jset (body).vy ((((Prelude.fromIntegral (jget (body).climb))) * limit))
             jset (body).remainderY (((jget (body).remainderY) + ((jget (body).vy) * seconds)))
         jset (body).climb (0)
         dx <- jpure ((jd2i (jget (body).remainderX)))
         dy <- jpure ((jd2i (jget (body).remainderY)))
         jset (body).remainderX (((jget (body).remainderX) - (Prelude.fromIntegral dx)))
         jset (body).remainderY (((jget (body).remainderY) - (Prelude.fromIntegral dy)))
-        hoisted_N85725 <- (GDGameLayer.getXP layer)
-        x <- jpure ((hoisted_N85725 + dx))
-        hoisted_N85777 <- (GDGameLayer.getYP layer)
-        y <- newIORef =<< jpure ((hoisted_N85777 + dy) :: Int)
-        hoisted_N85836 <- (GDGameLayer.getY2 layer)
-        hoisted_N85852 <- (GDGameLayer.getYP layer)
-        height <- jpure ((hoisted_N85836 - hoisted_N85852))
+        hoisted_N88326 <- (GDGameLayer.getXP layer)
+        x <- jpure ((jint (hoisted_N88326 + dx)))
+        hoisted_N88383 <- (GDGameLayer.getYP layer)
+        y <- newIORef =<< jpure ((jint (hoisted_N88383 + dy)) :: Int)
+        hoisted_N88447 <- (GDGameLayer.getY2 layer)
+        hoisted_N88466 <- (GDGameLayer.getYP layer)
+        height <- jpure ((jint (hoisted_N88447 - hoisted_N88466)))
         wasGrounded <- jpure ((jget (body).grounded))
         jset (body).grounded (False)
         jpure ((jget (this).surfaces)) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: BasicArrayList.BasicArrayList) >>= \platforms -> javaIteration (pure ()) $ do
-            fixed <- (IdentityHashMap.getOrDefault ((jget (this).bounds)) (jget platforms) (GDPlatformMotion.wHOLE_OBJECT))
+            hoisted_N88609 <- (IdentityHashMap.getOrDefault ((jget (this).bounds)) (jget platforms) (GDPlatformMotion.wHOLE_OBJECT))
+            fixed <- jpure ((javaCast hoisted_N88609 :: JavaArray (Int)))
             forM_ [0 .. (jio (BasicArrayList.size ((jget platforms)))) - 1] $ \i -> javaIteration (pure ()) $ do
-                hoisted_N86074 <- (BasicArrayList.get ((jget platforms)) i)
-                platform <- jpure ((javaCast hoisted_N86074 :: GDGameLayer.GDGameLayer))
+                hoisted_N88719 <- (BasicArrayList.get ((jget platforms)) i)
+                platform <- jpure ((javaCast hoisted_N88719 :: GDGameLayer.GDGameLayer))
                 when ((platform == layer) || (jio (GDGameLayer.isDestroyed platform))) $ do
                     throwIO JavaContinue
                 field <- jpure (((jget (platform).field) /= GDMarchingField.eMPTY))
@@ -1135,37 +1138,37 @@ step_impl this layer !elapsed !gravity !maxFall !jump !maxSpeed !acceleration !d
                 when (((field || grid)) && whole) $ do
                     throwIO JavaContinue
                 forM_ [0, 0 + (4) .. (jmax (4) (jlength rectangles)) - 1] $ \r -> javaIteration (pure ()) $ do
-                    left <- jpure ((((if field then 0 else (jio (GDGameLayer.getXP platform)))) + ((if whole then 0 else (jindex rectangles (r))))))
+                    left <- jpure ((jint (((if field then 0 else (jio (GDGameLayer.getXP platform)))) + ((if whole then 0 else (jindex rectangles (r)))))))
                     right <- jpure ((if whole then (jio (GDGameLayer.getX2 platform)) else (jint (left + (jindex rectangles ((jint (r + 2))))))))
-                    when ((x >= right) || (((jio (GDGameLayer.getX2 layer)) + dx) <= left)) $ do
+                    when ((x >= right) || ((jint ((jio (GDGameLayer.getX2 layer)) + dx)) <= left)) $ do
                         throwIO JavaContinue
-                    top <- jpure ((((if field then 0 else (jio (GDGameLayer.getYP platform)))) + ((if whole then 0 else (jindex rectangles ((jint (r + 1))))))))
+                    top <- jpure ((jint (((if field then 0 else (jio (GDGameLayer.getYP platform)))) + ((if whole then 0 else (jindex rectangles ((jint (r + 1)))))))))
                     bottom <- jpure ((if whole then (jio (GDGameLayer.getY2 platform)) else (jint (top + (jindex rectangles ((jint (r + 3))))))))
-                    hoisted_N87085 <- jpure ((jget (body).initialStep))
-                    footAtTop <- jpure (((hoisted_N87085 && (jget (body).footOrigin)) && ((jio (GDGameLayer.getYP layer)) == top)))
-                    hoisted_N87201 <- jpure ((jget (body).initialStep))
-                    startsOnFloor <- jpure ((((((hoisted_N87201 || grid)) && (Prelude.not (jget ((jio (GDPlatformMotion.body this platform))).jumpThrough))) && ((footAtTop || (((jio (GDGameLayer.getYP layer)) + (jidiv height 2)) <= top)))) && ((jio (GDGameLayer.getY2 layer)) > top)))
-                    if ((((jget (body).vy) >= 0.0) && ((((jio (GDGameLayer.getY2 layer)) <= top) || startsOnFloor))) && ((jint ((jget y) + height)) >= top)) then do
+                    hoisted_N89867 <- jpure ((jget (body).initialStep))
+                    footAtTop <- jpure (((hoisted_N89867 && (jget (body).footOrigin)) && ((jio (GDGameLayer.getYP layer)) == top)))
+                    hoisted_N89999 <- jpure ((jget (body).initialStep))
+                    startsOnFloor <- jpure ((((((hoisted_N89999 || grid)) && (Prelude.not (jget ((jio (GDPlatformMotion.body this platform))).jumpThrough))) && ((footAtTop || ((jint ((jio (GDGameLayer.getYP layer)) + (jidiv height 2))) <= top)))) && ((jio (GDGameLayer.getY2 layer)) > top)))
+                    if ((((jget (body).vy) >= ((0 :: Double))) && ((((jio (GDGameLayer.getY2 layer)) <= top) || startsOnFloor))) && ((jint ((jget y) + height)) >= top)) then do
                         jset y ((jint (top - height)))
-                        jset (body).flightSpeed (0.0)
+                        jset (body).flightSpeed ((0 :: Double))
                         jset (body).grounded (True)
                         jset (body).diving (False)
                         jset (body).canJump (True)
-                        jset (body).vy (0.0)
-                        jset (body).remainderY (0.0)
-                    else when ((((Prelude.not (jget ((jio (GDPlatformMotion.body this platform))).jumpThrough)) && ((jget (body).vy) < 0.0)) && ((jio (GDGameLayer.getYP layer)) >= bottom)) && ((jget y) <= bottom)) $ do
+                        jset (body).vy ((0 :: Double))
+                        jset (body).remainderY ((0 :: Double))
+                    else when ((((Prelude.not (jget ((jio (GDPlatformMotion.body this platform))).jumpThrough)) && ((jget (body).vy) < ((0 :: Double)))) && ((jio (GDGameLayer.getYP layer)) >= bottom)) && ((jget y) <= bottom)) $ do
                         jset y (bottom)
-                        jset (body).flightSpeed (0.0)
-                        jset (body).vy (0.0)
-                        jset (body).remainderY (0.0)
+                        jset (body).flightSpeed ((0 :: Double))
+                        jset (body).vy ((0 :: Double))
+                        jset (body).remainderY ((0 :: Double))
         readIORef (body).grounded >>= \javaGuardValue_ -> if javaGuardValue_ then do
-            jset (body).remainingMillis (0)
-        else when ((wasGrounded && (Prelude.not takingOff)) && ((jget (body).graceMillis) >= 0)) $ do
+            jset (body).remainingMillis ((0 :: Int64))
+        else when ((wasGrounded && (Prelude.not takingOff)) && ((jget (body).graceMillis) >= ((0 :: Int64)))) $ do
             jset (body).canJump (False)
             jset (body).remainingMillis ((jget (body).graceMillis))
         jset (body).initialStep (False)
-        hoisted_N88437 <- (GDGameLayer.getZP layer)
-        Control.Monad.void (GDGameLayer.setPosition layer x (jget y) (hoisted_N88437))
+        hoisted_N91480 <- (GDGameLayer.getZP layer)
+        Control.Monad.void (GDGameLayer.setPosition layer x (jget y) (hoisted_N91480))
         Control.Monad.void (GDGameLayer.updateGDObject layer (elapsed))
     pure ()
 

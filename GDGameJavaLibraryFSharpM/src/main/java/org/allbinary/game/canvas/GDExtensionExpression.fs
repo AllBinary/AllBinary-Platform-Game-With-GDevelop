@@ -17,7 +17,7 @@ type GDExtensionExpression =
     static member private jclinitBody() : unit =
         ()
     member this.jfields_GDExtensionExpression() : unit =
-        this.result <- 0
+        this.result <- Integer.valueOf(0)
         ()
     
     new (id_: int, game: GDGlobals, registry: obj, names: string[]) as this =
@@ -35,7 +35,7 @@ type GDExtensionExpression =
     override this.processExtensionParams(objects: obj[], ints: int[], longs: int64[], floats: float32[]) : bool =
         let mutable jflow = 0
         let mutable jret : bool = Unchecked.defaultof<bool>
-        let mutable frame : Frame = (new Frame(GDSceneGlobals.current(), this.game, this.registry))
+        let mutable frame : GDExtensionExpression_Frame = (new GDExtensionExpression_Frame(GDSceneGlobals.current(), this.game, this.registry))
         if ((not (JR.same(objects, null))) && (objects.Length > 0)) && ((box (objects.[0]) :? HashMap)) then
             let jarr1 = JR.toArray(((box (objects.[0]) :?> HashMap)).entrySet())
             let mutable ji1 = 0
@@ -49,7 +49,7 @@ type GDExtensionExpression =
             if ((not (JR.same(objects, null))) && (i < objects.Length)) && (not (JR.same(objects.[i], null))) then
                 frame.bind(this.names.[i], objects.[i])
             elif (not (JR.same(ints, null))) && (i < ints.Length) then
-                frame.bind(this.names.[i], ints.[i])
+                frame.bind(this.names.[i], Integer.valueOf(ints.[i]))
             i <- i + 1
         try
             if ((not (JR.same(objects, null))) && (objects.Length > 0)) && ((box (objects.[0]) :? string[][])) then
@@ -60,7 +60,7 @@ type GDExtensionExpression =
                     ji3 <- ji3 + 1
                     frame.defaultValue(entry.[0], entry.[1], entry.[2])
             this.evaluate(frame)
-            this.result <- (if frame.hasReturn then frame.returned else Double.valueOf(frame.result))
+            this.result <- (if frame.hasReturn then (box (frame.returned)) else (box (Double.valueOf(frame.result))))
             jret <- true
             jflow <- 1
         with jex ->
@@ -91,7 +91,7 @@ type GDExtensionExpression =
     default this.processBehavior(scene: GDSceneGlobals, params_: string[], types: string[], index: int, picks: GDGameLayer[], factories: GDExtensionObjectList[]) : bool =
         let mutable jflow = 0
         let mutable jret : bool = Unchecked.defaultof<bool>
-        let mutable frame : Frame = (new Frame(scene, this.game, this.registry))
+        let mutable frame : GDExtensionExpression_Frame = (new GDExtensionExpression_Frame(scene, this.game, this.registry))
         let mutable layers : ArrayList = (new ArrayList())
         frame.context <- picks
         frame.collect(params_.[0], layers)
@@ -118,7 +118,7 @@ type GDExtensionExpression =
                     if ((args.Length = (types.Length + 2)) && JString.equals("Value", this.names.[this.names.Length - 1])) && (params_.Length > types.Length) then
                         let mutable valueIndex : int = (if JString.equals("=", params_.[types.Length - 1]) then types.Length else types.Length + 1)
                         if valueIndex < params_.Length then
-                            args.[args.Length - 1] <- frame.number(params_.[valueIndex])
+                            args.[args.Length - 1] <- Double.valueOf(frame.number(params_.[valueIndex]))
                     ignore (this.processExtensionParams(args, (Array.zeroCreate<int> (args.Length)), (Array.zeroCreate<int64> (args.Length)), (Array.zeroCreate<float32> (args.Length))))
             if jflow = 200005 then jflow <- 0
             if jflow = 0 then i <- i + 1
@@ -177,7 +177,7 @@ type GDExtensionExpression =
             if jflow = 0 then
                 let mutable parameters : obj[] = ([| defaults; layer; behavior |] : obj[])
                 ignore (this.processExtensionParams(parameters, (Array.zeroCreate<int> (3)), (Array.zeroCreate<int64> (3)), (Array.zeroCreate<float32> (3))))
-                variables.set(layer.gdObject, initialized, true)
+                variables.set(layer.gdObject, initialized, Boolean.valueOf(true))
             if jflow = 200009 then jflow <- 0
             if jflow = 0 then i <- i + 1
         if jflow = 100009 then jflow <- 0
@@ -205,8 +205,8 @@ type GDExtensionExpression =
     default this.numericParameter(position: int) : bool =
         false
     
-    abstract evaluate : frame: Frame -> unit
-    default this.evaluate(frame: Frame) : unit =
+    abstract evaluate : frame: GDExtensionExpression_Frame -> unit
+    default this.evaluate(frame: GDExtensionExpression_Frame) : unit =
         raise ((new JUnsupportedOperationException("Missing expression body")))
     
     override this.getReturnValue() : obj =
@@ -214,7 +214,7 @@ type GDExtensionExpression =
 
 
 [<AllowNullLiteral>]
-type Frame =
+type GDExtensionExpression_Frame =
     inherit GDInstructionOperands
     [<DefaultValue(false)>] val mutable groups : HashMap
     [<DefaultValue(false)>] val mutable factories : HashMap
@@ -233,15 +233,15 @@ type Frame =
     [<DefaultValue(false)>] val mutable outlineColor : string
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not Frame.jclinitDone then
-            Frame.jclinitDone <- true
-            Frame.jclinitBody()
+        if not GDExtensionExpression_Frame.jclinitDone then
+            GDExtensionExpression_Frame.jclinitDone <- true
+            GDExtensionExpression_Frame.jclinitBody()
     static member private jclinitBody() : unit =
         ()
-    member this.jfields_Frame() : unit =
+    member this.jfields_GDExtensionExpression_Frame() : unit =
         this.groups <- (new HashMap())
         this.factories <- (new HashMap())
-        this.returned <- 0
+        this.returned <- Integer.valueOf(0)
         this.extension <- ""
         this.behaviorType <- ""
         this.opacity <- 255
@@ -287,7 +287,7 @@ type Frame =
     new (scene: GDSceneGlobals, game: GDGlobals, registry: obj) as this =
         { inherit GDInstructionOperands(scene, game) }
         then
-            this.jfields_Frame()
+            this.jfields_GDExtensionExpression_Frame()
             this.jctor1(scene, game, registry)
     member this.jctor1(scene: GDSceneGlobals, game: GDGlobals, registry: obj) : unit =
         ()
@@ -325,12 +325,12 @@ type Frame =
             if jflow = 0 then
                 ignore (this.groups.put(name, layers))
                 if not (layers.isEmpty()) then
-                    this.select_(name, layers.get(0))
+                    this.select_(name, (box (layers.get(0)) :?> GDGameLayer))
     
     member this.layers(name: string) : ArrayList =
         if not (this.groups.containsKey(name)) then
             raise ((new JIllegalArgumentException((JR.nn("No object argument ") + JR.nn(name)))))
-        this.groups.get(name)
+        (box (this.groups.get(name)) :?> ArrayList)
     
     member this.snapshot(name: string) : ArrayList =
         (new ArrayList(this.layers(name)))
@@ -351,7 +351,7 @@ type Frame =
         let mutable jflow = 0
         let mutable jret : int = Unchecked.defaultof<int>
         if this.groups.containsKey(name) then
-            jret <- this.groups.get(name).size()
+            jret <- ((box (this.groups.get(name)) :?> ArrayList)).size()
             jflow <- 1
         if jflow = 0 then
             jret <- base.countInstances(name, picked)
@@ -370,14 +370,14 @@ type Frame =
                 ignore (keys.add(JString.valueOf(key)))
         elif JClass.isArray(JR.getClass(container)) then
             let mutable i : int = 0
-            while i < Array.getLength(container) do
+            while i < JArray.getLength(container) do
                 ignore (keys.add(Integer.toString_jstatic(i)))
                 i <- i + 1
         keys
     
     member this.bindChild(source: string, key: string, keyName: string, valueName: string) : unit =
         let mutable container : obj = this.variables.get(this.scene, source)
-        let mutable child : obj = (if (box (container) :? Map) then box (((box (container) :?> Map)).get(key)) else box (Array.get(container, Integer.parseInt(key))))
+        let mutable child : obj = (if (box (container) :? Map) then box (((box (container) :?> Map)).get(key)) else box (JArray.get(container, Integer.parseInt(key))))
         if not (JString.isEmpty(keyName)) then
             ignore (this.arguments.put(keyName, key))
         if not (JString.isEmpty(valueName)) then
@@ -393,14 +393,14 @@ type Frame =
             if (JR.same(shadows, null)) then
                 shadows <- (new GDShadowClones(source))
                 ignore (this.state.shadows.put(source, shadows))
-            shadows.animate(this.state, this.factories.get("Clone"), JR.d2i(float (this.number("ClonesCount"))), JR.d2i(float (this.number("FramesGap"))), this.number("OpacityStart"), this.number("OpacityEnd"), this.number("ScaleEnd"), JR.equals(true, this.behaviorField("MatchScaleX")), JR.equals(true, this.behaviorField("MatchScaleY")), JR.equals(true, this.behaviorField("MatchAngle")), JR.equals(true, this.behaviorField("MatchAnimation")), JR.equals(true, this.behaviorField("MatchAnimationFrame")), JR.equals(true, this.behaviorField("MatchHorizontalFlip")), JR.equals(true, this.behaviorField("MatchVerticalFlip")))
+            shadows.animate(this.state, (box (this.factories.get("Clone")) :?> GDExtensionObjectList), JR.d2i(float (this.number("ClonesCount"))), JR.d2i(float (this.number("FramesGap"))), this.number("OpacityStart"), this.number("OpacityEnd"), this.number("ScaleEnd"), JR.equals(true, this.behaviorField("MatchScaleX")), JR.equals(true, this.behaviorField("MatchScaleY")), JR.equals(true, this.behaviorField("MatchAngle")), JR.equals(true, this.behaviorField("MatchAnimation")), JR.equals(true, this.behaviorField("MatchAnimationFrame")), JR.equals(true, this.behaviorField("MatchHorizontalFlip")), JR.equals(true, this.behaviorField("MatchVerticalFlip")))
         ()
     
     member this.snapPointyGrid() : unit =
         let mutable jflow = 0
         let mutable width : float = this.number("CellWidth")
         let mutable height : float = this.number("CellHeight")
-        if (width <= float (0.0)) || (height <= float (0.0)) then
+        if (width <= (0.0)) || (height <= (0.0)) then
             jflow <- 1
         if jflow = 0 then
             let mutable offsetX : float = this.number("OffsetX")
@@ -410,8 +410,8 @@ type Frame =
             while ji16 < jarr16.Length do
                 let mutable layer : GDGameLayer = (box (jarr16.[ji16]) :?> GDGameLayer)
                 ji16 <- ji16 + 1
-                let mutable z : float = ((float (float (layer.gdObject.Y())) - offsetY) * float (4.0)) / (float (3.0) * height)
-                let mutable x : float = ((float (float (layer.gdObject.X())) - offsetX) / width) - (0.5 * z)
+                let mutable z : float = (((float (layer.gdObject.Y())) - offsetY) * (4.0)) / ((3.0) * height)
+                let mutable x : float = (((float (layer.gdObject.X())) - offsetX) / width) - (0.5 * z)
                 let mutable y : float = (-(x)) - z
                 let mutable column : float = JMath.floor((x + 0.5))
                 let mutable row : float = JMath.floor((z + 0.5))
@@ -430,12 +430,12 @@ type Frame =
     
     member this.setNoiseFrequency() : unit =
         let mutable name : string = JR.nn(JR.nn(this.extension) + JR.nn("/")) + JR.str(this.arguments.get("Name"))
-        ignore (this.state.noiseFrequencies.put(name, Double.parseDouble(JString.valueOf(this.arguments.get("Frequency")))))
+        ignore (this.state.noiseFrequencies.put(name, Double.valueOf(Double.parseDouble(JString.valueOf(this.arguments.get("Frequency"))))))
         ()
     
     member this.readNoiseFrequency() : unit =
         let mutable name : string = JR.nn(JR.nn(this.extension) + JR.nn("/")) + JR.str(this.arguments.get("Name"))
-        this.result <- this.state.noiseFrequencies.getOrDefault(name, 0.0)
+        this.result <- ((box (this.state.noiseFrequencies.getOrDefault(name, Double.valueOf(0.0))) :?> Double)).doubleValue()
     
     member this.assign(path: string, op: string, source: string) : unit =
         this.assign(this.scene, this.indexedPath(path), op, source)
@@ -445,26 +445,26 @@ type Frame =
         let mutable jflow = 0
         let mutable right : float = this.number(source)
         if JString.equals("=", op) then
-            this.variables.set(owner, path, right)
+            this.variables.set(owner, path, Double.valueOf(right))
             jflow <- 1
         if jflow = 0 then
-            let mutable left : float = (if this.variables.has(owner, path) then ((box (this.variables.get(owner, path)) :?> Number)).doubleValue() else float (0))
+            let mutable left : float = (if this.variables.has(owner, path) then ((box (this.variables.get(owner, path)) :?> Number)).doubleValue() else 0.0)
             let jsw17 = op
             let mutable jfall17 = false
             if jflow = 0 && (jfall17 || jsw17 = "+") then
-                this.variables.set(owner, path, (left + right))
+                this.variables.set(owner, path, Double.valueOf((left + right)))
                 jflow <- 100017
                 jfall17 <- true
             if jflow = 0 && (jfall17 || jsw17 = "-") then
-                this.variables.set(owner, path, (left - right))
+                this.variables.set(owner, path, Double.valueOf((left - right)))
                 jflow <- 100017
                 jfall17 <- true
             if jflow = 0 && (jfall17 || jsw17 = "*") then
-                this.variables.set(owner, path, (left * right))
+                this.variables.set(owner, path, Double.valueOf((left * right)))
                 jflow <- 100017
                 jfall17 <- true
             if jflow = 0 && (jfall17 || jsw17 = "/") then
-                this.variables.set(owner, path, (left / right))
+                this.variables.set(owner, path, Double.valueOf((left / right)))
                 jflow <- 100017
                 jfall17 <- true
             if jflow = 0 && (jfall17 || not (false || jsw17 = "+" || jsw17 = "-" || jsw17 = "*" || jsw17 = "/")) then
@@ -507,7 +507,7 @@ type Frame =
             elif this.arguments.containsKey(token) then
                 args.[(i - start) + 1] <- this.arguments.get(token)
             elif (((box (function_) :? GDExtensionExpression)) && ((box (function_) :?> GDExtensionExpression)).numericParameter(((i - start) + 1))) && (not (JString.isEmpty(token))) then
-                args.[(i - start) + 1] <- this.number(token)
+                args.[(i - start) + 1] <- Double.valueOf(this.number(token))
             elif JString.contains(token, "::") then
                 args.[(i - start) + 1] <- this.property(JString.replace(token, "::this.gdUtil.", "::"))
             else
@@ -549,7 +549,7 @@ type Frame =
                         jfall19 <- true
                     if jflow = 100019 then jflow <- 0
                 if jflow = 0 then
-                    args.[target] <- value
+                    args.[target] <- Double.valueOf(value)
         if jflow = 0 then
             ignore (function_.processExtensionParams(args, (Array.zeroCreate<int> (args.Length)), (Array.zeroCreate<int64> (args.Length)), (Array.zeroCreate<float32> (args.Length))))
             jret <- box (function_.getReturnValue())
@@ -621,9 +621,9 @@ type Frame =
                                     if jflow = 0 && (jfall20 || jsw20 = "VarObjet") then
                                         let mutable layer : GDGameLayer = this.target(parameters.[0])
                                         let mutable path : string = this.indexedPath(parameters.[1])
-                                        let mutable current : obj = (if this.variables.has(layer.gdObject, path) then box (this.variables.get(layer.gdObject, path)) else box (0))
+                                        let mutable current : obj = (if this.variables.has(layer.gdObject, path) then (box (this.variables.get(layer.gdObject, path))) else (box (Integer.valueOf(0))))
                                         let mutable numericText : string = JString.trim(JString.valueOf(current))
-                                        let mutable number : float = (if JString.isEmpty(numericText) then float (0) else Double.parseDouble(numericText))
+                                        let mutable number : float = (if JString.isEmpty(numericText) then 0.0 else Double.parseDouble(numericText))
                                         jret <- inverted <> GDInstructionOperands.compare(number, parameters.[2], this.number(parameters.[3]))
                                         jflow <- 1
                                         jfall20 <- true
@@ -663,7 +663,7 @@ type Frame =
                                         jflow <- 1
                                         jfall20 <- true
                                     if jflow = 0 && (jfall20 || jsw20 = "TiledSpriteObject::Opacity") then
-                                        jret <- inverted <> GDInstructionOperands.compare(this.target(parameters.[0]).gdObject.opacity, parameters.[1], this.number(parameters.[2]))
+                                        jret <- inverted <> GDInstructionOperands.compare(float (this.target(parameters.[0]).gdObject.opacity), parameters.[1], this.number(parameters.[2]))
                                         jflow <- 1
                                         jfall20 <- true
                                     if jflow = 0 && (jfall20 || jsw20 = "SceneVariableAsBoolean") then
@@ -687,17 +687,17 @@ type Frame =
                                         jflow <- 1
                                         jfall20 <- true
                                     if jflow = 0 && (jfall20 || jsw20 = "FlippableCapability::FlippableBehavior::FlippedY" || jsw20 = "FlippedY") then
-                                        jret <- inverted <> (this.target(parameters.[0]).gdObject.scaleY < 0)
+                                        jret <- inverted <> (this.target(parameters.[0]).gdObject.scaleY < (0.0f))
                                         jflow <- 1
                                         jfall20 <- true
                                     if jflow = 0 && (jfall20 || jsw20 = "FlippableCapability::FlippableBehavior::FlippedX" || jsw20 = "FlippedX") then
-                                        jret <- inverted <> (this.target(parameters.[0]).gdObject.scaleX < 0)
+                                        jret <- inverted <> (this.target(parameters.[0]).gdObject.scaleX < (0.0f))
                                         jflow <- 1
                                         jfall20 <- true
                                     if jflow = 0 && (jfall20 || jsw20 = "Distance") then
                                         let mutable dx : float = this.number((JR.nn(parameters.[0]) + JR.nn(".CenterX()"))) - this.number((JR.nn(parameters.[1]) + JR.nn(".CenterX()")))
                                         let mutable dy : float = this.number((JR.nn(parameters.[0]) + JR.nn(".CenterY()"))) - this.number((JR.nn(parameters.[1]) + JR.nn(".CenterY()")))
-                                        jret <- inverted <> (float (JMath.hypot(dx, dy)) <= this.number(parameters.[2]))
+                                        jret <- inverted <> (JMath.hypot(dx, dy) <= this.number(parameters.[2]))
                                         jflow <- 1
                                         jfall20 <- true
                                     if jflow = 0 && (jfall20 || jsw20 = "ObjectVariableAsBoolean") then
@@ -771,7 +771,7 @@ type Frame =
                                                                     jflow <- 1
                                                                 if jflow = 0 then
                                                                     if (box (value) :? string) then
-                                                                        jret <- inverted <> GDInstructionOperands.compare(JString.compareTo(((box (value) :?> string)), this.text(parameters.[3])), parameters.[2], 0.0)
+                                                                        jret <- inverted <> GDInstructionOperands.compare(float (JString.compareTo(((box (value) :?> string)), this.text(parameters.[3]))), parameters.[2], 0.0)
                                                                         jflow <- 1
                                                                     if jflow = 0 then
                                                                         jret <- inverted <> GDInstructionOperands.compare(((box (value) :?> Number)).doubleValue(), parameters.[2], this.number(parameters.[3]))
@@ -787,7 +787,7 @@ type Frame =
                                                                             jflow <- 1
                                                                         if jflow = 0 then
                                                                             let mutable path : string = this.indexedPath(parameters.[0])
-                                                                            let mutable left : obj = (if this.variables.has(this.scene, path) then box (this.variables.get(this.scene, path)) else box (0))
+                                                                            let mutable left : obj = (if this.variables.has(this.scene, path) then (box (this.variables.get(this.scene, path))) else (box (Integer.valueOf(0))))
                                                                             jret <- inverted <> GDInstructionOperands.compare(((box (left) :?> Number)).doubleValue(), parameters.[1], this.number(parameters.[2]))
                                                                             jflow <- 1
                                                                     if jflow = 0 then
@@ -862,7 +862,7 @@ type Frame =
         if not (this.variables.has(owner.gdObject, path)) then
             let mutable initial : obj = null
             if JString.equals(type_, "Number") then
-                initial <- (if JString.isEmpty(value) then 0.0 else Double.parseDouble(JString.replace(value, ',', '.')))
+                initial <- Double.valueOf((if JString.isEmpty(value) then 0.0 else Double.parseDouble(JString.replace(value, ',', '.'))))
             elif JString.equals(type_, "Boolean") then
                 initial <- Boolean.valueOf(value)
             else
@@ -909,11 +909,11 @@ type Frame =
         let mutable member_ : string = JString.substring(expression, (marker + 2), (JString.length(expression) - 2))
         if JString.equals("PlayingCard", behavior) || (JString.equals("Behavior", name) && JString.equals("PlayingCard", this.behaviorType)) then
             if (JString.equals("Value", member_) || JString.equals("SuiteId", member_)) || JString.equals("Id", member_) then
-                jret <- box (GDInstructionOperands.cardNumber(this.cardId(owner, behavior), member_))
+                jret <- box (Double.valueOf(GDInstructionOperands.cardNumber(this.cardId(owner, behavior), member_)))
                 jflow <- 1
         if jflow = 0 then
             if JString.equals(member_, "MaxSpeed") then
-                jret <- box (this.state.platforms.maximumSpeed(owner))
+                jret <- box (Double.valueOf(this.state.platforms.maximumSpeed(owner)))
                 jflow <- 1
             if jflow = 0 then
                 if JString.startsWith(member_, "Property") then
@@ -1020,7 +1020,7 @@ type Frame =
             this.paintColor(drawing, this.fillColor, this.opacity)
             let mutable row : int = -(radius)
             while row <= radius do
-                let mutable chord : int = JR.d2i(float (JMath.sqrt(((float (radius) * float (float (radius))) - (float (row) * float (float (row)))))))
+                let mutable chord : int = JR.d2i(float (JMath.sqrt(((float (radius) * (float (radius))) - (float (row) * (float (row)))))))
                 drawing.addFillRectangle((cx - chord), (cy + row), ((cx + chord) + 1), ((cy + row) + 1))
                 row <- row + 1
             jflow <- 1
@@ -1045,11 +1045,11 @@ type Frame =
                 jflow <- 1
                 jfall24 <- true
             if jflow = 0 && (jfall24 || jsw24 = "Tween::TweenBehavior::AddObjectWidthTween2" || jsw24 = "Tween::TweenBehavior::AddObjectHeightTween2") then
-                ignore (this.state.tweens.startSize(this.target(parameters.[0]), this.text(parameters.[2]), JString.endsWith(type_, "WidthTween2"), this.number(parameters.[3]), this.text(parameters.[4]), this.state.sceneTime(), JR.d2l(float ((float (1000.0) * this.number(parameters.[5])))), this.truth(parameters.[6])))
+                ignore (this.state.tweens.startSize(this.target(parameters.[0]), this.text(parameters.[2]), JString.endsWith(type_, "WidthTween2"), this.number(parameters.[3]), this.text(parameters.[4]), this.state.sceneTime(), JR.d2l(float (((1000.0) * this.number(parameters.[5])))), this.truth(parameters.[6])))
                 jflow <- 1
                 jfall24 <- true
             if jflow = 0 && (jfall24 || jsw24 = "TextObject::ChangeColor") then
-                this.target(parameters.[0]).textStyle().color_jfield <- GDRichText.rgb(this.text(parameters.[1]))
+                this.target(parameters.[0]).textStyle().color <- GDRichText.rgb(this.text(parameters.[1]))
                 jflow <- 1
                 jfall24 <- true
             if jflow = 0 && (jfall24 || jsw24 = "TextObject::ShowShadow") then
@@ -1081,7 +1081,7 @@ type Frame =
                 jfall24 <- true
             if jflow = 0 && (jfall24 || jsw24 = "TiledSpriteObject::Opacity" || jsw24 = "SetX" || jsw24 = "SetY") then
                 let mutable eventAction : string = (if JString.equals(type_, "SetX") then "MettreX" else (if JString.equals(type_, "SetY") then "MettreY" else (if JString.equals(type_, "TiledSpriteObject::Opacity") then "Opacity" else type_)))
-                let mutable actionArgs : string[] = Arrays.copyOf(parameters, parameters.Length)
+                let mutable actionArgs : string[] = (box (Arrays.copyOf((box (parameters) :?> obj[]), parameters.Length)) :?> string[])
                 if JString.equals(type_, "SetX") || JString.equals(type_, "SetY") then
                     actionArgs.[2] <- Double.toString_jstatic(this.number(parameters.[2]))
                 let mutable action : GDInstruction = (new GDInstruction(this.scene, this.game, (Array.zeroCreate<BasicArrayList> (0)), eventAction, false, actionArgs))
@@ -1091,9 +1091,9 @@ type Frame =
                 jfall24 <- true
             if jflow = 0 && (jfall24 || jsw24 = "RotateTowardAngle") then
                 let mutable turning : GDGameLayer = this.target(parameters.[0])
-                let mutable difference : float = JMath.IEEEremainder((this.number(parameters.[1]) - float (float (turning.gdObject.Angle()))), 360.0)
+                let mutable difference : float = JMath.IEEEremainder((this.number(parameters.[1]) - (float (turning.gdObject.Angle()))), 360.0)
                 let mutable speedLimit : float = JMath.abs(this.number(parameters.[2]))
-                let mutable maxTurn : float = (if speedLimit = float (0.0) then float (180) else speedLimit * this.util.TimeDelta())
+                let mutable maxTurn : float = (if speedLimit = (0.0) then 180.0 else speedLimit * this.util.TimeDelta())
                 ignore (this.state.eventForces.rotate(turning, JMath.max(-(maxTurn), JMath.min(maxTurn, difference))))
                 jflow <- 1
                 jfall24 <- true
@@ -1104,9 +1104,9 @@ type Frame =
                 jfall24 <- true
             if jflow = 0 && (jfall24 || jsw24 = "AddForceTowardPosition" || jsw24 = "RotateTowardPosition") then
                 let mutable aimed : GDGameLayer = this.target(parameters.[0])
-                let mutable dx : float = this.number(parameters.[1]) - float (float (aimed.gdObject.CenterX()))
-                let mutable dy : float = this.number(parameters.[2]) - float (float (aimed.gdObject.CenterY()))
-                if (dx = float (0.0)) && (dy = float (0.0)) then
+                let mutable dx : float = this.number(parameters.[1]) - (float (aimed.gdObject.CenterX()))
+                let mutable dy : float = this.number(parameters.[2]) - (float (aimed.gdObject.CenterY()))
+                if (dx = (0.0)) && (dy = (0.0)) then
                     jflow <- 1
                 if jflow = 0 then
                     let mutable direction : float = JMath.toDegrees(JMath.atan2(dy, dx))
@@ -1115,8 +1115,8 @@ type Frame =
                     else
                         let mutable current : float = float (aimed.gdObject.Angle())
                         let mutable speed : float = JMath.abs(this.number(parameters.[3]))
-                        let mutable limit : float = (if speed = float (0.0) then float (180) else speed * this.util.TimeDelta())
-                        let mutable turn : float = JMath.IEEEremainder((direction - current), 360)
+                        let mutable limit : float = (if speed = (0.0) then 180.0 else speed * this.util.TimeDelta())
+                        let mutable turn : float = JMath.IEEEremainder((direction - current), 360.0)
                         aimed.gdObject.setAngle(int16 (JMath.round((current + JMath.max(-(limit), JMath.min(limit, turn))))), aimed)
                     jflow <- 1
                 jfall24 <- true
@@ -1138,7 +1138,7 @@ type Frame =
                 jfall24 <- true
             if jflow = 0 && (jfall24 || jsw24 = "SetBooleanVariable") then
                 if this.hasBehaviorField(parameters.[0]) then
-                    this.variables.set(this.target("Object").gdObject, this.fieldPath(parameters.[0]), this.truth(parameters.[1]))
+                    this.variables.set(this.target("Object").gdObject, this.fieldPath(parameters.[0]), Boolean.valueOf(this.truth(parameters.[1])))
                     jflow <- 1
                 if jflow = 0 then
                     jflow <- 100024
@@ -1188,7 +1188,7 @@ type Frame =
                     jflow <- 1
                 jfall24 <- true
             if jflow = 0 && (jfall24 || jsw24 = "SetGlobalVariableAsBoolean") then
-                this.variables.set(this.game, this.indexedPath(parameters.[0]), this.truth(parameters.[1]))
+                this.variables.set(this.game, this.indexedPath(parameters.[0]), Boolean.valueOf(this.truth(parameters.[1])))
                 jflow <- 1
                 jfall24 <- true
             if jflow = 0 && (jfall24 || jsw24 = "ResetObjectTimer") then
@@ -1200,7 +1200,7 @@ type Frame =
                 jflow <- 1
                 jfall24 <- true
             if jflow = 0 && (jfall24 || jsw24 = "SetReturnBoolean") then
-                this.returned <- this.truth(parameters.[0])
+                this.returned <- Boolean.valueOf(this.truth(parameters.[0]))
                 this.hasReturn <- true
                 jflow <- 1
                 jfall24 <- true
@@ -1216,14 +1216,14 @@ type Frame =
                 jflow <- 1
                 jfall24 <- true
             if jflow = 0 && (jfall24 || jsw24 = "SetSceneVariableAsBoolean") then
-                this.variables.set(this.scene, this.indexedPath(parameters.[0]), this.truth(parameters.[1]))
+                this.variables.set(this.scene, this.indexedPath(parameters.[0]), Boolean.valueOf(this.truth(parameters.[1])))
                 jflow <- 1
                 jfall24 <- true
             if jflow = 0 && (jfall24 || jsw24 = "Create") then
                 let mutable name : string = parameters.[1]
                 if not (this.factories.containsKey(name)) then
                     raise ((new JIllegalArgumentException((JR.nn("No creation binding for ") + JR.nn(name)))))
-                let mutable created : GDGameLayer = this.factories.get(name).create(this.state, JR.d2i(float (this.number(parameters.[2]))), JR.d2i(float (this.number(parameters.[3]))), this.text(parameters.[4]))
+                let mutable created : GDGameLayer = ((box (this.factories.get(name)) :?> GDExtensionObjectList)).create(this.state, JR.d2i(float (this.number(parameters.[2]))), JR.d2i(float (this.number(parameters.[3]))), this.text(parameters.[4]))
                 ignore (this.layers(name).add(created))
                 this.select_(name, created)
                 jflow <- 1
@@ -1233,7 +1233,7 @@ type Frame =
                 let mutable size : int = JR.d2i(float (this.number(parameters.[2])))
                 if not (JString.equals("=", parameters.[1])) then
                     raise ((new JUnsupportedOperationException((JR.nn(JR.nn(type_) + JR.nn(" ")) + JR.nn(parameters.[1])))))
-                target.gdObject.updateSize((if JString.equals(type_, "ChangeWidth") then size else target.gdObject.width_jfield), (if JString.equals(type_, "ChangeHeight") then size else target.gdObject.height_jfield))
+                target.gdObject.updateSize((if JString.equals(type_, "ChangeWidth") then size else target.gdObject.width), (if JString.equals(type_, "ChangeHeight") then size else target.gdObject.height))
                 target.updateSize()
                 jflow <- 1
                 jfall24 <- true
@@ -1272,7 +1272,7 @@ type Frame =
                 jflow <- 1
                 jfall24 <- true
             if jflow = 0 && (jfall24 || jsw24 = "SetBooleanObjectVariable" || jsw24 = "SetObjectVariableAsBoolean") then
-                this.variables.set(this.target(parameters.[0]).gdObject, parameters.[1], this.truth(parameters.[2]))
+                this.variables.set(this.target(parameters.[0]).gdObject, parameters.[1], Boolean.valueOf(this.truth(parameters.[2])))
                 jflow <- 1
                 jfall24 <- true
             if jflow = 0 && (jfall24 || jsw24 = "SeparateFromObjects") then
@@ -1314,7 +1314,7 @@ type Frame =
                             if JString.startsWith(member_, "SetProperty") && (parameters.Length = 3) then
                                 let mutable behavior : string = JString.valueOf(this.arguments.getOrDefault(parameters.[1], parameters.[1]))
                                 let mutable path : string = this.propertyPath(behavior, JString.substring(member_, JString.length("SetProperty")))
-                                this.variables.set(this.target(parameters.[0]).gdObject, path, this.truth(parameters.[2]))
+                                this.variables.set(this.target(parameters.[0]).gdObject, path, Boolean.valueOf(this.truth(parameters.[2])))
                                 jflow <- 1
                             if jflow = 0 then
                                 if JString.startsWith(member_, "SetProperty") && (parameters.Length = 4) then

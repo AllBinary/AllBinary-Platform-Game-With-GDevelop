@@ -24,9 +24,10 @@ type GDConditionWithGroupActions =
     static member NULL_GD_CONDITION_WITH_GROUP_ACTIONS with get() : GDConditionWithGroupActions = (GDConditionWithGroupActions.jclinit(); GDConditionWithGroupActions.jcell_NULL_GD_CONDITION_WITH_GROUP_ACTIONS) and set (jvalue: GDConditionWithGroupActions) = (GDConditionWithGroupActions.jclinit(); GDConditionWithGroupActions.jcell_NULL_GD_CONDITION_WITH_GROUP_ACTIONS <- jvalue)
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not GDConditionWithGroupActions.jclinitDone then
-            GDConditionWithGroupActions.jclinitDone <- true
-            GDConditionWithGroupActions.jclinitBody()
+        if not GDConditionWithGroupActions.jclinitDone then GDConditionWithGroupActions.jclinitRun()
+    static member private jclinitRun() : unit =
+        GDConditionWithGroupActions.jclinitDone <- true
+        try GDConditionWithGroupActions.jclinitBody() with jex -> JR.clinitFailed(jex)
     static member private jclinitBody() : unit =
         GDConditionWithGroupActions.jcell_NULL_GD_CONDITION_WITH_GROUP_ACTIONS <- (new GDConditionWithGroupActions())
         ()
@@ -36,6 +37,7 @@ type GDConditionWithGroupActions =
         ()
     
     new () as this =
+        GDConditionWithGroupActions.jclinit()
         {  }
         then
             this.jfields_GDConditionWithGroupActions()

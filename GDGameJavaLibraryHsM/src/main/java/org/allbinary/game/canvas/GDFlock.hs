@@ -22,6 +22,7 @@ import System.IO
 import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
 import qualified Bird -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified IdentityHashMap -- java.util.IdentityHashMap
 import qualified WeakHashMap -- java.util.WeakHashMap
 import qualified GDGameLayer -- org.allbinary.game.layer.GDGameLayer
@@ -114,12 +115,13 @@ bird_impl :: GDFlock -> GDGameLayer.GDGameLayer -> IO (Bird.Bird)
 bird_impl this layer = do
         (WeakHashMap.containsKey ((jget (this).flock)) layer) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
             bird <- (Bird.new_)
-            assignedValue <- (GDGameLayer.getXP layer)
-            jset (bird).x (assignedValue)
-            assignedValue <- (GDGameLayer.getYP layer)
-            jset (bird).y (assignedValue)
+            hoisted_N70065 <- (GDGameLayer.getXP layer)
+            jset (bird).x ((Prelude.fromIntegral hoisted_N70065))
+            hoisted_N70118 <- (GDGameLayer.getYP layer)
+            jset (bird).y ((Prelude.fromIntegral hoisted_N70118))
             Control.Monad.void (WeakHashMap.put ((jget (this).flock)) layer bird)
-        (WeakHashMap.get ((jget (this).flock)) layer)
+        hoisted_N70202 <- (WeakHashMap.get ((jget (this).flock)) layer)
+        jpure ((javaCast hoisted_N70202 :: Bird.Bird))
 
 
 set :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> String -> Double -> IO (())
@@ -169,8 +171,8 @@ needsConfiguration_super object_ a1 = (needsConfiguration_impl (javaCast object_
 
 needsConfiguration_impl :: GDFlock -> GDGameLayer.GDGameLayer -> IO (Bool)
 needsConfiguration_impl this layer = do
-        hoisted_N70273 <- (GDFlock.bird this layer)
-        jpure ((Prelude.not (jget (hoisted_N70273).configured)))
+        hoisted_N70898 <- (GDFlock.bird this layer)
+        jpure ((Prelude.not (jget (hoisted_N70898).configured)))
 
 
 initial :: (JavaObjectClass this_) => this_ -> GDGameLayer.GDGameLayer -> String -> Double -> IO (())
@@ -191,10 +193,10 @@ apply :: Bird.Bird -> String -> Double -> IO (())
 apply bird !key !value = do
         case key of
             switchValue | switchValue == "MaxSpeed" -> do
-                jset (bird).speed ((jmax (0) (value)))
+                jset (bird).speed ((jmax (0 :: Double) (value)))
                 pure ()
             switchValue | switchValue == "MaxAcceleration" -> do
-                jset (bird).acceleration ((jmax (0) (value)))
+                jset (bird).acceleration ((jmax (0 :: Double) (value)))
                 pure ()
             switchValue | switchValue == "AlignmentWeight" -> do
                 jset (bird).alignment (value)
@@ -206,13 +208,13 @@ apply bird !key !value = do
                 jset (bird).cohesion (value)
                 pure ()
             switchValue | switchValue == "AlignmentRadius" -> do
-                jset (bird).alignmentRadius ((jmax (0) (value)))
+                jset (bird).alignmentRadius ((jmax (0 :: Double) (value)))
                 pure ()
             switchValue | switchValue == "SeparationRadius" -> do
-                jset (bird).separationRadius ((jmax (0) (value)))
+                jset (bird).separationRadius ((jmax (0 :: Double) (value)))
                 pure ()
             switchValue | switchValue == "CohesionRadius" -> do
-                jset (bird).cohesionRadius ((jmax (0) (value)))
+                jset (bird).cohesionRadius ((jmax (0 :: Double) (value)))
                 pure ()
             _ -> pure ()
         pure ()
@@ -226,9 +228,9 @@ seek_j3_super object_ a1 a2 a3 = (seek_j3_impl (javaCast object_ :: GDFlock)) a1
 
 seek_j3_impl :: GDFlock -> GDGameLayer.GDGameLayer -> GDGameLayer.GDGameLayer -> Double -> IO (())
 seek_j3_impl this layer target !weight = do
-        hoisted_N71298 <- (GDObject.centerX ((jget (target).gdObject)))
-        hoisted_N71327 <- (GDObject.centerY ((jget (target).gdObject)))
-        Control.Monad.void (GDFlock.seek_j4 this layer (Prelude.fromIntegral hoisted_N71298) (Prelude.fromIntegral hoisted_N71327) (weight))
+        hoisted_N72044 <- (GDObject.centerX ((jget (target).gdObject)))
+        hoisted_N72079 <- (GDObject.centerY ((jget (target).gdObject)))
+        Control.Monad.void (GDFlock.seek_j4 this layer (Prelude.fromIntegral hoisted_N72044) (Prelude.fromIntegral hoisted_N72079) (weight))
         pure ()
 
 
@@ -240,10 +242,10 @@ seek_j4_super object_ a1 a2 a3 a4 = (seek_j4_impl (javaCast object_ :: GDFlock))
 
 seek_j4_impl :: GDFlock -> GDGameLayer.GDGameLayer -> Double -> Double -> Double -> IO (())
 seek_j4_impl this layer !x !y !weight = do
-        hoisted_N71469 <- (GDFlock.bird this layer)
-        hoisted_N71505 <- (GDObject.centerX ((jget (layer).gdObject)))
-        hoisted_N71542 <- (GDObject.centerY ((jget (layer).gdObject)))
-        Control.Monad.void (Bird.point hoisted_N71469 (x - (Prelude.fromIntegral hoisted_N71505)) (y - (Prelude.fromIntegral hoisted_N71542)) weight)
+        hoisted_N72228 <- (GDFlock.bird this layer)
+        hoisted_N72275 <- (GDObject.centerX ((jget (layer).gdObject)))
+        hoisted_N72327 <- (GDObject.centerY ((jget (layer).gdObject)))
+        Control.Monad.void (Bird.point hoisted_N72228 (x - ((Prelude.fromIntegral hoisted_N72275))) (y - ((Prelude.fromIntegral hoisted_N72327))) weight)
         pure ()
 
 -- The Java overloads of seek by their parameter count
@@ -265,17 +267,17 @@ avoid_impl :: GDFlock -> GDGameLayer.GDGameLayer -> Double -> Double -> Double -
 avoid_impl this layer !x !y !radius !weight = do
     javaCatchReturn $ do
         bird <- (GDFlock.bird this layer)
-        speed <- (Math.hypot (jget (bird).vx) (jget (bird).vy))
-        when ((speed == 0.0) || (radius <= 0.0)) $ do
+        speed <- jpure ((jhypot (jget (bird).vx) (jget (bird).vy)))
+        when ((speed == ((0 :: Double))) || (radius <= ((0 :: Double)))) $ do
             javaReturn (())
-        hoisted_N71903 <- (GDObject.centerX ((jget (layer).gdObject)))
-        dx <- jpure ((x - (Prelude.fromIntegral hoisted_N71903)))
-        hoisted_N71970 <- (GDObject.centerY ((jget (layer).gdObject)))
-        dy <- jpure ((y - (Prelude.fromIntegral hoisted_N71970)))
+        hoisted_N72737 <- (GDObject.centerX ((jget (layer).gdObject)))
+        dx <- jpure ((x - ((Prelude.fromIntegral hoisted_N72737))))
+        hoisted_N72819 <- (GDObject.centerY ((jget (layer).gdObject)))
+        dy <- jpure ((y - ((Prelude.fromIntegral hoisted_N72819))))
         distance <- jpure ((((((jget (bird).vy) * dx) - ((jget (bird).vx) * dy))) / speed))
-        if ((distance > 0.0) && (distance < radius)) then do
+        if ((distance > ((0 :: Double))) && (distance < radius)) then do
             Control.Monad.void (Bird.point bird (Prelude.negate dy) dx weight)
-        else when ((distance < 0.0) && (distance > (Prelude.negate radius))) $ do
+        else when ((distance < ((0 :: Double))) && (distance > (Prelude.negate radius))) $ do
             Control.Monad.void (Bird.point bird dy (Prelude.negate dx) weight)
     pure ()
 
@@ -290,32 +292,32 @@ step_super object_ a1 a2 a3 a4 = (step_impl (javaCast object_ :: GDFlock)) a1 a2
 step_impl :: GDFlock -> BasicArrayList.BasicArrayList -> Int64 -> Int64 -> Bool -> IO (())
 step_impl this layers !frame !elapsed !rotate = do
     javaCatchReturn $ do
-        (IdentityHashMap.containsKey ((jget (this).stepped)) layers) >>= \javaGuardValue_ -> when (javaGuardValue_ && ((jio (IdentityHashMap.get ((jget (this).stepped)) layers)) == frame)) $ do
+        (IdentityHashMap.containsKey ((jget (this).stepped)) layers) >>= \javaGuardValue_ -> when (javaGuardValue_ && (((javaCast (jio (IdentityHashMap.get ((jget (this).stepped)) layers)) :: Int64)) == frame)) $ do
             javaReturn (())
-        Control.Monad.void (IdentityHashMap.put ((jget (this).stepped)) layers frame)
+        Control.Monad.void (IdentityHashMap.put ((jget (this).stepped)) layers (Prelude.fromIntegral frame :: Int64))
         size <- (BasicArrayList.size layers)
         when ((jlength (jget (this).birds)) < size) $ do
             jset (this).birds ((jnewArray (size) javaNull))
         forM_ [0 .. size - 1] $ \i -> javaIteration (pure ()) $ do
-            hoisted_N72758 <- (BasicArrayList.get layers i)
-            layer <- jpure ((javaCast hoisted_N72758 :: GDGameLayer.GDGameLayer))
+            hoisted_N73749 <- (BasicArrayList.get layers i)
+            layer <- jpure ((javaCast hoisted_N73749 :: GDGameLayer.GDGameLayer))
             bird <- (GDFlock.bird this layer)
-            (GDGameLayer.getXP layer) >>= \javaGuardValue_ -> when (javaGuardValue_ /= (jroundd (jget (bird).x))) $ do
-                assignedValue <- (GDGameLayer.getXP layer)
-                jset (bird).x (assignedValue)
-            (GDGameLayer.getYP layer) >>= \javaGuardValue_ -> when (javaGuardValue_ /= (jroundd (jget (bird).y))) $ do
-                assignedValue <- (GDGameLayer.getYP layer)
-                jset (bird).y (assignedValue)
+            when (((Prelude.fromIntegral (jio (GDGameLayer.getXP layer)))) /= (jroundd (jget (bird).x))) $ do
+                hoisted_N73975 <- (GDGameLayer.getXP layer)
+                jset (bird).x ((Prelude.fromIntegral hoisted_N73975))
+            when (((Prelude.fromIntegral (jio (GDGameLayer.getYP layer)))) /= (jroundd (jget (bird).y))) $ do
+                hoisted_N74110 <- (GDGameLayer.getYP layer)
+                jset (bird).y ((Prelude.fromIntegral hoisted_N74110))
             jset (bird).rotate (rotate)
             jset (bird).configured (True)
             jsetIndex ((jget (this).birds)) (i) (bird)
         forM_ [0 .. size - 1] $ \i -> javaIteration (pure ()) $ do
             Control.Monad.void (Bird.steer ((jindex ((jget (this).birds)) (i))) (jget (this).birds) size)
-        seconds <- jpure (((Prelude.fromIntegral (jmax (0) (elapsed))) * 0.001))
+        seconds <- jpure ((((Prelude.fromIntegral (jmax (0 :: Int64) (elapsed)))) * 0.001))
         forM_ [0 .. size - 1] $ \i -> javaIteration (pure ()) $ do
-            hoisted_N73480 <- jpure ((jget (this).birds))
-            hoisted_N73497 <- (BasicArrayList.get layers i)
-            Control.Monad.void (Bird.move ((jindex hoisted_N73480 (i))) (javaCast hoisted_N73497 :: GDGameLayer.GDGameLayer) seconds)
+            hoisted_N74598 <- jpure ((jget (this).birds))
+            hoisted_N74622 <- (BasicArrayList.get layers i)
+            Control.Monad.void (Bird.move ((jindex hoisted_N74598 (i))) (javaCast hoisted_N74622 :: GDGameLayer.GDGameLayer) seconds)
     pure ()
 
 

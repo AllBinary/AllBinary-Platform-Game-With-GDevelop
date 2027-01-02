@@ -219,6 +219,52 @@ var j2seScale = j2seScale
 }
 
 
+    private var fingerControls: Boolean= false
+
+    open fun setFingerControls(fingerControls: Boolean)
+        //nullable = true from not(false or (false and false)) = true
+{
+    //var fingerControls = fingerControls
+this.fingerControls= fingerControls
+}
+
+
+    open fun isFingerControls()
+        //nullable = true from not(false or (false and true)) = true
+: Boolean{
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return this.fingerControls
+}
+
+
+    private var exactText: Boolean= false
+
+    open fun setExactText(exactText: Boolean)
+        //nullable = true from not(false or (false and false)) = true
+{
+    //var exactText = exactText
+this.exactText= exactText
+}
+
+
+    open fun getTextScale(layoutScale: Float)
+        //nullable = true from not(false or (false and false)) = true
+: Float{
+    //var layoutScale = layoutScale
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return if(this.exactText) {
+                            
+                            1.0f
+                        
+                            } else {
+                            this.getScaleThreed(layoutScale)
+                            }
+    
+}
+
+
     open fun getScaleThreed(layoutScale: Float)
         //nullable = true from not(false or (false and false)) = true
 : Float{

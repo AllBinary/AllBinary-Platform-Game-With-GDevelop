@@ -69,7 +69,7 @@ GDGameGameInputMappingFactory::GDGameGameInputMappingFactory(JavaBlank javaBlank
         }
 
         auto GDGameGameInputMappingFactory::SINGLETON_owner() -> JavaVar<GDGameGameInputMappingFactory*>& { static JavaOnce<JavaVar<GDGameGameInputMappingFactory*>> value; return value.get([](JavaVar<GDGameGameInputMappingFactory*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDGameGameInputMappingFactory>().get())); }); }
-/*final*/JavaFin<GDGameGameInputMappingFactory*> GDGameGameInputMappingFactory::SINGLETON = std::move(GDGameGameInputMappingFactory::SINGLETON_owner());
+/*final*/JavaFin<GDGameGameInputMappingFactory*> GDGameGameInputMappingFactory::SINGLETON = nullptr;
 
     auto GDGameGameInputMappingFactory::getInstance() -> GDGameGameInputMappingFactory* { return JavaTemps().keep(SINGLETON != nullptr ? javaRaw(javaRaw(SINGLETON)) : javaRaw(JavaTemps().keep(SINGLETON_owner()))); }
 

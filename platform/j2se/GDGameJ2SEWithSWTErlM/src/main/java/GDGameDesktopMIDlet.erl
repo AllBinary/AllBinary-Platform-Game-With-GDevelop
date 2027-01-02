@@ -22,7 +22,9 @@
 % import org.microemu.app.MidletJOGLInterface
 
 -module('GDGameDesktopMIDlet').
+-allbinary_java_name('GDGameMIDlet').
 -compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+-allbinary_rc(1).
 % implements MidletJOGLInterface
 -allbinary_super(['GDGameMIDlet']).
 -allbinary_implements(['MidletJOGLInterface']).
@@ -31,10 +33,12 @@
     apply('GDGameMIDlet', Function, Arguments).
 
 init_fields(This) ->
-    erlang:put({This, 'DEVICE_ID'}, 0),
-    erlang:put({This, motionRecognizer}, 'AllMotionRecognizer':new()),
-    erlang:put({This, dragged}, false),
+    erlang:put({This,'DEVICE_ID'}, 0),
+    allbinary_java:rput({This,motionRecognizer}, 'AllMotionRecognizer':new()),
+    erlang:put({This,dragged}, false),
     ok.
+
+'$fields'() -> ['DEVICE_ID', motionRecognizer, dragged].
 
 
 new() ->
@@ -47,8 +51,8 @@ new() ->
 '$init'(This) ->
         'GDGameMIDlet':'$init'(This, 'GDGameClientInformationInterfaceFactory':getFactoryInstance()),
         init_fields(This),
-        'GDGameSoftwareInfo':setTempClientInformation((fun(Target_N66439) -> (erlang:get({Target_N66439, '$class'})):getInstance(Target_N66439) end)('GDGameClientInformationInterfaceFactory':getFactoryInstance())),
-        MotionGesturesHandler = (fun(Target_N66484) -> (erlang:get({Target_N66484, '$class'})):getMotionGesturesHandler(Target_N66484) end)((fun(Target_N66491) -> (erlang:get({Target_N66491, '$class'})):getMotionGestureRecognizer(Target_N66491) end)(erlang:get({This, motionRecognizer}))),
+        'GDGameSoftwareInfo':setTempClientInformation((fun(Target_N66440) -> (erlang:get({Target_N66440, '$class'})):getInstance(Target_N66440) end)('GDGameClientInformationInterfaceFactory':getFactoryInstance())),
+        MotionGesturesHandler = (fun(Target_N66485) -> (erlang:get({Target_N66485, '$class'})):getMotionGesturesHandler(Target_N66485) end)((fun(Target_N66492) -> (erlang:get({Target_N66492, '$class'})):getMotionGestureRecognizer(Target_N66492) end)(erlang:get({This, motionRecognizer}))),
         (erlang:get({MotionGesturesHandler, '$class'})):addListenerInterface(MotionGesturesHandler, 'GameMotionGestureListener':new('MotionGestureReceiveInterfaceFactory':getInstance())),
         (erlang:get({MotionGesturesHandler, '$class'})):addListenerInterface(MotionGesturesHandler, 'GDGameMotionGestureListener':new()),
         'DefaultGameInitializationListener':new().
@@ -56,45 +60,51 @@ new() ->
 init(This) ->
         try
             LogUtil = 'LogUtil':getInstance(),
-            (erlang:get({LogUtil, '$class'})):putF(LogUtil, erlang:get({erlang:get({This, commonStrings}), 'START'}), This, erlang:get({erlang:get({This, commonStrings}), 'INIT'})),
-            (fun(Target_N66779) -> (erlang:get({Target_N66779, '$class'})):setClassLoader(Target_N66779, (fun(Target_N66804) -> (erlang:get({Target_N66804, '$class'})):getClassLoader(Target_N66804) end)(erlang:get({This, '$class'}))) end)('ResourceUtil':getInstance()),
+            (erlang:get({LogUtil, '$class'})):putF(LogUtil, allbinary_java:handout({erlang:get({This, commonStrings}), 'START'}), This, allbinary_java:handout({erlang:get({This, commonStrings}), 'INIT'})),
+            (fun(Target_N66780) -> (erlang:get({Target_N66780, '$class'})):setClassLoader(Target_N66780, (fun(Target_N66805) -> (erlang:get({Target_N66805, '$class'})):getClassLoader(Target_N66805) end)(allbinary_java:get_class(This))) end)('ResourceUtil':getInstance()),
             Features = 'Features':getInstance(),
             GameFeatureFactory = 'GameFeatureFactory':getInstance(),
             InputFeatureFactory = 'InputFeatureFactory':getInstance(),
             GraphicsFeatureFactory = 'GraphicsFeatureFactory':getInstance(),
             SensorFeatureFactory = 'SensorFeatureFactory':getInstance(),
-            (erlang:get({Features, '$class'})):removeDefault(Features, erlang:get({SensorFeatureFactory, 'ORIENTATION_SENSORS'})),
-            (erlang:get({Features, '$class'})):addDefault(Features, erlang:get({SensorFeatureFactory, 'NO_ORIENTATION'})),
-            (erlang:get({Features, '$class'})):addDefault(Features, erlang:get({GraphicsFeatureFactory, 'IMAGE_GRAPHICS'})),
-            (erlang:get({Features, '$class'})):addDefault(Features, erlang:get({GraphicsFeatureFactory, 'SPRITE_FULL_GRAPHICS'})),
-            (erlang:get({Features, '$class'})):addDefault(Features, erlang:get({GameFeatureFactory, 'HEALTH_BARS'})),
-            (erlang:get({Features, '$class'})):addDefault(Features, erlang:get({GameFeatureFactory, 'DAMAGE_FLOATERS'})),
-            (erlang:get({Features, '$class'})):addDefault(Features, erlang:get({GameFeatureFactory, 'DROPPED_ITEMS'})),
-            (erlang:get({Features, '$class'})):addDefault(Features, erlang:get({GameFeatureFactory, 'SOUND'})),
-            (erlang:get({Features, '$class'})):addDefault(Features, erlang:get({InputFeatureFactory, 'MULTI_KEY_PRESS'})),
-            (erlang:get({Features, '$class'})):addDefault(Features, erlang:get({InputFeatureFactory, 'REMOVE_DUPLICATE_KEY_PRESSES'})),
+            (erlang:get({Features, '$class'})):removeDefault(Features, allbinary_java:handout({SensorFeatureFactory, 'ORIENTATION_SENSORS'})),
+            (erlang:get({Features, '$class'})):addDefault(Features, allbinary_java:handout({SensorFeatureFactory, 'NO_ORIENTATION'})),
+            (erlang:get({Features, '$class'})):addDefault(Features, allbinary_java:handout({GraphicsFeatureFactory, 'IMAGE_GRAPHICS'})),
+            (erlang:get({Features, '$class'})):addDefault(Features, allbinary_java:handout({GraphicsFeatureFactory, 'SPRITE_FULL_GRAPHICS'})),
+            (erlang:get({Features, '$class'})):addDefault(Features, allbinary_java:handout({GameFeatureFactory, 'HEALTH_BARS'})),
+            (erlang:get({Features, '$class'})):addDefault(Features, allbinary_java:handout({GameFeatureFactory, 'DAMAGE_FLOATERS'})),
+            (erlang:get({Features, '$class'})):addDefault(Features, allbinary_java:handout({GameFeatureFactory, 'DROPPED_ITEMS'})),
+            (erlang:get({Features, '$class'})):addDefault(Features, allbinary_java:handout({GameFeatureFactory, 'SOUND'})),
+            (erlang:get({Features, '$class'})):addDefault(Features, allbinary_java:handout({InputFeatureFactory, 'MULTI_KEY_PRESS'})),
+            (erlang:get({Features, '$class'})):addDefault(Features, allbinary_java:handout({InputFeatureFactory, 'REMOVE_DUPLICATE_KEY_PRESSES'})),
             GameConfigurationCentral = 'GameConfigurationCentral':getInstance(),
             SmallIntegerSingletonFactory = 'SmallIntegerSingletonFactory':getInstance(),
-            (fun(Target_N67581) -> (erlang:get({Target_N67581, '$class'})):setDefaultValue(Target_N67581, (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 0)) end)(erlang:get({GameConfigurationCentral, 'VIBRATION'})),
-            (fun(Target_N67635) -> (erlang:get({Target_N67635, '$class'})):setDefault(Target_N67635) end)(erlang:get({GameConfigurationCentral, 'VIBRATION'})),
-            (fun(Target_N67663) -> (erlang:get({Target_N67663, '$class'})):setDefaultValue(Target_N67663, (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 4)) end)(erlang:get({GameConfigurationCentral, 'SPEED_CHALLENGE_LEVEL'})),
-            (fun(Target_N67717) -> (erlang:get({Target_N67717, '$class'})):setDefault(Target_N67717) end)(erlang:get({GameConfigurationCentral, 'SPEED_CHALLENGE_LEVEL'})),
-            (fun(Target_N67745) -> (erlang:get({Target_N67745, '$class'})):setDefaultValue(Target_N67745, (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 9)) end)(erlang:get({GameConfigurationCentral, 'SPEED'})),
-            (fun(Target_N67799) -> (erlang:get({Target_N67799, '$class'})):setDefault(Target_N67799) end)(erlang:get({GameConfigurationCentral, 'SPEED'})),
-            (fun(Target_N67827) -> (erlang:get({Target_N67827, '$class'})):setDefaultValue(Target_N67827, (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 0)) end)(erlang:get({GameConfigurationCentral, 'PLAYER_INPUT_WAIT'})),
-            (fun(Target_N67881) -> (erlang:get({Target_N67881, '$class'})):setDefault(Target_N67881) end)(erlang:get({GameConfigurationCentral, 'PLAYER_INPUT_WAIT'})),
-            (fun(Target_N67909) -> (erlang:get({Target_N67909, '$class'})):setDefaultValue(Target_N67909, (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 3)) end)(erlang:get({GameConfigurationCentral, 'SCALE'})),
-            (fun(Target_N67963) -> (erlang:get({Target_N67963, '$class'})):setDefault(Target_N67963) end)(erlang:get({GameConfigurationCentral, 'SCALE'}))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (fun(Target_N68003) -> (erlang:get({Target_N68003, '$class'})):put(Target_N68003, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, erlang:get({erlang:get({This, commonStrings}), 'CONSTRUCTOR'}), E) end)(erlang:get({This, logUtil}))
+            (fun(Target_N67582) -> (erlang:get({Target_N67582, '$class'})):setDefaultValue(Target_N67582, (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 0)) end)(erlang:get({GameConfigurationCentral, 'VIBRATION'})),
+            (fun(Target_N67636) -> (erlang:get({Target_N67636, '$class'})):setDefault(Target_N67636) end)(erlang:get({GameConfigurationCentral, 'VIBRATION'})),
+            (fun(Target_N67664) -> (erlang:get({Target_N67664, '$class'})):setDefaultValue(Target_N67664, (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 4)) end)(erlang:get({GameConfigurationCentral, 'SPEED_CHALLENGE_LEVEL'})),
+            (fun(Target_N67718) -> (erlang:get({Target_N67718, '$class'})):setDefault(Target_N67718) end)(erlang:get({GameConfigurationCentral, 'SPEED_CHALLENGE_LEVEL'})),
+            (fun(Target_N67746) -> (erlang:get({Target_N67746, '$class'})):setDefaultValue(Target_N67746, (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 9)) end)(erlang:get({GameConfigurationCentral, 'SPEED'})),
+            (fun(Target_N67800) -> (erlang:get({Target_N67800, '$class'})):setDefault(Target_N67800) end)(erlang:get({GameConfigurationCentral, 'SPEED'})),
+            (fun(Target_N67828) -> (erlang:get({Target_N67828, '$class'})):setDefaultValue(Target_N67828, (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 0)) end)(erlang:get({GameConfigurationCentral, 'PLAYER_INPUT_WAIT'})),
+            (fun(Target_N67882) -> (erlang:get({Target_N67882, '$class'})):setDefault(Target_N67882) end)(erlang:get({GameConfigurationCentral, 'PLAYER_INPUT_WAIT'})),
+            (fun(Target_N67910) -> (erlang:get({Target_N67910, '$class'})):setDefaultValue(Target_N67910, (erlang:get({SmallIntegerSingletonFactory, '$class'})):getAt(SmallIntegerSingletonFactory, 3)) end)(erlang:get({GameConfigurationCentral, 'SCALE'})),
+            (fun(Target_N67964) -> (erlang:get({Target_N67964, '$class'})):setDefault(Target_N67964) end)(erlang:get({GameConfigurationCentral, 'SCALE'}))
+        catch Class_N66655:Exception_N66655:Stack_N66655 when Exception_N66655 =/= '$break', Exception_N66655 =/= '$continue', (not is_tuple(Exception_N66655) orelse (element(1, Exception_N66655) =/= '$return' andalso element(1, Exception_N66655) =/= '$break' andalso element(1, Exception_N66655) =/= '$continue')) ->
+            case allbinary_java:catch_index(Exception_N66655, [['Exception']]) of
+            1 -> E = Exception_N66655,
+            (fun(Target_N68004) -> (erlang:get({Target_N68004, '$class'})):put(Target_N68004, allbinary_java:handout({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, allbinary_java:handout({erlang:get({This, commonStrings}), 'CONSTRUCTOR'}), E) end)(erlang:get({This, logUtil}));
+            _ -> erlang:raise(Class_N66655, Exception_N66655, Stack_N66655) end
         end.
 
 stopAll(This) ->
         try
-            (fun(Target_N68144) -> (erlang:get({Target_N68144, '$class'})):stopAll(Target_N68144) end)('Sounds':new('EarlySoundsFactory':getInstance())),
-            (fun(Target_N68187) -> (erlang:get({Target_N68187, '$class'})):stopAll(Target_N68187) end)('Sounds':new('GDGameSoundsFactory':getInstance()))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (fun(Target_N68242) -> (erlang:get({Target_N68242, '$class'})):put(Target_N68242, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "stopAll", E) end)(erlang:get({This, logUtil}))
+            (fun(Target_N68145) -> (erlang:get({Target_N68145, '$class'})):stopAll(Target_N68145) end)('Sounds':new('EarlySoundsFactory':getInstance())),
+            (fun(Target_N68188) -> (erlang:get({Target_N68188, '$class'})):stopAll(Target_N68188) end)('Sounds':new('GDGameSoundsFactory':getInstance()))
+        catch Class_N68134:Exception_N68134:Stack_N68134 when Exception_N68134 =/= '$break', Exception_N68134 =/= '$continue', (not is_tuple(Exception_N68134) orelse (element(1, Exception_N68134) =/= '$return' andalso element(1, Exception_N68134) =/= '$break' andalso element(1, Exception_N68134) =/= '$continue')) ->
+            case allbinary_java:catch_index(Exception_N68134, [['Exception']]) of
+            1 -> E = Exception_N68134,
+            (fun(Target_N68243) -> (erlang:get({Target_N68243, '$class'})):put(Target_N68243, allbinary_java:handout({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "stopAll", E) end)(erlang:get({This, logUtil}));
+            _ -> erlang:raise(Class_N68134, Exception_N68134, Stack_N68134) end
         end.
 
 mouseClicked(This, X, Y, Button) when is_integer(X), is_integer(Y), is_integer(Button) ->
@@ -104,9 +114,12 @@ mouseClicked(This, Argument1, Argument2, Argument3) ->
 
 mousePressed(This, X, Y, Button) when is_integer(X), is_integer(Y), is_integer(Button) ->
         try
-            (fun(Target_N68467) -> (erlang:get({Target_N68467, '$class'})):processStartMotionEvent(Target_N68467, X, Y, erlang:get({This, 'DEVICE_ID'}), Button) end)(erlang:get({This, motionRecognizer}))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (fun(Target_N68544) -> (erlang:get({Target_N68544, '$class'})):put(Target_N68544, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "mousePressed", E) end)(erlang:get({This, logUtil}))
+            (fun(Target_N68468) -> (erlang:get({Target_N68468, '$class'})):processStartMotionEvent(Target_N68468, X, Y, erlang:get({This, 'DEVICE_ID'}), Button) end)(erlang:get({This, motionRecognizer}))
+        catch Class_N68457:Exception_N68457:Stack_N68457 when Exception_N68457 =/= '$break', Exception_N68457 =/= '$continue', (not is_tuple(Exception_N68457) orelse (element(1, Exception_N68457) =/= '$return' andalso element(1, Exception_N68457) =/= '$break' andalso element(1, Exception_N68457) =/= '$continue')) ->
+            case allbinary_java:catch_index(Exception_N68457, [['Exception']]) of
+            1 -> E = Exception_N68457,
+            (fun(Target_N68545) -> (erlang:get({Target_N68545, '$class'})):put(Target_N68545, allbinary_java:handout({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "mousePressed", E) end)(erlang:get({This, logUtil}));
+            _ -> erlang:raise(Class_N68457, Exception_N68457, Stack_N68457) end
         end;
 mousePressed(This, Argument1, Argument2, Argument3) ->
     'GDGameMIDlet':mousePressed(This, Argument1, Argument2, Argument3).
@@ -114,9 +127,12 @@ mousePressed(This, Argument1, Argument2, Argument3) ->
 mouseReleased(This, X, Y, Button) when is_integer(X), is_integer(Y), is_integer(Button) ->
         try
             erlang:put({This, dragged}, false),
-            (fun(Target_N68765) -> (erlang:get({Target_N68765, '$class'})):processEndMotionEvent(Target_N68765, X, Y, erlang:get({This, 'DEVICE_ID'}), Button) end)(erlang:get({This, motionRecognizer}))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (fun(Target_N68838) -> (erlang:get({Target_N68838, '$class'})):put(Target_N68838, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "mouseReleased", E) end)(erlang:get({This, logUtil}))
+            (fun(Target_N68766) -> (erlang:get({Target_N68766, '$class'})):processEndMotionEvent(Target_N68766, X, Y, erlang:get({This, 'DEVICE_ID'}), Button) end)(erlang:get({This, motionRecognizer}))
+        catch Class_N68727:Exception_N68727:Stack_N68727 when Exception_N68727 =/= '$break', Exception_N68727 =/= '$continue', (not is_tuple(Exception_N68727) orelse (element(1, Exception_N68727) =/= '$return' andalso element(1, Exception_N68727) =/= '$break' andalso element(1, Exception_N68727) =/= '$continue')) ->
+            case allbinary_java:catch_index(Exception_N68727, [['Exception']]) of
+            1 -> E = Exception_N68727,
+            (fun(Target_N68839) -> (erlang:get({Target_N68839, '$class'})):put(Target_N68839, allbinary_java:handout({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "mouseReleased", E) end)(erlang:get({This, logUtil}));
+            _ -> erlang:raise(Class_N68727, Exception_N68727, Stack_N68727) end
         end;
 mouseReleased(This, Argument1, Argument2, Argument3) ->
     'GDGameMIDlet':mouseReleased(This, Argument1, Argument2, Argument3).
@@ -125,12 +141,15 @@ mouseMoved(This, X, Y, Button) when is_integer(X), is_integer(Y), is_integer(But
         try
             case erlang:get({This, dragged}) of
                 true ->
-                (fun(Target_N69142) -> (erlang:get({Target_N69142, '$class'})):processDraggedMotionEvent(Target_N69142, X, Y, erlang:get({This, 'DEVICE_ID'}), Button) end)(erlang:get({This, motionRecognizer}));
+                (fun(Target_N69143) -> (erlang:get({Target_N69143, '$class'})):processDraggedMotionEvent(Target_N69143, X, Y, erlang:get({This, 'DEVICE_ID'}), Button) end)(erlang:get({This, motionRecognizer}));
                 false ->
-                (fun(Target_N69074) -> (erlang:get({Target_N69074, '$class'})):processMovedMotionEvent(Target_N69074, X, Y, erlang:get({This, 'DEVICE_ID'}), Button) end)(erlang:get({This, motionRecognizer}))
+                (fun(Target_N69075) -> (erlang:get({Target_N69075, '$class'})):processMovedMotionEvent(Target_N69075, X, Y, erlang:get({This, 'DEVICE_ID'}), Button) end)(erlang:get({This, motionRecognizer}))
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (fun(Target_N69222) -> (erlang:get({Target_N69222, '$class'})):put(Target_N69222, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "mouseMoved", E) end)(erlang:get({This, logUtil}))
+        catch Class_N69045:Exception_N69045:Stack_N69045 when Exception_N69045 =/= '$break', Exception_N69045 =/= '$continue', (not is_tuple(Exception_N69045) orelse (element(1, Exception_N69045) =/= '$return' andalso element(1, Exception_N69045) =/= '$break' andalso element(1, Exception_N69045) =/= '$continue')) ->
+            case allbinary_java:catch_index(Exception_N69045, [['Exception']]) of
+            1 -> E = Exception_N69045,
+            (fun(Target_N69223) -> (erlang:get({Target_N69223, '$class'})):put(Target_N69223, allbinary_java:handout({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "mouseMoved", E) end)(erlang:get({This, logUtil}));
+            _ -> erlang:raise(Class_N69045, Exception_N69045, Stack_N69045) end
         end;
 mouseMoved(This, Argument1, Argument2, Argument3) ->
     'GDGameMIDlet':mouseMoved(This, Argument1, Argument2, Argument3).
@@ -138,18 +157,24 @@ mouseMoved(This, Argument1, Argument2, Argument3) ->
 mouseDragged(This, X, Y, Button) when is_integer(X), is_integer(Y), is_integer(Button) ->
         try
             erlang:put({This, dragged}, true),
-            (fun(Target_N69473) -> (erlang:get({Target_N69473, '$class'})):processDraggedMotionEvent(Target_N69473, X, Y, erlang:get({This, 'DEVICE_ID'}), Button) end)(erlang:get({This, motionRecognizer}))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (fun(Target_N69546) -> (erlang:get({Target_N69546, '$class'})):put(Target_N69546, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "mouseDragged", E) end)(erlang:get({This, logUtil}))
+            (fun(Target_N69474) -> (erlang:get({Target_N69474, '$class'})):processDraggedMotionEvent(Target_N69474, X, Y, erlang:get({This, 'DEVICE_ID'}), Button) end)(erlang:get({This, motionRecognizer}))
+        catch Class_N69435:Exception_N69435:Stack_N69435 when Exception_N69435 =/= '$break', Exception_N69435 =/= '$continue', (not is_tuple(Exception_N69435) orelse (element(1, Exception_N69435) =/= '$return' andalso element(1, Exception_N69435) =/= '$break' andalso element(1, Exception_N69435) =/= '$continue')) ->
+            case allbinary_java:catch_index(Exception_N69435, [['Exception']]) of
+            1 -> E = Exception_N69435,
+            (fun(Target_N69547) -> (erlang:get({Target_N69547, '$class'})):put(Target_N69547, allbinary_java:handout({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "mouseDragged", E) end)(erlang:get({This, logUtil}));
+            _ -> erlang:raise(Class_N69435, Exception_N69435, Stack_N69435) end
         end;
 mouseDragged(This, Argument1, Argument2, Argument3) ->
     'GDGameMIDlet':mouseDragged(This, Argument1, Argument2, Argument3).
 
 mouseWheelMoved(This, X, Y, Button) when is_integer(X), is_integer(Y), is_integer(Button) ->
         try
-            (fun(Target_N69739) -> (erlang:get({Target_N69739, '$class'})):processScrolledMotionEvent(Target_N69739, X, Y, erlang:get({This, 'DEVICE_ID'}), Button) end)(erlang:get({This, motionRecognizer}))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (fun(Target_N69816) -> (erlang:get({Target_N69816, '$class'})):put(Target_N69816, erlang:get({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "mouseWheelMoved", E) end)(erlang:get({This, logUtil}))
+            (fun(Target_N69740) -> (erlang:get({Target_N69740, '$class'})):processScrolledMotionEvent(Target_N69740, X, Y, erlang:get({This, 'DEVICE_ID'}), Button) end)(erlang:get({This, motionRecognizer}))
+        catch Class_N69729:Exception_N69729:Stack_N69729 when Exception_N69729 =/= '$break', Exception_N69729 =/= '$continue', (not is_tuple(Exception_N69729) orelse (element(1, Exception_N69729) =/= '$return' andalso element(1, Exception_N69729) =/= '$break' andalso element(1, Exception_N69729) =/= '$continue')) ->
+            case allbinary_java:catch_index(Exception_N69729, [['Exception']]) of
+            1 -> E = Exception_N69729,
+            (fun(Target_N69817) -> (erlang:get({Target_N69817, '$class'})):put(Target_N69817, allbinary_java:handout({erlang:get({This, commonStrings}), 'EXCEPTION'}), This, "mouseWheelMoved", E) end)(erlang:get({This, logUtil}));
+            _ -> erlang:raise(Class_N69729, Exception_N69729, Stack_N69729) end
         end;
 mouseWheelMoved(This, Argument1, Argument2, Argument3) ->
     'GDGameMIDlet':mouseWheelMoved(This, Argument1, Argument2, Argument3).

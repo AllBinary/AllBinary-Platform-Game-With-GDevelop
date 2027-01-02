@@ -82,7 +82,7 @@ GDSingleAnimationBehaviorFactory::GDSingleAnimationBehaviorFactory(JavaBlank jav
         }
 
         auto GDSingleAnimationBehaviorFactory::instance_owner() -> JavaVar<GDSingleAnimationBehaviorFactory*>& { static JavaOnce<JavaVar<GDSingleAnimationBehaviorFactory*>> value; return value.get([](JavaVar<GDSingleAnimationBehaviorFactory*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDSingleAnimationBehaviorFactory>().get())); }); }
-/*final*/JavaFin<GDSingleAnimationBehaviorFactory*> GDSingleAnimationBehaviorFactory::instance = std::move(GDSingleAnimationBehaviorFactory::instance_owner());
+/*final*/JavaFin<GDSingleAnimationBehaviorFactory*> GDSingleAnimationBehaviorFactory::instance = nullptr;
 
     auto GDSingleAnimationBehaviorFactory::getInstance() -> GDAnimationBehaviorBaseFactory* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 

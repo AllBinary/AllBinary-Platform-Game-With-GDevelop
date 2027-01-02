@@ -764,8 +764,8 @@ executeExtension(This, Names, Objects, Ints, Longs, Floats) when (is_tuple(Names
                 Argument = array:get(I, Objects),
                 case ((erlang:get({This, 'type_pGDInstruction'}) =:= "CopyArgumentToVariable2") andalso (fun(Target_N84643) -> (erlang:get({Target_N84643, '$class'})):isArray(Target_N84643) end)(erlang:get({Argument, '$class'}))) of
                     true ->
-                    Length = 'Array':getLength(Argument),
-                    allbinary_java:took({local, ?MODULE, 'N83744', copy}, 'Array':newInstance((fun(Target_N84826) -> (erlang:get({Target_N84826, '$class'})):getComponentType(Target_N84826) end)(erlang:get({Argument, '$class'})), Length)),
+                    Length = 'JavaArray':getLength(Argument),
+                    allbinary_java:took({local, ?MODULE, 'N83744', copy}, 'JavaArray':newInstance((fun(Target_N84826) -> (erlang:get({Target_N84826, '$class'})):getComponentType(Target_N84826) end)(erlang:get({Argument, '$class'})), Length)),
                     allbinary_java:array_copy_into({local, ?MODULE, 'N83744', copy}, Argument, 0, erlang:get({local, ?MODULE, 'N83744', copy}), 0, Length),
                     (fun(Target_N84934) -> (erlang:get({Target_N84934, '$class'})):put(Target_N84934, array:get(I, Names), allbinary_java:handout({local, ?MODULE, 'N83744', copy})) end)(erlang:get({This, arguments}));
                     false ->
@@ -935,8 +935,8 @@ storageJson(This, Value) ->
             true ->
             Items = 'JSONArray':new(),
             lists:foreach(fun(Index) ->
-                (erlang:get({Items, '$class'})):put(Items, (erlang:get({This, '$class'})):storageJson(This, 'Array':get(Value, Index)))
-            end, allbinary_java:seq(0, 'Array':getLength(Value) - 1)),
+                (erlang:get({Items, '$class'})):put(Items, (erlang:get({This, '$class'})):storageJson(This, 'JavaArray':get(Value, Index)))
+            end, allbinary_java:seq(0, 'JavaArray':getLength(Value) - 1)),
             throw({'$return', Items});
             false -> ok
         end,
@@ -1075,18 +1075,18 @@ copyValue(Source) ->
         end,
         case (fun(Target_N91298) -> (erlang:get({Target_N91298, '$class'})):isArray(Target_N91298) end)(erlang:get({Source, '$class'})) of
             true ->
-            Length = 'Array':getLength(Source),
+            Length = 'JavaArray':getLength(Source),
             Component = (fun(Target_N91402) -> (erlang:get({Target_N91402, '$class'})):getComponentType(Target_N91402) end)(erlang:get({Source, '$class'})),
-            allbinary_java:took({local, ?MODULE, 'N90744', copy}, 'Array':newInstance(Component, Length)),
+            allbinary_java:took({local, ?MODULE, 'N90744', copy}, 'JavaArray':newInstance(Component, Length)),
             case 'Class':isPrimitive(Component) of
                 true ->
                 allbinary_java:array_copy_into({local, ?MODULE, 'N90744', copy}, Source, 0, erlang:get({local, ?MODULE, 'N90744', copy}), 0, Length);
                 false ->
                 lists:foreach(fun(I) ->
-                    allbinary_java:took({local, ?MODULE, 'N90744', child}, 'Array':get(Source, I)),
+                    allbinary_java:took({local, ?MODULE, 'N90744', child}, 'JavaArray':get(Source, I)),
                     case (erlang:get({local, ?MODULE, 'N90744', child}) =/= undefined) of
                         true ->
-                        allbinary_java:array_changed({local, ?MODULE, 'N90744', copy}, 'Array':set(erlang:get({local, ?MODULE, 'N90744', copy}), I, 'GDInstruction':copyValue(allbinary_java:handout({local, ?MODULE, 'N90744', child}))));
+                        allbinary_java:array_changed({local, ?MODULE, 'N90744', copy}, 'JavaArray':set(erlang:get({local, ?MODULE, 'N90744', copy}), I, 'GDInstruction':copyValue(allbinary_java:handout({local, ?MODULE, 'N90744', child}))));
                         false -> ok
                     end
                 end, allbinary_java:seq(0, Length - 1))
@@ -1140,9 +1140,9 @@ copyToArgument(This, Argument, Source) when (is_list(Argument) orelse Argument =
             throw({'$return', true});
             false -> ok
         end,
-        case (((erlang:get({erlang:get({local, ?MODULE, 'N91922', target}), '$class'}) =:= erlang:get({Copy, '$class'})) andalso (fun(Target_N92944) -> (erlang:get({Target_N92944, '$class'})):isArray(Target_N92944) end)(erlang:get({erlang:get({local, ?MODULE, 'N91922', target}), '$class'}))) andalso ('Array':getLength(allbinary_java:handout({local, ?MODULE, 'N91922', target})) =:= 'Array':getLength(Copy))) of
+        case (((erlang:get({erlang:get({local, ?MODULE, 'N91922', target}), '$class'}) =:= erlang:get({Copy, '$class'})) andalso (fun(Target_N92944) -> (erlang:get({Target_N92944, '$class'})):isArray(Target_N92944) end)(erlang:get({erlang:get({local, ?MODULE, 'N91922', target}), '$class'}))) andalso ('JavaArray':getLength(allbinary_java:handout({local, ?MODULE, 'N91922', target})) =:= 'JavaArray':getLength(Copy))) of
             true ->
-            allbinary_java:array_copy_into({local, ?MODULE, 'N91922', target}, Copy, 0, erlang:get({local, ?MODULE, 'N91922', target}), 0, 'Array':getLength(Copy)),
+            allbinary_java:array_copy_into({local, ?MODULE, 'N91922', target}, Copy, 0, erlang:get({local, ?MODULE, 'N91922', target}), 0, 'JavaArray':getLength(Copy)),
             throw({'$return', true});
             false -> ok
         end,
@@ -2495,7 +2495,7 @@ execute(This, Index, Picked) when is_integer(Index), (is_tuple(Picked) orelse Pi
                     false ->
                     case ((Children =/= undefined) andalso (fun(Target_N127399) -> (erlang:get({Target_N127399, '$class'})):isArray(Target_N127399) end)(erlang:get({Children, '$class'}))) of
                     true ->
-                    (fun(Target_N127508) -> (erlang:get({Target_N127508, '$class'})):set(Target_N127508, allbinary_java:handout({local, ?MODULE, 'N113115', owner}), erlang:get({local, ?MODULE, 'N113115', name}), 'Array':newInstance((fun(Target_N127561) -> (erlang:get({Target_N127561, '$class'})):getComponentType(Target_N127561) end)(erlang:get({Children, '$class'})), 0)) end)(erlang:get({This, variables}));
+                    (fun(Target_N127508) -> (erlang:get({Target_N127508, '$class'})):set(Target_N127508, allbinary_java:handout({local, ?MODULE, 'N113115', owner}), erlang:get({local, ?MODULE, 'N113115', name}), 'JavaArray':newInstance((fun(Target_N127561) -> (erlang:get({Target_N127561, '$class'})):getComponentType(Target_N127561) end)(erlang:get({Children, '$class'})), 0)) end)(erlang:get({This, variables}));
                     false ->
                     case allbinary_java:instance_of(Children, 'HashMap') of
                     true ->

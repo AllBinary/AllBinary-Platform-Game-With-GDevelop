@@ -59,7 +59,7 @@ GDStrokeSurface::GDStrokeSurface(JavaBlank javaBlank) {
         }
 
         auto GDStrokeSurface::EMPTY_owner() -> JavaVar<GDStrokeSurface*>& { static JavaOnce<JavaVar<GDStrokeSurface*>> value; return value.get([](JavaVar<GDStrokeSurface*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDStrokeSurface>(javaOrdered(int32_t(0)), int32_t(0)).get())); }); }
-/*final*/JavaFin<GDStrokeSurface*> GDStrokeSurface::EMPTY = std::move(GDStrokeSurface::EMPTY_owner());
+decltype(GDStrokeSurface::EMPTY) GDStrokeSurface::EMPTY = std::move(GDStrokeSurface::EMPTY_owner());
 
 GDStrokeSurface::GDStrokeSurface(int32_t width, int32_t height) : GDStrokeSurface(javaBlankValue) {
             (JavaTemps(), this->javaConstruct(width, height));

@@ -61,7 +61,7 @@ class TempMovementBehavior
              {
 
     private: static JavaVar<TempMovementBehavior*>& NULL_TEMP_MOVEMENT_BEHAVIOR_owner();
-    public: static /*final*/JavaFin<TempMovementBehavior*> NULL_TEMP_MOVEMENT_BEHAVIOR;
+    public: static JavaOwned<JavaVar<TempMovementBehavior*>, &NULL_TEMP_MOVEMENT_BEHAVIOR_owner> NULL_TEMP_MOVEMENT_BEHAVIOR;
 
 
             

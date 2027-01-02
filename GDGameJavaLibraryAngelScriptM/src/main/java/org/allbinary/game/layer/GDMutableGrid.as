@@ -47,8 +47,8 @@ class GDMutableGrid : JObjectBase
         @this.source_GDMutableGrid = array<int>(this.stride_GDMutableGrid * image.getHeight());
         auto jo1 = this.source_GDMutableGrid; image.getRGB(jo1, 0, this.stride_GDMutableGrid, 0, 0, this.stride_GDMutableGrid, image.getHeight());
         @this.solid_GDMutableGrid = array<bool>((size == -1 ? jdiv(size, this.stride_GDMutableGrid) : this.stride_GDMutableGrid / size) * ((size == -1 ? jdiv(size, image.getHeight()) : image.getHeight() / size)));
-        { Iterator@ jeach0 = String::split(collision, ",").iterator(); while (jeach0.hasNext()) {
-            string token = jstringOf(jeach0.next());
+        { auto@ jeach0 = String::split(collision, ","); for (uint jindex0 = 0; jindex0 < jeach0.length(); jindex0++) {
+            string token = jeach0[jindex0];
             if (!String::trim(token).isEmpty()) {
                 this.solid_GDMutableGrid[Integer::parseInt(String::trim(token))] = true;
             }

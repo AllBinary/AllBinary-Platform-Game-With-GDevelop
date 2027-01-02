@@ -60,8 +60,8 @@ class GDMinimap : JObjectBase
     void begin(GDGameLayer@ map, bool follow, bool round, bool rotate, double padding, double range, double speed, double left, double top, double areaWidth, double areaHeight, int shiftX, int shiftY, int64 elapsed)
     {
         this.used_GDMinimap = 0;
-        this.width_GDMinimap = map.gdObject.width_GDMinimap;
-        this.height_GDMinimap = map.gdObject.height_GDMinimap;
+        this.width_GDMinimap = map.gdObject.width;
+        this.height_GDMinimap = map.gdObject.height;
         this.shiftX_GDMinimap = shiftX;
         this.shiftY_GDMinimap = shiftY;
         this.follow_GDMinimap = follow;
@@ -107,7 +107,7 @@ class GDMinimap : JObjectBase
             double dy = double(layer.gdObject.CenterY() + this.shiftY_GDMinimap - layer.viewOriginY) - this.focusY_GDMinimap;
             double x = (dx * cos - dy * sin) * this.scaleX_GDMinimap;
             double y = (dy * cos + dx * sin) * this.scaleY_GDMinimap;
-            int jo1; double distance = (this.round_GDMinimap ? Math::hypot((this.radiusX_GDMinimap == 0 ? jdiv(this.radiusX_GDMinimap, x) : x / this.radiusX_GDMinimap), (this.radiusY_GDMinimap == 0 ? jdiv(this.radiusY_GDMinimap, y) : y / this.radiusY_GDMinimap)) : (((jo1 = Math::abs((this.radiusX_GDMinimap == 0 ? jdiv(this.radiusX_GDMinimap, x) : x / this.radiusX_GDMinimap))) == jo1 || true) ? Math::max(jo1, Math::abs((this.radiusY_GDMinimap == 0 ? jdiv(this.radiusY_GDMinimap, y) : y / this.radiusY_GDMinimap))) : Math::max(jo1, Math::abs((this.radiusY_GDMinimap == 0 ? jdiv(this.radiusY_GDMinimap, y) : y / this.radiusY_GDMinimap)))));
+            double jo1; double distance = (this.round_GDMinimap ? Math::hypot((this.radiusX_GDMinimap == 0 ? jdiv(this.radiusX_GDMinimap, x) : x / this.radiusX_GDMinimap), (this.radiusY_GDMinimap == 0 ? jdiv(this.radiusY_GDMinimap, y) : y / this.radiusY_GDMinimap)) : (((jo1 = Math::abs((this.radiusX_GDMinimap == 0 ? jdiv(this.radiusX_GDMinimap, x) : x / this.radiusX_GDMinimap))) == jo1 || true) ? Math::max(jo1, Math::abs((this.radiusY_GDMinimap == 0 ? jdiv(this.radiusY_GDMinimap, y) : y / this.radiusY_GDMinimap))) : Math::max(jo1, Math::abs((this.radiusY_GDMinimap == 0 ? jdiv(this.radiusY_GDMinimap, y) : y / this.radiusY_GDMinimap)))));
             if (1.0 < distance) {
                 if (!edge) {
                     continue;

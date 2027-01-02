@@ -22,16 +22,19 @@ type BaseOffsetBehavior =
     static member instance with get() : BaseOffsetBehavior = (BaseOffsetBehavior.jclinit(); BaseOffsetBehavior.jcell_instance) and set (jvalue: BaseOffsetBehavior) = (BaseOffsetBehavior.jclinit(); BaseOffsetBehavior.jcell_instance <- jvalue)
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not BaseOffsetBehavior.jclinitDone then
-            BaseOffsetBehavior.jclinitDone <- true
-            BaseOffsetBehavior.jclinitBody()
+        if not BaseOffsetBehavior.jclinitDone then BaseOffsetBehavior.jclinitRun()
+    static member private jclinitRun() : unit =
+        BaseOffsetBehavior.jclinitDone <- true
+        try BaseOffsetBehavior.jclinitBody() with jex -> JR.clinitFailed(jex)
     static member private jclinitBody() : unit =
         BaseOffsetBehavior.jcell_instance <- (new BaseOffsetBehavior())
         ()
     new () =
+        BaseOffsetBehavior.jclinit()
         {  }
     
     static member getInstance() : BaseOffsetBehavior =
+        BaseOffsetBehavior.jclinit()
         BaseOffsetBehavior.instance
     
     abstract PointX : value: int -> int

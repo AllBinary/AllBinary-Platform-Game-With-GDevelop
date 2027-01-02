@@ -68,7 +68,7 @@ GDVariableNameUtil::GDVariableNameUtil(JavaBlank javaBlank) {
         }
 
         auto GDVariableNameUtil::instance_owner() -> JavaVar<GDVariableNameUtil*>& { static JavaOnce<JavaVar<GDVariableNameUtil*>> value; return value.get([](JavaVar<GDVariableNameUtil*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDVariableNameUtil>().get())); }); }
-/*final*/JavaFin<GDVariableNameUtil*> GDVariableNameUtil::instance = std::move(GDVariableNameUtil::instance_owner());
+/*final*/JavaFin<GDVariableNameUtil*> GDVariableNameUtil::instance = nullptr;
 
     auto GDVariableNameUtil::getInstance() -> GDVariableNameUtil* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 

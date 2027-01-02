@@ -75,7 +75,7 @@ class GDBitmapText
              {
 
     private: static JavaVar<GDBitmapText*>& EMPTY_owner();
-    public: static /*final*/JavaFin<GDBitmapText*> EMPTY;
+    public: static JavaOwned<JavaVar<GDBitmapText*>, &EMPTY_owner> EMPTY;
 
     public: using JavaTwoStep = void;
     public: explicit GDBitmapText(JavaBlank javaBlank);

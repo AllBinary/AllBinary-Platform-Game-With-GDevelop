@@ -39,6 +39,7 @@ import qualified Channel -- same package or java.lang
 import qualified GDExtensionSound -- same package or java.lang
 import qualified Number -- same package or java.lang
 import qualified Class -- same package or java.lang
+import qualified Field -- same package or java.lang
 import qualified HashMap -- java.util.HashMap
 import qualified HashSet -- java.util.HashSet
 import qualified Control -- javax.microedition.media.Control
@@ -237,7 +238,7 @@ initFields_ this = do
     jset this.highScoresTitle ("")
     jset this.highScoresNameArray ((jnewArray (0) javaNull))
     jset this.highScoresLongArray ((jnewArray (0) 0 :: JavaArray (Int64)))
-    jset this.masterVolumeField (100.0)
+    jset this.masterVolumeField ((100 :: Double))
     jset this.pendingSoundPositions =<< (HashMap.new_)
     jset this.songShare (100)
     jset this.soundShare (100)
@@ -289,9 +290,10 @@ extensionNode_impl this !name registryObject_ = do
     let registry = jtoObject registryObject_
     javaCatchReturn $ do
         (HashMap.containsKey ((jget (this).extensionNodes)) name) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
-            javaReturn =<< (HashMap.get ((jget (this).extensionNodes)) name)
-        hoisted_N66330 <- (Class.get ((jio (Class.getField ((jio (jobjectGetClass registry))) name))) registry)
-        jpure ((javaCast hoisted_N66330 :: GDNode.GDNode))
+            hoisted_N66318 <- (HashMap.get ((jget (this).extensionNodes)) name)
+            javaReturn ((javaCast hoisted_N66318 :: GDNode.GDNode))
+        hoisted_N66374 <- (Field.get ((jio (Class.getField ((jio (jobjectGetClass registry))) name))) registry)
+        jpure ((javaCast hoisted_N66374 :: GDNode.GDNode))
 
 
 positionSound :: (JavaObjectClass this_) => this_ -> Int -> Double -> Double -> Double -> IO (())
@@ -303,9 +305,10 @@ positionSound_super object_ a1 a2 a3 a4 = (positionSound_impl (javaCast object_ 
 positionSound_impl :: GDGlobals -> Int -> Double -> Double -> Double -> IO (())
 positionSound_impl this !index !x !y !z = do
     javaCatchReturn $ do
-        sound <- (fmap (\value_ -> javaCast value_ :: Channel.Channel) (HashMap.get ((jget (this).soundChannels)) index))
+        hoisted_N68504 <- (HashMap.get ((jget (this).soundChannels)) (index))
+        sound <- jpure ((javaCast hoisted_N68504 :: Channel.Channel))
         when (sound == javaNull) $ do
-            Control.Monad.void (HashMap.put ((jget (this).pendingSoundPositions)) index (jarrayFromList [x, y, z] :: JavaArray Double))
+            Control.Monad.void (HashMap.put ((jget (this).pendingSoundPositions)) (index) (jarrayFromList [x, y, z] :: JavaArray Double))
             javaReturn (())
         jset (sound).spatial (True)
         jset (sound).x (x)
@@ -354,9 +357,9 @@ setPlaybackVolume_super object_ a1 a2 = (setPlaybackVolume_impl (javaCast object
 
 setPlaybackVolume_impl :: GDGlobals -> PlayerComposite.PlayerComposite -> Int -> IO (())
 setPlaybackVolume_impl this player !requested = do
-        hoisted_N69290 <- (HashMap.containsKey ((jget (this).songVolumes)) player)
-        share <- jpure ((if hoisted_N69290 then (jget (this).songShare) else (jget (this).soundShare)))
-        level <- jpure ((Prelude.fromInteger (jnumericInteger (jroundd (((((Prelude.fromIntegral requested) * (jget (this).masterVolumeField)) / 100.0) * (Prelude.fromIntegral share)) / 100.0)))))
+        hoisted_N69687 <- (HashMap.containsKey ((jget (this).songVolumes)) player)
+        share <- jpure ((if hoisted_N69687 then (jget (this).songShare) else (jget (this).soundShare)))
+        level <- jpure ((jint (Prelude.fromIntegral (jroundd ((((((Prelude.fromIntegral requested)) * (jget (this).masterVolumeField)) / ((100 :: Double))) * ((Prelude.fromIntegral share))) / ((100 :: Double)))))))
         Control.Monad.void (PlayerComposite.setVolume player level level)
         pure ()
 
@@ -369,7 +372,7 @@ setSongVolume_super object_ a1 a2 = (setSongVolume_impl (javaCast object_ :: GDG
 
 setSongVolume_impl :: GDGlobals -> PlayerComposite.PlayerComposite -> Int -> IO (())
 setSongVolume_impl this player !requested = do
-        Control.Monad.void (HashMap.put ((jget (this).songVolumes)) player requested)
+        Control.Monad.void (HashMap.put ((jget (this).songVolumes)) player (requested))
         Control.Monad.void (GDGlobals.setPlaybackVolume this player requested)
         pure ()
 
@@ -399,8 +402,8 @@ setVolumeShares_impl this !songShare !soundShare = do
         jset (this).songShare (songShare)
         jset (this).soundShare (soundShare)
         (HashMap.keySet ((jget (this).songVolumes))) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: PlayerComposite.PlayerComposite) >>= \player -> javaIteration (pure ()) $ do
-            hoisted_N69970 <- (HashMap.get ((jget (this).songVolumes)) (jget player))
-            Control.Monad.void (GDGlobals.setPlaybackVolume this (jget player) (hoisted_N69970))
+            hoisted_N70503 <- (HashMap.get ((jget (this).songVolumes)) (jget player))
+            Control.Monad.void (GDGlobals.setPlaybackVolume this (jget player) ((javaCast hoisted_N70503 :: Int)))
         (HashMap.values ((jget (this).soundChannels))) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: Channel.Channel) >>= \channel -> javaIteration (pure ()) $ do
             Control.Monad.void (Channel.setVolume ((jget channel)) (jget ((jget channel)).volume))
         (HashMap.values ((jget (this).musicChannels))) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: Channel.Channel) >>= \channel -> javaIteration (pure ()) $ do
@@ -416,7 +419,7 @@ setMasterVolume_super object_ a1 = (setMasterVolume_impl (javaCast object_ :: GD
 
 setMasterVolume_impl :: GDGlobals -> Double -> IO (())
 setMasterVolume_impl this !value = do
-        jset (this).masterVolumeField ((jmax (0) (jmin (100) (value))))
+        jset (this).masterVolumeField ((jmax (0 :: Double) (jmin (100 :: Double) (value))))
         (HashMap.values ((jget (this).soundChannels))) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: Channel.Channel) >>= \channel -> javaIteration (pure ()) $ do
             Control.Monad.void (Channel.setVolume ((jget channel)) (jget ((jget channel)).volume))
         (HashMap.values ((jget (this).musicChannels))) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: Channel.Channel) >>= \channel -> javaIteration (pure ()) $ do
@@ -449,10 +452,10 @@ playExtensionSound_j2_impl this !name !volume = do
         when ((((Prelude.not (Data.List.isSuffixOf ".wav" name)) || (Data.List.isInfixOf "/" name)) || (Data.List.isInfixOf "\\" name)) || (Data.List.isInfixOf ".." name)) $ do
             javaThrow ((JavaException "IllegalArgumentException" "Expected a packaged WAV resource"))
         (HashMap.containsKey ((jget (this).extensionSounds)) name) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
-            hoisted_N71259 <- (GDExtensionSound.new_1 name)
-            Control.Monad.void (HashMap.put ((jget (this).extensionSounds)) name (hoisted_N71259))
-        hoisted_N71318 <- (HashMap.get ((jget (this).extensionSounds)) name)
-        player <- (GDGlobals.prepareAudio this (hoisted_N71318))
+            hoisted_N71941 <- (GDExtensionSound.new_1 name)
+            Control.Monad.void (HashMap.put ((jget (this).extensionSounds)) name (hoisted_N71941))
+        hoisted_N72010 <- (HashMap.get ((jget (this).extensionSounds)) name)
+        player <- (GDGlobals.prepareAudio this (javaCast hoisted_N72010 :: Sound.Sound))
         Control.Monad.void (GDGlobals.setPlaybackVolume this player volume)
         Control.Monad.void (PlayerComposite.start player)
         pure ()
@@ -476,10 +479,10 @@ prepareAudio_super object_ a1 = (prepareAudio_impl (javaCast object_ :: GDGlobal
 prepareAudio_impl :: GDGlobals -> Sound.Sound -> IO (PlayerComposite.PlayerComposite)
 prepareAudio_impl this sound = do
         Control.Monad.void (HashSet.add ((jget (this).loadedSounds)) sound)
-        (Sound.getPlayerP sound) >>= \javaGuardValue_ -> when (javaGuardValue_ == NoPlayer.nO_PLAYER) $ do
+        (Sound.getPlayerP sound) >>= \javaGuardValue_ -> when ((jtoObject javaGuardValue_) == (jtoObject NoPlayer.nO_PLAYER)) $ do
             Control.Monad.void (Sound.init sound)
-        hoisted_N71611 <- (Sound.getPlayerP sound)
-        jpure ((javaCast hoisted_N71611 :: PlayerComposite.PlayerComposite))
+        hoisted_N72344 <- (Sound.getPlayerP sound)
+        jpure ((javaCast hoisted_N72344 :: PlayerComposite.PlayerComposite))
 
 
 -- throws Exception
@@ -492,8 +495,8 @@ includeLoadedAudio_super object_ a1 = (includeLoadedAudio_impl (javaCast object_
 includeLoadedAudio_impl :: GDGlobals -> BasicArrayList.BasicArrayList -> IO (())
 includeLoadedAudio_impl this sounds = do
         forM_ [0 .. (jio (BasicArrayList.size sounds)) - 1] $ \i -> javaIteration (pure ()) $ do
-            hoisted_N71739 <- (BasicArrayList.get sounds i)
-            Control.Monad.void (HashSet.add ((jget (this).loadedSounds)) (javaCast hoisted_N71739 :: Sound.Sound))
+            hoisted_N72485 <- (BasicArrayList.get sounds i)
+            Control.Monad.void (HashSet.add ((jget (this).loadedSounds)) (javaCast hoisted_N72485 :: Sound.Sound))
         pure ()
 
 
@@ -522,7 +525,7 @@ removeChannels :: HashMap.HashMap -> Player.Player -> IO (())
 removeChannels channels player = do
         matching <- (HashSet.new_)
         (HashMap.keySet channels) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: Int) >>= \index -> javaIteration (pure ()) $ do
-            readIORef ((jio (HashMap.get channels (jget index)))).player >>= \javaGuardValue_ -> when (javaGuardValue_ == player) $ do
+            readIORef (((javaCast (jio (HashMap.get channels (jget index))) :: Channel.Channel))).player >>= \javaGuardValue_ -> when ((jtoObject javaGuardValue_) == (jtoObject player)) $ do
                 Control.Monad.void (HashSet.add matching (jget index))
         jpure (matching) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: Int) >>= \index -> javaIteration (pure ()) $ do
             Control.Monad.void (HashMap.remove channels (jget index))
@@ -540,7 +543,7 @@ unloadAudio_impl :: GDGlobals -> Sound.Sound -> IO (())
 unloadAudio_impl this sound = do
     javaCatchReturn $ do
         Control.Monad.void (HashSet.remove ((jget (this).loadedSounds)) sound)
-        (Sound.getPlayerP sound) >>= \javaGuardValue_ -> when (javaGuardValue_ == NoPlayer.nO_PLAYER) $ do
+        (Sound.getPlayerP sound) >>= \javaGuardValue_ -> when ((jtoObject javaGuardValue_) == (jtoObject NoPlayer.nO_PLAYER)) $ do
             javaReturn (())
         player <- (Sound.getPlayerP sound)
         Control.Monad.void (GDGlobals.removeChannels (jget (this).soundChannels) player)
@@ -549,7 +552,7 @@ unloadAudio_impl this sound = do
         Control.Monad.void (Player.stop player)
         Control.Monad.void (Player.deallocate player)
         Control.Monad.void (Player.close player)
-        Control.Monad.void (Sound.setPlayerP sound (NoPlayer.nO_PLAYER))
+        Control.Monad.void (Sound.setPlayerP sound (javaCast NoPlayer.nO_PLAYER))
     pure ()
 
 
@@ -561,7 +564,8 @@ musicPaused_super object_ a1 = (musicPaused_impl (javaCast object_ :: GDGlobals)
 
 musicPaused_impl :: GDGlobals -> Int -> IO (Bool)
 musicPaused_impl this !index = do
-        music <- (fmap (\value_ -> javaCast value_ :: Channel.Channel) (HashMap.get ((jget (this).musicChannels)) index))
+        hoisted_N74008 <- (HashMap.get ((jget (this).musicChannels)) (index))
+        music <- jpure ((javaCast hoisted_N74008 :: Channel.Channel))
         jpure (((music /= javaNull) && (jget (music).paused)))
 
 
@@ -573,7 +577,8 @@ musicPlaying_super object_ a1 = (musicPlaying_impl (javaCast object_ :: GDGlobal
 
 musicPlaying_impl :: GDGlobals -> Int -> IO (Bool)
 musicPlaying_impl this !index = do
-        music <- (fmap (\value_ -> javaCast value_ :: Channel.Channel) (HashMap.get ((jget (this).musicChannels)) index))
+        hoisted_N74198 <- (HashMap.get ((jget (this).musicChannels)) (index))
+        music <- jpure ((javaCast hoisted_N74198 :: Channel.Channel))
         jpure ((((music /= javaNull) && (Prelude.not (jget (music).paused))) && ((jio (PlayerComposite.getState ((jget (music).player)))) == Player.sTARTED)))
 
 
@@ -585,7 +590,8 @@ soundPaused_super object_ a1 = (soundPaused_impl (javaCast object_ :: GDGlobals)
 
 soundPaused_impl :: GDGlobals -> Int -> IO (Bool)
 soundPaused_impl this !index = do
-        channel <- (fmap (\value_ -> javaCast value_ :: Channel.Channel) (HashMap.get ((jget (this).soundChannels)) index))
+        hoisted_N74452 <- (HashMap.get ((jget (this).soundChannels)) (index))
+        channel <- jpure ((javaCast hoisted_N74452 :: Channel.Channel))
         jpure (((channel /= javaNull) && (jget (channel).paused)))
 
 
@@ -598,7 +604,8 @@ soundStopped_super object_ a1 = (soundStopped_impl (javaCast object_ :: GDGlobal
 soundStopped_impl :: GDGlobals -> Int -> IO (Bool)
 soundStopped_impl this !index = do
     javaCatchReturn $ do
-        channel <- (fmap (\value_ -> javaCast value_ :: Channel.Channel) (HashMap.get ((jget (this).soundChannels)) index))
+        hoisted_N74642 <- (HashMap.get ((jget (this).soundChannels)) (index))
+        channel <- jpure ((javaCast hoisted_N74642 :: Channel.Channel))
         when (channel == javaNull) $ do
             javaReturn (True :: Bool)
         readIORef (channel).paused >>= \javaGuardValue_ -> when javaGuardValue_ $ do
@@ -617,8 +624,8 @@ channelIndex_impl :: GDGlobals -> GDNode.GDNode -> String -> IO (Int)
 channelIndex_impl this expression !argument = do
         objects <- jpure ((jarrayFromList [(jtoObject ""), (jtoObject argument)]))
         Control.Monad.void (GDNode.processExtensionParams expression objects (jnewArray (2) 0 :: JavaArray (Int)) (jnewArray (2) 0 :: JavaArray (Int64)) (jnewArray (2) 0.0 :: JavaArray (Float)))
-        hoisted_N74163 <- (GDNode.getReturnValue expression)
-        (Number.intValue (((javaCast hoisted_N74163 :: Number.Number))))
+        hoisted_N75254 <- (GDNode.getReturnValue expression)
+        (Number.intValue (((javaCast hoisted_N75254 :: Number.Number))))
 
 
 channelList :: (JavaObjectClass this_) => this_ -> JavaArray (BasicArrayList.BasicArrayList) -> Int -> IO (BasicArrayList.BasicArrayList)
@@ -634,10 +641,11 @@ channelList_impl this channels !index = do
             javaReturn ((jindex channels (index)))
         when (index < 0) $ do
             javaThrow ((JavaException "IllegalArgumentException" (jconcatStrings [("Negative channel "), (javaToString index)])))
-        (HashMap.containsKey ((jget (this).extraChannels)) index) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
-            hoisted_N74492 <- (BasicArrayListD.new_)
-            Control.Monad.void (HashMap.put ((jget (this).extraChannels)) index (hoisted_N74492))
-        (HashMap.get ((jget (this).extraChannels)) index)
+        (HashMap.containsKey ((jget (this).extraChannels)) (index)) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
+            hoisted_N75650 <- (BasicArrayListD.new_)
+            Control.Monad.void (HashMap.put ((jget (this).extraChannels)) (index) (hoisted_N75650))
+        hoisted_N75675 <- (HashMap.get ((jget (this).extraChannels)) (index))
+        jpure ((javaCast hoisted_N75675 :: BasicArrayList.BasicArrayList))
 
 
 -- throws Exception
@@ -649,7 +657,8 @@ stopSoundChannel_super object_ a1 = (stopSoundChannel_impl (javaCast object_ :: 
 
 stopSoundChannel_impl :: GDGlobals -> Int -> IO (())
 stopSoundChannel_impl this !index = do
-        channel <- (fmap (\value_ -> javaCast value_ :: Channel.Channel) (HashMap.remove ((jget (this).soundChannels)) index))
+        hoisted_N75832 <- (HashMap.remove ((jget (this).soundChannels)) (index))
+        channel <- jpure ((javaCast hoisted_N75832 :: Channel.Channel))
         when (channel /= javaNull) $ do
             Control.Monad.void (PlayerComposite.stop ((jget (channel).player)))
         pure ()
@@ -664,7 +673,8 @@ stopMusicChannel_super object_ a1 = (stopMusicChannel_impl (javaCast object_ :: 
 
 stopMusicChannel_impl :: GDGlobals -> Int -> IO (())
 stopMusicChannel_impl this !index = do
-        channel <- (fmap (\value_ -> javaCast value_ :: Channel.Channel) (HashMap.remove ((jget (this).musicChannels)) index))
+        hoisted_N76046 <- (HashMap.remove ((jget (this).musicChannels)) (index))
+        channel <- jpure ((javaCast hoisted_N76046 :: Channel.Channel))
         when (channel /= javaNull) $ do
             Control.Monad.void (PlayerComposite.stop ((jget (channel).player)))
         pure ()
@@ -674,19 +684,19 @@ pitch :: Channel.Channel -> IO (Double)
 pitch channel = do
     javaCatchReturn $ do
         when (channel == javaNull) $ do
-            javaReturn (1.0 :: Double)
+            javaReturn ((1 :: Double) :: Double)
         control <- (PlayerComposite.getControl ((jget (channel).player)) "RateControl")
         when (javaInstanceOf control "RateControl") $ do
-            hoisted_N75117 <- (RateControl.getRate (((javaCast control :: RateControl.RateControl))))
-            javaReturn ((hoisted_N75117 / 100000.0) :: Double)
-        jpure (1.0)
+            hoisted_N76399 <- (RateControl.getRate (((javaCast control :: RateControl.RateControl))))
+            javaReturn ((((Prelude.fromIntegral hoisted_N76399)) / 100000.0) :: Double)
+        jpure ((1 :: Double))
 
 
 applyPitch :: PlayerComposite.PlayerComposite -> Double -> IO (())
 applyPitch player !pitch = do
         control <- (PlayerComposite.getControl player "RateControl")
         when (javaInstanceOf control "RateControl") $ do
-            Control.Monad.void (RateControl.setRate (((javaCast control :: RateControl.RateControl))) (Prelude.fromInteger (jnumericInteger (jroundd ((jmax (0.5) (jmin (4) (pitch))) * 100000.0)))))
+            Control.Monad.void (RateControl.setRate (((javaCast control :: RateControl.RateControl))) (jint (Prelude.fromIntegral (jroundd ((jmax (0.5) (jmin (4 :: Double) (pitch))) * ((100000 :: Double)))))))
         pure ()
 
 
@@ -698,9 +708,10 @@ trackSound_super object_ a1 a2 a3 = (trackSound_impl (javaCast object_ :: GDGlob
 
 trackSound_impl :: GDGlobals -> Int -> PlayerComposite.PlayerComposite -> Int -> IO (())
 trackSound_impl this !index player !volume = do
-        hoisted_N75547 <- (Channel.new_3 this player volume)
-        Control.Monad.void (HashMap.put ((jget (this).soundChannels)) index (hoisted_N75547))
-        pending <- (fmap (\value_ -> javaCast value_ :: JavaArray (Double)) (HashMap.remove ((jget (this).pendingSoundPositions)) index))
+        hoisted_N76903 <- (Channel.new_3 this player volume)
+        Control.Monad.void (HashMap.put ((jget (this).soundChannels)) (index) (hoisted_N76903))
+        hoisted_N76963 <- (HashMap.remove ((jget (this).pendingSoundPositions)) (index))
+        pending <- jpure ((javaCast hoisted_N76963 :: JavaArray (Double)))
         when (pending /= javaNull) $ do
             Control.Monad.void (GDGlobals.positionSound this index (jindex pending (0)) (jindex pending (1)) (jindex pending (2)))
         pure ()
@@ -714,9 +725,9 @@ trackMusic_super object_ a1 a2 a3 = (trackMusic_impl (javaCast object_ :: GDGlob
 
 trackMusic_impl :: GDGlobals -> Int -> PlayerComposite.PlayerComposite -> Int -> IO (())
 trackMusic_impl this !index player !volume = do
-        Control.Monad.void (HashMap.put ((jget (this).songVolumes)) player volume)
-        hoisted_N75929 <- (Channel.new_3 this player volume)
-        Control.Monad.void (HashMap.put ((jget (this).musicChannels)) index (hoisted_N75929))
+        Control.Monad.void (HashMap.put ((jget (this).songVolumes)) player (volume))
+        hoisted_N77374 <- (Channel.new_3 this player volume)
+        Control.Monad.void (HashMap.put ((jget (this).musicChannels)) (index) (hoisted_N77374))
         pure ()
 
 -- Java nested class Channel: move it to its own module Channel

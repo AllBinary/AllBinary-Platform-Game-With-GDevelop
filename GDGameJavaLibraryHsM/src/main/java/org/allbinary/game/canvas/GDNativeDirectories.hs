@@ -85,12 +85,12 @@ installConfigured = do
         when (Prelude.null root) $ do
             javaReturn (())
         Control.Exception.handle (\(javaCaught_ :: JavaException) -> if jexceptionIs javaCaught_ "IOException" || jexceptionIs javaCaught_ "SecurityException" then (let invalidRoot = javaCaught_ in do
-            hoisted_N65972 <- (GDDirectories.new_)
-            Control.Monad.void (GDDirectories.install (hoisted_N65972))
+            hoisted_N65989 <- (GDDirectories.new_)
+            Control.Monad.void (GDDirectories.install (hoisted_N65989))
             ) else throwIO javaCaught_) $ do
-            hoisted_N65912 <- (File.new_1 root)
-            hoisted_N65899 <- (new_1 (hoisted_N65912))
-            Control.Monad.void (GDDirectories.install (javaCast hoisted_N65899))
+            hoisted_N65925 <- (File.new_1 root)
+            hoisted_N65910 <- (new_1 (hoisted_N65925))
+            Control.Monad.void (GDDirectories.install (javaCast hoisted_N65910))
     pure ()
 
 new_1 :: File.File -> IO GDNativeDirectories
@@ -104,11 +104,11 @@ init_1 this root = do
         GDDirectories.init_ this.base
         initFields_ this
         approved <- (GDNativeDirectories.existing root)
-        hoisted_N66156 <- (File.new_2 approved "Desktop")
-        assignedValue <- (GDNativeDirectories.existing (hoisted_N66156))
+        hoisted_N66188 <- (File.new_2 approved "Desktop")
+        assignedValue <- (GDNativeDirectories.existing (hoisted_N66188))
         jset (this).desktop (assignedValue)
-        hoisted_N66222 <- (File.new_2 approved "Documents")
-        assignedValue <- (GDNativeDirectories.existing (hoisted_N66222))
+        hoisted_N66269 <- (File.new_2 approved "Documents")
+        assignedValue <- (GDNativeDirectories.existing (hoisted_N66269))
         jset (this).documents (assignedValue)
         pure ()
 
@@ -150,13 +150,13 @@ validLeaf !name = do
             javaReturn (False :: Bool)
         forM_ [0 .. (Prelude.length name) - 1] $ \index -> javaIteration (pure ()) $ do
             c <- jpure ((name Prelude.!! index))
-            when (((((Prelude.not (Data.Char.isAlphaNum c)) && (c /= ' ')) && (c /= '_')) && (c /= '-')) && (c /= '.')) $ do
+            when (((((Prelude.not (Data.Char.isAlphaNum c)) && (((Prelude.fromIntegral (Prelude.fromEnum c))) /= (Prelude.fromIntegral (Prelude.fromEnum (' ' :: Char))))) && (((Prelude.fromIntegral (Prelude.fromEnum c))) /= (Prelude.fromIntegral (Prelude.fromEnum ('_' :: Char))))) && (((Prelude.fromIntegral (Prelude.fromEnum c))) /= (Prelude.fromIntegral (Prelude.fromEnum ('-' :: Char))))) && (((Prelude.fromIntegral (Prelude.fromEnum c))) /= (Prelude.fromIntegral (Prelude.fromEnum ('.' :: Char))))) $ do
                 javaReturn (False :: Bool)
         dot <- jpure ((jstringIndexOf name '.' 0))
         base_ <- jpure ((jstringTrim ((if (dot < 0) then name else (Prelude.take ((dot) - (0)) (Prelude.drop (0) name))))))
         when (((((Prelude.null base_) || (Prelude.map Data.Char.toLower base_ == Prelude.map Data.Char.toLower "con")) || (Prelude.map Data.Char.toLower base_ == Prelude.map Data.Char.toLower "prn")) || (Prelude.map Data.Char.toLower base_ == Prelude.map Data.Char.toLower "aux")) || (Prelude.map Data.Char.toLower base_ == Prelude.map Data.Char.toLower "nul")) $ do
             javaReturn (False :: Bool)
-        jpure (((((Prelude.length base_) /= 4) || (Prelude.not (Data.Char.isDigit (base_ Prelude.!! 3)))) || (((Prelude.not (jio (String.regionMatches base_ True 0 "com" 0 3))) && (Prelude.not (jio (String.regionMatches base_ True 0 "lpt" 0 3)))))))
+        jpure (((((Prelude.length base_) /= 4) || (Prelude.not (Data.Char.isDigit (base_ Prelude.!! 3)))) || (((Prelude.not (jstringRegionMatches base_ True 0 "com" 0 3)) && (Prelude.not (jstringRegionMatches base_ True 0 "lpt" 0 3))))))
 
 
 makeDirectory :: (JavaObjectClass this_) => this_ -> String -> IO (Bool)
@@ -178,12 +178,11 @@ makeDirectory_impl this !path = do
                 jset parent ((jget (this).documents))
             else do
                 javaReturn (False :: Bool)
-            hoisted_N67945 <- (File.length ((jio (File.getPath ((jget parent))))))
-            leaf <- jpure ((Prelude.drop (hoisted_N67945 + 1) path))
+            leaf <- jpure ((Prelude.drop (jint ((Prelude.length (jio (File.getPath ((jget parent))))) + 1)) path))
             (GDNativeDirectories.validLeaf leaf) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
                 javaReturn (False :: Bool)
-            hoisted_N68074 <- (GDNativeDirectories.existing (jget parent))
-            child <- (File.new_2 (hoisted_N68074) leaf)
+            hoisted_N68401 <- (GDNativeDirectories.existing (jget parent))
+            child <- (File.new_2 (hoisted_N68401) leaf)
             when ((Prelude.not (jio (File.equals child (jio (File.getCanonicalFile child))))) || (jio (AbFileSystem.isDirectoryOrFile ((jio (AbFileSystem.getInstance))) (jio (File.getPath child))))) $ do
                 javaReturn (False :: Bool)
             javaReturn =<< (File.mkdir child)

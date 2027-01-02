@@ -92,7 +92,7 @@ GDIndividualAnimationBehavior::GDIndividualAnimationBehavior(JavaBlank javaBlank
         }
 
         auto GDIndividualAnimationBehavior::instance_owner() -> JavaVar<GDIndividualAnimationBehavior*>& { static JavaOnce<JavaVar<GDIndividualAnimationBehavior*>> value; return value.get([](JavaVar<GDIndividualAnimationBehavior*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDIndividualAnimationBehavior>().get())); }); }
-/*final*/JavaFin<GDIndividualAnimationBehavior*> GDIndividualAnimationBehavior::instance = std::move(GDIndividualAnimationBehavior::instance_owner());
+/*final*/JavaFin<GDIndividualAnimationBehavior*> GDIndividualAnimationBehavior::instance = nullptr;
 
     auto GDIndividualAnimationBehavior::getInstance() -> GDIndividualAnimationBehavior* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 

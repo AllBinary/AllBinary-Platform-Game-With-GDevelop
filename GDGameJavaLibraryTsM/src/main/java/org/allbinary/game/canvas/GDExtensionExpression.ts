@@ -307,7 +307,7 @@ layers.add(group.get(i) as GDGameLayer);
                                     }
                                 
                              else 
-                        if(((value: any) => Array.isArray(value))(value))
+                        if(((value: any) => globalThis.Array.isArray(value))(value))
                         
                                     {
                                     
@@ -481,7 +481,7 @@ keys.add(String(key));
                                     }
                                 
                              else 
-                        if(Array.isArray(container))
+                        if(globalThis.Array.isArray(container))
                         
                                     {
                                     
@@ -825,7 +825,7 @@ this.variables.set(layer.gdObject, key, true);
     let start: number = (parameters.length > 0 && ((parameters[0].length === 0) || callerSlot) ? 1 : 0);;
     
 
-    let args: any[] = new Array((parameters.length +1 | 0)).fill(null);;
+    let args: any[] = new globalThis.Array((parameters.length +1 | 0)).fill(null);;
     
 
 
@@ -928,7 +928,7 @@ System.arraycopy(args, 3, args, 1, (target -1 | 0));
                                     
     let getter: GDNode = this.game.extensionNode(getterName, this.registry)!;;
     
-getter.processExtensionParams(args, new Array(args.length).fill(0), new Array(args.length).fill(0), new Array(args.length).fill(0));
+getter.processExtensionParams(args, new globalThis.Array(args.length).fill(0), new globalThis.Array(args.length).fill(0), new globalThis.Array(args.length).fill(0));
     
 
     let previous: number = jr$num(getter.getReturnValue() as Number);;
@@ -982,7 +982,7 @@ args[target]= value;
 
                                     }
                                 
-function_.processExtensionParams(args, new Array(args.length).fill(0), new Array(args.length).fill(0), new Array(args.length).fill(0));
+function_.processExtensionParams(args, new globalThis.Array(args.length).fill(0), new globalThis.Array(args.length).fill(0), new globalThis.Array(args.length).fill(0));
     
 
 
@@ -1960,7 +1960,7 @@ this.variables.set(owner.gdObject, path, initial);
     
 node.processExtensionParams([
 this,owner,behavior
-                                                ], new Array(3).fill(0), new Array(3).fill(0), new Array(3).fill(0));
+                                                ], new globalThis.Array(3).fill(0), new globalThis.Array(3).fill(0), new globalThis.Array(3).fill(0));
     
 
 
@@ -3045,7 +3045,7 @@ this.variables.set(this.target(parameters[0]!)!.gdObject, path, this.truth(param
                                                             this,this.target(parameters[0]!), parameters[1],(this.number(parameters[3]!))
                                                         ];;
     
-node.processExtensionParams(objects, new Array(4).fill(0), new Array(4).fill(0), new Array(4).fill(0));
+node.processExtensionParams(objects, new globalThis.Array(4).fill(0), new globalThis.Array(4).fill(0), new globalThis.Array(4).fill(0));
     
 
 
@@ -3234,7 +3234,7 @@ this.registry= registry;
  try { 
                         if(objects != 
                                     null
-                                 && objects.length > 0 && ((value: any) => Array.isArray(value))(objects[0]!))
+                                 && objects.length > 0 && ((value: any) => globalThis.Array.isArray(value))(objects[0]!))
                         
                                     {
                                     
@@ -3278,7 +3278,7 @@ this.result= (frame.hasReturn ? frame.returned : (frame.result));
             
     applyTo(caller: GDInstruction, layer: GDGameLayer, defaults: string[][]){
 
-    let args: any[] = new Array(this.names.length).fill(null);;
+    let args: any[] = new globalThis.Array(this.names.length).fill(null);;
     
 args[0]= defaults;
     
@@ -3313,7 +3313,7 @@ args[2]= caller.p(1);
                             
 }
 
-this.processExtensionParams(args, new Array(args.length).fill(0), new Array(args.length).fill(0), new Array(args.length).fill(0));
+this.processExtensionParams(args, new globalThis.Array(args.length).fill(0), new globalThis.Array(args.length).fill(0), new globalThis.Array(args.length).fill(0));
     
 }
 
@@ -3362,7 +3362,7 @@ frame.collect(params[0]!, layers);
                                     }
                                 
 
-    let args: any[] = new Array(this.names.length).fill(null);;
+    let args: any[] = new globalThis.Array(this.names.length).fill(null);;
     
 args[1]= layer;
     
@@ -3418,7 +3418,7 @@ args[1]= layer;
 
                                     }
                                 
-this.processExtensionParams(args, new Array(args.length).fill(0), new Array(args.length).fill(0), new Array(args.length).fill(0));
+this.processExtensionParams(args, new globalThis.Array(args.length).fill(0), new globalThis.Array(args.length).fill(0), new globalThis.Array(args.length).fill(0));
     
 }
 
@@ -3466,7 +3466,7 @@ this.processExtensionParams(args, new Array(args.length).fill(0), new Array(args
                                                             defaults,layer,behavior
                                                         ];;
     
-this.processExtensionParams(parameters, new Array(3).fill(0), new Array(3).fill(0), new Array(3).fill(0));
+this.processExtensionParams(parameters, new globalThis.Array(3).fill(0), new globalThis.Array(3).fill(0), new globalThis.Array(3).fill(0));
     
 variables.set(layer.gdObject, initialized, true);
     
@@ -3502,7 +3502,7 @@ variables.set(layer.gdObject, initialized, true);
                                                             defaults,layer,behavior
                                                         ];;
     
-this.processExtensionParams(parameters, new Array(3).fill(0), new Array(3).fill(0), new Array(3).fill(0));
+this.processExtensionParams(parameters, new globalThis.Array(3).fill(0), new globalThis.Array(3).fill(0), new globalThis.Array(3).fill(0));
     
 }
 

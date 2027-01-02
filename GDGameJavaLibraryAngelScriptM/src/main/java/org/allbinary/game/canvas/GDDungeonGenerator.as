@@ -8,7 +8,7 @@ class GDDungeonGenerator : JObjectBase
     int width;
     int height;
     int[]@ tiles;
-    ArrayList@ rooms;
+    ArrayList@ rooms_jfield;
     int steps;
     int restarts;
 
@@ -19,7 +19,7 @@ class GDDungeonGenerator : JObjectBase
     
     
     
-    @this.rooms = ArrayList().jinit_ArrayList();
+    @this.rooms_jfield = ArrayList().jinit_ArrayList();
     
     
     }
@@ -63,7 +63,7 @@ class GDDungeonGenerator : JObjectBase
         if (minW > this.width - 2 || minH > this.height - 2) {
             return;
         }
-        for (int attempt = 0; attempt < attempts && this.rooms.size() < count; attempt++) {
+        for (int attempt = 0; attempt < attempts && this.rooms_jfield.size() < count; attempt++) {
             auto jo1 = Math::max(1, minW); int w = this.range(jo1, Math::min(this.width - 2, maxW));
             auto jo2 = Math::max(1, minH); int h = this.range(jo2, Math::min(this.height - 2, maxH));
             int x = this.range(1, this.width - w - 1);
@@ -71,14 +71,14 @@ class GDDungeonGenerator : JObjectBase
             if (!this.free(x, y, w, h)) {
                 continue;
             }
-            this.rooms.add(jbox(array<int> = {x, y, w, h}));
+            this.rooms_jfield.add(jbox(array<int> = {x, y, w, h}));
             for (int row = y; row < y + h; row++) {
                 for (int col = x; col < x + w; col++) {
-                    this.tiles[row * this.width + col] = this.rooms.size();
+                    this.tiles[row * this.width + col] = this.rooms_jfield.size();
                 }
             }
         }
-        int size = this.rooms.size();
+        int size = this.rooms_jfield.size();
         if (size < 2) {
             return;
         }
@@ -97,8 +97,8 @@ class GDDungeonGenerator : JObjectBase
 
     void join(int from, int to, int thickness)
     {
-        int[]@ a = jarrayOf_Int(this.rooms.get(from));
-        int[]@ b = jarrayOf_Int(this.rooms.get(to));
+        int[]@ a = jarrayOf_Int(this.rooms_jfield.get(from));
+        int[]@ b = jarrayOf_Int(this.rooms_jfield.get(to));
         int x = a[0] + a[2] / 2;
         int y = a[1] + a[3] / 2;
         int targetX = b[0] + b[2] / 2;
@@ -258,8 +258,8 @@ namespace GDDungeonGenerator
                 state.setCameraZoom(layer, preview);
             }
         }
-        for (int i = 0; i < map.rooms.size(); i++) {
-            int[]@ bounds = jarrayOf_Int(map.rooms.get(i));
+        for (int i = 0; i < map.rooms_jfield.size(); i++) {
+            int[]@ bounds = jarrayOf_Int(map.rooms_jfield.get(i));
             GDGameLayer@ room = GDDungeonGenerator::place(state, cast<GDExtensionObjectList>(objects.get(jbox(floor))), jstringOf(images.get(jbox(floor))), layer, tile * bounds[0], tile * bounds[1], tile * bounds[2], tile * bounds[3]);
             state.variables.set(room.gdObject, "__DungeonGenerator.RoomID", Integer::valueOf(i + 1));
             state.variables.set(room.gdObject, "__DungeonGenerator.RoomWidth", Integer::valueOf(bounds[2]));

@@ -51,18 +51,18 @@ type GDSwtClipboard =
                     jflow <- 1
             if jflow = 0 then
                 let mutable typed : char = (if (isControl && (event_.keyCode > 31)) && (event_.keyCode < 127) then char (event_.keyCode) else event_.character)
-                jret <- GDTextInputFocus.getInstance().key(GDSwtClipboard.key(event_.keyCode), (if (int (typed) < 32) || (int (typed) = 127) then char (0) else typed), ((keys &&& SWT.SHIFT) <> 0), isControl)
+                jret <- GDTextInputFocus.getInstance().key(GDSwtClipboard.key(event_.keyCode), (if ((int (typed)) < 32) || ((int (typed)) = 127) then char (0) else typed), ((keys &&& SWT.SHIFT) <> 0), isControl)
                 jflow <- 1
         jret
     
     static member key(code: int) : int =
         let mutable jflow = 0
         let mutable jret : int = Unchecked.defaultof<int>
-        if code = int (SWT.BS) then
+        if code = (int (SWT.BS)) then
             jret <- GDTextInputFocus.KEY_BACKSPACE
             jflow <- 1
         if jflow = 0 then
-            if code = int (SWT.DEL) then
+            if code = (int (SWT.DEL)) then
                 jret <- GDTextInputFocus.KEY_DELETE
                 jflow <- 1
             if jflow = 0 then
@@ -82,11 +82,11 @@ type GDSwtClipboard =
                                 jret <- GDTextInputFocus.KEY_END
                                 jflow <- 1
                             if jflow = 0 then
-                                if (code = int (SWT.CR)) || (code = SWT.KEYPAD_CR) then
+                                if (code = (int (SWT.CR))) || (code = SWT.KEYPAD_CR) then
                                     jret <- GDTextInputFocus.KEY_ENTER
                                     jflow <- 1
                                 if jflow = 0 then
-                                    jret <- (if code = int (SWT.ESC) then GDTextInputFocus.KEY_ESCAPE else GDTextInputFocus.KEY_NONE)
+                                    jret <- (if code = (int (SWT.ESC)) then GDTextInputFocus.KEY_ESCAPE else GDTextInputFocus.KEY_NONE)
                                     jflow <- 1
         jret
     

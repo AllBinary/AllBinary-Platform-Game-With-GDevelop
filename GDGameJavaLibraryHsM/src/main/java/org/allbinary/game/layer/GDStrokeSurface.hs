@@ -219,23 +219,23 @@ stroke_super object_ a1 a2 a3 a4 a5 = (stroke_impl (javaCast object_ :: GDStroke
 stroke_impl :: GDStrokeSurface -> Double -> Double -> Double -> Double -> Double -> IO (())
 stroke_impl this !x1 !y1 !x2 !y2 !diameter = do
     javaCatchReturn $ do
-        when ((diameter <= 0.0) || (this == GDStrokeSurface.eMPTY)) $ do
+        when ((diameter <= ((0 :: Double))) || (this == GDStrokeSurface.eMPTY)) $ do
             javaReturn (())
-        radius <- jpure ((jmax (0.5) (diameter / 2.0)))
-        minX <- jpure ((jmax (0) (Prelude.fromInteger (jnumericInteger (Prelude.fromIntegral (Prelude.floor ((jmin (x1) (x2)) - radius) :: Integer) :: Double)))))
-        minY <- jpure ((jmax (0) (Prelude.fromInteger (jnumericInteger (Prelude.fromIntegral (Prelude.floor ((jmin (y1) (y2)) - radius) :: Integer) :: Double)))))
-        hoisted_N67317 <- jpure ((jget (this).stride))
-        maxX <- jpure ((jmin (jint (hoisted_N67317 - 1)) (jd2i (Prelude.fromIntegral (Prelude.ceiling ((jmax (x1) (x2)) + radius) :: Integer) :: Double))))
-        hoisted_N67461 <- jpure ((jget (this).rows))
-        maxY <- jpure ((jmin (jint (hoisted_N67461 - 1)) (jd2i (Prelude.fromIntegral (Prelude.ceiling ((jmax (y1) (y2)) + radius) :: Integer) :: Double))))
+        radius <- jpure ((jmax (0.5) (diameter / ((2 :: Double)))))
+        minX <- jpure ((jmax (0) (jd2i (Prelude.fromIntegral (Prelude.floor ((jmin (x1) (x2)) - radius) :: Integer) :: Double))))
+        minY <- jpure ((jmax (0) (jd2i (Prelude.fromIntegral (Prelude.floor ((jmin (y1) (y2)) - radius) :: Integer) :: Double))))
+        hoisted_N67533 <- jpure ((jget (this).stride))
+        maxX <- jpure ((jmin (jint (hoisted_N67533 - 1)) (jd2i (Prelude.fromIntegral (Prelude.ceiling ((jmax (x1) (x2)) + radius) :: Integer) :: Double))))
+        hoisted_N67691 <- jpure ((jget (this).rows))
+        maxY <- jpure ((jmin (jint (hoisted_N67691 - 1)) (jd2i (Prelude.fromIntegral (Prelude.ceiling ((jmax (y1) (y2)) + radius) :: Integer) :: Double))))
         dx <- jpure ((x2 - x1))
         dy <- jpure ((y2 - y1))
         squared <- jpure (((dx * dx) + (dy * dy)))
         forM_ [minY .. maxY] $ \y -> javaIteration (pure ()) $ do
             forM_ [minX .. maxX] $ \x -> javaIteration (pure ()) $ do
-                t <- jpure ((if (squared == 0.0) then 0 else (jmax (0) (jmin (1) (((((((Prelude.fromIntegral x) - x1)) * dx) + ((((Prelude.fromIntegral y) - y1)) * dy))) / squared)))))
-                rx <- jpure ((((Prelude.fromIntegral x) - x1) - (t * dx)))
-                ry <- jpure ((((Prelude.fromIntegral y) - y1) - (t * dy)))
+                t <- jpure ((if (squared == ((0 :: Double))) then (0 :: Double) else (jmax (0 :: Double) (jmin (1 :: Double) ((((((((Prelude.fromIntegral x)) - x1)) * dx) + (((((Prelude.fromIntegral y)) - y1)) * dy))) / squared)))))
+                rx <- jpure (((((Prelude.fromIntegral x)) - x1) - (t * dx)))
+                ry <- jpure (((((Prelude.fromIntegral y)) - y1) - (t * dy)))
                 when (((rx * rx) + (ry * ry)) <= (radius * radius)) $ do
                     jsetIndex ((jget (this).pixels)) ((jint ((jint (y * (jget (this).stride))) + x))) ((jget (this).color))
                     jset (this).leftField ((jmin (jget (this).leftField) (x)))
@@ -270,9 +270,9 @@ snapshot_impl this = do
     javaCatchReturn $ do
         (GDStrokeSurface.width this) >>= \javaGuardValue_ -> when (javaGuardValue_ == 0) $ do
             javaReturn (GDStrokeSurface.eMPTY)
-        hoisted_N69125 <- (GDStrokeSurface.width this)
-        hoisted_N69136 <- (GDStrokeSurface.height this)
-        image <- (new_2 (hoisted_N69125) (hoisted_N69136))
+        hoisted_N69610 <- (GDStrokeSurface.width this)
+        hoisted_N69624 <- (GDStrokeSurface.height this)
+        image <- (new_2 (hoisted_N69610) (hoisted_N69624))
         jset (image).leftField (0)
         jset (image).topField (0)
         jset (image).right ((jget (image).stride))
@@ -291,16 +291,16 @@ paint_super object_ a1 a2 a3 = (paint_impl (javaCast object_ :: GDStrokeSurface)
 paint_impl :: GDStrokeSurface -> Graphics.Graphics -> Int -> Int -> IO (())
 paint_impl this graphics !x !y = do
         when (((jio (GDStrokeSurface.width this)) > 0) && ((jio (GDStrokeSurface.height this)) > 0)) $ do
-            hoisted_N69657 <- jpure ((jget (this).pixels))
-            hoisted_N69676 <- jpure ((jget (this).topField))
-            hoisted_N69687 <- jpure ((jget (this).stride))
-            hoisted_N69699 <- jpure ((jget (this).leftField))
-            hoisted_N69711 <- jpure ((jget (this).stride))
-            hoisted_N69734 <- jpure ((jget (this).leftField))
-            hoisted_N69758 <- jpure ((jget (this).topField))
-            hoisted_N69770 <- (GDStrokeSurface.width this)
-            hoisted_N69781 <- (GDStrokeSurface.height this)
-            Control.Monad.void (Graphics.drawRGB graphics hoisted_N69657 (jint ((jint (hoisted_N69676 * hoisted_N69687)) + hoisted_N69699)) hoisted_N69711 (jint (x + hoisted_N69734)) (jint (y + hoisted_N69758)) (hoisted_N69770) (hoisted_N69781) True)
+            hoisted_N70239 <- jpure ((jget (this).pixels))
+            hoisted_N70265 <- jpure ((jget (this).topField))
+            hoisted_N70280 <- jpure ((jget (this).stride))
+            hoisted_N70296 <- jpure ((jget (this).leftField))
+            hoisted_N70312 <- jpure ((jget (this).stride))
+            hoisted_N70341 <- jpure ((jget (this).leftField))
+            hoisted_N70371 <- jpure ((jget (this).topField))
+            hoisted_N70387 <- (GDStrokeSurface.width this)
+            hoisted_N70401 <- (GDStrokeSurface.height this)
+            Control.Monad.void (Graphics.drawRGB graphics hoisted_N70239 (jint ((jint (hoisted_N70265 * hoisted_N70280)) + hoisted_N70296)) hoisted_N70312 (jint (x + hoisted_N70341)) (jint (y + hoisted_N70371)) (hoisted_N70387) (hoisted_N70401) True)
         pure ()
 
 

@@ -192,8 +192,8 @@ newRecord_ = do
 
 initFields_ :: GDMarchingField -> IO ()
 initFields_ this = do
-    jset this.thresholdField (1.0)
-    jset this.territoryBorder (19.0)
+    jset this.thresholdField ((1 :: Double))
+    jset this.territoryBorder ((19 :: Double))
     jset this.runs ((jnewArray (0) 0 :: JavaArray (Int)))
     jset this.bounds ((jnewArray (0) 0 :: JavaArray (Int)))
     jset this.pixels ((jnewArray (0) 0 :: JavaArray (Int)))
@@ -249,8 +249,8 @@ setFillOpacity_super object_ a1 = (setFillOpacity_impl (javaCast object_ :: GDMa
 
 setFillOpacity_impl :: GDMarchingField -> Int -> IO (())
 setFillOpacity_impl this !opacity = do
-        hoisted_N66868 <- jpure ((jget (this).fill))
-        next <- jpure ((((hoisted_N66868 Data.Bits..&. 0xffffff)) Data.Bits..|. ((jishl (jmax (0) (jmin (255) (opacity))) 24))))
+        hoisted_N67003 <- jpure ((jget (this).fill))
+        next <- jpure ((((hoisted_N67003 Data.Bits..&. 0xffffff)) Data.Bits..|. ((jishl (jmax (0) (jmin (255) (opacity))) 24))))
         when (((jget (this).fill) /= next) && (this /= GDMarchingField.eMPTY)) $ do
             jset (this).fill (next)
             jset (this).dirty (True)
@@ -351,7 +351,7 @@ setCellSize_super object_ a1 a2 = (setCellSize_impl (javaCast object_ :: GDMarch
 setCellSize_impl :: GDMarchingField -> Double -> Double -> IO (())
 setCellSize_impl this !width !height = do
     javaCatchReturn $ do
-        when (((((this == GDMarchingField.eMPTY) || (width < 1.0)) || (height < 1.0)) || (Prelude.isNaN width)) || (Prelude.isNaN height)) $ do
+        when (((((this == GDMarchingField.eMPTY) || (width < ((1 :: Double)))) || (height < ((1 :: Double)))) || (Prelude.isNaN width)) || (Prelude.isNaN height)) $ do
             javaReturn (())
         when ((width /= (jget (this).cellWidthField)) || (height /= (jget (this).cellHeightField))) $ do
             jset (this).cellWidthField (width)
@@ -372,25 +372,25 @@ valueAt_super object_ a1 a2 = (valueAt_impl (javaCast object_ :: GDMarchingField
 valueAt_impl :: GDMarchingField -> Double -> Double -> IO (Double)
 valueAt_impl this !x !y = do
     javaCatchReturn $ do
-        column <- jpure ((Prelude.fromInteger (jnumericInteger (Prelude.fromIntegral (Prelude.floor (x / (jget (this).cellWidthField)) :: Integer) :: Double))))
-        row <- jpure ((Prelude.fromInteger (jnumericInteger (Prelude.fromIntegral (Prelude.floor (y / (jget (this).cellHeightField)) :: Integer) :: Double))))
+        column <- jpure ((jd2i (Prelude.fromIntegral (Prelude.floor (x / (jget (this).cellWidthField)) :: Integer) :: Double)))
+        row <- jpure ((jd2i (Prelude.fromIntegral (Prelude.floor (y / (jget (this).cellHeightField)) :: Integer) :: Double)))
         when ((((row < 0) || (column < 0)) || (row >= (jlength (jget (this).values)))) || (column >= (jlength (jindex ((jget (this).values)) (0))))) $ do
-            javaReturn (0.0 :: Double)
+            javaReturn ((0 :: Double) :: Double)
         readIORef (this).interpolated >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
             javaReturn ((jindex ((jindex ((jget (this).values)) (row))) (column)) :: Double)
         when (((jint (row + 1)) >= (jio (GDMarchingField.rows this))) || ((jint (column + 1)) >= (jio (GDMarchingField.columns this)))) $ do
-            javaReturn (0.0 :: Double)
+            javaReturn ((0 :: Double) :: Double)
         gridX <- jpure ((x / (jget (this).cellWidthField)))
         gridY <- jpure ((y / (jget (this).cellHeightField)))
-        weighted <- newIORef =<< jpure (0.0 :: Double)
-        total <- newIORef =<< jpure (0.0 :: Double)
+        weighted <- newIORef =<< jpure ((0 :: Double) :: Double)
+        total <- newIORef =<< jpure ((0 :: Double) :: Double)
         forM_ [row .. (jint (row + 1))] $ \v -> javaIteration (pure ()) $ do
             forM_ [column .. (jint (column + 1))] $ \u -> javaIteration (pure ()) $ do
-                distance <- (Math.hypot ((Prelude.fromIntegral u) - gridX) ((Prelude.fromIntegral v) - gridY))
-                when (distance == 0.0) $ do
+                distance <- jpure ((jhypot (((Prelude.fromIntegral u)) - gridX) (((Prelude.fromIntegral v)) - gridY)))
+                when (distance == ((0 :: Double))) $ do
                     javaReturn ((jindex ((jindex ((jget (this).values)) (v))) (u)) :: Double)
                 jset weighted (((jget weighted) + ((jindex ((jindex ((jget (this).values)) (v))) (u)) / distance)))
-                jset total (((jget total) + (1.0 / distance)))
+                jset total (((jget total) + (((1 :: Double)) / distance)))
         jpure (((jget weighted) / (jget total)))
 
 
@@ -404,10 +404,10 @@ contains_impl :: GDMarchingField -> Double -> Double -> IO (Bool)
 contains_impl this !x !y = do
     javaCatchReturn $ do
         readIORef (this).interpolated >>= \javaGuardValue_ -> when (javaGuardValue_ && (jget (this).outside)) $ do
-            hoisted_N69331 <- (GDMarchingField.valueAt this (x) (y))
-            javaReturn ((hoisted_N69331 < (jget (this).thresholdField)) :: Bool)
-        hoisted_N69394 <- (GDMarchingField.valueAt this (x) (y))
-        jpure ((hoisted_N69394 > (jget (this).thresholdField)))
+            hoisted_N69861 <- (GDMarchingField.valueAt this (x) (y))
+            javaReturn ((hoisted_N69861 < (jget (this).thresholdField)) :: Bool)
+        hoisted_N69934 <- (GDMarchingField.valueAt this (x) (y))
+        jpure ((hoisted_N69934 > (jget (this).thresholdField)))
 
 
 initializeTerritory :: (JavaObjectClass this_) => this_ -> Double -> IO (())
@@ -441,12 +441,12 @@ completion_super object_ = (completion_impl (javaCast object_ :: GDMarchingField
 completion_impl :: GDMarchingField -> IO (Int)
 completion_impl this = do
         start <- jpure (((jget (this).territoryBorder) * 1.5))
-        strideX <- jpure (((((Prelude.fromIntegral (jget (this).widthField)) - (2.0 * start))) / 9.0))
-        strideY <- jpure (((((Prelude.fromIntegral (jget (this).heightField)) - (2.0 * start))) / 9.0))
+        strideX <- jpure ((((((Prelude.fromIntegral (jget (this).widthField))) - (((2 :: Double)) * start))) / ((9 :: Double))))
+        strideY <- jpure ((((((Prelude.fromIntegral (jget (this).heightField))) - (((2 :: Double)) * start))) / ((9 :: Double))))
         count <- newIORef =<< jpure (0 :: Int)
         forM_ [0 .. 10 - 1] $ \y -> javaIteration (pure ()) $ do
             forM_ [0 .. 10 - 1] $ \x -> javaIteration (pure ()) $ do
-                (GDMarchingField.valueAt this (start + ((Prelude.fromIntegral x) * strideX)) (start + ((Prelude.fromIntegral y) * strideY))) >>= \javaGuardValue_ -> when (javaGuardValue_ > 1.0) $ do
+                (GDMarchingField.valueAt this (start + (((Prelude.fromIntegral x)) * strideX)) (start + (((Prelude.fromIntegral y)) * strideY))) >>= \javaGuardValue_ -> when (javaGuardValue_ > ((1 :: Double))) $ do
                     jset count (jint ((jget count) + 1))
         jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jget count)) :: Int32) :: Int))
 
@@ -466,9 +466,9 @@ visit_impl this !x !y !threshold !fillValue !erase !count = do
         when ((old == fillValue) || ((if erase then (old <= threshold) else (old >= threshold)))) $ do
             javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral (count) :: Int32) :: Int) :: Int)
         jsetIndex ((jindex ((jget (this).values)) (y))) (x) (fillValue)
-        hoisted_N70999 <- jpure ((jget (this).floodQueue))
-        hoisted_N71027 <- (GDMarchingField.columns this)
-        jsetIndex hoisted_N70999 (count) ((jint ((jint (y * hoisted_N71027)) + x)))
+        hoisted_N71810 <- jpure ((jget (this).floodQueue))
+        hoisted_N71846 <- (GDMarchingField.columns this)
+        jsetIndex hoisted_N71810 (count) ((jint ((jint (y * hoisted_N71846)) + x)))
         jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (count + 1))) :: Int32) :: Int))
 
 
@@ -488,9 +488,9 @@ flood_impl this !originX !originY !limit !thickness !cappingRatio !erase = do
         when ((jlength (jget (this).floodQueue)) < (jint (rows * columns))) $ do
             jset (this).floodQueue ((jnewArray ((jint (rows * columns))) 0 :: JavaArray (Int)))
         radius <- jpure ((thickness / (jget (this).cellWidthField)))
-        fillValue <- jpure ((if erase then 0 else (jmax (limit) (((radius * radius) * 1024.0) * 1024.0))))
-        hoisted_N71673 <- jpure ((jget (this).cellWidthField))
-        count <- newIORef =<< (GDMarchingField.visit this (Prelude.fromInteger (jnumericInteger (jroundd (originX / hoisted_N71673)))) (Prelude.fromInteger (jnumericInteger (jroundd (originY / (jget (this).cellHeightField))))) (limit) (fillValue) erase 0)
+        fillValue <- jpure ((if erase then (0 :: Double) else (jmax (limit) (((radius * radius) * ((1024 :: Double))) * ((1024 :: Double))))))
+        hoisted_N72576 <- jpure ((jget (this).cellWidthField))
+        count <- newIORef =<< (GDMarchingField.visit this (jint (Prelude.fromIntegral (jroundd (originX / hoisted_N72576)))) (jint (Prelude.fromIntegral (jroundd (originY / (jget (this).cellHeightField))))) (limit) (fillValue) erase 0)
         readIORef count >>= \javaGuardValue_ -> when (javaGuardValue_ == 0) $ do
             javaReturn (())
         forM_ [0 .. (jget count) - 1] $ \i -> javaIteration (pure ()) $ do
@@ -504,12 +504,12 @@ flood_impl this !originX !originY !limit !thickness !cappingRatio !erase = do
             jset count (assignedValue)
             assignedValue <- (GDMarchingField.visit this x (jint (y + 1)) (limit) (fillValue) erase (jget count))
             jset count (assignedValue)
-        when ((cappingRatio > 0.0) && (thickness > 0.0)) $ do
+        when ((cappingRatio > ((0 :: Double))) && (thickness > ((0 :: Double)))) $ do
             forM_ [0 .. (jget count) - 1] $ \i -> javaIteration (pure ()) $ do
                 x <- jpure ((jirem (jindex ((jget (this).floodQueue)) (i)) columns))
                 y <- jpure ((jidiv (jindex ((jget (this).floodQueue)) (i)) columns))
                 when ((((((x > 0) && ((jindex ((jindex ((jget (this).values)) (y))) ((jint (x - 1)))) /= fillValue))) || ((((jint (x + 1)) < columns) && ((jindex ((jindex ((jget (this).values)) (y))) ((jint (x + 1)))) /= fillValue)))) || (((y > 0) && ((jindex ((jindex ((jget (this).values)) ((jint (y - 1))))) (x)) /= fillValue)))) || ((((jint (y + 1)) < rows) && ((jindex ((jindex ((jget (this).values)) ((jint (y + 1))))) (x)) /= fillValue)))) $ do
-                    Control.Monad.void (GDMarchingField.stroke_j7 this ((Prelude.fromIntegral x) * (jget (this).cellWidthField)) ((Prelude.fromIntegral y) * (jget (this).cellHeightField)) ((Prelude.fromIntegral x) * (jget (this).cellWidthField)) ((Prelude.fromIntegral y) * (jget (this).cellHeightField)) (thickness) (cappingRatio) erase)
+                    Control.Monad.void (GDMarchingField.stroke_j7 this (((Prelude.fromIntegral x)) * (jget (this).cellWidthField)) (((Prelude.fromIntegral y)) * (jget (this).cellHeightField)) (((Prelude.fromIntegral x)) * (jget (this).cellWidthField)) (((Prelude.fromIntegral y)) * (jget (this).cellHeightField)) (thickness) (cappingRatio) erase)
                     jsetIndex ((jindex ((jget (this).values)) (y))) (x) (fillValue)
         jset (this).dirty (True)
         jset (this).hitboxesDirty (True)
@@ -591,7 +591,7 @@ transform_impl this !coefficient !offset = do
             javaReturn (())
         jpure ((jget (this).values)) >>= \iterable_ -> jarrayToList iterable_ >>= \elements_ -> forM_ elements_ $ \element_ -> newIORef element_ >>= \row -> javaIteration (pure ()) $ do
             forM_ [0 .. (jlength (jget row)) - 1] $ \x -> javaIteration (pure ()) $ do
-                jsetIndex ((jget row)) (x) ((if (coefficient == 0.0) then offset else ((coefficient * (jindex ((jget row)) (x))) + offset)))
+                jsetIndex ((jget row)) (x) ((if (coefficient == ((0 :: Double))) then offset else ((coefficient * (jindex ((jget row)) (x))) + offset)))
         jset (this).dirty (True)
         jset (this).hitboxesDirty (True)
     pure ()
@@ -641,25 +641,25 @@ hill_super object_ a1 a2 a3 a4 a5 a6 a7 = (hill_impl (javaCast object_ :: GDMarc
 hill_impl :: GDMarchingField -> Double -> Double -> Double -> Double -> Double -> Double -> String -> IO (())
 hill_impl this !centerX !centerY !height !radius !opacity !cappingRatio !operation = do
     javaCatchReturn $ do
-        when ((this == GDMarchingField.eMPTY) || (radius <= 0.0)) $ do
+        when ((this == GDMarchingField.eMPTY) || (radius <= ((0 :: Double)))) $ do
             javaReturn (())
-        peak <- jpure ((jmax (1) (height)))
+        peak <- jpure ((jmax (1 :: Double) (height)))
         scale <- jpure (((((Prelude.log peak) * (jget (this).cellWidthField)) * (jget (this).cellWidthField)) / ((radius * radius))))
         reach <- jpure ((radius * cappingRatio))
-        firstX <- jpure ((jmax (0) (Prelude.fromInteger (jnumericInteger (Prelude.fromIntegral (Prelude.floor (((centerX - reach)) / (jget (this).cellWidthField)) :: Integer) :: Double)))))
-        hoisted_N75633 <- (GDMarchingField.columns this)
-        lastX <- jpure ((jmin (jint (hoisted_N75633 - 1)) (jd2i (Prelude.fromIntegral (Prelude.ceiling (((centerX + reach)) / (jget (this).cellWidthField)) :: Integer) :: Double))))
-        firstY <- jpure ((jmax (0) (Prelude.fromInteger (jnumericInteger (Prelude.fromIntegral (Prelude.floor (((centerY - reach)) / (jget (this).cellHeightField)) :: Integer) :: Double)))))
-        hoisted_N75891 <- (GDMarchingField.rows this)
-        lastY <- jpure ((jmin (jint (hoisted_N75891 - 1)) (jd2i (Prelude.fromIntegral (Prelude.ceiling (((centerY + reach)) / (jget (this).cellHeightField)) :: Integer) :: Double))))
+        firstX <- jpure ((jmax (0) (jd2i (Prelude.fromIntegral (Prelude.floor (((centerX - reach)) / (jget (this).cellWidthField)) :: Integer) :: Double))))
+        hoisted_N77106 <- (GDMarchingField.columns this)
+        lastX <- jpure ((jmin (jint (hoisted_N77106 - 1)) (jd2i (Prelude.fromIntegral (Prelude.ceiling (((centerX + reach)) / (jget (this).cellWidthField)) :: Integer) :: Double))))
+        firstY <- jpure ((jmax (0) (jd2i (Prelude.fromIntegral (Prelude.floor (((centerY - reach)) / (jget (this).cellHeightField)) :: Integer) :: Double))))
+        hoisted_N77394 <- (GDMarchingField.rows this)
+        lastY <- jpure ((jmin (jint (hoisted_N77394 - 1)) (jd2i (Prelude.fromIntegral (Prelude.ceiling (((centerY + reach)) / (jget (this).cellHeightField)) :: Integer) :: Double))))
         forM_ [firstY .. lastY] $ \y -> javaIteration (pure ()) $ do
-            dy <- jpure (((Prelude.fromIntegral y) - (centerY / (jget (this).cellHeightField))))
+            dy <- jpure ((((Prelude.fromIntegral y)) - (centerY / (jget (this).cellHeightField))))
             forM_ [firstX .. lastX] $ \x -> javaIteration (pure ()) $ do
-                dx <- jpure (((Prelude.fromIntegral x) - (centerX / (jget (this).cellWidthField))))
-                distanceSquared <- jpure ((jmax (1.0 / (Prelude.fromIntegral ((jint (1024 * 1024))))) ((dx * dx) + (dy * dy))))
+                dx <- jpure ((((Prelude.fromIntegral x)) - (centerX / (jget (this).cellWidthField))))
+                distanceSquared <- jpure ((jmax (1.0 / ((Prelude.fromIntegral ((jint (1024 * 1024)))))) ((dx * dx) + (dy * dy))))
                 strength <- jpure (((opacity * peak) * (Prelude.exp ((Prelude.negate distanceSquared) * scale))))
-                hoisted_N76395 <- (GDMarchingField.combine (Prelude.realToFrac (jnumericDouble (jindex ((jindex ((jget (this).values)) (y))) (x)))) (strength) operation)
-                Control.Monad.void (GDMarchingField.setGridValue this x y (hoisted_N76395))
+                hoisted_N77977 <- (GDMarchingField.combine (jindex ((jindex ((jget (this).values)) (y))) (x)) (strength) operation)
+                Control.Monad.void (GDMarchingField.setGridValue this x y (hoisted_N77977))
     pure ()
 
 
@@ -672,41 +672,39 @@ normal_super object_ a1 a2 a3 = (normal_impl (javaCast object_ :: GDMarchingFiel
 normal_impl :: GDMarchingField -> Double -> Double -> Int -> IO (Double)
 normal_impl this !pointX !pointY !component = do
     javaCatchReturn $ do
-        when ((((pointX < 0.0) || (pointY < 0.0)) || (pointX > (Prelude.fromIntegral (jget (this).widthField)))) || (pointY > (Prelude.fromIntegral (jget (this).heightField)))) $ do
-            javaReturn (0.0 :: Double)
+        when ((((pointX < ((0 :: Double))) || (pointY < ((0 :: Double)))) || (pointX > ((Prelude.fromIntegral (jget (this).widthField))))) || (pointY > ((Prelude.fromIntegral (jget (this).heightField))))) $ do
+            javaReturn ((0 :: Double) :: Double)
         when (((jio (GDMarchingField.rows this)) < 3) || ((jio (GDMarchingField.columns this)) < 3)) $ do
             javaReturn ((Prelude.fromIntegral (if (component == 2) then 1 else 0)) :: Double)
-        hoisted_N77062 <- (GDMarchingField.columns this)
-        gridX <- jpure ((Prelude.fromIntegral (jmax (1) (jmin (Prelude.fromIntegral (jint (hoisted_N77062 - 2))) (pointX / (jget (this).cellWidthField))))))
-        hoisted_N77178 <- (GDMarchingField.rows this)
-        gridY <- jpure ((Prelude.fromIntegral (jmax (1) (jmin (Prelude.fromIntegral (jint (hoisted_N77178 - 2))) (pointY / (jget (this).cellHeightField))))))
+        hoisted_N78758 <- (GDMarchingField.columns this)
+        gridX <- jpure ((jmax (1 :: Double) (jmin (Prelude.fromIntegral (jint (hoisted_N78758 - 2))) (pointX / (jget (this).cellWidthField)))))
+        hoisted_N78898 <- (GDMarchingField.rows this)
+        gridY <- jpure ((jmax (1 :: Double) (jmin (Prelude.fromIntegral (jint (hoisted_N78898 - 2))) (pointY / (jget (this).cellHeightField)))))
         column <- jpure ((jd2i gridX))
         row <- jpure ((jd2i gridY))
-        nx <- newIORef =<< jpure (0.0 :: Double)
-        ny <- newIORef =<< jpure (0.0 :: Double)
-        nz <- newIORef =<< jpure (0.0 :: Double)
-        forM_ [row .. (Prelude.fromIntegral (Prelude.ceiling gridY :: Integer) :: Double)] $ \y -> javaIteration (pure ()) $ do
-            forM_ [column .. (Prelude.fromIntegral (Prelude.ceiling gridX :: Integer) :: Double)] $ \x -> javaIteration (pure ()) $ do
-                z <- jpure ((jindex ((jindex ((jget (this).values)) (y))) (x)))
-                left <- jpure (((jindex ((jindex ((jget (this).values)) (y))) ((jint (x - 1)))) - z))
-                right <- jpure (((jindex ((jindex ((jget (this).values)) (y))) ((jint (x + 1)))) - z))
-                top <- jpure (((jindex ((jindex ((jget (this).values)) ((jint (y - 1))))) (x)) - z))
-                bottom <- jpure (((jindex ((jindex ((jget (this).values)) ((jint (y + 1))))) (x)) - z))
-                hoisted_N77862 <- (Math.hypot 1 left)
-                l <- jpure ((1.0 / hoisted_N77862))
-                hoisted_N77932 <- (Math.hypot 1 right)
-                r <- jpure ((1.0 / hoisted_N77932))
-                hoisted_N78002 <- (Math.hypot 1 top)
-                t <- jpure ((1.0 / hoisted_N78002))
-                hoisted_N78072 <- (Math.hypot 1 bottom)
-                b <- jpure ((1.0 / hoisted_N78072))
-                distance <- (Math.hypot (gridX - (Prelude.fromIntegral x)) (gridY - (Prelude.fromIntegral y)))
-                weight <- jpure ((if (distance == 0.0) then 1 else (1.0 / distance)))
+        nx <- newIORef =<< jpure ((0 :: Double) :: Double)
+        ny <- newIORef =<< jpure ((0 :: Double) :: Double)
+        nz <- newIORef =<< jpure ((0 :: Double) :: Double)
+        y <- newIORef =<< jpure (row :: Int)
+        fix $ \loop -> pure () >>= \() -> when (((Prelude.fromIntegral (jget y))) <= (Prelude.fromIntegral (Prelude.ceiling gridY :: Integer) :: Double)) $ javaIteration (do { jset y (jint ((jget y) + 1)); loop }) $ do
+            x <- newIORef =<< jpure (column :: Int)
+            fix $ \loop -> pure () >>= \() -> when (((Prelude.fromIntegral (jget x))) <= (Prelude.fromIntegral (Prelude.ceiling gridX :: Integer) :: Double)) $ javaIteration (do { jset x (jint ((jget x) + 1)); loop }) $ do
+                z <- jpure ((jindex ((jindex ((jget (this).values)) ((jget y)))) ((jget x))))
+                left <- jpure (((jindex ((jindex ((jget (this).values)) ((jget y)))) ((jint ((jget x) - 1)))) - z))
+                right <- jpure (((jindex ((jindex ((jget (this).values)) ((jget y)))) ((jint ((jget x) + 1)))) - z))
+                top <- jpure (((jindex ((jindex ((jget (this).values)) ((jint ((jget y) - 1))))) ((jget x))) - z))
+                bottom <- jpure (((jindex ((jindex ((jget (this).values)) ((jint ((jget y) + 1))))) ((jget x))) - z))
+                l <- jpure ((((1 :: Double)) / (jhypot (1 :: Double) left)))
+                r <- jpure ((((1 :: Double)) / (jhypot (1 :: Double) right)))
+                t <- jpure ((((1 :: Double)) / (jhypot (1 :: Double) top)))
+                b <- jpure ((((1 :: Double)) / (jhypot (1 :: Double) bottom)))
+                distance <- jpure ((jhypot (gridX - ((Prelude.fromIntegral (jget x)))) (gridY - ((Prelude.fromIntegral (jget y))))))
+                weight <- jpure ((if (distance == ((0 :: Double))) then (1 :: Double) else (((1 :: Double)) / distance)))
                 jset nx (((jget nx) + (((((left * l) - (right * r))) * ((t + b))) * weight)))
                 jset ny (((jget ny) + (((((top * t) - (bottom * b))) * ((l + r))) * weight)))
                 jset nz (((jget nz) + ((((l + r)) * ((t + b))) * weight)))
         length <- jpure ((Prelude.sqrt ((((jget nx) * (jget nx)) + ((jget ny) * (jget ny))) + ((jget nz) * (jget nz)))))
-        when (length == 0.0) $ do
+        when (length == ((0 :: Double))) $ do
             javaReturn ((Prelude.fromIntegral (if (component == 2) then 1 else 0)) :: Double)
         jpure ((((if (component == 0) then (jget nx) else (if (component == 1) then (jget ny) else (jget nz)))) / length))
 
@@ -746,8 +744,8 @@ clear_super object_ = (clear_impl (javaCast object_ :: GDMarchingField))
 
 clear_impl :: GDMarchingField -> IO (())
 clear_impl this = do
-        columns <- jpure ((jint (1 + (jd2i (Prelude.fromIntegral (Prelude.ceiling ((Prelude.fromIntegral (jget (this).widthField)) / (jget (this).cellWidthField)) :: Integer) :: Double)))))
-        rows <- jpure ((jint (1 + (jd2i (Prelude.fromIntegral (Prelude.ceiling ((Prelude.fromIntegral (jget (this).heightField)) / (jget (this).cellHeightField)) :: Integer) :: Double)))))
+        columns <- jpure ((jint (1 + (jd2i (Prelude.fromIntegral (Prelude.ceiling (((Prelude.fromIntegral (jget (this).widthField))) / (jget (this).cellWidthField)) :: Integer) :: Double)))))
+        rows <- jpure ((jint (1 + (jd2i (Prelude.fromIntegral (Prelude.ceiling (((Prelude.fromIntegral (jget (this).heightField))) / (jget (this).cellHeightField)) :: Integer) :: Double)))))
         if (((jlength (jget (this).values)) /= rows) || ((jlength (jindex ((jget (this).values)) (0))) /= columns)) then do
             jset (this).values ((jnewArray2 (rows) (columns) 0.0))
         else do
@@ -770,8 +768,8 @@ init_4 this width height cellWidth cellHeight = do
         jset (this).heightField (height)
         jset (this).cellWidthField ((Prelude.fromIntegral (jmax (1) (cellWidth))))
         jset (this).cellHeightField ((Prelude.fromIntegral (jmax (1) (cellHeight))))
-        hoisted_N80743 <- jpure ((jget (this).cellHeightField))
-        jset (this).values ((jnewArray2 ((jint (1 + (jd2i (Prelude.fromIntegral (Prelude.ceiling ((Prelude.fromIntegral height) / hoisted_N80743) :: Integer) :: Double))))) ((jint (1 + (jd2i (Prelude.fromIntegral (Prelude.ceiling ((Prelude.fromIntegral width) / (jget (this).cellWidthField)) :: Integer) :: Double))))) 0.0))
+        hoisted_N83060 <- jpure ((jget (this).cellHeightField))
+        jset (this).values ((jnewArray2 ((jint (1 + (jd2i (Prelude.fromIntegral (Prelude.ceiling (((Prelude.fromIntegral height)) / hoisted_N83060) :: Integer) :: Double))))) ((jint (1 + (jd2i (Prelude.fromIntegral (Prelude.ceiling (((Prelude.fromIntegral width)) / (jget (this).cellWidthField)) :: Integer) :: Double))))) 0.0))
         pure ()
 
 
@@ -796,29 +794,29 @@ stroke_j8_super object_ a1 a2 a3 a4 a5 a6 a7 a8 = (stroke_j8_impl (javaCast obje
 stroke_j8_impl :: GDMarchingField -> Double -> Double -> Double -> Double -> Double -> Double -> Bool -> Bool -> IO (())
 stroke_j8_impl this !startX !startY !endX !endY !radius !cap !erase !additive = do
     javaCatchReturn $ do
-        when ((radius <= 0.0) || (this == GDMarchingField.eMPTY)) $ do
+        when ((radius <= ((0 :: Double))) || (this == GDMarchingField.eMPTY)) $ do
             javaReturn (())
         dx <- jpure ((endX - startX))
         dy <- jpure ((endY - startY))
         length2 <- jpure (((dx * dx) + (dy * dy)))
         r2 <- jpure ((radius * radius))
-        reach <- jpure ((if (cap <= 0.0) then (1 / 0 :: Double) else (cap * radius)))
+        reach <- jpure ((if (cap <= ((0 :: Double))) then (1 / 0 :: Double) else (cap * radius)))
         firstX <- jpure ((jmax (0) (jd2i (Prelude.fromIntegral (Prelude.ceiling ((((jmin (startX) (endX)) - reach)) / (jget (this).cellWidthField)) :: Integer) :: Double))))
-        hoisted_N81792 <- jpure ((jget (this).values))
-        hoisted_N81778 <- jpure ((jlength (jindex hoisted_N81792 (0))))
-        lastX <- jpure ((jmin (jint (hoisted_N81778 - 1)) (Prelude.fromInteger (jnumericInteger (Prelude.fromIntegral (Prelude.floor ((((jmax (startX) (endX)) + reach)) / (jget (this).cellWidthField)) :: Integer) :: Double)))))
+        hoisted_N84208 <- jpure ((jget (this).values))
+        hoisted_N84190 <- jpure ((jlength (jindex hoisted_N84208 (0))))
+        lastX <- jpure ((jmin (jint (hoisted_N84190 - 1)) (jd2i (Prelude.fromIntegral (Prelude.floor ((((jmax (startX) (endX)) + reach)) / (jget (this).cellWidthField)) :: Integer) :: Double))))
         firstY <- jpure ((jmax (0) (jd2i (Prelude.fromIntegral (Prelude.ceiling ((((jmin (startY) (endY)) - reach)) / (jget (this).cellHeightField)) :: Integer) :: Double))))
-        hoisted_N82106 <- jpure ((jlength (jget (this).values)))
-        lastY <- jpure ((jmin (jint (hoisted_N82106 - 1)) (Prelude.fromInteger (jnumericInteger (Prelude.fromIntegral (Prelude.floor ((((jmax (startY) (endY)) + reach)) / (jget (this).cellHeightField)) :: Integer) :: Double)))))
+        hoisted_N84558 <- jpure ((jlength (jget (this).values)))
+        lastY <- jpure ((jmin (jint (hoisted_N84558 - 1)) (jd2i (Prelude.fromIntegral (Prelude.floor ((((jmax (startY) (endY)) + reach)) / (jget (this).cellHeightField)) :: Integer) :: Double))))
         forM_ [firstY .. lastY] $ \row -> javaIteration (pure ()) $ do
-            y <- jpure ((((Prelude.fromIntegral row) * (jget (this).cellHeightField)) - startY))
+            y <- jpure (((((Prelude.fromIntegral row)) * (jget (this).cellHeightField)) - startY))
             forM_ [firstX .. lastX] $ \col -> javaIteration (pure ()) $ do
-                x <- jpure ((((Prelude.fromIntegral col) * (jget (this).cellWidthField)) - startX))
-                t <- jpure ((if (length2 == 0.0) then 0 else (jmax (0) (jmin (1) ((((x * dx) + (y * dy))) / length2)))))
+                x <- jpure (((((Prelude.fromIntegral col)) * (jget (this).cellWidthField)) - startX))
+                t <- jpure ((if (length2 == ((0 :: Double))) then (0 :: Double) else (jmax (0 :: Double) (jmin (1 :: Double) ((((x * dx) + (y * dy))) / length2)))))
                 a <- jpure ((x - (t * dx)))
                 b <- jpure ((y - (t * dy)))
                 d2 <- jpure (((a * a) + (b * b)))
-                when ((cap > 0.0) && (d2 > ((cap * cap) * r2))) $ do
+                when ((cap > ((0 :: Double))) && (d2 > ((cap * cap) * r2))) $ do
                     throwIO JavaContinue
                 old <- jpure ((jindex ((jindex ((jget (this).values)) (row))) (col)))
                 strength <- jpure ((r2 / (jmax (d2) (0.000001))))
@@ -857,12 +855,12 @@ spans_impl this !vertical = do
         result <- newIORef =<< jpure ((jnewArray (128) 0 :: JavaArray (Int)))
         size <- newIORef =<< jpure (0 :: Int)
         Control.Exception.handle (\JavaBreak -> pure ()) $ forM_ [0, 0 + (2) .. along - 1] $ \offset -> javaIteration (pure ()) $ do
-            index <- jpure ((jd2i (((Prelude.fromIntegral offset) / stride))))
+            index <- jpure ((jd2i ((((Prelude.fromIntegral offset)) / stride))))
             when (index >= strips) $ do
                 throwIO JavaBreak
-            fraction <- jpure ((jmin (1) (((((let { remainderLeft_ = (Prelude.fromIntegral offset); remainderRight_ = stride } in remainderLeft_ - Prelude.fromIntegral (Prelude.truncate (remainderLeft_ / remainderRight_) :: Integer) * remainderRight_)) + 0.5)) / stride)))
+            fraction <- jpure ((jmin (1 :: Double) (((((let { remainderLeft_ = ((Prelude.fromIntegral offset)); remainderRight_ = stride } in remainderLeft_ - Prelude.fromIntegral (Prelude.truncate (remainderLeft_ / remainderRight_) :: Integer) * remainderRight_)) + 0.5)) / stride)))
             start <- newIORef =<< jpure ((Prelude.negate 1) :: Int)
-            previous <- newIORef =<< jpure (0.0 :: Double)
+            previous <- newIORef =<< jpure ((0 :: Double) :: Double)
             wasInside <- newIORef =<< jpure (False :: Bool)
             forM_ [0 .. cells] $ \i -> javaIteration (pure ()) $ do
                 lo <- jpure ((if vertical then (jindex ((jindex ((jget (this).values)) (i))) (index)) else (jindex ((jindex ((jget (this).values)) (index))) (i))))
@@ -876,7 +874,7 @@ spans_impl this !vertical = do
                     else if (i == 0) then do
                         jset edge (0)
                     else do
-                        jset edge ((jmin (across) (Prelude.fromInteger (jnumericInteger (jroundd ((((Prelude.fromIntegral (jint (i - 1))) + ((((jget (this).thresholdField) - (jget previous))) / ((value - (jget previous)))))) * step))))))
+                        jset edge ((jmin (across) (jint (Prelude.fromIntegral (jroundd (((((Prelude.fromIntegral (jint (i - 1)))) + ((((jget (this).thresholdField) - (jget previous))) / ((value - (jget previous)))))) * step))))))
                     when (inside && (Prelude.not (jget wasInside))) $ do
                         jset start ((jget edge))
                     jset wasInside (inside)
@@ -893,18 +891,18 @@ spans_impl this !vertical = do
                             jsetIndex ((jget result)) ((jint ((jint ((jget size) - 1)) - axis))) ((jint ((jindex ((jget result)) ((jint ((jint ((jget size) - 1)) - axis)))) + thickness)))
                             jset previous (value)
                             throwIO JavaContinue
-                        hoisted_N86143 <- jpure ((jget result))
-                        hoisted_N86130 <- jpure ((jpostIncrement size (jint . (+ 1))))
-                        jsetIndex hoisted_N86143 (hoisted_N86130) ((if vertical then offset else (jget start)))
-                        hoisted_N86205 <- jpure ((jget result))
-                        hoisted_N86192 <- jpure ((jpostIncrement size (jint . (+ 1))))
-                        jsetIndex hoisted_N86205 (hoisted_N86192) ((if vertical then (jget start) else offset))
-                        hoisted_N86267 <- jpure ((jget result))
-                        hoisted_N86254 <- jpure ((jpostIncrement size (jint . (+ 1))))
-                        jsetIndex hoisted_N86267 (hoisted_N86254) ((if vertical then thickness else (jint (end - (jget start)))))
-                        hoisted_N86342 <- jpure ((jget result))
-                        hoisted_N86329 <- jpure ((jpostIncrement size (jint . (+ 1))))
-                        jsetIndex hoisted_N86342 (hoisted_N86329) ((if vertical then (jint (end - (jget start))) else thickness))
+                        hoisted_N89165 <- jpure ((jget result))
+                        hoisted_N89150 <- jpure ((jpostIncrement size (jint . (+ 1))))
+                        jsetIndex hoisted_N89165 (hoisted_N89150) ((if vertical then offset else (jget start)))
+                        hoisted_N89237 <- jpure ((jget result))
+                        hoisted_N89222 <- jpure ((jpostIncrement size (jint . (+ 1))))
+                        jsetIndex hoisted_N89237 (hoisted_N89222) ((if vertical then (jget start) else offset))
+                        hoisted_N89309 <- jpure ((jget result))
+                        hoisted_N89294 <- jpure ((jpostIncrement size (jint . (+ 1))))
+                        jsetIndex hoisted_N89309 (hoisted_N89294) ((if vertical then thickness else (jint (end - (jget start)))))
+                        hoisted_N89396 <- jpure ((jget result))
+                        hoisted_N89381 <- jpure ((jpostIncrement size (jint . (+ 1))))
+                        jsetIndex hoisted_N89396 (hoisted_N89381) ((if vertical then (jint (end - (jget start))) else thickness))
                 jset previous (value)
         (Arrays.copyOf (jget result) (jget size))
 

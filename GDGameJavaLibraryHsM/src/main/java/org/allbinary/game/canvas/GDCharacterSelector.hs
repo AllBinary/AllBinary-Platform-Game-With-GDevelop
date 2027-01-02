@@ -27,6 +27,7 @@ import qualified GDInstructionState -- same package or java.lang
 import qualified GDInstruction -- same package or java.lang
 import qualified GDSettingsDialog -- same package or java.lang
 import qualified Image -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified GDInstructionOperands -- same package or java.lang
 import qualified ArrayList -- java.util.ArrayList
 import qualified Font -- javax.microedition.lcdui.Font
@@ -184,7 +185,7 @@ find_impl :: GDCharacterSelector -> String -> IO (Int)
 find_impl this !id = do
     javaCatchReturn $ do
         forM_ [0 .. (jio (ArrayList.size ((jget (this).cards)))) - 1] $ \index -> javaIteration (pure ()) $ do
-            when (id == (jget ((jio (ArrayList.get ((jget (this).cards)) index))).id)) $ do
+            when (id == (jget (((javaCast (jio (ArrayList.get ((jget (this).cards)) index)) :: GDCharacterSelectorCard.GDCharacterSelectorCard))).id)) $ do
                 javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral (index) :: Int32) :: Int) :: Int)
         jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((Prelude.negate 1)) :: Int32) :: Int))
 
@@ -202,9 +203,9 @@ add_impl this state card = do
             when (((jlength (jget frames)) > 1) && ((jindex ((jget frames)) (0)) == (jget (card).animation))) $ do
                 jset (card).images ((jnewArray ((jint ((jlength (jget frames)) - 1))) javaNull))
                 forM_ [1 .. (jlength (jget frames)) - 1] $ \i -> javaIteration (pure ()) $ do
-                    hoisted_N67558 <- jpure ((jget (card).images))
-                    hoisted_N67582 <- (GDInstructionState.worldImage state (jindex ((jget frames)) (i)))
-                    jsetIndex hoisted_N67558 ((jint (i - 1))) ((jindex hoisted_N67582 (0)))
+                    hoisted_N67822 <- jpure ((jget (card).images))
+                    hoisted_N67853 <- (GDInstructionState.worldImage state (jindex ((jget frames)) (i)))
+                    jsetIndex hoisted_N67822 ((jint (i - 1))) ((jindex hoisted_N67853 (0)))
                 throwIO JavaBreak
         index <- (GDCharacterSelector.find this (jget (card).id))
         if (index < 0) then do
@@ -246,17 +247,17 @@ input_impl this state layer = do
         jset (this).inputFrame (frame)
         hit <- (GDInstructionState.titleHit state layer (jget (this).bounds))
         if (((hit == 0) || (jio (GDInstructionState.justPressed state "Left"))) || (jio (GDInstructionState.justPressed state "a"))) then do
-            hoisted_N68741 <- jpure ((jget (this).focusedField))
-            hoisted_N68752 <- (ArrayList.size ((jget (this).cards)))
-            hoisted_N68778 <- (ArrayList.size ((jget (this).cards)))
-            jset (this).focusedField ((jirem ((jint ((jint (hoisted_N68741 + hoisted_N68752)) - 1))) hoisted_N68778))
+            hoisted_N69193 <- jpure ((jget (this).focusedField))
+            hoisted_N69208 <- (ArrayList.size ((jget (this).cards)))
+            hoisted_N69241 <- (ArrayList.size ((jget (this).cards)))
+            jset (this).focusedField ((jirem ((jint ((jint (hoisted_N69193 + hoisted_N69208)) - 1))) hoisted_N69241))
         else when (((hit == 1) || (jio (GDInstructionState.justPressed state "Right"))) || (jio (GDInstructionState.justPressed state "d"))) $ do
-            hoisted_N68661 <- jpure ((jget (this).focusedField))
-            hoisted_N68678 <- (ArrayList.size ((jget (this).cards)))
-            jset (this).focusedField ((jirem ((jint (hoisted_N68661 + 1))) hoisted_N68678))
+            hoisted_N69093 <- jpure ((jget (this).focusedField))
+            hoisted_N69115 <- (ArrayList.size ((jget (this).cards)))
+            jset (this).focusedField ((jirem ((jint (hoisted_N69093 + 1))) hoisted_N69115))
         when ((((hit == 2) || (jio (GDInstructionState.justPressed state "Return"))) || (jio (GDInstructionState.justPressed state "Space"))) || (jio (GDInstructionState.justPressed state "NumpadReturn"))) $ do
-            hoisted_N68927 <- (ArrayList.get ((jget (this).cards)) (jget (this).focusedField))
-            Control.Monad.void (GDCharacterSelector.confirm this (hoisted_N68927) (frame))
+            hoisted_N69421 <- (ArrayList.get ((jget (this).cards)) (jget (this).focusedField))
+            Control.Monad.void (GDCharacterSelector.confirm this (javaCast hoisted_N69421 :: GDCharacterSelectorCard.GDCharacterSelectorCard) (frame))
     pure ()
 
 
@@ -274,35 +275,36 @@ process_impl this data_ layer !operation = do
         when (("WasItemSelected" == operation) || ("WasLockedItemChosen" == operation)) $ do
             Control.Monad.void (GDCharacterSelector.input this (jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).state) layer)
             javaReturn ((if ("WasItemSelected" == operation) then ((jget (this).selectedFrame) == frame) else ((jget (this).lockedFrame) == frame)) :: Bool)
-        hoisted_N69327 <- (GDInstruction.p data_ 1)
-        id <- (GDInstruction.text data_ (hoisted_N69327))
+        hoisted_N69890 <- (GDInstruction.p data_ 1)
+        id <- (GDInstruction.text data_ (hoisted_N69890))
         when ("AddItem" == operation) $ do
-            hoisted_N69414 <- jpure ((jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).state))
-            hoisted_N69468 <- (GDInstruction.p data_ 2)
-            hoisted_N69451 <- (GDInstruction.text data_ (hoisted_N69468))
-            hoisted_N69510 <- (GDInstruction.p data_ 3)
-            hoisted_N69493 <- (GDInstruction.text data_ (hoisted_N69510))
-            hoisted_N69552 <- (GDInstruction.p data_ 4)
-            hoisted_N69535 <- (GDInstruction.text data_ (hoisted_N69552))
-            hoisted_N69430 <- (GDCharacterSelectorCard.new_4 id (hoisted_N69451) (hoisted_N69493) (hoisted_N69535))
-            Control.Monad.void (GDCharacterSelector.add this (hoisted_N69414) (hoisted_N69430))
+            hoisted_N69989 <- jpure ((jget (javaCast (data_) :: GDInstructionOperands.GDInstructionOperands).state))
+            hoisted_N70055 <- (GDInstruction.p data_ 2)
+            hoisted_N70034 <- (GDInstruction.text data_ (hoisted_N70055))
+            hoisted_N70106 <- (GDInstruction.p data_ 3)
+            hoisted_N70085 <- (GDInstruction.text data_ (hoisted_N70106))
+            hoisted_N70157 <- (GDInstruction.p data_ 4)
+            hoisted_N70136 <- (GDInstruction.text data_ (hoisted_N70157))
+            hoisted_N70010 <- (GDCharacterSelectorCard.new_4 id (hoisted_N70034) (hoisted_N70085) (hoisted_N70136))
+            Control.Monad.void (GDCharacterSelector.add this (hoisted_N69989) (hoisted_N70010))
             javaReturn (True :: Bool)
         index <- (GDCharacterSelector.find this id)
         when (index < 0) $ do
             javaReturn (False :: Bool)
-        card <- (fmap (\value_ -> javaCast value_ :: GDCharacterSelectorCard.GDCharacterSelectorCard) (ArrayList.get ((jget (this).cards)) index))
+        hoisted_N70321 <- (ArrayList.get ((jget (this).cards)) index)
+        card <- jpure ((javaCast hoisted_N70321 :: GDCharacterSelectorCard.GDCharacterSelectorCard))
         case operation of
             switchValue | switchValue == "SetItemStats" -> do
                 forM_ [0 .. (jlength (jget (card).stats)) - 1] $ \i -> javaIteration (pure ()) $ do
-                    hoisted_N69798 <- jpure ((jget (card).stats))
-                    hoisted_N69877 <- (GDInstruction.n data_ (jint (i + 2)))
-                    jsetIndex hoisted_N69798 (i) ((jmax (0) (jmin (100) (Prelude.fromInteger (jnumericInteger (jroundd (hoisted_N69877)))))))
+                    hoisted_N70444 <- jpure ((jget (card).stats))
+                    hoisted_N70533 <- (GDInstruction.n data_ (jint (i + 2)))
+                    jsetIndex hoisted_N70444 (i) ((jmax (0) (jmin (100) (jint (Prelude.fromIntegral (jroundd (hoisted_N70533)))))))
                 pure ()
             switchValue | switchValue == "LockItem" -> do
-                hoisted_N70067 <- (GDInstruction.p data_ 2)
-                jset (card).locked (((Prelude.map Data.Char.toLower "yes" == Prelude.map Data.Char.toLower (hoisted_N70067)) || (Prelude.map Data.Char.toLower "true" == Prelude.map Data.Char.toLower (jio (GDInstruction.p data_ 2)))))
-                hoisted_N70159 <- (GDInstruction.n data_ 3)
-                jset (card).price ((jd2i hoisted_N70159))
+                hoisted_N70749 <- (GDInstruction.p data_ 2)
+                jset (card).locked (((Prelude.map Data.Char.toLower "yes" == Prelude.map Data.Char.toLower (hoisted_N70749)) || (Prelude.map Data.Char.toLower "true" == Prelude.map Data.Char.toLower (jio (GDInstruction.p data_ 2)))))
+                hoisted_N70859 <- (GDInstruction.n data_ 3)
+                jset (card).price ((jd2i hoisted_N70859))
                 pure ()
             switchValue | switchValue == "SelectItem" -> do
                 jset (this).selectedField (jforceString (id))
@@ -351,8 +353,8 @@ focused_super object_ = (focused_impl (javaCast object_ :: GDCharacterSelector))
 
 focused_impl :: GDCharacterSelector -> IO (String)
 focused_impl this = do
-        hoisted_N70624 <- (ArrayList.isEmpty ((jget (this).cards)))
-        jpure ((if hoisted_N70624 then "" else (jget ((jio (ArrayList.get ((jget (this).cards)) (jget (this).focusedField)))).id)))
+        hoisted_N71378 <- (ArrayList.isEmpty ((jget (this).cards)))
+        jpure ((if hoisted_N71378 then "" else (jget (((javaCast (jio (ArrayList.get ((jget (this).cards)) (jget (this).focusedField))) :: GDCharacterSelectorCard.GDCharacterSelectorCard))).id)))
 
 
 button :: Graphics.Graphics -> JavaArray (Int) -> Int -> Int -> Int -> String -> IO (())
@@ -380,22 +382,22 @@ paint_impl this g !x !y = do
             javaReturn (())
         original <- (Graphics.getFont g)
         color <- (Graphics.getColor g)
-        flip Control.Exception.finally (do
+        (\cleanup_ action_ -> Control.Exception.finally action_ cleanup_) (do
             Control.Monad.void (Graphics.setFont g original)
-            Control.Monad.void (Graphics.setColor g color)
+            Control.Monad.void (Graphics.setColor_j1 g color)
             ) $ do
             center <- jpure ((jint (x + (jidiv (jindex ((jget (this).bounds)) (0)) 2))))
             Control.Monad.void (GDSettingsDialog.box g x y (jindex ((jget (this).bounds)) (0)) (jindex ((jget (this).bounds)) (1)) 0x14263e)
-            hoisted_N71739 <- (Font.getFont (Font.fACE_SYSTEM) (Font.sTYLE_BOLD) 32)
-            Control.Monad.void (Graphics.setFont g (hoisted_N71739))
+            hoisted_N72632 <- (Font.getFont (Font.fACE_SYSTEM) (Font.sTYLE_BOLD) 32)
+            Control.Monad.void (Graphics.setFont g (hoisted_N72632))
             Control.Monad.void (GDSettingsDialog.center g (jindex ((jget (this).labels)) (0)) center (jint (y + 66)))
             forM_ [(Prelude.negate 1) .. 1] $ \delta -> javaIteration (pure ()) $ do
                 when ((Prelude.abs delta) >= (jio (ArrayList.size ((jget (this).cards))))) $ do
                     throwIO JavaContinue
-                hoisted_N72004 <- jpure ((jget (this).focusedField))
-                hoisted_N72024 <- (ArrayList.size ((jget (this).cards)))
-                hoisted_N71983 <- (Math.floorMod (jint (hoisted_N72004 + delta)) (hoisted_N72024))
-                card <- (fmap (\value_ -> javaCast value_ :: GDCharacterSelectorCard.GDCharacterSelectorCard) (ArrayList.get ((jget (this).cards)) (hoisted_N71983)))
+                hoisted_N72935 <- jpure ((jget (this).focusedField))
+                hoisted_N72960 <- (ArrayList.size ((jget (this).cards)))
+                hoisted_N72886 <- (ArrayList.get ((jget (this).cards)) (jfloorMod (jint (hoisted_N72935 + delta)) (hoisted_N72960)))
+                card <- jpure ((javaCast hoisted_N72886 :: GDCharacterSelectorCard.GDCharacterSelectorCard))
                 mid <- jpure ((jint (center + (jint (delta * 258)))))
                 top <- jpure ((jint ((jint (y + 128)) + (jint (28 * (Prelude.abs delta))))))
                 width <- jpure ((if (delta == 0) then 268 else 190))
@@ -403,9 +405,9 @@ paint_impl this g !x !y = do
                 Control.Monad.void (GDSettingsDialog.box g (jint ((jint (mid - (jidiv width 2))) - 3)) (jint (top - 3)) (jint (width + 6)) (jint (height + 6)) (if (delta == 0) then 0xe9c064 else 0x344869))
                 Control.Monad.void (GDSettingsDialog.box g (jint (mid - (jidiv width 2))) top width height 0x223957)
                 when ((jlength (jget (card).images)) > 0) $ do
-                    hoisted_N72700 <- jpure ((jget (card).images))
-                    hoisted_N72647 <- jcurrentTimeMillis
-                    image <- jpure ((jindex hoisted_N72700 ((jint (Prelude.fromIntegral ((jlrem ((jldiv hoisted_N72647 120)) (Prelude.fromIntegral (jlength (jget (card).images))))))))))
+                    hoisted_N73747 <- jpure ((jget (card).images))
+                    hoisted_N73673 <- jcurrentTimeMillis
+                    image <- jpure ((jindex hoisted_N73747 ((jint (Prelude.fromIntegral ((jlrem ((jldiv hoisted_N73673 ((120 :: Int64)))) ((Prelude.fromIntegral (jlength (jget (card).images)))))))))))
                     size <- jpure ((if (delta == 0) then 128 else 92))
                     imageWidth <- (Image.getWidth ((jio (GDWorldImage.getSource image))))
                     imageHeight <- (Image.getHeight ((jio (GDWorldImage.getSource image))))
@@ -413,11 +415,11 @@ paint_impl this g !x !y = do
                     w <- jpure ((jidiv (jint (imageWidth * size)) largest))
                     h <- jpure ((jidiv (jint (imageHeight * size)) largest))
                     Control.Monad.void (GDWorldImage.draw_j6 image g (jint (mid - (jidiv w 2))) (jint ((jint (top + 20)) + (jidiv ((jint (size - h))) 2))) 0 w h)
-                hoisted_N73276 <- (Font.getFont (Font.fACE_SYSTEM) (Font.sTYLE_BOLD) 21)
-                Control.Monad.void (Graphics.setFont g (hoisted_N73276))
+                hoisted_N74382 <- (Font.getFont (Font.fACE_SYSTEM) (Font.sTYLE_BOLD) 21)
+                Control.Monad.void (Graphics.setFont g (hoisted_N74382))
                 Control.Monad.void (GDSettingsDialog.center g (jget (card).name) mid (jint ((jint (top + height)) - 176)))
-                hoisted_N73439 <- (Font.getFont (Font.fACE_SYSTEM) (Font.sTYLE_PLAIN) 15)
-                Control.Monad.void (Graphics.setFont g (hoisted_N73439))
+                hoisted_N74564 <- (Font.getFont (Font.fACE_SYSTEM) (Font.sTYLE_PLAIN) 15)
+                Control.Monad.void (Graphics.setFont g (hoisted_N74564))
                 Control.Monad.void (GDSettingsDialog.center g (jget (card).description) mid (jint ((jint (top + height)) - 148)))
                 forM_ [0 .. (jlength (jget (card).stats)) - 1] $ \i -> javaIteration (pure ()) $ do
                     row <- jpure ((jint ((jint ((jint (top + height)) - 112)) + (jint (27 * i)))))
@@ -427,13 +429,13 @@ paint_impl this g !x !y = do
                     Control.Monad.void (GDSettingsDialog.box g start (jint (row - 5)) (jidiv (jint (((jint (width - 100))) * (jindex ((jget (card).stats)) (i)))) 100) 10 0x50d6bc)
                 readIORef (card).locked >>= \javaGuardValue_ -> when (javaGuardValue_ || ((jget (this).selectedField) == (jget (card).id))) $ do
                     Control.Monad.void (GDSettingsDialog.center g (if (jget (card).locked) then (jconcatStrings [(javaToString (jindex ((jget (this).labels)) (6))), (" "), (javaToString (jget (card).price))]) else (jindex ((jget (this).labels)) (5))) mid (jint ((jint (top + height)) - 24)))
-            hoisted_N74455 <- (Font.getFont (Font.fACE_SYSTEM) (Font.sTYLE_BOLD) 23)
-            Control.Monad.void (Graphics.setFont g (hoisted_N74455))
+            hoisted_N75736 <- (Font.getFont (Font.fACE_SYSTEM) (Font.sTYLE_BOLD) 23)
+            Control.Monad.void (Graphics.setFont g (hoisted_N75736))
             Control.Monad.void (GDCharacterSelector.button g (jget (this).bounds) 0 x y "<")
             Control.Monad.void (GDCharacterSelector.button g (jget (this).bounds) 1 x y ">")
-            hoisted_N74673 <- jpure ((jget (this).bounds))
-            hoisted_N74714 <- (ArrayList.get ((jget (this).cards)) (jget (this).focusedField))
-            Control.Monad.void (GDCharacterSelector.button g hoisted_N74673 2 x y (if (jget (hoisted_N74714).locked) then (jindex ((jget (this).labels)) (6)) else (jindex ((jget (this).labels)) (4))))
+            hoisted_N75985 <- jpure ((jget (this).bounds))
+            hoisted_N76042 <- (ArrayList.get ((jget (this).cards)) (jget (this).focusedField))
+            Control.Monad.void (GDCharacterSelector.button g hoisted_N75985 2 x y (if (jget (((javaCast hoisted_N76042 :: GDCharacterSelectorCard.GDCharacterSelectorCard))).locked) then (jindex ((jget (this).labels)) (6)) else (jindex ((jget (this).labels)) (4))))
     pure ()
 
 -- Java nested class GDCharacterSelectorCard: move it to its own module GDCharacterSelectorCard

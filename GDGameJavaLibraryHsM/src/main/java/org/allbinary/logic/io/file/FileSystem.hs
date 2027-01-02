@@ -102,7 +102,7 @@ loadStringFromFileSync !path = do
         logUtil <- (LogUtil.getInstance)
         commonStrings <- (CommonStrings.getInstance)
         Control.Monad.void (LogUtil.putF logUtil path commonStrings (jget (commonStrings).pROCESS))
-        (AbFileSystem.readAsString ((jio (AbFileSystem.getInstance))) path)
+        (AbFileSystem.readAsString_j1 ((jio (AbFileSystem.getInstance))) path)
 
 
 directoryName :: String -> IO (String)
@@ -130,7 +130,7 @@ readDirectory !currentDirPath fileList = do
         Control.Monad.void (LogUtil.putF logUtil (hoisted_N66926) currentDirPath (jget (commonStrings).pROCESS))
         remainingPageSize <- jpure ((jint ((jlength (jget fileList)) - (jlength realFilePathAsStringArray))))
         forM_ [size .. remainingPageSize - 1] $ \index -> javaIteration (pure ()) $ do
-            jsetIndex ((jget fileList)) (index) ((jget (stringUtil).eMPTY_STRING))
+            jsetIndex ((jget fileList)) (index) (jforceString ((jget (stringUtil).eMPTY_STRING)))
         forM_ [0 .. size - 1] $ \index -> javaIteration (pure ()) $ do
             jsetIndex ((jget fileList)) (index) (jforceString ((jindex realFilePathAsStringArray (index))))
         jpure ((jget fileList))

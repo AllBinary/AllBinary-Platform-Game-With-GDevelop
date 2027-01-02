@@ -203,14 +203,14 @@ startPattern_super object_ a1 = (startPattern_impl (javaCast object_ :: GDDevice
 startPattern_impl :: GDDeviceVibration -> String -> IO (())
 startPattern_impl this !text = do
     javaCatchReturn $ do
-        parts <- (String.split text "," (Prelude.negate 1))
+        parts <- (pure (jstringSplitLimit text (",") ((Prelude.negate 1))))
         values <- jpure ((jnewArray ((jlength parts)) 0 :: JavaArray (Int)))
         forM_ [0 .. (jlength parts) - 1] $ \i -> javaIteration (pure ()) $ do
             Control.Exception.handle (\(javaCaught_ :: JavaException) -> if jexceptionIs javaCaught_ "NumberFormatException" then (let invalid = javaCaught_ in do
                 javaReturn (())
                 ) else throwIO javaCaught_) $ do
-                hoisted_N66831 <- (jparseInt (jstringTrim (jindex parts (i))))
-                jsetIndex values (i) ((jmax (0) (hoisted_N66831)))
+                hoisted_N66933 <- (jparseInt (jstringTrim (jindex parts (i))))
+                jsetIndex values (i) ((jmax (0) (hoisted_N66933)))
         Control.Monad.void (GDDeviceVibration.stop this)
         Control.Monad.void (GDDeviceVibration.play this values)
     pure ()
@@ -238,7 +238,7 @@ advance_j1_super object_ a1 = (advance_j1_impl (javaCast object_ :: GDDeviceVibr
 
 advance_j1_impl :: GDDeviceVibration -> Int64 -> IO (())
 advance_j1_impl this !elapsed = do
-        when (elapsed > 0) $ do
+        when (elapsed > ((0 :: Int64))) $ do
             Control.Monad.void (GDDeviceVibration.advance_j2 this (elapsed) False)
         pure ()
 
@@ -256,7 +256,7 @@ advance_j2_impl this !elapsed !starting = do
             javaReturn (())
         previous <- jpure ((jget (this).index))
         delta <- newIORef =<< jpure ((jmax (0) (elapsed)) :: Int64)
-        fix $ \loop -> pure () >>= \() -> (GDDeviceVibration.active this) >>= \javaGuardValue_ -> when (javaGuardValue_ && ((jget delta) >= (Prelude.fromIntegral (jget (this).remaining)))) $ javaIteration (loop) $ do
+        fix $ \loop -> pure () >>= \() -> (GDDeviceVibration.active this) >>= \javaGuardValue_ -> when (javaGuardValue_ && ((jget delta) >= ((Prelude.fromIntegral (jget (this).remaining))))) $ javaIteration (loop) $ do
             jset delta (((jget delta) - (Prelude.fromIntegral (jget (this).remaining))))
             jset (this).index (jint ((jget (this).index) + 1))
             (GDDeviceVibration.active this) >>= \javaGuardValue_ -> when javaGuardValue_ $ do

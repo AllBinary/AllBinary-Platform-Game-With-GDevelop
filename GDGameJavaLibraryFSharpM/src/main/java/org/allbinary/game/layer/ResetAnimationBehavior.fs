@@ -22,16 +22,19 @@ type ResetAnimationBehavior =
     static member instance with get() : ResetAnimationBehavior = (ResetAnimationBehavior.jclinit(); ResetAnimationBehavior.jcell_instance) and set (jvalue: ResetAnimationBehavior) = (ResetAnimationBehavior.jclinit(); ResetAnimationBehavior.jcell_instance <- jvalue)
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not ResetAnimationBehavior.jclinitDone then
-            ResetAnimationBehavior.jclinitDone <- true
-            ResetAnimationBehavior.jclinitBody()
+        if not ResetAnimationBehavior.jclinitDone then ResetAnimationBehavior.jclinitRun()
+    static member private jclinitRun() : unit =
+        ResetAnimationBehavior.jclinitDone <- true
+        try ResetAnimationBehavior.jclinitBody() with jex -> JR.clinitFailed(jex)
     static member private jclinitBody() : unit =
         ResetAnimationBehavior.jcell_instance <- (new ResetAnimationBehavior())
         ()
     new () =
+        ResetAnimationBehavior.jclinit()
         {  }
     
     static member getInstance() : ResetAnimationBehavior =
+        ResetAnimationBehavior.jclinit()
         ResetAnimationBehavior.instance
     
     abstract resetAnimation : indexedAnimationInterfaceArray: IndexedAnimation[] * animationIndex: int -> unit

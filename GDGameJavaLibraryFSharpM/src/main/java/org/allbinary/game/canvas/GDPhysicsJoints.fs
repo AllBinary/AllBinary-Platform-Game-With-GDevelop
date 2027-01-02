@@ -22,7 +22,7 @@ type GDPhysicsJoints =
         float32 (JMath.toRadians(degrees))
     
     static member axis(owner: Body, degrees: float) : Vec2 =
-        let mutable angle : float = JMath.toRadians(degrees) - float (float (owner.getAngle()))
+        let mutable angle : float = JMath.toRadians(degrees) - (float (owner.getAngle()))
         Vec2.of_(float32 (JMath.cos(angle)), float32 (JMath.sin(angle)))
     
     static member position(action: GDInstruction, index: int, scale: float32) : Vec2 =
@@ -37,10 +37,10 @@ type GDPhysicsJoints =
         if JString.equals("Physics2::AddDistanceJoint", type_) then
             let mutable distance : DistanceJointDef = (new DistanceJointDef())
             distance.initialize(a, b, first, second)
-            if data.n(7) > float (0.0) then
-                distance.length <- JR.d2i(float (float32 (data.n(7)) / scale))
+            if data.n(7) > (0.0) then
+                distance.length <- float32 (data.n(7)) / scale
             distance.frequencyHz <- float32 (JMath.max(0.0, data.n(8)))
-            distance.dampingRatio <- (if JString.length(data.p(9)) = 0 then float32 (1) else float32 (JMath.max(0.0, data.n(9))))
+            distance.dampingRatio <- (if JString.length(data.p(9)) = 0 then 1.0f else float32 (JMath.max(0.0, data.n(9))))
             result <- distance
         elif JString.equals("Physics2::AddRevoluteJointBetweenTwoBodies", type_) then
             let mutable pivot : RevoluteJointDef = (new RevoluteJointDef())
@@ -70,10 +70,10 @@ type GDPhysicsJoints =
         elif JString.equals("Physics2::AddPulleyJoint", type_) then
             let mutable pulley : PulleyJointDef = (new PulleyJointDef())
             let mutable ratio : float32 = float32 (data.n(13))
-            pulley.initialize(a, b, GDPhysicsJoints.position(data, 7, scale), GDPhysicsJoints.position(data, 9, scale), first, second, (if ratio > float32 (0.0f) then ratio else float32 (1)))
-            if data.n(11) > float (0.0) then
+            pulley.initialize(a, b, GDPhysicsJoints.position(data, 7, scale), GDPhysicsJoints.position(data, 9, scale), first, second, (if ratio > (0.0f) then ratio else 1.0f))
+            if data.n(11) > (0.0) then
                 pulley.lengthA <- float32 (data.n(11)) / scale
-            if data.n(12) > float (0.0) then
+            if data.n(12) > (0.0) then
                 pulley.lengthB <- float32 (data.n(12)) / scale
             result <- pulley
         elif JString.equals("Physics2::AddWheelJoint", type_) then
@@ -81,7 +81,7 @@ type GDPhysicsJoints =
             ignore (wheel.localAnchorA.set(localA))
             ignore (wheel.localAnchorB.set(localB))
             ignore (wheel.localAxisA.set(GDPhysicsJoints.axis(a, data.n(7))))
-            wheel.frequencyHz <- (if data.n(8) > float (0.0) then float32 (data.n(8)) else float32 (1))
+            wheel.frequencyHz <- (if data.n(8) > (0.0) then float32 (data.n(8)) else 1.0f)
             wheel.dampingRatio <- float32 (JMath.max(0.0, data.n(9)))
             wheel.enableMotor <- GDPhysicsJoints.enabled(data.p(10))
             wheel.motorSpeed <- GDPhysicsJoints.angle(data.n(11))
@@ -92,14 +92,14 @@ type GDPhysicsJoints =
             ignore (weld.localAnchorA.set(localA))
             ignore (weld.localAnchorB.set(localB))
             weld.referenceAngle <- GDPhysicsJoints.angle(data.n(7))
-            weld.frequencyHz <- (if data.n(8) > float (0.0) then float32 (data.n(8)) else float32 (1))
+            weld.frequencyHz <- (if data.n(8) > (0.0) then float32 (data.n(8)) else 1.0f)
             weld.dampingRatio <- float32 (JMath.max(0.0, data.n(9)))
             result <- weld
         elif JString.equals("Physics2::AddRopeJoint", type_) then
             let mutable rope : RopeJointDef = (new RopeJointDef())
             ignore (rope.localAnchorA.set(localA))
             ignore (rope.localAnchorB.set(localB))
-            rope.maxLength <- (if data.n(7) > float (0.0) then float32 (data.n(7)) / scale else second.sub(first).length())
+            rope.maxLength <- (if data.n(7) > (0.0) then float32 (data.n(7)) / scale else second.sub(first).length())
             result <- rope
         elif JString.equals("Physics2::AddFrictionJoint", type_) then
             let mutable friction : FrictionJointDef = (new FrictionJointDef())

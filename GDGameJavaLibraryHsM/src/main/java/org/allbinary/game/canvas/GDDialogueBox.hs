@@ -22,10 +22,11 @@ import System.IO
 import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
 import qualified JavaForEach
-import qualified Line -- same package or java.lang
+import qualified GDDialogueBoxLine -- same package or java.lang
 import qualified GDInstructionState -- same package or java.lang
 import qualified GDSettingsDialog -- same package or java.lang
 import qualified GDObject -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified ArrayList -- java.util.ArrayList
 import qualified Font -- javax.microedition.lcdui.Font
 import qualified Graphics -- javax.microedition.lcdui.Graphics
@@ -308,7 +309,7 @@ initFields_ this = do
     jset this.starts =<< (ArrayList.new_)
     jset this.ends =<< (ArrayList.new_)
     jset this.bounds ((jnewArray (0) 0 :: JavaArray (Int)))
-    jset this.priorScale (1.0)
+    jset this.priorScale ((1 :: Double))
     jset this.pickedField ("")
     jset this.inputFrame ((Prelude.fromIntegral ((Prelude.negate 1) :: Int)))
     jset this.openedFrame ((Prelude.fromIntegral ((Prelude.negate 1) :: Int)))
@@ -378,7 +379,7 @@ clear_impl this = do
         Control.Monad.void (ArrayList.clear ((jget (this).labels)))
         jset (this).current (0)
         jset (this).focused (0)
-        jset (this).revealed (0.0)
+        jset (this).revealed ((0 :: Double))
         jset (this).layoutDirty (True)
         jset (this).bounds ((jnewArray (0) 0 :: JavaArray (Int)))
         pure ()
@@ -395,7 +396,7 @@ setPause_impl this state !pause = do
         readIORef (this).openField >>= \javaGuardValue_ -> when (javaGuardValue_ && ((jget (this).pause) /= pause)) $ do
             if pause then do
                 jset (this).priorScale ((jget (state).timeScale))
-                jset (state).timeScale (0.0)
+                jset (state).timeScale ((0 :: Double))
             else do
                 jset (state).timeScale ((jget (this).priorScale))
         jset (this).pause (pause)
@@ -424,7 +425,7 @@ setSpeed_super object_ a1 = (setSpeed_impl (javaCast object_ :: GDDialogueBox)) 
 setSpeed_impl :: GDDialogueBox -> Double -> IO (())
 setSpeed_impl this !speed = do
         jset (this).speed (speed)
-        when (speed <= 0.0) $ do
+        when (speed <= ((0 :: Double))) $ do
             Control.Monad.void (GDDialogueBox.skip this)
         pure ()
 
@@ -439,7 +440,7 @@ open_impl :: GDDialogueBox -> GDInstructionState.GDInstructionState -> IO (())
 open_impl this state = do
         when ((Prelude.not (jget (this).openField)) && (jget (this).pause)) $ do
             jset (this).priorScale ((jget (state).timeScale))
-            jset (state).timeScale (0.0)
+            jset (state).timeScale ((0 :: Double))
         jset (this).openField (True)
         assignedValue <- (GDInstructionState.frameIndex state)
         jset (this).openedFrame (assignedValue)
@@ -475,8 +476,8 @@ addLine_impl :: GDDialogueBox -> GDInstructionState.GDInstructionState -> String
 addLine_impl this state !speaker !body !portrait !replace = do
         when replace $ do
             Control.Monad.void (GDDialogueBox.clear this)
-        hoisted_N69464 <- (Line.new_3 speaker body portrait)
-        Control.Monad.void (ArrayList.add ((jget (this).lines)) (hoisted_N69464))
+        hoisted_N70033 <- (GDDialogueBoxLine.new_3 speaker body portrait)
+        Control.Monad.void (ArrayList.add ((jget (this).lines)) (hoisted_N70033))
         jset (this).pendingClose (False)
         if ((Prelude.not (jget (this).openField)) && (((jget (this).openOnAdd) || replace))) then do
             Control.Monad.void (GDDialogueBox.open this state)
@@ -508,9 +509,9 @@ loadLine_super object_ = (loadLine_impl (javaCast object_ :: GDDialogueBox))
 loadLine_impl :: GDDialogueBox -> IO (())
 loadLine_impl this = do
         jset (this).focused (0)
-        jset (this).revealed (0.0)
+        jset (this).revealed ((0 :: Double))
         jset (this).layoutDirty (True)
-        readIORef (this).speed >>= \javaGuardValue_ -> when (javaGuardValue_ <= 0.0) $ do
+        readIORef (this).speed >>= \javaGuardValue_ -> when (javaGuardValue_ <= ((0 :: Double))) $ do
             Control.Monad.void (GDDialogueBox.skip this)
         pure ()
 
@@ -524,8 +525,8 @@ skip_super object_ = (skip_impl (javaCast object_ :: GDDialogueBox))
 skip_impl :: GDDialogueBox -> IO (())
 skip_impl this = do
         readIORef (this).current >>= \javaGuardValue_ -> when (javaGuardValue_ < (jio (ArrayList.size ((jget (this).lines))))) $ do
-            hoisted_N70186 <- (ArrayList.get ((jget (this).lines)) (jget (this).current))
-            jset (this).revealed ((Prelude.fromIntegral (Prelude.length (jget (hoisted_N70186).body))))
+            hoisted_N70883 <- (ArrayList.get ((jget (this).lines)) (jget (this).current))
+            jset (this).revealed ((Prelude.fromIntegral (Prelude.length (jget (((javaCast hoisted_N70883 :: GDDialogueBoxLine.GDDialogueBoxLine))).body))))
         pure ()
 
 
@@ -537,8 +538,8 @@ typing_super object_ = (typing_impl (javaCast object_ :: GDDialogueBox))
 
 typing_impl :: GDDialogueBox -> IO (Bool)
 typing_impl this = do
-        hoisted_N70255 <- jpure ((jget (this).openField))
-        jpure (((hoisted_N70255 && ((jget (this).current) < (jio (ArrayList.size ((jget (this).lines)))))) && ((jget (this).revealed) < (Prelude.fromIntegral (Prelude.length (jget ((jio (ArrayList.get ((jget (this).lines)) (jget (this).current)))).body))))))
+        hoisted_N70977 <- jpure ((jget (this).openField))
+        jpure (((hoisted_N70977 && ((jget (this).current) < (jio (ArrayList.size ((jget (this).lines)))))) && ((jget (this).revealed) < ((Prelude.fromIntegral (Prelude.length (jget (((javaCast (jio (ArrayList.get ((jget (this).lines)) (jget (this).current))) :: GDDialogueBoxLine.GDDialogueBoxLine))).body)))))))
 
 
 waiting :: (JavaObjectClass this_) => this_ -> IO (Bool)
@@ -549,8 +550,8 @@ waiting_super object_ = (waiting_impl (javaCast object_ :: GDDialogueBox))
 
 waiting_impl :: GDDialogueBox -> IO (Bool)
 waiting_impl this = do
-        hoisted_N70403 <- jpure ((jget (this).openField))
-        jpure ((((hoisted_N70403 && (Prelude.not (jio (GDDialogueBox.typing this)))) && ((jint ((jget (this).current) + 1)) == (jio (ArrayList.size ((jget (this).lines)))))) && (Prelude.not (jio (ArrayList.isEmpty ((jget (this).ids)))))))
+        hoisted_N71183 <- jpure ((jget (this).openField))
+        jpure ((((hoisted_N71183 && (Prelude.not (jio (GDDialogueBox.typing this)))) && ((jint ((jget (this).current) + 1)) == (jio (ArrayList.size ((jget (this).lines)))))) && (Prelude.not (jio (ArrayList.isEmpty ((jget (this).ids)))))))
 
 
 isOpen :: (JavaObjectClass this_) => this_ -> IO (Bool)
@@ -616,8 +617,8 @@ picked_super object_ a1 = (picked_impl (javaCast object_ :: GDDialogueBox)) a1
 
 picked_impl :: GDDialogueBox -> Int64 -> IO (String)
 picked_impl this !frame = do
-        hoisted_N70841 <- (GDDialogueBox.chose this (frame))
-        jpure ((if hoisted_N70841 then (jget (this).pickedField) else ""))
+        hoisted_N71679 <- (GDDialogueBox.chose this (frame))
+        jpure ((if hoisted_N71679 then (jget (this).pickedField) else ""))
 
 
 focusedChoice :: (JavaObjectClass this_) => this_ -> IO (String)
@@ -628,8 +629,8 @@ focusedChoice_super object_ = (focusedChoice_impl (javaCast object_ :: GDDialogu
 
 focusedChoice_impl :: GDDialogueBox -> IO (String)
 focusedChoice_impl this = do
-        hoisted_N70937 <- (GDDialogueBox.waiting this)
-        jpure ((if hoisted_N70937 then (jio (ArrayList.get ((jget (this).ids)) (jget (this).focused))) else ""))
+        hoisted_N71788 <- (GDDialogueBox.waiting this)
+        jpure ((if hoisted_N71788 then ((javaCast (jio (ArrayList.get ((jget (this).ids)) (jget (this).focused))) :: String)) else ""))
 
 
 speaker :: (JavaObjectClass this_) => this_ -> IO (String)
@@ -640,8 +641,8 @@ speaker_super object_ = (speaker_impl (javaCast object_ :: GDDialogueBox))
 
 speaker_impl :: GDDialogueBox -> IO (String)
 speaker_impl this = do
-        hoisted_N71016 <- (ArrayList.isEmpty ((jget (this).lines)))
-        jpure ((if hoisted_N71016 then "" else (jget ((jio (ArrayList.get ((jget (this).lines)) (jget (this).current)))).speaker)))
+        hoisted_N71894 <- (ArrayList.isEmpty ((jget (this).lines)))
+        jpure ((if hoisted_N71894 then "" else (jget (((javaCast (jio (ArrayList.get ((jget (this).lines)) (jget (this).current))) :: GDDialogueBoxLine.GDDialogueBoxLine))).speaker)))
 
 
 portrait :: (JavaObjectClass this_) => this_ -> IO (String)
@@ -652,8 +653,8 @@ portrait_super object_ = (portrait_impl (javaCast object_ :: GDDialogueBox))
 
 portrait_impl :: GDDialogueBox -> IO (String)
 portrait_impl this = do
-        hoisted_N71111 <- (ArrayList.isEmpty ((jget (this).lines)))
-        jpure ((if hoisted_N71111 then "" else (jget ((jio (ArrayList.get ((jget (this).lines)) (jget (this).current)))).portraitField)))
+        hoisted_N72026 <- (ArrayList.isEmpty ((jget (this).lines)))
+        jpure ((if hoisted_N72026 then "" else (jget (((javaCast (jio (ArrayList.get ((jget (this).lines)) (jget (this).current))) :: GDDialogueBoxLine.GDDialogueBoxLine))).portrait)))
 
 
 lineIndex :: (JavaObjectClass this_) => this_ -> IO (Int)
@@ -692,8 +693,8 @@ advance_impl this state = do
         (GDDialogueBox.typing this) >>= \javaGuardValue_ -> if javaGuardValue_ then do
             Control.Monad.void (GDDialogueBox.skip this)
         else (GDDialogueBox.waiting this) >>= \javaGuardValue_ -> if javaGuardValue_ then do
-            assignedValue <- (ArrayList.get ((jget (this).ids)) (jget (this).focused))
-            jset (this).pickedField (assignedValue)
+            hoisted_N72646 <- (ArrayList.get ((jget (this).ids)) (jget (this).focused))
+            jset (this).pickedField ((javaCast hoisted_N72646 :: String))
             assignedValue <- (GDInstructionState.frameIndex state)
             jset (this).pickedFrame (assignedValue)
             Control.Monad.void (GDDialogueBox.clear this)
@@ -730,33 +731,33 @@ input_impl this state layer = do
             javaReturn (())
         (GDDialogueBox.typing this) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
             before <- jpure ((jd2i (jget (this).revealed)))
-            hoisted_N72102 <- (ArrayList.get ((jget (this).lines)) (jget (this).current))
-            jset (this).revealed ((Prelude.fromIntegral (jmin (Prelude.fromIntegral (Prelude.length (jget (hoisted_N72102).body))) ((jget (this).revealed) + ((jget (this).speed) * (jget (state).dialogueDelta))))))
+            hoisted_N73225 <- (ArrayList.get ((jget (this).lines)) (jget (this).current))
+            jset (this).revealed ((jmin (Prelude.fromIntegral (Prelude.length (jget (((javaCast hoisted_N73225 :: GDDialogueBoxLine.GDDialogueBoxLine))).body))) ((jget (this).revealed) + ((jget (this).speed) * (jget (state).dialogueDelta)))))
             when ((jd2i (jget (this).revealed)) > before) $ do
                 jset (this).typedFrame (frame)
-        when ((((Prelude.not (jget (this).controls)) || (Prelude.not (jio (GDGameLayer.isVisible layer)))) || (Prelude.not (jio (GDInstructionState.layerVisible state (jget ((jget (layer).gdObject)).gdLayerName))))) || ((frame - (jget (this).openedFrame)) < 2)) $ do
+        when ((((Prelude.not (jget (this).controls)) || (Prelude.not (jio (GDGameLayer.isVisible layer)))) || (Prelude.not (jio (GDInstructionState.layerVisible state (jget ((jget (layer).gdObject)).gdLayerName))))) || ((frame - (jget (this).openedFrame)) < ((2 :: Int64)))) $ do
             javaReturn (())
         readIORef (this).escape >>= \javaGuardValue_ -> when (javaGuardValue_ && (jio (GDInstructionState.justPressed state "Escape"))) $ do
             Control.Monad.void (GDDialogueBox.close this state)
             javaReturn (())
         (GDDialogueBox.waiting this) >>= \javaGuardValue_ -> if javaGuardValue_ then do
             when ((jlength (jget (this).bounds)) /= (jint (2 + (jint (4 * (jio (ArrayList.size ((jget (this).ids))))))))) $ do
-                hoisted_N72690 <- (GDGameLayer.getYP layer)
-                Control.Monad.void (GDDialogueBox.choiceBounds this (hoisted_N72690) (jnewArray (0) 0 :: JavaArray (Int)))
+                hoisted_N73955 <- (GDGameLayer.getYP layer)
+                Control.Monad.void (GDDialogueBox.choiceBounds this (hoisted_N73955) (jnewArray (0) 0 :: JavaArray (Int)))
             hit <- (GDInstructionState.titleHit state layer (jget (this).bounds))
             when (hit >= 0) $ do
                 jset (this).focused (hit)
                 Control.Monad.void (GDDialogueBox.advance this state)
                 javaReturn (())
             (GDInstructionState.justPressed state "Up") >>= \javaGuardValue_ -> if (javaGuardValue_ || (jio (GDInstructionState.justPressed state "w"))) then do
-                hoisted_N73106 <- jpure ((jget (this).focused))
-                hoisted_N73117 <- (ArrayList.size ((jget (this).ids)))
-                hoisted_N73143 <- (ArrayList.size ((jget (this).ids)))
-                jset (this).focused ((jirem ((jint ((jint (hoisted_N73106 + hoisted_N73117)) - 1))) hoisted_N73143))
+                hoisted_N74450 <- jpure ((jget (this).focused))
+                hoisted_N74465 <- (ArrayList.size ((jget (this).ids)))
+                hoisted_N74498 <- (ArrayList.size ((jget (this).ids)))
+                jset (this).focused ((jirem ((jint ((jint (hoisted_N74450 + hoisted_N74465)) - 1))) hoisted_N74498))
             else (GDInstructionState.justPressed state "Down") >>= \javaGuardValue_ -> when (javaGuardValue_ || (jio (GDInstructionState.justPressed state "s"))) $ do
-                hoisted_N73026 <- jpure ((jget (this).focused))
-                hoisted_N73043 <- (ArrayList.size ((jget (this).ids)))
-                jset (this).focused ((jirem ((jint (hoisted_N73026 + 1))) hoisted_N73043))
+                hoisted_N74350 <- jpure ((jget (this).focused))
+                hoisted_N74372 <- (ArrayList.size ((jget (this).ids)))
+                jset (this).focused ((jirem ((jint (hoisted_N74350 + 1))) hoisted_N74372))
         else when (if (jget (this).anywhere) then (jio (GDInstructionState.hasDialogueClick state)) else (jio (GDInstructionState.clicked state layer))) $ do
             Control.Monad.void (GDDialogueBox.advance this state)
             javaReturn (())
@@ -777,12 +778,12 @@ choiceBounds_impl this !originY measured = do
         height <- jpure ((jindex ((jget (this).style)) (GDDialogueBox.hEIGHT)))
         margin <- jpure ((jindex ((jget (this).style)) (GDDialogueBox.sIDE_MARGIN)))
         h <- jpure ((jindex ((jget (this).style)) (GDDialogueBox.bUTTON_HEIGHT)))
-        hoisted_N74016 <- (ArrayList.size ((jget (this).ids)))
-        stack <- jpure ((jint ((jint (hoisted_N74016 * ((jint (h + (jget (this).spacing)))))) - (jget (this).spacing))))
+        hoisted_N75444 <- (ArrayList.size ((jget (this).ids)))
+        stack <- jpure ((jint ((jint (hoisted_N75444 * ((jint (h + (jget (this).spacing)))))) - (jget (this).spacing))))
         gap <- jpure ((jindex ((jget (this).style)) (GDDialogueBox.gAP)))
         top <- jpure ((if (originY >= (jint ((jint (stack + gap)) + 8))) then (jint ((jint (Prelude.negate stack)) - gap)) else (jint (height + gap))))
-        hoisted_N74319 <- (ArrayList.size ((jget (this).ids)))
-        shape <- jpure ((jnewArray ((jint (2 + (jint (4 * hoisted_N74319))))) 0 :: JavaArray (Int)))
+        hoisted_N75792 <- (ArrayList.size ((jget (this).ids)))
+        shape <- jpure ((jnewArray ((jint (2 + (jint (4 * hoisted_N75792))))) 0 :: JavaArray (Int)))
         jsetIndex shape (0) (width)
         jsetIndex shape (1) (height)
         widest <- newIORef =<< jpure (0 :: Int)
@@ -816,20 +817,20 @@ layoutBodyText_impl this !text font !width = do
         fix $ \loop -> pure () >>= \() -> readIORef first >>= \javaGuardValue_ -> when (javaGuardValue_ < (Prelude.length text)) $ javaIteration (loop) $ do
             end <- newIORef =<< jpure ((jget first) :: Int)
             space <- newIORef =<< jpure ((Prelude.negate 1) :: Int)
-            Control.Exception.handle (\JavaBreak -> pure ()) $ fix $ \loop -> pure () >>= \() -> when (((jget end) < (Prelude.length text)) && ((text Prelude.!! (jget end)) /= '\n')) $ javaIteration (loop) $ do
+            Control.Exception.handle (\JavaBreak -> pure ()) $ fix $ \loop -> pure () >>= \() -> when (((jget end) < (Prelude.length text)) && (((Prelude.fromIntegral (Prelude.fromEnum (text Prelude.!! (jget end))))) /= (Prelude.fromIntegral (Prelude.fromEnum ('\n' :: Char))))) $ javaIteration (loop) $ do
                 when (((jget end) > (jget first)) && ((jio (Font.stringWidth font (Prelude.take (((jint ((jget end) + 1))) - ((jget first))) (Prelude.drop ((jget first)) text)))) > width)) $ do
                     throwIO JavaBreak
-                when ((text Prelude.!! (jget end)) == ' ') $ do
+                when (((Prelude.fromIntegral (Prelude.fromEnum (text Prelude.!! (jget end))))) == (Prelude.fromIntegral (Prelude.fromEnum (' ' :: Char)))) $ do
                     jset space ((jget end))
                 jset end (jint ((jget end) + 1))
-            when ((((jget end) < (Prelude.length text)) && ((text Prelude.!! (jget end)) /= '\n')) && ((jget space) > (jget first))) $ do
+            when ((((jget end) < (Prelude.length text)) && (((Prelude.fromIntegral (Prelude.fromEnum (text Prelude.!! (jget end))))) /= (Prelude.fromIntegral (Prelude.fromEnum ('\n' :: Char))))) && ((jget space) > (jget first))) $ do
                 jset end ((jget space))
-            Control.Monad.void (ArrayList.add ((jget (this).starts)) (jget first))
-            Control.Monad.void (ArrayList.add ((jget (this).ends)) (jget end))
+            Control.Monad.void (ArrayList.add ((jget (this).starts)) ((jget first)))
+            Control.Monad.void (ArrayList.add ((jget (this).ends)) ((jget end)))
             jset first ((jget end))
-            fix $ \loop -> pure () >>= \() -> when (((jget first) < (Prelude.length text)) && ((text Prelude.!! (jget first)) == ' ')) $ javaIteration (loop) $ do
+            fix $ \loop -> pure () >>= \() -> when (((jget first) < (Prelude.length text)) && (((Prelude.fromIntegral (Prelude.fromEnum (text Prelude.!! (jget first))))) == (Prelude.fromIntegral (Prelude.fromEnum (' ' :: Char))))) $ javaIteration (loop) $ do
                 jset first (jint ((jget first) + 1))
-            when (((jget first) < (Prelude.length text)) && ((text Prelude.!! (jget first)) == '\n')) $ do
+            when (((jget first) < (Prelude.length text)) && (((Prelude.fromIntegral (Prelude.fromEnum (text Prelude.!! (jget first))))) == (Prelude.fromIntegral (Prelude.fromEnum ('\n' :: Char))))) $ do
                 jset first (jint ((jget first) + 1))
         pure ()
 
@@ -845,70 +846,72 @@ paint_impl this graphics !x !y !width !height = do
     javaCatchReturn $ do
         when ((((Prelude.not (jget (this).openField)) || (jio (ArrayList.isEmpty ((jget (this).lines))))) || (width <= 0)) || (height <= 0)) $ do
             javaReturn (())
-        line <- (fmap (\value_ -> javaCast value_ :: Line.Line) (ArrayList.get ((jget (this).lines)) (jget (this).current)))
+        hoisted_N78314 <- (ArrayList.get ((jget (this).lines)) (jget (this).current))
+        line <- jpure ((javaCast hoisted_N78314 :: GDDialogueBoxLine.GDDialogueBoxLine))
         previous <- (Graphics.getFont graphics)
         color <- (Graphics.getColor graphics)
-        sx <- jpure (((Prelude.fromIntegral width) / (Prelude.fromIntegral (jindex ((jget (this).style)) (GDDialogueBox.wIDTH)))))
-        sy <- jpure (((Prelude.fromIntegral height) / (Prelude.fromIntegral (jindex ((jget (this).style)) (GDDialogueBox.hEIGHT)))))
-        hoisted_N76823 <- jpure ((jget (this).portraitField))
-        hasPortrait <- jpure (((hoisted_N76823 && (Prelude.not (jio (isEmpty ((jget (line).portraitField)))))) && ((jindex ((jget (this).style)) (GDDialogueBox.fULL_LEFT)) < (jindex ((jget (this).style)) (GDDialogueBox.bODY_LEFT)))))
+        sx <- jpure (((Prelude.fromIntegral width) / ((Prelude.fromIntegral (jindex ((jget (this).style)) (GDDialogueBox.wIDTH))))))
+        sy <- jpure (((Prelude.fromIntegral height) / ((Prelude.fromIntegral (jindex ((jget (this).style)) (GDDialogueBox.hEIGHT))))))
+        hoisted_N78712 <- jpure ((jget (this).portraitField))
+        hasPortrait <- jpure (((hoisted_N78712 && (Prelude.not (Prelude.null (jget (line).portrait)))) && ((jindex ((jget (this).style)) (GDDialogueBox.fULL_LEFT)) < (jindex ((jget (this).style)) (GDDialogueBox.bODY_LEFT)))))
         left <- jpure ((if hasPortrait then (jindex ((jget (this).style)) (GDDialogueBox.bODY_LEFT)) else (jindex ((jget (this).style)) (GDDialogueBox.fULL_LEFT))))
-        textWidth <- jpure ((jmax (1) (jd2i (((Prelude.fromIntegral ((jint ((jint ((jindex ((jget (this).style)) (GDDialogueBox.bODY_WIDTH)) + (jindex ((jget (this).style)) (GDDialogueBox.bODY_LEFT)))) - left)))) * sx)))))
-        top <- jpure ((jint (y + (jd2i (((Prelude.fromIntegral (jindex ((jget (this).style)) (GDDialogueBox.bODY_TOP))) * sy))))))
+        textWidth <- jpure ((jmax (1) (jd2i ((((Prelude.fromIntegral ((jint ((jint ((jindex ((jget (this).style)) (GDDialogueBox.bODY_WIDTH)) + (jindex ((jget (this).style)) (GDDialogueBox.bODY_LEFT)))) - left))))) * sx)))))
+        top <- jpure ((jint (y + (jd2i ((((Prelude.fromIntegral (jindex ((jget (this).style)) (GDDialogueBox.bODY_TOP)))) * sy))))))
         accent <- jpure ((if ((jindex ((jget (this).style)) (GDDialogueBox.wIDTH)) > 800) then 0x296451 else 0x246181))
-        flip Control.Exception.finally (do
+        (\cleanup_ action_ -> Control.Exception.finally action_ cleanup_) (do
             Control.Monad.void (Graphics.setFont graphics previous)
-            Control.Monad.void (Graphics.setColor graphics color)
+            Control.Monad.void (Graphics.setColor_j1 graphics color)
             ) $ do
             normal <- (Font.getFont (Font.fACE_SYSTEM) (Font.sTYLE_PLAIN) (jmax (10) (jidiv height 11)))
             bold <- (Font.getFont (Font.fACE_SYSTEM) (Font.sTYLE_BOLD) (jmax (10) (jidiv height 11)))
             readIORef (this).layoutDirty >>= \javaGuardValue_ -> when javaGuardValue_ $ do
                 Control.Monad.void (GDDialogueBox.layoutBodyText this (jget (line).body) normal textWidth)
-                hoisted_N77817 <- (ArrayList.size ((jget (this).labels)))
-                widths <- jpure ((jnewArray (hoisted_N77817) 0 :: JavaArray (Int)))
+                hoisted_N79850 <- (ArrayList.size ((jget (this).labels)))
+                widths <- jpure ((jnewArray (hoisted_N79850) 0 :: JavaArray (Int)))
                 forM_ [0 .. (jlength widths) - 1] $ \i -> javaIteration (pure ()) $ do
-                    hoisted_N77932 <- (ArrayList.get ((jget (this).labels)) i)
-                    hoisted_N77915 <- (Font.stringWidth bold (hoisted_N77932))
-                    jsetIndex widths (i) ((jd2i (Prelude.fromIntegral (Prelude.ceiling (hoisted_N77915 / sx) :: Integer) :: Double)))
-                Control.Monad.void (GDDialogueBox.choiceBounds this (jd2i (((Prelude.fromIntegral y) / sy))) widths)
+                    hoisted_N79988 <- (ArrayList.get ((jget (this).labels)) i)
+                    hoisted_N79966 <- (Font.stringWidth bold (javaCast hoisted_N79988 :: String))
+                    jsetIndex widths (i) ((jd2i (Prelude.fromIntegral (Prelude.ceiling (((Prelude.fromIntegral hoisted_N79966)) / sx) :: Integer) :: Double)))
+                Control.Monad.void (GDDialogueBox.choiceBounds this (jd2i ((((Prelude.fromIntegral y)) / sy))) widths)
                 jset (this).layoutDirty (False)
             Control.Monad.void (GDSettingsDialog.box graphics x (jint (y + (jidiv height 8))) width (jidiv (jint (height * 7)) 8) accent)
             Control.Monad.void (GDSettingsDialog.box graphics (jint (x + 4)) (jint ((jint (y + (jidiv height 8))) + 4)) (jint (width - 8)) (jint ((jidiv (jint (height * 7)) 8) - 8)) 0x162338)
             Control.Monad.void (Graphics.setFont graphics bold)
             when (Prelude.not (Prelude.null (jget (line).speaker))) $ do
-                hoisted_N78563 <- (Font.stringWidth bold (jget (line).speaker))
-                plate <- jpure ((jmin (jidiv (jint (width * 4)) 5) (jmax (jidiv width 4) (hoisted_N78563 + 40))))
+                hoisted_N80725 <- (Font.stringWidth bold (jget (line).speaker))
+                plate <- jpure ((jmin (jidiv (jint (width * 4)) 5) (jmax (jidiv width 4) (jint (hoisted_N80725 + 40)))))
                 Control.Monad.void (GDSettingsDialog.box graphics (jint (x + (jidiv width 16))) y plate (jidiv height 4) accent)
                 Control.Monad.void (GDSettingsDialog.center graphics (jget (line).speaker) (jint ((jint (x + (jidiv width 16))) + (jidiv plate 2))) (jint (y + (jidiv height 8))))
             when hasPortrait $ do
-                inset <- jpure ((jint (x + (jd2i (((Prelude.fromIntegral (jindex ((jget (this).style)) (GDDialogueBox.fULL_LEFT))) * sx))))))
-                size <- jpure ((jint ((jd2i (((Prelude.fromIntegral ((jint (left - (jindex ((jget (this).style)) (GDDialogueBox.fULL_LEFT)))))) * sx))) - 14)))
+                inset <- jpure ((jint (x + (jd2i ((((Prelude.fromIntegral (jindex ((jget (this).style)) (GDDialogueBox.fULL_LEFT)))) * sx))))))
+                size <- jpure ((jint ((jd2i ((((Prelude.fromIntegral ((jint (left - (jindex ((jget (this).style)) (GDDialogueBox.fULL_LEFT))))))) * sx))) - 14)))
                 Control.Monad.void (GDSettingsDialog.box graphics inset top size size accent)
-                Control.Monad.void (GDSettingsDialog.center graphics (jget (line).portraitField) (jint (inset + (jidiv size 2))) (jint (top + (jidiv size 2))))
+                Control.Monad.void (GDSettingsDialog.center graphics (jget (line).portrait) (jint (inset + (jidiv size 2))) (jint (top + (jidiv size 2))))
             Control.Monad.void (Graphics.setFont graphics normal)
             forM_ [0 .. (jio (ArrayList.size ((jget (this).starts)))) - 1] $ \i -> javaIteration (pure ()) $ do
-                start <- (ArrayList.get ((jget (this).starts)) i)
-                hoisted_N79395 <- (ArrayList.get ((jget (this).ends)) i)
-                end <- jpure ((jmin (hoisted_N79395) (jd2i (jget (this).revealed))))
+                hoisted_N81602 <- (ArrayList.get ((jget (this).starts)) i)
+                start <- jpure (((javaCast hoisted_N81602 :: Int)))
+                hoisted_N81703 <- (ArrayList.get ((jget (this).ends)) i)
+                end <- jpure ((jmin ((javaCast hoisted_N81703 :: Int)) (jd2i (jget (this).revealed))))
                 when (end <= start) $ do
                     throwIO JavaContinue
-                hoisted_N79638 <- (Font.getHeight normal)
-                hoisted_N79660 <- (Font.getHeight normal)
-                Control.Monad.void (GDSettingsDialog.text graphics (Prelude.take ((end) - (start)) (Prelude.drop (start) (jget (line).body))) (jint (x + (jd2i (((Prelude.fromIntegral left) * sx))))) ((jint (top + (i * hoisted_N79638))) + (hoisted_N79660 / 2)) 0xffffff)
+                hoisted_N81996 <- (Font.getHeight normal)
+                hoisted_N82022 <- (Font.getHeight normal)
+                Control.Monad.void (GDSettingsDialog.text graphics (Prelude.take ((end) - (start)) (Prelude.drop (start) (jget (line).body))) (jint (x + (jd2i ((((Prelude.fromIntegral left)) * sx))))) (jint ((jint (top + (jint (i * hoisted_N81996)))) + (jidiv hoisted_N82022 2))) 0xffffff)
             (GDDialogueBox.waiting this) >>= \javaGuardValue_ -> if javaGuardValue_ then do
                 Control.Monad.void (Graphics.setFont graphics bold)
                 forM_ [0 .. (jio (ArrayList.size ((jget (this).ids)))) - 1] $ \i -> javaIteration (pure ()) $ do
                     start <- jpure ((jint (2 + (jint (4 * i)))))
-                    bx <- jpure ((jint (x + (jd2i (((Prelude.fromIntegral (jindex ((jget (this).bounds)) (start))) * sx))))))
-                    by <- jpure ((jint (y + (jd2i (((Prelude.fromIntegral (jindex ((jget (this).bounds)) ((jint (start + 1))))) * sy))))))
-                    w <- jpure ((jd2i (((Prelude.fromIntegral (jindex ((jget (this).bounds)) ((jint (start + 2))))) * sx))))
-                    h <- jpure ((jd2i (((Prelude.fromIntegral (jindex ((jget (this).bounds)) ((jint (start + 3))))) * sy))))
+                    bx <- jpure ((jint (x + (jd2i ((((Prelude.fromIntegral (jindex ((jget (this).bounds)) (start)))) * sx))))))
+                    by <- jpure ((jint (y + (jd2i ((((Prelude.fromIntegral (jindex ((jget (this).bounds)) ((jint (start + 1)))))) * sy))))))
+                    w <- jpure ((jd2i ((((Prelude.fromIntegral (jindex ((jget (this).bounds)) ((jint (start + 2)))))) * sx))))
+                    h <- jpure ((jd2i ((((Prelude.fromIntegral (jindex ((jget (this).bounds)) ((jint (start + 3)))))) * sy))))
                     Control.Monad.void (GDSettingsDialog.box graphics bx by w h (if (i == (jget (this).focused)) then 0x8c5b26 else accent))
-                    hoisted_N80502 <- (ArrayList.get ((jget (this).labels)) i)
-                    Control.Monad.void (GDSettingsDialog.center graphics (hoisted_N80502) (jint (bx + (jidiv w 2))) (jint (by + (jidiv h 2))))
+                    hoisted_N83012 <- (ArrayList.get ((jget (this).labels)) i)
+                    Control.Monad.void (GDSettingsDialog.center graphics (javaCast hoisted_N83012 :: String) (jint (bx + (jidiv w 2))) (jint (by + (jidiv h 2))))
             else (GDDialogueBox.typing this) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
                 Control.Monad.void (GDSettingsDialog.text graphics ">" (jint ((jint (x + width)) - 46)) (jint ((jint (y + height)) - 34)) 0xffdc84)
     pure ()
 
--- Java nested class Line: move it to its own module Line
+-- Java nested class GDDialogueBoxLine: move it to its own module GDDialogueBoxLine
 

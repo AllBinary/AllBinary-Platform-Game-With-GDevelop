@@ -24,6 +24,9 @@ import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
 import qualified Runnable -- same package or java.lang
 import qualified Any -- same package or java.lang
+import qualified Widget -- same package or java.lang
+import qualified Item -- same package or java.lang
+import qualified NMHDR -- same package or java.lang
 import qualified GDTextInputFocus -- org.allbinary.game.canvas.GDTextInputFocus
 import qualified GDClipboard -- org.allbinary.game.layout.GDClipboard
 import qualified SWT -- org.eclipse.swt.SWT
@@ -117,57 +120,57 @@ watch_impl this display = do
         readIORef (this).isWatching >>= \javaGuardValue_ -> when (javaGuardValue_ || (jio (EclipseDisplay.isDisposed display))) $ do
             javaReturn (())
         jset (this).isWatching (True)
-        hoisted_N66200 <- jpure (SWT.keyDown)
-        Control.Monad.void (EclipseDisplay.addFilter display (hoisted_N66200) (jio (Listener.new_ >>= anonymousGDSwtClipboard1_ this display)))
+        hoisted_N66230 <- jpure (SWT.keyDown)
+        Control.Monad.void (EclipseDisplay.addFilter display (hoisted_N66230) (jio (jnewInterfaceObject Listener.registerInterface_ Listener.fromHeader_ >>= anonymousGDSwtClipboard1_ this display)))
     pure ()
 
 
 isTaken :: EclipseDisplay.EclipseDisplay -> EclipseEvent.EclipseEvent -> IO (Bool)
 isTaken display event = do
     javaCatchReturn $ do
-        keys <- jpure (((jget (event).stateMask) Data.Bits..&. SWT.mODIFIER_MASK))
-        isControl <- jpure (((keys == SWT.mOD1) || (keys == ((SWT.mOD1 Data.Bits..|. SWT.sHIFT)))))
-        when (((keys == SWT.mOD1) && ((jget (event).keyCode) == 'v')) || ((keys == SWT.sHIFT) && ((jget (event).keyCode) == SWT.iNSERT))) $ do
+        keys <- jpure (((jget (event).stateMask) Data.Bits..&. (jget SWT.mODIFIER_MASK)))
+        isControl <- jpure (((keys == (jget SWT.mOD1)) || (keys == (((jget SWT.mOD1) Data.Bits..|. SWT.sHIFT)))))
+        when (((keys == (jget SWT.mOD1)) && ((jget (event).keyCode) == (Prelude.fromIntegral (Prelude.fromEnum ('v' :: Char))))) || ((keys == SWT.sHIFT) && ((jget (event).keyCode) == SWT.iNSERT))) $ do
             javaReturn =<< (GDSwtClipboard.paste display)
-        when ((keys == SWT.mOD1) && ((((jget (event).keyCode) == 'c') || ((jget (event).keyCode) == 'x')))) $ do
-            text <- (GDTextInputFocus.copy ((jio (GDTextInputFocus.getInstance))) ((jget (event).keyCode) == 'x'))
+        when ((keys == (jget SWT.mOD1)) && ((((jget (event).keyCode) == (Prelude.fromIntegral (Prelude.fromEnum ('c' :: Char)))) || ((jget (event).keyCode) == (Prelude.fromIntegral (Prelude.fromEnum ('x' :: Char))))))) $ do
+            text <- (GDTextInputFocus.copy ((jio (GDTextInputFocus.getInstance))) ((jget (event).keyCode) == (Prelude.fromIntegral (Prelude.fromEnum ('x' :: Char)))))
             when ((Prelude.length text) > 0) $ do
                 Control.Monad.void (GDSwtClipboard.copy display text)
                 javaReturn (True :: Bool)
-        typed <- jpure ((if ((isControl && ((jget (event).keyCode) > 31)) && ((jget (event).keyCode) < 127)) then (Prelude.toEnum (Prelude.fromInteger (jnumericInteger (jget (event).keyCode)))) else (jget (event).character)))
-        hoisted_N67260 <- (GDTextInputFocus.getInstance)
-        hoisted_N67278 <- (GDSwtClipboard.key (Prelude.fromInteger (jnumericInteger (jget (event).keyCode))))
-        (GDTextInputFocus.key hoisted_N67260 (hoisted_N67278) (if (((Prelude.fromIntegral (Prelude.fromEnum typed)) < 32) || ((Prelude.fromIntegral (Prelude.fromEnum typed)) == 127)) then (Prelude.toEnum (Prelude.fromIntegral (0 :: Int))) else typed) (((keys Data.Bits..&. SWT.sHIFT)) /= 0) isControl)
+        typed <- jpure ((if ((isControl && ((jget (event).keyCode) > 31)) && ((jget (event).keyCode) < 127)) then (Prelude.toEnum (Prelude.fromIntegral (jget (event).keyCode))) else (jget (event).character)))
+        hoisted_N67424 <- (GDTextInputFocus.getInstance)
+        hoisted_N67444 <- (GDSwtClipboard.key (jget (event).keyCode))
+        (GDTextInputFocus.key hoisted_N67424 (hoisted_N67444) (if ((((Prelude.fromIntegral (Prelude.fromEnum typed))) < 32) || (((Prelude.fromIntegral (Prelude.fromEnum typed))) == 127)) then (Prelude.toEnum (Prelude.fromIntegral (0 :: Int))) else typed) (((keys Data.Bits..&. SWT.sHIFT)) /= 0) isControl)
 
 
 key :: Int -> IO (Int)
 key !code = do
     javaCatchReturn $ do
-        when (code == SWT.bS) $ do
-            javaReturn (GDTextInputFocus.kEY_BACKSPACE :: Int)
-        when (code == SWT.dEL) $ do
-            javaReturn (GDTextInputFocus.kEY_DELETE :: Int)
+        when (code == ((Prelude.fromIntegral (Prelude.fromEnum SWT.bS)))) $ do
+            javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral (GDTextInputFocus.kEY_BACKSPACE) :: Int32) :: Int) :: Int)
+        when (code == ((Prelude.fromIntegral (Prelude.fromEnum SWT.dEL)))) $ do
+            javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral (GDTextInputFocus.kEY_DELETE) :: Int32) :: Int) :: Int)
         when (code == SWT.aRROW_LEFT) $ do
-            javaReturn (GDTextInputFocus.kEY_LEFT :: Int)
+            javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral (GDTextInputFocus.kEY_LEFT) :: Int32) :: Int) :: Int)
         when (code == SWT.aRROW_RIGHT) $ do
-            javaReturn (GDTextInputFocus.kEY_RIGHT :: Int)
+            javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral (GDTextInputFocus.kEY_RIGHT) :: Int32) :: Int) :: Int)
         when (code == SWT.hOME) $ do
-            javaReturn (GDTextInputFocus.kEY_HOME :: Int)
+            javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral (GDTextInputFocus.kEY_HOME) :: Int32) :: Int) :: Int)
         when (code == SWT.eND) $ do
-            javaReturn (GDTextInputFocus.kEY_END :: Int)
-        when ((code == SWT.cR) || (code == SWT.kEYPAD_CR)) $ do
-            javaReturn (GDTextInputFocus.kEY_ENTER :: Int)
-        jpure ((if (code == SWT.eSC) then GDTextInputFocus.kEY_ESCAPE else GDTextInputFocus.kEY_NONE))
+            javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral (GDTextInputFocus.kEY_END) :: Int32) :: Int) :: Int)
+        when ((code == ((Prelude.fromIntegral (Prelude.fromEnum SWT.cR)))) || (code == SWT.kEYPAD_CR)) $ do
+            javaReturn ((Prelude.fromIntegral (Prelude.fromIntegral (GDTextInputFocus.kEY_ENTER) :: Int32) :: Int) :: Int)
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((if (code == ((Prelude.fromIntegral (Prelude.fromEnum SWT.eSC)))) then GDTextInputFocus.kEY_ESCAPE else GDTextInputFocus.kEY_NONE)) :: Int32) :: Int))
 
 
 copy :: EclipseDisplay.EclipseDisplay -> String -> IO (())
 copy display !text = do
         clipboard <- (Clipboard.new_1 display)
-        flip Control.Exception.finally (do
+        (\cleanup_ action_ -> Control.Exception.finally action_ cleanup_) (do
             Control.Monad.void (Clipboard.dispose clipboard)
             ) $ do
-            hoisted_N68252 <- (TextTransfer.getInstance)
-            Control.Monad.void (Clipboard.setContents clipboard (jarrayFromList [(jtoObject text)]) (jarrayFromList [hoisted_N68252]))
+            hoisted_N68549 <- (TextTransfer.getInstance)
+            Control.Monad.void (Clipboard.setContents_j2 clipboard (jarrayFromList [(jtoObject text)]) (jarrayFromList [(javaCast hoisted_N68549 :: Transfer.Transfer)]))
         pure ()
 
 
@@ -175,13 +178,13 @@ paste :: EclipseDisplay.EclipseDisplay -> IO (Bool)
 paste display = do
     javaCatchReturn $ do
         clipboard <- (Clipboard.new_1 display)
-        flip Control.Exception.finally (do
+        (\cleanup_ action_ -> Control.Exception.finally action_ cleanup_) (do
             Control.Monad.void (Clipboard.dispose clipboard)
             ) $ do
-            hoisted_N68490 <- (TextTransfer.getInstance)
-            text <- (Clipboard.getContents clipboard (hoisted_N68490))
-            hoisted_N68534 <- (GDTextInputFocus.getInstance)
-            javaReturn =<< (GDTextInputFocus.paste hoisted_N68534 (if (text == javaNull) then "" else (jio (Any.toString text))))
+            hoisted_N68799 <- (TextTransfer.getInstance)
+            text <- (Clipboard.getContents_j1 clipboard (javaCast hoisted_N68799))
+            hoisted_N68846 <- (GDTextInputFocus.getInstance)
+            javaReturn =<< (GDTextInputFocus.paste hoisted_N68846 (if (text == javaNull) then "" else (jio (Any.toString text))))
 
 
 -- Java anonymous class new Runnable() {...}

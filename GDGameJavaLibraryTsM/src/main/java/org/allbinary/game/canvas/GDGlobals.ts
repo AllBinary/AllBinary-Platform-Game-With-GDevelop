@@ -51,7 +51,7 @@ type BasicArrayList<T = any, U = any> = typeof BasicArrayList extends abstract n
 const BasicArrayListD = globalThis.org.allbinary.util.BasicArrayListD;
 type BasicArrayListD<T = any, U = any> = typeof BasicArrayListD extends abstract new (...args: any[]) => infer Instance ? Instance : typeof BasicArrayListD;
 
-import { Player } from '../../../../javax/microedition/media/Player.js';
+import { Player, PlayerI } from '../../../../javax/microedition/media/Player.js';
 //not GWT import const Player
 
 import { CompositeSound } from '../../../../org/allbinary/media/audio/CompositeSound.js';
@@ -729,7 +729,7 @@ sound.setPlayerP(NoPlayer.NO_PLAYER);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         return music != 
                                     null
-                                 &&  !music.paused && music.player.getState() == Player.STARTED;
+                                 &&  !music.paused && music.player.getState() == PlayerI.STARTED;
     
 }
 
@@ -788,7 +788,7 @@ sound.setPlayerP(NoPlayer.NO_PLAYER);
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
-                        return state == Player.PREFETCHED || state == Player.CLOSED;
+                        return state == PlayerI.PREFETCHED || state == PlayerI.CLOSED;
     
 }
 

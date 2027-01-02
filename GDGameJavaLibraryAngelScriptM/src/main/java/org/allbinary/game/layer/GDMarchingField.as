@@ -645,18 +645,20 @@ namespace GDMarchingField
 
     double combine(double old, double value, string operation)
     {
-        switch (operation) {
-        case "Addition":
+        { string jswitch0 = operation; int jcase0 = -1;
+        if (jswitch0 == "Addition") { jcase0 = 0; } else if (jswitch0 == "Subtraction") { jcase0 = 1; } else if (jswitch0 == "Multiplication") { jcase0 = 2; } else if (jswitch0 == "Minimum") { jcase0 = 3; }
+        switch (jcase0) {
+        case 0:
                 return old + value;
-        case "Subtraction":
+        case 1:
                 return old - value;
-        case "Multiplication":
+        case 2:
                 return old * value;
-        case "Minimum":
+        case 3:
                 return Math::min(old, value);
         default:
                 return Math::max(old, value);
-        }
+        } }
         return 0.0;
     }
 }

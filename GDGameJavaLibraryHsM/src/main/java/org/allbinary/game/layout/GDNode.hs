@@ -151,7 +151,7 @@ initFields_ this = do
     jset this.logUtil =<< (LogUtil.getInstance)
     jset this.commonStrings =<< (CommonStrings.getInstance)
     jset this.nodeStatsFactory =<< (GDNodeStatsFactory.getInstance)
-    jset this.currentRunnable =<< (NullRunnable.getInstance)
+    jset this.currentRunnable =<< (fmap (\value_ -> javaCast value_ :: Runnable.Runnable) (NullRunnable.getInstance))
     pure ()
 
 new_1 :: Int -> IO GDNode
@@ -187,7 +187,7 @@ reset_super object_ = (reset_impl (javaCast object_ :: GDNode))
 
 reset_impl :: GDNode -> IO (())
 reset_impl this = do
-        assignedValue <- (NullRunnable.getInstance)
+        assignedValue <- (fmap (\value_ -> javaCast value_ :: Runnable.Runnable) (NullRunnable.getInstance))
         jset (this).currentRunnable (assignedValue)
         pure ()
 

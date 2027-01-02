@@ -21,6 +21,7 @@ import Numeric (showHex)
 import System.IO
 import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
+import qualified Layer -- same package or java.lang
 import qualified ArrayList -- java.util.ArrayList
 import qualified IdentityHashMap -- java.util.IdentityHashMap
 import qualified GDGameLayer -- org.allbinary.game.layer.GDGameLayer
@@ -122,10 +123,10 @@ new_1 layer = do
 init_1 :: GDHedgehogMotionBody -> GDGameLayer.GDGameLayer -> IO ()
 init_1 this layer = do
         initFields_ this
-        assignedValue <- (GDGameLayer.getXP layer)
-        jset (this).x (assignedValue)
-        assignedValue <- (GDGameLayer.getYP layer)
-        jset (this).y (assignedValue)
+        hoisted_N65911 <- (GDGameLayer.getXP layer)
+        jset (this).x ((Prelude.fromIntegral hoisted_N65911))
+        hoisted_N65959 <- (GDGameLayer.getYP layer)
+        jset (this).y ((Prelude.fromIntegral hoisted_N65959))
         pure ()
 
 

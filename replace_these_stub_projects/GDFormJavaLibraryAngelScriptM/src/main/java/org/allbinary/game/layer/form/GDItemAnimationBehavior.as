@@ -4,7 +4,7 @@
 class GDItemAnimationBehavior : GDAnimationBehaviorBase
 {
     GameKeyFactory@ gameKeyFactory;
-    bool hasFocus;
+    bool hasFocus_jfield;
 
     // Java field initializers run after the super constructor
     void jfields_GDItemAnimationBehavior()
@@ -45,13 +45,13 @@ class GDItemAnimationBehavior : GDAnimationBehaviorBase
 
     void setFocus(bool hasFocus)
     {
-        this.hasFocus = hasFocus;
+        this.hasFocus_jfield = hasFocus;
     }
     
 
     bool hasFocus()
     {
-        return this.hasFocus;
+        return this.hasFocus_jfield;
     }
     
 

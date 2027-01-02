@@ -104,7 +104,7 @@ this->Y= y;
 }
 
 auto GDSceneGlobals::ACTIVE_owner() -> JavaVar<ThreadLocal<GDSceneGlobals*>*>& { static JavaOnce<JavaVar<ThreadLocal<GDSceneGlobals*>*>> value; return value.get([](JavaVar<ThreadLocal<GDSceneGlobals*>*>& made) { made = (JavaTemps(), javaFresh(JavaNew<ThreadLocal<GDSceneGlobals*>>().get())); }); }
-/*final*/JavaFin<ThreadLocal<GDSceneGlobals*>*> GDSceneGlobals::ACTIVE = std::move(GDSceneGlobals::ACTIVE_owner());
+/*final*/JavaFin<ThreadLocal<GDSceneGlobals*>*> GDSceneGlobals::ACTIVE __attribute__((init_priority(1000))) = std::move(GDSceneGlobals::ACTIVE_owner());
 
     auto GDSceneGlobals::hasCurrent() -> bool{
 

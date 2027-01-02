@@ -35,6 +35,8 @@ companion object {
             
     private val instance: GDFormInputProcessor = GDFormInputProcessor()
 
+    val gdForm: GDForm = GDForm()
+
     open fun getInstance()
         //nullable =  from not(true or (false and true)) = 
 : GDFormInputProcessor{

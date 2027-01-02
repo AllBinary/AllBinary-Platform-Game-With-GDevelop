@@ -133,12 +133,12 @@ new_3 anyType x y = do
 init_3 :: Route -> GDObject.GDObject -> Int -> Int -> IO ()
 init_3 this anyType x y = do
         initFields_ this
-        assignedValue <- (fmap Prelude.fromIntegral (GDObject.x anyType))
-        jset (this).x (assignedValue)
-        assignedValue <- (fmap Prelude.fromIntegral (GDObject.y anyType))
-        jset (this).y (assignedValue)
-        assignedValue <- (fmap Prelude.fromIntegral (GDObject.angle_j0 anyType))
-        jset (this).angle (assignedValue)
+        hoisted_N66065 <- (GDObject.x anyType)
+        jset (this).x ((Prelude.fromIntegral hoisted_N66065))
+        hoisted_N66113 <- (GDObject.y anyType)
+        jset (this).y ((Prelude.fromIntegral hoisted_N66113))
+        hoisted_N66161 <- (GDObject.angle_j0 anyType)
+        jset (this).angle ((Prelude.fromIntegral hoisted_N66161))
         jset (this).targetX (x)
         jset (this).targetY (y)
         pure ()

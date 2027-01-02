@@ -11,8 +11,8 @@ type GDChatBubble =
     [<DefaultValue(false)>] val mutable lines : string[]
     [<DefaultValue(false)>] val mutable x : int
     [<DefaultValue(false)>] val mutable y : int
-    [<DefaultValue(false)>] val mutable width_jfield : int
-    [<DefaultValue(false)>] val mutable height_jfield : int
+    [<DefaultValue(false)>] val mutable width : int
+    [<DefaultValue(false)>] val mutable height : int
     [<DefaultValue(false)>] val mutable style : GDRichText
     [<DefaultValue(false)>] val mutable nameStyle : GDRichText
     [<DefaultValue(false)>] val mutable nameLayers : GDGameLayer[]
@@ -65,14 +65,14 @@ type GDChatBubble =
     
     member this.paint(graphics: Graphics, layer: GDGameLayer) : unit =
         this.style.size <- (if this.lines.Length > 4 then 16 else 20)
-        this.style.color_jfield <- 0
-        let mutable w : int = JMath.max(100, (layer.gdObject.width_jfield + 48))
-        let mutable h : int = JMath.max(60, (layer.gdObject.height_jfield + 36))
+        this.style.color <- 0
+        let mutable w : int = JMath.max(100, (layer.gdObject.width + 48))
+        let mutable h : int = JMath.max(60, (layer.gdObject.height + 36))
         let mutable px : int = this.x - 32
         let mutable py : int = (this.y - 24) - h
-        if (w <> this.width_jfield) || (h <> this.height_jfield) then
-            this.width_jfield <- w
-            this.height_jfield <- h
+        if (w <> this.width) || (h <> this.height) then
+            this.width <- w
+            this.height <- h
             this.pixels <- (Array.zeroCreate<int> (w * (h + 24)))
             let mutable row : int = 0
             while row < (h + 24) do
@@ -97,7 +97,7 @@ type GDChatBubble =
             graphics.drawRGB(this.heading, 0, labelWidth, (px - 3), (py - 15), labelWidth, 24, true)
             if this.nameLayers.Length <> 0 then
                 this.nameStyle.size <- 15
-                this.nameStyle.color_jfield <- 0xffffff
+                this.nameStyle.color <- 0xffffff
                 ignore (this.nameStyle.paint(graphics, this.nameLayers.[0], (px + 4), (py - 12)))
         if not (this.style.paint(graphics, layer, (px + 24), (py + 18))) then
             this.fallback(graphics)
@@ -113,7 +113,7 @@ type GDChatBubble =
             ji4 <- ji4 + 1
             longest <- JMath.max(longest, font.stringWidth(line))
         let mutable left : int = this.x - 32
-        let mutable top : int = (this.y - 24) - this.height_jfield
+        let mutable top : int = (this.y - 24) - this.height
         let mutable previous : int = graphics.getColor()
         graphics.setColor(this.background)
         graphics.fillRoundRect(left, top, (longest + 48), ((row * this.lines.Length) + 36), 20, 20)

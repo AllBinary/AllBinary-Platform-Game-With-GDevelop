@@ -119,7 +119,7 @@ type SliderAnimation =
             let mutable newDx : int = this.dx + ((value * this.width) / 100)
             this.animationInterfaceArray.[3].setDx(newDx)
             let mutable customTextAnimation : CustomTextAnimation = ((box (this.animationInterfaceArray.[4]) :?> CustomTextAnimation))
-            customTextAnimation.setText(Integer.toString(this.value))
+            customTextAnimation.setText(Integer.toString_jstatic(this.value))
             customTextAnimation.setDx(((newDx + (this.getThumbWidth() / 2)) - (customTextAnimation.getWidth() / 2)))
     
     abstract setValue2 : thumbX: int -> unit
@@ -132,7 +132,7 @@ type SliderAnimation =
             usedThumbX <- 0
         elif thumbX > maxX then
             usedThumbX <- maxX
-        let mutable value : int = ((100 * usedThumbX) / this.width)
+        let mutable value : int = (JR.idiv((100 * usedThumbX), this.width))
         if value > 100 then
             value <- 100
         this.setValue(value)

@@ -38,7 +38,7 @@ type GDPhysicsPool =
     member this.popRot() : Rot =
         if this.rotations = this.rotationStack.size() then
             ignore (this.rotationStack.add((new Rot())))
-        this.rotationStack.get((let jt = this.rotations in this.rotations <- this.rotations + 1; jt))
+        (box (this.rotationStack.get((let jt = this.rotations in this.rotations <- this.rotations + 1; jt))) :?> Rot)
     
     member this.pushRot(count: int) : unit =
         if (count < 0) || (count > this.rotations) then
@@ -48,7 +48,7 @@ type GDPhysicsPool =
     member this.popVec2() : Vec2 =
         if this.vectors = this.vectorStack.size() then
             ignore (this.vectorStack.add((new Vec2())))
-        this.vectorStack.get((let jt = this.vectors in this.vectors <- this.vectors + 1; jt))
+        (box (this.vectorStack.get((let jt = this.vectors in this.vectors <- this.vectors + 1; jt))) :?> Vec2)
     
     member this.popVec2Array(count: int) : Vec2[] =
         let mutable values : Vec2[] = (Array.zeroCreate<Vec2> (count))

@@ -106,7 +106,7 @@ NullGDGameLayerFactory::NullGDGameLayerFactory(JavaBlank javaBlank) : GDGameLaye
         }
 
         auto NullGDGameLayerFactory::NULL_GD_GAME_LAYER_FACTORY_owner() -> JavaVar<NullGDGameLayerFactory*>& { static JavaOnce<JavaVar<NullGDGameLayerFactory*>> value; return value.get([](JavaVar<NullGDGameLayerFactory*>& made) { made = (JavaTemps(), javaFresh(JavaNew<NullGDGameLayerFactory>().get())); }); }
-/*final*/JavaFin<NullGDGameLayerFactory*> NullGDGameLayerFactory::NULL_GD_GAME_LAYER_FACTORY = std::move(NullGDGameLayerFactory::NULL_GD_GAME_LAYER_FACTORY_owner());
+decltype(NullGDGameLayerFactory::NULL_GD_GAME_LAYER_FACTORY) NullGDGameLayerFactory::NULL_GD_GAME_LAYER_FACTORY = std::move(NullGDGameLayerFactory::NULL_GD_GAME_LAYER_FACTORY_owner());
 
 NullGDGameLayerFactory::NullGDGameLayerFactory() : NullGDGameLayerFactory(javaBlankValue) {
             (JavaTemps(), this->javaConstruct());

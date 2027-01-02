@@ -599,3 +599,5 @@ workerlang/j2me/media/graphics/effects/snow/SnowJavaLibraryErlM/src/main/java
 workingerlang/j2me/media/graphics/ImageCacheJ2MEJavaLibraryErlM/src/main/java
 workingerlang/j2me/ProgressJ2MEJavaLibraryErlM/src/main/java
 workerlang/j2me/GDGameDesktopCompatibilityErlM/src/main/java/ActualRotationAnimation.erl
+workerlang/j2me/GDGameDesktopCompatibilityErlM/src/main/java/gd_desktop_collision.erl
+workerlang/j2me/GDGameDesktopCompatibilityErlM/src/main/java/gd_desktop_palette.erl

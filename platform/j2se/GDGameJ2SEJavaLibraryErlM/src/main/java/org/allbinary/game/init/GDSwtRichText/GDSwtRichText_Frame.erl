@@ -131,7 +131,7 @@ new(Style, Source, Signature) when (is_list(Source) orelse Source =:= undefined)
                     case (erlang:get({erlang:get({local, ?MODULE, 'N66279', span}), shadow}) >= 0) of
                         true ->
                         Distance = case erlang:get({Style, markup}) of true -> 2; false -> erlang:get({Style, distance}) end,
-                        Angle = case erlang:get({Style, markup}) of true -> allbinary_java:divide(erlang:get(allbinary_java:static_key('Math', 'PI')), 4); false -> ((allbinary_java:handout({Style, direction})) * math:pi() / 180) end,
+                        Angle = case erlang:get({Style, markup}) of true -> allbinary_java:divide(math:pi(), 4); false -> ((allbinary_java:handout({Style, direction})) * math:pi() / 180) end,
                         Shadow = 'AffineTransform':getTranslateInstance((Distance * math:cos(Angle)), (Distance * math:sin(Angle))),
                         (erlang:get({G, '$class'})):setColor(G, 'Color':new(erlang:get({erlang:get({local, ?MODULE, 'N66279', span}), shadow}))),
                         (erlang:get({G, '$class'})):fill(G, (erlang:get({Shadow, '$class'})):createTransformedShape(Shadow, Glyphs));

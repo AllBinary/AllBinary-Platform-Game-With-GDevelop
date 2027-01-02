@@ -60,7 +60,7 @@ GDRectanglePath::GDRectanglePath(JavaBlank javaBlank) {
         }
 
         auto GDRectanglePath::EMPTY_owner() -> JavaVar<GDRectanglePath*>& { static JavaOnce<JavaVar<GDRectanglePath*>> value; return value.get([](JavaVar<GDRectanglePath*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDRectanglePath>().get())); }); }
-/*final*/JavaFin<GDRectanglePath*> GDRectanglePath::EMPTY = std::move(GDRectanglePath::EMPTY_owner());
+decltype(GDRectanglePath::EMPTY) GDRectanglePath::EMPTY = std::move(GDRectanglePath::EMPTY_owner());
 
 GDRectanglePath::GDRectanglePath() : GDRectanglePath(javaBlankValue) {
             (JavaTemps(), this->javaConstruct());

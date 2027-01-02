@@ -85,16 +85,16 @@ class GDQuestUI : JObjectBase
 
 class GDQuestUI_Task : JObjectBase
 {
-    string title_Panel;
+    string title;
     int target;
     int reward;
     int progress;
-    bool claimed_Panel;
+    bool claimed;
         
 
         GDQuestUI_Task@ jinit_GDQuestUI_Task(string title, int target, int reward)
         {
-            this.title_Panel = title;
+            this.title = title;
             this.target = Math::max(1, target);
             this.reward = reward;
             return this;
@@ -251,45 +251,61 @@ class GDQuestUI_Panel : JObjectBase
         {
             GDInstructionState@ state = data.state;
             this.input(data, layer);
-            switch (op) {
-            case "IsOpen":
+            { string jswitch0 = op; int jcase0 = -1;
+            switch (int(jswitch0.length())) {
+            case 6: if (jswitch0 == "IsOpen") { jcase0 = 0; } else if (jswitch0 == "Toggle") { jcase0 = 4; } break;
+            case 9: if (jswitch0 == "WasClosed") { jcase0 = 1; } break;
+            case 11: if (jswitch0 == "WasItemUsed") { jcase0 = 2; } else if (jswitch0 == "ClearTarget") { jcase0 = 17; } break;
+            case 16: if (jswitch0 == "WasRewardClaimed") { jcase0 = 3; } break;
+            case 4: if (jswitch0 == "Open") { jcase0 = 5; } break;
+            case 5: if (jswitch0 == "Close") { jcase0 = 6; } break;
+            case 14: if (jswitch0 == "SetInteractive") { jcase0 = 7; } break;
+            case 12: if (jswitch0 == "StartMission") { jcase0 = 8; } else if (jswitch0 == "AddObjective") { jcase0 = 11; } break;
+            case 15: if (jswitch0 == "CompleteMission") { jcase0 = 9; } break;
+            case 10: if (jswitch0 == "AddMission") { jcase0 = 10; } break;
+            case 20: if (jswitch0 == "AddObjectiveProgress") { jcase0 = 12; } break;
+            case 17: if (jswitch0 == "CompleteObjective") { jcase0 = 13; } break;
+            case 18: if (jswitch0 == "SetMissionProgress") { jcase0 = 14; } else if (jswitch0 == "AddMissionProgress") { jcase0 = 15; } break;
+            case 13: if (jswitch0 == "PointToObject") { jcase0 = 16; } break; }
+            switch (jcase0) {
+            case 0:
                     return this.opened_Panel;
-            case "WasClosed":
+            case 1:
                     return this.closed_Panel == state.frameIndex();
-            case "WasItemUsed":
+            case 2:
                     return this.used_Panel == state.frameIndex();
-            case "WasRewardClaimed":
+            case 3:
                     return this.claimed_Panel == state.frameIndex();
-            case "Toggle":
+            case 4:
                     this.show(state, !this.opened_Panel);
                     break;
-            case "Open":
+            case 5:
                     this.show(state, true);
                     break;
-            case "Close":
+            case 6:
                     this.show(state, false);
                     break;
-            case "SetInteractive":
+            case 7:
                     this.interactive_Panel = String::equalsIgnoreCase("yes", data.p(1));
                     break;
-            case "StartMission":
+            case 8:
                     this.banner_Panel = data.text(data.p(1)) + "  -  " + data.text(data.p(2));
                     this.until_Panel = System::currentTimeMillis() + 4000;
                     break;
-            case "CompleteMission":
+            case 9:
                     this.banner_Panel = "Mission complete!";
                     this.until_Panel = System::currentTimeMillis() + 4000;
                     break;
-            case "AddMission":
-            case "AddObjective": {
+            case 10:
+            case 11: {
                     bool mission = (op == "AddMission");
                     auto jo1 = jbox(data.text(data.p(1))); auto jo2 = data.text(data.p(2)); auto jo3 = int(jdoubleToInt(data.n((mission ? 4 : 3)))); this.tasks_Panel.put(jo1, GDQuestUI_Task().jinit_GDQuestUI_Task(jo2, jo3, (mission ? int(jdoubleToInt(data.n(5))) : 0)));
                     break;
                 }
-            case "AddObjectiveProgress":
-            case "CompleteObjective":
-            case "SetMissionProgress":
-            case "AddMissionProgress": {
+            case 12:
+            case 13:
+            case 14:
+            case 15: {
                     GDQuestUI_Task@ task = cast<GDQuestUI_Task>(this.tasks_Panel.get(jbox(data.text(data.p(1)))));
                     if (task is null) {
                         return false;
@@ -303,7 +319,7 @@ class GDQuestUI_Panel : JObjectBase
                     }
                     break;
                 }
-            case "PointToObject": {
+            case 16: {
                     ArrayList@ targets = ArrayList().jinit_ArrayList();
                     data.collect(data.p(2), targets);
                     this.pointing_Panel = !targets.isEmpty();
@@ -313,12 +329,12 @@ class GDQuestUI_Panel : JObjectBase
                     }
                     break;
                 }
-            case "ClearTarget":
+            case 17:
                     this.pointing_Panel = false;
                     break;
             default:
                     return false;
-            }
+            } }
             return true;
         }
         

@@ -357,8 +357,8 @@ paint(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
         case (erlang:get({This, 'buttonThickness_pGDBitmapText'}) > 0) of
             true ->
             lists:foreach(fun(Step) ->
-                Dx = trunc(erlang:round((erlang:get({This, 'buttonThickness_pGDBitmapText'}) * math:cos(allbinary_java:divide((Step * erlang:get(allbinary_java:static_key('Math', 'PI'))), 8))))),
-                Dy = trunc(erlang:round((erlang:get({This, 'buttonThickness_pGDBitmapText'}) * math:sin(allbinary_java:divide((Step * erlang:get(allbinary_java:static_key('Math', 'PI'))), 8))))),
+                Dx = trunc(erlang:round((erlang:get({This, 'buttonThickness_pGDBitmapText'}) * math:cos(allbinary_java:divide((Step * math:pi()), 8))))),
+                Dy = trunc(erlang:round((erlang:get({This, 'buttonThickness_pGDBitmapText'}) * math:sin(allbinary_java:divide((Step * math:pi()), 8))))),
                 begin erlang:erase({'$out_array', 'drawRGB', 8, 1}), erlang:put({'$out_array_taking', 'drawRGB', 8, 1}, true), OutArrayCall_N74339 = (erlang:get({Graphics, '$class'})):drawRGB(Graphics, allbinary_java:handout({This, 'buttonPixels_pGDBitmapText'}), 0, erlang:get({This, 'width_pGDBitmapText'}), (((X + Dx) + 16#80000000) band 16#FFFFFFFF - 16#80000000), (((Y + Dy) + 16#80000000) band 16#FFFFFFFF - 16#80000000), erlang:get({This, 'width_pGDBitmapText'}), erlang:get({This, 'height_pGDBitmapText'}), true), erlang:erase({'$out_array_taking', 'drawRGB', 8, 1}), case erlang:erase({'$out_array', 'drawRGB', 8, 1}) of undefined -> ok; OutArray_N74356 -> allbinary_java:out_array_back({This, 'buttonPixels_pGDBitmapText'}, OutArray_N74356) end, OutArrayCall_N74339 end
             end, allbinary_java:seq(0, 16 - 1));
             false -> ok

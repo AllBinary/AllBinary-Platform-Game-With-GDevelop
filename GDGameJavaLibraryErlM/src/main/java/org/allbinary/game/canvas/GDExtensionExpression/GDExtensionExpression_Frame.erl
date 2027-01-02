@@ -232,7 +232,7 @@ childKeys(This, Source) when (is_list(Source) orelse Source =:= undefined) ->
             true ->
             lists:foreach(fun(I) ->
                 (erlang:get({Keys, '$class'})):add(Keys, allbinary_java:to_string(I))
-            end, allbinary_java:seq(0, 'Array':getLength(Container) - 1));
+            end, allbinary_java:seq(0, 'JavaArray':getLength(Container) - 1));
             false -> ok
         end
         end,
@@ -243,7 +243,7 @@ childKeys(This, Argument1) ->
 % throws Exception
 bindChild(This, Source, Key, KeyName, ValueName) when (is_list(Source) orelse Source =:= undefined), (is_list(Key) orelse Key =:= undefined), (is_list(KeyName) orelse KeyName =:= undefined), (is_list(ValueName) orelse ValueName =:= undefined) ->
         Container = (fun(Target_N70072) -> (erlang:get({Target_N70072, '$class'})):get(Target_N70072, erlang:get({This, scene}), Source) end)(erlang:get({This, variables})),
-        Child = case allbinary_java:instance_of(Container, 'Map') of true -> (erlang:get({(Container), '$class'})):get((Container), Key); false -> 'Array':get(Container, 'Integer':parseInt(Key)) end,
+        Child = case allbinary_java:instance_of(Container, 'Map') of true -> (erlang:get({(Container), '$class'})):get((Container), Key); false -> 'JavaArray':get(Container, 'Integer':parseInt(Key)) end,
         case (not (KeyName =:= "")) of
             true ->
             (fun(Target_N70325) -> (erlang:get({Target_N70325, '$class'})):put(Target_N70325, KeyName, Key) end)(erlang:get({This, arguments}));

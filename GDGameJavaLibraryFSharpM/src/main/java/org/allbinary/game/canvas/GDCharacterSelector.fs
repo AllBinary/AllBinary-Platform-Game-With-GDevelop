@@ -60,7 +60,7 @@ type GDCharacterSelector =
         let mutable jret : int = Unchecked.defaultof<int>
         let mutable index : int = 0
         while jflow = 0 && (index < this.cards.size()) do
-            if JString.equals(id_, this.cards.get(index).id) then
+            if JString.equals(id_, ((box (this.cards.get(index)) :?> GDCharacterSelector_Card)).id) then
                 jret <- index
                 jflow <- 1
             if jflow = 200001 then jflow <- 0
@@ -71,7 +71,7 @@ type GDCharacterSelector =
             jflow <- 1
         jret
     
-    member this.add(state: GDInstructionState, card: Card) : unit =
+    member this.add(state: GDInstructionState, card: GDCharacterSelector_Card) : unit =
         let mutable jflow = 0
         let jarr2 = this.animations
         let mutable ji2 = 0
@@ -94,7 +94,7 @@ type GDCharacterSelector =
             else
                 ignore (this.cards.set(index, card))
     
-    member this.confirm(card: Card, frame: int64) : unit =
+    member this.confirm(card: GDCharacterSelector_Card, frame: int64) : unit =
         if card.locked then
             this.lockedChoice_jfield <- card.id
             this.lockedFrame <- frame
@@ -115,7 +115,7 @@ type GDCharacterSelector =
             elif ((hit = 1) || state.justPressed("Right")) || state.justPressed("d") then
                 this.focused_jfield <- JR.irem((this.focused_jfield + 1), this.cards.size())
             if (((hit = 2) || state.justPressed("Return")) || state.justPressed("Space")) || state.justPressed("NumpadReturn") then
-                this.confirm(this.cards.get(this.focused_jfield), frame)
+                this.confirm((box (this.cards.get(this.focused_jfield)) :?> GDCharacterSelector_Card), frame)
     
     member this.process_(data: GDInstruction, layer: GDGameLayer, operation: string) : bool =
         let mutable jflow = 0
@@ -128,7 +128,7 @@ type GDCharacterSelector =
         if jflow = 0 then
             let mutable id_ : string = data.text(data.p(1))
             if JString.equals("AddItem", operation) then
-                this.add(data.state, (new Card(id_, data.text(data.p(2)), data.text(data.p(3)), data.text(data.p(4)))))
+                this.add(data.state, (new GDCharacterSelector_Card(id_, data.text(data.p(2)), data.text(data.p(3)), data.text(data.p(4)))))
                 jret <- true
                 jflow <- 1
             if jflow = 0 then
@@ -137,7 +137,7 @@ type GDCharacterSelector =
                     jret <- false
                     jflow <- 1
                 if jflow = 0 then
-                    let mutable card : Card = (box (this.cards.get(index)) :?> Card)
+                    let mutable card : GDCharacterSelector_Card = (box (this.cards.get(index)) :?> GDCharacterSelector_Card)
                     let jsw4 = operation
                     let mutable jfall4 = false
                     if jflow = 0 && (jfall4 || jsw4 = "SetItemStats") then
@@ -186,7 +186,7 @@ type GDCharacterSelector =
         this.lockedChoice_jfield
     
     member this.focused() : string =
-        (if this.cards.isEmpty() then "" else this.cards.get(this.focused_jfield).id)
+        (if this.cards.isEmpty() then "" else ((box (this.cards.get(this.focused_jfield)) :?> GDCharacterSelector_Card)).id)
     
     static member button(g: Graphics, bounds: int[], index: int, x: int, y: int, label: string) : unit =
         let mutable start : int = 2 + (index * 4)
@@ -208,14 +208,14 @@ type GDCharacterSelector =
             try
                 let mutable center : int = x + (this.bounds.[0] / 2)
                 GDSettingsDialog.box(g, x, y, this.bounds.[0], this.bounds.[1], 0x14263e)
-                g.setFont(Font.getFont_jstatic(Font.FACE_SYSTEM, Font.STYLE_BOLD, 32))
+                g.setFont(Font.getFont(Font.FACE_SYSTEM, Font.STYLE_BOLD, 32))
                 GDSettingsDialog.center(g, this.labels.[0], center, (y + 66))
                 let mutable delta : int = -1
                 while jflow = 0 && (delta <= 1) do
                     if JMath.abs(delta) >= this.cards.size() then
                         jflow <- 200006
                     if jflow = 0 then
-                        let mutable card : Card = (box (this.cards.get(JMath.floorMod((this.focused_jfield + delta), this.cards.size()))) :?> Card)
+                        let mutable card : GDCharacterSelector_Card = (box (this.cards.get(JMath.floorMod((this.focused_jfield + delta), this.cards.size()))) :?> GDCharacterSelector_Card)
                         let mutable mid : int = center + (delta * 258)
                         let mutable top : int = (y + 128) + (28 * JMath.abs(delta))
                         let mutable width : int = (if delta = 0 then 268 else 190)
@@ -223,7 +223,7 @@ type GDCharacterSelector =
                         GDSettingsDialog.box(g, ((mid - (width / 2)) - 3), (top - 3), (width + 6), (height + 6), (if delta = 0 then 0xe9c064 else 0x344869))
                         GDSettingsDialog.box(g, (mid - (width / 2)), top, width, height, 0x223957)
                         if card.images.Length > 0 then
-                            let mutable image : GDWorldImage = card.images.[int ((JR.irem((JSystem.currentTimeMillis() / int64 (120L)), int64 (int64 (card.images.Length)))))]
+                            let mutable image : GDWorldImage = card.images.[int ((JR.irem((JR.idiv(JSystem.currentTimeMillis(), (120L))), (int64 (card.images.Length)))))]
                             let mutable size : int = (if delta = 0 then 128 else 92)
                             let mutable imageWidth : int = image.getSource().getWidth()
                             let mutable imageHeight : int = image.getSource().getHeight()
@@ -231,9 +231,9 @@ type GDCharacterSelector =
                             let mutable w : int = JR.idiv((imageWidth * size), largest)
                             let mutable h : int = JR.idiv((imageHeight * size), largest)
                             image.draw(g, (mid - (w / 2)), ((top + 20) + ((size - h) / 2)), 0, w, h)
-                        g.setFont(Font.getFont_jstatic(Font.FACE_SYSTEM, Font.STYLE_BOLD, 21))
+                        g.setFont(Font.getFont(Font.FACE_SYSTEM, Font.STYLE_BOLD, 21))
                         GDSettingsDialog.center(g, card.name, mid, ((top + height) - 176))
-                        g.setFont(Font.getFont_jstatic(Font.FACE_SYSTEM, Font.STYLE_PLAIN, 15))
+                        g.setFont(Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, 15))
                         GDSettingsDialog.center(g, card.description, mid, ((top + height) - 148))
                         let mutable i : int = 0
                         while i < card.stats.Length do
@@ -249,17 +249,17 @@ type GDCharacterSelector =
                     if jflow = 0 then delta <- delta + 1
                 if jflow = 100006 then jflow <- 0
                 if jflow = 0 then
-                    g.setFont(Font.getFont_jstatic(Font.FACE_SYSTEM, Font.STYLE_BOLD, 23))
+                    g.setFont(Font.getFont(Font.FACE_SYSTEM, Font.STYLE_BOLD, 23))
                     GDCharacterSelector.button(g, this.bounds, 0, x, y, "<")
                     GDCharacterSelector.button(g, this.bounds, 1, x, y, ">")
-                    GDCharacterSelector.button(g, this.bounds, 2, x, y, (if this.cards.get(this.focused_jfield).locked then this.labels.[6] else this.labels.[4]))
+                    GDCharacterSelector.button(g, this.bounds, 2, x, y, (if ((box (this.cards.get(this.focused_jfield)) :?> GDCharacterSelector_Card)).locked then this.labels.[6] else this.labels.[4]))
             finally
                 g.setFont(original)
                 g.setColor(color)
 
 
 [<AllowNullLiteral>]
-type Card =
+type GDCharacterSelector_Card =
     [<DefaultValue(false)>] val mutable id : string
     [<DefaultValue(false)>] val mutable name : string
     [<DefaultValue(false)>] val mutable description : string
@@ -270,12 +270,12 @@ type Card =
     [<DefaultValue(false)>] val mutable price : int
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not Card.jclinitDone then
-            Card.jclinitDone <- true
-            Card.jclinitBody()
+        if not GDCharacterSelector_Card.jclinitDone then
+            GDCharacterSelector_Card.jclinitDone <- true
+            GDCharacterSelector_Card.jclinitBody()
     static member private jclinitBody() : unit =
         ()
-    member this.jfields_Card() : unit =
+    member this.jfields_GDCharacterSelector_Card() : unit =
         this.stats <- (Array.zeroCreate<int> (3))
         this.images <- (Array.zeroCreate<GDWorldImage> (0))
         ()
@@ -283,7 +283,7 @@ type Card =
     new (id_: string, name: string, description: string, animation: string) as this =
         {  }
         then
-            this.jfields_Card()
+            this.jfields_GDCharacterSelector_Card()
             this.jctor1(id_, name, description, animation)
     member this.jctor1(id_: string, name: string, description: string, animation: string) : unit =
         this.id <- id_

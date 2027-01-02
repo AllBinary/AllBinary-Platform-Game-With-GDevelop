@@ -87,7 +87,7 @@ GDNodeUtil::GDNodeUtil(JavaBlank javaBlank) {
         }
 
         auto GDNodeUtil::instance_owner() -> JavaVar<GDNodeUtil*>& { static JavaOnce<JavaVar<GDNodeUtil*>> value; return value.get([](JavaVar<GDNodeUtil*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDNodeUtil>().get())); }); }
-/*final*/JavaFin<GDNodeUtil*> GDNodeUtil::instance = std::move(GDNodeUtil::instance_owner());
+/*final*/JavaFin<GDNodeUtil*> GDNodeUtil::instance = nullptr;
 
     auto GDNodeUtil::getInstance() -> GDNodeUtil* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 

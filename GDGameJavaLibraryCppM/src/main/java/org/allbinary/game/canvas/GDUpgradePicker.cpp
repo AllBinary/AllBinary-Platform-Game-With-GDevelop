@@ -74,7 +74,7 @@ GDUpgradePicker::GDUpgradePicker(JavaBlank javaBlank) {
         }
 
         auto GDUpgradePicker::EMPTY_owner() -> JavaVar<GDUpgradePicker*>& { static JavaOnce<JavaVar<GDUpgradePicker*>> value; return value.get([](JavaVar<GDUpgradePicker*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDUpgradePicker>(javaOrdered(""),javaOrdered( ""),javaOrdered( ""),javaOrdered( int32_t(0)), int32_t(0), false, false, false).get())); }); }
-/*final*/JavaFin<GDUpgradePicker*> GDUpgradePicker::EMPTY = std::move(GDUpgradePicker::EMPTY_owner());
+decltype(GDUpgradePicker::EMPTY) GDUpgradePicker::EMPTY = std::move(GDUpgradePicker::EMPTY_owner());
 
 GDUpgradePicker::Card::Card(JavaBlank javaBlank) {
             (void) javaBlank;

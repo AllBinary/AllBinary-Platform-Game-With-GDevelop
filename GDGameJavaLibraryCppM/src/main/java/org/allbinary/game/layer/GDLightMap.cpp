@@ -93,7 +93,7 @@ GDLightMap::GDLightMap(JavaBlank javaBlank) {
         }
 
         auto GDLightMap::NONE_owner() -> JavaVar<GDLightMap*>& { static JavaOnce<JavaVar<GDLightMap*>> value; return value.get([](JavaVar<GDLightMap*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDLightMap>().get())); }); }
-/*final*/JavaFin<GDLightMap*> GDLightMap::NONE = std::move(GDLightMap::NONE_owner());
+decltype(GDLightMap::NONE) GDLightMap::NONE = std::move(GDLightMap::NONE_owner());
 //@Synchronized
 
     auto GDLightMap::reset() -> void{

@@ -195,7 +195,8 @@ spawn_impl this state owner target = do
         jset (this).spawned (False)
         now <- (GDInstructionState.sceneTime state)
         forM_ [(jint ((jio (ArrayList.size ((jget (this).children)))) - 1)), (jint ((jio (ArrayList.size ((jget (this).children)))) - 1)) + (-1) .. 0] $ \i -> javaIteration (pure ()) $ do
-            child <- (fmap (\value_ -> javaCast value_ :: GDGameLayer.GDGameLayer) (ArrayList.get ((jget (this).children)) i))
+            hoisted_N66529 <- (ArrayList.get ((jget (this).children)) i)
+            child <- jpure ((javaCast hoisted_N66529 :: GDGameLayer.GDGameLayer))
             (GDGameLayer.isDestroyed child) >>= \javaGuardValue_ -> when (javaGuardValue_ || (Prelude.not (jio (BasicArrayList.contains ((jget (target).instances)) child)))) $ do
                 Control.Monad.void (ArrayList.remove ((jget (this).children)) i)
         when (((jget (this).maximum) > 0) && ((jio (ArrayList.size ((jget (this).children)))) >= (jget (this).maximum))) $ do
@@ -204,12 +205,12 @@ spawn_impl this state owner target = do
         readIORef (this).full >>= \javaGuardValue_ -> when (javaGuardValue_ || (now < (jget (this).last))) $ do
             jset (this).last (now)
             jset (this).full (False)
-        when ((((Prelude.not (jget (this).unlimited)) && ((jget (this).capacity) <= 0))) || ((Prelude.fromIntegral (now - (jget (this).last))) <= (1000.0 * (jget (this).period)))) $ do
+        when ((((Prelude.not (jget (this).unlimited)) && ((jget (this).capacity) <= 0))) || (((Prelude.fromIntegral (now - (jget (this).last)))) <= (((1000 :: Double)) * (jget (this).period)))) $ do
             javaReturn (())
-        hoisted_N67055 <- (GDObject.boundingBoxCenterX ((jget (owner).gdObject)))
-        hoisted_N67079 <- jpure ((jget (this).offsetX))
-        hoisted_N67095 <- (GDObject.boundingBoxCenterY ((jget (owner).gdObject)))
-        child <- (GDExtensionObjectList.create target state (jint (hoisted_N67055 + hoisted_N67079)) (jint (hoisted_N67095 + (jget (this).offsetY))) (jget ((jget (owner).gdObject)).gdLayerName))
+        hoisted_N67271 <- (GDObject.boundingBoxCenterX ((jget (owner).gdObject)))
+        hoisted_N67301 <- jpure ((jget (this).offsetX))
+        hoisted_N67322 <- (GDObject.boundingBoxCenterY ((jget (owner).gdObject)))
+        child <- (GDExtensionObjectList.create target state (jint (hoisted_N67271 + hoisted_N67301)) (jint (hoisted_N67322 + (jget (this).offsetY))) (jget ((jget (owner).gdObject)).gdLayerName))
         Control.Monad.void (BasicArrayList.add ((jget (child).linkedGDGameLayerList)) owner)
         Control.Monad.void (BasicArrayList.add ((jget (owner).linkedGDGameLayerList)) child)
         Control.Monad.void (ArrayList.add ((jget (this).children)) child)

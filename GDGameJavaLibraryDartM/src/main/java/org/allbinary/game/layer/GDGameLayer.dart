@@ -292,7 +292,7 @@ class GDGameLayer extends MultiPlayerGameLayer {
     this.gamepadTester = GDGamepadTester.NONE;
     this.weaponHud = GDWeaponHud.EMPTY;
     this.characterSelector = GDCharacterSelector.EMPTY;
-    this.questPanel = GDQuestUI.Panel.EMPTY;
+    this.questPanel = Panel.EMPTY;
     this.gameOverDialog = GDGameOverDialog.EMPTY;
     this.dialogueBox = GDDialogueBox.EMPTY;
     this.transition = GDFlashTransition.NONE;
@@ -1212,7 +1212,7 @@ class GDGameLayer extends MultiPlayerGameLayer {
                     this.gameOverDialog.paint(graphics, x, y, this.gdObject.width, this.gdObject.height);
                     return;
                 }
-                if (!jsame(this.questPanel, GDQuestUI.Panel.EMPTY)) {
+                if (!jsame(this.questPanel, Panel.EMPTY)) {
                     this.questPanel.paint(graphics, x, y);
                     return;
                 }

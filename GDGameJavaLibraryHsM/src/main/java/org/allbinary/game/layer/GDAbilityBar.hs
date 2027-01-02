@@ -22,7 +22,7 @@ import System.IO
 import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
 import qualified JavaForEach
-import qualified Slot -- same package or java.lang
+import qualified GDAbilityBarSlot -- same package or java.lang
 import qualified GDWorldImage -- same package or java.lang
 import qualified ArrayList -- java.util.ArrayList
 import qualified Graphics -- javax.microedition.lcdui.Graphics
@@ -185,32 +185,32 @@ init_10 this atlas names width height x y size spacing vertical keys = do
         jset (this).stepX ((if vertical then 0 else (jint (size + spacing))))
         jset (this).stepY ((if vertical then (jint (size + spacing)) else 0))
         jset (this).useKeys (keys)
-        (pure (jstringSplit names ",")) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: String) >>= \icon -> javaIteration (pure ()) $ do
+        (pure (jstringSplit names ",")) >>= \iterable_ -> jarrayToList iterable_ >>= \elements_ -> forM_ elements_ $ \element_ -> newIORef element_ >>= \icon -> javaIteration (pure ()) $ do
             Control.Monad.void (ArrayList.add ((jget (this).icons)) (jget icon))
         image <- (GDWorldImage.load atlas)
         assignedValue <- (Image.getWidth image)
         jset (this).stride (assignedValue)
-        hoisted_N67644 <- jpure ((jget (this).stride))
-        hoisted_N67655 <- (Image.getHeight image)
-        jset (this).pixels ((jnewArray ((hoisted_N67644 * hoisted_N67655)) 0 :: JavaArray (Int)))
-        hoisted_N67697 <- jpure ((jget (this).pixels))
-        hoisted_N67712 <- jpure ((jget (this).stride))
-        hoisted_N67731 <- jpure ((jget (this).stride))
-        hoisted_N67742 <- (Image.getHeight image)
-        Control.Monad.void (Image.getRGB image hoisted_N67697 0 hoisted_N67712 0 0 hoisted_N67731 (hoisted_N67742))
+        hoisted_N67933 <- jpure ((jget (this).stride))
+        hoisted_N67948 <- (Image.getHeight image)
+        jset (this).pixels ((jnewArray ((jint (hoisted_N67933 * hoisted_N67948))) 0 :: JavaArray (Int)))
+        hoisted_N67995 <- jpure ((jget (this).pixels))
+        hoisted_N68016 <- jpure ((jget (this).stride))
+        hoisted_N68041 <- jpure ((jget (this).stride))
+        hoisted_N68056 <- (Image.getHeight image)
+        Control.Monad.void (Image.getRGB image hoisted_N67995 0 hoisted_N68016 0 0 hoisted_N68041 (hoisted_N68056))
         pure ()
 
 
-slot :: (JavaObjectClass this_) => this_ -> String -> IO (Slot.Slot)
+slot :: (JavaObjectClass this_) => this_ -> String -> IO (GDAbilityBarSlot.GDAbilityBarSlot)
 slot object_ a1 = jmethod object_ "slot" (\() -> (slot_impl (javaCast object_ :: GDAbilityBar))) () a1
 
-slot_super :: (JavaObjectClass this_) => this_ -> String -> IO (Slot.Slot)
+slot_super :: (JavaObjectClass this_) => this_ -> String -> IO (GDAbilityBarSlot.GDAbilityBarSlot)
 slot_super object_ a1 = (slot_impl (javaCast object_ :: GDAbilityBar)) a1
 
-slot_impl :: GDAbilityBar -> String -> IO (Slot.Slot)
+slot_impl :: GDAbilityBar -> String -> IO (GDAbilityBarSlot.GDAbilityBarSlot)
 slot_impl this !id = do
     javaCatchReturn $ do
-        jpure ((jget (this).slots)) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: Slot.Slot) >>= \slot -> javaIteration (pure ()) $ do
+        jpure ((jget (this).slots)) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: GDAbilityBarSlot.GDAbilityBarSlot) >>= \slot -> javaIteration (pure ()) $ do
             when ((jget ((jget slot)).id) == id) $ do
                 javaReturn ((jget slot))
         javaThrow ((JavaException "IllegalArgumentException" (jconcatStrings [("Unknown ability "), (id)])))
@@ -227,11 +227,11 @@ add_impl this !id !name !icon !key !seconds !maximum = do
         when (this == GDAbilityBar.eMPTY) $ do
             javaThrow ((JavaException "IllegalStateException" "Uninitialized ability bar"))
         found <- newIORef =<< jpure (False :: Bool)
-        Control.Exception.handle (\JavaBreak -> pure ()) $ jpure ((jget (this).slots)) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: Slot.Slot) >>= \existing -> javaIteration (pure ()) $ do
+        Control.Exception.handle (\JavaBreak -> pure ()) $ jpure ((jget (this).slots)) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: GDAbilityBarSlot.GDAbilityBarSlot) >>= \existing -> javaIteration (pure ()) $ do
             when ((jget ((jget existing)).id) == id) $ do
                 jset found (True)
                 throwIO JavaBreak
-        slot <- jpure ((if (jget found) then (jio (GDAbilityBar.slot this id)) else (jio (Slot.new_))))
+        slot <- jpure ((if (jget found) then (jio (GDAbilityBar.slot this id)) else (jio (GDAbilityBarSlot.new_))))
         jset (slot).id (jforceString (id))
         jset (slot).name (jforceString (name))
         jset (slot).key (jforceString (key))
@@ -239,9 +239,9 @@ add_impl this !id !name !icon !key !seconds !maximum = do
         jset (slot).icon (assignedValue)
         readIORef (slot).icon >>= \javaGuardValue_ -> when (javaGuardValue_ < 0) $ do
             javaThrow ((JavaException "IllegalArgumentException" (jconcatStrings [("Missing ability icon "), (icon)])))
-        jset (slot).interval ((jmax (0) (jroundd (seconds * 1000.0))))
+        jset (slot).interval ((jmax (0) (jroundd (seconds * ((1000 :: Double))))))
         jset (slot).maximum ((jmax (0) (maximum)))
-        Control.Monad.void (Slot.reset slot)
+        Control.Monad.void (GDAbilityBarSlot.reset slot)
         readIORef found >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
             Control.Monad.void (ArrayList.add ((jget (this).slots)) slot)
         pure ()
@@ -255,8 +255,8 @@ reset_super object_ = (reset_impl (javaCast object_ :: GDAbilityBar))
 
 reset_impl :: GDAbilityBar -> IO (())
 reset_impl this = do
-        jpure ((jget (this).slots)) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: Slot.Slot) >>= \item -> javaIteration (pure ()) $ do
-            Control.Monad.void (Slot.reset ((jget item)))
+        jpure ((jget (this).slots)) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: GDAbilityBarSlot.GDAbilityBarSlot) >>= \item -> javaIteration (pure ()) $ do
+            Control.Monad.void (GDAbilityBarSlot.reset ((jget item)))
         pure ()
 
 
@@ -268,8 +268,8 @@ lock_super object_ a1 a2 = (lock_impl (javaCast object_ :: GDAbilityBar)) a1 a2
 
 lock_impl :: GDAbilityBar -> String -> Bool -> IO (())
 lock_impl this !id !locked = do
-        hoisted_N69214 <- (GDAbilityBar.slot this id)
-        jset (hoisted_N69214).locked (locked)
+        hoisted_N69678 <- (GDAbilityBar.slot this id)
+        jset (hoisted_N69678).locked (locked)
         pure ()
 
 
@@ -281,8 +281,8 @@ highlight_super object_ a1 a2 = (highlight_impl (javaCast object_ :: GDAbilityBa
 
 highlight_impl :: GDAbilityBar -> String -> Bool -> IO (())
 highlight_impl this !id !active = do
-        hoisted_N69333 <- (GDAbilityBar.slot this id)
-        jset (hoisted_N69333).highlighted (active)
+        hoisted_N69806 <- (GDAbilityBar.slot this id)
+        jset (hoisted_N69806).highlighted (active)
         pure ()
 
 
@@ -294,8 +294,8 @@ triggered_super object_ a1 = (triggered_impl (javaCast object_ :: GDAbilityBar))
 
 triggered_impl :: GDAbilityBar -> String -> IO (Bool)
 triggered_impl this !id = do
-        hoisted_N69448 <- (GDAbilityBar.slot this id)
-        jpure ((jget (hoisted_N69448).triggered))
+        hoisted_N69929 <- (GDAbilityBar.slot this id)
+        jpure ((jget (hoisted_N69929).triggered))
 
 
 locked :: (JavaObjectClass this_) => this_ -> String -> IO (Bool)
@@ -306,8 +306,8 @@ locked_super object_ a1 = (locked_impl (javaCast object_ :: GDAbilityBar)) a1
 
 locked_impl :: GDAbilityBar -> String -> IO (Bool)
 locked_impl this !id = do
-        hoisted_N69535 <- (GDAbilityBar.slot this id)
-        jpure ((jget (hoisted_N69535).locked))
+        hoisted_N70023 <- (GDAbilityBar.slot this id)
+        jpure ((jget (hoisted_N70023).locked))
 
 
 charges :: (JavaObjectClass this_) => this_ -> String -> IO (Int)
@@ -318,8 +318,8 @@ charges_super object_ a1 = (charges_impl (javaCast object_ :: GDAbilityBar)) a1
 
 charges_impl :: GDAbilityBar -> String -> IO (Int)
 charges_impl this !id = do
-        hoisted_N69622 <- (GDAbilityBar.slot this id)
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jget (hoisted_N69622).charges)) :: Int32) :: Int))
+        hoisted_N70117 <- (GDAbilityBar.slot this id)
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jget (hoisted_N70117).charges)) :: Int32) :: Int))
 
 
 count :: (JavaObjectClass this_) => this_ -> IO (Int)
@@ -341,8 +341,8 @@ key_super object_ a1 = (key_impl (javaCast object_ :: GDAbilityBar)) a1
 
 key_impl :: GDAbilityBar -> Int -> IO (String)
 key_impl this !index = do
-        hoisted_N69758 <- (ArrayList.get ((jget (this).slots)) index)
-        jpure ((jget (hoisted_N69758).key))
+        hoisted_N70271 <- (ArrayList.get ((jget (this).slots)) index)
+        jpure ((jget (((javaCast hoisted_N70271 :: GDAbilityBarSlot.GDAbilityBarSlot))).key))
 
 
 keys :: (JavaObjectClass this_) => this_ -> IO (Bool)
@@ -364,8 +364,8 @@ remaining_super object_ a1 = (remaining_impl (javaCast object_ :: GDAbilityBar))
 
 remaining_impl :: GDAbilityBar -> String -> IO (Int64)
 remaining_impl this !id = do
-        hoisted_N69919 <- (GDAbilityBar.slot this id)
-        jpure ((jmax (0) ((jget (hoisted_N69919).deadline) - (jget (this).time))))
+        hoisted_N70463 <- (GDAbilityBar.slot this id)
+        jpure ((jmax (0 :: Int64) ((jget (hoisted_N70463).deadline) - (jget (this).time))))
 
 
 begin :: (JavaObjectClass this_) => this_ -> Int64 -> IO (())
@@ -377,8 +377,8 @@ begin_super object_ a1 = (begin_impl (javaCast object_ :: GDAbilityBar)) a1
 begin_impl :: GDAbilityBar -> Int64 -> IO (())
 begin_impl this !now = do
         jset (this).time (now)
-        jpure ((jget (this).slots)) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: Slot.Slot) >>= \item -> javaIteration (pure ()) $ do
-            Control.Monad.void (Slot.advance ((jget item)) now)
+        jpure ((jget (this).slots)) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: GDAbilityBarSlot.GDAbilityBarSlot) >>= \item -> javaIteration (pure ()) $ do
+            Control.Monad.void (GDAbilityBarSlot.advance ((jget item)) now)
         pure ()
 
 
@@ -390,9 +390,10 @@ input_super object_ a1 a2 a3 = (input_impl (javaCast object_ :: GDAbilityBar)) a
 
 input_impl :: GDAbilityBar -> Int -> Bool -> Bool -> IO (())
 input_impl this !index !held !pressed = do
-        slot <- (fmap (\value_ -> javaCast value_ :: Slot.Slot) (ArrayList.get ((jget (this).slots)) index))
+        hoisted_N70755 <- (ArrayList.get ((jget (this).slots)) index)
+        slot <- jpure ((javaCast hoisted_N70755 :: GDAbilityBarSlot.GDAbilityBarSlot))
         when (pressed || ((held && (Prelude.not (jget (slot).held))))) $ do
-            Control.Monad.void (Slot.trigger slot (jget (this).time))
+            Control.Monad.void (GDAbilityBarSlot.trigger slot (jget (this).time))
         jset (slot).held (held)
         pure ()
 
@@ -424,7 +425,8 @@ click_impl :: GDAbilityBar -> Int -> Int -> Int -> Int -> IO (())
 click_impl this !x1 !y1 !x2 !y2 = do
         index <- (GDAbilityBar.at this x1 y1)
         when ((index >= 0) && (index == (jio (GDAbilityBar.at this x2 y2)))) $ do
-            Control.Monad.void (Slot.trigger ((jio (ArrayList.get ((jget (this).slots)) index))) (jget (this).time))
+            hoisted_N71731 <- (ArrayList.get ((jget (this).slots)) index)
+            Control.Monad.void (GDAbilityBarSlot.trigger (((javaCast hoisted_N71731 :: GDAbilityBarSlot.GDAbilityBarSlot))) (jget (this).time))
         pure ()
 
 
@@ -451,12 +453,12 @@ label_super object_ a1 a2 a3 a4 a5 = (label_impl (javaCast object_ :: GDAbilityB
 
 label_impl :: GDAbilityBar -> Graphics.Graphics -> String -> Int -> Int -> Int -> IO (())
 label_impl this graphics !value !kind !x !y = do
-        hoisted_N71694 <- jpure ((jget (this).height))
-        hoisted_N71709 <- jpure ((jget (this).size))
-        hoisted_N71734 <- (ArrayList.size ((jget (this).icons)))
-        first <- jpure ((jint (hoisted_N71694 + (jint (hoisted_N71709 * ((jidiv ((jint (hoisted_N71734 + 6))) 4)))))))
+        hoisted_N72462 <- jpure ((jget (this).height))
+        hoisted_N72482 <- jpure ((jget (this).size))
+        hoisted_N72515 <- (ArrayList.size ((jget (this).icons)))
+        first <- jpure ((jint (hoisted_N72462 + (jint (hoisted_N72482 * ((jidiv ((jint (hoisted_N72515 + 6))) 4)))))))
         forM_ [0 .. (Prelude.length value) - 1] $ \i -> javaIteration (pure ()) $ do
-            glyph <- jpure ((jstringIndexOf "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ" (Data.Char.toUpper (value Prelude.!! i)) 0))
+            glyph <- jpure ((jstringIndexOf "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ" (Data.Char.chr ((Prelude.fromIntegral (Prelude.fromEnum (Data.Char.toUpper (value Prelude.!! i)))))) 0))
             when (glyph < 0) $ do
                 throwIO JavaContinue
             offset <- jpure ((jint ((jint (((jint (first + (jint (((jint (kind + (jidiv glyph 10)))) * 30))))) * (jget (this).stride))) + (jint ((jirem glyph 10) * 28)))))
@@ -474,26 +476,27 @@ paint_impl :: GDAbilityBar -> Graphics.Graphics -> Int -> Int -> IO (())
 paint_impl this graphics !x !y = do
         Control.Monad.void (Graphics.drawRGB graphics (jget (this).pixels) 0 (jget (this).stride) x y (jget (this).width) (jget (this).height) True)
         forM_ [0 .. (jio (ArrayList.size ((jget (this).slots)))) - 1] $ \index -> javaIteration (pure ()) $ do
-            slot <- (fmap (\value_ -> javaCast value_ :: Slot.Slot) (ArrayList.get ((jget (this).slots)) index))
+            hoisted_N73357 <- (ArrayList.get ((jget (this).slots)) index)
+            slot <- jpure ((javaCast hoisted_N73357 :: GDAbilityBarSlot.GDAbilityBarSlot))
             left <- jpure ((jint ((jint (x + (jget (this).startX))) + (jint (index * (jget (this).stepX))))))
             top <- jpure ((jint ((jint (y + (jget (this).startY))) + (jint (index * (jget (this).stepY))))))
             Control.Monad.void (GDAbilityBar.draw this graphics (jget (slot).icon) left top (jget (this).size))
             readIORef (slot).highlighted >>= \javaGuardValue_ -> when javaGuardValue_ $ do
-                hoisted_N72813 <- (ArrayList.size ((jget (this).icons)))
-                Control.Monad.void (GDAbilityBar.draw this graphics (jint (hoisted_N72813 + 1)) left top (jget (this).size))
+                hoisted_N73758 <- (ArrayList.size ((jget (this).icons)))
+                Control.Monad.void (GDAbilityBar.draw this graphics (jint (hoisted_N73758 + 1)) left top (jget (this).size))
             readIORef (slot).locked >>= \javaGuardValue_ -> when javaGuardValue_ $ do
-                hoisted_N72917 <- (ArrayList.size ((jget (this).icons)))
-                Control.Monad.void (GDAbilityBar.draw this graphics (hoisted_N72917) left top (jget (this).size))
-            remaining <- jpure ((jmax (0) ((jget (slot).deadline) - (jget (this).time))))
-            when ((remaining > 0) && ((jget (slot).interval) > 0)) $ do
-                hoisted_N73136 <- (ArrayList.size ((jget (this).icons)))
-                Control.Monad.void (GDAbilityBar.draw this graphics (jint (hoisted_N73136 + 2)) left top (jmin (Prelude.fromIntegral (jget (this).size)) (jldiv (remaining * (Prelude.fromIntegral (jget (this).size))) (jget (slot).interval))))
-                Control.Monad.void (GDAbilityBar.label this graphics (javaToString (jldiv ((remaining + 999)) 1000)) 5 (jint ((jint (left + (jidiv (jget (this).size) 2))) - 14)) (jint ((jint (top + (jidiv (jget (this).size) 2))) - 12)))
+                hoisted_N73882 <- (ArrayList.size ((jget (this).icons)))
+                Control.Monad.void (GDAbilityBar.draw this graphics (hoisted_N73882) left top (jget (this).size))
+            remaining <- jpure ((jmax (0 :: Int64) ((jget (slot).deadline) - (jget (this).time))))
+            when ((remaining > ((0 :: Int64))) && ((jget (slot).interval) > ((0 :: Int64)))) $ do
+                hoisted_N74156 <- (ArrayList.size ((jget (this).icons)))
+                Control.Monad.void (GDAbilityBar.draw this graphics (jint (hoisted_N74156 + 2)) left top (jint (Prelude.fromIntegral (jmin (Prelude.fromIntegral (jget (this).size)) (jldiv (remaining * ((Prelude.fromIntegral (jget (this).size)))) (jget (slot).interval))))))
+                Control.Monad.void (GDAbilityBar.label this graphics (javaToString (jldiv ((remaining + ((999 :: Int64)))) ((1000 :: Int64)))) 5 (jint ((jint (left + (jidiv (jget (this).size) 2))) - 14)) (jint ((jint (top + (jidiv (jget (this).size) 2))) - 12)))
             readIORef (this).useKeys >>= \javaGuardValue_ -> when javaGuardValue_ $ do
                 Control.Monad.void (GDAbilityBar.label this graphics (jget (slot).key) 0 left (jint (top - 3)))
             readIORef (slot).maximum >>= \javaGuardValue_ -> when (javaGuardValue_ > 0) $ do
                 Control.Monad.void (GDAbilityBar.label this graphics (javaToString (jget (slot).charges)) 4 (jint ((jint (left + (jget (this).size))) - 29)) (jint ((jint (top + (jget (this).size))) - 31)))
         pure ()
 
--- Java nested class Slot: move it to its own module Slot
+-- Java nested class GDAbilityBarSlot: move it to its own module GDAbilityBarSlot
 

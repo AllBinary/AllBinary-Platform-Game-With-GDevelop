@@ -64,7 +64,7 @@ type CallCountGDNodeStats =
         while index < this.SIZE do
             let mutable index2 : int = 0
             while index2 < 15000 do
-                if this.totalCalls.[index].[index2] > int64 (20L) then
+                if this.totalCalls.[index].[index2] > (20L) then
                     ignore (stringBuilder.appendint(index))
                     ignore (stringBuilder.append(commonSeps.COLON))
                     ignore (stringBuilder.appendint(index2))

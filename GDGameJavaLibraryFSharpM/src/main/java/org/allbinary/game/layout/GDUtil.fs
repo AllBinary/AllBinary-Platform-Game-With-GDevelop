@@ -64,7 +64,7 @@ type GDUtil =
     
     abstract TimeDelta : unit -> float
     default this.TimeDelta() : float =
-        float (float (this.globalsGameTickTimeDelayHelper.timeDelta)) * 0.001
+        (float (this.globalsGameTickTimeDelayHelper.timeDelta)) * 0.001
     
     abstract setAdaptResolution : enabled: bool * projectWidth: int * projectHeight: int -> unit
     default this.setAdaptResolution(enabled: bool, projectWidth: int, projectHeight: int) : unit =
@@ -113,8 +113,8 @@ type GDUtil =
         let mutable jret : int = Unchecked.defaultof<int>
         let mutable physical : int = this.gameTickDisplayInfoSingleton.getLastWidth()
         let mutable other : int = this.gameTickDisplayInfoSingleton.getLastHeight()
-        if (((this.adaptResolution && (this.resolutionHeight > 0)) && (physical > 0)) && (other > 0)) && (JString.equals("adaptWidth", this.resizeMode) || (JString.equals("scaleOuter", this.resizeMode) && ((int64 (physical) * int64 (int64 (this.resolutionHeight))) > (int64 (other) * int64 (int64 (this.resolutionWidth)))))) then
-            jret <- int ((JR.idiv((int64 (this.resolutionHeight) * int64 (int64 (physical))), int64 (int64 (other)))))
+        if (((this.adaptResolution && (this.resolutionHeight > 0)) && (physical > 0)) && (other > 0)) && (JString.equals("adaptWidth", this.resizeMode) || (JString.equals("scaleOuter", this.resizeMode) && ((int64 (physical) * (int64 (this.resolutionHeight))) > (int64 (other) * (int64 (this.resolutionWidth)))))) then
+            jret <- int ((JR.idiv((int64 (this.resolutionHeight) * (int64 (physical))), (int64 (other)))))
             jflow <- 1
         if jflow = 0 then
             jret <- (if this.resolutionWidth > 0 then this.resolutionWidth else physical)
@@ -124,7 +124,7 @@ type GDUtil =
     abstract getWindowHeightScale : designHeight: int -> float32
     default this.getWindowHeightScale(designHeight: int) : float32 =
         let mutable height : int = this.gameTickDisplayInfoSingleton.getLastHeight()
-        (if height > 0 then (float32 (height)) / float32 (float32 (designHeight)) else 1.0f)
+        (if height > 0 then (float32 (height)) / (float32 (designHeight)) else 1.0f)
     
     abstract SceneWindowHeight : unit -> int
     default this.SceneWindowHeight() : int =
@@ -132,8 +132,8 @@ type GDUtil =
         let mutable jret : int = Unchecked.defaultof<int>
         let mutable physical : int = this.gameTickDisplayInfoSingleton.getLastHeight()
         let mutable other : int = this.gameTickDisplayInfoSingleton.getLastWidth()
-        if (((this.adaptResolution && (this.resolutionWidth > 0)) && (physical > 0)) && (other > 0)) && (JString.equals("adaptHeight", this.resizeMode) || (JString.equals("scaleOuter", this.resizeMode) && ((int64 (physical) * int64 (int64 (this.resolutionWidth))) > (int64 (other) * int64 (int64 (this.resolutionHeight)))))) then
-            jret <- int ((JR.idiv((int64 (this.resolutionWidth) * int64 (int64 (physical))), int64 (int64 (other)))))
+        if (((this.adaptResolution && (this.resolutionWidth > 0)) && (physical > 0)) && (other > 0)) && (JString.equals("adaptHeight", this.resizeMode) || (JString.equals("scaleOuter", this.resizeMode) && ((int64 (physical) * (int64 (this.resolutionWidth))) > (int64 (other) * (int64 (this.resolutionHeight)))))) then
+            jret <- int ((JR.idiv((int64 (this.resolutionWidth) * (int64 (physical))), (int64 (other)))))
             jflow <- 1
         if jflow = 0 then
             jret <- (if this.resolutionHeight > 0 then this.resolutionHeight else physical)
@@ -229,18 +229,18 @@ type GDUtil =
     
     abstract lerp : start: int * end_: int * fraction: float -> int
     default this.lerp(start: int, end_: int, fraction: float) : int =
-        int (JMath.round((float (float (start)) + ((float (end_) - float (float (start))) * fraction))))
+        int (JMath.round(((float (start)) + ((float (end_) - (float (start))) * fraction))))
     
     abstract RandomWithStep : min_: float * max_: float * step: float -> float
     default this.RandomWithStep(min_: float, max_: float, step: float) : float =
         let mutable jflow = 0
         let mutable jret : float = Unchecked.defaultof<float>
-        if (max_ <= min_) || (step <= float (0.0)) then
+        if (max_ <= min_) || (step <= (0.0)) then
             jret <- min_
             jflow <- 1
         if jflow = 0 then
             let mutable intervals : float = (max_ - min_) / step
-            let mutable choices : float = JMath.floor(float (intervals + float (JMath.ulp(intervals)))) + float (1.0)
+            let mutable choices : float = JMath.floor((intervals + JMath.ulp(intervals))) + (1.0)
             jret <- JMath.min(max_, (min_ + (JMath.floor((JMath.random() * choices)) * step)))
             jflow <- 1
         jret
@@ -253,13 +253,13 @@ type GDUtil =
             jret <- min_
             jflow <- 1
         if jflow = 0 then
-            let mutable stride : int64 = JMath.max(1, step)
-            let mutable choices : int64 = (JR.idiv((int64 (max_) - int64 (int64 (min_))), stride)) + int64 (1L)
-            if choices <= int64 (int64 (Integer.MAX_VALUE)) then
-                jret <- int ((min_ + (int64 (this.Random((int (choices) - 1))) * stride)))
+            let mutable stride : int64 = int64 (JMath.max(1, step))
+            let mutable choices : int64 = (JR.idiv((int64 (max_) - (int64 (min_))), stride)) + (1L)
+            if choices <= (int64 (Integer.MAX_VALUE)) then
+                jret <- int (((int64 (min_)) + ((int64 (this.Random((int (choices) - 1)))) * stride)))
                 jflow <- 1
             if jflow = 0 then
-                jret <- int ((int64 (int64 (min_)) + (JR.d2l(float ((JMath.random() * float (float (choices))))) * stride)))
+                jret <- int (((int64 (min_)) + (JR.d2l(float ((JMath.random() * (float (choices))))) * stride)))
                 jflow <- 1
         jret
     
@@ -267,7 +267,7 @@ type GDUtil =
     default this.RandomFloat(range: float) : float32 =
         let mutable jflow = 0
         let mutable jret : float32 = Unchecked.defaultof<float32>
-        if range <= float (0.0) then
+        if range <= (0.0) then
             jret <- 0.0f
             jflow <- 1
         if jflow = 0 then
@@ -277,25 +277,25 @@ type GDUtil =
     
     abstract Random : range: float -> float32
     default this.Random(range: float) : float32 =
-        (float32 (this.randomFactory.getAbsoluteNextInt(JR.d2i(float ((range * float (1000.0))))))) / float32 (1000.0f)
+        (float32 (this.randomFactory.getAbsoluteNextInt(JR.d2i(float ((range * (1000.0))))))) / (1000.0f)
     
     abstract RandomFloatInRange : min_: float * max_: float -> float32
     default this.RandomFloatInRange(min_: float, max_: float) : float32 =
         let mutable next : float = (max_ - min_)
-        let mutable nextF : float32 = float32 (next) * float32 (1000.0f)
+        let mutable nextF : float32 = float32 (next) * (1000.0f)
         let mutable nextI : int = JMath.round(nextF)
         let mutable random : int = this.randomFactory.getAbsoluteNextInt(nextI)
         let mutable randomF : float32 = float32 (random)
-        let mutable result : float32 = float32 (min_) + (randomF / float32 (1000.0f))
+        let mutable result : float32 = float32 (min_) + (randomF / (1000.0f))
         result
     
     abstract RandomFloatInRange : min_: float32 * max_: float32 -> float32
     default this.RandomFloatInRange(min_: float32, max_: float32) : float32 =
-        let mutable nextF : float32 = (max_ - min_) * float32 (1000.0f)
+        let mutable nextF : float32 = (max_ - min_) * (1000.0f)
         let mutable nextI : int = JMath.round(nextF)
         let mutable random : int = this.randomFactory.getAbsoluteNextInt(nextI)
         let mutable randomF : float32 = float32 (random)
-        let mutable result : float32 = min_ + (randomF / float32 (1000.0f))
+        let mutable result : float32 = min_ + (randomF / (1000.0f))
         result
     
     abstract Variable : value: int -> int
@@ -422,13 +422,13 @@ type GDUtil =
     default this.MouseX(layer: string, camera: int) : int =
         let mutable zoom : float = (if GDSceneGlobals.hasCurrent() then GDSceneGlobals.current().instructions.cameraZoom(layer) else 1.0)
         let mutable offset : int = this.MouseX() - (this.SceneWindowWidth() / 2)
-        this.CameraX(layer, camera) + int (JMath.round((float (float (offset)) / zoom)))
+        this.CameraX(layer, camera) + int (JMath.round(((float (offset)) / zoom)))
     
     abstract MouseY : layer: string * camera: int -> int
     default this.MouseY(layer: string, camera: int) : int =
         let mutable zoom : float = (if GDSceneGlobals.hasCurrent() then GDSceneGlobals.current().instructions.cameraZoom(layer) else 1.0)
         let mutable offset : int = this.MouseY() - (this.SceneWindowHeight() / 2)
-        this.CameraY(layer, camera) + int (JMath.round((float (float (offset)) / zoom)))
+        this.CameraY(layer, camera) + int (JMath.round(((float (offset)) / zoom)))
     
     abstract CameraCenterX : unit -> int
     default this.CameraCenterX() : int =
@@ -484,7 +484,7 @@ type GDUtil =
     
     abstract TimerElapsedTime : timeDelayHelper: TimeDelayHelper -> int64
     default this.TimerElapsedTime(timeDelayHelper: TimeDelayHelper) : int64 =
-        timeDelayHelper.getElapsed(this.globalsGameTickTimeDelayHelper.lastStartTime) / int64 (1000L)
+        JR.idiv(timeDelayHelper.getElapsed(this.globalsGameTickTimeDelayHelper.lastStartTime), (1000L))
     
     abstract GetArgumentAsNumber : value: int -> int
     default this.GetArgumentAsNumber(value: int) : int =
@@ -618,31 +618,31 @@ type GDUtil =
             jflow <- 1
             jfall1 <- true
         if jflow = 0 && (jfall1 || jsw1 = "hour") then
-            jret <- now.getHours()
+            jret <- int64 (now.getHours())
             jflow <- 1
             jfall1 <- true
         if jflow = 0 && (jfall1 || jsw1 = "min") then
-            jret <- now.getMinutes()
+            jret <- int64 (now.getMinutes())
             jflow <- 1
             jfall1 <- true
         if jflow = 0 && (jfall1 || jsw1 = "sec") then
-            jret <- now.getSeconds()
+            jret <- int64 (now.getSeconds())
             jflow <- 1
             jfall1 <- true
         if jflow = 0 && (jfall1 || jsw1 = "mday") then
-            jret <- now.getDate()
+            jret <- int64 (now.getDate())
             jflow <- 1
             jfall1 <- true
         if jflow = 0 && (jfall1 || jsw1 = "mon") then
-            jret <- now.getMonth()
+            jret <- int64 (now.getMonth())
             jflow <- 1
             jfall1 <- true
         if jflow = 0 && (jfall1 || jsw1 = "year") then
-            jret <- now.getYear()
+            jret <- int64 (now.getYear())
             jflow <- 1
             jfall1 <- true
         if jflow = 0 && (jfall1 || jsw1 = "wday") then
-            jret <- now.getDay()
+            jret <- int64 (now.getDay())
             jflow <- 1
             jfall1 <- true
         if jflow = 0 && (jfall1 || jsw1 = "yday") then
@@ -658,7 +658,7 @@ type GDUtil =
     
     abstract TimeFromStart : unit -> int64
     default this.TimeFromStart() : int64 =
-        this.globalsGameTickTimeDelayHelper.getTimeFromStart() / int64 (100L)
+        JR.idiv(this.globalsGameTickTimeDelayHelper.getTimeFromStart(), (100L))
     
     abstract NewLine : unit -> string
     default this.NewLine() : string =

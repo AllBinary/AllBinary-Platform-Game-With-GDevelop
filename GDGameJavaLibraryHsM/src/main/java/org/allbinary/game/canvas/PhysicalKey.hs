@@ -136,7 +136,7 @@ enqueue_impl this !down = do
     javaCatchReturn $ do
         readIORef (this).bound >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
             javaReturn (False :: Bool)
-        Control.Monad.void (ConcurrentLinkedQueue.offer ((jget (this).edges)) down)
+        Control.Monad.void (ConcurrentLinkedQueue.offer ((jget (this).edges)) (down))
         jpure (True)
 
 
@@ -158,9 +158,10 @@ process_impl this globals manager key = do
             jset (this).held (False)
             javaReturn (())
         jset (this).bound (True)
-        edge <- (ConcurrentLinkedQueue.poll ((jget (this).edges)))
+        hoisted_N66720 <- (ConcurrentLinkedQueue.poll ((jget (this).edges)))
+        edge <- jpure ((javaCast hoisted_N66720 :: Bool))
         when (edge /= javaNull) $ do
-            jset (this).held (edge)
+            jset (this).held ((edge))
             Control.Monad.void (GDInstructionState.key ((jget (globals).instructions)) (jget (this).code) (jget (this).held))
             when ((Prelude.not (jget (this).held)) && hasHandler) $ do
                 Control.Monad.void (GameInputProcessor.processReleasedEvent ((jindex ((jget (globals).inputProcessorArray)) ((jget (this).code)))) manager key)

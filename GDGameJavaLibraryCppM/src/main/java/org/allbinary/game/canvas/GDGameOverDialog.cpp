@@ -70,7 +70,7 @@ GDGameOverDialog::GDGameOverDialog(JavaBlank javaBlank) {
         }
 
         auto GDGameOverDialog::EMPTY_owner() -> JavaVar<GDGameOverDialog*>& { static JavaOnce<JavaVar<GDGameOverDialog*>> value; return value.get([](JavaVar<GDGameOverDialog*>& made) { made = (JavaTemps(), javaFresh(JavaNew<GDGameOverDialog>(javaOrdered(""),javaOrdered( ""),javaOrdered( ""),javaOrdered( int32_t(0)), JavaTemps().keep((JavaArray<int32_t>(0)))).get())); }); }
-/*final*/JavaFin<GDGameOverDialog*> GDGameOverDialog::EMPTY = std::move(GDGameOverDialog::EMPTY_owner());
+decltype(GDGameOverDialog::EMPTY) GDGameOverDialog::EMPTY = std::move(GDGameOverDialog::EMPTY_owner());
 
 GDGameOverDialog::GDGameOverDialog(std::string header, std::string highScore, std::string retry, int32_t maximum, JavaArray<int32_t> bounds) : GDGameOverDialog(javaBlankValue) {
             (JavaTemps(), this->javaConstruct(header, highScore, retry, maximum, bounds));

@@ -25,6 +25,7 @@ import qualified GHC.Float
 import qualified GDInstructionState -- same package or java.lang
 import qualified AllBinaryGameLayerManager -- same package or java.lang
 import qualified GDInstructionVariables -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified GDGameLayer -- org.allbinary.game.layer.GDGameLayer
 import qualified GDGameLayerFactory -- org.allbinary.game.layer.GDGameLayerFactory
 import qualified GDWorldImage -- org.allbinary.game.layer.GDWorldImage
@@ -150,24 +151,26 @@ createGrid_super object_ a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 = (createGrid_impl (java
 
 createGrid_impl :: GDExtensionObjectList -> GDInstructionState.GDInstructionState -> Int -> Int -> Double -> Double -> Double -> Double -> String -> String -> Int -> IO (())
 createGrid_impl this state !rows !columns !x !y !rowSpacing !columnSpacing !batch !layer !depth = do
-        stepX <- jpure (((Prelude.fromIntegral (jget (this).width)) + columnSpacing))
-        stepY <- jpure (((Prelude.fromIntegral (jget (this).height)) + rowSpacing))
+        stepX <- jpure ((((Prelude.fromIntegral (jget (this).width))) + columnSpacing))
+        stepY <- jpure ((((Prelude.fromIntegral (jget (this).height))) + rowSpacing))
         creation <- newIORef =<< jpure (0 :: Int)
         forM_ [0 .. rows - 1] $ \row -> javaIteration (pure ()) $ do
             forM_ [0 .. columns - 1] $ \column -> javaIteration (pure ()) $ do
-                item <- (GDExtensionObjectList.create this state (jd2i ((x + ((Prelude.fromIntegral column) * stepX)))) (jd2i ((y + ((Prelude.fromIntegral row) * stepY)))) layer)
-                Control.Monad.void (GDInstructionVariables.set ((jget (state).variables)) (jget (item).gdObject) "RowID" (jint (row + 1)))
-                Control.Monad.void (GDInstructionVariables.set ((jget (state).variables)) (jget (item).gdObject) "ColumnID" (jint (column + 1)))
-                hoisted_N67000 <- jpure (state)
-                hoisted_N67011 <- jpure ((jget (item).gdObject))
-                hoisted_N67031 <- jpure ((jpreIncrement creation (jint . (+ 1))))
-                Control.Monad.void (GDInstructionVariables.set ((jget (hoisted_N67000).variables)) (hoisted_N67011) "CreationID" (hoisted_N67031))
+                item <- (GDExtensionObjectList.create this state (jd2i ((x + (((Prelude.fromIntegral column)) * stepX)))) (jd2i ((y + (((Prelude.fromIntegral row)) * stepY)))) layer)
+                hoisted_N67020 <- jpure ((jget (item).gdObject))
+                Control.Monad.void (GDInstructionVariables.set ((jget (state).variables)) (hoisted_N67020) "RowID" ((jint (row + 1))))
+                hoisted_N67114 <- jpure ((jget (item).gdObject))
+                Control.Monad.void (GDInstructionVariables.set ((jget (state).variables)) (hoisted_N67114) "ColumnID" ((jint (column + 1))))
+                hoisted_N67195 <- jpure (state)
+                hoisted_N67208 <- jpure ((jget (item).gdObject))
+                hoisted_N67246 <- jpure ((jpreIncrement creation (jint . (+ 1))))
+                Control.Monad.void (GDInstructionVariables.set ((jget (hoisted_N67195).variables)) (hoisted_N67208) "CreationID" ((hoisted_N67246)))
                 Control.Monad.void (GDInstructionVariables.set ((jget (state).variables)) (jget (item).gdObject) "BatchID" batch)
                 when (depth /= 0) $ do
                     jset ((jget (item).gdObject)).zOrder ((jint ((jget ((jget (item).gdObject)).placementDepthBase) + depth)))
-                    hoisted_N67233 <- jpure ((jget ((jget (item).gdObject)).zOrder))
-                    hoisted_N67257 <- (GDGameLayer.getZP item)
-                    Control.Monad.void (GDGameLayer.moveDXYZ item 0 0 (hoisted_N67233 - hoisted_N67257))
+                    hoisted_N67489 <- jpure ((jget ((jget (item).gdObject)).zOrder))
+                    hoisted_N67520 <- (GDGameLayer.getZP item)
+                    Control.Monad.void (GDGameLayer.moveDXYZ item 0 0 (jint (hoisted_N67489 - hoisted_N67520)))
                     Control.Monad.void (GDInstructionState.updateDepth state item)
         pure ()
 
@@ -182,21 +185,21 @@ fill_super object_ a1 a2 a3 a4 a5 a6 = (fill_impl (javaCast object_ :: GDExtensi
 fill_impl :: GDExtensionObjectList -> GDInstructionState.GDInstructionState -> GDObject.GDObject -> Double -> Double -> String -> Int -> IO (())
 fill_impl this state target !rowSpacing !columnSpacing !layer !depth = do
     javaCatchReturn $ do
-        stepX <- jpure (((Prelude.fromIntegral (jget (this).width)) + columnSpacing))
-        stepY <- jpure (((Prelude.fromIntegral (jget (this).height)) + rowSpacing))
-        when ((stepX <= 0.0) || (stepY <= 0.0)) $ do
+        stepX <- jpure ((((Prelude.fromIntegral (jget (this).width))) + columnSpacing))
+        stepY <- jpure ((((Prelude.fromIntegral (jget (this).height))) + rowSpacing))
+        when ((stepX <= ((0 :: Double))) || (stepY <= ((0 :: Double)))) $ do
             javaReturn (())
-        columns <- jpure ((Prelude.fromInteger (jnumericInteger (Prelude.fromIntegral (Prelude.floor ((Prelude.fromIntegral (jget (target).width)) / stepX) :: Integer) :: Double))))
-        rows <- jpure ((Prelude.fromInteger (jnumericInteger (Prelude.fromIntegral (Prelude.floor ((Prelude.fromIntegral (jget (target).height)) / stepY) :: Integer) :: Double))))
+        columns <- jpure ((jd2i (Prelude.fromIntegral (Prelude.floor (((Prelude.fromIntegral (jget (target).width))) / stepX) :: Integer) :: Double)))
+        rows <- jpure ((jd2i (Prelude.fromIntegral (Prelude.floor (((Prelude.fromIntegral (jget (target).height))) / stepY) :: Integer) :: Double)))
         forM_ [0 .. rows - 1] $ \row -> javaIteration (pure ()) $ do
             forM_ [0 .. columns - 1] $ \column -> javaIteration (pure ()) $ do
-                hoisted_N68082 <- (GDObject.x target)
-                hoisted_N68136 <- (GDObject.y target)
-                item <- (GDExtensionObjectList.create this state (jint (hoisted_N68082 + (jd2i (((Prelude.fromIntegral column) * stepX))))) (jint (hoisted_N68136 + (jd2i (((Prelude.fromIntegral row) * stepY))))) layer)
+                hoisted_N68448 <- (GDObject.x target)
+                hoisted_N68518 <- (GDObject.y target)
+                item <- (GDExtensionObjectList.create this state (jint (hoisted_N68448 + (jd2i ((((Prelude.fromIntegral column)) * stepX))))) (jint (hoisted_N68518 + (jd2i ((((Prelude.fromIntegral row)) * stepY))))) layer)
                 jset ((jget (item).gdObject)).zOrder ((jint ((jget ((jget (item).gdObject)).placementDepthBase) + depth)))
-                hoisted_N68314 <- jpure ((jget ((jget (item).gdObject)).zOrder))
-                hoisted_N68338 <- (GDGameLayer.getZP item)
-                Control.Monad.void (GDGameLayer.moveDXYZ item 0 0 (hoisted_N68314 - hoisted_N68338))
+                hoisted_N68735 <- jpure ((jget ((jget (item).gdObject)).zOrder))
+                hoisted_N68766 <- (GDGameLayer.getZP item)
+                Control.Monad.void (GDGameLayer.moveDXYZ item 0 0 (jint (hoisted_N68735 - hoisted_N68766)))
                 Control.Monad.void (GDInstructionState.updateDepth state item)
     pure ()
 
@@ -224,19 +227,19 @@ createSized_impl :: GDExtensionObjectList -> GDInstructionState.GDInstructionSta
 createSized_impl this state !x !y !layer !width !height frame = do
         anyType <- (fmap (\value_ -> javaCast value_ :: GDObject.GDObject) (GDObjectFactory.get ((jget (this).objects)) width height (jget (this).name)))
         jset (anyType).sharedFrame (frame)
-        hoisted_N69061 <- (GDInstructionState.creationDepth state layer)
-        Control.Monad.void (GDObject.set anyType "" x y (hoisted_N69061))
+        hoisted_N69557 <- (GDInstructionState.creationDepth state layer)
+        Control.Monad.void (GDObject.set anyType "" x y (hoisted_N69557))
         jset (anyType).gdLayerName (jforceString (layer))
         assignedValue <- (GDInstructionState.layerDepthOffset state layer)
         jset (anyType).placementDepthBase (assignedValue)
-        hoisted_N69214 <- jpure ((jget (this).layout))
-        hoisted_N69233 <- jpure ((jget (this).name))
-        hoisted_N69249 <- jpure ((jpostIncrement (this).sequence (jint . (+ 1))))
-        instance_ <- (GDGameLayerFactory.create ((jget (this).layers)) hoisted_N69214 (jconcatStrings [(hoisted_N69233), ("_extension_"), (javaToString hoisted_N69249)]) anyType (jget (this).scale) (jget (this).scale) (GDConditionWithGroupActions.nULL_GD_CONDITION_WITH_GROUP_ACTIONS))
+        hoisted_N69741 <- jpure ((jget (this).layout))
+        hoisted_N69768 <- jpure ((jget (this).name))
+        hoisted_N69791 <- jpure ((jpostIncrement (this).sequence (jint . (+ 1))))
+        instance_ <- (GDGameLayerFactory.create ((jget (this).layers)) hoisted_N69741 (jconcatStrings [(hoisted_N69768), ("_extension_"), (javaToString hoisted_N69791)]) anyType (jget (this).scale) (jget (this).scale) (GDConditionWithGroupActions.nULL_GD_CONDITION_WITH_GROUP_ACTIONS))
         Control.Monad.void (GDGameLayer.setAllBinaryGameLayerManager instance_ (jget (state).layerManager))
         Control.Monad.void (GDGameLayer.updateGDObject instance_ (0 :: Int64))
         Control.Monad.void (BasicArrayList.add ((jget (this).instances)) instance_)
-        Control.Monad.void (AllBinaryGameLayerManager.insert ((jget (state).layerManager)) instance_)
+        Control.Monad.void (AllBinaryGameLayerManager.insert ((jget (state).layerManager)) (javaCast instance_))
         jpure (instance_)
 
 

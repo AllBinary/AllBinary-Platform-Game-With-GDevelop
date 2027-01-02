@@ -94,7 +94,7 @@ class GDSoftJoystickAnimationBehavior: public GDAnimationBehaviorBase {
 
     private: int32_t initialY = {};
 
-    public: JavaArray<IndexedAnimation*> init(GDObject* gdObject, JavaArray<AnimationInterfaceFactoryInterface*> animationInterfaceFactoryInterfaceArray);
+    public: virtual JavaArray<IndexedAnimation*> init(GDObject* gdObject, JavaArray<AnimationInterfaceFactoryInterface*> animationInterfaceFactoryInterfaceArray);
     public: //array parameters by reference: temporaries
 
                 //@Throws(Exception.constructor)

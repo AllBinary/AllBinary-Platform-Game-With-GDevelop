@@ -130,7 +130,7 @@ this->speedLimit=  -1;
     
 }
 
-decltype(GDPlatformMotion::WHOLE_OBJECT) GDPlatformMotion::WHOLE_OBJECT = (JavaTemps(), JavaArray<int32_t>(0));
+decltype(GDPlatformMotion::WHOLE_OBJECT) GDPlatformMotion::WHOLE_OBJECT __attribute__((init_priority(1000))) = (JavaTemps(), JavaArray<int32_t>(0));
 
     auto GDPlatformMotion::body(GDGameLayer* layer) -> Body*{
 

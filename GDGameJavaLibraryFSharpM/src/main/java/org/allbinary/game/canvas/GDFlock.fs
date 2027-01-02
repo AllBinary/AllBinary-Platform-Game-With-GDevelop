@@ -30,11 +30,11 @@ type GDFlock =
             bird.x <- float (layer.getXP())
             bird.y <- float (layer.getYP())
             ignore (this.flock.put(layer, bird))
-        this.flock.get(layer)
+        (box (this.flock.get(layer)) :?> Bird)
     
     member this.set(layer: GDGameLayer, key: string, value: float) : unit =
         let mutable bird : Bird = this.bird(layer)
-        bird.changed_jfield <- bird.changed_jfield ||| GDFlock.settingMask(key)
+        bird.changed <- bird.changed ||| GDFlock.settingMask(key)
         GDFlock.apply(bird, key, value)
         ()
     
@@ -87,7 +87,7 @@ type GDFlock =
     
     member this.initial(layer: GDGameLayer, key: string, value: float) : unit =
         let mutable bird : Bird = this.bird(layer)
-        if (bird.changed_jfield &&& GDFlock.settingMask(key)) = 0 then
+        if (bird.changed &&& GDFlock.settingMask(key)) = 0 then
             GDFlock.apply(bird, key, value)
     
     static member apply(bird: Bird, key: string, value: float) : unit =
@@ -133,30 +133,30 @@ type GDFlock =
         ()
     
     member this.seek(layer: GDGameLayer, x: float, y: float, weight: float) : unit =
-        this.bird(layer).point((x - float (float (layer.gdObject.CenterX()))), (y - float (float (layer.gdObject.CenterY()))), weight)
+        this.bird(layer).point((x - (float (layer.gdObject.CenterX()))), (y - (float (layer.gdObject.CenterY()))), weight)
         ()
     
     member this.avoid(layer: GDGameLayer, x: float, y: float, radius: float, weight: float) : unit =
         let mutable jflow = 0
         let mutable bird : Bird = this.bird(layer)
         let mutable speed : float = JMath.hypot(bird.vx, bird.vy)
-        if (speed = float (0.0)) || (radius <= float (0.0)) then
+        if (speed = (0.0)) || (radius <= (0.0)) then
             jflow <- 1
         if jflow = 0 then
-            let mutable dx : float = x - float (float (layer.gdObject.CenterX()))
-            let mutable dy : float = y - float (float (layer.gdObject.CenterY()))
+            let mutable dx : float = x - (float (layer.gdObject.CenterX()))
+            let mutable dy : float = y - (float (layer.gdObject.CenterY()))
             let mutable distance : float = ((bird.vy * dx) - (bird.vx * dy)) / speed
-            if (distance > float (0.0)) && (distance < radius) then
+            if (distance > (0.0)) && (distance < radius) then
                 bird.point(-(dy), dx, weight)
-            elif (distance < float (0.0)) && (distance > (-(radius))) then
+            elif (distance < (0.0)) && (distance > (-(radius))) then
                 bird.point(dy, -(dx), weight)
     
     member this.step(layers: BasicArrayList, frame: int64, elapsed: int64, rotate: bool) : unit =
         let mutable jflow = 0
-        if this.stepped.containsKey(layers) && (int64 (this.stepped.get(layers)) = frame) then
+        if this.stepped.containsKey(layers) && (((box (this.stepped.get(layers)) :?> Long)).longValue() = frame) then
             jflow <- 1
         if jflow = 0 then
-            ignore (this.stepped.put(layers, frame))
+            ignore (this.stepped.put(layers, Long.valueOf(frame)))
             let mutable size : int = layers.size()
             if this.birds.Length < size then
                 this.birds <- (Array.zeroCreate<Bird> (size))
@@ -164,9 +164,9 @@ type GDFlock =
             while i < size do
                 let mutable layer : GDGameLayer = (box (layers.get(i)) :?> GDGameLayer)
                 let mutable bird : Bird = this.bird(layer)
-                if int64 (int64 (layer.getXP())) <> JMath.round(bird.x) then
+                if (int64 (layer.getXP())) <> JMath.round(bird.x) then
                     bird.x <- float (layer.getXP())
-                if int64 (int64 (layer.getYP())) <> JMath.round(bird.y) then
+                if (int64 (layer.getYP())) <> JMath.round(bird.y) then
                     bird.y <- float (layer.getYP())
                 bird.rotate <- rotate
                 bird.configured <- true
@@ -176,7 +176,7 @@ type GDFlock =
             while i < size do
                 this.birds.[i].steer(this.birds, size)
                 i <- i + 1
-            let mutable seconds : float = float (float (JMath.max(0L, elapsed))) * 0.001
+            let mutable seconds : float = (float (JMath.max(0L, elapsed))) * 0.001
             let mutable i : int = 0
             while i < size do
                 this.birds.[i].move((box (layers.get(i)) :?> GDGameLayer), seconds)
@@ -212,7 +212,7 @@ type Bird =
     [<DefaultValue(false)>] val mutable alignmentRadius : float
     [<DefaultValue(false)>] val mutable rotate : bool
     [<DefaultValue(false)>] val mutable configured : bool
-    [<DefaultValue(false)>] val mutable changed_jfield : int
+    [<DefaultValue(false)>] val mutable changed : int
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
         if not Bird.jclinitDone then
@@ -238,7 +238,7 @@ type Bird =
     
     member this.point(dx: float, dy: float, weight: float) : unit =
         let mutable length : float = JMath.hypot(dx, dy)
-        if length > float (0.0) then
+        if length > (0.0) then
             this.requestX <- this.requestX + ((weight * dx) / length)
             this.requestY <- this.requestY + ((weight * dy) / length)
     
@@ -262,7 +262,7 @@ type Bird =
                 let mutable dx : float = other.x - this.x
                 let mutable dy : float = other.y - this.y
                 let mutable distance : float = (dx * dx) + (dy * dy)
-                if (distance < close) && (distance > float (0.0)) then
+                if (distance < close) && (distance > (0.0)) then
                     separateX <- separateX - (dx / distance)
                     separateY <- separateY - (dy / distance)
                 if distance < parallel_ then
@@ -279,7 +279,7 @@ type Bird =
             this.point(alignX, alignY, this.alignment)
             this.point(gatherX, gatherY, this.cohesion)
             let mutable desired : float = JMath.hypot(this.requestX, this.requestY)
-            let mutable factor : float = (if desired > float (0.0) then this.speed / desired else float (0))
+            let mutable factor : float = (if desired > (0.0) then this.speed / desired else 0.0)
             this.ax <- (this.requestX * factor) - this.vx
             this.ay <- (this.requestY * factor) - this.vy
             let mutable length : float = JMath.hypot(this.ax, this.ay)
@@ -303,7 +303,7 @@ type Bird =
         let mutable anyType : GDObject = layer.gdObject
         anyType.setX(int (JMath.round(this.x)))
         anyType.setY(int (JMath.round(this.y)))
-        if this.rotate && (length > float (0.0)) then
+        if this.rotate && (length > (0.0)) then
             let mutable heading : int16 = int16 (JMath.floorMod(int (JMath.round(JMath.toDegrees(JMath.atan2(this.vy, this.vx)))), 360))
             if layer.worldImage.Length > 0 then
                 anyType.setAngle(heading)

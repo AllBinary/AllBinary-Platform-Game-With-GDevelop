@@ -22,9 +22,10 @@ import System.IO
 import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
 import qualified JavaForEach
-import qualified Item -- same package or java.lang
+import qualified GDShopDialogItem -- same package or java.lang
 import qualified GDInstructionState -- same package or java.lang
 import qualified GDSettingsDialog -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified ArrayList -- java.util.ArrayList
 import qualified HashMap -- java.util.HashMap
 import qualified Font -- javax.microedition.lcdui.Font
@@ -237,7 +238,8 @@ money_j1_super object_ a1 = (money_j1_impl (javaCast object_ :: GDShopDialog)) a
 
 money_j1_impl :: GDShopDialog -> String -> IO (Int)
 money_j1_impl this !currency = do
-        (HashMap.getOrDefault ((jget (this).balances)) currency 0)
+        hoisted_N68096 <- (HashMap.getOrDefault ((jget (this).balances)) currency (0))
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral (((javaCast hoisted_N68096 :: Int))) :: Int32) :: Int))
 
 
 amount_j0 :: (JavaObjectClass this_) => this_ -> IO (Int)
@@ -270,8 +272,8 @@ level_super object_ a1 = (level_impl (javaCast object_ :: GDShopDialog)) a1
 
 level_impl :: GDShopDialog -> String -> IO (Int)
 level_impl this !id = do
-        hoisted_N68055 <- (HashMap.containsKey ((jget (this).byId)) id)
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((if hoisted_N68055 then (jget ((jio (HashMap.get ((jget (this).byId)) id))).level) else 0)) :: Int32) :: Int))
+        hoisted_N68317 <- (HashMap.containsKey ((jget (this).byId)) id)
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((if hoisted_N68317 then (jget (((javaCast (jio (HashMap.get ((jget (this).byId)) id)) :: GDShopDialogItem.GDShopDialogItem))).level) else 0)) :: Int32) :: Int))
 
 
 image :: (JavaObjectClass this_) => this_ -> String -> IO (String)
@@ -282,8 +284,8 @@ image_super object_ a1 = (image_impl (javaCast object_ :: GDShopDialog)) a1
 
 image_impl :: GDShopDialog -> String -> IO (String)
 image_impl this !id = do
-        hoisted_N68188 <- (HashMap.containsKey ((jget (this).byId)) id)
-        jpure ((if hoisted_N68188 then (jget ((jio (HashMap.get ((jget (this).byId)) id))).icon) else ""))
+        hoisted_N68485 <- (HashMap.containsKey ((jget (this).byId)) id)
+        jpure ((if hoisted_N68485 then (jget (((javaCast (jio (HashMap.get ((jget (this).byId)) id)) :: GDShopDialogItem.GDShopDialogItem))).icon) else ""))
 
 
 equipped :: (JavaObjectClass this_) => this_ -> String -> IO (String)
@@ -294,7 +296,8 @@ equipped_super object_ a1 = (equipped_impl (javaCast object_ :: GDShopDialog)) a
 
 equipped_impl :: GDShopDialog -> String -> IO (String)
 equipped_impl this !group = do
-        (HashMap.getOrDefault ((jget (this).equippedField)) group "")
+        hoisted_N68656 <- (HashMap.getOrDefault ((jget (this).equippedField)) group "")
+        jpure ((javaCast hoisted_N68656 :: String))
 
 
 failure :: (JavaObjectClass this_) => this_ -> IO (String)
@@ -341,15 +344,16 @@ known_impl this !id = do
         (HashMap.containsKey ((jget (this).byId)) id)
 
 
-item :: (JavaObjectClass this_) => this_ -> String -> IO (Item.Item)
+item :: (JavaObjectClass this_) => this_ -> String -> IO (GDShopDialogItem.GDShopDialogItem)
 item object_ a1 = jmethod object_ "item" (\() -> (item_impl (javaCast object_ :: GDShopDialog))) () a1
 
-item_super :: (JavaObjectClass this_) => this_ -> String -> IO (Item.Item)
+item_super :: (JavaObjectClass this_) => this_ -> String -> IO (GDShopDialogItem.GDShopDialogItem)
 item_super object_ a1 = (item_impl (javaCast object_ :: GDShopDialog)) a1
 
-item_impl :: GDShopDialog -> String -> IO (Item.Item)
+item_impl :: GDShopDialog -> String -> IO (GDShopDialogItem.GDShopDialogItem)
 item_impl this !id = do
-        (HashMap.get ((jget (this).byId)) id)
+        hoisted_N69026 <- (HashMap.get ((jget (this).byId)) id)
+        jpure ((javaCast hoisted_N69026 :: GDShopDialogItem.GDShopDialogItem))
 
 
 money_j2 :: (JavaObjectClass this_) => this_ -> String -> Int -> IO (())
@@ -360,7 +364,7 @@ money_j2_super object_ a1 a2 = (money_j2_impl (javaCast object_ :: GDShopDialog)
 
 money_j2_impl :: GDShopDialog -> String -> Int -> IO (())
 money_j2_impl this !currency !total = do
-        Control.Monad.void (HashMap.put ((jget (this).balances)) currency (jmax (0) (total)))
+        Control.Monad.void (HashMap.put ((jget (this).balances)) currency ((jmax (0) (total))))
         pure ()
 
 -- The Java overloads of money by their parameter count
@@ -425,7 +429,7 @@ add_impl this !id !title !description !price !icon !category = do
     javaCatchReturn $ do
         when ((Prelude.null id) || (jio (HashMap.containsKey ((jget (this).byId)) id))) $ do
             javaReturn (())
-        item <- (Item.new_6 id title description price icon category)
+        item <- (GDShopDialogItem.new_6 id title description price icon category)
         Control.Monad.void (ArrayList.add ((jget (this).items)) item)
         Control.Monad.void (HashMap.put ((jget (this).byId)) id item)
         (ArrayList.contains ((jget (this).groups)) category) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
@@ -433,13 +437,13 @@ add_impl this !id !title !description !price !icon !category = do
     pure ()
 
 
-equip :: (JavaObjectClass this_) => this_ -> Item.Item -> IO (())
+equip :: (JavaObjectClass this_) => this_ -> GDShopDialogItem.GDShopDialogItem -> IO (())
 equip object_ a1 = jmethod object_ "equip" (\() -> (equip_impl (javaCast object_ :: GDShopDialog))) () a1
 
-equip_super :: (JavaObjectClass this_) => this_ -> Item.Item -> IO (())
+equip_super :: (JavaObjectClass this_) => this_ -> GDShopDialogItem.GDShopDialogItem -> IO (())
 equip_super object_ a1 = (equip_impl (javaCast object_ :: GDShopDialog)) a1
 
-equip_impl :: GDShopDialog -> Item.Item -> IO (())
+equip_impl :: GDShopDialog -> GDShopDialogItem.GDShopDialogItem -> IO (())
 equip_impl this item = do
         readIORef (item).equip >>= \javaGuardValue_ -> when (javaGuardValue_ && ((jget (item).level) > 0)) $ do
             Control.Monad.void (HashMap.put ((jget (this).equippedField)) (jget (item).category) (jget (item).id))
@@ -456,15 +460,15 @@ save_super object_ = (save_impl (javaCast object_ :: GDShopDialog))
 save_impl :: GDShopDialog -> IO (String)
 save_impl this = do
         data_ <- (JSONObject.new_)
-        jpure ((jget (this).items)) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: Item.Item) >>= \item -> javaIteration (pure ()) $ do
+        jpure ((jget (this).items)) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: GDShopDialogItem.GDShopDialogItem) >>= \item -> javaIteration (pure ()) $ do
             readIORef ((jget item)).level >>= \javaGuardValue_ -> when (javaGuardValue_ <= 0) $ do
                 throwIO JavaContinue
             state <- (JSONObject.new_)
             Control.Monad.void (JSONObject.put state "level" (jget ((jget item)).level))
-            hoisted_N70154 <- (GDShopDialog.equipped this (jget ((jget item)).category))
-            Control.Monad.void (JSONObject.put state "equipped" ((jget ((jget item)).id) == (hoisted_N70154)))
+            hoisted_N70775 <- (GDShopDialog.equipped this (jget ((jget item)).category))
+            Control.Monad.void (JSONObject.put state "equipped" ((jget ((jget item)).id) == (hoisted_N70775)))
             Control.Monad.void (JSONObject.put data_ (jget ((jget item)).id) state)
-        (JSONObject.toString data_)
+        (JSONObject.toString_j0 data_)
 
 
 -- throws Exception
@@ -480,12 +484,12 @@ load_impl this !saved = do
         when (Prelude.null saved) $ do
             javaReturn (())
         data_ <- (JSONObject.new_1 saved)
-        jpure ((jget (this).items)) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: Item.Item) >>= \item -> javaIteration (pure ()) $ do
+        jpure ((jget (this).items)) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: GDShopDialogItem.GDShopDialogItem) >>= \item -> javaIteration (pure ()) $ do
             (JSONObject.has data_ (jget ((jget item)).id)) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
                 throwIO JavaContinue
             fields <- (JSONObject.getJSONObject data_ (jget ((jget item)).id))
-            hoisted_N70596 <- (JSONObject.getInt fields "level")
-            jset ((jget item)).level ((jmax (0) (hoisted_N70596)))
+            hoisted_N71274 <- (JSONObject.getInt fields "level")
+            jset ((jget item)).level ((jmax (0) (hoisted_N71274)))
             (JSONObject.getBoolean fields "equipped") >>= \javaGuardValue_ -> when javaGuardValue_ $ do
                 Control.Monad.void (GDShopDialog.equip this (jget item))
     pure ()
@@ -509,26 +513,26 @@ open_impl this layer !frame = do
         pure ()
 
 
-spendTokens :: (JavaObjectClass this_) => this_ -> Item.Item -> IO (())
+spendTokens :: (JavaObjectClass this_) => this_ -> GDShopDialogItem.GDShopDialogItem -> IO (())
 spendTokens object_ a1 = jmethod object_ "spendTokens" (\() -> (spendTokens_impl (javaCast object_ :: GDShopDialog))) () a1
 
-spendTokens_super :: (JavaObjectClass this_) => this_ -> Item.Item -> IO (())
+spendTokens_super :: (JavaObjectClass this_) => this_ -> GDShopDialogItem.GDShopDialogItem -> IO (())
 spendTokens_super object_ a1 = (spendTokens_impl (javaCast object_ :: GDShopDialog)) a1
 
-spendTokens_impl :: GDShopDialog -> Item.Item -> IO (())
+spendTokens_impl :: GDShopDialog -> GDShopDialogItem.GDShopDialogItem -> IO (())
 spendTokens_impl this item = do
     javaCatchReturn $ do
         readIORef (item).locked >>= \javaGuardValue_ -> when javaGuardValue_ $ do
             jset (this).failureField (jforceString ("Locked"))
             javaReturn (())
-        (Item.maxed item) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
+        (GDShopDialogItem.maxed item) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
             readIORef (item).equip >>= \javaGuardValue_ -> if javaGuardValue_ then do
                 Control.Monad.void (GDShopDialog.equip this item)
             else do
                 jset (this).failureField (jforceString ("MaxLevel"))
             javaReturn (())
         funds <- (GDShopDialog.money_j1 this (jget (item).currency))
-        price <- (Item.price item)
+        price <- (GDShopDialogItem.price item)
         when (funds < price) $ do
             jset (this).failureField (jforceString ("NotEnoughMoney"))
             javaReturn (())
@@ -540,16 +544,16 @@ spendTokens_impl this item = do
     pure ()
 
 
-current :: (JavaObjectClass this_) => this_ -> Item.Item -> IO (Bool)
+current :: (JavaObjectClass this_) => this_ -> GDShopDialogItem.GDShopDialogItem -> IO (Bool)
 current object_ a1 = jmethod object_ "current" (\() -> (current_impl (javaCast object_ :: GDShopDialog))) () a1
 
-current_super :: (JavaObjectClass this_) => this_ -> Item.Item -> IO (Bool)
+current_super :: (JavaObjectClass this_) => this_ -> GDShopDialogItem.GDShopDialogItem -> IO (Bool)
 current_super object_ a1 = (current_impl (javaCast object_ :: GDShopDialog)) a1
 
-current_impl :: GDShopDialog -> Item.Item -> IO (Bool)
+current_impl :: GDShopDialog -> GDShopDialogItem.GDShopDialogItem -> IO (Bool)
 current_impl this item = do
-        hoisted_N71584 <- (ArrayList.isEmpty ((jget (this).groups)))
-        jpure ((hoisted_N71584 || ((jio (ArrayList.get ((jget (this).groups)) (jget (this).page))) == (jget (item).category))))
+        hoisted_N72413 <- (ArrayList.isEmpty ((jget (this).groups)))
+        jpure ((hoisted_N72413 || (((javaCast (jio (ArrayList.get ((jget (this).groups)) (jget (this).page))) :: String)) == (jget (item).category))))
 
 
 columns :: (JavaObjectClass this_) => this_ -> IO (Int)
@@ -571,8 +575,8 @@ rowHeight_super object_ = (rowHeight_impl (javaCast object_ :: GDShopDialog))
 
 rowHeight_impl :: GDShopDialog -> IO (Int)
 rowHeight_impl this = do
-        hoisted_N71800 <- (GDShopDialog.columns this)
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((if (hoisted_N71800 > 1) then (jmin (jindex ((jget (this).bounds)) (8)) (jidiv ((jint ((jindex ((jget (this).bounds)) (20)) - (jindex ((jget (this).bounds)) (3))))) 2)) else (jindex ((jget (this).bounds)) (8)))) :: Int32) :: Int))
+        hoisted_N72671 <- (GDShopDialog.columns this)
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((if (hoisted_N72671 > 1) then (jmin (jindex ((jget (this).bounds)) (8)) (jidiv ((jint ((jindex ((jget (this).bounds)) (20)) - (jindex ((jget (this).bounds)) (3))))) 2)) else (jindex ((jget (this).bounds)) (8)))) :: Int32) :: Int))
 
 
 capacity :: (JavaObjectClass this_) => this_ -> IO (Int)
@@ -583,11 +587,11 @@ capacity_super object_ = (capacity_impl (javaCast object_ :: GDShopDialog))
 
 capacity_impl :: GDShopDialog -> IO (Int)
 capacity_impl this = do
-        hoisted_N71964 <- (GDShopDialog.columns this)
-        hoisted_N72007 <- jpure ((jindex ((jget (this).bounds)) (20)))
-        hoisted_N72026 <- jpure ((jindex ((jget (this).bounds)) (3)))
-        hoisted_N72054 <- (GDShopDialog.rowHeight this)
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N71964 * (jmax (1) (jidiv ((jint (hoisted_N72007 + hoisted_N72026))) ((jint (hoisted_N72054 + (jindex ((jget (this).bounds)) (3)))))))))) :: Int32) :: Int))
+        hoisted_N72873 <- (GDShopDialog.columns this)
+        hoisted_N72924 <- jpure ((jindex ((jget (this).bounds)) (20)))
+        hoisted_N72950 <- jpure ((jindex ((jget (this).bounds)) (3)))
+        hoisted_N72987 <- (GDShopDialog.rowHeight this)
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N72873 * (jmax (1) (jidiv ((jint (hoisted_N72924 + hoisted_N72950))) ((jint (hoisted_N72987 + (jindex ((jget (this).bounds)) (3)))))))))) :: Int32) :: Int))
 
 
 left :: (JavaObjectClass this_) => this_ -> Int -> IO (Int)
@@ -598,9 +602,9 @@ left_super object_ a1 = (left_impl (javaCast object_ :: GDShopDialog)) a1
 
 left_impl :: GDShopDialog -> Int -> IO (Int)
 left_impl this !index = do
-        hoisted_N72124 <- jpure ((jindex ((jget (this).bounds)) (5)))
-        hoisted_N72159 <- (GDShopDialog.columns this)
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N72124 + (jint ((jirem index hoisted_N72159) * ((jint ((jindex ((jget (this).bounds)) (7)) + (jindex ((jget (this).bounds)) (4)))))))))) :: Int32) :: Int))
+        hoisted_N73068 <- jpure ((jindex ((jget (this).bounds)) (5)))
+        hoisted_N73113 <- (GDShopDialog.columns this)
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N73068 + (jint ((jirem index hoisted_N73113) * ((jint ((jindex ((jget (this).bounds)) (7)) + (jindex ((jget (this).bounds)) (4)))))))))) :: Int32) :: Int))
 
 
 top :: (JavaObjectClass this_) => this_ -> Int -> IO (Int)
@@ -611,10 +615,10 @@ top_super object_ a1 = (top_impl (javaCast object_ :: GDShopDialog)) a1
 
 top_impl :: GDShopDialog -> Int -> IO (Int)
 top_impl this !index = do
-        hoisted_N72277 <- jpure ((jindex ((jget (this).bounds)) (6)))
-        hoisted_N72312 <- (GDShopDialog.columns this)
-        hoisted_N72331 <- (GDShopDialog.rowHeight this)
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N72277 + (jint ((jidiv index hoisted_N72312) * ((jint (hoisted_N72331 + (jindex ((jget (this).bounds)) (3)))))))))) :: Int32) :: Int))
+        hoisted_N73251 <- jpure ((jindex ((jget (this).bounds)) (6)))
+        hoisted_N73296 <- (GDShopDialog.columns this)
+        hoisted_N73320 <- (GDShopDialog.rowHeight this)
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jint (hoisted_N73251 + (jint ((jidiv index hoisted_N73296) * ((jint (hoisted_N73320 + (jindex ((jget (this).bounds)) (3)))))))))) :: Int32) :: Int))
 
 
 visibleCount :: (JavaObjectClass this_) => this_ -> IO (Int)
@@ -626,7 +630,7 @@ visibleCount_super object_ = (visibleCount_impl (javaCast object_ :: GDShopDialo
 visibleCount_impl :: GDShopDialog -> IO (Int)
 visibleCount_impl this = do
         size <- newIORef =<< jpure (0 :: Int)
-        jpure ((jget (this).items)) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: Item.Item) >>= \item -> javaIteration (pure ()) $ do
+        jpure ((jget (this).items)) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: GDShopDialogItem.GDShopDialogItem) >>= \item -> javaIteration (pure ()) $ do
             (GDShopDialog.current this (jget item)) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
                 jset size (jint ((jget size) + 1))
         jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jget size)) :: Int32) :: Int))
@@ -665,9 +669,9 @@ input_impl this state layer = do
         when (size > (jio (GDShopDialog.capacity this))) $ do
             edge <- jpure ((((x >= (jint ((jindex ((jget (this).bounds)) (0)) - 66))) && (x < (jindex ((jget (this).bounds)) (0)))) && (y >= (jindex ((jget (this).bounds)) (6)))))
             (GDInstructionState.justPressed state "Up") >>= \javaGuardValue_ -> when (javaGuardValue_ || ((edge && (y < (jidiv (jindex ((jget (this).bounds)) (1)) 2))))) $ do
-                hoisted_N73925 <- jpure ((jget (this).offset))
-                hoisted_N73936 <- (GDShopDialog.columns this)
-                jset (this).offset ((jmax (0) (jint (hoisted_N73925 - hoisted_N73936))))
+                hoisted_N75226 <- jpure ((jget (this).offset))
+                hoisted_N75241 <- (GDShopDialog.columns this)
+                jset (this).offset ((jmax (0) (jint (hoisted_N75226 - hoisted_N75241))))
                 javaReturn (())
             (GDInstructionState.justPressed state "Down") >>= \javaGuardValue_ -> when (javaGuardValue_ || edge) $ do
                 when ((jint ((jget (this).offset) + (jio (GDShopDialog.capacity this)))) < size) $ do
@@ -677,11 +681,11 @@ input_impl this state layer = do
         when ((x < 0) || (y < 0)) $ do
             javaReturn (())
         available <- newIORef =<< jpure (0 :: Int)
-        Control.Exception.handle (\JavaBreak -> pure ()) $ jpure ((jget (this).items)) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: Item.Item) >>= \item -> javaIteration (pure ()) $ do
+        Control.Exception.handle (\JavaBreak -> pure ()) $ jpure ((jget (this).items)) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: GDShopDialogItem.GDShopDialogItem) >>= \item -> javaIteration (pure ()) $ do
             (GDShopDialog.current this (jget item)) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
                 throwIO JavaContinue
-            hoisted_N74244 <- jpure ((jpostIncrement available (jint . (+ 1))))
-            index <- jpure ((jint (hoisted_N74244 - (jget (this).offset))))
+            hoisted_N75591 <- jpure ((jpostIncrement available (jint . (+ 1))))
+            index <- jpure ((jint (hoisted_N75591 - (jget (this).offset))))
             when (index < 0) $ do
                 throwIO JavaContinue
             when (index >= (jio (GDShopDialog.capacity this))) $ do
@@ -703,24 +707,24 @@ glyph_super object_ a1 a2 a3 a4 a5 = (glyph_impl (javaCast object_ :: GDShopDial
 glyph_impl :: GDShopDialog -> Graphics.Graphics -> String -> Int -> Int -> Int -> IO (())
 glyph_impl this g !key !x !y !size = do
         (HashMap.containsKey ((jget (this).icons)) key) >>= \javaGuardValue_ -> when javaGuardValue_ $ do
-            hoisted_N74801 <- (HashMap.get ((jget (this).icons)) key)
-            Control.Monad.void (draw ((jindex hoisted_N74801 (0))) g x y 0 size size)
+            hoisted_N76220 <- (HashMap.get ((jget (this).icons)) key)
+            Control.Monad.void (GDWorldImage.draw_j6 ((jindex (((javaCast hoisted_N76220 :: JavaArray (GDWorldImage.GDWorldImage)))) (0))) g x y 0 size size)
         pure ()
 
 
-paintRow :: (JavaObjectClass this_) => this_ -> Graphics.Graphics -> Item.Item -> Int -> Int -> IO (())
+paintRow :: (JavaObjectClass this_) => this_ -> Graphics.Graphics -> GDShopDialogItem.GDShopDialogItem -> Int -> Int -> IO (())
 paintRow object_ a1 a2 a3 a4 = jmethod object_ "paintRow" (\() -> (paintRow_impl (javaCast object_ :: GDShopDialog))) () a1 a2 a3 a4
 
-paintRow_super :: (JavaObjectClass this_) => this_ -> Graphics.Graphics -> Item.Item -> Int -> Int -> IO (())
+paintRow_super :: (JavaObjectClass this_) => this_ -> Graphics.Graphics -> GDShopDialogItem.GDShopDialogItem -> Int -> Int -> IO (())
 paintRow_super object_ a1 a2 a3 a4 = (paintRow_impl (javaCast object_ :: GDShopDialog)) a1 a2 a3 a4
 
-paintRow_impl :: GDShopDialog -> Graphics.Graphics -> Item.Item -> Int -> Int -> IO (())
+paintRow_impl :: GDShopDialog -> Graphics.Graphics -> GDShopDialogItem.GDShopDialogItem -> Int -> Int -> IO (())
 paintRow_impl this g item !left !top = do
         w <- jpure ((jindex ((jget (this).bounds)) (7)))
         h <- (GDShopDialog.rowHeight this)
         Control.Monad.void (GDSettingsDialog.box g left top w h (if (jget (item).locked) then 0x503b54 else 0x283f5e))
-        hoisted_N75222 <- jpure ((jget (item).locked))
-        state <- jpure ((if hoisted_N75222 then (jget (item).lockReason) else (if (jio (Item.maxed item)) then ((if ((jget (item).id) == (jio (GDShopDialog.equipped this (jget (item).category)))) then "Equipped" else (if (jget (item).equip) then "Equip" else "Owned"))) else (jconcatStrings [(javaToString (jio (Item.price item))), (" "), ((jget (item).currency))]))))
+        hoisted_N76688 <- jpure ((jget (item).locked))
+        state <- jpure ((if hoisted_N76688 then (jget (item).lockReason) else (if (jio (GDShopDialogItem.maxed item)) then ((if ((jget (item).id) == (jio (GDShopDialog.equipped this (jget (item).category)))) then "Equipped" else (if (jget (item).equip) then "Equip" else "Owned"))) else (jconcatStrings [(javaToString (jio (GDShopDialogItem.price item))), (" "), ((jget (item).currency))]))))
         (GDShopDialog.columns this) >>= \javaGuardValue_ -> if (javaGuardValue_ == 1) then do
             Control.Monad.void (GDShopDialog.glyph this g (jget (item).icon) (jint (left + 14)) (jint (top + (jidiv ((jint (h - 54))) 2))) 54)
             Control.Monad.void (GDSettingsDialog.text g (jconcatStrings [((jget (item).title)), (((if ((jget (item).max) > 1) then (jconcatStrings [("   "), (javaToString (jget (item).level)), ("/"), (javaToString (jget (item).max))]) else "")))]) (jint (left + 86)) (jint (top + (jidiv h 3))) 0xffffff)
@@ -740,14 +744,14 @@ paintNotice :: Graphics.Graphics -> Int -> Int -> String -> IO (())
 paintNotice g !x !y !message = do
         font <- (Graphics.getFont g)
         color <- (Graphics.getColor g)
-        flip Control.Exception.finally (do
+        (\cleanup_ action_ -> Control.Exception.finally action_ cleanup_) (do
             Control.Monad.void (Graphics.setFont g font)
-            Control.Monad.void (Graphics.setColor g color)
+            Control.Monad.void (Graphics.setColor_j1 g color)
             ) $ do
-            hoisted_N76807 <- (Font.getFont (Font.fACE_SYSTEM) (Font.sTYLE_BOLD) 26)
-            Control.Monad.void (Graphics.setFont g (hoisted_N76807))
-            hoisted_N76887 <- (Graphics.stringWidth ((jio (Graphics.getFont g))) message)
-            w <- jpure ((hoisted_N76887 + 22))
+            hoisted_N78515 <- (Font.getFont (Font.fACE_SYSTEM) (Font.sTYLE_BOLD) 26)
+            Control.Monad.void (Graphics.setFont g (hoisted_N78515))
+            hoisted_N78601 <- (Font.stringWidth ((jio (Graphics.getFont g))) message)
+            w <- jpure ((jint (hoisted_N78601 + 22)))
             Control.Monad.void (GDSettingsDialog.box g (jint (x - (jidiv w 2))) (jint (y - 20)) w 40 0x18354e)
             Control.Monad.void (GDSettingsDialog.center g message x y)
         pure ()
@@ -766,47 +770,47 @@ paint_impl this g !x !y = do
         color <- (Graphics.getColor g)
         width <- jpure ((jindex ((jget (this).bounds)) (0)))
         height <- jpure ((jindex ((jget (this).bounds)) (1)))
-        flip Control.Exception.finally (do
+        (\cleanup_ action_ -> Control.Exception.finally action_ cleanup_) (do
             Control.Monad.void (Graphics.setFont g original)
-            Control.Monad.void (Graphics.setColor g color)
+            Control.Monad.void (Graphics.setColor_j1 g color)
             ) $ do
-            hoisted_N77502 <- (Font.getFont (Font.fACE_SYSTEM) (Font.sTYLE_BOLD) 22)
-            Control.Monad.void (Graphics.setFont g (hoisted_N77502))
+            hoisted_N79273 <- (Font.getFont (Font.fACE_SYSTEM) (Font.sTYLE_BOLD) 22)
+            Control.Monad.void (Graphics.setFont g (hoisted_N79273))
             readIORef (this).counter >>= \javaGuardValue_ -> when javaGuardValue_ $ do
                 Control.Monad.void (GDSettingsDialog.box g (jint (x + 5)) (jint (y + 5)) (jint (width - 10)) (jint (height - 10)) 0x162944)
                 Control.Monad.void (GDShopDialog.glyph this g (jget (this).title) (jint (x + 13)) (jint (y + 7)) 32)
                 Control.Monad.void (GDSettingsDialog.text g (javaToString (jget (this).amountField)) (jint (x + 51)) (jint (y + (jidiv height 2))) 0xffffff)
                 javaReturn (())
             Control.Monad.void (GDSettingsDialog.box g (jint (x + 15)) (jint (y + 15)) (jint (width - 30)) (jint (height - 30)) 0x18263a)
-            hoisted_N77998 <- (Font.getFont (Font.fACE_SYSTEM) (Font.sTYLE_BOLD) 30)
-            Control.Monad.void (Graphics.setFont g (hoisted_N77998))
+            hoisted_N79843 <- (Font.getFont (Font.fACE_SYSTEM) (Font.sTYLE_BOLD) 30)
+            Control.Monad.void (Graphics.setFont g (hoisted_N79843))
             Control.Monad.void (GDSettingsDialog.text g (jget (this).title) (jint (x + (jindex ((jget (this).bounds)) (5)))) (jint (y + 64)) 0xffffff)
-            hoisted_N78171 <- (Font.getFont (Font.fACE_SYSTEM) (Font.sTYLE_BOLD) 22)
-            Control.Monad.void (Graphics.setFont g (hoisted_N78171))
-            hoisted_N78273 <- (GDShopDialog.money_j1 this "Coins")
-            hoisted_N78297 <- (GDShopDialog.money_j1 this "Gems")
-            Control.Monad.void (GDSettingsDialog.text g (jconcatStrings [("Coins "), (javaToString hoisted_N78273), ("     Gems "), (javaToString hoisted_N78297)]) (jint (x + (jidiv width 2))) (jint (y + 64)) 0xfadb77)
+            hoisted_N80043 <- (Font.getFont (Font.fACE_SYSTEM) (Font.sTYLE_BOLD) 22)
+            Control.Monad.void (Graphics.setFont g (hoisted_N80043))
+            hoisted_N80160 <- (GDShopDialog.money_j1 this "Coins")
+            hoisted_N80191 <- (GDShopDialog.money_j1 this "Gems")
+            Control.Monad.void (GDSettingsDialog.text g (jconcatStrings [("Coins "), (javaToString hoisted_N80160), ("     Gems "), (javaToString hoisted_N80191)]) (jint (x + (jidiv width 2))) (jint (y + 64)) 0xfadb77)
             Control.Monad.void (GDSettingsDialog.box g (jint (x + (jindex ((jget (this).bounds)) (13)))) (jint (y + (jindex ((jget (this).bounds)) (14)))) (jindex ((jget (this).bounds)) (15)) (jindex ((jget (this).bounds)) (16)) 0x9b4564)
             Control.Monad.void (GDSettingsDialog.center g "X" (jint ((jint (x + (jindex ((jget (this).bounds)) (13)))) + (jidiv (jindex ((jget (this).bounds)) (15)) 2))) (jint ((jint (y + (jindex ((jget (this).bounds)) (14)))) + (jidiv (jindex ((jget (this).bounds)) (16)) 2))))
             (ArrayList.size ((jget (this).groups))) >>= \javaGuardValue_ -> when (javaGuardValue_ > 1) $ do
                 forM_ [0 .. (jio (ArrayList.size ((jget (this).groups)))) - 1] $ \i -> javaIteration (pure ()) $ do
                     tab <- jpure ((jint ((jint (x + (jindex ((jget (this).bounds)) (9)))) + (jint (i * ((jint ((jindex ((jget (this).bounds)) (11)) + (jindex ((jget (this).bounds)) (4))))))))))
                     Control.Monad.void (GDSettingsDialog.box g tab (jint (y + (jindex ((jget (this).bounds)) (10)))) (jindex ((jget (this).bounds)) (11)) (jindex ((jget (this).bounds)) (12)) (if ((jget (this).page) == i) then 0x3574aa else 0x324763))
-                    hoisted_N79016 <- (ArrayList.get ((jget (this).groups)) i)
-                    Control.Monad.void (GDSettingsDialog.center g (hoisted_N79016) (jint (tab + (jidiv (jindex ((jget (this).bounds)) (11)) 2))) (jint ((jint (y + (jindex ((jget (this).bounds)) (10)))) + (jidiv (jindex ((jget (this).bounds)) (12)) 2))))
+                    hoisted_N81076 <- (ArrayList.get ((jget (this).groups)) i)
+                    Control.Monad.void (GDSettingsDialog.center g (javaCast hoisted_N81076 :: String) (jint (tab + (jidiv (jindex ((jget (this).bounds)) (11)) 2))) (jint ((jint (y + (jindex ((jget (this).bounds)) (10)))) + (jidiv (jindex ((jget (this).bounds)) (12)) 2))))
             available <- newIORef =<< jpure (0 :: Int)
-            Control.Exception.handle (\JavaBreak -> pure ()) $ jpure ((jget (this).items)) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: Item.Item) >>= \item -> javaIteration (pure ()) $ do
+            Control.Exception.handle (\JavaBreak -> pure ()) $ jpure ((jget (this).items)) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: GDShopDialogItem.GDShopDialogItem) >>= \item -> javaIteration (pure ()) $ do
                 (GDShopDialog.current this (jget item)) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
                     throwIO JavaContinue
-                hoisted_N79333 <- jpure ((jpostIncrement available (jint . (+ 1))))
-                index <- jpure ((jint (hoisted_N79333 - (jget (this).offset))))
+                hoisted_N81454 <- jpure ((jpostIncrement available (jint . (+ 1))))
+                index <- jpure ((jint (hoisted_N81454 - (jget (this).offset))))
                 when (index < 0) $ do
                     throwIO JavaContinue
                 when (index >= (jio (GDShopDialog.capacity this))) $ do
                     throwIO JavaBreak
-                hoisted_N79482 <- (GDShopDialog.left this index)
-                hoisted_N79517 <- (GDShopDialog.top this index)
-                Control.Monad.void (GDShopDialog.paintRow this g (jget item) (jint (x + hoisted_N79482)) (jint (y + hoisted_N79517)))
+                hoisted_N81624 <- (GDShopDialog.left this index)
+                hoisted_N81665 <- (GDShopDialog.top this index)
+                Control.Monad.void (GDShopDialog.paintRow this g (jget item) (jint (x + hoisted_N81624)) (jint (y + hoisted_N81665)))
             count <- (GDShopDialog.visibleCount this)
             when (count > (jio (GDShopDialog.capacity this))) $ do
                 edge <- jpure ((jint ((jint (x + width)) - 61)))
@@ -814,11 +818,11 @@ paint_impl this g !x !y = do
                 Control.Monad.void (GDSettingsDialog.center g "^" (jint (edge + 20)) (jint ((jint (y + (jindex ((jget (this).bounds)) (6)))) + 25)))
                 Control.Monad.void (GDSettingsDialog.box g edge (jint ((jint (y + height)) - 89)) 39 50 0x316eaf)
                 Control.Monad.void (GDSettingsDialog.center g "v" (jint (edge + 20)) (jint ((jint (y + height)) - 64)))
-                hoisted_N80110 <- jpure ((jget (this).offset))
-                hoisted_N80161 <- jpure ((jget (this).offset))
-                hoisted_N80172 <- (GDShopDialog.capacity this)
-                Control.Monad.void (GDSettingsDialog.text g (jconcatStrings [(javaToString ((jint (hoisted_N80110 + 1)))), (" - "), (javaToString (jmin (count) (jint (hoisted_N80161 + hoisted_N80172)))), (" / "), (javaToString count)]) (jint (x + (jindex ((jget (this).bounds)) (5)))) (jint (y + 139)) 0xb5deff)
+                hoisted_N82348 <- jpure ((jget (this).offset))
+                hoisted_N82409 <- jpure ((jget (this).offset))
+                hoisted_N82424 <- (GDShopDialog.capacity this)
+                Control.Monad.void (GDSettingsDialog.text g (jconcatStrings [(javaToString ((jint (hoisted_N82348 + 1)))), (" - "), (javaToString (jmin (count) (jint (hoisted_N82409 + hoisted_N82424)))), (" / "), (javaToString count)]) (jint (x + (jindex ((jget (this).bounds)) (5)))) (jint (y + 139)) 0xb5deff)
     pure ()
 
--- Java nested class Item: move it to its own module Item
+-- Java nested class GDShopDialogItem: move it to its own module GDShopDialogItem
 

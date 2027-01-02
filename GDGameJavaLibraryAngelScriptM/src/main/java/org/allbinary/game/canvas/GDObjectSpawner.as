@@ -11,8 +11,8 @@ class GDObjectSpawner : JObjectBase
     int64 last_GDObjectSpawner;
     bool full_GDObjectSpawner;
     bool unlimited_GDObjectSpawner;
-    int capacity;
-    double period;
+    int capacity_jfield;
+    double period_jfield;
     bool spawned;
 
     // Java field initializers run after the super constructor
@@ -39,8 +39,8 @@ class GDObjectSpawner : JObjectBase
 
     void configure(double period, int capacity, int maximum, int offsetX, int offsetY, bool unlimited)
     {
-        this.period = period;
-        this.capacity = capacity;
+        this.period_jfield = period;
+        this.capacity_jfield = capacity;
         this.maximum_GDObjectSpawner = maximum;
         this.offsetX_GDObjectSpawner = offsetX;
         this.offsetY_GDObjectSpawner = offsetY;
@@ -50,13 +50,13 @@ class GDObjectSpawner : JObjectBase
 
     int capacity()
     {
-        return this.capacity;
+        return this.capacity_jfield;
     }
     
 
     double period()
     {
-        return this.period;
+        return this.period_jfield;
     }
     
 
@@ -84,7 +84,7 @@ class GDObjectSpawner : JObjectBase
             this.last_GDObjectSpawner = now;
             this.full_GDObjectSpawner = false;
         }
-        if ((!this.unlimited_GDObjectSpawner && this.capacity <= 0) || double(now - this.last_GDObjectSpawner) <= 1000.0 * this.period) {
+        if ((!this.unlimited_GDObjectSpawner && this.capacity_jfield <= 0) || double(now - this.last_GDObjectSpawner) <= 1000.0 * this.period_jfield) {
             return;
         }
         GDGameLayer@ child = target.create(state, owner.gdObject.BoundingBoxCenterX() + this.offsetX_GDObjectSpawner, owner.gdObject.BoundingBoxCenterY() + this.offsetY_GDObjectSpawner, owner.gdObject.gdLayerName);
@@ -92,7 +92,7 @@ class GDObjectSpawner : JObjectBase
         owner.linkedGDGameLayerList.add(child);
         this.children_GDObjectSpawner.add(child);
         if (!this.unlimited_GDObjectSpawner) {
-            this.capacity--;
+            this.capacity_jfield--;
         }
         this.last_GDObjectSpawner = now;
         this.spawned = true;

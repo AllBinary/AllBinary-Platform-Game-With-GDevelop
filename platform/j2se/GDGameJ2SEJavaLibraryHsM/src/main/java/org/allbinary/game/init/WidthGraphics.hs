@@ -23,6 +23,8 @@ import System.IO
 import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
 import qualified EclipseImage -- same package or java.lang
+import qualified SwtGraphics -- same package or java.lang
+import qualified MutableImage -- same package or java.lang
 import qualified Graphics -- javax.microedition.lcdui.Graphics
 import qualified Image -- javax.microedition.lcdui.Image
 import qualified GDCameraProjection -- org.allbinary.game.layer.GDCameraProjection
@@ -107,15 +109,15 @@ drawImage_impl this image !x !y !anchor = do
     javaCatchReturn $ do
         sourceWidth <- (Image.getWidth image)
         height <- (Image.getHeight image)
-        width <- jpure ((jroundf ((Prelude.fromIntegral sourceWidth) * (jget (this).scale))))
+        width <- jpure ((jroundf (((Prelude.fromIntegral sourceWidth)) * (jget (this).scale))))
         when (width <= 0) $ do
             javaReturn (())
-        hoisted_N66314 <- jpure ((jget (this).origin))
-        left <- jpure ((hoisted_N66314 + (jroundf ((Prelude.fromIntegral ((jint (x - (jget (this).origin))))) * (jget (this).scale)))))
+        hoisted_N66358 <- jpure ((jget (this).origin))
+        left <- jpure ((jint (hoisted_N66358 + (jroundf (((Prelude.fromIntegral ((jint (x - (jget (this).origin)))))) * (jget (this).scale))))))
         dx <- jpure ((if (((anchor Data.Bits..&. Graphics.rIGHT)) /= 0) then width else (if (((anchor Data.Bits..&. Graphics.hCENTER)) /= 0) then (jidiv width 2) else 0)))
         dy <- jpure ((if (((anchor Data.Bits..&. Graphics.bOTTOM)) /= 0) then height else (if (((anchor Data.Bits..&. Graphics.vCENTER)) /= 0) then (jidiv height 2) else 0)))
-        hoisted_N66729 <- (Image.getImage image)
-        Control.Monad.void (drawImage ((jget (this).base.g)) (javaCast hoisted_N66729 :: EclipseImage.EclipseImage) 0 0 sourceWidth height (jint (left - dx)) (jint (y - dy)) width height)
+        hoisted_N66838 <- (Image.getImage image)
+        Control.Monad.void (SwtGraphics.drawImage_j9 ((jget (JavaFieldOf.jfieldOf @"g" (this)))) (javaCast hoisted_N66838 :: EclipseImage.EclipseImage) 0 0 sourceWidth height (jint (left - dx)) (jint (y - dy)) width height)
     pure ()
 
 

@@ -23,13 +23,15 @@ type TempGameLayerUtil =
     static member instance with get() : TempGameLayerUtil = (TempGameLayerUtil.jclinit(); TempGameLayerUtil.jcell_instance) and set (jvalue: TempGameLayerUtil) = (TempGameLayerUtil.jclinit(); TempGameLayerUtil.jcell_instance <- jvalue)
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not TempGameLayerUtil.jclinitDone then
-            TempGameLayerUtil.jclinitDone <- true
-            TempGameLayerUtil.jclinitBody()
+        if not TempGameLayerUtil.jclinitDone then TempGameLayerUtil.jclinitRun()
+    static member private jclinitRun() : unit =
+        TempGameLayerUtil.jclinitDone <- true
+        try TempGameLayerUtil.jclinitBody() with jex -> JR.clinitFailed(jex)
     static member private jclinitBody() : unit =
         TempGameLayerUtil.jcell_instance <- (new TempGameLayerUtil())
         ()
     new () as this =
+        TempGameLayerUtil.jclinit()
         {  }
         then
             this.jfields_TempGameLayerUtil()
@@ -38,6 +40,7 @@ type TempGameLayerUtil =
         ()
     
     static member getInstance() : TempGameLayerUtil =
+        TempGameLayerUtil.jclinit()
         TempGameLayerUtil.instance
     
     abstract clear : unit -> unit

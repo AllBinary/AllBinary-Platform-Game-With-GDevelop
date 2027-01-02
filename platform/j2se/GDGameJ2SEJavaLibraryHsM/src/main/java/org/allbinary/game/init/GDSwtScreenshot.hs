@@ -23,8 +23,14 @@ import System.IO
 import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
 import qualified Runnable -- same package or java.lang
+import qualified EclipseImage -- same package or java.lang
+import qualified Device -- same package or java.lang
+import qualified Resource -- same package or java.lang
+import qualified Widget -- same package or java.lang
+import qualified Item -- same package or java.lang
+import qualified Decorations -- same package or java.lang
 import qualified Files -- java.nio.file.Files
-import qualified Path -- java.nio.file.Path
+import qualified FilePath -- java.nio.file.FilePath
 import qualified Paths -- java.nio.file.Paths
 import qualified GDScreenshot -- org.allbinary.game.layout.GDScreenshot
 import qualified SWT -- org.eclipse.swt.SWT
@@ -93,14 +99,14 @@ save_super object_ a1 = (save_impl (javaCast object_ :: GDSwtScreenshot)) a1
 
 save_impl :: GDSwtScreenshot -> String -> IO (())
 save_impl this !filename = do
-        target <- (Paths.normalize ((jio (Paths.toAbsolutePath ((jio (Paths.get filename)))))))
+        target <- (FilePath.normalize ((jio (FilePath.toAbsolutePath ((jio (Paths.get filename)))))))
         display <- (EclipseDisplay.getDefault)
         loader <- (ImageLoader.new_)
         Control.Monad.void (EclipseDisplay.syncExec display (jio (jnewInterfaceObject Runnable.registerInterface_ Runnable.fromHeader_ >>= anonymousGDSwtScreenshot0_ this loader)))
-        hoisted_N66447 <- (Path.getParent target)
-        Control.Monad.void (Files.createDirectories (hoisted_N66447))
-        hoisted_N66486 <- (Path.toString target)
-        Control.Monad.void (ImageLoader.save loader (hoisted_N66486) (SWT.iMAGE_PNG))
+        hoisted_N66508 <- (FilePath.getParent target)
+        Control.Monad.void (Files.createDirectories (hoisted_N66508))
+        hoisted_N66553 <- (FilePath.toString target)
+        Control.Monad.void (ImageLoader.save loader (hoisted_N66553) (SWT.iMAGE_PNG))
         pure ()
 
 
@@ -110,13 +116,13 @@ anonymousGDSwtScreenshot0_ (this :: GDSwtScreenshot) (loader :: ImageLoader.Imag
     pure anonymous_
 
 anonymousGDSwtScreenshot0_run (this :: GDSwtScreenshot) (loader :: ImageLoader.ImageLoader) (anonymous_ :: Runnable.Runnable) = ( do
-                hoisted_N66138 <- (DeviceFactory.getDeviceDisplay ((jio (DeviceFactory.getDevice))))
-                device <- jpure ((javaCast hoisted_N66138 :: SwtDeviceDisplay.SwtDeviceDisplay))
+                hoisted_N66156 <- (Device.getDeviceDisplay ((jio (DeviceFactory.getDevice))))
+                device <- jpure ((javaCast hoisted_N66156 :: SwtDeviceDisplay.SwtDeviceDisplay))
                 frame <- (SwtDeviceDisplay.getDisplayImage device)
-                when ((frame == javaNull) || (jio (isDisposed ((jget (frame).image))))) $ do
+                when ((frame == javaNull) || (jio (EclipseImage.isDisposed ((jget (frame).image))))) $ do
                     javaThrow ((JavaException "IllegalStateException" "No game frame available"))
-                hoisted_N66355 <- (getImageData ((jget (frame).image)))
-                jset (loader).data_ ((jarrayFromList [hoisted_N66355]))
+                hoisted_N66406 <- (EclipseImage.getImageData ((jget (frame).image)))
+                jset (loader).data_ ((jarrayFromList [hoisted_N66406]))
                 pure ()
  ) :: IO (())
 

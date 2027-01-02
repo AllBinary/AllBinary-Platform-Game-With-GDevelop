@@ -71,7 +71,7 @@ class GDDialogueBox
 private: class Line;
 
     private: static JavaVar<GDDialogueBox*>& EMPTY_owner();
-    public: static /*final*/JavaFin<GDDialogueBox*> EMPTY;
+    public: static JavaOwned<JavaVar<GDDialogueBox*>, &EMPTY_owner> EMPTY;
 
 //inner= member=true isStatic=static
 private: class Line

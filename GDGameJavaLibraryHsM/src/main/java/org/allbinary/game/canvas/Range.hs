@@ -111,13 +111,13 @@ assign_super object_ a1 a2 = (assign_impl (javaCast object_ :: Range)) a1 a2
 
 assign_impl :: Range -> GDGameLayer.GDGameLayer -> Double -> IO (())
 assign_impl this layer !input = do
-        hoisted_N65965 <- jpure ((jget (this).step))
-        normalized <- jpure ((if (hoisted_N65965 > 0.0) then ((jget (this).min) + ((jroundd (((input - (jget (this).min))) / (jget (this).step))) * (jget (this).step))) else input))
-        hoisted_N66132 <- jpure ((jget (this).min))
-        jset (this).value ((jmax (hoisted_N66132) (jmin (jget (this).max) (normalized))))
-        hoisted_N66210 <- jpure ((jget (this).max))
-        hoisted_N66221 <- jpure ((jget (this).min))
-        jset (this).percent ((if (hoisted_N66210 > hoisted_N66221) then (Prelude.fromInteger (jnumericInteger (jroundd (((((jget (this).value) - (jget (this).min))) * 100.0) / (((jget (this).max) - (jget (this).min))))))) else 0))
+        hoisted_N65987 <- jpure ((jget (this).step))
+        normalized <- jpure ((if (hoisted_N65987 > ((0 :: Double))) then ((jget (this).min) + (((Prelude.fromIntegral (jroundd (((input - (jget (this).min))) / (jget (this).step))))) * (jget (this).step))) else input))
+        hoisted_N66197 <- jpure ((jget (this).min))
+        jset (this).value ((jmax (hoisted_N66197) (jmin (jget (this).max) (normalized))))
+        hoisted_N66289 <- jpure ((jget (this).max))
+        hoisted_N66303 <- jpure ((jget (this).min))
+        jset (this).percent ((if (hoisted_N66289 > hoisted_N66303) then (jint (Prelude.fromIntegral (jroundd (((((jget (this).value) - (jget (this).min))) * ((100 :: Double))) / (((jget (this).max) - (jget (this).min))))))) else 0))
         Control.Monad.void (GDGameLayer.setValue layer (jget (this).percent))
         pure ()
 

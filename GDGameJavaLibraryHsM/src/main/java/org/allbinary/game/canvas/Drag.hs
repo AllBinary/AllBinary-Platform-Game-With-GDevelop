@@ -21,6 +21,7 @@ import Numeric (showHex)
 import System.IO
 import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
+import qualified Layer -- same package or java.lang
 import qualified ByteArrayOutputStream -- java.io.ByteArrayOutputStream
 import qualified InputStream -- java.io.InputStream
 import qualified OutputStream -- java.io.OutputStream
@@ -127,9 +128,9 @@ init_4 this layer behavior x y = do
         jset (this).layer (layer)
         jset (this).behavior (jforceString (behavior))
         hoisted_N66720 <- (GDGameLayer.getXP layer)
-        jset (this).offsetX ((x - hoisted_N66720))
+        jset (this).offsetX ((jint (x - hoisted_N66720)))
         hoisted_N66769 <- (GDGameLayer.getYP layer)
-        jset (this).offsetY ((y - hoisted_N66769))
+        jset (this).offsetY ((jint (y - hoisted_N66769)))
         pure ()
 
 

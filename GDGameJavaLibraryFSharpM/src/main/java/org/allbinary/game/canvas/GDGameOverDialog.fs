@@ -63,9 +63,9 @@ type GDGameOverDialog =
             try
                 let mutable center : int = x + (width / 2)
                 GDSettingsDialog.box(graphics, x, y, width, height, 0x20213b)
-                graphics.setFont(Font.getFont_jstatic(Font.FACE_SYSTEM, Font.STYLE_BOLD, JMath.max(12, (height / 11))))
+                graphics.setFont(Font.getFont(Font.FACE_SYSTEM, Font.STYLE_BOLD, JMath.max(12, (height / 11))))
                 GDSettingsDialog.center(graphics, this.header, center, (y + (height / 4)))
-                graphics.setFont(Font.getFont_jstatic(Font.FACE_SYSTEM, Font.STYLE_PLAIN, JMath.max(10, (height / 16))))
+                graphics.setFont(Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, JMath.max(10, (height / 16))))
                 GDSettingsDialog.center(graphics, this.scoreLabel, center, (y + ((height * 2) / 5)))
                 GDSettingsDialog.center(graphics, this.challenge, center, (y + ((height * 3) / 5)))
                 let mutable left : int = x + (JR.idiv((this.bounds.[2] * width), this.bounds.[0]))

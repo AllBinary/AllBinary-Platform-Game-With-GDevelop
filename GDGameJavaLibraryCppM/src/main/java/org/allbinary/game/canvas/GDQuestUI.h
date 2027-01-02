@@ -136,7 +136,7 @@ public: class Panel
              {
 /*Static stuff is not allowed for CPP inner classes*/
     private: static JavaVar<Panel*>& EMPTY_owner();
-    public: static /*final*/JavaFin<Panel*> EMPTY;
+    public: static JavaOwned<JavaVar<Panel*>, &EMPTY_owner> EMPTY;
 /**/
 
 

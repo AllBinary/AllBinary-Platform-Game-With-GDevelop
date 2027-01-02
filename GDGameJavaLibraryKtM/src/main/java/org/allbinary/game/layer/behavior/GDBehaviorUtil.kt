@@ -1,100 +1,56 @@
+/*
+ * AllBinary Open License Version 1
+ * Copyright (c) 2022 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ * 
+ */
 
-        /*
-                *  
-                *  AllBinary Open License Version 1 
-                *  Copyright (c) 2022 AllBinary 
-                *   
-                *  By agreeing to this license you and any business entity you represent are 
-                *  legally bound to the AllBinary Open License Version 1 legal agreement. 
-                *   
-                *  You may obtain the AllBinary Open License Version 1 legal agreement from 
-                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-                *   
-                *  Created By: Travis Berthelot    
-        */
-        
-        /* Generated Code Do Not Modify */
-        package org.allbinary.game.layer.behavior
-
+/* Generated Code Do Not Modify */
+package org.allbinary.game.layer.behavior
 
 
+open class GDBehaviorUtil : java.lang.Object {
+    companion object {
+        private val instance: GDBehaviorUtil = GDBehaviorUtil()
 
-        import java.lang.Object        
-        
-        
-        import kotlin.Array
-        import kotlin.reflect.KClass
-                    
-        
-
-open public class GDBehaviorUtil
-            : Object
-         {
-        
-companion object {
-            
-    private val instance: GDBehaviorUtil = GDBehaviorUtil()
-
-    open fun getInstance()
-        //nullable =  from not(true or (false and true)) = 
-: GDBehaviorUtil{
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return GDBehaviorUtil.instance
-}
-
-
+        fun getInstance(): GDBehaviorUtil {
+            return GDBehaviorUtil.instance
         }
-            
-            //Auto Generated
-            public constructor() : super()
-            {
-            }            
-        
-    val PATHFINDING_BEHAVIOR_INDEX: Int = 0
 
-    val DRAGGABLE_BEHAVIOR_INDEX: Int = 1
+    }
 
-    val MAX: Int = this.DRAGGABLE_BEHAVIOR_INDEX +1
+    constructor() : super()
 
-    open fun getInstance(index: Int)
-        //nullable =  from not(true or (false and false)) = 
-: GDBehavior{
-    //var index = index
+    @JvmField val PATHFINDING_BEHAVIOR_INDEX: Int = 0
 
-    
-                        if(index == this.PATHFINDING_BEHAVIOR_INDEX)
-                        
-                                    {
-                                    
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return PathFindingBehavior.getInstance()
+    @JvmField val DRAGGABLE_BEHAVIOR_INDEX: Int = 1
 
-                                    }
-                                
-                             else 
-    
-                        if(index == this.DRAGGABLE_BEHAVIOR_INDEX)
-                        
-                                    {
-                                    
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return DraggableBehavior.getInstance()
+    @JvmField val PHYSICS2_BEHAVIOR_INDEX: Int = 2
 
-                                    }
-                                
-                        else {
-                            
+    @JvmField val TOPDOWNMOVEMENT_BEHAVIOR_INDEX: Int = this.PHYSICS2_BEHAVIOR_INDEX + 1
 
+    @JvmField val SPRITEPROJECTION_BEHAVIOR_INDEX: Int = this.TOPDOWNMOVEMENT_BEHAVIOR_INDEX + 1
 
-                            throw RuntimeException()
+    @JvmField val MAX: Int = this.SPRITEPROJECTION_BEHAVIOR_INDEX + 1
 
-                        }
-                            
-}
-
+    open fun getInstance(index: Int): GDBehavior {
+        if (index == this.PATHFINDING_BEHAVIOR_INDEX) {
+            return PathFindingBehavior.getInstance()
+        } else if (index == this.DRAGGABLE_BEHAVIOR_INDEX) {
+            return DraggableBehavior.getInstance()
+        } else {
+            throw RuntimeException()
+        }
+        throw IllegalStateException()
+    }
 
 }
-                
-            
+
 

@@ -99,24 +99,24 @@ set_super object_ a1 = (set_impl (javaCast object_ :: Hsl)) a1
 
 set_impl :: Hsl -> Int -> IO (())
 set_impl this !color = do
-        r <- jpure (((Prelude.fromIntegral (((jishr color 16) Data.Bits..&. 255))) / 255.0))
-        g <- jpure (((Prelude.fromIntegral (((jishr color 8) Data.Bits..&. 255))) / 255.0))
-        b <- jpure (((Prelude.fromIntegral ((color Data.Bits..&. 255))) / 255.0))
+        r <- jpure ((((Prelude.fromIntegral (((jishr color 16) Data.Bits..&. 255)))) / 255.0))
+        g <- jpure ((((Prelude.fromIntegral (((jishr color 8) Data.Bits..&. 255)))) / 255.0))
+        b <- jpure ((((Prelude.fromIntegral ((color Data.Bits..&. 255)))) / 255.0))
         high <- jpure ((jmax (r) (jmax (g) (b))))
         low <- jpure ((jmin (r) (jmin (g) (b))))
         range <- jpure ((high - low))
-        jset (this).lightness ((((high + low)) / 2.0))
-        if (range == 0.0) then do
-            jset (this).hue (0.0)
-            jset (this).saturation (0.0)
+        jset (this).lightness ((((high + low)) / ((2 :: Double))))
+        if (range == ((0 :: Double))) then do
+            jset (this).hue ((0 :: Double))
+            jset (this).saturation ((0 :: Double))
         else do
-            jset (this).saturation ((range / ((if ((jget (this).lightness) > 0.5) then ((2.0 - high) - low) else (high + low)))))
+            jset (this).saturation ((range / ((if ((jget (this).lightness) > 0.5) then ((((2 :: Double)) - high) - low) else (high + low)))))
             if (high == r) then do
-                jset (this).hue (((((g - b)) / range) + (Prelude.fromIntegral ((if (g < b) then 6 else 0)))))
+                jset (this).hue (((((g - b)) / range) + ((Prelude.fromIntegral ((if (g < b) then 6 else 0))))))
             else if (high == g) then do
-                jset (this).hue (((((b - r)) / range) + 2.0))
+                jset (this).hue (((((b - r)) / range) + ((2 :: Double))))
             else do
-                jset (this).hue (((((r - g)) / range) + 4.0))
+                jset (this).hue (((((r - g)) / range) + ((4 :: Double))))
             jset (this).hue (((jget (this).hue) / 6.0))
         pure ()
 

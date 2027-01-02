@@ -34,6 +34,10 @@ import System.IO
 import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
 import qualified GDGameLayer -- same package or java.lang
+import qualified AllBinaryGameLayer -- same package or java.lang
+import qualified Layer -- same package or java.lang
+import qualified LayerManager -- same package or java.lang
+import qualified BasicVelocityProperties -- same package or java.lang
 import qualified AnimationInterfaceFactoryInterface -- org.allbinary.animation.AnimationInterfaceFactoryInterface
 import qualified IndexedAnimation -- org.allbinary.animation.IndexedAnimation
 import qualified GDObject -- org.allbinary.game.layout.GDObject
@@ -120,16 +124,15 @@ init_impl this gdObject animationInterfaceFactoryInterfaceArray = do
         forM_ [0 .. size - 1] $ \index -> javaIteration (pure ()) $ do
             Control.Exception.handle (\(e :: JavaException) -> do
                 commonStrings <- (CommonStrings.getInstance)
-                hoisted_N66256 <- (StringMaker.new_)
-                hoisted_N66270 <- (AnimationInterfaceFactoryInterface.toString ((jindex animationInterfaceFactoryInterfaceArray (index))))
-                hoisted_N66228 <- (StringMaker.toString ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append hoisted_N66256 (hoisted_N66270)))) " index: "))) index))))
-                Control.Monad.void (LogUtil.put ((jget (this).logUtil)) (hoisted_N66228) this (jget (commonStrings).cONSTRUCTOR) e)
-                hoisted_N66374 <- (GDObject.toString gdObject)
-                Control.Monad.void (LogUtil.put ((jget (this).logUtil)) (hoisted_N66374) this (jget (commonStrings).cONSTRUCTOR) e)
+                hoisted_N66304 <- (StringMaker.new_)
+                hoisted_N66320 <- (AnimationInterfaceFactoryInterface.toString ((jindex animationInterfaceFactoryInterfaceArray (index))))
+                hoisted_N66268 <- (StringMaker.toString ((jio (StringMaker.appendint ((jio (StringMaker.append ((jio (StringMaker.append hoisted_N66304 (hoisted_N66320)))) " index: "))) index))))
+                Control.Monad.void (LogUtil.put ((jget (this).logUtil)) (hoisted_N66268) this (jget (commonStrings).cONSTRUCTOR) e)
+                hoisted_N66448 <- (GDObject.toString gdObject)
+                Control.Monad.void (LogUtil.put ((jget (this).logUtil)) (hoisted_N66448) this (jget (commonStrings).cONSTRUCTOR) e)
                 ) $ do
-                hoisted_N66110 <- (GDObject.hashCode gdObject)
-                hoisted_N66081 <- (AnimationInterfaceFactoryInterface.getInstance ((jindex animationInterfaceFactoryInterfaceArray (index))) (hoisted_N66110))
-                jsetIndex initIndexedAnimationInterfaceArray (index) ((javaCast hoisted_N66081 :: IndexedAnimation.IndexedAnimation))
+                hoisted_N66104 <- (AnimationInterfaceFactoryInterface.getInstance ((jindex animationInterfaceFactoryInterfaceArray (index))) (javaHashCode gdObject))
+                jsetIndex initIndexedAnimationInterfaceArray (index) ((javaCast hoisted_N66104 :: IndexedAnimation.IndexedAnimation))
         jpure (initIndexedAnimationInterfaceArray)
 
 

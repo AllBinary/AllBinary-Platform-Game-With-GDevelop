@@ -76,7 +76,7 @@ ScalableBaseProcessor::ScalableBaseProcessor(JavaBlank javaBlank) {
         }
 
         auto ScalableBaseProcessor::instance_owner() -> JavaVar<ScalableBaseProcessor*>& { static JavaOnce<JavaVar<ScalableBaseProcessor*>> value; return value.get([](JavaVar<ScalableBaseProcessor*>& made) { made = (JavaTemps(), javaFresh(JavaNew<ScalableBaseProcessor>().get())); }); }
-/*final*/JavaFin<ScalableBaseProcessor*> ScalableBaseProcessor::instance = std::move(ScalableBaseProcessor::instance_owner());
+/*final*/JavaFin<ScalableBaseProcessor*> ScalableBaseProcessor::instance = nullptr;
 
     auto ScalableBaseProcessor::getInstance() -> ScalableBaseProcessor* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 

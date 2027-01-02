@@ -117,3 +117,9 @@ org/allbinary/media/audio/PCClipWavPlayer.dart
 org/microemu/device/swt/SwtSystemFont.dart
 org/jbox2d/common/PlatformMathUtils.dart
 org/allbinary/media/image/ImageModifierUtil.dart
+org/allbinary/data/resource/ResourceUtil.dart
+org/allbinary/media/image/ImageCopyUtil.dart
+org/allbinary/media/image/ImageRotationUtil.dart
+org/allbinary/media/image/ImageSwtRotationUtil.dart
+org/allbinary/media/image/ImageUtil.dart
+org/allbinary/image/opengles/SwtImageUtil.dart

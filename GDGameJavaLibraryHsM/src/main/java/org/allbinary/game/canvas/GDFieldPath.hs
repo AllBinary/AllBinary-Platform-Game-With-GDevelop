@@ -21,6 +21,7 @@ import Numeric (showHex)
 import System.IO
 import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
+import qualified Layer -- same package or java.lang
 import qualified Arrays -- java.util.Arrays
 import qualified GDGameLayer -- org.allbinary.game.layer.GDGameLayer
 import qualified GDMarchingField -- org.allbinary.game.layer.GDMarchingField
@@ -153,8 +154,8 @@ new_3 width height minimumLength = do
 init_3 :: GDFieldPath -> Double -> Double -> Double -> IO ()
 init_3 this width height minimumLength = do
         initFields_ this
-        jset (this).width ((jmax (1) (width)))
-        jset (this).height ((jmax (1) (height)))
+        jset (this).width ((jmax (1 :: Double) (width)))
+        jset (this).height ((jmax (1 :: Double) (height)))
         jset (this).minimumLength (minimumLength)
         pure ()
 
@@ -173,7 +174,7 @@ append_impl this !x !y = do
             assignedValue <- (Arrays.copyOf (jget (this).y) (jint ((jget (this).count) * 2)))
             jset (this).y (assignedValue)
         readIORef (this).count >>= \javaGuardValue_ -> when (javaGuardValue_ > 0) $ do
-            jset (this).length ((jd2i ((Prelude.fromIntegral (jget (this).length)) + (jio (Math.hypot ((jindex ((jget (this).x)) ((jint ((jget (this).count) - 1)))) - x) ((jindex ((jget (this).y)) ((jint ((jget (this).count) - 1)))) - y))))))
+            jset (this).length (((jget (this).length) + (jhypot ((jindex ((jget (this).x)) ((jint ((jget (this).count) - 1)))) - x) ((jindex ((jget (this).y)) ((jint ((jget (this).count) - 1)))) - y))))
         jsetIndex ((jget (this).x)) ((jget (this).count)) (x)
         jsetIndex ((jget (this).y)) ((jget (this).count)) (y)
         jset (this).count (jint ((jget (this).count) + 1))
@@ -193,7 +194,7 @@ reset_impl this !down !x !y = do
         jset (this).done (False)
         jset (this).drawing (down)
         jset (this).count (0)
-        jset (this).length (0)
+        jset (this).length ((0 :: Double))
         when down $ do
             Control.Monad.void (GDFieldPath.append this (x) (y))
         pure ()
@@ -224,7 +225,7 @@ step_impl this !frame !down !x !y = do
                 jset (this).vertex (True)
             when (Prelude.not down) $ do
                 jset (this).drawing (False)
-                jset (this).done (((Prelude.fromIntegral (jget (this).length)) >= (jget (this).minimumLength)))
+                jset (this).done (((jget (this).length) >= (jget (this).minimumLength)))
                 jset (this).vertex (False)
         jpure (True)
 
@@ -247,7 +248,7 @@ condition_impl this !type_ = do
         when (Data.List.isSuffixOf "::IsDrawingPath" type_) $ do
             javaReturn ((jget (this).drawing) :: Bool)
         when (Data.List.isSuffixOf "::PathIsLongEnough" type_) $ do
-            javaReturn (((Prelude.fromIntegral (jget (this).length)) >= (jget (this).minimumLength)) :: Bool)
+            javaReturn (((jget (this).length) >= (jget (this).minimumLength)) :: Bool)
         when (Data.List.isSuffixOf "::HasIntersection" type_) $ do
             javaReturn =<< (GDFieldPath.crossed this)
         jpure (False)
@@ -273,13 +274,13 @@ crossed_impl this = do
             ex <- jpure (((jindex ((jget (this).x)) (i)) - (jindex ((jget (this).x)) ((jint (i - 1))))))
             ey <- jpure (((jindex ((jget (this).y)) (i)) - (jindex ((jget (this).y)) ((jint (i - 1))))))
             divisor <- jpure (((dx * ey) - (dy * ex)))
-            when (divisor == 0.0) $ do
+            when (divisor == ((0 :: Double))) $ do
                 throwIO JavaContinue
             ux <- jpure (((jindex ((jget (this).x)) ((jint (i - 1)))) - ax))
             uy <- jpure (((jindex ((jget (this).y)) ((jint (i - 1)))) - ay))
             t <- jpure (((((ux * ey) - (uy * ex))) / divisor))
             u <- jpure (((((ux * dy) - (uy * dx))) / divisor))
-            when ((((t >= 0.0) && (t <= 1.0)) && (u >= 0.0)) && (u <= 1.0)) $ do
+            when ((((t >= ((0 :: Double))) && (t <= ((1 :: Double)))) && (u >= ((0 :: Double)))) && (u <= ((1 :: Double)))) $ do
                 jset (this).hitX ((ax + (t * dx)))
                 jset (this).hitY ((ay + (t * dy)))
                 javaReturn (True :: Bool)
@@ -336,13 +337,13 @@ display_impl this layer !x !y = do
         forM_ [1 .. (jget (this).count)] $ \i -> javaIteration (pure ()) $ do
             px <- jpure ((if (i == (jget (this).count)) then x else (jindex ((jget (this).x)) (i))))
             py <- jpure ((if (i == (jget (this).count)) then y else (jindex ((jget (this).y)) (i))))
-            hoisted_N70803 <- jpure ((jindex ((jget (this).x)) ((jint (i - 1)))))
-            hoisted_N70840 <- (GDGameLayer.getXP layer)
-            hoisted_N70864 <- jpure ((jindex ((jget (this).y)) ((jint (i - 1)))))
-            hoisted_N70901 <- (GDGameLayer.getYP layer)
-            hoisted_N70938 <- (GDGameLayer.getXP layer)
-            hoisted_N70975 <- (GDGameLayer.getYP layer)
-            Control.Monad.void (GDPrimitiveDrawing.draw painter False ((jd2i hoisted_N70803) - hoisted_N70840) ((jd2i hoisted_N70864) - hoisted_N70901) ((jd2i px) - hoisted_N70938) ((jd2i py) - hoisted_N70975) 4)
+            hoisted_N71601 <- jpure ((jindex ((jget (this).x)) ((jint (i - 1)))))
+            hoisted_N71647 <- (GDGameLayer.getXP layer)
+            hoisted_N71676 <- jpure ((jindex ((jget (this).y)) ((jint (i - 1)))))
+            hoisted_N71722 <- (GDGameLayer.getYP layer)
+            hoisted_N71765 <- (GDGameLayer.getXP layer)
+            hoisted_N71808 <- (GDGameLayer.getYP layer)
+            Control.Monad.void (GDPrimitiveDrawing.draw painter False (jint ((jd2i hoisted_N71601) - hoisted_N71647)) (jint ((jd2i hoisted_N71676) - hoisted_N71722)) (jint ((jd2i px) - hoisted_N71765)) (jint ((jd2i py) - hoisted_N71808)) 4)
     pure ()
 
 

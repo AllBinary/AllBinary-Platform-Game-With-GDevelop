@@ -61,7 +61,7 @@ GDFlashTransition::GDFlashTransition(JavaBlank javaBlank) {
             (void) javaBlank;
         }
 
-        decltype(GDFlashTransition::NONE) GDFlashTransition::NONE = (JavaTemps(), JavaArray<GDFlashTransition*>(0));
+        decltype(GDFlashTransition::NONE) GDFlashTransition::NONE __attribute__((init_priority(1000))) = (JavaTemps(), JavaArray<GDFlashTransition*>(0));
 
 GDFlashTransition::GDFlashTransition(GDInstructionState* clock, int32_t color, double seconds, std::string type, std::string direction, int32_t opacity) : GDFlashTransition(javaBlankValue) {
             (JavaTemps(), this->javaConstruct(clock, color, seconds, type, direction, opacity));

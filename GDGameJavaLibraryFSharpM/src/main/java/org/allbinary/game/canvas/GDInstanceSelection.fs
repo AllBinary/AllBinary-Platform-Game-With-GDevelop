@@ -29,7 +29,7 @@ type GDInstanceSelection =
         ()
     
     member this.includes(layer: GDGameLayer) : bool =
-        JR.equals(true, this.members.get(layer))
+        JR.equals(true, (box (this.members.get(layer)) :?> Boolean))
     
     member this.consider(layer: GDGameLayer) : unit =
         if not (this.members.containsKey(layer)) then
@@ -39,7 +39,7 @@ type GDInstanceSelection =
         let mutable i : int = layers.size() - 1
         while i >= 0 do
             let mutable layer : GDGameLayer = (box (layers.get(i)) :?> GDGameLayer)
-            if JR.equals(false, this.members.get(layer)) then
+            if JR.equals(false, (box (this.members.get(layer)) :?> Boolean)) then
                 ignore (layers.remove(i))
             i <- i - 1
     
@@ -97,8 +97,8 @@ type GDInstanceSelection =
                 jflow <- 200005
             if jflow = 0 then
                 let mutable subject : GDObject = first.gdObject
-                let mutable x : float = float (float (subject.X())) + (float (float (subject.width_jfield)) * 0.5)
-                let mutable y : float = float (float (subject.Y())) + (float (float (subject.height_jfield)) * 0.5)
+                let mutable x : float = (float (subject.X())) + ((float (subject.width)) * 0.5)
+                let mutable y : float = (float (subject.Y())) + ((float (subject.height)) * 0.5)
                 let mutable any : bool = false
                 let jarr6 = JR.toArray(targets)
                 let mutable ji6 = 0
@@ -109,10 +109,10 @@ type GDInstanceSelection =
                         jflow <- 200006
                     if jflow = 0 then
                         let mutable target : GDObject = second.gdObject
-                        let mutable dx : float = (float (float (target.X())) + (float (float (target.width_jfield)) * 0.5)) - x
-                        let mutable dy : float = (float (float (target.Y())) + (float (float (target.height_jfield)) * 0.5)) - y
+                        let mutable dx : float = ((float (target.X())) + ((float (target.width)) * 0.5)) - x
+                        let mutable dy : float = ((float (target.Y())) + ((float (target.height)) * 0.5)) - y
                         let mutable angle : float = JMath.toDegrees(JMath.atan2(dy, dx))
-                        let mutable delta : float = JMath.IEEEremainder((float (float (subject.Angle())) - angle), 360.0)
+                        let mutable delta : float = JMath.IEEEremainder(((float (subject.Angle())) - angle), 360.0)
                         if JMath.abs(delta) <= (tolerance * 0.5) then
                             any <- true
                             if not (inverted) then

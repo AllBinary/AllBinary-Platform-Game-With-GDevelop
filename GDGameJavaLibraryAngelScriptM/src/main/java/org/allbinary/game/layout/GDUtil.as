@@ -809,28 +809,33 @@ class GDUtil : JObjectBase
     int64 Time(string field)
     {
         Date@ now = Date().jinit_Date();
-        switch (field) {
-        case "timestamp":
+        { string jswitch0 = field; int jcase0 = -1;
+        switch (int(jswitch0.length())) {
+        case 9: if (jswitch0 == "timestamp") { jcase0 = 0; } break;
+        case 4: if (jswitch0 == "hour") { jcase0 = 1; } else if (jswitch0 == "mday") { jcase0 = 4; } else if (jswitch0 == "year") { jcase0 = 6; } else if (jswitch0 == "wday") { jcase0 = 7; } else if (jswitch0 == "yday") { jcase0 = 8; } break;
+        case 3: if (jswitch0 == "min") { jcase0 = 2; } else if (jswitch0 == "sec") { jcase0 = 3; } else if (jswitch0 == "mon") { jcase0 = 5; } break; }
+        switch (jcase0) {
+        case 0:
                 return now.getTime();
-        case "hour":
+        case 1:
                 return now.getHours();
-        case "min":
+        case 2:
                 return now.getMinutes();
-        case "sec":
+        case 3:
                 return now.getSeconds();
-        case "mday":
+        case 4:
                 return now.getDate();
-        case "mon":
+        case 5:
                 return now.getMonth();
-        case "year":
+        case 6:
                 return now.getYear();
-        case "wday":
+        case 7:
                 return now.getDay();
-        case "yday":
+        case 8:
                 return (now.getTime() - Date().jinit_Date(now.getYear(), 0, 0).getTime()) / int64(86400000);
         default:
                 return 0;
-        }
+        } }
         return 0;
     }
     

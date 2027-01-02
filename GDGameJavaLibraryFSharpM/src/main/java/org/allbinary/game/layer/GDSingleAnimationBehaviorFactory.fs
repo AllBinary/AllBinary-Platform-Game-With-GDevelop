@@ -23,16 +23,19 @@ type GDSingleAnimationBehaviorFactory =
     static member instance with get() : GDSingleAnimationBehaviorFactory = (GDSingleAnimationBehaviorFactory.jclinit(); GDSingleAnimationBehaviorFactory.jcell_instance) and set (jvalue: GDSingleAnimationBehaviorFactory) = (GDSingleAnimationBehaviorFactory.jclinit(); GDSingleAnimationBehaviorFactory.jcell_instance <- jvalue)
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
-        if not GDSingleAnimationBehaviorFactory.jclinitDone then
-            GDSingleAnimationBehaviorFactory.jclinitDone <- true
-            GDSingleAnimationBehaviorFactory.jclinitBody()
+        if not GDSingleAnimationBehaviorFactory.jclinitDone then GDSingleAnimationBehaviorFactory.jclinitRun()
+    static member private jclinitRun() : unit =
+        GDSingleAnimationBehaviorFactory.jclinitDone <- true
+        try GDSingleAnimationBehaviorFactory.jclinitBody() with jex -> JR.clinitFailed(jex)
     static member private jclinitBody() : unit =
         GDSingleAnimationBehaviorFactory.jcell_instance <- (new GDSingleAnimationBehaviorFactory())
         ()
     new () =
+        GDSingleAnimationBehaviorFactory.jclinit()
         { inherit GDAnimationBehaviorBaseFactory() }
     
     static member getInstance() : GDAnimationBehaviorBaseFactory =
+        GDSingleAnimationBehaviorFactory.jclinit()
         GDSingleAnimationBehaviorFactory.instance
     
     override this.create() : GDAnimationBehaviorBase =

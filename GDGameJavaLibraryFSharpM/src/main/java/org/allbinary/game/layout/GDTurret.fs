@@ -16,7 +16,7 @@ type GDTurret =
     [<DefaultValue(false)>] val mutable speed : float
     [<DefaultValue(false)>] val mutable clockwise : bool
     [<DefaultValue(false)>] val mutable counterClockwise : bool
-    [<DefaultValue(false)>] val mutable moved_jfield : bool
+    [<DefaultValue(false)>] val mutable moved : bool
     [<DefaultValue(false)>] static val mutable private jclinitDone : bool
     static member jclinit() : unit =
         if not GDTurret.jclinitDone then
@@ -37,12 +37,12 @@ type GDTurret =
         this.acceleration <- acceleration
         this.deceleration <- deceleration
         this.rotate <- rotate
-        this.angle_jfield <- this.limit(((minimum + maximum) / float (2.0)))
-        this.origin <- ((minimum + maximum) / float (2.0)) - float (180.0)
+        this.angle_jfield <- this.limit(((minimum + maximum) / (2.0)))
+        this.origin <- ((minimum + maximum) / (2.0)) - (180.0)
         ()
     
     static member degrees(value: float) : float =
-        value - (float (360.0) * JMath.floor((value / float (360.0))))
+        value - ((360.0) * JMath.floor((value / (360.0))))
     
     member this.limit(value: float) : float =
         let mutable jflow = 0
@@ -60,14 +60,14 @@ type GDTurret =
         jret
     
     member this.target(anyType: GDObject, x: float, y: float) : float =
-        let mutable direction : float = JMath.toDegrees(JMath.atan2((y - float (float (anyType.Y()))), (x - float (float (anyType.X())))))
-        this.origin + float (GDTurret.degrees((direction - this.origin)))
+        let mutable direction : float = JMath.toDegrees(JMath.atan2((y - (float (anyType.Y()))), (x - (float (anyType.X())))))
+        this.origin + GDTurret.degrees((direction - this.origin))
     
     member this.angle() : float =
         this.angle_jfield
     
     member this.moving() : bool =
-        this.moved_jfield
+        this.moved
     
     member this.moveClockwise() : unit =
         this.clockwise <- true
@@ -83,9 +83,9 @@ type GDTurret =
             if this.angle_jfield < (target - margin) then
                 this.moveClockwise()
         elif this.minimum = this.maximum then
-            if float (GDTurret.degrees(((float (180.0) + target) - this.angle_jfield))) < (float (180.0) - margin) then
+            if GDTurret.degrees((((180.0) + target) - this.angle_jfield)) < ((180.0) - margin) then
                 this.moveCounterClockwise()
-            if float (GDTurret.degrees(((float (180.0) + this.angle_jfield) - target))) < (float (180.0) - margin) then
+            if GDTurret.degrees((((180.0) + this.angle_jfield) - target)) < ((180.0) - margin) then
                 this.moveClockwise()
     
     member this.aimToward(layer: GDGameLayer, x: float, y: float) : unit =
@@ -98,17 +98,17 @@ type GDTurret =
             layer.gdObject.setAngle(int16 (JR.d2i(float (this.angle_jfield))), layer)
     
     member this.step(layer: GDGameLayer, elapsedMillis: int64) : unit =
-        let mutable seconds : float = float (float (elapsedMillis)) / 1000.0
+        let mutable seconds : float = (float (elapsedMillis)) / 1000.0
         if this.clockwise = this.counterClockwise then
-            if this.speed > float (0.0) then
+            if this.speed > (0.0) then
                 this.speed <- JMath.max(0.0, (this.speed - (this.deceleration * seconds)))
-            elif this.speed < float (0.0) then
+            elif this.speed < (0.0) then
                 this.speed <- JMath.min(0.0, (this.speed + (this.deceleration * seconds)))
         else
             this.speed <- this.speed + (((if this.clockwise then this.acceleration else -(this.acceleration))) * seconds)
             this.speed <- JMath.max(-(this.speedMax), JMath.min(this.speedMax, this.speed))
         this.aim(layer, (this.angle_jfield + (this.speed * seconds)))
-        this.moved_jfield <- this.speed <> float (0.0)
+        this.moved <- this.speed <> (0.0)
         this.clockwise <- false
         this.counterClockwise <- false
 

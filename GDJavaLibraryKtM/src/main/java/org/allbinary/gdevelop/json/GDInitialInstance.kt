@@ -68,9 +68,30 @@ this.angle= jsonObject!!.getDouble(gdProjectStrings!!.ANGLE)
 this.zOrder= jsonObject!!.getInt(gdProjectStrings!!.Z_ORDER)
 this.personalizedSize= jsonObject!!.getBoolean(gdProjectStrings!!.CUSTOM_SIZE)
 this.layer= jsonObject!!.getString(gdProjectStrings!!.LAYER)!!
-this.width= jsonObject!!.getDouble(gdProjectStrings!!.WIDTH)
-this.height= jsonObject!!.getDouble(gdProjectStrings!!.HEIGHT)
-this.persistentUuid= jsonObject!!.getString(gdProjectStrings!!.PERSISTED_UUID)!!
+this.width= if(this.personalizedSize || jsonObject!!.has(gdProjectStrings!!.WIDTH)) {
+                            
+                            jsonObject!!.getDouble(gdProjectStrings!!.WIDTH)
+                        
+                            } else {
+                            0
+                            }
+    
+this.height= if(this.personalizedSize || jsonObject!!.has(gdProjectStrings!!.HEIGHT)) {
+                            
+                            jsonObject!!.getDouble(gdProjectStrings!!.HEIGHT)
+                        
+                            } else {
+                            0
+                            }
+    
+this.persistentUuid= if(jsonObject!!.has(gdProjectStrings!!.PERSISTED_UUID)) {
+                            
+                            jsonObject!!.getString(gdProjectStrings!!.PERSISTED_UUID)
+                        
+                            } else {
+                            ""
+                            }
+    
 
     var numberPropertiesJSONArray: JSONArray = jsonObject!!.getJSONArray(gdProjectStrings!!.NUMBER_PROPERTIES)!!
 

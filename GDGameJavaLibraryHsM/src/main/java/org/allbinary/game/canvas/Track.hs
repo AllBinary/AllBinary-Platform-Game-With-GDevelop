@@ -117,10 +117,10 @@ add_super object_ a1 a2 = (add_impl (javaCast object_ :: Track)) a1 a2
 add_impl :: Track -> Double -> Double -> IO (())
 add_impl this !x !y = do
         (ArrayList.isEmpty ((jget (this).points))) >>= \javaGuardValue_ -> when (Prelude.not javaGuardValue_) $ do
-            jset (this).length ((jd2i ((Prelude.fromIntegral (jget (this).length)) + (jio (Math.hypot (x - (jget (this).x)) (y - (jget (this).y)))))))
+            jset (this).length (((jget (this).length) + (jhypot (x - (jget (this).x)) (y - (jget (this).y)))))
         jset (this).x (x)
         jset (this).y (y)
-        Control.Monad.void (ArrayList.add ((jget (this).points)) (jarrayFromList [x, y, (Prelude.fromIntegral (jget (this).length))] :: JavaArray Double))
+        Control.Monad.void (ArrayList.add ((jget (this).points)) (jarrayFromList [x, y, (jget (this).length)] :: JavaArray Double))
         pure ()
 
 
@@ -135,9 +135,9 @@ cubic_impl this !a !b !c !d !e !f = do
         startX <- jpure ((jget (this).x))
         startY <- jpure ((jget (this).y))
         forM_ [1 .. 48] $ \i -> javaIteration (pure ()) $ do
-            t <- jpure (((Prelude.fromIntegral i) / 48.0))
-            u <- jpure ((1.0 - t))
-            Control.Monad.void (Track.add this ((((((u * u) * u) * startX) + ((((3.0 * u) * u) * t) * a)) + ((((3.0 * u) * t) * t) * c)) + (((t * t) * t) * e)) ((((((u * u) * u) * startY) + ((((3.0 * u) * u) * t) * b)) + ((((3.0 * u) * t) * t) * d)) + (((t * t) * t) * f)))
+            t <- jpure ((((Prelude.fromIntegral i)) / 48.0))
+            u <- jpure ((((1 :: Double)) - t))
+            Control.Monad.void (Track.add this ((((((u * u) * u) * startX) + ((((((3 :: Double)) * u) * u) * t) * a)) + ((((((3 :: Double)) * u) * t) * t) * c)) + (((t * t) * t) * e)) ((((((u * u) * u) * startY) + ((((((3 :: Double)) * u) * u) * t) * b)) + ((((((3 :: Double)) * u) * t) * t) * d)) + (((t * t) * t) * f)))
         jset (this).cx (c)
         jset (this).cy (d)
         pure ()
@@ -157,33 +157,32 @@ parse_impl this !svg = do
         count <- newIORef =<< jpure (0 :: Int)
         fix $ \loop -> pure () >>= \() -> readIORef index >>= \javaGuardValue_ -> when (javaGuardValue_ < (Prelude.length svg)) $ javaIteration (loop) $ do
             first <- jpure ((svg Prelude.!! (jget index)))
-            when ((Data.Char.isSpace first) || (first == ',')) $ do
+            when ((Data.Char.isSpace first) || (((Prelude.fromIntegral (Prelude.fromEnum first))) == (Prelude.fromIntegral (Prelude.fromEnum (',' :: Char))))) $ do
                 jset index (jint ((jget index) + 1))
                 throwIO JavaContinue
             when (Data.Char.isAlpha first) $ do
                 jset mode (first)
                 jset index (jint ((jget index) + 1))
-                when (((jget mode) == 'z') || ((jget mode) == 'Z')) $ do
-                    hoisted_N67470 <- (ArrayList.get ((jget (this).points)) 0)
-                    hoisted_N67463 <- jpure ((jindex hoisted_N67470 (0)))
-                    hoisted_N67504 <- (ArrayList.get ((jget (this).points)) 0)
-                    Control.Monad.void (Track.add this (hoisted_N67463) (jindex hoisted_N67504 (1)))
+                when ((((Prelude.fromIntegral (Prelude.fromEnum (jget mode)))) == (Prelude.fromIntegral (Prelude.fromEnum ('z' :: Char)))) || (((Prelude.fromIntegral (Prelude.fromEnum (jget mode)))) == (Prelude.fromIntegral (Prelude.fromEnum ('Z' :: Char))))) $ do
+                    hoisted_N67725 <- (ArrayList.get ((jget (this).points)) 0)
+                    hoisted_N67712 <- jpure ((jindex (((javaCast hoisted_N67725 :: JavaArray (Double)))) (0)))
+                    hoisted_N67777 <- (ArrayList.get ((jget (this).points)) 0)
+                    Control.Monad.void (Track.add this (hoisted_N67712) (jindex (((javaCast hoisted_N67777 :: JavaArray (Double)))) (1)))
                 throwIO JavaContinue
             start <- jpure ((jget index))
-            when ((first == '-') || (first == '+')) $ do
+            when ((((Prelude.fromIntegral (Prelude.fromEnum first))) == (Prelude.fromIntegral (Prelude.fromEnum ('-' :: Char)))) || (((Prelude.fromIntegral (Prelude.fromEnum first))) == (Prelude.fromIntegral (Prelude.fromEnum ('+' :: Char))))) $ do
                 jset index (jint ((jget index) + 1))
             fix $ \loop -> pure () >>= \() -> when (((jget index) < (Prelude.length svg)) && (Data.Char.isDigit (svg Prelude.!! (jget index)))) $ javaIteration (loop) $ do
                 jset index (jint ((jget index) + 1))
-            when (((jget index) < (Prelude.length svg)) && ((svg Prelude.!! (jget index)) == '.')) $ do
+            when (((jget index) < (Prelude.length svg)) && (((Prelude.fromIntegral (Prelude.fromEnum (svg Prelude.!! (jget index))))) == (Prelude.fromIntegral (Prelude.fromEnum ('.' :: Char))))) $ do
                 jset index (jint ((jget index) + 1))
                 fix $ \loop -> pure () >>= \() -> when (((jget index) < (Prelude.length svg)) && (Data.Char.isDigit (svg Prelude.!! (jget index)))) $ javaIteration (loop) $ do
                     jset index (jint ((jget index) + 1))
-            hoisted_N67983 <- (Character.isLowerCase (jget mode))
-            base_ <- jpure ((if hoisted_N67983 then ((if ((jirem (jget count) 2) == 0) then (jget (this).x) else (jget (this).y))) else 0))
-            hoisted_N68106 <- jpure (values)
-            hoisted_N68093 <- jpure ((jpostIncrement count (jint . (+ 1))))
-            hoisted_N68127 <- (jparseDouble (Prelude.take (((jget index)) - (start)) (Prelude.drop (start) svg)))
-            jsetIndex hoisted_N68106 (hoisted_N68093) ((base_ + hoisted_N68127))
+            base_ <- jpure ((if (Data.Char.isLower (jget mode)) then ((if ((jirem (jget count) 2) == 0) then (jget (this).x) else (jget (this).y))) else (0 :: Double)))
+            hoisted_N68488 <- jpure (values)
+            hoisted_N68473 <- jpure ((jpostIncrement count (jint . (+ 1))))
+            hoisted_N68513 <- (jparseDouble (Prelude.take (((jget index)) - (start)) (Prelude.drop (start) svg)))
+            jsetIndex hoisted_N68488 (hoisted_N68473) ((base_ + hoisted_N68513))
             case (Data.Char.toUpper (jget mode)) of
                 switchValue | switchValue == 'M' || switchValue == 'L' -> do
                     readIORef count >>= \javaGuardValue_ -> when (javaGuardValue_ == 2) $ do
@@ -197,12 +196,12 @@ parse_impl this !svg = do
                     pure ()
                 switchValue | switchValue == 'S' -> do
                     readIORef count >>= \javaGuardValue_ -> when (javaGuardValue_ == 4) $ do
-                        Control.Monad.void (Track.cubic this ((2.0 * (jget (this).x)) - (jget (this).cx)) ((2.0 * (jget (this).y)) - (jget (this).cy)) (jindex values (0)) (jindex values (1)) (jindex values (2)) (jindex values (3)))
+                        Control.Monad.void (Track.cubic this ((((2 :: Double)) * (jget (this).x)) - (jget (this).cx)) ((((2 :: Double)) * (jget (this).y)) - (jget (this).cy)) (jindex values (0)) (jindex values (1)) (jindex values (2)) (jindex values (3)))
                         jset count (0)
                     pure ()
                 _ -> do
                     javaThrow ((JavaException "IllegalArgumentException" (jconcatStrings [("Unsupported SVG command "), (javaToString (jget mode))])))
-        when (((jget count) /= 0) || ((jget (this).length) == 0)) $ do
+        when (((jget count) /= 0) || ((jget (this).length) == ((0 :: Double)))) $ do
             javaThrow ((JavaException "IllegalArgumentException" "Incomplete SVG path"))
         pure ()
 

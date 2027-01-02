@@ -54,7 +54,7 @@ class GDRotationBehavior : GDAnimationBehaviorBase
             }
         }
         @this.rotationAnimationInterfaceArrayP = initIndexedAnimationInterfaceArray;
-        return initIndexedAnimationInterfaceArray;
+        return GDRotationBehavior::jarrayCast_IndexedAnimation_RotationAnimation(initIndexedAnimationInterfaceArray);
     }
     
 
@@ -115,6 +115,14 @@ namespace GDRotationBehavior
         if (source is null) { return null; }
         RotationAnimation@[]@ result = array<RotationAnimation@>(source.length());
         for (uint i = 0; i < source.length(); i++) { @result[i] = cast<RotationAnimation>(source[i]); }
+        return result;
+    }
+
+    IndexedAnimation@[]@ jarrayCast_IndexedAnimation_RotationAnimation(RotationAnimation@[]@ source)
+    {
+        if (source is null) { return null; }
+        IndexedAnimation@[]@ result = array<IndexedAnimation@>(source.length());
+        for (uint i = 0; i < source.length(); i++) { @result[i] = cast<IndexedAnimation>(source[i]); }
         return result;
     }
 }

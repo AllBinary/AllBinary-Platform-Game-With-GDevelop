@@ -78,7 +78,7 @@ private: class Item;
 private: class Row;
 
     private: static JavaVar<GDSettingsDialog*>& EMPTY_owner();
-    public: static /*final*/JavaFin<GDSettingsDialog*> EMPTY;
+    public: static JavaOwned<JavaVar<GDSettingsDialog*>, &EMPTY_owner> EMPTY;
 
     private: static inline const /*final*/int32_t SLIDER = 0;
 

@@ -69,7 +69,7 @@ class GDUpgradePicker
 private: class Card;
 
     private: static JavaVar<GDUpgradePicker*>& EMPTY_owner();
-    public: static /*final*/JavaFin<GDUpgradePicker*> EMPTY;
+    public: static JavaOwned<JavaVar<GDUpgradePicker*>, &EMPTY_owner> EMPTY;
 
 //inner= member=true isStatic=static
 private: class Card

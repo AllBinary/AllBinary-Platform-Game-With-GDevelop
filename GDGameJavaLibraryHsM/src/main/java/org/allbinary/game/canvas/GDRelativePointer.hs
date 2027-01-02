@@ -84,7 +84,7 @@ instance (a ~ (Double)) => JavaFieldOf.JFieldOf "touchSpeed" GDRelativePointer a
     jfieldOf object = object.touchSpeed
 
 dEFAULT_TOUCH_SPEED :: Double
-dEFAULT_TOUCH_SPEED = 2.0
+dEFAULT_TOUCH_SPEED = (2 :: Double)
 
 toString :: (JavaObjectClass this_) => this_ -> IO (String)
 toString object_ = jmethod object_ "toString" (\() -> jobjectToString object_) ()
@@ -161,8 +161,8 @@ request_impl this !mouseX !mouseY = do
             jset (this).x (mouseX)
             jset (this).y (mouseY)
         jset (this).sampled (True)
-        jset (this).dx (0.0)
-        jset (this).dy (0.0)
+        jset (this).dx ((0 :: Double))
+        jset (this).dy ((0 :: Double))
     pure ()
 
 
@@ -176,8 +176,8 @@ exit_impl :: GDRelativePointer -> IO (())
 exit_impl this = do
         jset (this).activeField (False)
         jset (this).releaseWithContact (False)
-        jset (this).dx (0.0)
-        jset (this).dy (0.0)
+        jset (this).dx ((0 :: Double))
+        jset (this).dy ((0 :: Double))
         pure ()
 
 
@@ -229,10 +229,10 @@ moved_impl this !id point !ended = do
         when ((Prelude.not (jget (this).contact)) || (id /= (jget (this).contactId))) $ do
             javaReturn (())
         readIORef (this).activeField >>= \javaGuardValue_ -> when javaGuardValue_ $ do
-            hoisted_N66844 <- (GPoint.getX point)
-            jset (this).dx (((jget (this).dx) + ((Prelude.fromIntegral ((hoisted_N66844 - (jget (this).x)))) * (jget (this).touchSpeed))))
-            hoisted_N66916 <- (GPoint.getY point)
-            jset (this).dy (((jget (this).dy) + ((Prelude.fromIntegral ((hoisted_N66916 - (jget (this).y)))) * (jget (this).touchSpeed))))
+            hoisted_N67057 <- (GPoint.getX point)
+            jset (this).dx (((jget (this).dx) + (((Prelude.fromIntegral ((jint (hoisted_N67057 - (jget (this).x)))))) * (jget (this).touchSpeed))))
+            hoisted_N67155 <- (GPoint.getY point)
+            jset (this).dy (((jget (this).dy) + (((Prelude.fromIntegral ((jint (hoisted_N67155 - (jget (this).y)))))) * (jget (this).touchSpeed))))
         assignedValue <- (GPoint.getX point)
         jset (this).x (assignedValue)
         assignedValue <- (GPoint.getY point)
@@ -273,8 +273,8 @@ finishFrame_super object_ = (finishFrame_impl (javaCast object_ :: GDRelativePoi
 finishFrame_impl :: GDRelativePointer -> IO (())
 finishFrame_impl this = do
         jset (this).sampled (False)
-        jset (this).dx (0.0)
-        jset (this).dy (0.0)
+        jset (this).dx ((0 :: Double))
+        jset (this).dy ((0 :: Double))
         pure ()
 
 

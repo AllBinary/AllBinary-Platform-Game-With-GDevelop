@@ -334,7 +334,7 @@ GDInstruction::GDInstruction(JavaBlank javaBlank) : GDInstructionOperands(javaBl
             (void) javaBlank;
         }
 
-        decltype(GDInstruction::NO_PICK) GDInstruction::NO_PICK = (JavaTemps(), JavaArray<GDGameLayer*>(0));
+        decltype(GDInstruction::NO_PICK) GDInstruction::NO_PICK __attribute__((init_priority(1000))) = (JavaTemps(), JavaArray<GDGameLayer*>(0));
 
 GDInstruction::GDInstruction(GDSceneGlobals* scene, GDGlobals* game, JavaArray<BasicArrayList*> channels, std::string type, bool inverted, JavaArray<std::string> parameters) : GDInstruction(javaBlankValue) {
             (JavaTemps(), this->javaConstruct(scene, game, channels, type, inverted, parameters));
@@ -401,8 +401,8 @@ auto GDInstruction::NO_ORBIT_owner() -> JavaVar<GDInstructionState::Orbit*>& { s
                         return JavaTemps().keep(this->withNamedObject(name, binding));;
 }
 
-decltype(GDInstruction::NO_RECOLOR_IMAGES) GDInstruction::NO_RECOLOR_IMAGES = (JavaTemps(), JavaArray<JavaArray<GDWorldImage*>>(0, JavaTemps().keep(JavaArray<GDWorldImage*>(0))));
-decltype(GDInstruction::NO_RECOLOR_NAMES) GDInstruction::NO_RECOLOR_NAMES = (JavaTemps(), JavaArray<JavaArray<std::string>>(0, JavaTemps().keep(JavaArray<std::string>(0))));
+decltype(GDInstruction::NO_RECOLOR_IMAGES) GDInstruction::NO_RECOLOR_IMAGES __attribute__((init_priority(1000))) = (JavaTemps(), JavaArray<JavaArray<GDWorldImage*>>(0, JavaTemps().keep(JavaArray<GDWorldImage*>(0))));
+decltype(GDInstruction::NO_RECOLOR_NAMES) GDInstruction::NO_RECOLOR_NAMES __attribute__((init_priority(1000))) = (JavaTemps(), JavaArray<JavaArray<std::string>>(0, JavaTemps().keep(JavaArray<std::string>(0))));
 
     auto GDInstruction::withRecolorFrames(JavaArray<JavaArray<std::string>> names) -> GDInstruction*{
 this->recolorNames= names;
@@ -3648,7 +3648,7 @@ matches= true;
                         return this->inverted != matches;
 }
 
-decltype(GDInstruction::NO_TESTER_CONTROLS) GDInstruction::NO_TESTER_CONTROLS = (JavaTemps(), JavaArray<JavaArray<std::string>>(0, JavaTemps().keep(JavaArray<std::string>(0))));
+decltype(GDInstruction::NO_TESTER_CONTROLS) GDInstruction::NO_TESTER_CONTROLS __attribute__((init_priority(1000))) = (JavaTemps(), JavaArray<JavaArray<std::string>>(0, JavaTemps().keep(JavaArray<std::string>(0))));
 
     auto GDInstruction::withGamepadTester(JavaArray<JavaArray<std::string>> controls, int32_t width, int32_t height, int32_t sceneWidth, int32_t sceneHeight) -> GDInstruction*{
 this->testerControls= controls;
@@ -9330,7 +9330,7 @@ default: {
                         return true;
 }
 
-decltype(GDInstruction::NO_DEFAULTS) GDInstruction::NO_DEFAULTS = (JavaTemps(), JavaArray<std::string>(0));
+decltype(GDInstruction::NO_DEFAULTS) GDInstruction::NO_DEFAULTS __attribute__((init_priority(1000))) = (JavaTemps(), JavaArray<std::string>(0));
 
     auto GDInstruction::withAccumulatedForce() -> GDInstruction*{
 this->accumulatedForce= true;
@@ -9361,7 +9361,7 @@ this->behaviorDefaults= defaults;
                         return this;
 }
 
-decltype(GDInstruction::NO_HEALTH_DEFAULTS) GDInstruction::NO_HEALTH_DEFAULTS = (JavaTemps(), JavaArray<JavaArray<std::string>>(0, JavaTemps().keep(JavaArray<std::string>(0))));
+decltype(GDInstruction::NO_HEALTH_DEFAULTS) GDInstruction::NO_HEALTH_DEFAULTS __attribute__((init_priority(1000))) = (JavaTemps(), JavaArray<JavaArray<std::string>>(0, JavaTemps().keep(JavaArray<std::string>(0))));
 
     auto GDInstruction::withHealthDefaults(std::string initial, std::string maximum) -> GDInstruction*{
 this->healthDefaults= 
@@ -9924,7 +9924,7 @@ this->collisionSlot= slot;
                         return false;
 }
 
-decltype(GDInstruction::NO_CONTACT) GDInstruction::NO_CONTACT = (JavaTemps(), JavaArray<double>(0));
+decltype(GDInstruction::NO_CONTACT) GDInstruction::NO_CONTACT __attribute__((init_priority(1000))) = (JavaTemps(), JavaArray<double>(0));
 
     auto GDInstruction::orbitContact(GDObject* surface, GDObject* moving, JavaArray<double> contact) -> bool{
 
@@ -19173,7 +19173,7 @@ this->polygons= polygons;
     
 }
 
-decltype(GDInstruction::NO_MASKS) GDInstruction::NO_MASKS = (JavaTemps(), JavaArray<RayMask*>(0));
+decltype(GDInstruction::NO_MASKS) GDInstruction::NO_MASKS __attribute__((init_priority(1000))) = (JavaTemps(), JavaArray<RayMask*>(0));
 
     auto GDInstruction::withRayMask(std::string name, int32_t animation, JavaArray<JavaArray<double>> polygons) -> GDInstruction*{
 

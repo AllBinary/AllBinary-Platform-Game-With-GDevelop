@@ -87,13 +87,13 @@ class GDRotationBehavior: public GDAnimationBehaviorBase {
 
     public: JavaArray<RotationAnimation*> rotationAnimationInterfaceArrayP = {};
 
-    public: JavaArray<IndexedAnimation*> init(GDObject* gdObject, JavaArray<AnimationInterfaceFactoryInterface*> animationInterfaceFactoryInterfaceArray);
+    public: virtual JavaArray<IndexedAnimation*> init(GDObject* gdObject, JavaArray<AnimationInterfaceFactoryInterface*> animationInterfaceFactoryInterfaceArray);
     public: //array parameters by reference: temporaries
 
     public: virtual void setAnimationArray(JavaArray<IndexedAnimation*> rotationAnimationInterfaceArray);
     public: //array parameters by reference: temporaries
 
-    public: JavaArray<RotationAnimation*> getRotationAnimationInterfaceArray();
+    public: virtual JavaArray<RotationAnimation*> getRotationAnimationInterfaceArray();
 
                 //@Throws(Exception.constructor)
             

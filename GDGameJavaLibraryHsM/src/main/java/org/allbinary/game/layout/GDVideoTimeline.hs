@@ -140,13 +140,13 @@ new_5 frames stripSize rate loop_ volume = do
 init_5 :: GDVideoTimeline -> Int -> Int -> Double -> Bool -> Double -> IO ()
 init_5 this frames stripSize rate loop_ volume = do
         initFields_ this
-        when (((frames < 0) || (stripSize < 1)) || (Prelude.not ((rate > 0.0)))) $ do
+        when (((frames < 0) || (stripSize < 1)) || (Prelude.not ((rate > ((0 :: Double)))))) $ do
             javaThrow ((JavaException "IllegalArgumentException" "Invalid video dimensions"))
         jset (this).frames (frames)
         jset (this).stripSize (stripSize)
         jset (this).rate (rate)
         jset (this).loopField (loop_)
-        jset (this).volumeField ((jmax (0) (jmin (100) (volume))))
+        jset (this).volumeField ((jmax (0 :: Double) (jmin (100 :: Double) (volume))))
         pure ()
 
 
@@ -177,7 +177,7 @@ play_impl this = do
         readIORef (this).frames >>= \javaGuardValue_ -> when (javaGuardValue_ == 0) $ do
             javaReturn (())
         readIORef (this).timeField >>= \javaGuardValue_ -> when (javaGuardValue_ >= (jio (GDVideoTimeline.duration this))) $ do
-            jset (this).timeField (0.0)
+            jset (this).timeField ((0 :: Double))
         jset (this).playingField (True)
     pure ()
 
@@ -273,7 +273,7 @@ volume_j1_super object_ a1 = (volume_j1_impl (javaCast object_ :: GDVideoTimelin
 volume_j1_impl :: GDVideoTimeline -> Double -> IO (())
 volume_j1_impl this !value = do
         readIORef (this).frames >>= \javaGuardValue_ -> when (javaGuardValue_ > 0) $ do
-            jset (this).volumeField ((jmax (0) (jmin (100) (value))))
+            jset (this).volumeField ((jmax (0 :: Double) (jmin (100 :: Double) (value))))
         pure ()
 
 
@@ -304,7 +304,7 @@ duration_super object_ = (duration_impl (javaCast object_ :: GDVideoTimeline))
 
 duration_impl :: GDVideoTimeline -> IO (Double)
 duration_impl this = do
-        jpure (((Prelude.fromIntegral (jget (this).frames)) / (jget (this).rate)))
+        jpure ((((Prelude.fromIntegral (jget (this).frames))) / (jget (this).rate)))
 
 
 time :: (JavaObjectClass this_) => this_ -> IO (Double)
@@ -327,8 +327,8 @@ seek_super object_ a1 = (seek_impl (javaCast object_ :: GDVideoTimeline)) a1
 seek_impl :: GDVideoTimeline -> Double -> IO (())
 seek_impl this !seconds = do
         when (((jget (this).frames) > 0) && (Prelude.not (Prelude.isNaN seconds))) $ do
-            hoisted_N67591 <- (GDVideoTimeline.duration this)
-            jset (this).timeField ((jmax (0) (jmin (hoisted_N67591) (seconds))))
+            hoisted_N67865 <- (GDVideoTimeline.duration this)
+            jset (this).timeField ((jmax (0 :: Double) (jmin (hoisted_N67865) (seconds))))
         pure ()
 
 
@@ -341,9 +341,9 @@ advance_super object_ a1 = (advance_impl (javaCast object_ :: GDVideoTimeline)) 
 advance_impl :: GDVideoTimeline -> Int64 -> IO (())
 advance_impl this !milliseconds = do
     javaCatchReturn $ do
-        when ((Prelude.not (jget (this).playingField)) || (milliseconds <= 0)) $ do
+        when ((Prelude.not (jget (this).playingField)) || (milliseconds <= ((0 :: Int64)))) $ do
             javaReturn (())
-        jset (this).timeField (((jget (this).timeField) + ((Prelude.fromIntegral milliseconds) * 0.001)))
+        jset (this).timeField (((jget (this).timeField) + (((Prelude.fromIntegral milliseconds)) * 0.001)))
         readIORef (this).timeField >>= \javaGuardValue_ -> when (javaGuardValue_ >= (jio (GDVideoTimeline.duration this))) $ do
             readIORef (this).loopField >>= \javaGuardValue_ -> if javaGuardValue_ then do
                 assignedValue <- (GDVideoTimeline.duration this)
@@ -374,8 +374,8 @@ strip_super object_ = (strip_impl (javaCast object_ :: GDVideoTimeline))
 
 strip_impl :: GDVideoTimeline -> IO (Int)
 strip_impl this = do
-        hoisted_N68095 <- (GDVideoTimeline.frame this)
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jidiv hoisted_N68095 (jget (this).stripSize))) :: Int32) :: Int))
+        hoisted_N68459 <- (GDVideoTimeline.frame this)
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jidiv hoisted_N68459 (jget (this).stripSize))) :: Int32) :: Int))
 
 
 offset :: (JavaObjectClass this_) => this_ -> IO (Int)
@@ -386,7 +386,7 @@ offset_super object_ = (offset_impl (javaCast object_ :: GDVideoTimeline))
 
 offset_impl :: GDVideoTimeline -> IO (Int)
 offset_impl this = do
-        hoisted_N68152 <- (GDVideoTimeline.frame this)
-        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jirem hoisted_N68152 (jget (this).stripSize))) :: Int32) :: Int))
+        hoisted_N68524 <- (GDVideoTimeline.frame this)
+        jpure ((Prelude.fromIntegral (Prelude.fromIntegral ((jirem hoisted_N68524 (jget (this).stripSize))) :: Int32) :: Int))
 
 

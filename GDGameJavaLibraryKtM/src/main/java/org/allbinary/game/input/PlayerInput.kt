@@ -1,239 +1,104 @@
+/*
+ * AllBinary Open License Version 1
+ * Copyright (c) 2022 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ * 
+ */
 
-        /*
-                *  
-                *  AllBinary Open License Version 1 
-                *  Copyright (c) 2022 AllBinary 
-                *   
-                *  By agreeing to this license you and any business entity you represent are 
-                *  legally bound to the AllBinary Open License Version 1 legal agreement. 
-                *   
-                *  You may obtain the AllBinary Open License Version 1 legal agreement from 
-                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-                *   
-                *  Created By: Travis Berthelot    
-        */
-        
-        /* Generated Code Do Not Modify */
-        package org.allbinary.game.input
+/* Generated Code Do Not Modify */
+package org.allbinary.game.input
 
-
-
-
-        import java.lang.Object        
-        
-        import java.lang.Integer
-        
-        
-        import kotlin.Array
-        import kotlin.reflect.KClass
-                    
-        
-import org.allbinary.game.input.event.DownKeyEventListenerInterface
-import org.allbinary.game.input.event.UpKeyEventListenerInterface
-import org.allbinary.logic.communication.log.LogUtil
 import org.allbinary.util.BasicArrayList
+import org.allbinary.string.CommonStrings
+import org.allbinary.game.input.event.DownKeyEventListenerInterface
+import org.allbinary.logic.communication.log.LogUtil
+import org.allbinary.game.input.event.UpKeyEventListenerInterface
 
-open public class PlayerInput : PlayerGameInput
-                , DownKeyEventListenerInterface
-                , UpKeyEventListenerInterface {
-        
+open class PlayerInput : PlayerGameInput, DownKeyEventListenerInterface, UpKeyEventListenerInterface {
+    private var keyEventList: BasicArrayList? = null
 
-    private val keyEventList: BasicArrayList
+    private var removalKeyEventList: BasicArrayList? = null
 
-    private val removalKeyEventList: BasicArrayList
-public constructor (keyEventList: BasicArrayList, removalKeyEventList: BasicArrayList, gameKeyEventList: BasicArrayList, removalGameKeyEventList: BasicArrayList, playerInputId: Int)                        
+    constructor(keyEventList: BasicArrayList, removalKeyEventList: BasicArrayList, gameKeyEventList: BasicArrayList, removalGameKeyEventList: BasicArrayList, playerInputId: Int) : super(gameKeyEventList, removalGameKeyEventList, playerInputId) {
+        this.keyEventList = keyEventList
+        this.removalKeyEventList = removalKeyEventList
+    }
 
-                            : super(gameKeyEventList, removalGameKeyEventList, playerInputId){
-    //var keyEventList = keyEventList
-    //var removalKeyEventList = removalKeyEventList
-    //var gameKeyEventList = gameKeyEventList
-    //var removalGameKeyEventList = removalGameKeyEventList
-    //var playerInputId = playerInputId
+    @Synchronized public override fun onDownKey(keyInteger: java.lang.Integer) {
+        var keyInteger: Int? = keyInteger as Int
+        if (keyInteger!! > 0) {
+            this.addKey(keyInteger!!)
+        } else {
+        }
+    }
 
+    @Synchronized public override fun onUpKeyEvent(keyInteger: java.lang.Integer) {
+        var keyInteger: Int? = keyInteger as Int
+        if (keyInteger!! > 0) {
+            this.addKeyForRemoval(keyInteger!!)
+        } else {
+        }
+    }
 
-                            //For kotlin this is before the body of the constructor.
-                    
-this.keyEventList= keyEventList
-this.removalKeyEventList= removalKeyEventList
-}
+    @Synchronized open fun addKey(keyInteger: Int) {
+        if (this.isRemoveDuplicateKeyPresses && this.keyEventList!!.contains(keyInteger)) {
+            return
+        }
+        if (keyInteger != null) {
+            this.keyEventList!!.add(keyInteger)
+        } else {
+            this.logUtil.putF("Danger Passed Null KeyEvent", this, this.commonStrings.ADD)
+        }
+    }
 
-@Synchronized //TWB - This is not allowed for Kotlin native. Instead use Coroutine logic instead.
+    @Synchronized open fun addKeyForRemoval(keyInteger: Int) {
+        this.removalKeyEventList!!.add(keyInteger)
+    }
 
-    override fun onDownKey(keyInteger: Integer)
-        //nullable = true from not(false or (false and false)) = true
-{
-    //var keyInteger = keyInteger
+    @Synchronized open fun isKeyForRemoval(keyInteger: Int): Boolean {
+        return this.removalKeyEventList!!.contains(keyInteger)
+    }
 
-    
-                        if(keyInteger!!.toInt() > 0)
-                        
-                                    {
-                                    this.addKey(keyInteger)
+    @Synchronized public override fun clear() {
+        super.clear()
+        this.keyEventList!!.clear()
+    }
 
-                                    }
-                                
-                        else {
-                            
-                        }
-                            
-}
+    @Synchronized public override fun removeNonAIInputGameKeyEvents() {
+        super.removeNonAIInputGameKeyEvents()
+        val list: BasicArrayList? = this.keyEventList
+        var index: Int = list!!.size()
+        while (--index >= 0) {
+            list!!.removeAt(index)
+        }
+    }
 
-@Synchronized //TWB - This is not allowed for Kotlin native. Instead use Coroutine logic instead.
-
-    override fun onUpKeyEvent(keyInteger: Integer)
-        //nullable = true from not(false or (false and false)) = true
-{
-    //var keyInteger = keyInteger
-
-    
-                        if(keyInteger!!.toInt() > 0)
-                        
-                                    {
-                                    this.addKeyForRemoval(keyInteger)
-
-                                    }
-                                
-                        else {
-                            
-                        }
-                            
-}
-
-@Synchronized //TWB - This is not allowed for Kotlin native. Instead use Coroutine logic instead.
-
-    open fun addKey(keyInteger: Integer)
-        //nullable = true from not(false or (false and false)) = true
-{
-var keyInteger = keyInteger
-
-    
-                        if(this.isRemoveDuplicateKeyPresses && this.keyEventList!!.contains(keyInteger))
-                        
-                                    {
-                                    
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return 
-
-                                    }
-                                
-
-    
-                        if(keyInteger != 
-                                    null
-                                )
-                        
-                                    {
-                                    this.keyEventList!!.add(keyInteger)
-
-                                    }
-                                
-                        else {
-                            this.logUtil!!.putF("Danger Passed Null KeyEvent", this, this.commonStrings!!.ADD)
-
-                        }
-                            
-}
-
-@Synchronized //TWB - This is not allowed for Kotlin native. Instead use Coroutine logic instead.
-
-    open fun addKeyForRemoval(keyInteger: Integer)
-        //nullable = true from not(false or (false and false)) = true
-{
-var keyInteger = keyInteger
-this.removalKeyEventList!!.add(keyInteger)
-}
-
-@Synchronized //TWB - This is not allowed for Kotlin native. Instead use Coroutine logic instead.
-
-    open fun isKeyForRemoval(keyInteger: Integer)
-        //nullable = true from not(false or (false and false)) = true
-: Boolean{
-var keyInteger = keyInteger
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.removalKeyEventList!!.contains(keyInteger)
-}
-
-@Synchronized //TWB - This is not allowed for Kotlin native. Instead use Coroutine logic instead.
-
-    override fun clear()
-        //nullable = true from not(false or (false and true)) = true
-{
-super.clear()
-this.keyEventList!!.clear()
-}
-
-@Synchronized //TWB - This is not allowed for Kotlin native. Instead use Coroutine logic instead.
-
-    override fun removeNonAIInputGameKeyEvents()
-        //nullable = true from not(false or (false and true)) = true
-{
-super.removeNonAIInputGameKeyEvents()
-
-    var list: BasicArrayList = this.keyEventList
-
-
-
-
-
-                        for (index in list.size()!!  - 1  downTo 0)
-
-        {
-list.removeAt(index)
-}
+    @Synchronized public override fun update() {
+        super.update()
+        val removeList: BasicArrayList? = this.removalKeyEventList
+        val list: BasicArrayList? = this.keyEventList
+        val size: Int = removeList!!.size()
+        var index: Int = 0
+        while (index < size) {
+            val anyType: Any? = removeList!!.objectArray[index]
+            var index2: Int = list!!.size()
+            while (--index2 >= 0) {
+                if (list!!.objectArray[index2] === anyType) {
+                    list!!.removeAt(index2)
+                }
+            }
+            index++
+        }
+        removeList!!.clear()
+    }
 
 }
 
-@Synchronized //TWB - This is not allowed for Kotlin native. Instead use Coroutine logic instead.
-
-    override fun update()
-        //nullable = true from not(false or (false and true)) = true
-{
-super.update()
-
-    var removeList: BasicArrayList = this.removalKeyEventList
-
-
-    var list: BasicArrayList = this.keyEventList
-
-
-    var size: Int = removeList!!.size()
-
-
-
-
-
-                        for (index in 0 until size)
-
-        {
-
-    var anyType: Any = removeList!!.objectArray[index]!!
-
-
-
-
-
-                        for (index2 in list.size()!!  - 1  downTo 0)
-
-        {
-
-    
-                        if(list.objectArray[index2] == anyType)
-                        
-                                    {
-                                    list.removeAt(index2)
-
-                                    }
-                                
-}
-
-}
-
-removeList!!.clear()
-}
-
-
-}
-                
-            
 

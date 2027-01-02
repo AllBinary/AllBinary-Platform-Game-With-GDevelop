@@ -230,7 +230,7 @@ import { GDPhysicsWorld } from './GDPhysicsWorld.js';
 //sameFolderImports - not GWT import - same folder const RayMask
 
 function jr$big(a: any): any { return (globalThis as any).BigInt(a); }
-function jr$class(a: any): any { if (a === null || a === undefined) jr$null(); const kind = (b: any): any => { if (!Array.isArray(b)) return typeof b === 'bigint' ? 'number' : typeof b; const first = b.find((c: any) => c !== null && c !== undefined); return (first === undefined ? 'object' : kind(first)) + '[]'; }; const b = kind(a); return jr$type(b === 'object' || b === 'function' ? a.constructor : b); }
+function jr$class(a: any): any { if (a === null || a === undefined) jr$null(); const kind = (b: any): any => { if (!globalThis.Array.isArray(b)) return typeof b === 'bigint' ? 'number' : typeof b; const first = b.find((c: any) => c !== null && c !== undefined); return (first === undefined ? 'object' : kind(first)) + '[]'; }; const b = kind(a); return jr$type(b === 'object' || b === 'function' ? a.constructor : b); }
 function jr$d2i(a: number): number { return a > -2147483649 && a < 2147483648 ? a | 0 : a !== a ? 0 : a > 0 ? 2147483647 : -2147483648; }
 function jr$d2l(a: number): any { return jr$safe(a) ? globalThis.Math.trunc(a) + 0 : a !== a ? 0 : a >= 9223372036854775807 ? jr$big('9223372036854775807') : a <= -9223372036854775808 ? jr$big('-9223372036854775808') : jr$big(globalThis.Math.trunc(a)); }
 function jr$div(a: number, b: number): number { if (b === 0) jr$zero(); return a / b | 0; }
@@ -289,10 +289,10 @@ this.polygons= polygons;
 
     private static readonly NO_ORBIT: GDInstructionState.Orbit = new GDInstructionState.Orbit();
 
-    private static readonly NO_RECOLOR_IMAGES: GDWorldImage[][] = new Array(0).fill(null).map(() => new Array(0).fill(null))
+    private static readonly NO_RECOLOR_IMAGES: GDWorldImage[][] = new globalThis.Array(0).fill(null).map(() => new globalThis.Array(0).fill(null))
                                                             ;
 
-    private static readonly NO_RECOLOR_NAMES: string[][] = new Array(0).fill(null).map(() => new Array(0).fill(null))
+    private static readonly NO_RECOLOR_NAMES: string[][] = new globalThis.Array(0).fill(null).map(() => new globalThis.Array(0).fill(null))
                                                             ;
 
     private static readonly NO_SAVE_BINDINGS: GDSceneSave.Definition = new GDSceneSave.Definition();
@@ -348,7 +348,7 @@ copy.add(GDInstruction.copyValue(child));
                                     }
                                 
 
-                        if(Array.isArray(source))
+                        if(globalThis.Array.isArray(source))
                         
                                     {
                                     
@@ -414,12 +414,12 @@ copy.add(GDInstruction.copyValue(child));
 }
 
 
-    private static readonly NO_TESTER_CONTROLS: string[][] = new Array(0).fill(null).map(() => new Array(0).fill(null))
+    private static readonly NO_TESTER_CONTROLS: string[][] = new globalThis.Array(0).fill(null).map(() => new globalThis.Array(0).fill(null))
                                                             ;
 
     private static readonly NO_DEFAULTS: string[] = [];
 
-    private static readonly NO_HEALTH_DEFAULTS: string[][] = new Array(0).fill(null).map(() => new Array(0).fill(null))
+    private static readonly NO_HEALTH_DEFAULTS: string[][] = new globalThis.Array(0).fill(null).map(() => new globalThis.Array(0).fill(null))
                                                             ;
 
     static tileOverlap(map: GDGameLayer, left: number, top: number, right: number, bottom: number): boolean{
@@ -1401,7 +1401,7 @@ this.recolorNames= names;
                                     }
                                 
 
-    let images: GDWorldImage[][] = new Array(this.recolorNames!.length).fill(null)
+    let images: GDWorldImage[][] = new globalThis.Array(this.recolorNames!.length).fill(null)
                                                             ;;
     
 
@@ -1426,7 +1426,7 @@ this.recolorNames= names;
 
                                     }
                                 
-images[i]= new Array(names.length).fill(null);
+images[i]= new globalThis.Array(names.length).fill(null);
     
 
 
@@ -1563,7 +1563,7 @@ this.collect(this.p(1), this.selection);
     let dy: number = Math.max(1, Math.round(jr$fround(jr$fround(height) /jr$fround(rows))))!;;
     
 
-    let pixels: number[] = new Array(jr$imul(image.getWidth(), image.getHeight())).fill(0);;
+    let pixels: number[] = new globalThis.Array(jr$imul(image.getWidth(), image.getHeight())).fill(0);;
     
 image.getRGB(pixels, 0, image.getWidth(), 0, 0, image.getWidth(), image.getHeight());
     
@@ -1919,10 +1919,10 @@ tiles
                 ;;
     
 
-    let labels: GDExtensionObjectList[] = new Array((count +1 | 0)).fill(null);;
+    let labels: GDExtensionObjectList[] = new globalThis.Array((count +1 | 0)).fill(null);;
     
 
-    let initialValues: string[] = new Array((count +1 | 0)).fill(null);;
+    let initialValues: string[] = new globalThis.Array((count +1 | 0)).fill(null);;
     
 System.arraycopy(this.bubbleText, 0, labels, 0, count);
     
@@ -2226,7 +2226,7 @@ this.pointOffsetY= y;
                         
                                     {
                                     
-    let combined: number[] = new Array((this.instanceFilters!.length +inputs.length | 0)).fill(0);;
+    let combined: number[] = new globalThis.Array((this.instanceFilters!.length +inputs.length | 0)).fill(0);;
     
 System.arraycopy(this.instanceFilters, 0, combined, 0, this.instanceFilters!.length);
     
@@ -2620,7 +2620,7 @@ this.arguments.clear();
     let argument: any = objects[i]!;;
     
 
-                        if((this.type === "CopyArgumentToVariable2") && Array.isArray(argument))
+                        if((this.type === "CopyArgumentToVariable2") && globalThis.Array.isArray(argument))
                         
                                     {
                                     
@@ -2968,7 +2968,7 @@ fields.put(entry.getKey()!.toString(), this.storageJson(entry.getValue()));
                                     }
                                 
 
-                        if(Array.isArray(value))
+                        if(globalThis.Array.isArray(value))
                         
                                     {
                                     
@@ -3309,7 +3309,7 @@ destination.addAll(copy as ArrayList<any>);
                                     }
                                 
 
-                        if(jr$class(target) == jr$class(copy) && Array.isArray(target) && Array.getLength(target) == Array.getLength(copy))
+                        if(jr$class(target) == jr$class(copy) && globalThis.Array.isArray(target) && Array.getLength(target) == Array.getLength(copy))
                         
                                     {
                                     System.arraycopy(copy, 0, target, 0, Array.getLength(copy));
@@ -3605,7 +3605,7 @@ this.readStructure(structure, item as JSONObject);
     let array: JSONArray = item as JSONArray;;
     
 
-    let values: any[] = new Array(array.length()).fill(null);;
+    let values: any[] = new globalThis.Array(array.length()).fill(null);;
     
 
 
@@ -3951,7 +3951,7 @@ this.sceneConditionArguments= count;
                         if(this.sceneConditionArguments == 0)
                         
                                     {
-                                    node.processExtensionParams(new Array(1).fill(null), new Array(1).fill(0), new Array(1).fill(0), new Array(1).fill(0));
+                                    node.processExtensionParams(new globalThis.Array(1).fill(null), new globalThis.Array(1).fill(0), new globalThis.Array(1).fill(0), new globalThis.Array(1).fill(0));
     
 
 
@@ -3996,7 +3996,7 @@ this.collect(this.p(1), this.selection);
                                 
 node.processExtensionParams([
 "",layer
-                                                ], new Array(2).fill(0), new Array(2).fill(0), new Array(2).fill(0));
+                                                ], new globalThis.Array(2).fill(0), new globalThis.Array(2).fill(0), new globalThis.Array(2).fill(0));
     
 
                         if(jr$eq(true, node.getReturnValue()))
@@ -6287,10 +6287,10 @@ case "VariableClearChildren":  case "ClearVariableChildren": {
     let children: any = this.variables.get(owner, name)!;;
     
 
-                        if(((value: any) => Array.isArray(value))(children))
+                        if(((value: any) => globalThis.Array.isArray(value))(children))
                         
                                     {
-                                    this.variables.set(owner, name, new Array(0).fill(null).map(() => new Array(0).fill(null))
+                                    this.variables.set(owner, name, new globalThis.Array(0).fill(null).map(() => new globalThis.Array(0).fill(null))
                                                             );
     
 
@@ -6299,7 +6299,7 @@ case "VariableClearChildren":  case "ClearVariableChildren": {
                              else 
                         if(children != 
                                     null
-                                 && Array.isArray(children))
+                                 && globalThis.Array.isArray(children))
                         
                                     {
                                     this.variables.set(owner, name, Array.newInstance(jr$class(children).getComponentType(), 0));
@@ -8375,7 +8375,7 @@ case "Inventories::AddItem":  case "Inventories::RemoveItem": {
                         //if statement needs to be on the same line and ternary does not work the same way.
                         return this.behaviorExpressions!.get(this.type)!.processExtensionParams([
 "",this.s(1), this.s(2)
-                                                ], new Array(3).fill(0), new Array(3).fill(0), new Array(3).fill(0));;
+                                                ], new globalThis.Array(3).fill(0), new globalThis.Array(3).fill(0), new globalThis.Array(3).fill(0));;
     
 }
 case "Sticker::IsStuck":  case "Sticker::Sticker::IsStuck": 
@@ -9670,7 +9670,7 @@ this.collect(argument.trim(), elements);
 "",layer,behavior,this.number(argument)
                                                 ]);;
     
-expression.processExtensionParams(arguments_, new Array(arguments_.length).fill(0), new Array(arguments_.length).fill(0), new Array(arguments_.length).fill(0));
+expression.processExtensionParams(arguments_, new globalThis.Array(arguments_.length).fill(0), new globalThis.Array(arguments_.length).fill(0), new globalThis.Array(arguments_.length).fill(0));
     
 
 
@@ -12704,7 +12704,7 @@ gesture.enabled= true;
     let node: GDNode = this.behaviorExpressions!.get(this.type)!;;
     
 
-    let args: any[] = new Array((this.parameters.length +1 | 0)).fill(null);;
+    let args: any[] = new globalThis.Array((this.parameters.length +1 | 0)).fill(null);;
     
 args[1]= layer;
     
@@ -12726,7 +12726,7 @@ args[p +1]= (others.isEmpty() ? this.s(p) : others.get(0));
     
 }
 
-node.processExtensionParams(args, new Array(args.length).fill(0), new Array(args.length).fill(0), new Array(args.length).fill(0));
+node.processExtensionParams(args, new globalThis.Array(args.length).fill(0), new globalThis.Array(args.length).fill(0), new globalThis.Array(args.length).fill(0));
     
 
     let result: any = node.getReturnValue()!;;
@@ -13837,7 +13837,7 @@ this.collect(this.p(2), obstacles);
                         
                                     {
                                     
-    let shift: number[] = new Array(2).fill(0);;
+    let shift: number[] = new globalThis.Array(2).fill(0);;
     
 
                         if(!GDInstruction.fieldContact(obstacle.field, layer, shift))
@@ -13895,7 +13895,7 @@ break;
                         
                                     {
                                     
-    let contact: number[] = new Array(3).fill(0);;
+    let contact: number[] = new globalThis.Array(3).fill(0);;
     
 
                         if(!GDInstruction.orbitContact(obstacle.gdObject, layer.gdObject, contact))
@@ -14043,7 +14043,7 @@ default: {
 }
 
 
-    private readonly spawnTarget: GDExtensionObjectList[] = new Array(1).fill(null);
+    private readonly spawnTarget: GDExtensionObjectList[] = new globalThis.Array(1).fill(null);
 
                 //@Throws(Exception.constructor)
             
@@ -16034,7 +16034,7 @@ case "LevelSelector::LevelSelector::SetStarsFromArray": {
     let stars: any = this.variables.get(this.owner(starPath), starPath)!;;
     
 
-                        if(((value: any) => Array.isArray(value))(stars))
+                        if(((value: any) => globalThis.Array.isArray(value))(stars))
                         
                                     {
                                     layer.selector.setStars(stars as any[]);
@@ -16087,7 +16087,7 @@ case "Health::Health::Hit": {
                                                             this.healthDefaults,layer,this.p(1), this.n(2), this.p(3), this.p(4)
                                                         ];;
     
-this.behaviorExpressions!.get(this.type)!.processExtensionParams(hitArgs, new Array(6).fill(0), new Array(6).fill(0), new Array(6).fill(0));
+this.behaviorExpressions!.get(this.type)!.processExtensionParams(hitArgs, new globalThis.Array(6).fill(0), new globalThis.Array(6).fill(0), new globalThis.Array(6).fill(0));
     
 break;
 
@@ -16099,7 +16099,7 @@ case "Health::Health::SetHealth": {
                                                             "",layer,this.p(1), this.n(2)
                                                         ];;
     
-this.behaviorExpressions!.get(this.type)!.processExtensionParams(healthArgs, new Array(4).fill(0), new Array(4).fill(0), new Array(4).fill(0));
+this.behaviorExpressions!.get(this.type)!.processExtensionParams(healthArgs, new globalThis.Array(4).fill(0), new globalThis.Array(4).fill(0), new globalThis.Array(4).fill(0));
     
 break;
 
@@ -17609,7 +17609,7 @@ this.pick(picked, this.selection.get(best));
 
     public withRayMask(name: string, animation: number, polygons: number[][]): GDInstruction{
 
-    let masks: RayMask[] = new Array((this.rayMasks!.length +1 | 0)).fill(null);;
+    let masks: RayMask[] = new globalThis.Array((this.rayMasks!.length +1 | 0)).fill(null);;
     
 System.arraycopy(this.rayMasks, 0, masks, 0, this.rayMasks!.length);
     

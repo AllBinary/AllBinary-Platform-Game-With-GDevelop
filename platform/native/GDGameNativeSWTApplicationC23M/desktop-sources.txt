@@ -1,4 +1,4 @@
-# Direct game modules, then private desktop compatibility and shared platform sources.
+# Direct game modules, then shared platform sources.
 GDGamesP/platform/j2se/GDGameJ2SEWithSWTC23M/src/main/java
 GDGamesP/platform/j2se/GDGameJ2SEJavaLibraryC23M/src/main/java
 GDGamesP/platform/j2se/GDGamePCClientInfoJavaLibraryC23M/src/main/java
@@ -11,7 +11,6 @@ GDGamesP/GDGameWavSoundsJavaLibraryC23M/src/main/java
 GDGamesP/resource/GDGameLazyJ2SEImageAnimationInterfaceResourceFactoryJavaLibraryC23M/src/main/java
 GDGamesP/resource/GDGameOpenGLESImageAnimationInterfaceResourceFactoryJavaLibraryC23M/src/main/java
 GDGamesP/resource/GDGameResourceJavaLibraryC23M/src/main/java
-compatibility/src/main/java
 AllBinary-Platform-Integrationcpp/embedded/j2me/microemulator/custom/GDFormJavaLibraryC23M/src/main/java
 workingcpp/j2me/media/graphics/animation/image/AllBinaryJ2SEImageAnimationRotationJavaLibraryC23M/src/main/java
 workingcpp/j2me/media/graphics/ImageCacheLazyJ2MEJavaLibraryC23M/src/main/java
@@ -270,3 +269,6 @@ working_thirdpartycpp/graphics/map/TileMapGeneratorJavaLibraryC23M/src/main/java
 AllBinary-Platform-Integrationcpp/communication/XmlRpc/XmlRpcJavaLibraryC23M/src/main/java/org/apache/xmlrpc/Base64.c
 AllBinary-Platform-Integrationcpp/data/json/j2me-jsonC23/src
 working_thirdpartycpp/physics/jbox2d/jbox2d-libraryC23/src/main/java
+# jbox2d Shape and Transform are JBoxShape and JBoxTransform in C (C23RenamedClassNames); files of the old names are not compiled.
+-org/jbox2d/collision/shapes/Shape
+-org/jbox2d/common/Transform

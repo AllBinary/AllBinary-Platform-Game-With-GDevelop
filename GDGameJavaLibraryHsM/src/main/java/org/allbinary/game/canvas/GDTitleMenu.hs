@@ -22,6 +22,7 @@ import System.IO
 import System.IO.Unsafe (unsafePerformIO)
 import qualified GHC.Float
 import qualified GDInstructionState -- same package or java.lang
+import qualified Layer -- same package or java.lang
 import qualified Graphics -- javax.microedition.lcdui.Graphics
 import qualified GDGameLayer -- org.allbinary.game.layer.GDGameLayer
 
@@ -275,11 +276,11 @@ paint_impl this graphics !x !y = do
             width <- jpure ((jindex ((jget (this).bounds)) ((jint (index + 2)))))
             height <- jpure ((jindex ((jget (this).bounds)) ((jint (index + 3)))))
             if (jindex ((jget (this).disabled)) (i)) then do
-                Control.Monad.void (Graphics.setColor graphics 0x393939)
+                Control.Monad.void (Graphics.setColor_j1 graphics 0x393939)
                 forM_ [0, 0 + (3) .. height - 1] $ \row -> javaIteration (pure ()) $ do
                     Control.Monad.void (Graphics.fillRect graphics left (jint (top + row)) width 1)
             else readIORef (this).focused >>= \javaGuardValue_ -> when (javaGuardValue_ && (i == (jget (this).selected))) $ do
-                Control.Monad.void (Graphics.setColor graphics 0xffffff)
+                Control.Monad.void (Graphics.setColor_j1 graphics 0xffffff)
                 Control.Monad.void (Graphics.drawRect graphics (jint (left - 2)) (jint (top - 2)) (jint (width + 3)) (jint (height + 3)))
         pure ()
 

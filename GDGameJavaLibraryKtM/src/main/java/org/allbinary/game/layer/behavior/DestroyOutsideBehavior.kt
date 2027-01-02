@@ -1,141 +1,68 @@
+/*
+* AllBinary Open License Version 1
+* Copyright (c) 2011 AllBinary
+* 
+* By agreeing to this license you and any business entity you represent are
+* legally bound to the AllBinary Open License Version 1 legal agreement.
+* 
+* You may obtain the AllBinary Open License Version 1 legal agreement from
+* AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+* 
+* Created By: Travis Berthelot
+*
+ */
 
-        /*
-                * 
-                *  AllBinary Open License Version 1
-                *  Copyright (c) 2011 AllBinary
-                *  
-                *  By agreeing to this license you and any business entity you represent are
-                *  legally bound to the AllBinary Open License Version 1 legal agreement.
-                *  
-                *  You may obtain the AllBinary Open License Version 1 legal agreement from
-                *  AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-                *  
-                *  Created By: Travis Berthelot  
-        */
-        
-        /* Generated Code Do Not Modify */
-        package org.allbinary.game.layer.behavior
+/* Generated Code Do Not Modify */
+package org.allbinary.game.layer.behavior
 
-
-
-
-        import java.lang.Object        
-        
-        
-        import kotlin.Array
-        import kotlin.reflect.KClass
-                    
-        
-import javax.microedition.lcdui.Graphics
+import org.allbinary.util.BasicArrayList
 import org.allbinary.game.layer.GDGameLayer
 import org.allbinary.game.layout.GDObject
-import org.allbinary.graphics.displayable.GameTickDisplayInfoSingleton
-import org.allbinary.util.BasicArrayList
+import org.allbinary.game.layout.GDUtil
+import javax.microedition.lcdui.Graphics
 
-open public class DestroyOutsideBehavior : GDBehavior {
-        
+open class DestroyOutsideBehavior : GDBehavior {
+    constructor() : super()
 
-            //Auto Generated
-            public constructor() : super()
-            {
-            }            
-        
-    private val gameTickDisplayInfoSingleton: GameTickDisplayInfoSingleton = GameTickDisplayInfoSingleton.getInstance()!!
+    private val gdUtil: GDUtil? = GDUtil.getInstance()
 
-    override fun process(gameLayerList: BasicArrayList, index: Int, graphics: Graphics)
-        //nullable = true from not(false or (false and false)) = true
-: Boolean{
-    //var gameLayerList = gameLayerList
-    //var index = index
-    //var graphics = graphics
+    public override fun process(gameLayerList: BasicArrayList, index: Int, graphics: Graphics): Boolean {
+        return this.process(gameLayerList, index, graphics, 0.0)
+    }
 
-    var gameLayer: GDGameLayer = gameLayerList!!.get(index) as GDGameLayer
+    open fun process(gameLayerList: BasicArrayList, index: Int, graphics: Graphics, border: Double): Boolean {
+        return this.process(gameLayerList, index, graphics, border, this.SceneWindowWidth(), this.SceneWindowHeight())
+    }
 
+    open fun process(gameLayerList: BasicArrayList, index: Int, graphics: Graphics, border: Double, sceneWidth: Int, sceneHeight: Int): Boolean {
+        val gameLayer: GDGameLayer = gameLayerList.get(index) as GDGameLayer
+        val gdObject: GDObject = gameLayer.gdObject
+        if (gdObject == null) {
+            return false
+        }
+        if (gdObject.xP.toDouble() > (sceneWidth + gdObject.Width(graphics)).toDouble() + border) {
+            return true
+        }
+        if (gdObject.yP.toDouble() > (sceneHeight + gdObject.Height(graphics)).toDouble() + border) {
+            return true
+        }
+        if ((gdObject.yP + gdObject.Height(graphics)).toDouble() < -border) {
+            return true
+        }
+        if ((gdObject.xP + gdObject.Width(graphics)).toDouble() < -border) {
+            return true
+        }
+        return false
+    }
 
-    var gdObject: GDObject = gameLayer!!.gdObject
+    open fun SceneWindowWidth(): Int {
+        return this.gdUtil!!.SceneWindowWidth()
+    }
 
-
-    
-                        if(gdObject == 
-                                    null
-                                )
-                        
-                                    {
-                                    
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return false
-
-                                    }
-                                
-
-    
-                        if(gdObject!!.xP > this.SceneWindowWidth() +gdObject!!.Width(graphics))
-                        
-                                    {
-                                    
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return true
-
-                                    }
-                                
-
-    
-                        if(gdObject!!.yP > this.SceneWindowHeight() +gdObject!!.Width(graphics))
-                        
-                                    {
-                                    
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return true
-
-                                    }
-                                
-
-    
-                        if(gdObject!!.yP <  -gdObject!!.Width(graphics))
-                        
-                                    {
-                                    
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return true
-
-                                    }
-                                
-
-    
-                        if(gdObject!!.xP <  -gdObject!!.Height(graphics))
-                        
-                                    {
-                                    
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return true
-
-                                    }
-                                
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return false
-}
-
-
-    open fun SceneWindowWidth()
-        //nullable = true from not(false or (false and true)) = true
-: Int{
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.gameTickDisplayInfoSingleton!!.getLastWidth()
-}
-
-
-    open fun SceneWindowHeight()
-        //nullable = true from not(false or (false and true)) = true
-: Int{
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        return this.gameTickDisplayInfoSingleton!!.getLastHeight()
-}
-
+    open fun SceneWindowHeight(): Int {
+        return this.gdUtil!!.SceneWindowHeight()
+    }
 
 }
-                
-            
+
 

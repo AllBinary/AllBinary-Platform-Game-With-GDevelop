@@ -88,7 +88,7 @@ GDNodeStatsFactory::GDNodeStatsFactory(JavaBlank javaBlank) : BaseGDNodeStats(ja
         }
 
         auto GDNodeStatsFactory::instance_owner() -> JavaVar<BaseGDNodeStats*>& { static JavaOnce<JavaVar<BaseGDNodeStats*>> value; return value.get([](JavaVar<BaseGDNodeStats*>& made) { made = (JavaTemps(), javaFresh(JavaNew<BaseGDNodeStats>().get())); }); }
-/*final*/JavaFin<BaseGDNodeStats*> GDNodeStatsFactory::instance = std::move(GDNodeStatsFactory::instance_owner());
+/*final*/JavaFin<BaseGDNodeStats*> GDNodeStatsFactory::instance = nullptr;
 
     auto GDNodeStatsFactory::getInstance() -> BaseGDNodeStats* { return JavaTemps().keep(instance != nullptr ? javaRaw(javaRaw(instance)) : javaRaw(JavaTemps().keep(instance_owner()))); }
 

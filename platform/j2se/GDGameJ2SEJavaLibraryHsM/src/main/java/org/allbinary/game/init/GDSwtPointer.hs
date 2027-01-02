@@ -25,6 +25,11 @@ import qualified GHC.Float
 import qualified Class
 import qualified JavaForEach
 import qualified Runnable -- same package or java.lang
+import qualified Class -- same package or java.lang
+import qualified EclipseDevice -- same package or java.lang
+import qualified Decorations -- same package or java.lang
+import qualified Widget -- same package or java.lang
+import qualified Item -- same package or java.lang
 import qualified GDPointer -- org.allbinary.game.layout.GDPointer
 import qualified SWT -- org.eclipse.swt.SWT
 import qualified Cursor -- org.eclipse.swt.graphics.Cursor
@@ -121,8 +126,8 @@ track_impl this display = do
         readIORef (this).tracking >>= \javaGuardValue_ -> when (javaGuardValue_ || (jio (EclipseDisplay.isDisposed display))) $ do
             javaReturn (())
         jset (this).tracking (True)
-        hoisted_N66200 <- jpure (SWT.mouseDown)
-        Control.Monad.void (EclipseDisplay.addFilter display (hoisted_N66200) (jio (Listener.new_ >>= anonymousGDSwtPointer1_ this)))
+        hoisted_N66230 <- jpure (SWT.mouseDown)
+        Control.Monad.void (EclipseDisplay.addFilter display (hoisted_N66230) (jio (jnewInterfaceObject Listener.registerInterface_ Listener.fromHeader_ >>= anonymousGDSwtPointer1_ this)))
     pure ()
 
 
@@ -151,22 +156,22 @@ updateShells_super object_ a1 a2 = (updateShells_impl (javaCast object_ :: GDSwt
 updateShells_impl :: GDSwtPointer -> EclipseDisplay.EclipseDisplay -> Bool -> IO (())
 updateShells_impl this display !show = do
         key <- (Class.getName ((JavaClass "GDSwtPointer")))
-        (EclipseDisplay.getShells display) >>= \iterable_ -> JavaForEach.jforEach iterable_ $ \element_ -> newIORef (javaCast element_ :: Shell.Shell) >>= \shell -> javaIteration (pure ()) $ do
+        (EclipseDisplay.getShells display) >>= \iterable_ -> jarrayToList iterable_ >>= \elements_ -> forM_ elements_ $ \element_ -> newIORef element_ >>= \shell -> javaIteration (pure ()) $ do
             (Shell.isDisposed ((jget shell))) >>= \javaGuardValue_ -> when (javaGuardValue_ || ((jio (Shell.getParent ((jget shell)))) /= javaNull)) $ do
                 throwIO JavaContinue
             if show then do
-                when (javaInstanceOf (jio (Shell.getData ((jget shell)) key)) "Cursor") $ do
-                    hoisted_N67155 <- (Shell.getData ((jget shell)) (jconcatStrings [(key), (".original")]))
-                    Control.Monad.void (Shell.setCursor ((jget shell)) (javaCast hoisted_N67155 :: Cursor.Cursor))
+                when (javaInstanceOf (jio (Shell.getData_j1 ((jget shell)) key)) "Cursor") $ do
+                    hoisted_N67288 <- (Shell.getData_j1 ((jget shell)) (jconcatStrings [(key), (".original")]))
+                    Control.Monad.void (Shell.setCursor_j1 ((jget shell)) (javaCast hoisted_N67288 :: Cursor.Cursor))
             else do
-                when (Prelude.not ((javaInstanceOf (jio (Shell.getData ((jget shell)) key)) "Cursor"))) $ do
-                    hoisted_N66865 <- (GDSwtPointer.hiddenCursor this display (jget shell))
-                    Control.Monad.void (Shell.setData ((jget shell)) key (hoisted_N66865))
-                (Shell.getCursor ((jget shell))) >>= \javaGuardValue_ -> when (javaGuardValue_ /= (jio (Shell.getData ((jget shell)) key))) $ do
-                    hoisted_N66994 <- (Shell.getCursor ((jget shell)))
-                    Control.Monad.void (Shell.setData ((jget shell)) (jconcatStrings [(key), (".original")]) (hoisted_N66994))
-                    hoisted_N67036 <- (Shell.getData ((jget shell)) key)
-                    Control.Monad.void (Shell.setCursor ((jget shell)) (javaCast hoisted_N67036 :: Cursor.Cursor))
+                when (Prelude.not ((javaInstanceOf (jio (Shell.getData_j1 ((jget shell)) key)) "Cursor"))) $ do
+                    hoisted_N66946 <- (GDSwtPointer.hiddenCursor this display (jget shell))
+                    Control.Monad.void (Shell.setData_j2 ((jget shell)) key (hoisted_N66946))
+                (Shell.getCursor ((jget shell))) >>= \javaGuardValue_ -> when ((jtoObject javaGuardValue_) /= (jtoObject (jio (Shell.getData_j1 ((jget shell)) key)))) $ do
+                    hoisted_N67102 <- (Shell.getCursor ((jget shell)))
+                    Control.Monad.void (Shell.setData_j2 ((jget shell)) (jconcatStrings [(key), (".original")]) (hoisted_N67102))
+                    hoisted_N67152 <- (Shell.getData_j1 ((jget shell)) key)
+                    Control.Monad.void (Shell.setCursor_j1 ((jget shell)) (javaCast hoisted_N67152 :: Cursor.Cursor))
         pure ()
 
 
@@ -178,12 +183,12 @@ hiddenCursor_super object_ a1 a2 = (hiddenCursor_impl (javaCast object_ :: GDSwt
 
 hiddenCursor_impl :: GDSwtPointer -> EclipseDisplay.EclipseDisplay -> Shell.Shell -> IO (Cursor.Cursor)
 hiddenCursor_impl this display shell = do
-        hoisted_N67373 <- (PaletteData.new_3 0xff0000 0xff00 0xff)
-        image <- (ImageData.new_4 16 16 24 (hoisted_N67373))
+        hoisted_N67525 <- (PaletteData.new_3 0xff0000 0xff00 0xff)
+        image <- (ImageData.new_4 16 16 24 (hoisted_N67525))
         jset (image).alphaData ((jnewArray (256) 0 :: JavaArray (Int8)))
-        hidden <- (Cursor.new_4 display image 0 0)
-        hoisted_N67555 <- jpure (SWT.dispose)
-        Control.Monad.void (Shell.addListener shell (hoisted_N67555) (jio (Listener.new_ >>= anonymousGDSwtPointer3_ this hidden)))
+        hidden <- (Cursor.new_4 (javaCast display) image 0 0)
+        hoisted_N67732 <- jpure (SWT.dispose)
+        Control.Monad.void (Shell.addListener shell (hoisted_N67732) (jio (jnewInterfaceObject Listener.registerInterface_ Listener.fromHeader_ >>= anonymousGDSwtPointer3_ this hidden)))
         jpure (hidden)
 
 

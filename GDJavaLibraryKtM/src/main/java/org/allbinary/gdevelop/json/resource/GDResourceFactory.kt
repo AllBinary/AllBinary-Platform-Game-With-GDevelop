@@ -55,6 +55,12 @@ companion object {
 
     val AUDIO: String = "audio"
 
+    val ATLAS: String = "atlas"
+
+    val SPINE: String = "spine"
+
+    val MODEL_3D: String = "model3D"
+
     val FONT: String = "font"
 
     val VIDEO: String = "video"
@@ -71,6 +77,39 @@ companion object {
         //nullable = true from not(false or (false and false)) = true
 : String{
     //var kind = kind
+
+    
+                        if(this.ATLAS.equals(kind))
+                        
+                                    {
+                                    
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return this.ATLAS
+
+                                    }
+                                
+
+    
+                        if(this.SPINE.equals(kind))
+                        
+                                    {
+                                    
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return this.SPINE
+
+                                    }
+                                
+
+    
+                        if(this.MODEL_3D.equals(kind))
+                        
+                                    {
+                                    
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return this.MODEL_3D
+
+                                    }
+                                
 
     
                         if(kind.compareTo(this.IMAGE) == 0)
@@ -181,6 +220,17 @@ this.logUtil!!.putF(kind, this, commonStrings!!.CONSTRUCTOR)
 
     var kind: String = this.get(jsonObject!!.getString(this.KIND))!!
 
+
+    
+                        if(kind == this.ATLAS || kind == this.SPINE || kind == this.MODEL_3D)
+                        
+                                    {
+                                    
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        return GDResource(kind, jsonObject)
+
+                                    }
+                                
 
     
                         if(kind == this.IMAGE)

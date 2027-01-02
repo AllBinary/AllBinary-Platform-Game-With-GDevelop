@@ -127,11 +127,11 @@ type GDViewControl =
                     this.checked__jfield <- not (this.checked__jfield)
                 jflow <- 1
             if jflow = 0 then
-                let mutable offset : float = (float (float (x)) * (this.high - this.low)) / float (float (this.width))
-                if this.spacing > float (0.0) then
+                let mutable offset : float = ((float (x)) * (this.high - this.low)) / (float (this.width))
+                if this.spacing > (0.0) then
                     let mutable ticks : int64 = JMath.round((offset / this.spacing))
                     let mutable inverse : float = 1.0 / this.spacing
-                    this.setValue((this.low + ((if inverse = float (JMath.rint(inverse)) then float (float (ticks)) / inverse else float (float (ticks)) * this.spacing))))
+                    this.setValue((this.low + ((if inverse = JMath.rint(inverse) then (float (ticks)) / inverse else (float (ticks)) * this.spacing))))
                 else
                     this.setValue((this.low + offset))
     
@@ -148,7 +148,7 @@ type GDViewControl =
         this.drawBorder <- false
     
     member this.paintMeter(graphics: Graphics, x: int, y: int) : unit =
-        let mutable filled : int = (if this.high > this.low then int (JMath.round(((float (float (this.width)) * (this.value_jfield - this.low)) / (this.high - this.low)))) else 0)
+        let mutable filled : int = (if this.high > this.low then int (JMath.round((((float (this.width)) * (this.value_jfield - this.low)) / (this.high - this.low)))) else 0)
         let mutable length : int = this.width * this.trackHeight
         if ((length <> this.pixels.Length) || (filled <> this.filledWidth)) || (this.lineColor <> this.color) then
             if this.pixels.Length <> length then
@@ -207,7 +207,7 @@ type GDViewControl =
                 if jflow = 0 then
                     if this.pixels.Length <> (width * this.size) then
                         this.pixels <- (Array.zeroCreate<int> (width * this.size))
-                    let mutable thumb : int = radius + ((if this.high > this.low then int (JMath.round(((float (float (this.width)) * (this.value_jfield - this.low)) / (this.high - this.low)))) else 0))
+                    let mutable thumb : int = radius + ((if this.high > this.low then int (JMath.round((((float (this.width)) * (this.value_jfield - this.low)) / (this.high - this.low)))) else 0))
                     let mutable ink : int = 0xff000000 ||| this.color
                     let mutable row : int = 0
                     while row < this.size do
